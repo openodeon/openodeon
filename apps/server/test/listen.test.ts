@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import http from "node:http";
 import net from "node:net";
 import { afterEach, expect, it } from "vitest";
-import { ACCEPTORS, listen, somaxconn, type Listening } from "../src/listen.ts";
+import { ACCEPTORS, KEEP_ALIVE_MS, listen, somaxconn, type Listening } from "../src/listen.ts";
 
 const open: Listening[] = [];
 afterEach(async () => {
@@ -106,3 +106,9 @@ async function listenDrops(): Promise<number> {
   const vals = lines[i + 1]!.split(/\s+/);
   return Number(vals[keys.indexOf("ListenDrops")]);
 }
+
+it("keeps an idle connection longer than the two minutes a proxy in front reuses it for", async () => {
+  const { l } = await start();
+  expect(KEEP_ALIVE_MS).toBeGreaterThan(120_000);
+  expect((l.server as http.Server).keepAliveTimeout).toBe(KEEP_ALIVE_MS);
+});

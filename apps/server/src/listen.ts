@@ -29,6 +29,15 @@ export interface Listening {
 }
 
 /**
+ * How long the server keeps an idle connection open. A reverse proxy in front keeps its
+ * connections to the server and sends the next request on one: Caddy for two minutes. Node's
+ * default is five seconds, so a request the proxy sent on a connection the server was closing
+ * was reset, and the proxy answered 502 for a request it may not send twice (an upload, any
+ * POST). The server holds its idle connections longer than the proxy does.
+ */
+export const KEEP_ALIVE_MS = 150_000;
+
+/**
  * Starts the HTTP server with an explicit listen backlog. `@hono/node-server`'s
  * `serve()` takes none, so Node's default of 511 applied: thousands of apps connecting in the
  * same second after a live event overflowed it, and the kernel dropped their SYNs.
@@ -44,6 +53,7 @@ export function listen(
   onListening?: (info: AddressInfo) => void,
 ): Listening {
   const server = createAdaptorServer({ fetch }) as Server;
+  server.keepAliveTimeout = KEEP_ALIVE_MS;
   const acceptors = process.platform === "linux" ? Math.max(1, o.acceptors ?? ACCEPTORS) : 1;
   const reusePort = acceptors > 1;
   const extra: net.Server[] = [];
