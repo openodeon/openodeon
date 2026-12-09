@@ -1,6 +1,6 @@
 # One openodeon install on AWS: a VPC without NAT, an edge machine (Caddy and the site) with an
 # Elastic IP, the server as an ECS Fargate service reached through a private DNS name, RDS
-# Postgres and an S3 bucket. See README.md.
+# Postgres (or a Postgres of someone else's, var.external_database) and an S3 bucket. See README.md.
 #
 # The module configures no provider: the caller passes an aws provider for var.region. Every name
 # that AWS keeps unique per account (IAM) or worldwide (S3) carries the install's name and region,

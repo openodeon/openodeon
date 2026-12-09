@@ -82,6 +82,6 @@ output "log_groups" {
     server   = aws_cloudwatch_log_group.server.name
     migrate  = aws_cloudwatch_log_group.migrate.name
     edge     = aws_cloudwatch_log_group.edge.name
-    database = aws_cloudwatch_log_group.database.name
+    database = one(aws_cloudwatch_log_group.database[*].name)
   }
 }

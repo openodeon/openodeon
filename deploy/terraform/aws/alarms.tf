@@ -130,11 +130,13 @@ resource "aws_cloudwatch_metric_alarm" "server_memory" {
 # --- Database ---------------------------------------------------------------------------------
 
 locals {
-  db_dimensions = { DBInstanceIdentifier = aws_db_instance.this.identifier }
+  # No database alarms for an external database: its metrics are its provider's.
+  db_alarms     = local.alarms && !local.external_db
+  db_dimensions = local.external_db ? {} : { DBInstanceIdentifier = aws_db_instance.this[0].identifier }
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_storage" {
-  count               = local.alarms ? 1 : 0
+  count               = local.db_alarms ? 1 : 0
   alarm_name          = "${local.id}-db-storage"
   alarm_description   = "The database has less than 4 GiB of free disk."
   namespace           = "AWS/RDS"
@@ -150,7 +152,7 @@ resource "aws_cloudwatch_metric_alarm" "db_storage" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_memory" {
-  count               = local.alarms ? 1 : 0
+  count               = local.db_alarms ? 1 : 0
   alarm_name          = "${local.id}-db-memory"
   alarm_description   = "The database has had less than 100 MiB of free memory for 15 minutes."
   namespace           = "AWS/RDS"
@@ -166,7 +168,7 @@ resource "aws_cloudwatch_metric_alarm" "db_memory" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_cpu" {
-  count               = local.alarms ? 1 : 0
+  count               = local.db_alarms ? 1 : 0
   alarm_name          = "${local.id}-db-cpu"
   alarm_description   = "The database's CPU has been above 80% for 15 minutes."
   namespace           = "AWS/RDS"
@@ -184,7 +186,7 @@ resource "aws_cloudwatch_metric_alarm" "db_cpu" {
 # A burstable class (db.t*) runs on CPU credits. Out of credits it is held at its baseline, a
 # fraction of a vCPU. Other classes record no such metric, and missing data is not an alarm.
 resource "aws_cloudwatch_metric_alarm" "db_cpu_credits" {
-  count               = local.alarms ? 1 : 0
+  count               = local.db_alarms ? 1 : 0
   alarm_name          = "${local.id}-db-cpu-credits"
   alarm_description   = "The database has fewer than 30 CPU credits left."
   namespace           = "AWS/RDS"

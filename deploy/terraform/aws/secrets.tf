@@ -9,6 +9,7 @@
 
 # Hex only: the passwords go into connection URLs (as .env.example asks).
 resource "random_password" "owner_db" {
+  count   = local.external_db ? 0 : 1
   length  = 40
   special = false
 }
@@ -29,9 +30,13 @@ resource "random_password" "secrets_key" {
 }
 
 locals {
-  db_name    = "openodeon"
-  owner_user = "odeon_owner"
-  app_user   = "odeon_server"
+  external_db = var.external_database != null
+  db_name     = local.external_db ? var.external_database.name : "openodeon"
+  owner_user  = local.external_db ? var.external_database.owner_role : "odeon_owner"
+  app_user    = "odeon_server"
+  # A service that routes by user name wants more than the role's name in the URL.
+  user_suffix    = local.external_db ? var.external_database.user_suffix : ""
+  owner_password = local.external_db ? var.external_database_password : random_password.owner_db[0].result
   # RDS for Postgres 15 and later refuses connections without TLS (rds.force_ssl). node-postgres
   # reads sslmode=no-verify as TLS without checking the certificate: the RDS CA is not in Node's
   # trust store and the image does not carry it.
@@ -41,12 +46,15 @@ locals {
   # ODEON_PG_OWNER_USER or ODEON_APP_DB_USER, and ODEON_PG_SSLMODE, which takes "", "disable",
   # "no-verify" or "verify-full": an `odeon` install directory that points at this database (the
   # nightly backup) sets those variables to these values.
-  db_sslmode = "no-verify"
+  #
+  # An external database is reached over the internet, so its certificate is checked
+  # (verify-full) against the public authorities Node carries.
+  db_sslmode = local.external_db ? var.external_database.sslmode : "no-verify"
   db_params  = "sslmode=${local.db_sslmode}"
-  db_host    = "${aws_db_instance.this.address}:${aws_db_instance.this.port}"
+  db_host    = local.external_db ? "${var.external_database.host}:${var.external_database.port}" : "${aws_db_instance.this[0].address}:${aws_db_instance.this[0].port}"
 
-  owner_url = "postgres://${local.owner_user}:${random_password.owner_db.result}@${local.db_host}/${local.db_name}?${local.db_params}"
-  app_url   = "postgres://${local.app_user}:${random_password.app_db.result}@${local.db_host}/${local.db_name}?${local.db_params}"
+  owner_url = "postgres://${urlencode("${local.owner_user}${local.user_suffix}")}:${urlencode(local.owner_password)}@${local.db_host}/${local.db_name}?${local.db_params}"
+  app_url   = "postgres://${urlencode("${local.app_user}${local.user_suffix}")}:${random_password.app_db.result}@${local.db_host}/${local.db_name}?${local.db_params}"
 }
 
 resource "aws_ssm_parameter" "owner_database_url" {
@@ -54,6 +62,13 @@ resource "aws_ssm_parameter" "owner_database_url" {
   description = "Owner role connection (ODEON_MIGRATE_DATABASE_URL): the migrate step and backups only"
   type        = "SecureString"
   value       = local.owner_url
+
+  lifecycle {
+    precondition {
+      condition     = !local.external_db || nonsensitive(var.external_database_password != "")
+      error_message = "external_database_password is required with external_database."
+    }
+  }
 }
 
 resource "aws_ssm_parameter" "files_read_access_key_id" {

@@ -123,6 +123,7 @@ Terraform ignores changes to the edge's AMI and user-data, so an apply never rep
 | `db_backup_retention_days` | 7 | Point-in-time restore window (1 to 35) |
 | `db_deletion_protection` | true | Turn off, apply, then destroy, to remove an install |
 | `db_apply_immediately` | false | Apply size and Multi-AZ changes now instead of in the maintenance window |
+| `external_database`, `external_database_password` | null, `""` | A Postgres the module does not create ([An external database](#an-external-database)). With it the `db_*` variables do nothing |
 | `edge_instance_type` | `t4g.small` | Edge size |
 | `edge_volume_size` | 20 | Edge disk in GB |
 | `vpc_cidr` | `10.80.0.0/16` | |
@@ -130,6 +131,27 @@ Terraform ignores changes to the edge's AMI and user-data, so an apply never rep
 | `files_noncurrent_days` | 30 | How long a replaced or deleted file's previous version stays |
 | `media_variants_expiration_days` | 90 | How long a rendered media variant stays under `media-variants/` before it expires and is rendered again when asked for. `0`: never |
 | `backup_retention_days` | 30 | How long an `odeon backup` stays |
+
+## An external database
+
+With `external_database` the module creates no RDS instance, no database subnets and no database alarms. The server, the migrate step and the edge reach the database over the internet with TLS, from the public addresses the tasks and the edge already have.
+
+```hcl
+external_database = {
+  host        = "xxxxxxxxxx-euwest1-1.horizon.psdb.cloud"
+  name        = "openodeon"
+  owner_role  = "postgres"
+  user_suffix = ".<branch id>"   # PlanetScale routes by user name
+}
+external_database_password = var.database_password
+```
+
+- `host` and `port` (5432) are a direct connection, not a transaction pooler: the server holds a `LISTEN` connection and session advisory locks, and so do the job worker and the migrate step.
+- `owner_role` owns the schema and runs the migrate step. It needs `CREATEROLE`: the migrate step makes the server's login role, `odeon_server`, with a password the module generates. `user_suffix` is added to both roles' names in the connection URLs.
+- `sslmode` is `verify-full` unless set to `no-verify`: the certificate is checked against the public authorities the server image carries.
+- Backups, restores, sizing and metrics of the database are its provider's. The module's database alarms and the `database` log group do not exist.
+
+Not run against a real external database yet: the module validates, and nothing more.
 
 Outputs: `edge_ip`, `api_url`, `files_bucket`, `files_bucket_arn`, `files_bucket_domain_name`, `backups_bucket`, `cluster_name`, `service_name`, `server_task_definition`, `migrate_task_definition`, `task_subnets`, `task_security_group`, `edge_instance_id`, `server_dns_name`, `owner_database_url_parameter` (the name, not the value), `log_groups`.
 

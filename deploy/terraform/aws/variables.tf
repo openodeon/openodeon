@@ -166,6 +166,42 @@ variable "smtp_url" {
 
 # --- Database ---------------------------------------------------------------------------------
 
+variable "external_database" {
+  description = <<-EOT
+    A Postgres the module does not create, such as PlanetScale: with it there is no RDS instance,
+    no database subnets and no database alarms, and the `db_*` variables do nothing. The server,
+    the migrate step and the edge reach it over the internet with TLS.
+    `host` and `port`: a direct connection, not a transaction pooler (the server holds a LISTEN
+    connection and session advisory locks). `name`: the database. `owner_role`: the role that
+    owns the schema and runs the migrate step, which needs CREATEROLE to make the server's login
+    role; its password is `external_database_password`. `user_suffix`: appended to both roles'
+    names in the connection URLs, for a service that routes by user name (PlanetScale:
+    `.<branch id>`). `sslmode`: `verify-full` checks the certificate against the public
+    authorities the server image carries.
+  EOT
+  type = object({
+    host        = string
+    port        = optional(number, 5432)
+    name        = string
+    owner_role  = string
+    user_suffix = optional(string, "")
+    sslmode     = optional(string, "verify-full")
+  })
+  default = null
+
+  validation {
+    condition     = var.external_database == null || contains(["verify-full", "no-verify"], try(var.external_database.sslmode, ""))
+    error_message = "external_database.sslmode is verify-full or no-verify: the connection crosses the internet."
+  }
+}
+
+variable "external_database_password" {
+  description = "Password of external_database.owner_role. Stored in the owner's connection parameter."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "db_instance_class" {
   description = "RDS instance class."
   type        = string

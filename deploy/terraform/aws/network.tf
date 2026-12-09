@@ -26,7 +26,7 @@ resource "aws_subnet" "public" {
 }
 
 resource "aws_subnet" "database" {
-  count             = 2
+  count             = local.external_db ? 0 : 2
   vpc_id            = aws_vpc.this.id
   availability_zone = local.az[count.index]
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, 10 + count.index)
@@ -120,6 +120,7 @@ resource "aws_vpc_security_group_egress_rule" "server_all" {
 }
 
 resource "aws_security_group" "database" {
+  count       = local.external_db ? 0 : 1
   name        = "${local.id}-database"
   description = "openodeon Postgres: from the server tasks, the migrate step and the edge (backups)"
   vpc_id      = aws_vpc.this.id
@@ -127,7 +128,8 @@ resource "aws_security_group" "database" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "database_from_server" {
-  security_group_id            = aws_security_group.database.id
+  count                        = local.external_db ? 0 : 1
+  security_group_id            = aws_security_group.database[0].id
   description                  = "Server tasks and the migrate step"
   ip_protocol                  = "tcp"
   from_port                    = 5432
@@ -136,7 +138,8 @@ resource "aws_vpc_security_group_ingress_rule" "database_from_server" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "database_from_edge" {
-  security_group_id            = aws_security_group.database.id
+  count                        = local.external_db ? 0 : 1
+  security_group_id            = aws_security_group.database[0].id
   description                  = "The nightly odeon backup, run on the edge"
   ip_protocol                  = "tcp"
   from_port                    = 5432
