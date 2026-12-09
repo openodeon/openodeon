@@ -1,0 +1,31 @@
+Additional permission for Google's client libraries
+
+Copyright (c) 2026 OPENODEON SAS
+
+The Android app in apps/android, together with the openodeon libraries it
+includes (the Rust core and its bindings), is licensed under the GNU
+Affero General Public License, version 3 (LICENSE), with the following
+additional permission under its section 7.
+
+If you modify the app, or any covered work, by linking or combining it
+with the libraries listed below (or later versions of them that Google
+publishes under terms of the same kind), the licensors of the app grant
+you additional permission to convey the resulting work. The Corresponding
+Source of such a work need not include the source code of those
+libraries. It includes everything else, with the code that calls them and
+the build scripts that select them.
+
+  a) Google Play services and ML Kit client libraries
+     (com.google.android.gms, com.google.mlkit, com.google.android.odml),
+
+  b) the Firebase Cloud Messaging client and what it requires
+     (com.google.firebase, com.google.android.datatransport),
+
+  c) the Play Install Referrer library (com.android.installreferrer).
+
+This permission covers those libraries only. It does not extend to other
+works.
+
+If you modify the app, you may extend this permission to your version, but
+you are not obliged to do so. If you do not, delete this permission from
+your version.

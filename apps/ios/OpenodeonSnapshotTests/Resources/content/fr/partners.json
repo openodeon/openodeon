@@ -1,0 +1,20 @@
+{
+  "proto": 1,
+  "collection": "partners",
+  "cursor": "7700000000000000000083",
+  "upserts": [
+    {
+      "id": "ba470000-0000-4000-8000-000000000001",
+      "name": "Brasserie du Coin",
+      "logoId": "3ed1a000-0000-4000-8000-000000000003",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000004"
+      ],
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:52.032964Z"
+    }
+  ],
+  "tombstones": []
+}

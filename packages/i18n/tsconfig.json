@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src", "tools", "test", "vitest.config.ts"],
+  "exclude": ["node_modules", "test/__fixtures__"]
+}

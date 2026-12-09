@@ -1,0 +1,15 @@
+{
+  "proto": 1,
+  "collection": "map-features",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": [
+    {
+      "id": "fea70000-0000-4000-8000-000000000003",
+      "deletedAt": "<time>"
+    }
+  ]
+}

@@ -1,0 +1,4808 @@
+{
+  "description": "Promo vectors: drawPromos(items, slots, now, seed), the core's crate::promo, whose doc comment states the rules. items are the promos feed's items (PromoItem); slots are the requests of one page or screen in reading order: { slot: block, promoIds? }, { slot: lineup | schedule | places | search | favorites, rows } or { ..., groups } (row counts in order), { slot: participant | session | place | activity, targetId }, { slot: more }; now is an RFC 3339 instant; seed a whole number from 0 to 4294967295. draws: the result must equal expected, { slots: [[{ before, promoId }]], nextChange? }, before being the row, the group, or 0 for a block, a detail or a screen. The draw is deterministic (SplitMix64 in the core), so these pin which promo a seed gives on every binding. frequencies: drawing the one slot once with each seed from 0 to seeds - 1 shows each promo the expected number of times. errors: the call fails with an error whose message holds expectedError.",
+  "draws": [
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block draws one candidate of the block slot by weight, seed 0",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 0,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block draws one candidate of the block slot by weight, seed 1",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block draws one candidate of the block slot by weight, seed 2",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 2,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block draws one candidate of the block slot by weight, seed 3",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block draws one candidate of the block slot by weight, seed 4294967295",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 4294967295,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000001"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "two blocks never show the same promo while another candidate is left",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 7,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000001"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "name": "the same blocks with the feed in another order",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 7,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a block with promoIds rotates those promos only",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "promoIds": [
+            "9b0a0000-0000-4000-8000-000000000001",
+            "9b0a0000-0000-4000-8000-000000000002"
+          ],
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "promoIds match ignoring case",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "promoIds": ["9B0A0000-0000-4000-8000-000000000003"],
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a promo named in promoIds but not placed in block is no candidate",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "promoIds": ["9b0a0000-0000-4000-8000-000000000004"],
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000001"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000001"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a second block shows the first one's promo when it has no other",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 5,
+      "slots": [
+        {
+          "promoIds": ["9b0a0000-0000-4000-8000-000000000001"],
+          "slot": "block"
+        },
+        {
+          "promoIds": [
+            "9b0a0000-0000-4000-8000-000000000001",
+            "9b0a0000-0000-4000-8000-000000000002"
+          ],
+          "slot": "block"
+        },
+        {
+          "promoIds": ["9b0a0000-0000-4000-8000-000000000001"],
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [],
+      "name": "with no candidate a block renders nothing",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "only block placements count for a block",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "nextChange": "2027-07-09T10:00:00Z",
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "endsAt": "2027-07-09T18:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000005",
+          "image": {
+            "alt": "Promo 5",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000005",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/5"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ],
+          "startsAt": "2027-07-09T10:00:00Z"
+        }
+      ],
+      "name": "before startsAt a promo is no candidate",
+      "now": "2027-07-09T09:59:59Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "nextChange": "2027-07-09T18:00:00Z",
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000005"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "endsAt": "2027-07-09T18:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000005",
+          "image": {
+            "alt": "Promo 5",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000005",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/5"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ],
+          "startsAt": "2027-07-09T10:00:00Z"
+        }
+      ],
+      "name": "at startsAt it is one",
+      "now": "2027-07-09T10:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "nextChange": "2027-07-09T18:00:00Z",
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000005"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "endsAt": "2027-07-09T18:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000005",
+          "image": {
+            "alt": "Promo 5",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000005",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/5"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ],
+          "startsAt": "2027-07-09T10:00:00Z"
+        }
+      ],
+      "name": "the instant before endsAt it is one",
+      "now": "2027-07-09T17:59:59.999Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "endsAt": "2027-07-09T18:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000005",
+          "image": {
+            "alt": "Promo 5",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000005",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/5"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ],
+          "startsAt": "2027-07-09T10:00:00Z"
+        }
+      ],
+      "name": "at endsAt it no longer is",
+      "now": "2027-07-09T18:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "nextChange": "2027-07-09T15:00:00Z",
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000007"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000006",
+          "image": {
+            "alt": "Promo 6",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000006",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/6"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ],
+          "startsAt": "2027-07-10T00:00:00Z"
+        },
+        {
+          "endsAt": "2027-07-09T15:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000007",
+          "image": {
+            "alt": "Promo 7",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000007",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/7"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ]
+        }
+      ],
+      "name": "dates with only one side",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "nextChange": "2027-07-09T14:00:00Z",
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000009"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000008",
+          "image": {
+            "alt": "Promo 8",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000008",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/8"
+          },
+          "placements": [
+            {
+              "slot": "lineup"
+            }
+          ],
+          "startsAt": "2027-07-09T13:00:00Z"
+        },
+        {
+          "endsAt": "2027-07-09T14:00:00Z",
+          "id": "9b0a0000-0000-4000-8000-000000000009",
+          "image": {
+            "alt": "Promo 9",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000009",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/9"
+          },
+          "placements": [
+            {
+              "slot": "block"
+            }
+          ]
+        }
+      ],
+      "name": "nextChange looks only at the requested slots",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000a"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant",
+              "targetIds": [
+                "7c1e0000-0000-4000-8000-000000000001",
+                "7c1e0000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "a detail slot shows a targeted promo on its targets",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "participant",
+          "targetId": "7c1e0000-0000-4000-8000-000000000002"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant",
+              "targetIds": [
+                "7c1e0000-0000-4000-8000-000000000001",
+                "7c1e0000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "a targeted promo is no candidate on another item",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "participant",
+          "targetId": "7c1e0000-0000-4000-8000-000000000009"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000a"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "activity",
+              "targetIds": [
+                "ac710000-0000-4000-8000-000000000001",
+                "ac710000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "an activity's detail shows a promo targeting it",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "activity",
+          "targetId": "ac710000-0000-4000-8000-000000000002"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "activity",
+              "targetIds": [
+                "ac710000-0000-4000-8000-000000000001",
+                "ac710000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        }
+      ],
+      "name": "an activity-targeted promo is no candidate on another activity",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "activity",
+          "targetId": "ac710000-0000-4000-8000-000000000009"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant"
+            }
+          ]
+        }
+      ],
+      "name": "a participant placement is no candidate on an activity",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "activity",
+          "targetId": "ac710000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000b"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant",
+              "targetIds": [
+                "7c1e0000-0000-4000-8000-000000000001",
+                "7c1e0000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000b",
+          "image": {
+            "alt": "Promo 11",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000b",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/11"
+          },
+          "placements": [
+            {
+              "slot": "participant"
+            },
+            {
+              "slot": "place",
+              "targetIds": ["7c1e0000-0000-4000-8000-000000000003"]
+            }
+          ]
+        }
+      ],
+      "name": "a placement without targets shows on every item of its kind",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "participant",
+          "targetId": "7c1e0000-0000-4000-8000-000000000009"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000b"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant",
+              "targetIds": [
+                "7c1e0000-0000-4000-8000-000000000001",
+                "7c1e0000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000b",
+          "image": {
+            "alt": "Promo 11",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000b",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/11"
+          },
+          "placements": [
+            {
+              "slot": "participant"
+            },
+            {
+              "slot": "place",
+              "targetIds": ["7c1e0000-0000-4000-8000-000000000003"]
+            }
+          ]
+        }
+      ],
+      "name": "targets match ignoring case",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "slot": "place",
+          "targetId": "7C1E0000-0000-4000-8000-000000000003"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000a"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000a",
+          "image": {
+            "alt": "Promo 10",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000a",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/10"
+          },
+          "placements": [
+            {
+              "slot": "participant",
+              "targetIds": [
+                "7c1e0000-0000-4000-8000-000000000001",
+                "7c1e0000-0000-4000-8000-000000000002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000b",
+          "image": {
+            "alt": "Promo 11",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000b",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/11"
+          },
+          "placements": [
+            {
+              "slot": "participant"
+            },
+            {
+              "slot": "place",
+              "targetIds": ["7c1e0000-0000-4000-8000-000000000003"]
+            }
+          ]
+        }
+      ],
+      "name": "a detail draws among targeted and untargeted promos",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 11,
+      "slots": [
+        {
+          "slot": "participant",
+          "targetId": "7c1e0000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000013"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000013",
+          "image": {
+            "alt": "Promo 19",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000013",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/19"
+          },
+          "placements": [
+            {
+              "slot": "session",
+              "targetIds": ["7c1e0000-0000-4000-8000-000000000006"]
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000014",
+          "image": {
+            "alt": "Promo 20",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000014",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/20"
+          },
+          "placements": [
+            {
+              "slot": "session",
+              "weight": 4
+            }
+          ]
+        }
+      ],
+      "name": "a session's screen, in the apps",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 2,
+      "slots": [
+        {
+          "slot": "session",
+          "targetId": "7c1e0000-0000-4000-8000-000000000006"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 0 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 0,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 1 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 1,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 11 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 11,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 12 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 12,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 23 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 23,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 24 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 24,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 18,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 35 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 35,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 24,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 36,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 48,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 60,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 72 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 72,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 24,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 37,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 49,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 61,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 73 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 73,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 100,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 200,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 300,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 400,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 500,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list of 600 rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 600,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, []: no group",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [0, 0]: groups without rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [0, 0],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 1,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [0, 5]: the first group empty: the promo goes before the first group with rows",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [0, 5],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 1,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [13, 13]: two groups of 13",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [13, 13],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 3,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [5, 5, 5, 5, 5]: groups that do not fall on multiples of 12",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [5, 5, 5, 5, 5],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 1,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [100, 10]: a group of more than 12 rows takes no promo inside it",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [100, 10],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 1,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [20, 20, 20]: three groups of 20",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [20, 20, 20],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [30, 0, 1]: an empty group is skipped",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [30, 0, 1],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [40]: one group",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [40],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [1, 22, 1, 12]: no promo goes one row after the one before it; the last position finds no group 12 rows on and is dropped",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [1, 22, 1, 12],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 4,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list, [1, 22, 1, 12, 12]: a position inside a group goes before the next group 12 rows after the promo before it",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [1, 22, 1, 12, 12],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 3,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 6,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 9,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grid of 72 cards in lines of 5: five promos, the most that fit 12 cards apart, before cards 0, 15, 30, 45 and 60",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 2],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 3,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 6,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 9,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 15,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grid of 72 cards in lines of 4: the six promos of 72 rows, as columns that divide 12 give",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 4,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 6,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 8,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 10,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a grid of 72 cards in lines of 7: six promos, before cards 0, 14, 28, 42, 56 and 70",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "groups": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 2],
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        }
+      ],
+      "name": "a list with no candidate shows nothing",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 1,
+      "slots": [
+        {
+          "rows": 100,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 12,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 24,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 36,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 48,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 60,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list with one candidate shows it at every position",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 9,
+      "slots": [
+        {
+          "rows": 72,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 13,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 27,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 40,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 53,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 67,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a list draws at each position and redraws a repeat once",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 21,
+      "slots": [
+        {
+          "rows": 80,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000d"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000d"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000c",
+          "image": {
+            "alt": "Promo 12",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000c",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/12"
+          },
+          "placements": [
+            {
+              "slot": "schedule"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000d",
+          "image": {
+            "alt": "Promo 13",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000d",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/13"
+          },
+          "placements": [
+            {
+              "slot": "schedule",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "a grouped list of the schedule",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 4,
+      "slots": [
+        {
+          "groups": [8, 30, 4, 22],
+          "slot": "schedule"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000e"
+            },
+            {
+              "before": 15,
+              "promoId": "9b0a0000-0000-4000-8000-00000000000f"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000e",
+          "image": {
+            "alt": "Promo 14",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000e",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/14"
+          },
+          "placements": [
+            {
+              "slot": "places",
+              "weight": 50
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-00000000000f",
+          "image": {
+            "alt": "Promo 15",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-00000000000f",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/15"
+          },
+          "placements": [
+            {
+              "slot": "places",
+              "weight": 50
+            }
+          ]
+        }
+      ],
+      "name": "the places list",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 8,
+      "slots": [
+        {
+          "rows": 30,
+          "slot": "places"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 13,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 27,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a page with two blocks and a list",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 12,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "rows": 40,
+          "slot": "lineup"
+        },
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 13,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 27,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "name": "the same page with the feed in another order",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 12,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "rows": 40,
+          "slot": "lineup"
+        },
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            },
+            {
+              "before": 13,
+              "promoId": "9b0a0000-0000-4000-8000-000000000004"
+            },
+            {
+              "before": 27,
+              "promoId": "9b0a0000-0000-4000-8000-000000000003"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000002"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000001"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000004",
+          "image": {
+            "alt": "Promo 4",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000004",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/4"
+          },
+          "placements": [
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        }
+      ],
+      "name": "a request added after the others changes none of theirs",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 12,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "rows": 40,
+          "slot": "lineup"
+        },
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000042"
+            },
+            {
+              "before": 3,
+              "promoId": "9b0a0000-0000-4000-8000-000000000040"
+            }
+          ]
+        ],
+        "nextChange": "2027-07-10T00:00:00Z"
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000040",
+          "image": {
+            "alt": "Promo 64",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000040",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/64"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000041",
+          "image": {
+            "alt": "Promo 65",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000041",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/65"
+          },
+          "placements": [
+            {
+              "slot": "search"
+            },
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000042",
+          "image": {
+            "alt": "Promo 66",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000042",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/66"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 2
+            }
+          ],
+          "endsAt": "2027-07-10T00:00:00Z"
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000043",
+          "image": {
+            "alt": "Promo 67",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000043",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/67"
+          },
+          "placements": [
+            {
+              "slot": "lineup"
+            }
+          ]
+        }
+      ],
+      "name": "search results: one group per kind, a promo above a group's heading",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 11,
+      "slots": [
+        {
+          "slot": "search",
+          "groups": [8, 8, 2, 8, 3, 5]
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000042"
+            }
+          ]
+        ],
+        "nextChange": "2027-07-10T00:00:00Z"
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000040",
+          "image": {
+            "alt": "Promo 64",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000040",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/64"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000041",
+          "image": {
+            "alt": "Promo 65",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000041",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/65"
+          },
+          "placements": [
+            {
+              "slot": "search"
+            },
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000042",
+          "image": {
+            "alt": "Promo 66",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000042",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/66"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 2
+            }
+          ],
+          "endsAt": "2027-07-10T00:00:00Z"
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000043",
+          "image": {
+            "alt": "Promo 67",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000043",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/67"
+          },
+          "placements": [
+            {
+              "slot": "lineup"
+            }
+          ]
+        }
+      ],
+      "name": "search's message before anything is typed or when nothing is found is one row, with the promo of the results' first group",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 11,
+      "slots": [
+        {
+          "slot": "search",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000041"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000042"
+            },
+            {
+              "before": 4,
+              "promoId": "9b0a0000-0000-4000-8000-000000000040"
+            },
+            {
+              "before": 6,
+              "promoId": "9b0a0000-0000-4000-8000-000000000041"
+            }
+          ]
+        ],
+        "nextChange": "2027-07-10T00:00:00Z"
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000040",
+          "image": {
+            "alt": "Promo 64",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000040",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/64"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000041",
+          "image": {
+            "alt": "Promo 65",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000041",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/65"
+          },
+          "placements": [
+            {
+              "slot": "search"
+            },
+            {
+              "slot": "lineup",
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000042",
+          "image": {
+            "alt": "Promo 66",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000042",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/66"
+          },
+          "placements": [
+            {
+              "slot": "search",
+              "weight": 2
+            }
+          ],
+          "endsAt": "2027-07-10T00:00:00Z"
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000043",
+          "image": {
+            "alt": "Promo 67",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000043",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/67"
+          },
+          "placements": [
+            {
+              "slot": "lineup"
+            }
+          ]
+        }
+      ],
+      "name": "search results of another seed",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 12,
+      "slots": [
+        {
+          "slot": "search",
+          "groups": [8, 8, 8, 8, 8, 8, 8]
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000045"
+            },
+            {
+              "before": 2,
+              "promoId": "9b0a0000-0000-4000-8000-000000000044"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000044",
+          "image": {
+            "alt": "Promo 68",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000044",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/68"
+          },
+          "placements": [
+            {
+              "slot": "favorites",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000045",
+          "image": {
+            "alt": "Promo 69",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000045",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/69"
+          },
+          "placements": [
+            {
+              "slot": "favorites"
+            },
+            {
+              "slot": "schedule"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000046",
+          "image": {
+            "alt": "Promo 70",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000046",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/70"
+          },
+          "placements": [
+            {
+              "slot": "schedule",
+              "weight": 9
+            }
+          ]
+        }
+      ],
+      "name": "favorites: the saved sessions by day, then participants, then places",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "slot": "favorites",
+          "groups": [6, 7, 5, 3, 4]
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000045"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000044",
+          "image": {
+            "alt": "Promo 68",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000044",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/68"
+          },
+          "placements": [
+            {
+              "slot": "favorites",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000045",
+          "image": {
+            "alt": "Promo 69",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000045",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/69"
+          },
+          "placements": [
+            {
+              "slot": "favorites"
+            },
+            {
+              "slot": "schedule"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000046",
+          "image": {
+            "alt": "Promo 70",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000046",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/70"
+          },
+          "placements": [
+            {
+              "slot": "schedule",
+              "weight": 9
+            }
+          ]
+        }
+      ],
+      "name": "favorites with nothing saved: the message is one row",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 3,
+      "slots": [
+        {
+          "slot": "favorites",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000047"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000047",
+          "image": {
+            "alt": "Promo 71",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000047",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/71"
+          },
+          "placements": [
+            {
+              "slot": "more",
+              "weight": 4
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000048",
+          "image": {
+            "alt": "Promo 72",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000048",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/72"
+          },
+          "placements": [
+            {
+              "slot": "more"
+            },
+            {
+              "slot": "block"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000049",
+          "image": {
+            "alt": "Promo 73",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000049",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/73"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 7
+            }
+          ],
+          "startsAt": "2027-07-09T18:00:00Z"
+        }
+      ],
+      "name": "the More screen shows one promo",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 5,
+      "slots": [
+        {
+          "slot": "more"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000048"
+            }
+          ]
+        ]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000047",
+          "image": {
+            "alt": "Promo 71",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000047",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/71"
+          },
+          "placements": [
+            {
+              "slot": "more",
+              "weight": 4
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000048",
+          "image": {
+            "alt": "Promo 72",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000048",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/72"
+          },
+          "placements": [
+            {
+              "slot": "more"
+            },
+            {
+              "slot": "block"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000049",
+          "image": {
+            "alt": "Promo 73",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000049",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/73"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 7
+            }
+          ],
+          "startsAt": "2027-07-09T18:00:00Z"
+        }
+      ],
+      "name": "the More screen of another seed",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 9,
+      "slots": [
+        {
+          "slot": "more"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [[]]
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000044",
+          "image": {
+            "alt": "Promo 68",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000044",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/68"
+          },
+          "placements": [
+            {
+              "slot": "favorites",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000045",
+          "image": {
+            "alt": "Promo 69",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000045",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/69"
+          },
+          "placements": [
+            {
+              "slot": "favorites"
+            },
+            {
+              "slot": "schedule"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000046",
+          "image": {
+            "alt": "Promo 70",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000046",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/70"
+          },
+          "placements": [
+            {
+              "slot": "schedule",
+              "weight": 9
+            }
+          ]
+        }
+      ],
+      "name": "the More screen without a candidate shows nothing",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 5,
+      "slots": [
+        {
+          "slot": "more"
+        }
+      ]
+    },
+    {
+      "expected": {
+        "slots": [
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000048"
+            }
+          ],
+          [
+            {
+              "before": 0,
+              "promoId": "9b0a0000-0000-4000-8000-000000000047"
+            }
+          ]
+        ],
+        "nextChange": "2027-07-09T18:00:00Z"
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000047",
+          "image": {
+            "alt": "Promo 71",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000047",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/71"
+          },
+          "placements": [
+            {
+              "slot": "more",
+              "weight": 4
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000048",
+          "image": {
+            "alt": "Promo 72",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000048",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/72"
+          },
+          "placements": [
+            {
+              "slot": "more"
+            },
+            {
+              "slot": "block"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000049",
+          "image": {
+            "alt": "Promo 73",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000049",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/73"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 7
+            }
+          ],
+          "startsAt": "2027-07-09T18:00:00Z"
+        }
+      ],
+      "name": "a block and the More screen draw from their own slots",
+      "now": "2027-07-09T12:00:00Z",
+      "seed": 5,
+      "slots": [
+        {
+          "slot": "block"
+        },
+        {
+          "slot": "more"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "expectedError": "invalid input",
+      "name": "an unknown slot",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "footer"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "a list without rows or groups",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "a list with both rows and groups",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "groups": [3],
+          "rows": 3,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "a detail without targetId",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "place"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "promoIds on a list",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "promoIds": [],
+          "rows": 3,
+          "slot": "places"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "targetId on a block",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "block",
+          "targetId": "7c1e0000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "a negative row count",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "rows": -1,
+          "slot": "lineup"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid context",
+      "name": "now that is not an instant",
+      "now": "tomorrow",
+      "slots": [
+        {
+          "slot": "block"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "rows on the More screen",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "more",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "targetId on search",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "search",
+          "rows": 3,
+          "targetId": "x"
+        }
+      ]
+    },
+    {
+      "expectedError": "invalid input",
+      "name": "favorites without rows or groups",
+      "now": "2027-07-09T12:00:00Z",
+      "slots": [
+        {
+          "slot": "favorites"
+        }
+      ]
+    }
+  ],
+  "frequencies": [
+    {
+      "expected": {
+        "9b0a0000-0000-4000-8000-000000000001": 281,
+        "9b0a0000-0000-4000-8000-000000000002": 920,
+        "9b0a0000-0000-4000-8000-000000000003": 1799
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000001",
+          "image": {
+            "alt": "Promo 1",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000001",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/1"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000002",
+          "image": {
+            "alt": "Promo 2",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000002",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/2"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000003",
+          "image": {
+            "alt": "Promo 3",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000003",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/3"
+          },
+          "placements": [
+            {
+              "slot": "block",
+              "weight": 6
+            },
+            {
+              "slot": "lineup",
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "name": "weights 1, 3 and 6 in the block slot",
+      "now": "2027-07-09T12:00:00Z",
+      "seeds": 3000,
+      "slot": {
+        "slot": "block"
+      }
+    },
+    {
+      "expected": {
+        "9b0a0000-0000-4000-8000-000000000010": 717,
+        "9b0a0000-0000-4000-8000-000000000011": 1523,
+        "9b0a0000-0000-4000-8000-000000000012": 760
+      },
+      "items": [
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000010",
+          "image": {
+            "alt": "Promo 16",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000010",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/16"
+          },
+          "placements": [
+            {
+              "slot": "session"
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000011",
+          "image": {
+            "alt": "Promo 17",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000011",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/17"
+          },
+          "placements": [
+            {
+              "slot": "session",
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "id": "9b0a0000-0000-4000-8000-000000000012",
+          "image": {
+            "alt": "Promo 18",
+            "height": 360,
+            "id": "3f2d0000-0000-4000-8000-000000000012",
+            "width": 1200
+          },
+          "link": {
+            "kind": "url",
+            "url": "https://example.com/18"
+          },
+          "placements": [
+            {
+              "slot": "session",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "name": "an absent weight counts as 1",
+      "now": "2027-07-09T12:00:00Z",
+      "seeds": 3000,
+      "slot": {
+        "slot": "session",
+        "targetId": "7c1e0000-0000-4000-8000-000000000005"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "proto": 1,
+  "collection": "categories",
+  "cursor": "9300000000000000000384",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "name": "Música",
+      "color": "#b3401b",
+      "position": 0,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.770638Z"
+    },
+    {
+      "id": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "name": "Foro",
+      "color": "#1f4e79",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.772529Z"
+    },
+    {
+      "id": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "name": "Talleres",
+      "color": "#7a1f3d",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.773929Z"
+    },
+    {
+      "id": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "name": "Peques",
+      "color": "#e2a012",
+      "position": 3,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.775247Z"
+    },
+    {
+      "id": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "name": "Bienestar",
+      "color": "#0f6b5c",
+      "position": 4,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.776513Z"
+    },
+    {
+      "id": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "name": "Cine y exposiciones",
+      "color": "#5b2a86",
+      "position": 5,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.77784Z"
+    }
+  ],
+  "tombstones": []
+}

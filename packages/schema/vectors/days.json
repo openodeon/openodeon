@@ -1,0 +1,302 @@
+{
+  "description": "Festival day vectors. For an event in timeZone whose days start at dayStartsAt (local HH:MM), day D starts at the first instant the clock shows D at dayStartsAt or later: a boundary inside a skipped hour falls when the clocks jump, one inside a repeated hour on its first pass. An instant belongs to the day that started last. festivalDay(at) must equal expectedDay, the start of that day expectedStart and the start of the day after it expectedNext. at is an RFC 3339 instant; the expected instants compare as instants.",
+  "cases": [
+    {
+      "name": "afternoon",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-09T14:00:00Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-09T04:00:00Z",
+      "expectedNext": "2027-07-10T04:00:00Z"
+    },
+    {
+      "name": "after midnight belongs to the evening before",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-09T23:30:00Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-09T04:00:00Z",
+      "expectedNext": "2027-07-10T04:00:00Z"
+    },
+    {
+      "name": "a second before the boundary",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-10T03:59:59Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-09T04:00:00Z",
+      "expectedNext": "2027-07-10T04:00:00Z"
+    },
+    {
+      "name": "at the boundary",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-10T04:00:00Z",
+      "expectedDay": "2027-07-10",
+      "expectedStart": "2027-07-10T04:00:00Z",
+      "expectedNext": "2027-07-11T04:00:00Z"
+    },
+    {
+      "name": "midnight boundary, a second before",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "00:00",
+      "at": "2027-07-09T21:59:59Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-08T22:00:00Z",
+      "expectedNext": "2027-07-09T22:00:00Z"
+    },
+    {
+      "name": "midnight boundary, at it",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "00:00",
+      "at": "2027-07-09T22:00:00Z",
+      "expectedDay": "2027-07-10",
+      "expectedStart": "2027-07-09T22:00:00Z",
+      "expectedNext": "2027-07-10T22:00:00Z"
+    },
+    {
+      "name": "Paris spring forward: 06:30 summer time is the new day",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-03-28T04:30:00Z",
+      "expectedDay": "2027-03-28",
+      "expectedStart": "2027-03-28T04:00:00Z",
+      "expectedNext": "2027-03-29T04:00:00Z"
+    },
+    {
+      "name": "Paris spring forward: 05:59 summer time is the day before, 23 hours long",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-03-28T03:59:00Z",
+      "expectedDay": "2027-03-27",
+      "expectedStart": "2027-03-27T05:00:00Z",
+      "expectedNext": "2027-03-28T04:00:00Z"
+    },
+    {
+      "name": "Paris fall back: 05:30 winter time is the day before, 25 hours long",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-10-31T04:30:00Z",
+      "expectedDay": "2027-10-30",
+      "expectedStart": "2027-10-30T04:00:00Z",
+      "expectedNext": "2027-10-31T05:00:00Z"
+    },
+    {
+      "name": "Paris fall back: 06:00 winter time is the new day",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "at": "2027-10-31T05:00:00Z",
+      "expectedDay": "2027-10-31",
+      "expectedStart": "2027-10-31T05:00:00Z",
+      "expectedNext": "2027-11-01T05:00:00Z"
+    },
+    {
+      "name": "Paris boundary in the skipped hour: 01:59:59 is the day before",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-03-28T00:59:59Z",
+      "expectedDay": "2027-03-27",
+      "expectedStart": "2027-03-27T01:30:00Z",
+      "expectedNext": "2027-03-28T01:00:00Z"
+    },
+    {
+      "name": "Paris boundary in the skipped hour: the day starts when the clocks jump",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-03-28T01:00:00Z",
+      "expectedDay": "2027-03-28",
+      "expectedStart": "2027-03-28T01:00:00Z",
+      "expectedNext": "2027-03-29T00:30:00Z"
+    },
+    {
+      "name": "Paris boundary in the repeated hour: before its first pass",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-10-31T00:29:59Z",
+      "expectedDay": "2027-10-30",
+      "expectedStart": "2027-10-30T00:30:00Z",
+      "expectedNext": "2027-10-31T00:30:00Z"
+    },
+    {
+      "name": "Paris boundary in the repeated hour: at its first pass",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-10-31T00:30:00Z",
+      "expectedDay": "2027-10-31",
+      "expectedStart": "2027-10-31T00:30:00Z",
+      "expectedNext": "2027-11-01T01:30:00Z"
+    },
+    {
+      "name": "Paris boundary in the repeated hour: 02:15 on the second pass stays in the new day",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-10-31T01:15:00Z",
+      "expectedDay": "2027-10-31",
+      "expectedStart": "2027-10-31T00:30:00Z",
+      "expectedNext": "2027-11-01T01:30:00Z"
+    },
+    {
+      "name": "Paris boundary in the repeated hour: 02:45 on the second pass",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "02:30",
+      "at": "2027-10-31T01:45:00Z",
+      "expectedDay": "2027-10-31",
+      "expectedStart": "2027-10-31T00:30:00Z",
+      "expectedNext": "2027-11-01T01:30:00Z"
+    },
+    {
+      "name": "New York spring forward: 06:30 daylight time is the new day",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "06:00",
+      "at": "2027-03-14T10:30:00Z",
+      "expectedDay": "2027-03-14",
+      "expectedStart": "2027-03-14T10:00:00Z",
+      "expectedNext": "2027-03-15T10:00:00Z"
+    },
+    {
+      "name": "New York spring forward: 05:30 daylight time is the day before",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "06:00",
+      "at": "2027-03-14T09:30:00Z",
+      "expectedDay": "2027-03-13",
+      "expectedStart": "2027-03-13T11:00:00Z",
+      "expectedNext": "2027-03-14T10:00:00Z"
+    },
+    {
+      "name": "New York fall back: 05:30 standard time is the day before",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "06:00",
+      "at": "2027-11-07T10:30:00Z",
+      "expectedDay": "2027-11-06",
+      "expectedStart": "2027-11-06T10:00:00Z",
+      "expectedNext": "2027-11-07T11:00:00Z"
+    },
+    {
+      "name": "New York fall back: 06:00 standard time is the new day",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "06:00",
+      "at": "2027-11-07T11:00:00Z",
+      "expectedDay": "2027-11-07",
+      "expectedStart": "2027-11-07T11:00:00Z",
+      "expectedNext": "2027-11-08T11:00:00Z"
+    },
+    {
+      "name": "New York boundary in the skipped hour: 01:59 is the day before",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "02:30",
+      "at": "2027-03-14T06:59:00Z",
+      "expectedDay": "2027-03-13",
+      "expectedStart": "2027-03-13T07:30:00Z",
+      "expectedNext": "2027-03-14T07:00:00Z"
+    },
+    {
+      "name": "New York boundary in the repeated hour: 01:10 on the second pass stays in the new day",
+      "timeZone": "America/New_York",
+      "dayStartsAt": "01:30",
+      "at": "2027-11-07T06:10:00Z",
+      "expectedDay": "2027-11-07",
+      "expectedStart": "2027-11-07T05:30:00Z",
+      "expectedNext": "2027-11-08T06:30:00Z"
+    },
+    {
+      "name": "Sydney spring forward: 06:30 daylight time is the new day",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "06:00",
+      "at": "2027-10-02T19:30:00Z",
+      "expectedDay": "2027-10-03",
+      "expectedStart": "2027-10-02T19:00:00Z",
+      "expectedNext": "2027-10-03T19:00:00Z"
+    },
+    {
+      "name": "Sydney spring forward: 05:59 daylight time is the day before",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "06:00",
+      "at": "2027-10-02T18:59:00Z",
+      "expectedDay": "2027-10-02",
+      "expectedStart": "2027-10-01T20:00:00Z",
+      "expectedNext": "2027-10-02T19:00:00Z"
+    },
+    {
+      "name": "Sydney fall back: 05:30 standard time is the day before",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "06:00",
+      "at": "2027-04-03T19:30:00Z",
+      "expectedDay": "2027-04-03",
+      "expectedStart": "2027-04-02T19:00:00Z",
+      "expectedNext": "2027-04-03T20:00:00Z"
+    },
+    {
+      "name": "Sydney fall back: 06:00 standard time is the new day",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "06:00",
+      "at": "2027-04-03T20:00:00Z",
+      "expectedDay": "2027-04-04",
+      "expectedStart": "2027-04-03T20:00:00Z",
+      "expectedNext": "2027-04-04T20:00:00Z"
+    },
+    {
+      "name": "Sydney boundary in the skipped hour: the day starts when the clocks jump",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "02:30",
+      "at": "2027-10-02T16:00:00Z",
+      "expectedDay": "2027-10-03",
+      "expectedStart": "2027-10-02T16:00:00Z",
+      "expectedNext": "2027-10-03T15:30:00Z"
+    },
+    {
+      "name": "Sydney boundary in the repeated hour: 02:15 on the second pass stays in the new day",
+      "timeZone": "Australia/Sydney",
+      "dayStartsAt": "02:30",
+      "at": "2027-04-03T16:15:00Z",
+      "expectedDay": "2027-04-04",
+      "expectedStart": "2027-04-03T15:30:00Z",
+      "expectedNext": "2027-04-04T16:30:00Z"
+    },
+    {
+      "name": "half-hour offset: a minute before the boundary",
+      "timeZone": "Asia/Kolkata",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-10T00:29:00Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-09T00:30:00Z",
+      "expectedNext": "2027-07-10T00:30:00Z"
+    },
+    {
+      "name": "half-hour offset: at the boundary",
+      "timeZone": "Asia/Kolkata",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-10T00:30:00Z",
+      "expectedDay": "2027-07-10",
+      "expectedStart": "2027-07-10T00:30:00Z",
+      "expectedNext": "2027-07-11T00:30:00Z"
+    },
+    {
+      "name": "half-hour offset: local midnight",
+      "timeZone": "Asia/Kolkata",
+      "dayStartsAt": "00:00",
+      "at": "2027-07-09T18:30:00Z",
+      "expectedDay": "2027-07-10",
+      "expectedStart": "2027-07-09T18:30:00Z",
+      "expectedNext": "2027-07-10T18:30:00Z"
+    },
+    {
+      "name": "UTC: a millisecond before the boundary",
+      "timeZone": "UTC",
+      "dayStartsAt": "06:00",
+      "at": "2027-07-10T05:59:59.999Z",
+      "expectedDay": "2027-07-09",
+      "expectedStart": "2027-07-09T06:00:00Z",
+      "expectedNext": "2027-07-10T06:00:00Z"
+    },
+    {
+      "name": "UTC: the last second of the year",
+      "timeZone": "UTC",
+      "dayStartsAt": "00:00",
+      "at": "2027-12-31T23:59:59Z",
+      "expectedDay": "2027-12-31",
+      "expectedStart": "2027-12-31T00:00:00Z",
+      "expectedNext": "2028-01-01T00:00:00Z"
+    }
+  ]
+}

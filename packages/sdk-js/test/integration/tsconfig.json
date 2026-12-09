@@ -1,0 +1,12 @@
+{
+  "extends": "../../../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  // The global setups declare what tests `inject` (pgUrl, s3).
+  "include": [
+    ".",
+    "../../../db/test/global-setup.ts",
+    "../../../../apps/server/test/global-setup.ts"
+  ]
+}

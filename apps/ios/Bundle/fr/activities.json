@@ -1,0 +1,97 @@
+{
+  "proto": 1,
+  "collection": "activities",
+  "cursor": "19860000000000000012549",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "ac710000-0000-4000-8000-000000000001",
+      "activityTypeId": "ac770000-0000-4000-8000-000000000001",
+      "title": "Les coulisses du festival",
+      "description": "Comment on monte un festival en dix jours.",
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000004",
+          "role": "speaker"
+        }
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "2026-11-27T14:11:25.565033Z"
+    },
+    {
+      "id": "ac710000-0000-4000-8000-000000000002",
+      "activityTypeId": "ac770000-0000-4000-8000-000000000001",
+      "title": "Sound engineering 101",
+      "slug": "sonorisation-101",
+      "description": "Une introduction à la sonorisation en direct.",
+      "data": {
+        "level": "beginner",
+        "topics": [
+          "live",
+          "mixing"
+        ]
+      },
+      "durationMinutes": 60,
+      "links": [
+        {
+          "kind": "video",
+          "url": "https://video.example/sound-101"
+        }
+      ],
+      "schemaVersion": 1,
+      "position": 2,
+      "updatedAt": "2026-11-27T14:11:25.566327Z"
+    },
+    {
+      "id": "ac710000-0000-4000-8000-000000000003",
+      "activityTypeId": "ac770000-0000-4000-8000-000000000002",
+      "title": "Chœur de minuit",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "data": {
+        "country": "France",
+        "credits": [
+          {
+            "names": [
+              "Inès Laurent"
+            ],
+            "role": "Direction"
+          }
+        ]
+      },
+      "durationMinutes": 60,
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "2026-11-27T14:11:25.567025Z"
+    },
+    {
+      "id": "ac710000-0000-4000-8000-000000000004",
+      "activityTypeId": "ac770000-0000-4000-8000-000000000002",
+      "title": "Opéra d'été",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "durationMinutes": 150,
+      "minimumAge": 8,
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000003",
+          "role": "lead"
+        }
+      ],
+      "schemaVersion": 1,
+      "position": 4,
+      "updatedAt": "2026-11-27T14:11:25.567731Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "ac710000-0000-4000-8000-000000000005",
+      "deletedAt": "2026-11-27T14:11:25.568445Z"
+    }
+  ]
+}

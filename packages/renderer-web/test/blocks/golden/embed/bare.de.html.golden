@@ -1,0 +1,6 @@
+<section data-block-id="fx-embed-bare" class="band embed">
+<div class="wrap">
+<iframe class="embed-frame" src="https://maps.example/embed?site=demo" title="Eingebetteter Inhalt" style="block-size:480px" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</section>

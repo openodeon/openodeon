@@ -1,0 +1,24 @@
+{
+  "name": "@openodeon/document",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The documents of a website and an app as plain values: block operations, translatable leaves and references, version bodies, the diff of a publish, and compiling them to a layout snapshot. Pure TypeScript, so it runs in the server, the browser and tests.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@openodeon/schema": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

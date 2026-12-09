@@ -1,0 +1,19 @@
+{
+  "proto": 1,
+  "collection": "sessions",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": [
+    {
+      "id": "5e550000-0000-4000-8000-000000000001",
+      "deletedAt": "<time>"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000002",
+      "deletedAt": "<time>"
+    }
+  ]
+}

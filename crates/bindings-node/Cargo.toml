@@ -1,0 +1,26 @@
+[package]
+name = "openodeon-bindings-node"
+version = "0.0.0"
+description = "Node.js binding (napi-rs) of the openodeon core, published as @openodeon/core-node."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+# The library links against symbols the Node process provides; it has no Rust tests.
+test = false
+doctest = false
+
+[dependencies]
+openodeon-core.workspace = true
+openodeon-sync.workspace = true
+napi.workspace = true
+napi-derive.workspace = true
+# Exact float parsing, so the map functions write numbers as JavaScript does (`map::js`).
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+
+[build-dependencies]
+napi-build.workspace = true

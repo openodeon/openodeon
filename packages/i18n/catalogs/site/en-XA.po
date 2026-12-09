@@ -1,0 +1,1262 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en-XA\n"
+
+msgid "site.activity.length"
+msgstr "[Ļéñĝţĥ one]"
+
+msgid "site.activity.minutes"
+msgstr "[{minutes} ɱîñ one]"
+
+msgid "site.appLink.app"
+msgstr "[Ţĥé éṽéñţ''š åþþ one two]"
+
+msgid "site.appLink.appStore"
+msgstr "[Ĝéţ îţ öñ ţĥé Åþþ Šţöŕé one two three]"
+
+msgid "site.appLink.googlePlay"
+msgstr "[Ĝéţ îţ öñ Ĝööĝļé Þļåý one two three]"
+
+msgid "site.appLink.missing"
+msgstr "[Ţĥé åþþ îš ñöţ öñ ţĥîš þĥöñé. one two three]"
+
+msgid "site.appLink.notListed"
+msgstr "[Ţĥé åþþ îš ñöţ îñ ţĥîš þĥöñé''š šţöŕé ýéţ. one two three four]"
+
+msgid "site.appLink.open"
+msgstr "[Öþéñ îñ ţĥé åþþ one two]"
+
+msgid "site.appLink.qr"
+msgstr "[ǪŔ çöðé öƒ ţĥîš ļîñķ one two three]"
+
+msgid "site.appLink.safari"
+msgstr "[Öþéñ îñ Šåƒåŕî one two]"
+
+msgid "site.appLink.scan"
+msgstr "[Šçåñ ţĥîš çöðé ŵîţĥ ýöûŕ þĥöñé''š çåɱéŕå ţö öþéñ ţĥé åþþ. one two three four five]"
+
+msgid "site.appLink.website"
+msgstr "[Çöñţîñûé öñ ţĥé ŵéƀšîţé one two three]"
+
+msgid "site.appLink.webview"
+msgstr "[Ñöţĥîñĝ ĥåþþéñš? Öþéñ ţĥîš åþþ''š ɱéñû åñð çĥööšé ţö öþéñ ţĥé þåĝé îñ ýöûŕ ƀŕöŵšéŕ. one two three four five six seven]"
+
+msgid "site.attribution"
+msgstr "[Ɓûîļţ ŵîţĥ öþéñöðéöñ one two three]"
+
+msgid "site.block.activities.nextAt"
+msgstr "[Ñéẋţ: {day}, {time} one two]"
+
+msgid "site.block.activities.nextOn"
+msgstr "[Ñéẋţ: {day} one]"
+
+msgid "site.block.activities.search"
+msgstr "[Šéåŕçĥ one]"
+
+msgid "site.block.activities.seeAll"
+msgstr "[Šéé åļļ one]"
+
+msgid "site.block.collection.credit"
+msgstr "[{role}: {names} one]"
+
+msgid "site.block.collection.no"
+msgstr "[Ñö one]"
+
+msgid "site.block.collection.yes"
+msgstr "[Ýéš one]"
+
+msgid "site.block.countdown.days"
+msgstr "[{count, plural, one {ðåý} other {ðåýš}} one]"
+
+msgid "site.block.countdown.hours"
+msgstr "[{count, plural, one {ĥöûŕ} other {ĥöûŕš}} one]"
+
+msgid "site.block.countdown.minutes"
+msgstr "[{count, plural, one {ɱîñûţé} other {ɱîñûţéš}} one]"
+
+msgid "site.block.embed.title"
+msgstr "[Éɱƀéððéð çöñţéñţ one two]"
+
+msgid "site.block.faq.other"
+msgstr "[Öţĥéŕ one]"
+
+msgid "site.block.form.back"
+msgstr "[Ɓåçķ one]"
+
+msgid "site.block.form.choose"
+msgstr "[Çĥööšé… one]"
+
+msgid "site.block.form.continue"
+msgstr "[Çöñţîñûé one two]"
+
+msgid "site.block.form.error.closed"
+msgstr "[Ţĥîš ƒöŕɱ îš çļöšéð. one two three]"
+
+msgid "site.block.form.error.fields"
+msgstr "[Þļéåšé çöŕŕéçţ ţĥé ƒöļļöŵîñĝ: one two three]"
+
+msgid "site.block.form.error.generic"
+msgstr "[Ţĥé ƒöŕɱ çöûļð ñöţ ƀé šéñţ. Þļéåšé çĥéçķ ýöûŕ åñšŵéŕš åñð ţŕý åĝåîñ. one two three four five six seven]"
+
+msgid "site.block.form.error.rate"
+msgstr "[Ţöö ɱåñý šûƀɱîššîöñš. Þļéåšé ŵåîţ å ƒéŵ ɱîñûţéš åñð ţŕý åĝåîñ. one two three four five six]"
+
+msgid "site.block.form.error.server"
+msgstr "[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ öñ öûŕ šîðé. Þļéåšé ţŕý åĝåîñ ļåţéŕ. one two three four five]"
+
+msgid "site.block.form.error.verify"
+msgstr "[Ŵé çöûļð ñöţ ṽéŕîƒý ýöûŕ šûƀɱîššîöñ. Þļéåšé šéñð ţĥé ƒöŕɱ åĝåîñ. one two three four five six]"
+
+msgid "site.block.form.field.consent"
+msgstr "[Ýöûŕ åĝŕééɱéñţ îš ñééðéð ţö šéñð ţĥîš ƒöŕɱ. one two three four]"
+
+msgid "site.block.form.field.date"
+msgstr "[Éñţéŕ å ṽåļîð ðåţé. one two three]"
+
+msgid "site.block.form.field.duplicate"
+msgstr "[Ţĥîš éɱåîļ åððŕéšš ĥåš åļŕéåðý ƀééñ ûšéð ƒöŕ ţĥîš ƒöŕɱ. one two three four five]"
+
+msgid "site.block.form.field.email"
+msgstr "[Éñţéŕ å ṽåļîð éɱåîļ åððŕéšš. one two three]"
+
+msgid "site.block.form.field.number"
+msgstr "[Éñţéŕ å ñûɱƀéŕ. one two]"
+
+msgid "site.block.form.field.option"
+msgstr "[Çĥööšé öñé öƒ ţĥé öþţîöñš. one two three]"
+
+msgid "site.block.form.field.phone"
+msgstr "[Éñţéŕ å ṽåļîð þĥöñé ñûɱƀéŕ. one two three]"
+
+msgid "site.block.form.field.range"
+msgstr "[Ţĥîš ñûɱƀéŕ îš öûţšîðé ţĥé åļļöŵéð ŕåñĝé. one two three four]"
+
+msgid "site.block.form.field.rangeBetween"
+msgstr "[Éñţéŕ å ñûɱƀéŕ ƀéţŵééñ {min} åñð {max}. one two three]"
+
+msgid "site.block.form.field.rangeMax"
+msgstr "[Éñţéŕ å ñûɱƀéŕ öƒ {max} öŕ ļéšš. one two three]"
+
+msgid "site.block.form.field.rangeMin"
+msgstr "[Éñţéŕ å ñûɱƀéŕ öƒ {min} öŕ ɱöŕé. one two three]"
+
+msgid "site.block.form.field.required"
+msgstr "[Ţĥîš ƒîéļð îš ŕéǫûîŕéð. one two three]"
+
+msgid "site.block.form.field.tooLong"
+msgstr "[Ţĥîš ţéẋţ îš ţöö ļöñĝ. one two three]"
+
+msgid "site.block.form.forwarding"
+msgstr "[Ýöû åŕé ƀéîñĝ ţåķéñ ţö ţĥé ñéẋţ þåĝé. one two three four]"
+
+msgid "site.block.form.noscript"
+msgstr "[Šéñðîñĝ ţĥîš ƒöŕɱ ñééðš ĴåṽåŠçŕîþţ. one two three four]"
+
+msgid "site.block.form.required"
+msgstr "[ŕéǫûîŕéð one two]"
+
+msgid "site.block.form.requiredNote"
+msgstr "[Ƒîéļðš ɱåŕķéð * åŕé ŕéǫûîŕéð. one two three]"
+
+msgid "site.block.form.send"
+msgstr "[Šéñð one]"
+
+msgid "site.block.form.sending"
+msgstr "[Šéñðîñĝ… one two]"
+
+msgid "site.block.form.step"
+msgstr "[Šţéþ {step} öƒ {total} one two]"
+
+msgid "site.block.form.success"
+msgstr "[Ţĥåñķ ýöû. Ýöûŕ ɱéššåĝé ĥåš ƀééñ šéñţ. one two three four]"
+
+msgid "site.block.hero.pause"
+msgstr "[Þåûšé ţĥé ṽîðéö one two]"
+
+msgid "site.block.hero.play"
+msgstr "[Þļåý ţĥé ṽîðéö one two]"
+
+msgid "site.block.image.close"
+msgstr "[Çļöšé one]"
+
+msgid "site.block.image.label"
+msgstr "[Îɱåĝéš one]"
+
+msgid "site.block.image.next"
+msgstr "[Ñéẋţ îɱåĝé one two]"
+
+msgid "site.block.image.open"
+msgstr "[Ṽîéŵ ƒûļļ šçŕééñ one two]"
+
+msgid "site.block.image.position"
+msgstr "[{index} öƒ {count} one]"
+
+msgid "site.block.image.previous"
+msgstr "[Þŕéṽîöûš îɱåĝé one two]"
+
+msgid "site.block.lineup.other"
+msgstr "[Öţĥéŕ one]"
+
+msgid "site.block.lineup.search"
+msgstr "[Šéåŕçĥ ţĥé ļîñéûþ one two]"
+
+msgid "site.block.map.list"
+msgstr "[Éṽéŕýţĥîñĝ öñ ţĥé ɱåþ one two three]"
+
+msgid "site.block.news.pages"
+msgstr "[Ñéŵš þåĝéš one two]"
+
+msgid "site.block.places.kind.pitch"
+msgstr "[Þîţçĥéš one]"
+
+msgid "site.block.places.kind.poi"
+msgstr "[Þöîñţš öƒ îñţéŕéšţ one two three]"
+
+msgid "site.block.places.kind.room"
+msgstr "[Ŕööɱš one]"
+
+msgid "site.block.places.kind.stage"
+msgstr "[Šţåĝéš one]"
+
+msgid "site.block.places.kind.venue"
+msgstr "[Ṽéñûéš one]"
+
+msgid "site.block.schedule.allSeasons"
+msgstr "[Åļļ šéåšöñš one two]"
+
+msgid "site.block.schedule.dayCount"
+msgstr "[{date}: {count, plural, =0 {ñöţĥîñĝ öñ} one {# šéššîöñ} other {# šéššîöñš}} one two]"
+
+msgid "site.block.schedule.days"
+msgstr "[Ðåýš one]"
+
+msgid "site.block.schedule.doors"
+msgstr "[Ðööŕš {time} one]"
+
+msgid "site.block.schedule.months"
+msgstr "[Ṁöñţĥš one]"
+
+msgid "site.block.schedule.more"
+msgstr "[+{count} ɱöŕé one]"
+
+msgid "site.block.schedule.nextDay"
+msgstr "[Ñéẋţ ðåý: {date} one two]"
+
+msgid "site.block.schedule.nextMonth"
+msgstr "[Ñéẋţ ɱöñţĥ: {month} one two]"
+
+msgid "site.block.schedule.nothingOn"
+msgstr "[Ñöţĥîñĝ öñ ţĥîš ðåý. one two three]"
+
+msgid "site.block.schedule.pages"
+msgstr "[Þŕöĝŕåɱɱé þåĝéš one two]"
+
+msgid "site.block.schedule.pickDay"
+msgstr "[Þîçķ å ðåý one two]"
+
+msgid "site.block.schedule.previousDay"
+msgstr "[Þŕéṽîöûš ðåý: {date} one two]"
+
+msgid "site.block.schedule.previousMonth"
+msgstr "[Þŕéṽîöûš ɱöñţĥ: {month} one two]"
+
+msgid "site.block.schedule.seasons"
+msgstr "[Šéåšöñš one]"
+
+msgid "site.block.schedule.timeTba"
+msgstr "[Ţîɱé ţö ƀé åññöûñçéð one two three]"
+
+msgid "site.block.schedule.today"
+msgstr "[Ţöðåý one]"
+
+msgid "site.block.sponsors.other"
+msgstr "[Öţĥéŕ þåŕţñéŕš one two]"
+
+msgid "site.block.tickets.buy"
+msgstr "[Ɓûý ţîçķéţš one two]"
+
+msgid "site.block.tickets.clear"
+msgstr "[Çļéåŕ one]"
+
+msgid "site.block.tickets.clearLabel"
+msgstr "[Çļéåŕ ţĥé ǫûåñţîţîéš one two three]"
+
+msgid "site.block.tickets.cleared"
+msgstr "[Ǫûåñţîţîéš çļéåŕéð. one two three]"
+
+msgid "site.block.tickets.comingSoon"
+msgstr "[Çöɱîñĝ šööñ one two]"
+
+msgid "site.block.tickets.continue"
+msgstr "[Çöñţîñûé ţö çĥéçķöûţ one two three]"
+
+msgid "site.block.tickets.days"
+msgstr "[Ṽåļîð öñ {days} one two]"
+
+msgid "site.block.tickets.free"
+msgstr "[Ƒŕéé one]"
+
+msgid "site.block.tickets.less"
+msgstr "[Öñé ƒéŵéŕ: {name} one two]"
+
+msgid "site.block.tickets.more"
+msgstr "[Öñé ɱöŕé: {name} one two]"
+
+msgid "site.block.tickets.onSale"
+msgstr "[Öñ šåļé one]"
+
+msgid "site.block.tickets.quantity"
+msgstr "[Ǫûåñţîţý one two]"
+
+msgid "site.block.tickets.saleFrom"
+msgstr "[Öñ šåļé ƒŕöɱ {date} one two]"
+
+msgid "site.block.tickets.shopOpen"
+msgstr "[Öþéñ ţĥé ţîçķéţ šĥöþ îñ å ñéŵ ţåƀ one two three four]"
+
+msgid "site.block.tickets.shopTitle"
+msgstr "[Ţîçķéţ šĥöþ ({provider}) one two]"
+
+msgid "site.block.tickets.soldOut"
+msgstr "[Šöļð öûţ one two]"
+
+msgid "site.block.tickets.total"
+msgstr "[Ţöţåļ {amount} one]"
+
+msgid "site.block.video.watch"
+msgstr "[Ŵåţçĥ ţĥé ṽîðéö one two]"
+
+msgid "site.consent.accept"
+msgstr "[Åççéþţ one]"
+
+msgid "site.consent.analytics"
+msgstr "[Åûðîéñçé ɱéåšûŕéɱéñţ one two three]"
+
+msgid "site.consent.analytics.hint"
+msgstr "[Çöûñţš ṽîšîţš åñð šĥöŵš ĥöŵ ţĥé šîţé îš ûšéð. one two three four]"
+
+msgid "site.consent.choose"
+msgstr "[Çĥööšé one]"
+
+msgid "site.consent.marketing"
+msgstr "[Åðṽéŕţîšîñĝ one two]"
+
+msgid "site.consent.marketing.hint"
+msgstr "[Ļéţš åðṽéŕţîšîñĝ þļåţƒöŕɱš ɱéåšûŕé çåɱþåîĝñš åñð ŕéçöĝñîžé ýöû éļšéŵĥéŕé. one two three four five six seven]"
+
+msgid "site.consent.open"
+msgstr "[Þŕîṽåçý çĥöîçéš one two]"
+
+msgid "site.consent.refuse"
+msgstr "[Ŕéƒûšé one]"
+
+msgid "site.consent.save"
+msgstr "[Šåṽé ɱý çĥöîçé one two]"
+
+msgid "site.consent.text.analytics"
+msgstr "[Ŵîţĥ ýöûŕ åĝŕééɱéñţ, ŵé ɱéåšûŕé ĥöŵ ţĥîš šîţé îš ûšéð, ŵîţĥ çööķîéš. one two three four five six seven]"
+
+msgid "site.consent.text.both"
+msgstr "[Ŵîţĥ ýöûŕ åĝŕééɱéñţ, ŵé ûšé çööķîéš ţö ɱéåšûŕé ĥöŵ ţĥîš šîţé îš ûšéð åñð ţö ɱéåšûŕé öûŕ åðṽéŕţîšîñĝ. one two three four five six seven eight nine]"
+
+msgid "site.consent.text.marketing"
+msgstr "[Ŵîţĥ ýöûŕ åĝŕééɱéñţ, ŵé ûšé çööķîéš ţö ɱéåšûŕé öûŕ åðṽéŕţîšîñĝ åñð šĥöŵ îţ ţö ţĥé ŕîĝĥţ þéöþļé. one two three four five six seven eight]"
+
+msgid "site.consent.title"
+msgstr "[Ýöûŕ þŕîṽåçý one two]"
+
+msgid "site.detail.activities"
+msgstr "[Åçţîṽîţîéš one two]"
+
+msgid "site.detail.floorPlan"
+msgstr "[Ƒļööŕ þļåñ one two]"
+
+msgid "site.detail.inside"
+msgstr "[Îñšîðé {name} one]"
+
+msgid "site.detail.links"
+msgstr "[Ļîñķš one]"
+
+msgid "site.detail.map"
+msgstr "[Öþéñ îñ ɱåþš one two]"
+
+msgid "site.detail.memberOf"
+msgstr "[Þåŕţ öƒ {name} one two]"
+
+msgid "site.detail.members"
+msgstr "[Ṁéɱƀéŕš one]"
+
+msgid "site.detail.schedule"
+msgstr "[Öñ ţĥé šçĥéðûļé one two]"
+
+msgid "site.error.notFound.body"
+msgstr "[Ţĥéŕé îš ñö þåĝé åţ ţĥîš åððŕéšš. one two three four]"
+
+msgid "site.error.notFound.home"
+msgstr "[Ɓåçķ ţö ţĥé ĥöɱé þåĝé one two three]"
+
+msgid "site.error.notFound.title"
+msgstr "[Þåĝé ñöţ ƒöûñð one two]"
+
+msgid "site.filter.clear"
+msgstr "[Çļéåŕ one]"
+
+msgid "site.filter.clearAll"
+msgstr "[Çļéåŕ åļļ one two]"
+
+msgid "site.filter.day"
+msgstr "[Ðåý one]"
+
+msgid "site.filter.empty"
+msgstr "[Ñöţĥîñĝ ɱåţçĥéš ţĥéšé ƒîļţéŕš. one two three]"
+
+msgid "site.filter.place"
+msgstr "[Þļåçé one]"
+
+msgid "site.filter.results"
+msgstr "[{count, plural, one {# ŕéšûļţ} other {# ŕéšûļţš}} one two]"
+
+msgid "site.filter.search"
+msgstr "[Šéåŕçĥ one]"
+
+msgid "site.filter.selected"
+msgstr "[{count, plural, one {# šéļéçţéð} other {# šéļéçţéð}} one two]"
+
+msgid "site.filter.show"
+msgstr "[{count, plural, one {Šĥöŵ # ŕéšûļţ} other {Šĥöŵ # ŕéšûļţš}} one two]"
+
+msgid "site.filter.type"
+msgstr "[Ţýþé one]"
+
+msgid "site.frame.placeholder"
+msgstr "[Çöñţéñţ ƒŕöɱ {host} one two]"
+
+msgid "site.language.banner.dismiss"
+msgstr "[Ðîšɱîšš one]"
+
+msgid "site.language.banner.switch"
+msgstr "[Ṽîéŵ îñ {language} one two]"
+
+msgid "site.language.banner.text"
+msgstr "[Ţĥîš þåĝé îš åṽåîļåƀļé îñ {language}. one two three]"
+
+msgid "site.link.music"
+msgstr "[Ṁûšîç one]"
+
+msgid "site.link.other"
+msgstr "[Ļîñķ one]"
+
+msgid "site.link.social"
+msgstr "[Šöçîåļ ɱéðîå one two]"
+
+msgid "site.link.tickets"
+msgstr "[Ţîçķéţš one]"
+
+msgid "site.link.video"
+msgstr "[Ṽîðéö one]"
+
+msgid "site.link.website"
+msgstr "[Ŵéƀšîţé one]"
+
+msgid "site.map.credits"
+msgstr "[Šĥöŵ ţĥé ɱåþ''š çŕéðîţš one two three]"
+
+msgid "site.map.gestures.cmd"
+msgstr "[Ĥöļð ⌘ åñð šçŕöļļ ţö žööɱ ţĥé ɱåþ one two three four]"
+
+msgid "site.map.gestures.ctrl"
+msgstr "[Ĥöļð Çţŕļ åñð šçŕöļļ ţö žööɱ ţĥé ɱåþ one two three four]"
+
+msgid "site.map.gestures.touch"
+msgstr "[Ûšé ţŵö ƒîñĝéŕš ţö ɱöṽé ţĥé ɱåþ one two three]"
+
+msgid "site.map.label"
+msgstr "[Ṁåþ one]"
+
+msgid "site.map.locate"
+msgstr "[Šĥöŵ ɱý þöšîţîöñ one two]"
+
+msgid "site.map.locateFailed"
+msgstr "[Ýöûŕ þöšîţîöñ îš ñöţ åṽåîļåƀļé one two three]"
+
+msgid "site.map.locateOutside"
+msgstr "[Ýöû åŕé ñöţ öñ ţĥîš ɱåþ one two three]"
+
+msgid "site.map.north"
+msgstr "[Ţûŕñ ţĥé ɱåþ ţö ƒåçé ñöŕţĥ one two three]"
+
+msgid "site.map.popupClose"
+msgstr "[Çļöšé one]"
+
+msgid "site.map.show"
+msgstr "[Šĥöŵ öñ ɱåþ one two]"
+
+msgid "site.map.zoomIn"
+msgstr "[Žööɱ îñ one]"
+
+msgid "site.map.zoomOut"
+msgstr "[Žööɱ öûţ one two]"
+
+msgid "site.nav.footer"
+msgstr "[Ƒööţéŕ ļîñķš one two]"
+
+msgid "site.nav.languages"
+msgstr "[Ļåñĝûåĝé one two]"
+
+msgid "site.nav.main"
+msgstr "[Ṁåîñ ɱéñû one two]"
+
+msgid "site.nav.menu"
+msgstr "[Ṁéñû one]"
+
+msgid "site.nav.skip"
+msgstr "[Šķîþ ţö çöñţéñţ one two]"
+
+msgid "site.pager.next"
+msgstr "[Ñéẋţ one]"
+
+msgid "site.pager.previous"
+msgstr "[Þŕéṽîöûš one two]"
+
+msgid "site.pager.status"
+msgstr "[Þåĝé {page} öƒ {pages} one two]"
+
+msgid "site.preview.note"
+msgstr "[Þŕéṽîéŵ: ţĥîš îš ţĥé ðŕåƒţ öƒ ţĥé šîţé, ñöţ ŵĥåţ ṽîšîţöŕš šéé. one two three four five six]"
+
+msgid "site.quick.close"
+msgstr "[Çļöšé one]"
+
+msgid "site.quick.label"
+msgstr "[Þŕéṽîéŵ one]"
+
+msgid "site.quick.open"
+msgstr "[Öþéñ ţĥé ƒûļļ þåĝé one two three]"
+
+msgid "site.schedule.noPlace"
+msgstr "[Þļåçé ţö ƀé åññöûñçéð one two three]"
+
+msgid "site.session.age"
+msgstr "[Åĝé one]"
+
+msgid "site.session.cancelled"
+msgstr "[Çåñçéļļéð one two]"
+
+msgid "site.session.fewLeft"
+msgstr "[Ƒéŵ ţîçķéţš ļéƒţ one two]"
+
+msgid "site.session.free"
+msgstr "[Ƒŕéé one]"
+
+msgid "site.session.minimumAge"
+msgstr "[{age}+ one]"
+
+msgid "site.session.postponed"
+msgstr "[Þöšţþöñéð one two]"
+
+msgid "site.session.presentedWith"
+msgstr "[Þŕéšéñţéð ŵîţĥ one two]"
+
+msgid "site.session.soldOut"
+msgstr "[Šöļð öûţ one two]"
+
+msgid "site.session.tickets"
+msgstr "[Ţîçķéţš one]"
+
+msgid "site.session.times"
+msgstr "[{count, plural, one {# ţîɱé} other {# ţîɱéš}} one]"
+
+msgid "site.session.with"
+msgstr "[Ŵîţĥ one]"
+
+msgid "site.session.withNames"
+msgstr "[ŵîţĥ {names} one]"
+
+msgid "site.tickets.acceptRequired"
+msgstr "[Åççéþţ ţĥé ţéŕɱš öƒ šåļé ţö çöñţîñûé. one two three four]"
+
+msgid "site.tickets.acceptTerms"
+msgstr "[Î åççéþţ ţĥé ţéŕɱš öƒ šåļé one two three]"
+
+msgid "site.tickets.alreadyPaid"
+msgstr "[Ţĥîš öŕðéŕ îš åļŕéåðý þåîð. one two three]"
+
+msgid "site.tickets.attemptsExhausted"
+msgstr "[Þåýɱéñţ ŵåš šţåŕţéð ţöö ɱåñý ţîɱéš ƒöŕ ţĥîš öŕðéŕ. Çĥööšé ýöûŕ ţîçķéţš åĝåîñ. one two three four five six seven]"
+
+msgid "site.tickets.backToTickets"
+msgstr "[Ĝö ţö ţĥé ţîçķéţ þåĝé one two three]"
+
+msgid "site.tickets.basketBanner"
+msgstr "[{count, plural, one {# ţîçķéţ îñ ýöûŕ ƀåšķéţ} other {# ţîçķéţš îñ ýöûŕ ƀåšķéţ}} one two three]"
+
+msgid "site.tickets.basketEmptied"
+msgstr "[Ýöûŕ ƀåšķéţ îš éɱþţý. one two three]"
+
+msgid "site.tickets.belowMinimum"
+msgstr "[Ţĥé ţöţåļ îš ûñðéŕ ţĥé šɱåļļéšţ åɱöûñţ ţĥåţ çåñ ƀé þåîð ƀý çåŕð. one two three four five six]"
+
+msgid "site.tickets.belowMinimumCode"
+msgstr "[Ŵîţĥ ţĥîš çöðé ţĥé ţöţåļ îš ûñðéŕ ţĥé šɱåļļéšţ åɱöûñţ ţĥåţ çåñ ƀé þåîð ƀý çåŕð. Åðð ţîçķéţš öŕ ŕéɱöṽé ţĥé çöðé. one two three four five six seven eight nine ten]"
+
+msgid "site.tickets.busy"
+msgstr "[Ṁåñý þéöþļé åŕé ƀûýîñĝ ŕîĝĥţ ñöŵ. Ţŕýîñĝ åĝåîñ… one two three four five]"
+
+msgid "site.tickets.calendar"
+msgstr "[Åðð ţö çåļéñðåŕ one two]"
+
+msgid "site.tickets.cancel"
+msgstr "[Çåñçéļ one]"
+
+msgid "site.tickets.change"
+msgstr "[Çĥåñĝé ţîçķéţš one two]"
+
+msgid "site.tickets.checkFields"
+msgstr "[Þļéåšé çöŕŕéçţ ţĥé ƒîéļðš ɱåŕķéð ƀéļöŵ. one two three four]"
+
+msgid "site.tickets.checkout.title"
+msgstr "[Ţîçķéţš one]"
+
+msgid "site.tickets.chooseOne"
+msgstr "[Çĥööšé åţ ļéåšţ öñé ţîçķéţ. one two three]"
+
+msgid "site.tickets.closed"
+msgstr "[Ţîçķéţš åŕé ñöţ öñ šåļé ĥéŕé ŕîĝĥţ ñöŵ. one two three four]"
+
+msgid "site.tickets.code.applied"
+msgstr "[Çöðé {code} åþþļîéð. one two]"
+
+msgid "site.tickets.code.apply"
+msgstr "[Åþþļý one]"
+
+msgid "site.tickets.code.checking"
+msgstr "[Çĥéçķîñĝ… one two]"
+
+msgid "site.tickets.code.help"
+msgstr "[Å çöðé çåñ ļöŵéŕ þŕîçéš öŕ šĥöŵ ţîçķéţš ţĥåţ åŕé ñöţ ļîšţéð. one two three four five six]"
+
+msgid "site.tickets.code.invalid"
+msgstr "[Ţĥîš çöðé îš ñöţ ṽåļîð. one two three]"
+
+msgid "site.tickets.code.label"
+msgstr "[Þŕöɱö öŕ åççéšš çöðé one two three]"
+
+msgid "site.tickets.code.limit"
+msgstr "[{type}: ýöûŕ çöðé çöṽéŕš ñö ɱöŕé ţĥåñ {available} îñ ţĥîš öŕðéŕ. one two three four five]"
+
+msgid "site.tickets.code.line"
+msgstr "[{type} çåñ öñļý ƀé ƀöûĝĥţ ŵîţĥ å çöðé. one two three]"
+
+msgid "site.tickets.code.lost"
+msgstr "[Ýöûŕ çöðé ñö ļöñĝéŕ åþþļîéš åñð ŵåš ŕéɱöṽéð. Ţîçķéţš ţĥåţ ñééðéð îţ ŵéŕé ţåķéñ öûţ öƒ ýöûŕ çĥöîçé. one two three four five six seven eight nine]"
+
+msgid "site.tickets.code.maxPerOrder"
+msgstr "[Ţîçķéţš þéŕ öŕðéŕ ŵîţĥ ţĥîš çöðé: {count}. one two three four]"
+
+msgid "site.tickets.code.none"
+msgstr "[Ĝîṽéš åççéšš ţö ţîçķéţš ŕéšéŕṽéð ƒöŕ çöðé ĥöļðéŕš one two three four five]"
+
+msgid "site.tickets.code.orderRemoved"
+msgstr "[Ţĥé çöðé ŵåš ŕéɱöṽéð ƒŕöɱ ýöûŕ öŕðéŕ. one two three four]"
+
+msgid "site.tickets.code.orderUpdated"
+msgstr "[Ýöûŕ öŕðéŕ ŵåš ûþðåţéð ŵîţĥ çöðé {code}. one two three four]"
+
+msgid "site.tickets.code.percent"
+msgstr "[{value} % öƒƒ one]"
+
+msgid "site.tickets.code.rate"
+msgstr "[Ţöö ɱåñý çöðéš ŵéŕé ţŕîéð ƒŕöɱ ýöûŕ ñéţŵöŕķ. Þļéåšé ţŕý åĝåîñ îñ {minutes} ɱîñûţéš. one two three four five six seven]"
+
+msgid "site.tickets.code.remove"
+msgstr "[Ŕéɱöṽé çöðé one two]"
+
+msgid "site.tickets.code.removed"
+msgstr "[Çöðé ŕéɱöṽéð. one two]"
+
+msgid "site.tickets.code.set"
+msgstr "[{amount} þéŕ ţîçķéţ one two]"
+
+msgid "site.tickets.code.subtract"
+msgstr "[{amount} öƒƒ éåçĥ ţîçķéţ one two]"
+
+msgid "site.tickets.code.title"
+msgstr "[Ĥåṽé å çöðé? one two]"
+
+msgid "site.tickets.code.unlocked"
+msgstr "[Ŵîţĥ ýöûŕ çöðé one two]"
+
+msgid "site.tickets.code.updating"
+msgstr "[Ûþðåţîñĝ ýöûŕ öŕðéŕ… one two three]"
+
+msgid "site.tickets.code.validUntil"
+msgstr "[Ṽåļîð ûñţîļ {date}. one two]"
+
+msgid "site.tickets.confirming"
+msgstr "[Çöñƒîŕɱîñĝ ýöûŕ þåýɱéñţ… one two three]"
+
+msgid "site.tickets.continue"
+msgstr "[Çöñţîñûé one two]"
+
+msgid "site.tickets.copied"
+msgstr "[Ļîñķ çöþîéð. one two]"
+
+msgid "site.tickets.details.title"
+msgstr "[Ýöûŕ ðéţåîļš one two]"
+
+msgid "site.tickets.discount"
+msgstr "[Ðîšçöûñţ ŵîţĥ çöðé {code} one two three]"
+
+msgid "site.tickets.editHolder"
+msgstr "[Çĥåñĝé ţĥé ñåɱé one two]"
+
+msgid "site.tickets.email"
+msgstr "[Éɱåîļ one]"
+
+msgid "site.tickets.emailHelp"
+msgstr "[Ýöûŕ ţîçķéţš åñð ŕéçéîþţ åŕé šéñţ ĥéŕé. one two three four]"
+
+msgid "site.tickets.empty"
+msgstr "[Ýöûŕ ƀåšķéţ îš éɱþţý. Çĥööšé å ǫûåñţîţý åƀöṽé, öŕ þîçķ å šéššîöñ îñ ţĥé þŕöĝŕåɱɱé. one two three four five six seven]"
+
+msgid "site.tickets.emptyBasket"
+msgstr "[Éɱþţý ƀåšķéţ one two]"
+
+msgid "site.tickets.expired"
+msgstr "[Ýöûŕ ĥöļð ĥåš éẋþîŕéð åñð îţš ţîçķéţš ŵéñţ ƀåçķ öñ šåļé. Ýöûŕ çĥöîçé îš šţîļļ ĥéŕé: çöñţîñûé ţö ĥöļð ţĥéɱ åĝåîñ. one two three four five six seven eight nine ten]"
+
+msgid "site.tickets.failed"
+msgstr "[Šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ. Þļéåšé ţŕý åĝåîñ. one two three four]"
+
+msgid "site.tickets.find.intro"
+msgstr "[Éñţéŕ ţĥé éɱåîļ åððŕéšš ýöû öŕðéŕéð ŵîţĥ, åñð ŵé ŵîļļ šéñð ýöû ţĥé ļîñķš ţö ýöûŕ öŕðéŕš. one two three four five six seven eight]"
+
+msgid "site.tickets.find.rate"
+msgstr "[Ţöö ɱåñý ŕéǫûéšţš ƒöŕ ţĥîš åððŕéšš. Þļéåšé ţŕý åĝåîñ îñ åñ ĥöûŕ. one two three four five six]"
+
+msgid "site.tickets.find.send"
+msgstr "[Šéñð ţĥé ļîñķš one two]"
+
+msgid "site.tickets.find.sent"
+msgstr "[Îƒ ţĥîš åððŕéšš ĥåš öŕðéŕš ƒöŕ ţĥîš éṽéñţ, åñ éɱåîļ ŵîţĥ ţĥéîŕ ļîñķš îš öñ îţš ŵåý. one two three four five six seven eight]"
+
+msgid "site.tickets.find.title"
+msgstr "[Ƒîñð ɱý öŕðéŕš one two]"
+
+msgid "site.tickets.free"
+msgstr "[Ƒŕéé one]"
+
+msgid "site.tickets.getFree"
+msgstr "[Ĝéţ ɱý ţîçķéţš one two]"
+
+msgid "site.tickets.heldAnnounce"
+msgstr "[{minutes} ɱîñûţéš ļéƒţ ţö çöɱþļéţé ýöûŕ öŕðéŕ. one two three four]"
+
+msgid "site.tickets.heldBanner"
+msgstr "[Ţîçķéţš ĥéļð ƒöŕ {time}: çöɱþļéţé ýöûŕ öŕðéŕ one two three four]"
+
+msgid "site.tickets.heldFor"
+msgstr "[Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ ýöû ƒöŕ {time}. one two three four]"
+
+msgid "site.tickets.holdLost"
+msgstr "[Ţĥîš öŕðéŕ çåñ ñö ļöñĝéŕ ƀé þåîð: îţš ĥöļð ĥåš éñðéð. Çĥööšé ýöûŕ ţîçķéţš åĝåîñ. one two three four five six seven]"
+
+msgid "site.tickets.holder"
+msgstr "[Ţîçķéţ {n}: ĥöļðéŕ''š ñåɱé one two three]"
+
+msgid "site.tickets.holderName"
+msgstr "[Ñåɱé öƒ ţĥé ĥöļðéŕ one two three]"
+
+msgid "site.tickets.holders"
+msgstr "[Ñåɱéš öñ ţĥé ţîçķéţš one two three]"
+
+msgid "site.tickets.holding"
+msgstr "[Ĥöļðîñĝ ýöûŕ ţîçķéţš… one two three]"
+
+msgid "site.tickets.invalidEmail"
+msgstr "[Éñţéŕ å ṽåļîð éɱåîļ åððŕéšš. one two three]"
+
+msgid "site.tickets.less"
+msgstr "[Öñé ƒéŵéŕ: {type} one two]"
+
+msgid "site.tickets.line"
+msgstr "[{quantity} × {type} one]"
+
+msgid "site.tickets.lineCancelled"
+msgstr "[{type}: ţĥîš šéššîöñ ŵåš çåñçéļļéð. one two three]"
+
+msgid "site.tickets.lineEnded"
+msgstr "[Šåļéš öƒ {type} ĥåṽé éñðéð. one two three]"
+
+msgid "site.tickets.lineMax"
+msgstr "[{type}: åţ ɱöšţ {count} þéŕ öŕðéŕ. one two three]"
+
+msgid "site.tickets.lineMin"
+msgstr "[{type}: åţ ļéåšţ {count} þéŕ öŕðéŕ. one two three]"
+
+msgid "site.tickets.lineNotOnSale"
+msgstr "[{type} îš ñöţ öñ šåļé ýéţ. one two three]"
+
+msgid "site.tickets.lineUnavailable"
+msgstr "[{type} çåññöţ ƀé ƀöûĝĥţ ĥéŕé. one two three]"
+
+msgid "site.tickets.loading"
+msgstr "[Ļöåðîñĝ… one two]"
+
+msgid "site.tickets.mail.deviceCode.ignore"
+msgstr "[Îƒ ýöû ðîð ñöţ åšķ ƒöŕ ţĥîš çöðé, ýöû çåñ îĝñöŕé ţĥîš éɱåîļ. Ðö ñöţ šĥåŕé îţ ŵîţĥ åñýöñé: îţ öþéñš ýöûŕ ţîçķéţš. one two three four five six seven eight nine ten]"
+
+msgid "site.tickets.mail.deviceCode.intro"
+msgstr "[Éñţéŕ ţĥîš çöðé îñ ţĥé {event} åþþ ţö šéé ţĥé ţîçķéţš öƒ ţĥîš åððŕéšš öñ ýöûŕ þĥöñé: one two three four five six seven]"
+
+msgid "site.tickets.mail.deviceCode.subject"
+msgstr "[{code} îš ýöûŕ çöðé ƒöŕ {event} one two three]"
+
+msgid "site.tickets.mail.deviceCode.validity"
+msgstr "[Îţ îš ṽåļîð ƒöŕ ţéñ ɱîñûţéš. one two three]"
+
+msgid "site.tickets.mail.holder"
+msgstr "[Ĥöļðéŕ: {name} one two]"
+
+msgid "site.tickets.mail.intro"
+msgstr "[Ţĥåñķ ýöû, {name}. Ýöûŕ öŕðéŕ {code} îš çöñƒîŕɱéð. one two three four]"
+
+msgid "site.tickets.mail.lookup.ignore"
+msgstr "[Îƒ ýöû ðîð ñöţ åšķ ƒöŕ ţĥîš ɱåîļ, ýöû çåñ îĝñöŕé îţ. one two three four five]"
+
+msgid "site.tickets.mail.lookup.intro"
+msgstr "[Ţĥéšé åŕé ţĥé öŕðéŕš öƒ ţĥîš åððŕéšš ƒöŕ {event}: one two three four]"
+
+msgid "site.tickets.mail.lookup.order"
+msgstr "[Öŕðéŕ {code}: {url} one two]"
+
+msgid "site.tickets.mail.lookup.subject"
+msgstr "[Ýöûŕ öŕðéŕš ƒöŕ {event} one two]"
+
+msgid "site.tickets.mail.order"
+msgstr "[Ýöûŕ öŕðéŕ, îţš ŕéçéîþţ åñð éṽéŕý ţîçķéţ: {url} one two three four]"
+
+msgid "site.tickets.mail.receipt"
+msgstr "[Ŕéçéîþţ {number} one two]"
+
+msgid "site.tickets.mail.refund.cancelled"
+msgstr "[Ýöûŕ öŕðéŕ {code} ŵåš çåñçéļļéð ƀéƒöŕé ýöûŕ þåýɱéñţ åŕŕîṽéð, šö ŵé ŕéƒûñðéð {amount}. one two three four five six seven]"
+
+msgid "site.tickets.mail.refund.duplicate"
+msgstr "[Ýöûŕ öŕðéŕ {code} ŵåš þåîð ţŵîçé, šö ŵé ŕéƒûñðéð ţĥé šéçöñð þåýɱéñţ öƒ {amount}. one two three four five six]"
+
+msgid "site.tickets.mail.refund.issued"
+msgstr "[Îššûéð {date} one]"
+
+msgid "site.tickets.mail.refund.late"
+msgstr "[Ţĥé ţîçķéţš öƒ ýöûŕ öŕðéŕ {code} ŵéŕé ñö ļöñĝéŕ åṽåîļåƀļé ŵĥéñ ýöûŕ þåýɱéñţ åŕŕîṽéð, šö ŵé ŕéƒûñðéð {amount}. Îţ çåñ ţåķé å ƒéŵ ðåýš ţö šĥöŵ öñ ýöûŕ šţåţéɱéñţ. one two three four five six seven eight nine ten eleven twelve]"
+
+msgid "site.tickets.mail.refund.of"
+msgstr "[Îţ ŕéƒûñðš ŕéçéîþţ {number}. one two three]"
+
+msgid "site.tickets.mail.refund.receipt"
+msgstr "[Ŕéƒûñð ŕéçéîþţ {number} one two]"
+
+msgid "site.tickets.mail.refund.staff"
+msgstr "[Ŵé ŕéƒûñðéð {amount} öƒ ýöûŕ öŕðéŕ {code}. Îţ çåñ ţåķé å ƒéŵ ðåýš ţö šĥöŵ öñ ýöûŕ šţåţéɱéñţ. one two three four five six seven]"
+
+msgid "site.tickets.mail.refund.subject"
+msgstr "[Ýöûŕ þåýɱéñţ ƒöŕ {event} îš ŕéƒûñðéð one two three]"
+
+msgid "site.tickets.mail.refund.tax"
+msgstr "[Ţåẋ ŕéƒûñðéð åţ {rate} %: {amount} one two three]"
+
+msgid "site.tickets.mail.refund.total"
+msgstr "[Ŕéƒûñðéð: {amount} one two]"
+
+msgid "site.tickets.mail.share"
+msgstr "[Šĥåŕé ţĥîš ţîçķéţ: {url} one two three]"
+
+msgid "site.tickets.mail.subject"
+msgstr "[Ýöûŕ ţîçķéţš: {event} one two]"
+
+msgid "site.tickets.mail.tax"
+msgstr "[Îñçļûðîñĝ {rate} % ţåẋ: {amount} one two three]"
+
+msgid "site.tickets.mail.test"
+msgstr "[Ţéšţ öŕðéŕ: ţĥéšé ţîçķéţš åðɱîţ ñö öñé. one two three four]"
+
+msgid "site.tickets.mail.ticket"
+msgstr "[Ţîçķéţ {n}: {name} one two]"
+
+msgid "site.tickets.mail.total"
+msgstr "[Ţöţåļ: {amount} one]"
+
+msgid "site.tickets.missing"
+msgstr "[Šöļð öûţ, åñð ļéƒţ öûţ öƒ ýöûŕ öŕðéŕ: {lines}. Ţĥé ŕéšţ îš ĥéļð ƒöŕ ýöû. one two three four five six]"
+
+msgid "site.tickets.more"
+msgstr "[Öñé ɱöŕé: {type} one two]"
+
+msgid "site.tickets.name"
+msgstr "[Ƒûļļ ñåɱé one two]"
+
+msgid "site.tickets.noWithdrawal"
+msgstr "[Ţîçķéţš ƒöŕ åñ éṽéñţ öñ å šéţ ðåţé çåŕŕý ñö 14-ðåý ŕîĝĥţ öƒ ŵîţĥðŕåŵåļ. one two three four five six seven]"
+
+msgid "site.tickets.noscript"
+msgstr "[Ɓûýîñĝ ţîçķéţš ñééðš ĴåṽåŠçŕîþţ. Ţûŕñ îţ öñ îñ ýöûŕ ƀŕöŵšéŕ, öŕ ûšé åñöţĥéŕ ƀŕöŵšéŕ, ţö çĥööšé åñð þåý ƒöŕ ýöûŕ ţîçķéţš. one two three four five six seven eight nine ten]"
+
+msgid "site.tickets.notFound"
+msgstr "[Ŵé çöûļð ñöţ ƒîñð ţĥîš öŕðéŕ. Ţĥé ļîñķ ɱåý ƀé îñçöɱþļéţé öŕ ñö ļöñĝéŕ ṽåļîð. one two three four five six seven]"
+
+msgid "site.tickets.offline"
+msgstr "[Ýöûŕ ðéṽîçé çöûļð ñöţ ŕéåçĥ ûš. Çĥéçķ ýöûŕ çöññéçţîöñ åñð ţŕý åĝåîñ. one two three four five six seven]"
+
+msgid "site.tickets.order.title"
+msgstr "[Ýöûŕ öŕðéŕ one two]"
+
+msgid "site.tickets.orderCode"
+msgstr "[Öŕðéŕ {code} one]"
+
+msgid "site.tickets.paidIntro"
+msgstr "[Ţĥåñķ ýöû. Ýöûŕ ţîçķéţš åŕé ƀéļöŵ åñð ŵéŕé šéñţ ţö {email}. one two three four five]"
+
+msgid "site.tickets.pass.book"
+msgstr "[Ɓööķ one]"
+
+msgid "site.tickets.pass.bookSession"
+msgstr "[Ɓööķ {session} one]"
+
+msgid "site.tickets.pass.booked"
+msgstr "[Ɓööķéð: {session}. one two]"
+
+msgid "site.tickets.pass.bookedWith"
+msgstr "[Ɓööķéð ŵîţĥ ţĥîš þåšš one two three]"
+
+msgid "site.tickets.pass.booking"
+msgstr "[Ɓööķîñĝ… one two]"
+
+msgid "site.tickets.pass.bookingCancelled"
+msgstr "[Ɓööķîñĝ çåñçéļļéð: {session}. one two three]"
+
+msgid "site.tickets.pass.bookings"
+msgstr "[Ýöûŕ ƀööķîñĝš one two]"
+
+msgid "site.tickets.pass.cancelBooking"
+msgstr "[Çåñçéļ ţĥîš ƀööķîñĝ one two three]"
+
+msgid "site.tickets.pass.cancelBookingOf"
+msgstr "[Çåñçéļ ţĥé ƀööķîñĝ öƒ {session} one two three]"
+
+msgid "site.tickets.pass.closesAt"
+msgstr "[Ɓööķîñĝ çļöšéš {date}. one two]"
+
+msgid "site.tickets.pass.error.already"
+msgstr "[Ýöû åļŕéåðý ƀööķéð ţĥîš šéššîöñ. one two three]"
+
+msgid "site.tickets.pass.error.checkedIn"
+msgstr "[Ţĥîš ƀööķîñĝ ŵåš ûšéð åţ ţĥé ðööŕ åñð çåññöţ ƀé çåñçéļļéð. one two three four five six]"
+
+msgid "site.tickets.pass.error.pass"
+msgstr "[Ţĥîš þåšš çåññöţ ƀööķ šéššîöñš åñý ɱöŕé. Çöñţåçţ ţĥé öŕĝåñîžéŕ åƀöûţ îţ. one two three four five six seven]"
+
+msgid "site.tickets.pass.error.rate"
+msgstr "[Ţöö ɱåñý ƀööķîñĝš îñ å šĥöŕţ ţîɱé. Þļéåšé ţŕý åĝåîñ îñ {minutes} ɱîñûţéš. one two three four five six]"
+
+msgid "site.tickets.pass.error.unavailable"
+msgstr "[Ɓööķîñĝ îš ñöţ åṽåîļåƀļé ŕîĝĥţ ñöŵ. one two three four]"
+
+msgid "site.tickets.pass.manage"
+msgstr "[Ɓööķ šéššîöñš ŵîţĥ ţĥîš þåšš one two three]"
+
+msgid "site.tickets.pass.noBookings"
+msgstr "[Ñö šéššîöñ ƀööķéð ýéţ. one two three]"
+
+msgid "site.tickets.pass.noOverlap"
+msgstr "[Ţŵö ƀööķîñĝš çåññöţ öṽéŕļåþ. one two three]"
+
+msgid "site.tickets.pass.noSessions"
+msgstr "[Ţĥéŕé åŕé ñö šéššîöñš ţö ƀööķ ŕîĝĥţ ñöŵ. one two three four]"
+
+msgid "site.tickets.pass.sessions"
+msgstr "[Šéššîöñš ýöû çåñ ƀööķ one two three]"
+
+msgid "site.tickets.pass.state.booked"
+msgstr "[Ɓööķéð one]"
+
+msgid "site.tickets.pass.state.cancelled"
+msgstr "[Ţĥîš šéššîöñ ŵåš çåñçéļļéð. one two three]"
+
+msgid "site.tickets.pass.state.closed"
+msgstr "[Ɓööķîñĝ ĥåš çļöšéð. one two three]"
+
+msgid "site.tickets.pass.state.noUses"
+msgstr "[Ñö ƀööķîñĝš ļéƒţ öñ ţĥîš þåšš. one two three]"
+
+msgid "site.tickets.pass.state.notOpen"
+msgstr "[Ɓööķîñĝ öþéñš {date}. one two]"
+
+msgid "site.tickets.pass.state.overlaps"
+msgstr "[Öṽéŕļåþš {session}, ŵĥîçĥ ýöû ƀööķéð. one two three]"
+
+msgid "site.tickets.pass.state.soldOut"
+msgstr "[Šöļð öûţ one two]"
+
+msgid "site.tickets.pass.unlimited"
+msgstr "[Ɓööķš åš ɱåñý šéššîöñš åš ýöû ļîķé. one two three four]"
+
+msgid "site.tickets.pass.usesLeft"
+msgstr "[Ɓööķîñĝš ļéƒţ: {left} öƒ {max} one two three]"
+
+msgid "site.tickets.passes"
+msgstr "[Þåššéš åñð ðåý ţîçķéţš one two three]"
+
+msgid "site.tickets.pay"
+msgstr "[Þåý one]"
+
+msgid "site.tickets.paying"
+msgstr "[Þļéåšé ŵåîţ… one two]"
+
+msgid "site.tickets.paymentRefusedTest"
+msgstr "[Ţéšţ ɱöðé: ţĥé þåýɱéñţ þŕöṽîðéŕ ŵöûļð ñöţ šţåŕţ ţĥîš þåýɱéñţ. Îţ šåîð: {message} one two three four five six seven]"
+
+msgid "site.tickets.paymentUnavailable"
+msgstr "[Þåýɱéñţ îš ñöţ åṽåîļåƀļé ŕîĝĥţ ñöŵ. Ýöûŕ ţîçķéţš šţåý ĥéļð: ţŕý åĝåîñ îñ å ɱöɱéñţ. one two three four five six seven]"
+
+msgid "site.tickets.pick.title"
+msgstr "[Çĥööšé ýöûŕ ţîçķéţš one two three]"
+
+msgid "site.tickets.price.was"
+msgstr "[Ŕéĝûļåŕ þŕîçé: one two]"
+
+msgid "site.tickets.price.withCode"
+msgstr "[ŵîţĥ çöðé {code} one two]"
+
+msgid "site.tickets.print"
+msgstr "[Þŕîñţ one]"
+
+msgid "site.tickets.qrLabel"
+msgstr "[ǪŔ çöðé öƒ ţîçķéţ {type} one two three]"
+
+msgid "site.tickets.quantity"
+msgstr "[Ǫûåñţîţý one two]"
+
+msgid "site.tickets.rateLimited"
+msgstr "[Ţöö ɱåñý öŕðéŕš ƒŕöɱ ýöûŕ ñéţŵöŕķ. Þļéåšé ţŕý åĝåîñ îñ {minutes} ɱîñûţéš. one two three four five six]"
+
+msgid "site.tickets.receipt"
+msgstr "[Ŕéçéîþţ one]"
+
+msgid "site.tickets.receiptDate"
+msgstr "[Îššûéð {date} one]"
+
+msgid "site.tickets.receiptDiscount"
+msgstr "[Îñçļûðéš å ðîšçöûñţ öƒ {amount} ŵîţĥ çöðé {code}. one two three four]"
+
+msgid "site.tickets.receiptNumber"
+msgstr "[Ŕéçéîþţ ñûɱƀéŕ {number} one two]"
+
+msgid "site.tickets.receiptSeller"
+msgstr "[Šöļð ƀý one]"
+
+msgid "site.tickets.receiptTax"
+msgstr "[Ţåẋ åţ {rate} %: {tax} öƒ {gross} one two]"
+
+msgid "site.tickets.receiptTaxId"
+msgstr "[Ţåẋ ñûɱƀéŕ {id} one two]"
+
+msgid "site.tickets.refundOf"
+msgstr "[Ŕéƒûñðš ŕéçéîþţ ñûɱƀéŕ {number} one two three]"
+
+msgid "site.tickets.refundReceipt"
+msgstr "[Ŕéƒûñð ŕéçéîþţ one two]"
+
+msgid "site.tickets.refundTax"
+msgstr "[Ţåẋ ŕéƒûñðéð åţ {rate} %: {tax} öƒ {gross} one two three]"
+
+msgid "site.tickets.refundTotal"
+msgstr "[Ŕéƒûñðéð one two]"
+
+msgid "site.tickets.release"
+msgstr "[Çåñçéļ öŕðéŕ one two]"
+
+msgid "site.tickets.releaseAsk"
+msgstr "[Çåñçéļ ţĥîš öŕðéŕ? Îţš ţîçķéţš ĝö ƀåçķ öñ šåļé åñð ýöûŕ ƀåšķéţ îš éɱþţîéð. Ñöţĥîñĝ ŵåš çĥåŕĝéð. one two three four five six seven eight]"
+
+msgid "site.tickets.releaseConfirm"
+msgstr "[Ýéš, ŕéļéåšé ɱý ţîçķéţš one two three]"
+
+msgid "site.tickets.releaseKeep"
+msgstr "[Ķééþ ɱý ţîçķéţš one two]"
+
+msgid "site.tickets.releaseStarted"
+msgstr "[Å þåýɱéñţ ŵåš šţåŕţéð ƒöŕ ţĥîš öŕðéŕ, šö îţš ţîçķéţš ĝö ƀåçķ öñ šåļé ŵĥéñ ţĥåţ þåýɱéñţ þåĝé éẋþîŕéš, ŵîţĥîñ 30 ɱîñûţéš. Ñöţĥîñĝ ŵåš çĥåŕĝéð. one two three four five six seven eight nine ten eleven twelve]"
+
+msgid "site.tickets.released"
+msgstr "[Ýöûŕ öŕðéŕ ŵåš çåñçéļļéð åñð îţš ţîçķéţš ŵéñţ ƀåçķ öñ šåļé. Ñöţĥîñĝ ŵåš çĥåŕĝéð. one two three four five six seven]"
+
+msgid "site.tickets.releasedApp"
+msgstr "[Ýöû çåñ çļöšé ţĥîš þåĝé ţö ĝö ƀåçķ ţö ţĥé åþþ. one two three four five]"
+
+msgid "site.tickets.releasing"
+msgstr "[Ŕéļéåšîñĝ… one two]"
+
+msgid "site.tickets.remove"
+msgstr "[Ŕéɱöṽé one]"
+
+msgid "site.tickets.removeSession"
+msgstr "[Ŕéɱöṽé {session} one]"
+
+msgid "site.tickets.required"
+msgstr "[Ţĥîš ƒîéļð îš ŕéǫûîŕéð. one two three]"
+
+msgid "site.tickets.reserving"
+msgstr "[Ŕéšéŕṽîñĝ ýöûŕ ţîçķéţš… one two three]"
+
+msgid "site.tickets.reservingNote"
+msgstr "[Ţĥîš ţåķéš å ƒéŵ šéçöñðš. Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ 10 ɱîñûţéš öñçé ŕéšéŕṽéð. one two three four five six seven]"
+
+msgid "site.tickets.returningToApp"
+msgstr "[Ŕéţûŕñîñĝ ţö ţĥé åþþ… one two three]"
+
+msgid "site.tickets.salesClosed"
+msgstr "[Ţîçķéţ šåļéš åŕé çļöšéð. one two three]"
+
+msgid "site.tickets.save"
+msgstr "[Šåṽé one]"
+
+msgid "site.tickets.saveToApp"
+msgstr "[Šåṽé ţö ţĥé åþþ one two]"
+
+msgid "site.tickets.saveToAppNote"
+msgstr "[Ķééþš ýöûŕ ţîçķéţš îñ ţĥé éṽéñţ''š åþþ, ŵĥéŕé ţĥéý šĥöŵ ŵîţĥöûţ å çöññéçţîöñ. one two three four five six seven]"
+
+msgid "site.tickets.saved"
+msgstr "[Šåṽéð. one]"
+
+msgid "site.tickets.seeOrder"
+msgstr "[Šéé ýöûŕ ţîçķéţš one two]"
+
+msgid "site.tickets.sessionGone"
+msgstr "[Å šéššîöñ îñ ýöûŕ ƀåšķéţ îš ñö ļöñĝéŕ öñ šåļé åñð ŵåš ţåķéñ öûţ öƒ îţ. one two three four five six seven]"
+
+msgid "site.tickets.sessions"
+msgstr "[Šéššîöñš one two]"
+
+msgid "site.tickets.share"
+msgstr "[Šĥåŕé ţĥîš ţîçķéţ one two]"
+
+msgid "site.tickets.shareLink"
+msgstr "[Ļîñķ ţö ţĥîš ţîçķéţ one two three]"
+
+msgid "site.tickets.shareText"
+msgstr "[Ýöûŕ ţîçķéţ: {type} one two]"
+
+msgid "site.tickets.soldOutLines"
+msgstr "[Šöļð öûţ: {lines}. one two]"
+
+msgid "site.tickets.state.cancelled"
+msgstr "[Ţĥîš öŕðéŕ ŵåš çåñçéļļéð. Îţš ţîçķéţš åŕé ñö ļöñĝéŕ ṽåļîð. one two three four five six]"
+
+msgid "site.tickets.state.comingSoon"
+msgstr "[Ñöţ öñ šåļé ýéţ one two]"
+
+msgid "site.tickets.state.ended"
+msgstr "[Šåļéš ĥåṽé éñðéð one two]"
+
+msgid "site.tickets.state.expired"
+msgstr "[Ţĥîš öŕðéŕ éẋþîŕéð ƀéƒöŕé îţ ŵåš þåîð. Ñöţĥîñĝ ŵåš çĥåŕĝéð, åñð îţš ţîçķéţš ŵéñţ ƀåçķ öñ šåļé. one two three four five six seven eight]"
+
+msgid "site.tickets.state.fewLeft"
+msgstr "[Öñļý å ƒéŵ ļéƒţ one two]"
+
+msgid "site.tickets.state.held"
+msgstr "[Ţĥîš öŕðéŕ îš ñöţ þåîð ýéţ. Ñöţĥîñĝ ŵåš çĥåŕĝéð. Ýöû çåñ çöɱþļéţé îţ öñ ţĥé ţîçķéţ þåĝé ŵĥîļé îţ îš ĥéļð. one two three four five six seven eight nine]"
+
+msgid "site.tickets.state.inCheckout"
+msgstr "[Åļļ ŕéɱåîñîñĝ ţîçķéţš åŕé îñ çĥéçķöûţš, ţŕý åĝåîñ îñ å ƒéŵ ɱîñûţéš one two three four five six]"
+
+msgid "site.tickets.state.pending"
+msgstr "[Ýöûŕ þåýɱéñţ îš ƀéîñĝ çöñƒîŕɱéð ƀý ýöûŕ ƀåñķ. Ýöûŕ ţîçķéţš ŵîļļ ƀé šéñţ ƀý éɱåîļ öñçé îţ îš. one two three four five six seven eight]"
+
+msgid "site.tickets.state.soldOut"
+msgstr "[Šöļð öûţ one two]"
+
+msgid "site.tickets.step.details"
+msgstr "[Ýöûŕ ðéţåîļš one two]"
+
+msgid "site.tickets.step.payment"
+msgstr "[Þåýɱéñţ one]"
+
+msgid "site.tickets.step.tickets"
+msgstr "[Ţîçķéţš one]"
+
+msgid "site.tickets.steps"
+msgstr "[Šţéþš öƒ ýöûŕ öŕðéŕ one two three]"
+
+msgid "site.tickets.stockShort"
+msgstr "[Ñöţ åš ɱåñý ļéƒţ åš ýöû åšķéð ƒöŕ: one two three four]"
+
+msgid "site.tickets.stockShortConfirm"
+msgstr "[Ĥöļð ŵĥåţ îš ļéƒţ one two]"
+
+msgid "site.tickets.stockShortKeep"
+msgstr "[Çĥåñĝé ɱý çĥöîçé one two]"
+
+msgid "site.tickets.stockShortLine"
+msgstr "[{type}: {available} ļéƒţ one]"
+
+msgid "site.tickets.taxIncluded"
+msgstr "[Îñçļûðîñĝ {tax} ţåẋ one two]"
+
+msgid "site.tickets.taxNote"
+msgstr "[Þŕîçéš îñçļûðé ţåẋ. one two three]"
+
+msgid "site.tickets.terms"
+msgstr "[Ţéŕɱš öƒ šåļé one two]"
+
+msgid "site.tickets.testMode"
+msgstr "[Ţéšţ ɱöðé: ţĥîš öŕðéŕ îš þåîð ŵîţĥ ţéšţ çåŕðš åñð îţš ţîçķéţš ðö ñöţ ĝéţ åñýöñé îñ. one two three four five six seven eight]"
+
+msgid "site.tickets.testTicket"
+msgstr "[Ţéšţ ţîçķéţ: ñöţ ṽåļîð ƒöŕ éñţŕý one two three]"
+
+msgid "site.tickets.testUnavailable"
+msgstr "[Ţéšţ öŕðéŕš åŕé ñöţ åṽåîļåƀļé ĥéŕé. one two three four]"
+
+msgid "site.tickets.ticket.title"
+msgstr "[Ýöûŕ ţîçķéţ one two]"
+
+msgid "site.tickets.ticketBlocked"
+msgstr "[Ţĥîš ţîçķéţ îš ƀļöçķéð. Çöñţåçţ ţĥé öŕĝåñîžéŕ åƀöûţ îţ. one two three four five]"
+
+msgid "site.tickets.ticketCancelled"
+msgstr "[Ţĥîš ţîçķéţ ŵåš çåñçéļļéð. one two three]"
+
+msgid "site.tickets.ticketHolder"
+msgstr "[Ĥöļðéŕ: {name} one two]"
+
+msgid "site.tickets.ticketOf"
+msgstr "[Ţîçķéţ {n} öƒ {count} one two]"
+
+msgid "site.tickets.tickets"
+msgstr "[Ţîçķéţš one]"
+
+msgid "site.tickets.tooManyHeld"
+msgstr "[Ýöûŕ ñéţŵöŕķ åļŕéåðý ĥöļðš ɱåñý ûñþåîð ţîçķéţš. Þåý ƒöŕ ţĥéɱ öŕ ŵåîţ ƒöŕ ţĥéɱ ţö ƀé ŕéļéåšéð, ţĥéñ ţŕý åĝåîñ. one two three four five six seven eight nine]"
+
+msgid "site.tickets.total"
+msgstr "[Ţöţåļ one]"
+
+msgid "site.tickets.undo"
+msgstr "[Ûñðö one]"
+
+msgid "site.tickets.validOn"
+msgstr "[Ṽåļîð öñ {days} one two]"
+
+msgid "site.unavailable.body"
+msgstr "[Ţĥîš ŵéƀšîţé îš ñöţ åṽåîļåƀļé åţ ţĥé ɱöɱéñţ. Þļéåšé çöɱé ƀåçķ ļåţéŕ. one two three four five six seven]"
+
+msgid "site.unavailable.title"
+msgstr "[Ţéɱþöŕåŕîļý ûñåṽåîļåƀļé one two three]"

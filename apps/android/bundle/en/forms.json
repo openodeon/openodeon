@@ -1,0 +1,207 @@
+{
+  "proto": 1,
+  "collection": "forms",
+  "cursor": "9430000000000000001890",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "8884ae27-c486-4538-b3d5-85c4124471e9",
+      "key": "contest",
+      "name": "Cervezas Faro Rojo contest",
+      "title": "Win two passes for next year",
+      "intro": "Cervezas Faro Rojo offers two passes for next year's Chanclachella to five people. Answer below before the last day: the winners are drawn the day after and told by email.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "key": "day",
+          "type": "select",
+          "label": "Which day did you like best?",
+          "required": true,
+          "options": [
+            {
+              "value": "day1",
+              "label": "Day 1"
+            },
+            {
+              "value": "day2",
+              "label": "Day 2"
+            },
+            {
+              "value": "day3",
+              "label": "Day 3"
+            },
+            {
+              "value": "day4",
+              "label": "Day 4"
+            },
+            {
+              "value": "day5",
+              "label": "Day 5"
+            },
+            {
+              "value": "day6",
+              "label": "Day 6"
+            },
+            {
+              "value": "day7",
+              "label": "Day 7"
+            }
+          ]
+        },
+        {
+          "key": "news",
+          "type": "checkbox",
+          "label": "Send me the news of Cervezas Faro Rojo"
+        }
+      ],
+      "submitLabel": "Enter the draw",
+      "successMessage": "You are in the draw. Good luck!",
+      "consentText": "I agree that Cervezas Faro Rojo and Chanclachella keep my name and address to draw the winners and tell them.",
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.404437Z"
+    },
+    {
+      "id": "b5be5f91-2ce8-4fe8-8354-89b1d1a79cc6",
+      "key": "volunteers",
+      "name": "Volunteer sign-up",
+      "title": "Volunteer with us",
+      "intro": "Join the team behind the festival. It takes two minutes.",
+      "fields": [
+        {
+          "key": "about",
+          "type": "step",
+          "label": "About you"
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Your name",
+          "placeholder": "First and last name",
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "key": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "help": "With the country code. We only call during the festival."
+        },
+        {
+          "key": "shifts",
+          "type": "step",
+          "label": "Your shifts"
+        },
+        {
+          "key": "days",
+          "type": "multiselect",
+          "label": "When can you help?",
+          "required": true,
+          "options": [
+            {
+              "value": "setup",
+              "label": "Setting up"
+            },
+            {
+              "value": "festival",
+              "label": "During the festival"
+            },
+            {
+              "value": "teardown",
+              "label": "Taking down"
+            }
+          ]
+        },
+        {
+          "key": "team",
+          "type": "select",
+          "label": "Which team?",
+          "required": true,
+          "options": [
+            {
+              "value": "bar",
+              "label": "Bar"
+            },
+            {
+              "value": "stage",
+              "label": "Stage crew"
+            },
+            {
+              "value": "info",
+              "label": "Information point"
+            },
+            {
+              "value": "other",
+              "label": "Another team"
+            }
+          ],
+          "display": "radio"
+        },
+        {
+          "key": "team_other",
+          "type": "text",
+          "label": "Which one?",
+          "required": true,
+          "showIf": {
+            "field": "team",
+            "in": [
+              "other"
+            ]
+          }
+        },
+        {
+          "key": "hours",
+          "type": "number",
+          "label": "Hours a day",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "key": "arrival",
+          "type": "date",
+          "label": "Arrival date"
+        },
+        {
+          "key": "perks",
+          "type": "info",
+          "label": "What you get",
+          "help": "A pass for the whole festival, meals on your shifts and a place at the crew camp."
+        },
+        {
+          "key": "comment",
+          "type": "textarea",
+          "label": "Anything we should know?"
+        }
+      ],
+      "submitLabel": "Sign up",
+      "successMessage": "**Thank you!** We will write to you within a week.",
+      "successButtonLabel": "Back to the home page",
+      "successButtonUrl": "/",
+      "maxSubmissions": 200,
+      "onePerEmail": true,
+      "closedMessage": "The team is complete. See you at the festival!",
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.407873Z"
+    }
+  ],
+  "tombstones": []
+}

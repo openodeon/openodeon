@@ -1,0 +1,64 @@
+{
+  "proto": 1,
+  "collection": "collections",
+  "cursor": "7700000000000000000060",
+  "upserts": [
+    {
+      "id": "c0110000-0000-4000-8000-000000000001",
+      "key": "food-trucks",
+      "name": "Food trucks",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "minLength": 1,
+            "x-odeon-role": "title"
+          },
+          "menu": {
+            "type": "string",
+            "title": "Menu",
+            "x-odeon-translatable": true,
+            "maxLength": 500,
+            "x-odeon-role": "text"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Pitch",
+            "x-odeon-ref": "place"
+          },
+          "vegetarian": {
+            "type": "boolean",
+            "title": "Vegetarian"
+          },
+          "priceFrom": {
+            "type": "number",
+            "title": "Price from",
+            "minimum": 0
+          },
+          "cuisines": {
+            "type": "array",
+            "title": "Cuisines",
+            "items": {
+              "type": "string",
+              "enum": [
+                "burgers",
+                "crepes",
+                "vegan"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.969667Z"
+    }
+  ],
+  "tombstones": []
+}

@@ -1,0 +1,72 @@
+{
+  "proto": 1,
+  "schemaVersion": 1,
+  "locale": "fr",
+  "capsHash": "c3d5c89925e1f611fb5bd735eb44477535c8a17aac5e79e015cb10c7d5576e8e",
+  "minSupportedBuild": 1,
+  "recommendedBuild": 3,
+  "maintenance": { "message": "" },
+  "killSwitches": ["block:hero@1", "block:video@1"],
+  "event": {
+    "id": "e7e00000-0000-4000-8000-000000000001",
+    "perpetual": false,
+    "timeZone": "Europe/Paris",
+    "defaultLocale": "en",
+    "enabledLocales": ["en", "fr"],
+    "editionId": "0c000000-0000-4000-8000-000000000001",
+    "dayStartsAt": "06:00",
+    "futureEventKey": 1
+  },
+  "screens": [
+    {
+      "id": "programme",
+      "title": "Programme",
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "schedule@1",
+          "variant": "list",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "filter": { "day": "2027-07-10", "when": "soon" },
+              "sort": "start",
+              "limit": 3
+            },
+            "groupBy": "place"
+          }
+        },
+        { "id": "b2", "type": "lineup@4", "props": { "query": { "source": "people" } } },
+        { "id": "b3", "type": "schedule@1", "props": { "groupBy": "day" } },
+        "not a block",
+        {
+          "id": "b4",
+          "type": "schedule@1",
+          "props": { "query": { "source": "exhibitors" }, "futureProp": 1 }
+        }
+      ]
+    }
+  ],
+  "strings": { "app.favorites.add": "Ajouter aux favoris" },
+  "app": {
+    "version": 4,
+    "name": "Festival démo",
+    "homeScreenId": "programme",
+    "navigation": {
+      "tabs": [
+        { "id": "t1", "screenId": "programme", "label": "Programme", "icon": "calendar" },
+        { "id": "t2", "screenId": "programme", "label": "Demain", "icon": "hologram" }
+      ],
+      "more": [],
+      "futureNavigationKey": true
+    },
+    "theme": {
+      "colors": { "background": "#ffffff", "primary": "#111111" },
+      "radius": "large",
+      "density": "comfortable",
+      "fontDesign": "rounded",
+      "motion": "subtle"
+    },
+    "measurement": "always"
+  }
+}

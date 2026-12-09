@@ -1,0 +1,26 @@
+<div data-block-id="fx-video-vimeo" class="oa-video">
+<div class="oa-video-body">
+<div class="oa-video-player" role="button" aria-label="Video abspielen">
+<span class="oa-art" style="--art-x:-20px;--art-y:50px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-aai9j4" x1="0.883" y1="0" x2="0.117" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.728">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.747">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-aai9j4)">
+</rect>
+</svg>
+</span>
+<span class="oa-video-play">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 3 20 12 6 21Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>

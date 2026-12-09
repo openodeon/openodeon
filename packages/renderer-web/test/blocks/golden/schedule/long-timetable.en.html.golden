@@ -1,0 +1,210 @@
+<section data-block-id="fx-schedule-long-timetable" class="band schedule schedule-timetable">
+<div class="wrap">
+<nav class="schedule-daynav" aria-label="Days" data-odeon-param="day">
+<a class="schedule-daynav-step" href="/?day=2027-07-09" rel="prev" aria-label="Previous day: Friday, July 9">
+<span aria-hidden="true">‹</span>
+</a>
+<details class="schedule-daymenu">
+<summary aria-label="Pick a day: Saturday, July 10">Saturday, July 10</summary>
+<div class="schedule-daymenu-list">
+<div class="schedule-daymenu-month">
+<p class="small-heading">May</p>
+<ul>
+<li>
+<a href="/?day=2027-05-14" data-day="2027-05-14" aria-label="Friday, May 14">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">14</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-05-28" data-day="2027-05-28" aria-label="Friday, May 28">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">28</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">June</p>
+<ul>
+<li>
+<a href="/?day=2027-06-11" data-day="2027-06-11" aria-label="Friday, June 11">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">11</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-06-25" data-day="2027-06-25" aria-label="Friday, June 25">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">25</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">July</p>
+<ul>
+<li>
+<a href="/?day=2027-07-09" data-day="2027-07-09" aria-label="Friday, July 9">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">9</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-07-10" data-day="2027-07-10" aria-label="Saturday, July 10" aria-current="true">
+<span aria-hidden="true">Sat</span> <span aria-hidden="true">10</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-07-11" data-day="2027-07-11" aria-label="Sunday, July 11">
+<span aria-hidden="true">Sun</span> <span aria-hidden="true">11</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-07-16" data-day="2027-07-16" aria-label="Friday, July 16">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">16</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-07-23" data-day="2027-07-23" aria-label="Friday, July 23">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">23</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">August</p>
+<ul>
+<li>
+<a href="/?day=2027-08-06" data-day="2027-08-06" aria-label="Friday, August 6">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">6</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-08-20" data-day="2027-08-20" aria-label="Friday, August 20">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">20</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">September</p>
+<ul>
+<li>
+<a href="/?day=2027-09-10" data-day="2027-09-10" aria-label="Friday, September 10">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">10</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-09-24" data-day="2027-09-24" aria-label="Friday, September 24">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">24</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">October</p>
+<ul>
+<li>
+<a href="/?day=2027-10-08" data-day="2027-10-08" aria-label="Friday, October 8">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">8</span>
+</a>
+</li>
+<li>
+<a href="/?day=2027-10-22" data-day="2027-10-22" aria-label="Friday, October 22">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">22</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="schedule-daymenu-month">
+<p class="small-heading">November</p>
+<ul>
+<li>
+<a href="/?day=2027-11-05" data-day="2027-11-05" aria-label="Friday, November 5">
+<span aria-hidden="true">Fri</span> <span aria-hidden="true">5</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<a class="schedule-daynav-step" href="/?day=2027-07-11" rel="next" aria-label="Next day: Sunday, July 11">
+<span aria-hidden="true">›</span>
+</a>
+</nav>
+<h2 class="schedule-group visually-hidden" data-group="2027-07-10">Saturday, July 10</h2>
+<div class="schedule-scroll" role="region" aria-label="Saturday, July 10" tabindex="0" style="--minutes:660" data-odeon-axis="2027-07-10T12:00:00Z" data-odeon-axis-minutes="660">
+<div class="schedule-axis" aria-hidden="true">
+<span class="schedule-corner">
+</span>
+<div class="schedule-hours">
+<span class="schedule-hour" style="--m:0">
+<time datetime="2027-07-10T12:00:00Z">2:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:60">
+<time datetime="2027-07-10T13:00:00Z">3:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:120">
+<time datetime="2027-07-10T14:00:00Z">4:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:180">
+<time datetime="2027-07-10T15:00:00Z">5:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:240">
+<time datetime="2027-07-10T16:00:00Z">6:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:300">
+<time datetime="2027-07-10T17:00:00Z">7:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:360">
+<time datetime="2027-07-10T18:00:00Z">8:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:420">
+<time datetime="2027-07-10T19:00:00Z">9:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:480">
+<time datetime="2027-07-10T20:00:00Z">10:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:540">
+<time datetime="2027-07-10T21:00:00Z">11:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:600">
+<time datetime="2027-07-10T22:00:00Z">12:00 AM</time>
+</span>
+</div>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000005">
+<h3 class="schedule-lane-name">Talks tent</h3>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000006" style="--m:0;--d:90;--row:0">
+<span>
+<span class="schedule-slot-name">Exhibition match</span>
+<time class="schedule-slot-time" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+</span>
+</li>
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000007" style="--m:120;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Sound engineering 101</span>
+<time class="schedule-slot-time" datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+</span>
+</li>
+</ol>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000003">
+<h3 class="schedule-lane-name">Main stage</h3>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000008" style="--m:570;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Midnight Choir</span>
+<time class="schedule-slot-time" datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+</span>
+</li>
+</ol>
+</div>
+</div>
+<div class="schedule-untimed">
+<h3 class="small-heading">Time to be announced</h3>
+<ul>
+<li data-session-id="5e550000-0000-4000-8000-000000000011">
+<span class="schedule-untimed-name">Secret set</span> <span class="schedule-untimed-place">Main stage</span>
+</li>
+</ul>
+</div>
+</div>
+</section>

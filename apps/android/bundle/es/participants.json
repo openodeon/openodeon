@@ -1,0 +1,2642 @@
+{
+  "proto": 1,
+  "collection": "participants",
+  "cursor": "9390000000000000001241",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "84f5c6a2-026e-4333-9089-c0601aabdfa2",
+      "kind": "group",
+      "name": "Los Trasnochadores",
+      "slug": "los-trasnochadores",
+      "bio": "Nueve músicos de Bilbao que llevan quince años cerrando verbenas, salas y plazas de toros con una sola norma: nadie se sienta. Su ska le debe tanto al rocksteady jamaicano como a las fanfarrias del norte, con tres vientos que nunca tocan una nota de más. Traen *Hora de cierre*, grabado en directo y de un tirón.",
+      "imageId": "64c7443c-4734-4b4b-9113-2a8cc4853bbe",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-trasnochadores.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-trasnochadores",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Bilbao"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 0,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.22686Z"
+    },
+    {
+      "id": "bece7cf6-ac65-480b-b47b-e8e7d839af6b",
+      "kind": "group",
+      "name": "Harmattan Express",
+      "slug": "harmattan-express",
+      "bio": "Catorce personas en escena, dos baterías y una sección de metales que no descansa: Harmattan Express es la gran orquesta de afrobeat que ha dado Lagos en esta década. Sus canciones duran lo que tienen que durar, a menudo más de diez minutos, y hablan de apagones, atascos y alcaldes. Es su primera gira por la península.",
+      "imageId": "3b39eb14-a9ac-4e75-8a0d-989829ff7cba",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://harmattan-express.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/harmattan-express",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lagos"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.229604Z"
+    },
+    {
+      "id": "ffc3b072-d449-4d20-a68c-e41fd3f22be8",
+      "kind": "person",
+      "name": "Lady Calima",
+      "slug": "lady-calima",
+      "bio": "Creció entre los sound systems de los barrios altos de Las Palmas y hoy es la voz más rápida del dancehall en castellano. Lady Calima escribe sobre la isla, las madres que lo sostienen todo y las noches que se alargan, y lo canta sobre ritmos que produce ella misma. Presenta en el festival su tercer disco, *Polvo en suspensión*.",
+      "imageId": "502047c8-c610-42a3-90b1-3091f6be906b",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://lady-calima.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/lady-calima",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Las Palmas de Gran Canaria"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 2,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.230989Z"
+    },
+    {
+      "id": "779b4c0d-540f-4459-98ef-7da4a78d2ab7",
+      "kind": "person",
+      "name": "Papa Zeke Montrose",
+      "slug": "papa-zeke-montrose",
+      "bio": "Ezekiel Montrose grabó su primer sencillo con diecisiete años y lleva más de cincuenta cantando con la misma voz grave y sin prisa. Sus discos de los setenta se siguen reeditando, y los más jóvenes los conocen por los samples. Llega con una banda de ocho músicos y un repertorio que recorre toda su carrera.",
+      "sortName": "Montrose, Papa Zeke",
+      "imageId": "da0d335d-1d31-477e-9d45-da5e00087aa6",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://papa-zeke-montrose.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/papa-zeke-montrose",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Port Antonio, Jamaica"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 3,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.232252Z"
+    },
+    {
+      "id": "baba93e8-d097-41cf-8e36-965a6eb46c8e",
+      "kind": "group",
+      "name": "La Chalupa Eléctrica",
+      "slug": "la-chalupa-electrica",
+      "bio": "Acordeón, guacharaca, dos sintetizadores y un bajo que se oye desde el camping. La Chalupa Eléctrica coge la cumbia de los picós de la costa colombiana y se la lleva a la pista de baile de madrugada. En directo no hay pausas entre canciones: el concierto es una sola pieza de hora y media.",
+      "imageId": "7087f048-1099-4534-a7d0-2dd1563725cf",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://la-chalupa-electrica.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/la-chalupa-electrica",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Bogotá"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 4,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.233448Z"
+    },
+    {
+      "id": "6b63a967-0897-4188-9311-a16ad9aa3c86",
+      "kind": "group",
+      "name": "The Windward Assembly",
+      "slug": "the-windward-assembly",
+      "bio": "Un colectivo de Kingston que reúne a tres generaciones de músicos de estudio alrededor de un trío vocal. Tocan roots como se tocaba cuando la cinta era cara: arreglos justos, armonías a tres voces y un bajo que manda. Su directo incluye un tramo de dub mezclado en vivo desde el propio escenario.",
+      "imageId": "b02edce7-b840-4b57-b933-b8c2c14df102",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://the-windward-assembly.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/the-windward-assembly",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Kingston"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 5,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.234691Z"
+    },
+    {
+      "id": "53aab8bc-e93d-42b2-8a77-6ac507b20d80",
+      "kind": "group",
+      "name": "Los Hijos del Faro",
+      "slug": "los-hijos-del-faro",
+      "bio": "Empezaron tocando en el paseo marítimo de Cádiz y hoy llenan recintos a los dos lados del Atlántico. Los Hijos del Faro mezclan reggae, rumba y coplas de carnaval, con letras que media playa se sabe de memoria. Cierran el festival, como manda la costumbre desde hace seis ediciones.",
+      "imageId": "0aa88d72-c00f-413f-9939-716bebb1d1fd",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-hijos-del-faro.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-hijos-del-faro",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Cádiz"
+        }
+      ],
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 6,
+      "rank": 1,
+      "updatedAt": "2026-12-04T15:46:15.236245Z"
+    },
+    {
+      "id": "b66796dc-1a38-4646-98a9-d826f0006191",
+      "kind": "group",
+      "name": "Djeliya Nova",
+      "slug": "djeliya-nova",
+      "bio": "Dos koras, un ngoni, una guitarra eléctrica y una batería que no estaba en la tradición. Los cinco de Djeliya Nova vienen de familias de griots y cuentan las historias de siempre a un público que ya no vive en el pueblo. Su último disco se grabó entre un patio de Bamako y un garaje de Marsella.",
+      "imageId": "2102a22b-450b-4a6f-8a60-c2bf1fb58d0f",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://djeliya-nova.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/djeliya-nova",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Bamako / Marsella"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 8,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.238866Z"
+    },
+    {
+      "id": "dc45803f-e898-4bdc-9965-8a78c469b182",
+      "kind": "group",
+      "name": "Marea Baja Sound System",
+      "slug": "marea-baja-sound-system",
+      "bio": "Ocho cajas de graves construidas a mano en un taller del Cabanyal y una colección de dubplates que no suena en ningún otro sitio. Marea Baja lleva veinte años montando sesiones en plazas, huertas y naves, siempre con el volumen justo para que el pecho vibre y los oídos aguanten. En el Pinar Dub juegan en casa.",
+      "imageId": "970cb0af-4dc2-4bf2-9322-a592c09a8789",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://marea-baja-sound-system.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/marea-baja-sound-system",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Valencia"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 9,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.240146Z"
+    },
+    {
+      "id": "f0820201-20f4-45a3-a4e9-e960d61cd6df",
+      "kind": "group",
+      "name": "Nyah Solstice",
+      "slug": "nyah-solstice",
+      "bio": "Banda de roots británico formada en los locales de ensayo de Handsworth. Tres tambores nyabinghi abren cada concierto antes de que entre la sección de vientos, y a partir de ahí todo va despacio y pesa mucho. Llevan dos décadas girando sin haber cambiado de bajista.",
+      "imageId": "ac1c3bfa-a0f6-4dbb-9752-d4d98ac53a24",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://nyah-solstice.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/nyah-solstice",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Birmingham"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 10,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.241451Z"
+    },
+    {
+      "id": "19a1098d-534c-4eef-9f94-f5291849f7ca",
+      "kind": "person",
+      "name": "Empress Odalys",
+      "slug": "empress-odalys",
+      "bio": "Cantante formada en los coros de Santiago que descubrió el reggae en una cinta que llegó en barco. Odalys canta en español, en inglés y en patois sin cambiar de registro, y sus conciertos acaban siempre con el público haciendo las segundas voces. Además imparte en el festival un taller de armonías.",
+      "imageId": "865bcc37-6c38-4d3b-9344-3b9f895feba8",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://empress-odalys.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/empress-odalys",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Santiago de Cuba"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 11,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.242742Z"
+    },
+    {
+      "id": "6f1bdf87-cdc9-4688-8881-ff04beac680e",
+      "kind": "group",
+      "name": "Banda Malecón 62",
+      "slug": "banda-malecon-62",
+      "bio": "Once músicos de conservatorio que decidieron que el ska también podía tocarse con tumbadoras. El número del nombre es el portal donde ensayaban, frente al mar. Su directo salta del ska al son y al mambo sin avisar.",
+      "imageId": "d2abb0de-bd7e-43ba-8974-8344bde895f0",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://banda-malecon-62.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/banda-malecon-62",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "La Habana"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "schemaVersion": 1,
+      "position": 12,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.244014Z"
+    },
+    {
+      "id": "b1613414-77e0-4ee6-85e8-6f8ca2749d16",
+      "kind": "group",
+      "name": "Los Arquitectos del Eco",
+      "slug": "los-arquitectos-del-eco",
+      "bio": "Un cuarteto que toca dub en directo, con instrumentos, y lo mezcla sobre la marcha con una mesa analógica plantada en medio del escenario. Cada concierto es una versión distinta de las mismas ocho piezas. Su técnico de sonido figura en los créditos como quinto miembro.",
+      "imageId": "4edc065b-40ed-40f9-a794-10deb8448dee",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-arquitectos-del-eco.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-arquitectos-del-eco",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Madrid"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 13,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.245231Z"
+    },
+    {
+      "id": "972ce32d-d3a7-4df0-b268-f8befb86fcf2",
+      "kind": "person",
+      "name": "Selector Tramuntana",
+      "slug": "selector-tramuntana",
+      "bio": "Coleccionista y selector, treinta años buscando sencillos jamaicanos en ferias, sótanos y herencias. Pincha solo con vinilo, cuenta la historia de cada disco si le preguntas y no repite una sesión. Su programa de radio de los domingos es una institución en la costa.",
+      "imageId": "8f6f458b-fa87-47fd-b2be-4f9875c05d2e",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://selector-tramuntana.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/selector-tramuntana",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Girona"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 14,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.246632Z"
+    },
+    {
+      "id": "0c898274-59d8-41d0-8ecd-35df92d0c366",
+      "kind": "group",
+      "name": "Kwabena Osafo y Los Vientos",
+      "slug": "kwabena-osafo-y-los-vientos",
+      "bio": "Kwabena Osafo llegó a Barcelona con una guitarra y el highlife de su padre en la cabeza. Con Los Vientos, cuatro metales del barrio del Raval, lo ha convertido en una música de baile luminosa y elástica. Cantan en twi, en castellano y en catalán.",
+      "sortName": "Osafo, Kwabena",
+      "imageId": "8d4bf417-0f63-45d8-84b0-4ef2c21b59b9",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://kwabena-osafo.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/kwabena-osafo",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Acra / Barcelona"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "schemaVersion": 1,
+      "position": 15,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.247919Z"
+    },
+    {
+      "id": "7a32b155-6b3f-4dfb-ae2b-c262af3f1339",
+      "kind": "group",
+      "name": "Cumbia Salitre",
+      "slug": "cumbia-salitre",
+      "bio": "Guitarras con mucho eco, un órgano de feria y timbales: la chicha de los barrios de Lima tal como sonaba en los setenta, tocada por gente que no había nacido. Cumbia Salitre rescata canciones de sellos desaparecidos y escribe las suyas con el mismo veneno.",
+      "imageId": "64babe0a-ebde-4a15-881e-08904f7f3444",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://cumbia-salitre.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/cumbia-salitre",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lima"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 16,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.24922Z"
+    },
+    {
+      "id": "144152bf-cdc8-4093-b224-d8ad409e5c41",
+      "kind": "group",
+      "name": "Las Hermanas Zaguán",
+      "slug": "las-hermanas-zaguan",
+      "bio": "Tres hermanas, un cajón, palmas y una guitarra que a ratos suena a reggae. Aprendieron a cantar en el zaguán de la casa de su abuela, de ahí el nombre. Sus tangos y bulerías a contratiempo han abierto una puerta por la que ya pasa media escena.",
+      "imageId": "379da51b-5f72-4f05-ac92-1eaf48407e57",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://las-hermanas-zaguan.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/las-hermanas-zaguan",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Sevilla"
+        }
+      ],
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 17,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.2505Z"
+    },
+    {
+      "id": "20fbc763-74ab-4874-beb3-93a8d699870f",
+      "kind": "person",
+      "name": "Tommy Pimento",
+      "slug": "tommy-pimento",
+      "bio": "Deejay de la vieja escuela con la dicción de un locutor de carreras. Tommy Pimento se hizo un nombre en los bailes de la costa norte de Jamaica y lleva diez años sin bajarse de los escenarios europeos. Improvisa sobre lo que ve: es probable que salgas en alguna rima.",
+      "sortName": "Pimento, Tommy",
+      "imageId": "8a7ed437-a518-4c0d-9503-dea7078c6d4e",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://tommy-pimento.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/tommy-pimento",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Montego Bay"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 18,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.251853Z"
+    },
+    {
+      "id": "43111ce6-b6be-4aca-bcd3-4ebaf264e725",
+      "kind": "group",
+      "name": "Raíz Pacífica",
+      "slug": "raiz-pacifica",
+      "bio": "Marimba de chonta, cununos, guasá y cuatro voces del Pacífico colombiano. Raíz Pacífica toca currulaos y arrullos, la música de los ríos, con la energía de una banda que cierra noches. La marimba viaja en una caja hecha a medida que ocupa media furgoneta.",
+      "imageId": "9051477a-2bc8-4bef-b4c7-5694f765a85d",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://raiz-pacifica.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/raiz-pacifica",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Cali"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451",
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 19,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.253152Z"
+    },
+    {
+      "id": "f44ce7bb-32b6-42f8-95ab-d259c002cc28",
+      "kind": "group",
+      "name": "The Brixham Shufflers",
+      "slug": "the-brixham-shufflers",
+      "bio": "Ska y rocksteady de puerto pesquero inglés: órgano, contratiempo y letras sobre mareas, pubs y autobuses que no llegan. Siete músicos con traje, aunque haga treinta grados. Llevan todo el verano de gira por la costa mediterránea.",
+      "imageId": "3dd9e954-c3fd-4755-a358-6570b482c8e4",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://the-brixham-shufflers.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/the-brixham-shufflers",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Devon"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 20,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.254425Z"
+    },
+    {
+      "id": "b065a072-3bce-4acb-b6e7-99506d35e443",
+      "kind": "person",
+      "name": "Efua Lartekai",
+      "slug": "efua-lartekai",
+      "bio": "Cantante y saxofonista que dirige a su banda con un gesto de la ceja. Efua Lartekai mezcla el highlife de las orquestas de baile de Ghana con funk y con las canciones que se cantan en el mercado. Su versión en directo de *Adwuma* pasa de los quince minutos.",
+      "sortName": "Lartekai, Efua",
+      "imageId": "48362d99-c700-4b1c-8063-be3e03e16ed4",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://efua-lartekai.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/efua-lartekai",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Kumasi"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 21,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.255672Z"
+    },
+    {
+      "id": "5407382d-7acb-4014-9dfd-61972e686455",
+      "kind": "person",
+      "name": "Hermano León",
+      "slug": "hermano-leon",
+      "bio": "Cantautor de reggae con guitarra española. Hermano León escribe canciones largas, de las que cuentan algo, sobre el Albaicín, los trabajos de temporada y la gente que se va. Este año comparte escenario una noche con Papa Zeke Montrose, a quien lleva versionando toda la vida.",
+      "imageId": "e746439e-0073-4f9d-875f-287b6259444c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://hermano-leon.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/hermano-leon",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Granada"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "schemaVersion": 1,
+      "position": 22,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.257016Z"
+    },
+    {
+      "id": "fd3c9133-b4f6-4596-a71f-122f8d2366dd",
+      "kind": "group",
+      "name": "Tambores de Ultramar",
+      "slug": "tambores-de-ultramar",
+      "bio": "Veintidós percusionistas y dos cantantes de un bloco de Salvador. Tocan samba-reggae: surdos graves, repiques y una coreografía que hace que todos los tambores giren a la vez. Antes del concierto recorren el recinto en pasacalles, así que los oirás llegar.",
+      "imageId": "1b63bdf8-3094-4fdc-acf9-a84392946015",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://tambores-de-ultramar.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/tambores-de-ultramar",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Salvador de Bahía"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 23,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.258223Z"
+    },
+    {
+      "id": "4635bc21-dcb0-4b98-b6cc-95accf6ed86b",
+      "kind": "group",
+      "name": "La Abuela Hi-Fi",
+      "slug": "la-abuela-hi-fi",
+      "bio": "Sound system aragonés bautizado en honor a la abuela que les prestó el garaje. Preamplificador propio, seis cajas de graves y una selección que va del roots de los setenta al steppers más reciente. Tienen fama de sonar limpio a cualquier volumen.",
+      "imageId": "fc6a8392-1642-4c0f-bf64-e7798a1559cc",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://la-abuela-hi-fi.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/la-abuela-hi-fi",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Zaragoza"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 24,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.259439Z"
+    },
+    {
+      "id": "b63c56eb-008e-4861-bf8e-307c85488c59",
+      "kind": "group",
+      "name": "Huerta Rockers",
+      "slug": "huerta-rockers",
+      "bio": "Reggae de regadío. Los Huerta Rockers ensayan en un almacén de limones y cantan sobre acequias, calor y pueblos que se vacían, con una sección rítmica que podría haber grabado en Kingston. Veinte años de carrera y siguen yendo a los conciertos en la misma furgoneta.",
+      "imageId": "a92ab8ed-e8f4-4831-b45c-bf312cb66db6",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://huerta-rockers.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/huerta-rockers",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Murcia"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 25,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.26066Z"
+    },
+    {
+      "id": "ab3ec835-bbef-4a1b-9d5f-5faff1db1886",
+      "kind": "person",
+      "name": "Dama Ébano",
+      "slug": "dama-ebano",
+      "bio": "Nació en Malabo, creció en Móstoles y rapea en castellano, fang y pichi. Dama Ébano hace música de baile con la cabeza alta: afrobeats, dancehall y letras que no piden permiso. Su directo, con dos bailarinas y un percusionista, es de los que se comentan al día siguiente.",
+      "imageId": "986e330f-d821-4eb3-acd8-235757e5abde",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://dama-ebano.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/dama-ebano",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Malabo / Madrid"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e",
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "schemaVersion": 1,
+      "position": 26,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.261926Z"
+    },
+    {
+      "id": "9b5bdc69-ac01-49ef-b464-a5c83d7a5c03",
+      "kind": "group",
+      "name": "Orkestar Sedam Vetrova",
+      "slug": "orkestar-sedam-vetrova",
+      "bio": "Una fanfarria balcánica de doce metales y dos tambores cuyo nombre significa «orquesta de los siete vientos». Tocan bodas desde adolescentes y se nota: no hay compás raro que no hagan bailable. Tocan a pie de pista, sin escenario, y la despedida del festival corre de su cuenta.",
+      "imageId": "d9309cf3-e8d5-4c33-8231-f129faf28d01",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://orkestar-sedam-vetrova.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/orkestar-sedam-vetrova",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Novi Sad"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 27,
+      "rank": 2,
+      "updatedAt": "2026-12-04T15:46:15.263269Z"
+    },
+    {
+      "id": "949c4996-9b38-4a8d-b477-661fe9d265cc",
+      "kind": "group",
+      "name": "Los Niños del Garbí",
+      "slug": "los-ninos-del-garbi",
+      "bio": "La banda de ska de la provincia, con nombre de viento. Abren la primera noche en el escenario grande, a veinte minutos de su local de ensayo.",
+      "imageId": "380d0d7e-a5c7-42f8-a5ac-6b2b343e8cbe",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-ninos-del-garbi.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-ninos-del-garbi",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Tarragona"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 28,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.26453Z"
+    },
+    {
+      "id": "bc89e866-1174-4cf5-987c-02d624253ecc",
+      "kind": "group",
+      "name": "La Nyora Ska Band",
+      "slug": "la-nyora-ska-band",
+      "bio": "Ska cantado en valenciano y castellano, con dulzaina en lugar de trompeta. Una charanga de fiestas que se ha ido complicando la vida.",
+      "imageId": "cc6496a0-1baa-49de-adbc-93e3808ec4e6",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://la-nyora-ska-band.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/la-nyora-ska-band",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Castellón de la Plana"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "schemaVersion": 1,
+      "position": 29,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.265781Z"
+    },
+    {
+      "id": "fb2fa4d6-8eac-4ff8-9846-b7847d9d8507",
+      "kind": "person",
+      "name": "Queen Marabú",
+      "slug": "queen-marabu",
+      "bio": "Deejay y selectora que rima en wolof, francés y castellano. Tiene dos formatos: con banda a media tarde y a los platos de madrugada. Aquí hace los dos.",
+      "imageId": "d763a4db-a23a-4061-87ce-c9ae9bf137f2",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://queen-marabu.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/queen-marabu",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Dakar / Bilbao"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 30,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.267144Z"
+    },
+    {
+      "id": "eadf4fe9-470e-446a-af5b-89ad1a38fd28",
+      "kind": "group",
+      "name": "Los Primos del Delta",
+      "slug": "los-primos-del-delta",
+      "bio": "Cinco primos de las tierras del Ebro que tocan cumbia con acordeón diatónico y un bombo de banda de música. Cantan sobre arrozales, mosquitos y bodas.",
+      "imageId": "1b9d5f12-5d00-4c25-bd10-a85139598511",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-primos-del-delta.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-primos-del-delta",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Amposta"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 31,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.268455Z"
+    },
+    {
+      "id": "5a8760a0-5ad3-4791-b44c-c3eb0aa9f8a7",
+      "kind": "group",
+      "name": "Tortuga Steppers",
+      "slug": "tortuga-steppers",
+      "bio": "Dos productores y un melodicista. Steppers lento, de ahí la tortuga, con melodías de melódica que se te quedan tres días.",
+      "imageId": "4a2d37d0-4ea8-4cdd-9701-7bdc4f0dc24f",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://tortuga-steppers.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/tortuga-steppers",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Cartagena"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 32,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.269672Z"
+    },
+    {
+      "id": "2ea0f887-b287-43b0-8aa5-052dc78e7e09",
+      "kind": "group",
+      "name": "Salmuera Ska Club",
+      "slug": "salmuera-ska-club",
+      "bio": "Ska instrumental con espíritu de orquesta de baile: ocho músicos, partituras y solos por turnos. En carnaval salen de chirigota.",
+      "imageId": "8cf30c8c-27cf-4c73-bee8-d53fed066373",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://salmuera-ska-club.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/salmuera-ska-club",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Cádiz"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 33,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.270936Z"
+    },
+    {
+      "id": "7ea91968-ebf1-4cff-8b37-05a39791d2ba",
+      "kind": "group",
+      "name": "Mawu Rhythm Collective",
+      "slug": "mawu-rhythm-collective",
+      "bio": "Afrobeat togolés con órgano y guitarras entrelazadas. Los siete del colectivo se turnan para cantar y ninguno suelta su instrumento para hacerlo.",
+      "imageId": "a3416454-963c-4cce-8d75-637607b2772d",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://mawu-rhythm-collective.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/mawu-rhythm-collective",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lomé"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "schemaVersion": 1,
+      "position": 34,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.272127Z"
+    },
+    {
+      "id": "eb3a2303-69fc-4b8d-9673-2b8ed1b2cbd2",
+      "kind": "group",
+      "name": "Cumbia del Desvío",
+      "slug": "cumbia-del-desvio",
+      "bio": "Cumbia de barrio con teclado, güiro y una cantante que viene del punk. Las canciones duran dos minutos y medio, y ninguna sobra.",
+      "imageId": "b587161c-7194-4802-af4a-3029ac797ba1",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://cumbia-del-desvio.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/cumbia-del-desvio",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Buenos Aires"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 35,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.273422Z"
+    },
+    {
+      "id": "f96cf1ef-6246-44e8-b572-6bb078c3a18b",
+      "kind": "person",
+      "name": "Soledad Brava",
+      "slug": "soledad-brava",
+      "bio": "Cantante uruguaya que trae el candombe a la guitarra, acompañada por tres tambores: chico, repique y piano. Canta bajito y se le entiende todo.",
+      "sortName": "Brava, Soledad",
+      "imageId": "63eef11b-32bb-4785-bb95-290e4a64877c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://soledad-brava.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/soledad-brava",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Montevideo"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 36,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.274684Z"
+    },
+    {
+      "id": "7a9ec8ea-3303-414c-af2e-b8fad71b8fb4",
+      "kind": "group",
+      "name": "Lechuza Dub Foundation",
+      "slug": "lechuza-dub-foundation",
+      "bio": "Sound system navarro que solo sale de noche. Graves muy abajo, mucha cámara de eco y casi ninguna palabra al micro.",
+      "imageId": "2fb27743-48f1-4c55-9173-6e5817e88748",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://lechuza-dub-foundation.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/lechuza-dub-foundation",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Pamplona"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 37,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.275934Z"
+    },
+    {
+      "id": "b64b0cbd-de34-4fdd-a448-b2b6cacc92fc",
+      "kind": "person",
+      "name": "Ms. Guava",
+      "slug": "ms-guava",
+      "bio": "Bailarina antes que cantante, y se nota. Ms. Guava enseña cada paso que nombra en sus canciones, y da clase en el festival por las tardes.",
+      "imageId": "1aee0f40-2e0a-486f-8477-6af93fb3ecc1",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://ms-guava.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/ms-guava",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Kingston / Londres"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 38,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.277208Z"
+    },
+    {
+      "id": "c8240e68-3e0e-459a-9213-e0b6a9aa95a3",
+      "kind": "group",
+      "name": "Brigada Chancleta",
+      "slug": "brigada-chancleta",
+      "bio": "Ska, rumba y verdiales con humor de chiringuito. Tocan en chanclas por contrato.",
+      "imageId": "24510f3a-9cb8-401f-b94a-016cdf27f17c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://brigada-chancleta.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/brigada-chancleta",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Málaga"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "schemaVersion": 1,
+      "position": 39,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.278464Z"
+    },
+    {
+      "id": "888f0b38-57ef-4508-b78d-31b158eaf5fa",
+      "kind": "group",
+      "name": "Fanfarria Ultramarina",
+      "slug": "fanfarria-ultramarina",
+      "bio": "Diez metales y percusión que tocan afrobeat andando. Si no los encuentras en el escenario, búscalos entre el público.",
+      "imageId": "ef8a056d-93e7-49eb-a3c6-665e22bf461f",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://fanfarria-ultramarina.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/fanfarria-ultramarina",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Barcelona"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 40,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.279713Z"
+    },
+    {
+      "id": "59dc5cb5-bfe8-4cef-a97c-44dc18b96b3f",
+      "kind": "group",
+      "name": "Ceiba Sound",
+      "slug": "ceiba-sound",
+      "bio": "Roots dominicano con güira y tambora en la base. Dos cantantes que se responden como en un merengue de antes.",
+      "imageId": "0c28c28f-4af4-4c36-9664-baf23da5339a",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://ceiba-sound.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/ceiba-sound",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Santo Domingo"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 41,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.281117Z"
+    },
+    {
+      "id": "7bbfa5dd-ecbb-465f-9060-7e0972bbb72d",
+      "kind": "group",
+      "name": "Gnawa Atlántica",
+      "slug": "gnawa-atlantica",
+      "bio": "Un maestro del guembri y cuatro crótalos de Esauira, con un contrabajista y un batería gaditanos. Trance con vistas al mar.",
+      "imageId": "142526f4-e7eb-44e7-8800-a67632ca7e32",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://gnawa-atlantica.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/gnawa-atlantica",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Esauira / Cádiz"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 42,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.282381Z"
+    },
+    {
+      "id": "0684bd0f-f18b-4db3-8437-0f50bbc19702",
+      "kind": "person",
+      "name": "Sona Dramé",
+      "slug": "sona-drame",
+      "bio": "Korista de la Casamance, de las pocas mujeres que tocan el instrumento en público. Sola en el escenario, con veintiuna cuerdas y una voz muy clara.",
+      "sortName": "Dramé, Sona",
+      "imageId": "441b191c-df8b-4ebd-9f76-8da1c16097d1",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://sona-drame.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/sona-drame",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Ziguinchor"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 43,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.283658Z"
+    },
+    {
+      "id": "7c5b23ef-9083-4a2e-909a-bb7dca021d30",
+      "kind": "group",
+      "name": "Vermut Rocksteady Club",
+      "slug": "vermut-rocksteady-club",
+      "bio": "Rocksteady para la hora del vermut, desde la capital del vermut. Trío vocal, órgano y nada de prisa.",
+      "imageId": "a7e1db4f-5e1a-46a7-9f77-9641c2cbf4fa",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://vermut-rocksteady-club.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/vermut-rocksteady-club",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Reus"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 44,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.284913Z"
+    },
+    {
+      "id": "2ce29ce9-469e-446c-8c33-034aa15d5357",
+      "kind": "group",
+      "name": "Township Echo",
+      "slug": "township-echo",
+      "bio": "Reggae sudafricano con coros de isicathamiya y una guitarra que suena a maskandi. Seis voces, tres de ellas graves como un bajo.",
+      "imageId": "9c44695a-aa28-4163-9ca5-d655633e2e37",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://township-echo.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/township-echo",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Durban"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 45,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.286147Z"
+    },
+    {
+      "id": "3bfb9d6e-a3b6-4c01-90a7-269c8c2efe75",
+      "kind": "group",
+      "name": "Scirocco Ska Orchestra",
+      "slug": "scirocco-ska-orchestra",
+      "bio": "Big band siciliana de diecisiete músicos. Arreglos de película italiana de los sesenta sobre ritmo de ska.",
+      "imageId": "14e60bc6-a84e-4a7f-9603-017bd8a087d9",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://scirocco-ska-orchestra.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/scirocco-ska-orchestra",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Palermo"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 46,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.287391Z"
+    },
+    {
+      "id": "01ff3326-a18d-47dd-aa86-9d4d168610fa",
+      "kind": "group",
+      "name": "Addis Tezeta Band",
+      "slug": "addis-tezeta-band",
+      "bio": "Escalas etíopes, vibráfono y saxo barítono. Música para la última luz de la tarde, y por eso tocan en la playa a la puesta de sol.",
+      "imageId": "60483a9c-971c-4333-9297-1b8dd5c19987",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://addis-tezeta-band.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/addis-tezeta-band",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Adís Abeba"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 47,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.28873Z"
+    },
+    {
+      "id": "b2acca3a-9614-48b6-8486-75b86c0af429",
+      "kind": "group",
+      "name": "Sonido Jacaranda",
+      "slug": "sonido-jacaranda",
+      "bio": "Un sonidero de los de saludos al micro: cumbias rebajadas, dedicatorias y luces de colores. Trae cuaderno para apuntar tu saludo.",
+      "imageId": "75274944-22e9-4927-93f8-1a5051c4243e",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://sonido-jacaranda.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/sonido-jacaranda",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Ciudad de México"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "schemaVersion": 1,
+      "position": 48,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.290045Z"
+    },
+    {
+      "id": "736e84ce-d49c-4cf4-9870-2550f7e15c3d",
+      "kind": "group",
+      "name": "Lagos Night Shift",
+      "slug": "lagos-night-shift",
+      "bio": "Seis músicos de sesión que tocan juntos cuando acaban sus otros trabajos, de ahí el turno de noche. Afrobeat compacto, sin solos largos.",
+      "imageId": "c171b04d-fe61-4ab7-84dc-1f73865f1cd3",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://lagos-night-shift.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/lagos-night-shift",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lagos"
+        }
+      ],
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "schemaVersion": 1,
+      "position": 49,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.291265Z"
+    },
+    {
+      "id": "64de249f-ad74-4426-aabb-ff34610822ef",
+      "kind": "group",
+      "name": "Ironbridge Dub Collective",
+      "slug": "ironbridge-dub-collective",
+      "bio": "Sound system del norte de Inglaterra con torre de altavoces pintada de rojo. Steppers militante, sirenas y un MC que canta más que habla.",
+      "imageId": "bdabe777-b6eb-4eb2-9874-dac76881d8a2",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://ironbridge-dub-collective.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/ironbridge-dub-collective",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Leeds"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 50,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.292584Z"
+    },
+    {
+      "id": "e1d771b6-f547-46d9-a43e-7ff025c8c581",
+      "kind": "group",
+      "name": "Dones del Dub",
+      "slug": "dones-del-dub",
+      "bio": "Colectivo de selectoras, técnicas y cantantes que monta su propio equipo. Sesiones largas, micro abierto y cero postureo.",
+      "imageId": "779ad2dd-a030-467b-842e-2ea3e8dd6822",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://dones-del-dub.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/dones-del-dub",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Barcelona"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 51,
+      "rank": 3,
+      "updatedAt": "2026-12-04T15:46:15.293814Z"
+    },
+    {
+      "id": "910a8a22-7899-4672-a3f4-5af5ea4bafe2",
+      "kind": "group",
+      "name": "Dub de Secano",
+      "slug": "dub-de-secano",
+      "bio": "Dub hecho lejos del mar: seco, espacioso y con ecos de llanura.",
+      "imageId": "b0d635cf-69ca-4da4-a015-945740608d63",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://dub-de-secano.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/dub-de-secano",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Albacete"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 52,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.295094Z"
+    },
+    {
+      "id": "40aeccbd-0984-4361-bfdb-d2b621b0d6a6",
+      "kind": "group",
+      "name": "Llevant Hi-Fi",
+      "slug": "llevant-hi-fi",
+      "bio": "Dos hermanos y un equipo de cuatro cajas que cabe en un remolque. Abren el Pinar Dub la primera noche.",
+      "imageId": "e37f7405-8ada-4d7e-94a2-e7d5faabb36c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://llevant-hi-fi.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/llevant-hi-fi",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Alicante"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 53,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.296398Z"
+    },
+    {
+      "id": "7b66eb0b-2bf6-4d4f-ab47-3dee6597bd78",
+      "kind": "person",
+      "name": "Petirrojo",
+      "slug": "petirrojo",
+      "bio": "Cantautor gallego con guitarra y pedal de loop. Reggae pequeño, de cocina, cantado en gallego.",
+      "imageId": "59d90457-5d3c-4312-8de6-95fb3793be41",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://petirrojo.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/petirrojo",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Vigo"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 54,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.297604Z"
+    },
+    {
+      "id": "8f48d6e1-4439-4c41-af63-28cffc03dd16",
+      "kind": "group",
+      "name": "Son del Varadero",
+      "slug": "son-del-varadero",
+      "bio": "Cumbia y son tocados por marineros jubilados y sus nietos. Ensayan en el varadero del puerto.",
+      "imageId": "fdaeee87-3301-4339-94d9-5afb9a7e746f",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://son-del-varadero.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/son-del-varadero",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Vinaròs"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 55,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.298823Z"
+    },
+    {
+      "id": "f1175101-fb60-43b7-9f4c-417cefba393c",
+      "kind": "person",
+      "name": "Deejay Anchoa",
+      "slug": "deejay-anchoa",
+      "bio": "Residente de La Lonja desde que La Lonja existe. Dancehall de los noventa y ninguna petición atendida.",
+      "imageId": "0c5c119f-d2d2-4a9d-881a-32da154c423e",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://deejay-anchoa.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/deejay-anchoa",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Santander"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 56,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.300258Z"
+    },
+    {
+      "id": "f932ffc3-e375-4ccf-8189-402d0ff3c1b4",
+      "kind": "group",
+      "name": "Iya Ilu Ensemble",
+      "slug": "iya-ilu-ensemble",
+      "bio": "Cuatro tambores parlantes y una cantante. Los tambores dicen frases en yoruba, y ella las traduce entre canción y canción.",
+      "imageId": "af810a59-5782-406b-a33d-3c2749b792cb",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://iya-ilu-ensemble.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/iya-ilu-ensemble",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Ibadán"
+        }
+      ],
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "schemaVersion": 1,
+      "position": 57,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.301574Z"
+    },
+    {
+      "id": "1b3f16cb-12e0-478c-a36d-d896151ab3c5",
+      "kind": "group",
+      "name": "Los Escalabrados",
+      "slug": "los-escalabrados",
+      "bio": "Ska rápido de local de ensayo: tres acordes, dos vientos y un cantante que no para quieto.",
+      "imageId": "45b2aecd-7700-48e1-a013-b945e6f13a39",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://los-escalabrados.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/los-escalabrados",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Zaragoza"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 58,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.302833Z"
+    },
+    {
+      "id": "43778dd7-2196-4e8c-b044-d56154c72ee3",
+      "kind": "person",
+      "name": "Abril Carmesí",
+      "slug": "abril-carmesi",
+      "bio": "Voz nueva del reggae valenciano. Su primer EP lo grabó en casa, con las persianas bajadas para que no se colara la calle.",
+      "imageId": "a9320643-0a90-4feb-9464-ff54aee2189c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://abril-carmesi.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/abril-carmesi",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Valencia"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 59,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.304177Z"
+    },
+    {
+      "id": "eb37f24a-2e8b-4573-b44e-00392ae6696e",
+      "kind": "group",
+      "name": "Limonero Sound",
+      "slug": "limonero-sound",
+      "bio": "Sound system de huerta, montado entre limoneros los fines de semana. Selección roots y mucho digital de los ochenta.",
+      "imageId": "4ee63d1f-ac52-4ae6-8bc7-1d0260f27bc4",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://limonero-sound.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/limonero-sound",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Murcia"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 60,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.305456Z"
+    },
+    {
+      "id": "3e4cecd2-e69c-4a91-918c-0d7520f07a78",
+      "kind": "group",
+      "name": "Atalaya Dub Station",
+      "slug": "atalaya-dub-station",
+      "bio": "Un productor y una cantante que hacen dub con grabaciones de campo del desierto de Tabernas.",
+      "imageId": "c88f96fc-33f1-491a-951a-66a90b7d9901",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://atalaya-dub-station.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/atalaya-dub-station",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Almería"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 61,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.306775Z"
+    },
+    {
+      "id": "0d93a389-b6d8-4d61-9684-a53f044562a5",
+      "kind": "group",
+      "name": "Papaya Riddim Section",
+      "slug": "papaya-riddim-section",
+      "bio": "Batería, bajo y teclados que tocan en directo los ritmos que otros pinchan. Cada noche invitan a quien pase por allí con un micro.",
+      "imageId": "7e50f122-a14b-493d-8c4d-f41e7731d8a5",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://papaya-riddim-section.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/papaya-riddim-section",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Santa Cruz de Tenerife"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 62,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.308001Z"
+    },
+    {
+      "id": "c42c8af7-db82-4d87-8337-397889a9d23a",
+      "kind": "group",
+      "name": "Chévere Hi-Power",
+      "slug": "chevere-hi-power",
+      "bio": "Tres selectores venezolanos que cierran La Lonja a las cuatro. Dancehall, raptor house y algún merengue cuando nadie lo espera.",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://chevere-hi-power.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/chevere-hi-power",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Caracas / Madrid"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 63,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.311422Z"
+    },
+    {
+      "id": "b7b05158-da6b-4807-a17a-0b7baf910fbd",
+      "kind": "group",
+      "name": "Mar de Leva",
+      "slug": "mar-de-leva",
+      "bio": "Sexteto de roots con dos voces femeninas al frente. Ganaron el concurso de maquetas del festival hace dos años.",
+      "imageId": "b9cdb25e-5920-44d8-b818-be598a1c0c32",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://mar-de-leva.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/mar-de-leva",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Castellón de la Plana"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 64,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.312706Z"
+    },
+    {
+      "id": "b7d46f64-23ce-424b-92f2-15d69977b200",
+      "kind": "group",
+      "name": "Calle Zumaque",
+      "slug": "calle-zumaque",
+      "bio": "Rumba, reggae y guitarra flamenca de una calle concreta del casco viejo. Los vecinos salen en el primer videoclip.",
+      "imageId": "6f905457-74af-4e85-987f-fa188163c956",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://calle-zumaque.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/calle-zumaque",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Córdoba"
+        }
+      ],
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "schemaVersion": 1,
+      "position": 65,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.314009Z"
+    },
+    {
+      "id": "d38e3b39-d302-4ff2-9f95-2e061edc0c1b",
+      "kind": "group",
+      "name": "Garonne Steppers",
+      "slug": "garonne-steppers",
+      "bio": "Sound system francés de la escuela de los graves físicos. Traen su propio preamplificador en el equipaje de mano.",
+      "imageId": "7401a6fe-8e7b-431b-8afd-23e471b4197e",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://garonne-steppers.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/garonne-steppers",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Burdeos"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 66,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.315475Z"
+    },
+    {
+      "id": "3bd21fae-df1e-47f3-802c-b343214ea2b7",
+      "kind": "group",
+      "name": "Sardinha Dub Club",
+      "slug": "sardinha-dub-club",
+      "bio": "Dub lisboeta con guitarra portuguesa pasada por el eco de cinta. Suena a tranvía subiendo una cuesta.",
+      "imageId": "048f12e9-bbe6-471d-a8f1-1e64744e1ac9",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://sardinha-dub-club.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/sardinha-dub-club",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lisboa"
+        }
+      ],
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 67,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.316785Z"
+    },
+    {
+      "id": "d02c6bfa-d14b-469e-b518-3107bd075719",
+      "kind": "group",
+      "name": "Elbe Riddim Kollektiv",
+      "slug": "elbe-riddim-kollektiv",
+      "bio": "Productores del puerto de Hamburgo que fabrican ritmos para medio continente. En directo, cuatro en línea detrás de las máquinas.",
+      "imageId": "5b8874b4-b71d-49b0-9599-7bc42288af6c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://elbe-riddim-kollektiv.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/elbe-riddim-kollektiv",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Hamburgo"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 68,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.318019Z"
+    },
+    {
+      "id": "fd94ae84-fe41-4668-90e4-c97ca2b68bfc",
+      "kind": "group",
+      "name": "Naniwa Ska Parade",
+      "slug": "naniwa-ska-parade",
+      "bio": "Nueve músicos de Osaka con uniforme de banda escolar. Ska a toda velocidad y coreografía milimétrica.",
+      "imageId": "b534b0c4-542a-4e99-a747-384e878b4c66",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://naniwa-ska-parade.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/naniwa-ska-parade",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Osaka"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 69,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.319103Z"
+    },
+    {
+      "id": "8f98132c-587d-43cb-965f-ff11e829b870",
+      "kind": "group",
+      "name": "El Picó de la Esquina",
+      "slug": "el-pico-de-la-esquina",
+      "bio": "Un picó, el sound system del Caribe colombiano, con sus altavoces pintados a mano. Champeta, cumbia y soukous de vinilo africano.",
+      "imageId": "2d27324d-99c7-4f1a-9ed1-c873f7772bfd",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://el-pico-de-la-esquina.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/el-pico-de-la-esquina",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Barranquilla"
+        }
+      ],
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 70,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.320171Z"
+    },
+    {
+      "id": "7bc1a3c7-4074-45ef-bb39-5bb379fce572",
+      "kind": "group",
+      "name": "Cerro Alegre Reggae",
+      "slug": "cerro-alegre-reggae",
+      "bio": "Roots chileno de puerto y cerro. Charango en vez de guitarra rítmica, y funciona.",
+      "imageId": "36119b15-8ca8-4866-9d8c-7dfe94066f2c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://cerro-alegre-reggae.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/cerro-alegre-reggae",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Valparaíso"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 71,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.321281Z"
+    },
+    {
+      "id": "de39ac47-3f51-4b34-9329-7afee446aed3",
+      "kind": "group",
+      "name": "Kowhai Roots",
+      "slug": "kowhai-roots",
+      "bio": "Reggae del Pacífico Sur: armonías a cinco voces y canciones en maorí e inglés. Vienen de más lejos que nadie en el cartel.",
+      "imageId": "f26051ab-5f4c-4f37-ab4e-79647553d530",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://kowhai-roots.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/kowhai-roots",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Wellington"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 72,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.322468Z"
+    },
+    {
+      "id": "5d18c5bf-4392-4dd0-874c-3ba142cba2a2",
+      "kind": "group",
+      "name": "Xarxa Roots",
+      "slug": "xarxa-roots",
+      "bio": "Ganadores del concurso de bandas locales de este año. Sus padres salían a pescar; ellos ensayan en el almacén de las redes.",
+      "imageId": "f4e5f5aa-4626-4904-981a-e207cc0320cb",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://xarxa-roots.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/xarxa-roots",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Cambrils"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "schemaVersion": 1,
+      "position": 73,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.323768Z"
+    },
+    {
+      "id": "d140fb10-546e-4a89-bed8-512d0b24a62e",
+      "kind": "group",
+      "name": "La Banda del Cangrejo",
+      "slug": "la-banda-del-cangrejo",
+      "bio": "Ska para peques y para quien los acompaña: canciones sobre cangrejos, mareas y lavarse los dientes. Tocan de día en Mundo Peque.",
+      "imageId": "7f301d00-51a0-420c-94aa-e4967305c097",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://la-banda-del-cangrejo.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/la-banda-del-cangrejo",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Tarragona"
+        }
+      ],
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "schemaVersion": 1,
+      "position": 74,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.324994Z"
+    },
+    {
+      "id": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+      "kind": "person",
+      "name": "DJ Buganvilla",
+      "slug": "dj-buganvilla",
+      "bio": "Selectora sevillana de dancehall y afrobeats. Empezó pinchando en bodas y conserva la habilidad de llenar una pista vacía.",
+      "imageId": "b71e9045-6332-4b32-b3cb-8f812650eda5",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://dj-buganvilla.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/dj-buganvilla",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Sevilla"
+        }
+      ],
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "schemaVersion": 1,
+      "position": 75,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.326266Z"
+    },
+    {
+      "id": "89ca6c4e-5d0a-448d-9138-d9a31ec58c33",
+      "kind": "person",
+      "name": "Selectora Ponent",
+      "slug": "selectora-ponent",
+      "bio": "Vinilos de roots y rocksteady, pinchados uno a uno y sin auriculares de lujo. Enseña a hacerlo en su taller de iniciación.",
+      "imageId": "cf4c6e14-107d-4691-b723-60205d4fbbe3",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://selectora-ponent.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/selectora-ponent",
+          "label": "Escuchar"
+        }
+      ],
+      "details": [
+        {
+          "label": "Origen",
+          "value": "Lleida"
+        }
+      ],
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "schemaVersion": 1,
+      "position": 76,
+      "rank": 4,
+      "updatedAt": "2026-12-04T15:46:15.327561Z"
+    },
+    {
+      "id": "040e24e0-998a-42cf-a241-a2045d841880",
+      "kind": "person",
+      "name": "Teo Balaguer",
+      "slug": "teo-balaguer",
+      "bio": "Director de producción del festival. Empezó de voluntario en la barra y hoy coordina a novecientas personas.",
+      "sortName": "Balaguer, Teo",
+      "imageId": "f9a2360f-c4d7-45f7-b053-a7759dfeca46",
+      "schemaVersion": 1,
+      "position": 77,
+      "updatedAt": "2026-12-04T15:46:15.546505Z"
+    },
+    {
+      "id": "fd18f074-22e6-4948-882d-632c8afb9210",
+      "kind": "person",
+      "name": "Ifeoma Aduba",
+      "slug": "ifeoma-aduba",
+      "bio": "Etnomusicóloga. Investiga cómo viaja la música bailable entre el Caribe, África occidental y Europa, y da clase de ello en la universidad.",
+      "sortName": "Aduba, Ifeoma",
+      "imageId": "f74851b3-dfc9-400b-9be7-f5464eacecf1",
+      "schemaVersion": 1,
+      "position": 78,
+      "updatedAt": "2026-12-04T15:46:15.548971Z"
+    },
+    {
+      "id": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+      "kind": "person",
+      "name": "Marisol Quintanar",
+      "slug": "marisol-quintanar",
+      "bio": "Periodista musical y locutora de radio. Modera los encuentros de la Carpa Foro desde la segunda edición.",
+      "sortName": "Quintanar, Marisol",
+      "imageId": "eac5c8ca-c708-4ef7-a0a9-b5a2d35fc8c4",
+      "schemaVersion": 1,
+      "position": 79,
+      "updatedAt": "2026-12-04T15:46:15.551386Z"
+    },
+    {
+      "id": "391484b8-e65c-4097-b17a-f533f002bf92",
+      "kind": "person",
+      "name": "Pau Roselló",
+      "slug": "pau-rosello",
+      "bio": "Biólogo marino. Estudia las praderas de posidonia de la costa de Tarragona y guía las salidas de snorkel.",
+      "sortName": "Roselló, Pau",
+      "imageId": "ad6450e4-5354-4d14-a62e-b55ae9e5bb0c",
+      "schemaVersion": 1,
+      "position": 80,
+      "updatedAt": "2026-12-04T15:46:15.554136Z"
+    },
+    {
+      "id": "9a6ba45d-6d80-4b7e-8125-f69b944a3743",
+      "kind": "person",
+      "name": "Aurelio Santacreu",
+      "slug": "aurelio-santacreu",
+      "bio": "Carpintero y constructor de sound systems. De su taller han salido las cajas de media docena de equipos del cartel.",
+      "sortName": "Santacreu, Aurelio",
+      "imageId": "ed1e2207-a389-453a-8001-1f8099ea7a9f",
+      "schemaVersion": 1,
+      "position": 81,
+      "updatedAt": "2026-12-04T15:46:15.558844Z"
+    },
+    {
+      "id": "a6136559-d11c-4327-acdf-3765535987b6",
+      "kind": "person",
+      "name": "Nerea Ibarrondo",
+      "slug": "nerea-ibarrondo",
+      "bio": "Ingeniera ambiental, responsable de energía, agua y residuos del festival.",
+      "sortName": "Ibarrondo, Nerea",
+      "imageId": "500b7564-f218-4aba-8f6b-cdbf5412bdaa",
+      "schemaVersion": 1,
+      "position": 82,
+      "updatedAt": "2026-12-04T15:46:15.565472Z"
+    },
+    {
+      "id": "214407fd-d6d2-408f-b722-6816725a5e11",
+      "kind": "person",
+      "name": "Chano Ferrer",
+      "slug": "chano-ferrer",
+      "bio": "Percusionista. Cuarenta años entre congas, bongós y timbales, y la paciencia intacta para enseñar el primer golpe.",
+      "sortName": "Ferrer, Chano",
+      "imageId": "f57760aa-5645-4abf-9c05-aa1f254b8a66",
+      "schemaVersion": 1,
+      "position": 83,
+      "updatedAt": "2026-12-04T15:46:15.573472Z"
+    },
+    {
+      "id": "ae242bd4-98d4-4581-b9cd-068387f84d5a",
+      "kind": "person",
+      "name": "Kadiatou Sylla",
+      "slug": "kadiatou-sylla",
+      "bio": "Bailarina y coreógrafa guineana afincada en Valencia. Enseña danzas de África occidental con percusión en directo.",
+      "sortName": "Sylla, Kadiatou",
+      "imageId": "ce5666d8-8cd0-428e-b869-e9554e8acc4d",
+      "schemaVersion": 1,
+      "position": 84,
+      "updatedAt": "2026-12-04T15:46:15.575768Z"
+    },
+    {
+      "id": "e7eaeacc-a360-43d4-b2e9-8f9fd06d1021",
+      "kind": "person",
+      "name": "Amina El Idrissi",
+      "slug": "amina-el-idrissi",
+      "bio": "Ilustradora y serígrafa. Ha firmado el cartel del festival en sus tres últimas ediciones.",
+      "sortName": "El Idrissi, Amina",
+      "imageId": "7526f2b9-70e2-4359-907e-995fdf6fd0ed",
+      "schemaVersion": 1,
+      "position": 85,
+      "updatedAt": "2026-12-04T15:46:15.581643Z"
+    },
+    {
+      "id": "f7cb6394-d0d7-41f2-8b4d-165638632838",
+      "kind": "person",
+      "name": "Ximena Poblete",
+      "slug": "ximena-poblete",
+      "bio": "Cocinera. Lleva el puesto Olla Común y enseña cocina vegetal de aprovechamiento.",
+      "sortName": "Poblete, Ximena",
+      "imageId": "389026ad-a906-44d9-a72a-29f806115281",
+      "schemaVersion": 1,
+      "position": 86,
+      "updatedAt": "2026-12-04T15:46:15.584378Z"
+    },
+    {
+      "id": "81685d84-481e-450f-a20e-57aeca82f2d5",
+      "kind": "person",
+      "name": "Jordi Vallverdú",
+      "slug": "jordi-vallverdu",
+      "bio": "Fotógrafo. Ha retratado todas las ediciones del festival desde el foso, con la misma cámara.",
+      "sortName": "Vallverdú, Jordi",
+      "imageId": "afdde813-5877-4062-86c3-a64b17aaaf66",
+      "schemaVersion": 1,
+      "position": 87,
+      "updatedAt": "2026-12-04T15:46:15.595361Z"
+    },
+    {
+      "id": "13785387-7d72-480f-a84a-38c18d256cc8",
+      "kind": "person",
+      "name": "Carmela Ortuño",
+      "slug": "carmela-ortuno",
+      "bio": "Cuentacuentos y titiritera. Sus historias llevan canción, y la canción lleva palmas.",
+      "sortName": "Ortuño, Carmela",
+      "imageId": "7afcff6e-2688-4a9f-b5de-016992909f02",
+      "schemaVersion": 1,
+      "position": 88,
+      "updatedAt": "2026-12-04T15:46:15.602082Z"
+    },
+    {
+      "id": "e139c365-3ae2-4af6-973a-65c4df60cde2",
+      "kind": "person",
+      "name": "Lucía Montaner",
+      "slug": "lucia-montaner",
+      "bio": "Profesora de yoga y fisioterapeuta. Da las clases del amanecer y se queda a responder dudas de espaldas doloridas.",
+      "sortName": "Montaner, Lucía",
+      "imageId": "64e3af2f-146c-4635-9f72-10da6245109d",
+      "schemaVersion": 1,
+      "position": 89,
+      "updatedAt": "2026-12-04T15:46:15.61725Z"
+    },
+    {
+      "id": "38c33aa4-f022-4a94-b7f3-ee19c9b1126f",
+      "kind": "person",
+      "name": "Bruno Vidal Armengol",
+      "slug": "bruno-vidal-armengol",
+      "bio": "Documentalista. Pasó tres veranos en la carretera con un sound system para rodar *Cuatro bafles y una furgoneta*.",
+      "sortName": "Vidal Armengol, Bruno",
+      "imageId": "573df063-ddca-4f0b-b840-da53710db4a1",
+      "schemaVersion": 1,
+      "position": 90,
+      "updatedAt": "2026-12-04T15:46:15.627976Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "79475257-710e-42b6-aa1b-aa921bc3bf15",
+      "deletedAt": "2026-12-04T15:46:15.237521Z"
+    }
+  ]
+}

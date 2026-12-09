@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "openodeon release manifest",
+  "description": "Generated from deploy/cli/src/manifest.ts. Each deploy/releases/<version>/manifest.json is signed by the cosign bundle manifest.json.bundle next to it.",
+  "type": "object",
+  "properties": {
+    "manifestVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["stable", "beta", "edge"]
+    },
+    "releasedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "images": {
+      "type": "object",
+      "properties": {
+        "server": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*(?::[0-9]+)?(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*@)?sha256:[a-f0-9]{64}$"
+        },
+        "site": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*(?::[0-9]+)?(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*@)?sha256:[a-f0-9]{64}$"
+        },
+        "caddy": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*(?::[0-9]+)?(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*@)?sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": ["server"],
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*(?::[0-9]+)?(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*@)?sha256:[a-f0-9]{64}$"
+      }
+    },
+    "migrations": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "checksums": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^\\d+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "required": ["head"],
+      "additionalProperties": false
+    },
+    "minPreviousVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "protocols": {
+      "type": "object",
+      "properties": {
+        "served": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": ["served"],
+      "additionalProperties": false
+    },
+    "lts": {
+      "type": "boolean"
+    },
+    "upgradeNote": {
+      "type": "string",
+      "pattern": "^docs\\/upgrades\\/[^/]+\\.md$"
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "version",
+    "channel",
+    "releasedAt",
+    "images",
+    "migrations",
+    "minPreviousVersion",
+    "protocols",
+    "lts",
+    "upgradeNote"
+  ],
+  "additionalProperties": false
+}

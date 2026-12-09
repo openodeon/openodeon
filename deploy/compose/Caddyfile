@@ -1,0 +1,103 @@
+# The reference install's proxy: TLS for every name the server says it may
+# answer for, the API host to the server, every other host to the website. Started by the `caddy`
+# Compose profile. Variables come from deploy/compose/.env through docker-compose.yml.
+{
+	# The ACME account's contact. Caddy refuses to start with an empty one: `odeon init` writes the
+	# owner's address, and `odeon doctor` fails while it is empty with this profile on.
+	email {$ODEON_ACME_EMAIL}
+	# A certificate is issued on the first handshake for a name, and only for a name the server
+	# answers 200 for: a verified custom domain, a platform hostname, the API host.
+	on_demand_tls {
+		ask http://server:3000/internal/tls/ask
+	}
+	# With ODEON_TLS_ISSUER=internal Caddy's own CA signs; no trust store to install into here.
+	skip_install_trust
+}
+
+# Plain HTTP: ACME's HTTP challenge (Caddy answers it before this route), then HTTPS. A catch-all
+# HTTPS site gets no automatic redirect, so it is written out.
+http:// {
+	redir https://{host}{uri} permanent
+}
+
+https:// {
+	tls {
+		# One certificate per name: stock Caddy has no DNS challenge, so no wildcard. Let's Encrypt
+		# issues 50 certificates per registered domain per week, which caps new platform hostnames
+		# under one base domain. Past that an operator needs a wildcard certificate, from a Caddy
+		# build with their DNS provider's module or from another proxy.
+		on_demand
+		# acme (Let's Encrypt, the global email) or internal (Caddy's own CA: tests, private networks).
+		issuer {$ODEON_TLS_ISSUER}
+	}
+	# The site does not compress what it renders. This does. Not the live channel: a compressor
+	# kept for as long as a stream is open costs 60 to 100 KB of memory per stream, and every
+	# event is flushed alone, which makes the stream larger, not smaller.
+	@compressed not path /v1/live /_/api/v1/live
+	encode @compressed zstd gzip
+
+	# The API host: the server, never its /internal/* routes. Compose always sets the variable:
+	# Caddy's own default does not apply to a variable that is set and empty.
+	@api host {$ODEON_API_HOST}
+	handle @api {
+		# Each route is a `handle` of its own, here and below, so which one wins is the order
+		# written and does not depend on how Caddy sorts directives.
+		handle /internal/* {
+			respond 404
+		}
+		handle {
+			reverse_proxy server:3000 {
+				# While `odeon upgrade` swaps a container, requests wait up to 30 seconds for the new
+				# one to accept connections. Visitors see a pause, not an error. The same on every
+				# upstream below.
+				lb_try_duration 30s
+				lb_try_interval 250ms
+				flush_interval -1
+			}
+		}
+	}
+
+	# App links: the page, its App Store button and the association files the apps'
+	# claims are checked against.
+	@app_links path /app /app/* /.well-known/apple-app-site-association /.well-known/assetlinks.json
+
+	# The API the event's apps call, and the checkout, order and ticket pages call from the
+	# browser, on the event's own names: /_/api/v1/... is /v1/... on the server, so an app built on the event's domain follows the organizer's DNS.
+	# Only the apps' paths (APP_API_PATHS in packages/schema): no sign-in, admin, operator or MCP
+	# route answers on an organizer's domain. Every other /_/api path reaches the site: 404.
+	@app_api path /_/api/v1/snapshots/* /_/api/v1/feeds/* /_/api/v1/live /_/api/v1/devices /_/api/v1/devices/* /_/api/v1/app/link-claim /_/api/v1/forms/* /_/api/v1/media-files/* /_/api/v1/map-tiles/* /_/api/v1/map-styles/* /_/api/v1/events/*/availability /_/api/v1/events/*/checkout /_/api/v1/events/*/orders /_/api/v1/events/*/orders/* /_/api/v1/events/*/orders/*/* /_/api/v1/events/*/tickets/* /_/api/v1/events/*/tickets/*/* /_/api/v1/events/*/tickets/*/*/* /_/api/v1/events/*/codes/check
+
+	# Every other host. Media go straight to the server's public route (the site would stream the
+	# same bytes), and so do app links, with the visitor's Host, which names the event; everything
+	# else is the website, which routes by the Host header.
+	handle {
+		handle_path /_/media/* {
+			rewrite * /v1/media-files{path}
+			reverse_proxy server:3000 {
+				lb_try_duration 30s
+				lb_try_interval 250ms
+			}
+		}
+		handle @app_api {
+			uri strip_prefix /_/api
+			reverse_proxy server:3000 {
+				lb_try_duration 30s
+				lb_try_interval 250ms
+				# The live channel (text/event-stream) is not buffered.
+				flush_interval -1
+			}
+		}
+		handle @app_links {
+			reverse_proxy server:3000 {
+				lb_try_duration 30s
+				lb_try_interval 250ms
+			}
+		}
+		handle {
+			reverse_proxy site:3001 {
+				lb_try_duration 30s
+				lb_try_interval 250ms
+			}
+		}
+	}
+}

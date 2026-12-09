@@ -1,0 +1,22 @@
+[package]
+name = "openodeon-core"
+version = "0.0.0"
+description = "Shared openodeon logic: locale fallback, DataQuery resolver, capability compile, block migrations, the map's features source, the promo draw, ticket secrets, the check-in decision, timetables, visitor filters, theme foregrounds, app links and link logos."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ed25519-dalek.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+# Exact float parsing, which `map` needs to write numbers as JavaScript does (see `map::js`).
+# The UniFFI and node bindings enable it; the wasm one leaves it out (9 KB of its budget) and
+# exports no map function.
+serde_json = { workspace = true, features = ["float_roundtrip"] }

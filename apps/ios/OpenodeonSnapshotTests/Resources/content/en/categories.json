@@ -1,0 +1,23 @@
+{
+  "proto": 1,
+  "collection": "categories",
+  "cursor": "7700000000000000000050",
+  "upserts": [
+    {
+      "id": "7aac0000-0000-4000-8000-000000000001",
+      "name": "Music",
+      "color": "#d33f49",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.969667Z"
+    },
+    {
+      "id": "7aac0000-0000-4000-8000-000000000002",
+      "name": "Talks",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.974631Z"
+    }
+  ],
+  "tombstones": []
+}

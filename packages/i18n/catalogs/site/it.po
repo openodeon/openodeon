@@ -1,0 +1,1262 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: it\n"
+
+msgid "site.activity.length"
+msgstr "Durata"
+
+msgid "site.activity.minutes"
+msgstr "{minutes} min"
+
+msgid "site.appLink.app"
+msgstr "L’app dell’evento"
+
+msgid "site.appLink.appStore"
+msgstr "Scarica su App Store"
+
+msgid "site.appLink.googlePlay"
+msgstr "Disponibile su Google Play"
+
+msgid "site.appLink.missing"
+msgstr "L’app non è installata su questo telefono."
+
+msgid "site.appLink.notListed"
+msgstr "L’app non è ancora nello store di questo telefono."
+
+msgid "site.appLink.open"
+msgstr "Apri nell’app"
+
+msgid "site.appLink.qr"
+msgstr "Codice QR di questo link"
+
+msgid "site.appLink.safari"
+msgstr "Apri in Safari"
+
+msgid "site.appLink.scan"
+msgstr "Inquadra questo codice con la fotocamera del telefono per aprire l’app."
+
+msgid "site.appLink.website"
+msgstr "Continua sul sito"
+
+msgid "site.appLink.webview"
+msgstr "Non succede nulla? Apri il menu di questa app e scegli di aprire la pagina nel browser."
+
+msgid "site.attribution"
+msgstr "Creato con openodeon"
+
+msgid "site.block.activities.nextAt"
+msgstr "Prossima volta: {day}, {time}"
+
+msgid "site.block.activities.nextOn"
+msgstr "Prossima volta: {day}"
+
+msgid "site.block.activities.search"
+msgstr "Cerca"
+
+msgid "site.block.activities.seeAll"
+msgstr "Vedi tutto"
+
+msgid "site.block.collection.credit"
+msgstr "{role}: {names}"
+
+msgid "site.block.collection.no"
+msgstr "No"
+
+msgid "site.block.collection.yes"
+msgstr "Sì"
+
+msgid "site.block.countdown.days"
+msgstr "{count, plural, one {giorno} many {giorni} other {giorni}}"
+
+msgid "site.block.countdown.hours"
+msgstr "{count, plural, one {ora} many {ore} other {ore}}"
+
+msgid "site.block.countdown.minutes"
+msgstr "{count, plural, one {minuto} many {minuti} other {minuti}}"
+
+msgid "site.block.embed.title"
+msgstr "Contenuto incorporato"
+
+msgid "site.block.faq.other"
+msgstr "Altro"
+
+msgid "site.block.form.back"
+msgstr "Indietro"
+
+msgid "site.block.form.choose"
+msgstr "Scegli…"
+
+msgid "site.block.form.continue"
+msgstr "Continua"
+
+msgid "site.block.form.error.closed"
+msgstr "Questo modulo è chiuso."
+
+msgid "site.block.form.error.fields"
+msgstr "Correggi quanto segue:"
+
+msgid "site.block.form.error.generic"
+msgstr "Non è stato possibile inviare il modulo. Controlla le risposte e riprova."
+
+msgid "site.block.form.error.rate"
+msgstr "Troppi invii. Attendi qualche minuto e riprova."
+
+msgid "site.block.form.error.server"
+msgstr "Si è verificato un errore da parte nostra. Riprova più tardi."
+
+msgid "site.block.form.error.verify"
+msgstr "Non siamo riusciti a verificare l'invio. Invia di nuovo il modulo."
+
+msgid "site.block.form.field.consent"
+msgstr "Per inviare questo modulo è necessario il tuo consenso."
+
+msgid "site.block.form.field.date"
+msgstr "Inserite una data valida."
+
+msgid "site.block.form.field.duplicate"
+msgstr "Questo indirizzo e-mail è già stato usato per questo modulo."
+
+msgid "site.block.form.field.email"
+msgstr "Inserisci un indirizzo email valido."
+
+msgid "site.block.form.field.number"
+msgstr "Inserite un numero."
+
+msgid "site.block.form.field.option"
+msgstr "Scegli una delle opzioni."
+
+msgid "site.block.form.field.phone"
+msgstr "Inserite un numero di telefono valido."
+
+msgid "site.block.form.field.range"
+msgstr "Questo numero è fuori dall'intervallo consentito."
+
+msgid "site.block.form.field.rangeBetween"
+msgstr "Inserite un numero tra {min} e {max}."
+
+msgid "site.block.form.field.rangeMax"
+msgstr "Inserite un numero pari o inferiore a {max}."
+
+msgid "site.block.form.field.rangeMin"
+msgstr "Inserite un numero pari o superiore a {min}."
+
+msgid "site.block.form.field.required"
+msgstr "Questo campo è obbligatorio."
+
+msgid "site.block.form.field.tooLong"
+msgstr "Questo testo è troppo lungo."
+
+msgid "site.block.form.forwarding"
+msgstr "Stai per essere reindirizzato alla pagina successiva."
+
+msgid "site.block.form.noscript"
+msgstr "Per inviare questo modulo è necessario JavaScript."
+
+msgid "site.block.form.required"
+msgstr "obbligatorio"
+
+msgid "site.block.form.requiredNote"
+msgstr "I campi contrassegnati con * sono obbligatori."
+
+msgid "site.block.form.send"
+msgstr "Invia"
+
+msgid "site.block.form.sending"
+msgstr "Invio in corso…"
+
+msgid "site.block.form.step"
+msgstr "Passaggio {step} di {total}"
+
+msgid "site.block.form.success"
+msgstr "Grazie. Il tuo messaggio è stato inviato."
+
+msgid "site.block.hero.pause"
+msgstr "Metti in pausa il video"
+
+msgid "site.block.hero.play"
+msgstr "Riproduci il video"
+
+msgid "site.block.image.close"
+msgstr "Chiudi"
+
+msgid "site.block.image.label"
+msgstr "Immagini"
+
+msgid "site.block.image.next"
+msgstr "Immagine successiva"
+
+msgid "site.block.image.open"
+msgstr "Visualizza a schermo intero"
+
+msgid "site.block.image.position"
+msgstr "{index} di {count}"
+
+msgid "site.block.image.previous"
+msgstr "Immagine precedente"
+
+msgid "site.block.lineup.other"
+msgstr "Altri"
+
+msgid "site.block.lineup.search"
+msgstr "Cerca nella line-up"
+
+msgid "site.block.map.list"
+msgstr "Tutto ciò che c'è sulla mappa"
+
+msgid "site.block.news.pages"
+msgstr "Pagine delle notizie"
+
+msgid "site.block.places.kind.pitch"
+msgstr "Piazzole"
+
+msgid "site.block.places.kind.poi"
+msgstr "Punti di interesse"
+
+msgid "site.block.places.kind.room"
+msgstr "Sale"
+
+msgid "site.block.places.kind.stage"
+msgstr "Palchi"
+
+msgid "site.block.places.kind.venue"
+msgstr "Luoghi"
+
+msgid "site.block.schedule.allSeasons"
+msgstr "Tutte le stagioni"
+
+msgid "site.block.schedule.dayCount"
+msgstr "{date}: {count, plural, =0 {niente} one {# sessione} other {# sessioni}}"
+
+msgid "site.block.schedule.days"
+msgstr "Giorni"
+
+msgid "site.block.schedule.doors"
+msgstr "Apertura porte {time}"
+
+msgid "site.block.schedule.months"
+msgstr "Mesi"
+
+msgid "site.block.schedule.more"
+msgstr "+{count} altri"
+
+msgid "site.block.schedule.nextDay"
+msgstr "Giorno successivo: {date}"
+
+msgid "site.block.schedule.nextMonth"
+msgstr "Mese successivo: {month}"
+
+msgid "site.block.schedule.nothingOn"
+msgstr "Niente in questo giorno."
+
+msgid "site.block.schedule.pages"
+msgstr "Pagine del programma"
+
+msgid "site.block.schedule.pickDay"
+msgstr "Scegli un giorno"
+
+msgid "site.block.schedule.previousDay"
+msgstr "Giorno precedente: {date}"
+
+msgid "site.block.schedule.previousMonth"
+msgstr "Mese precedente: {month}"
+
+msgid "site.block.schedule.seasons"
+msgstr "Stagioni"
+
+msgid "site.block.schedule.timeTba"
+msgstr "Orario da annunciare"
+
+msgid "site.block.schedule.today"
+msgstr "Oggi"
+
+msgid "site.block.sponsors.other"
+msgstr "Altri partner"
+
+msgid "site.block.tickets.buy"
+msgstr "Acquista i biglietti"
+
+msgid "site.block.tickets.clear"
+msgstr "Azzera"
+
+msgid "site.block.tickets.clearLabel"
+msgstr "Azzera le quantità"
+
+msgid "site.block.tickets.cleared"
+msgstr "Quantità azzerate."
+
+msgid "site.block.tickets.comingSoon"
+msgstr "Prossimamente"
+
+msgid "site.block.tickets.continue"
+msgstr "Vai all'acquisto"
+
+msgid "site.block.tickets.days"
+msgstr "Valido il {days}"
+
+msgid "site.block.tickets.free"
+msgstr "Gratis"
+
+msgid "site.block.tickets.less"
+msgstr "Uno in meno: {name}"
+
+msgid "site.block.tickets.more"
+msgstr "Uno in più: {name}"
+
+msgid "site.block.tickets.onSale"
+msgstr "In vendita"
+
+msgid "site.block.tickets.quantity"
+msgstr "Quantità"
+
+msgid "site.block.tickets.saleFrom"
+msgstr "In vendita dal {date}"
+
+msgid "site.block.tickets.shopOpen"
+msgstr "Apri la biglietteria in una nuova scheda"
+
+msgid "site.block.tickets.shopTitle"
+msgstr "Biglietteria ({provider})"
+
+msgid "site.block.tickets.soldOut"
+msgstr "Esaurito"
+
+msgid "site.block.tickets.total"
+msgstr "Totale {amount}"
+
+msgid "site.block.video.watch"
+msgstr "Guarda il video"
+
+msgid "site.consent.accept"
+msgstr "Accetta"
+
+msgid "site.consent.analytics"
+msgstr "Misurazione del pubblico"
+
+msgid "site.consent.analytics.hint"
+msgstr "Conta le visite e mostra come viene usato il sito."
+
+msgid "site.consent.choose"
+msgstr "Scegli"
+
+msgid "site.consent.marketing"
+msgstr "Pubblicità"
+
+msgid "site.consent.marketing.hint"
+msgstr "Permette alle piattaforme pubblicitarie di misurare le campagne e di riconoscerti altrove."
+
+msgid "site.consent.open"
+msgstr "Scelte sulla privacy"
+
+msgid "site.consent.refuse"
+msgstr "Rifiuta"
+
+msgid "site.consent.save"
+msgstr "Salva la mia scelta"
+
+msgid "site.consent.text.analytics"
+msgstr "Con il tuo consenso, misuriamo l'uso di questo sito tramite cookie."
+
+msgid "site.consent.text.both"
+msgstr "Con il tuo consenso, usiamo i cookie per misurare l'uso di questo sito e la nostra pubblicità."
+
+msgid "site.consent.text.marketing"
+msgstr "Con il tuo consenso, usiamo i cookie per misurare la nostra pubblicità e mostrarla alle persone giuste."
+
+msgid "site.consent.title"
+msgstr "La tua privacy"
+
+msgid "site.detail.activities"
+msgstr "Attività"
+
+msgid "site.detail.floorPlan"
+msgstr "Planimetria"
+
+msgid "site.detail.inside"
+msgstr "In {name}"
+
+msgid "site.detail.links"
+msgstr "Link"
+
+msgid "site.detail.map"
+msgstr "Apri nelle mappe"
+
+msgid "site.detail.memberOf"
+msgstr "Fa parte di {name}"
+
+msgid "site.detail.members"
+msgstr "Membri"
+
+msgid "site.detail.schedule"
+msgstr "In programma"
+
+msgid "site.error.notFound.body"
+msgstr "Non c'è nessuna pagina a questo indirizzo."
+
+msgid "site.error.notFound.home"
+msgstr "Torna alla home page"
+
+msgid "site.error.notFound.title"
+msgstr "Pagina non trovata"
+
+msgid "site.filter.clear"
+msgstr "Cancella"
+
+msgid "site.filter.clearAll"
+msgstr "Cancella tutto"
+
+msgid "site.filter.day"
+msgstr "Giorno"
+
+msgid "site.filter.empty"
+msgstr "Nessun risultato con questi filtri."
+
+msgid "site.filter.place"
+msgstr "Luogo"
+
+msgid "site.filter.results"
+msgstr "{count, plural, one {# risultato} other {# risultati}}"
+
+msgid "site.filter.search"
+msgstr "Cerca"
+
+msgid "site.filter.selected"
+msgstr "{count, plural, one {# selezionato} other {# selezionati}}"
+
+msgid "site.filter.show"
+msgstr "{count, plural, one {Mostra # risultato} other {Mostra # risultati}}"
+
+msgid "site.filter.type"
+msgstr "Tipo"
+
+msgid "site.frame.placeholder"
+msgstr "Contenuto di {host}"
+
+msgid "site.language.banner.dismiss"
+msgstr "Chiudi"
+
+msgid "site.language.banner.switch"
+msgstr "Vedi in {language}"
+
+msgid "site.language.banner.text"
+msgstr "Questa pagina è disponibile in {language}."
+
+msgid "site.link.music"
+msgstr "Musica"
+
+msgid "site.link.other"
+msgstr "Link"
+
+msgid "site.link.social"
+msgstr "Social media"
+
+msgid "site.link.tickets"
+msgstr "Biglietti"
+
+msgid "site.link.video"
+msgstr "Video"
+
+msgid "site.link.website"
+msgstr "Sito web"
+
+msgid "site.map.credits"
+msgstr "Mostra i crediti della mappa"
+
+msgid "site.map.gestures.cmd"
+msgstr "Tieni premuto ⌘ e scorri per ingrandire la mappa"
+
+msgid "site.map.gestures.ctrl"
+msgstr "Tieni premuto Ctrl e scorri per ingrandire la mappa"
+
+msgid "site.map.gestures.touch"
+msgstr "Usa due dita per spostare la mappa"
+
+msgid "site.map.label"
+msgstr "Mappa"
+
+msgid "site.map.locate"
+msgstr "Mostra la mia posizione"
+
+msgid "site.map.locateFailed"
+msgstr "La tua posizione non è disponibile"
+
+msgid "site.map.locateOutside"
+msgstr "Non sei su questa mappa"
+
+msgid "site.map.north"
+msgstr "Orienta la mappa verso nord"
+
+msgid "site.map.popupClose"
+msgstr "Chiudi"
+
+msgid "site.map.show"
+msgstr "Mostra sulla mappa"
+
+msgid "site.map.zoomIn"
+msgstr "Ingrandisci"
+
+msgid "site.map.zoomOut"
+msgstr "Riduci"
+
+msgid "site.nav.footer"
+msgstr "Link a piè di pagina"
+
+msgid "site.nav.languages"
+msgstr "Lingua"
+
+msgid "site.nav.main"
+msgstr "Menu principale"
+
+msgid "site.nav.menu"
+msgstr "Menu"
+
+msgid "site.nav.skip"
+msgstr "Vai al contenuto"
+
+msgid "site.pager.next"
+msgstr "Successiva"
+
+msgid "site.pager.previous"
+msgstr "Precedente"
+
+msgid "site.pager.status"
+msgstr "Pagina {page} di {pages}"
+
+msgid "site.preview.note"
+msgstr "Anteprima: questa è la bozza del sito, non ciò che vedono i visitatori."
+
+msgid "site.quick.close"
+msgstr "Chiudi"
+
+msgid "site.quick.label"
+msgstr "Anteprima"
+
+msgid "site.quick.open"
+msgstr "Apri la pagina completa"
+
+msgid "site.schedule.noPlace"
+msgstr "Luogo da definire"
+
+msgid "site.session.age"
+msgstr "Età"
+
+msgid "site.session.cancelled"
+msgstr "Annullato"
+
+msgid "site.session.fewLeft"
+msgstr "Ultimi biglietti"
+
+msgid "site.session.free"
+msgstr "Gratuito"
+
+msgid "site.session.minimumAge"
+msgstr "{age}+"
+
+msgid "site.session.postponed"
+msgstr "Rinviato"
+
+msgid "site.session.presentedWith"
+msgstr "Presentato con"
+
+msgid "site.session.soldOut"
+msgstr "Esaurito"
+
+msgid "site.session.tickets"
+msgstr "Biglietti"
+
+msgid "site.session.times"
+msgstr "{count, plural, one {# volta} other {# volte}}"
+
+msgid "site.session.with"
+msgstr "Con"
+
+msgid "site.session.withNames"
+msgstr "con {names}"
+
+msgid "site.tickets.acceptRequired"
+msgstr "Accetta le condizioni di vendita per continuare."
+
+msgid "site.tickets.acceptTerms"
+msgstr "Accetto le condizioni di vendita"
+
+msgid "site.tickets.alreadyPaid"
+msgstr "Questo ordine è già pagato."
+
+msgid "site.tickets.attemptsExhausted"
+msgstr "Il pagamento di questo ordine è stato avviato troppe volte. Scegli di nuovo i biglietti."
+
+msgid "site.tickets.backToTickets"
+msgstr "Vai alla pagina dei biglietti"
+
+msgid "site.tickets.basketBanner"
+msgstr "{count, plural, one {# biglietto nel carrello} other {# biglietti nel carrello}}"
+
+msgid "site.tickets.basketEmptied"
+msgstr "Il tuo carrello è vuoto."
+
+msgid "site.tickets.belowMinimum"
+msgstr "Il totale è inferiore all'importo minimo pagabile con carta."
+
+msgid "site.tickets.belowMinimumCode"
+msgstr "Con questo codice il totale è inferiore all'importo minimo pagabile con carta. Aggiungi biglietti o rimuovi il codice."
+
+msgid "site.tickets.busy"
+msgstr "Molte persone stanno acquistando in questo momento. Nuovo tentativo…"
+
+msgid "site.tickets.calendar"
+msgstr "Aggiungi al calendario"
+
+msgid "site.tickets.cancel"
+msgstr "Annulla"
+
+msgid "site.tickets.change"
+msgstr "Modifica i biglietti"
+
+msgid "site.tickets.checkFields"
+msgstr "Correggi i campi indicati qui sotto."
+
+msgid "site.tickets.checkout.title"
+msgstr "Biglietti"
+
+msgid "site.tickets.chooseOne"
+msgstr "Scegli almeno un biglietto."
+
+msgid "site.tickets.closed"
+msgstr "Al momento qui non ci sono biglietti in vendita."
+
+msgid "site.tickets.code.applied"
+msgstr "Codice {code} applicato."
+
+msgid "site.tickets.code.apply"
+msgstr "Applica"
+
+msgid "site.tickets.code.checking"
+msgstr "Verifica in corso…"
+
+msgid "site.tickets.code.help"
+msgstr "Un codice può ridurre i prezzi o mostrare biglietti non elencati."
+
+msgid "site.tickets.code.invalid"
+msgstr "Questo codice non è valido."
+
+msgid "site.tickets.code.label"
+msgstr "Codice promozionale o di accesso"
+
+msgid "site.tickets.code.limit"
+msgstr "{type}: il tuo codice non ne copre più di {available} in questo ordine."
+
+msgid "site.tickets.code.line"
+msgstr "{type} si può acquistare solo con un codice."
+
+msgid "site.tickets.code.lost"
+msgstr "Il tuo codice non è più valido ed è stato rimosso. I biglietti che lo richiedevano sono stati tolti dalla tua scelta."
+
+msgid "site.tickets.code.maxPerOrder"
+msgstr "Biglietti per ordine con questo codice: {count}."
+
+msgid "site.tickets.code.none"
+msgstr "Dà accesso a biglietti riservati a chi ha un codice"
+
+msgid "site.tickets.code.orderRemoved"
+msgstr "Il codice è stato rimosso dal tuo ordine."
+
+msgid "site.tickets.code.orderUpdated"
+msgstr "Il tuo ordine è stato aggiornato con il codice {code}."
+
+msgid "site.tickets.code.percent"
+msgstr "{value} % di sconto"
+
+msgid "site.tickets.code.rate"
+msgstr "Dalla tua rete sono stati provati troppi codici. Riprova tra {minutes} minuti."
+
+msgid "site.tickets.code.remove"
+msgstr "Rimuovi il codice"
+
+msgid "site.tickets.code.removed"
+msgstr "Codice rimosso."
+
+msgid "site.tickets.code.set"
+msgstr "{amount} a biglietto"
+
+msgid "site.tickets.code.subtract"
+msgstr "{amount} di sconto a biglietto"
+
+msgid "site.tickets.code.title"
+msgstr "Hai un codice?"
+
+msgid "site.tickets.code.unlocked"
+msgstr "Con il tuo codice"
+
+msgid "site.tickets.code.updating"
+msgstr "Aggiornamento dell'ordine…"
+
+msgid "site.tickets.code.validUntil"
+msgstr "Valido fino al {date}."
+
+msgid "site.tickets.confirming"
+msgstr "Conferma del pagamento in corso…"
+
+msgid "site.tickets.continue"
+msgstr "Continua"
+
+msgid "site.tickets.copied"
+msgstr "Link copiato."
+
+msgid "site.tickets.details.title"
+msgstr "I tuoi dati"
+
+msgid "site.tickets.discount"
+msgstr "Sconto con il codice {code}"
+
+msgid "site.tickets.editHolder"
+msgstr "Cambia il nome"
+
+msgid "site.tickets.email"
+msgstr "Email"
+
+msgid "site.tickets.emailHelp"
+msgstr "I biglietti e la ricevuta vengono inviati qui."
+
+msgid "site.tickets.empty"
+msgstr "Il carrello è vuoto. Scegli una quantità qui sopra o uno spettacolo nel programma."
+
+msgid "site.tickets.emptyBasket"
+msgstr "Svuota il carrello"
+
+msgid "site.tickets.expired"
+msgstr "La prenotazione è scaduta e i biglietti sono tornati in vendita. La tua scelta è ancora qui: continua per prenotarli di nuovo."
+
+msgid "site.tickets.failed"
+msgstr "Qualcosa è andato storto. Riprova."
+
+msgid "site.tickets.find.intro"
+msgstr "Inserisci l'indirizzo email dell'ordine e ti invieremo i link ai tuoi ordini."
+
+msgid "site.tickets.find.rate"
+msgstr "Troppe richieste per questo indirizzo. Riprova tra un'ora."
+
+msgid "site.tickets.find.send"
+msgstr "Invia i link"
+
+msgid "site.tickets.find.sent"
+msgstr "Se questo indirizzo ha ordini per questo evento, è in arrivo un'email con i loro link."
+
+msgid "site.tickets.find.title"
+msgstr "Trova i miei ordini"
+
+msgid "site.tickets.free"
+msgstr "Gratis"
+
+msgid "site.tickets.getFree"
+msgstr "Ottieni i miei biglietti"
+
+msgid "site.tickets.heldAnnounce"
+msgstr "Restano {minutes} minuti per completare l'ordine."
+
+msgid "site.tickets.heldBanner"
+msgstr "Biglietti prenotati per {time}: completa l'ordine"
+
+msgid "site.tickets.heldFor"
+msgstr "I tuoi biglietti sono prenotati per te per {time}."
+
+msgid "site.tickets.holdLost"
+msgstr "Questo ordine non può più essere pagato: la prenotazione è terminata. Scegli di nuovo i biglietti."
+
+msgid "site.tickets.holder"
+msgstr "Biglietto {n}: nome del titolare"
+
+msgid "site.tickets.holderName"
+msgstr "Nome del titolare"
+
+msgid "site.tickets.holders"
+msgstr "Nomi sui biglietti"
+
+msgid "site.tickets.holding"
+msgstr "Prenotazione dei biglietti…"
+
+msgid "site.tickets.invalidEmail"
+msgstr "Inserisci un indirizzo email valido."
+
+msgid "site.tickets.less"
+msgstr "Uno in meno: {type}"
+
+msgid "site.tickets.line"
+msgstr "{quantity} × {type}"
+
+msgid "site.tickets.lineCancelled"
+msgstr "{type}: questo spettacolo è stato annullato."
+
+msgid "site.tickets.lineEnded"
+msgstr "La vendita di {type} è terminata."
+
+msgid "site.tickets.lineMax"
+msgstr "{type}: al massimo {count} per ordine."
+
+msgid "site.tickets.lineMin"
+msgstr "{type}: almeno {count} per ordine."
+
+msgid "site.tickets.lineNotOnSale"
+msgstr "{type} non è ancora in vendita."
+
+msgid "site.tickets.lineUnavailable"
+msgstr "{type} non si può acquistare qui."
+
+msgid "site.tickets.loading"
+msgstr "Caricamento…"
+
+msgid "site.tickets.mail.deviceCode.ignore"
+msgstr "Se non hai richiesto questo codice, puoi ignorare questa email. Non condividerlo con nessuno: apre i tuoi biglietti."
+
+msgid "site.tickets.mail.deviceCode.intro"
+msgstr "Inserisci questo codice nell'app di {event} per vedere sul telefono i biglietti di questo indirizzo:"
+
+msgid "site.tickets.mail.deviceCode.subject"
+msgstr "{code} è il tuo codice per {event}"
+
+msgid "site.tickets.mail.deviceCode.validity"
+msgstr "È valido per dieci minuti."
+
+msgid "site.tickets.mail.holder"
+msgstr "Intestatario: {name}"
+
+msgid "site.tickets.mail.intro"
+msgstr "Grazie, {name}. Il tuo ordine {code} è confermato."
+
+msgid "site.tickets.mail.lookup.ignore"
+msgstr "Se non hai richiesto questa email, puoi ignorarla."
+
+msgid "site.tickets.mail.lookup.intro"
+msgstr "Questi sono gli ordini di questo indirizzo per {event}:"
+
+msgid "site.tickets.mail.lookup.order"
+msgstr "Ordine {code}: {url}"
+
+msgid "site.tickets.mail.lookup.subject"
+msgstr "I tuoi ordini per {event}"
+
+msgid "site.tickets.mail.order"
+msgstr "Il tuo ordine, la ricevuta e tutti i biglietti: {url}"
+
+msgid "site.tickets.mail.receipt"
+msgstr "Ricevuta {number}"
+
+msgid "site.tickets.mail.refund.cancelled"
+msgstr "Il tuo ordine {code} è stato annullato prima che arrivasse il pagamento, quindi abbiamo rimborsato {amount}."
+
+msgid "site.tickets.mail.refund.duplicate"
+msgstr "Il tuo ordine {code} è stato pagato due volte, quindi abbiamo rimborsato il secondo pagamento di {amount}."
+
+msgid "site.tickets.mail.refund.issued"
+msgstr "Emessa il {date}"
+
+msgid "site.tickets.mail.refund.late"
+msgstr "I biglietti del tuo ordine {code} non erano più disponibili quando è arrivato il pagamento, quindi abbiamo rimborsato {amount}. Possono servire alcuni giorni perché compaia nel tuo estratto conto."
+
+msgid "site.tickets.mail.refund.of"
+msgstr "Rimborsa la ricevuta {number}."
+
+msgid "site.tickets.mail.refund.receipt"
+msgstr "Ricevuta di rimborso {number}"
+
+msgid "site.tickets.mail.refund.staff"
+msgstr "Abbiamo rimborsato {amount} del tuo ordine {code}. Potrebbero volerci alcuni giorni prima che compaia nel tuo estratto conto."
+
+msgid "site.tickets.mail.refund.subject"
+msgstr "Il tuo pagamento per {event} è stato rimborsato"
+
+msgid "site.tickets.mail.refund.tax"
+msgstr "Imposta rimborsata al {rate} %: {amount}"
+
+msgid "site.tickets.mail.refund.total"
+msgstr "Rimborsato: {amount}"
+
+msgid "site.tickets.mail.share"
+msgstr "Condividi questo biglietto: {url}"
+
+msgid "site.tickets.mail.subject"
+msgstr "I tuoi biglietti: {event}"
+
+msgid "site.tickets.mail.tax"
+msgstr "Di cui imposta al {rate} %: {amount}"
+
+msgid "site.tickets.mail.test"
+msgstr "Ordine di prova: questi biglietti non danno accesso."
+
+msgid "site.tickets.mail.ticket"
+msgstr "Biglietto {n}: {name}"
+
+msgid "site.tickets.mail.total"
+msgstr "Totale: {amount}"
+
+msgid "site.tickets.missing"
+msgstr "Esaurito, e tolto dall'ordine: {lines}. Il resto è prenotato per te."
+
+msgid "site.tickets.more"
+msgstr "Uno in più: {type}"
+
+msgid "site.tickets.name"
+msgstr "Nome e cognome"
+
+msgid "site.tickets.noWithdrawal"
+msgstr "I biglietti per un evento a data fissa non prevedono il diritto di recesso di 14 giorni."
+
+msgid "site.tickets.noscript"
+msgstr "Per acquistare biglietti serve JavaScript. Attivalo nel browser, o usa un altro browser, per scegliere e pagare i biglietti."
+
+msgid "site.tickets.notFound"
+msgstr "Non abbiamo trovato questo ordine. Il link potrebbe essere incompleto o non più valido."
+
+msgid "site.tickets.offline"
+msgstr "Il tuo dispositivo non è riuscito a raggiungerci. Controlla la connessione e riprova."
+
+msgid "site.tickets.order.title"
+msgstr "Il tuo ordine"
+
+msgid "site.tickets.orderCode"
+msgstr "Ordine {code}"
+
+msgid "site.tickets.paidIntro"
+msgstr "Grazie. I tuoi biglietti sono qui sotto e sono stati inviati a {email}."
+
+msgid "site.tickets.pass.book"
+msgstr "Prenota"
+
+msgid "site.tickets.pass.bookSession"
+msgstr "Prenota {session}"
+
+msgid "site.tickets.pass.booked"
+msgstr "Prenotato: {session}."
+
+msgid "site.tickets.pass.bookedWith"
+msgstr "Prenotato con questo pass"
+
+msgid "site.tickets.pass.booking"
+msgstr "Prenotazione…"
+
+msgid "site.tickets.pass.bookingCancelled"
+msgstr "Prenotazione annullata: {session}."
+
+msgid "site.tickets.pass.bookings"
+msgstr "Le tue prenotazioni"
+
+msgid "site.tickets.pass.cancelBooking"
+msgstr "Annulla questa prenotazione"
+
+msgid "site.tickets.pass.cancelBookingOf"
+msgstr "Annulla la prenotazione di {session}"
+
+msgid "site.tickets.pass.closesAt"
+msgstr "Le prenotazioni chiudono {date}."
+
+msgid "site.tickets.pass.error.already"
+msgstr "Hai già prenotato questa sessione."
+
+msgid "site.tickets.pass.error.checkedIn"
+msgstr "Questa prenotazione è stata usata all'ingresso e non può essere annullata."
+
+msgid "site.tickets.pass.error.pass"
+msgstr "Questo pass non può più prenotare sessioni. Contatta l'organizzazione."
+
+msgid "site.tickets.pass.error.rate"
+msgstr "Troppe prenotazioni in poco tempo. Riprova tra {minutes} minuti."
+
+msgid "site.tickets.pass.error.unavailable"
+msgstr "Le prenotazioni non sono disponibili al momento."
+
+msgid "site.tickets.pass.manage"
+msgstr "Prenota sessioni con questo pass"
+
+msgid "site.tickets.pass.noBookings"
+msgstr "Nessuna sessione prenotata per ora."
+
+msgid "site.tickets.pass.noOverlap"
+msgstr "Due prenotazioni non possono sovrapporsi."
+
+msgid "site.tickets.pass.noSessions"
+msgstr "Al momento non ci sono sessioni da prenotare."
+
+msgid "site.tickets.pass.sessions"
+msgstr "Sessioni che puoi prenotare"
+
+msgid "site.tickets.pass.state.booked"
+msgstr "Prenotato"
+
+msgid "site.tickets.pass.state.cancelled"
+msgstr "Questa sessione è stata annullata."
+
+msgid "site.tickets.pass.state.closed"
+msgstr "Le prenotazioni sono chiuse."
+
+msgid "site.tickets.pass.state.noUses"
+msgstr "Nessuna prenotazione rimasta su questo pass."
+
+msgid "site.tickets.pass.state.notOpen"
+msgstr "Le prenotazioni aprono {date}."
+
+msgid "site.tickets.pass.state.overlaps"
+msgstr "Si sovrappone a {session}, che hai prenotato."
+
+msgid "site.tickets.pass.state.soldOut"
+msgstr "Esaurito"
+
+msgid "site.tickets.pass.unlimited"
+msgstr "Prenota tutte le sessioni che vuoi."
+
+msgid "site.tickets.pass.usesLeft"
+msgstr "Prenotazioni rimaste: {left} su {max}"
+
+msgid "site.tickets.passes"
+msgstr "Abbonamenti e biglietti giornalieri"
+
+msgid "site.tickets.pay"
+msgstr "Paga"
+
+msgid "site.tickets.paying"
+msgstr "Attendi…"
+
+msgid "site.tickets.paymentRefusedTest"
+msgstr "Modalità di prova: il fornitore dei pagamenti non ha avviato questo pagamento. Ha risposto: {message}"
+
+msgid "site.tickets.paymentUnavailable"
+msgstr "Il pagamento non è disponibile in questo momento. I biglietti restano prenotati: riprova tra poco."
+
+msgid "site.tickets.pick.title"
+msgstr "Scegli i biglietti"
+
+msgid "site.tickets.price.was"
+msgstr "Prezzo normale:"
+
+msgid "site.tickets.price.withCode"
+msgstr "con il codice {code}"
+
+msgid "site.tickets.print"
+msgstr "Stampa"
+
+msgid "site.tickets.qrLabel"
+msgstr "Codice QR del biglietto {type}"
+
+msgid "site.tickets.quantity"
+msgstr "Quantità"
+
+msgid "site.tickets.rateLimited"
+msgstr "Troppi ordini dalla tua rete. Riprova tra {minutes} minuti."
+
+msgid "site.tickets.receipt"
+msgstr "Ricevuta"
+
+msgid "site.tickets.receiptDate"
+msgstr "Emessa il {date}"
+
+msgid "site.tickets.receiptDiscount"
+msgstr "Include uno sconto di {amount} con il codice {code}."
+
+msgid "site.tickets.receiptNumber"
+msgstr "Ricevuta numero {number}"
+
+msgid "site.tickets.receiptSeller"
+msgstr "Venduto da"
+
+msgid "site.tickets.receiptTax"
+msgstr "IVA al {rate} %: {tax} su {gross}"
+
+msgid "site.tickets.receiptTaxId"
+msgstr "Partita IVA {id}"
+
+msgid "site.tickets.refundOf"
+msgstr "Rimborsa la ricevuta numero {number}"
+
+msgid "site.tickets.refundReceipt"
+msgstr "Ricevuta di rimborso"
+
+msgid "site.tickets.refundTax"
+msgstr "IVA rimborsata al {rate} %: {tax} su {gross}"
+
+msgid "site.tickets.refundTotal"
+msgstr "Rimborsato"
+
+msgid "site.tickets.release"
+msgstr "Annulla l'ordine"
+
+msgid "site.tickets.releaseAsk"
+msgstr "Annullare questo ordine? I suoi biglietti tornano in vendita e il tuo carrello viene svuotato. Non è stato addebitato nulla."
+
+msgid "site.tickets.releaseConfirm"
+msgstr "Sì, libera i miei biglietti"
+
+msgid "site.tickets.releaseKeep"
+msgstr "Tieni i miei biglietti"
+
+msgid "site.tickets.releaseStarted"
+msgstr "Per questo ordine è stato avviato un pagamento: i suoi biglietti tornano in vendita quando quella pagina di pagamento scade, entro 30 minuti. Non è stato addebitato nulla."
+
+msgid "site.tickets.released"
+msgstr "Il tuo ordine è stato annullato e i suoi biglietti sono tornati in vendita. Non è stato addebitato nulla."
+
+msgid "site.tickets.releasedApp"
+msgstr "Chiudi questa pagina per tornare all'app."
+
+msgid "site.tickets.releasing"
+msgstr "Liberazione…"
+
+msgid "site.tickets.remove"
+msgstr "Rimuovi"
+
+msgid "site.tickets.removeSession"
+msgstr "Rimuovi {session}"
+
+msgid "site.tickets.required"
+msgstr "Questo campo è obbligatorio."
+
+msgid "site.tickets.reserving"
+msgstr "Prenotazione dei tuoi biglietti…"
+
+msgid "site.tickets.reservingNote"
+msgstr "Ci vogliono pochi secondi. Una volta prenotati, i tuoi biglietti restano bloccati per 10 minuti."
+
+msgid "site.tickets.returningToApp"
+msgstr "Ritorno all'app…"
+
+msgid "site.tickets.salesClosed"
+msgstr "La vendita dei biglietti è chiusa."
+
+msgid "site.tickets.save"
+msgstr "Salva"
+
+msgid "site.tickets.saveToApp"
+msgstr "Salva nell'app"
+
+msgid "site.tickets.saveToAppNote"
+msgstr "Conserva i tuoi biglietti nell'app dell'evento, dove si vedono anche senza connessione."
+
+msgid "site.tickets.saved"
+msgstr "Salvato."
+
+msgid "site.tickets.seeOrder"
+msgstr "Vedi i biglietti"
+
+msgid "site.tickets.sessionGone"
+msgstr "Uno spettacolo nel carrello non è più in vendita ed è stato tolto."
+
+msgid "site.tickets.sessions"
+msgstr "Spettacoli"
+
+msgid "site.tickets.share"
+msgstr "Condividi questo biglietto"
+
+msgid "site.tickets.shareLink"
+msgstr "Link a questo biglietto"
+
+msgid "site.tickets.shareText"
+msgstr "Il tuo biglietto: {type}"
+
+msgid "site.tickets.soldOutLines"
+msgstr "Esaurito: {lines}."
+
+msgid "site.tickets.state.cancelled"
+msgstr "Questo ordine è stato annullato. I suoi biglietti non sono più validi."
+
+msgid "site.tickets.state.comingSoon"
+msgstr "Non ancora in vendita"
+
+msgid "site.tickets.state.ended"
+msgstr "Vendita terminata"
+
+msgid "site.tickets.state.expired"
+msgstr "Questo ordine è scaduto prima del pagamento. Non è stato addebitato nulla e i biglietti sono tornati in vendita."
+
+msgid "site.tickets.state.fewLeft"
+msgstr "Ne restano pochi"
+
+msgid "site.tickets.state.held"
+msgstr "Questo ordine non è ancora pagato. Non è stato addebitato nulla. Puoi completarlo nella pagina dei biglietti finché è prenotato."
+
+msgid "site.tickets.state.inCheckout"
+msgstr "Tutti i biglietti rimasti sono in fase di acquisto, riprova tra qualche minuto"
+
+msgid "site.tickets.state.pending"
+msgstr "La tua banca sta confermando il pagamento. Riceverai i biglietti via email una volta confermato."
+
+msgid "site.tickets.state.soldOut"
+msgstr "Esaurito"
+
+msgid "site.tickets.step.details"
+msgstr "I tuoi dati"
+
+msgid "site.tickets.step.payment"
+msgstr "Pagamento"
+
+msgid "site.tickets.step.tickets"
+msgstr "Biglietti"
+
+msgid "site.tickets.steps"
+msgstr "Passaggi del tuo ordine"
+
+msgid "site.tickets.stockShort"
+msgstr "Ne restano meno di quanti ne hai chiesti:"
+
+msgid "site.tickets.stockShortConfirm"
+msgstr "Prenota quelli rimasti"
+
+msgid "site.tickets.stockShortKeep"
+msgstr "Cambia la mia scelta"
+
+msgid "site.tickets.stockShortLine"
+msgstr "{type}: ne restano {available}"
+
+msgid "site.tickets.taxIncluded"
+msgstr "IVA inclusa: {tax}"
+
+msgid "site.tickets.taxNote"
+msgstr "I prezzi includono le tasse."
+
+msgid "site.tickets.terms"
+msgstr "Condizioni di vendita"
+
+msgid "site.tickets.testMode"
+msgstr "Modalità di prova: questo ordine si paga con carte di prova e i suoi biglietti non danno accesso."
+
+msgid "site.tickets.testTicket"
+msgstr "Biglietto di prova: non valido per l'ingresso"
+
+msgid "site.tickets.testUnavailable"
+msgstr "Gli ordini di prova non sono disponibili qui."
+
+msgid "site.tickets.ticket.title"
+msgstr "Il tuo biglietto"
+
+msgid "site.tickets.ticketBlocked"
+msgstr "Questo biglietto è bloccato. Contatta l'organizzatore."
+
+msgid "site.tickets.ticketCancelled"
+msgstr "Questo biglietto è stato annullato."
+
+msgid "site.tickets.ticketHolder"
+msgstr "Titolare: {name}"
+
+msgid "site.tickets.ticketOf"
+msgstr "Biglietto {n} di {count}"
+
+msgid "site.tickets.tickets"
+msgstr "Biglietti"
+
+msgid "site.tickets.tooManyHeld"
+msgstr "La tua rete ha già prenotato molti biglietti non pagati. Pagali o attendi che vengano liberati, poi riprova."
+
+msgid "site.tickets.total"
+msgstr "Totale"
+
+msgid "site.tickets.undo"
+msgstr "Annulla"
+
+msgid "site.tickets.validOn"
+msgstr "Valido il {days}"
+
+msgid "site.unavailable.body"
+msgstr "Questo sito non è disponibile al momento. Torna più tardi."
+
+msgid "site.unavailable.title"
+msgstr "Temporaneamente non disponibile"

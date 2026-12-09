@@ -1,0 +1,37 @@
+{
+  "name": "@openodeon/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "openodeon domain services without HTTP: resources through withOrg, feeds, layout snapshots, the website, forms, imports, media and translation, on the Rust core.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "seed": "node scripts/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@messageformat/parser": "catalog:",
+    "@openodeon/core-node": "workspace:*",
+    "@openodeon/core-wasm": "workspace:*",
+    "@openodeon/db": "workspace:*",
+    "@openodeon/document": "workspace:*",
+    "@openodeon/i18n": "workspace:*",
+    "@openodeon/map-style": "workspace:*",
+    "@openodeon/schema": "workspace:*",
+    "csv-parse": "catalog:",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:",
+    "pmtiles": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@openodeon/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The openodeon API server.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "worker": "node src/worker.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "openapi": "node scripts/openapi.ts generate",
+    "openapi:check": "node scripts/openapi.ts check"
+  },
+  "dependencies": {
+    "@better-auth/oauth-provider": "catalog:",
+    "@hono/node-server": "catalog:",
+    "@hono/zod-openapi": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@openodeon/core": "workspace:*",
+    "@openodeon/db": "workspace:*",
+    "@openodeon/i18n": "workspace:*",
+    "@openodeon/schema": "workspace:*",
+    "aws4fetch": "catalog:",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "graphile-worker": "catalog:",
+    "hono": "catalog:",
+    "lean-qr": "catalog:",
+    "nodemailer": "catalog:",
+    "pg": "catalog:",
+    "sharp": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@openodeon/document": "workspace:*",
+    "@openodeon/map-style": "workspace:*",
+    "@testcontainers/postgresql": "catalog:",
+    "@types/node": "catalog:",
+    "@types/nodemailer": "catalog:",
+    "@types/pg": "catalog:",
+    "oxfmt": "catalog:",
+    "pmtiles": "catalog:",
+    "testcontainers": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

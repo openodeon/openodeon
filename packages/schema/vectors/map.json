@@ -1,0 +1,5283 @@
+{
+  "description": "Map vectors, the contract of @openodeon/map-style and of each client's port of mapFeatureCollection. colors: siteMapColors(theme) or appMapColors(theme) by surface must equal expected (every token, #rrggbb lowercase). styles: buildMapStyle(input) must equal expected, and expectedName is the sha256 of its canonical JSON (canonicalJson). Object key order does not matter; array order does. selection: mapSelectionFilters(selectedId) must equal expected, by layer id. collections: mapFeatureCollection(input) must equal expected, features in that order, and mapMediaIcons(expected) must equal expectedMediaIcons. A property absent in expected is absent from the output, never null. Feed items are as feeds serve them (translatable fields flattened). A feature targeting a custom item is labelled with presentCollectionItem(collectionSchemas[entity], item).title (collections.json); without a schema, the item's name, else its title. Coordinates compare exactly: they are rounded to 7 decimals, as stored. labelPoints: ringLabelPoint(ring) must equal expected, [longitude, latitude] rounded to 7 decimals; see label-point.ts for the rule. appStyles: mapAppStyle(style, locations) must equal expectedOffline, and with locations.files left out expectedOnline; mapAppStyleFiles(style, locations.apiBase) must equal expectedFiles, in that order (CONTRACT.md, \"The map\": odeon://map/ becomes locations.assets, odeon://map-tiles/ and odeon://media/ the API's /v1/map-tiles/ and /v1/media-files/ online, or <files>/map-tiles/ and <files>/media/ offline; a path below them that is not a plain relative path stays online and is not a file). openingViews: mapOpeningView(map, collection) must equal expected (null: keep the style's camera); map holds the maps item's view, bounds, bearing and pitch. minZooms: mapMinZoom(bounds, { width, height }) must equal expected to 1e-9: the camera zooms out no further, its centre staying inside bounds.",
+  "colors": [
+    {
+      "name": "site, no theme: the built-in design",
+      "surface": "site",
+      "theme": {
+        "colors": {}
+      },
+      "expected": {
+        "background": "#0a0a0a",
+        "surface": "#171717",
+        "surfaceRaised": "#262626",
+        "border": "#333333",
+        "text": "#fafafa",
+        "muted": "#a3a3a3",
+        "primary": "#ff3d8b",
+        "onPrimary": "#0a0a0a",
+        "accent": "#2dd4bf",
+        "onAccent": "#0a0a0a"
+      }
+    },
+    {
+      "name": "site, some tokens; an invalid one is ignored",
+      "surface": "site",
+      "theme": {
+        "colors": {
+          "background": "#FFFFFF",
+          "primary": "#0055AA",
+          "text": "red"
+        }
+      },
+      "expected": {
+        "background": "#ffffff",
+        "surface": "#171717",
+        "surfaceRaised": "#262626",
+        "border": "#333333",
+        "text": "#fafafa",
+        "muted": "#a3a3a3",
+        "primary": "#0055aa",
+        "onPrimary": "#0a0a0a",
+        "accent": "#2dd4bf",
+        "onAccent": "#0a0a0a"
+      }
+    },
+    {
+      "name": "app, no theme: the light preset",
+      "surface": "app",
+      "theme": {
+        "colors": {}
+      },
+      "expected": {
+        "background": "#ffffff",
+        "surface": "#f4f4f5",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#4f46e5",
+        "onPrimary": "#ffffff",
+        "accent": "#4338ca",
+        "onAccent": "#ffffff"
+      }
+    },
+    {
+      "name": "app, every token",
+      "surface": "app",
+      "theme": {
+        "colors": {
+          "background": "#FBF7F0",
+          "surface": "#F3ECE0",
+          "surfaceRaised": "#FFFFFF",
+          "border": "#E0D6C6",
+          "text": "#2B2118",
+          "muted": "#6B5B4B",
+          "primary": "#C2410C",
+          "onPrimary": "#FFFFFF",
+          "accent": "#0F766E",
+          "onAccent": "#FFFFFF"
+        }
+      },
+      "expected": {
+        "background": "#fbf7f0",
+        "surface": "#f3ece0",
+        "surfaceRaised": "#ffffff",
+        "border": "#e0d6c6",
+        "text": "#2b2118",
+        "muted": "#6b5b4b",
+        "primary": "#c2410c",
+        "onPrimary": "#ffffff",
+        "accent": "#0f766e",
+        "onAccent": "#ffffff"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "name": "web: the built-in design, streets, overlays, a region locale",
+      "input": {
+        "colors": {
+          "background": "#0a0a0a",
+          "surface": "#171717",
+          "surfaceRaised": "#262626",
+          "border": "#333333",
+          "text": "#fafafa",
+          "muted": "#a3a3a3",
+          "primary": "#ff3d8b",
+          "onPrimary": "#0a0a0a",
+          "accent": "#2dd4bf",
+          "onAccent": "#0a0a0a"
+        },
+        "map": {
+          "bounds": {
+            "west": 4.826,
+            "south": 45.754,
+            "east": 4.838,
+            "north": 45.762
+          },
+          "center": {
+            "latitude": 45.7578,
+            "longitude": 4.832
+          },
+          "zoom": 16.5,
+          "bearing": 15,
+          "pitch": 30,
+          "basemap": "streets",
+          "overlays": [
+            {
+              "id": "plan",
+              "imageId": "3ed1a000-0000-4000-8000-000000000009",
+              "corners": [
+                [4.8295, 45.7595],
+                [4.8345, 45.7595],
+                [4.8345, 45.7565],
+                [4.8295, 45.7565]
+              ],
+              "opacity": 0.8
+            },
+            {
+              "id": "hall",
+              "imageId": "3ed1a000-0000-4000-8000-000000000010",
+              "corners": [
+                [4.83, 45.759],
+                [4.831, 45.759],
+                [4.831, 45.758],
+                [4.83, 45.758]
+              ]
+            }
+          ],
+          "tiles": {
+            "state": "ready",
+            "name": "5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c",
+            "size": 3481220,
+            "attribution": "© OpenStreetMap contributors"
+          }
+        },
+        "locale": "fr-CA",
+        "urls": {
+          "glyphs": "/_/assets/map/glyphs/{fontstack}/{range}.pbf",
+          "sprite": "/_/assets/map/sprite",
+          "tiles": "pmtiles:///_/map/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+          "overlay": "/_/media/{imageId}/large"
+        }
+      },
+      "expected": {
+        "version": 8,
+        "center": [4.832, 45.7578],
+        "zoom": 16.5,
+        "bearing": 15,
+        "pitch": 30,
+        "glyphs": "/_/assets/map/glyphs/{fontstack}/{range}.pbf",
+        "sprite": "/_/assets/map/sprite",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "url": "pmtiles:///_/map/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+            "attribution": "© OpenStreetMap contributors"
+          },
+          "overlay-plan": {
+            "type": "image",
+            "url": "/_/media/3ed1a000-0000-4000-8000-000000000009/large",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-hall": {
+            "type": "image",
+            "url": "/_/media/3ed1a000-0000-4000-8000-000000000010/large",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#0a0a0a"
+            }
+          },
+          {
+            "id": "basemap-green",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "landuse",
+            "filter": [
+              "match",
+              ["get", "kind"],
+              [
+                "park",
+                "garden",
+                "cemetery",
+                "national_park",
+                "nature_reserve",
+                "protected_area",
+                "forest",
+                "wood",
+                "grass",
+                "grassland",
+                "scrub",
+                "golf_course",
+                "village_green",
+                "allotments",
+                "playground",
+                "recreation_ground"
+              ],
+              true,
+              false
+            ],
+            "paint": {
+              "fill-color": "#121e12"
+            }
+          },
+          {
+            "id": "basemap-water",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "water",
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#162a3a"
+            }
+          },
+          {
+            "id": "basemap-waterways",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "water",
+            "minzoom": 11,
+            "filter": [
+              "all",
+              ["==", ["geometry-type"], "LineString"],
+              ["match", ["get", "kind"], ["river", "canal", "stream"], true, false]
+            ],
+            "paint": {
+              "line-color": "#162a3a",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 11, 0.5, 18, 8]
+            }
+          },
+          {
+            "id": "basemap-buildings",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "buildings",
+            "minzoom": 13,
+            "paint": {
+              "fill-color": "#222222"
+            }
+          },
+          {
+            "id": "basemap-paths",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 14,
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["path", "other"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#303030",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 14, 0.5, 20, 4]
+            }
+          },
+          {
+            "id": "basemap-rail",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 12,
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["rail"], true, false]
+            ],
+            "paint": {
+              "line-color": "#3f3f3f",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 18, 2],
+              "line-dasharray": [2, 2]
+            }
+          },
+          {
+            "id": "basemap-roads",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["minor_road"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#353535",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 18, 10]
+            }
+          },
+          {
+            "id": "basemap-roads-major",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["major_road", "highway"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#484848",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 10, 0.8, 18, 16]
+            }
+          },
+          {
+            "id": "basemap-water-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "water",
+            "minzoom": 12,
+            "filter": [
+              "all",
+              ["==", ["geometry-type"], "Polygon"],
+              ["has", "name"],
+              ["match", ["get", "kind"], ["lake", "water", "river"], true, false]
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": [
+                "coalesce",
+                ["get", "name:fr-CA"],
+                ["get", "name:fr"],
+                ["get", "name"]
+              ],
+              "text-size": 12,
+              "text-max-width": 8,
+              "symbol-placement": "point"
+            },
+            "paint": {
+              "text-color": "#5d829f",
+              "text-halo-color": "#162a3a",
+              "text-halo-width": 1
+            }
+          },
+          {
+            "id": "basemap-road-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 14,
+            "filter": [
+              "all",
+              ["has", "name"],
+              ["match", ["get", "kind"], ["major_road", "minor_road", "path", "other"], true, false]
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": [
+                "coalesce",
+                ["get", "name:fr-CA"],
+                ["get", "name:fr"],
+                ["get", "name"]
+              ],
+              "text-size": 11,
+              "symbol-placement": "line"
+            },
+            "paint": {
+              "text-color": "#848484",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "basemap-place-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "places",
+            "filter": [
+              "match",
+              ["get", "kind"],
+              ["locality", "neighbourhood", "macrohood"],
+              true,
+              false
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": [
+                "coalesce",
+                ["get", "name:fr-CA"],
+                ["get", "name:fr"],
+                ["get", "name"]
+              ],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 16, 14],
+              "text-max-width": 8,
+              "text-transform": "uppercase",
+              "text-letter-spacing": 0.08,
+              "symbol-sort-key": ["coalesce", ["get", "sort_key"], ["get", "min_zoom"], 0]
+            },
+            "paint": {
+              "text-color": "#848484",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "overlay-plan",
+            "type": "raster",
+            "source": "overlay-plan",
+            "paint": {
+              "raster-opacity": 0.8,
+              "raster-fade-duration": 0
+            }
+          },
+          {
+            "id": "overlay-hall",
+            "type": "raster",
+            "source": "overlay-hall",
+            "paint": {
+              "raster-opacity": 1,
+              "raster-fade-duration": 0
+            }
+          },
+          {
+            "id": "feature-areas",
+            "type": "fill",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "fill-sort-key": ["get", "position"]
+            },
+            "paint": {
+              "fill-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "fill-opacity": ["get", "opacity"]
+            }
+          },
+          {
+            "id": "feature-area-outlines",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "line-width": 1.5,
+              "line-opacity": ["min", 1, ["+", ["get", "opacity"], 0.3]]
+            }
+          },
+          {
+            "id": "feature-raised-areas",
+            "type": "fill-extrusion",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "raisedAreas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "paint": {
+              "fill-extrusion-color": [
+                "interpolate",
+                ["linear"],
+                ["get", "opacity"],
+                0,
+                "#0a0a0a",
+                1,
+                ["coalesce", ["get", "color"], "#ff3d8b"]
+              ],
+              "fill-extrusion-height": ["get", "height"],
+              "fill-extrusion-base": ["get", "base"]
+            }
+          },
+          {
+            "id": "feature-selected-area",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["geometry-type"], "Polygon"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#fafafa",
+              "line-width": 3
+            }
+          },
+          {
+            "id": "feature-selected-path",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#fafafa",
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 6, 20, 12]
+            }
+          },
+          {
+            "id": "feature-paths",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "line-opacity": ["get", "opacity"],
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 2, 20, 8]
+            }
+          },
+          {
+            "id": "feature-path-labels",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              ["has", "label"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "symbol-placement": "line",
+              "symbol-sort-key": ["get", "position"],
+              "text-field": ["get", "label"],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": 12
+            },
+            "paint": {
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["!=", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#0a0a0a"],
+              "icon-halo-width": 1.5,
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-media-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-selected-icon",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["geometry-type"], "Point"],
+              ["==", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.813, "l", 1.381, 1.056],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1.25, "l", 1.721, 1.454],
+                0
+              ],
+              "icon-allow-overlap": true,
+              "text-allow-overlap": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#0a0a0a"],
+              "icon-halo-width": 2,
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          }
+        ]
+      },
+      "expectedName": "362e71dd45811ef50944ef004a8cb7400f1283a37156c3283f8f8b584af73007"
+    },
+    {
+      "name": "app: a light palette, streets asked for but no tile file, overlays without an image URL",
+      "input": {
+        "colors": {
+          "background": "#fbf7f0",
+          "surface": "#f3ece0",
+          "surfaceRaised": "#ffffff",
+          "border": "#e0d6c6",
+          "text": "#2b2118",
+          "muted": "#6b5b4b",
+          "primary": "#c2410c",
+          "onPrimary": "#ffffff",
+          "accent": "#0f766e",
+          "onAccent": "#ffffff"
+        },
+        "map": {
+          "bounds": {
+            "west": 4.826,
+            "south": 45.754,
+            "east": 4.838,
+            "north": 45.762
+          },
+          "center": {
+            "latitude": 45.7578,
+            "longitude": 4.832
+          },
+          "zoom": 16.5,
+          "bearing": 15,
+          "pitch": 30,
+          "basemap": "streets",
+          "overlays": [
+            {
+              "id": "plan",
+              "imageId": "3ed1a000-0000-4000-8000-000000000009",
+              "corners": [
+                [4.8295, 45.7595],
+                [4.8345, 45.7595],
+                [4.8345, 45.7565],
+                [4.8295, 45.7565]
+              ],
+              "opacity": 0.8
+            },
+            {
+              "id": "hall",
+              "imageId": "3ed1a000-0000-4000-8000-000000000010",
+              "corners": [
+                [4.83, 45.759],
+                [4.831, 45.759],
+                [4.831, 45.758],
+                [4.83, 45.758]
+              ]
+            }
+          ],
+          "tiles": {
+            "state": "ready",
+            "name": "5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c",
+            "size": 3481220,
+            "attribution": "© OpenStreetMap contributors"
+          }
+        },
+        "locale": "de",
+        "urls": {
+          "glyphs": "asset://glyphs/{fontstack}/{range}.pbf",
+          "sprite": "asset://sprite"
+        }
+      },
+      "expected": {
+        "version": 8,
+        "center": [4.832, 45.7578],
+        "zoom": 16.5,
+        "bearing": 15,
+        "pitch": 30,
+        "glyphs": "asset://glyphs/{fontstack}/{range}.pbf",
+        "sprite": "asset://sprite",
+        "sources": {
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#fbf7f0"
+            }
+          },
+          {
+            "id": "feature-areas",
+            "type": "fill",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "fill-sort-key": ["get", "position"]
+            },
+            "paint": {
+              "fill-color": ["coalesce", ["get", "color"], "#c2410c"],
+              "fill-opacity": ["get", "opacity"]
+            }
+          },
+          {
+            "id": "feature-area-outlines",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#c2410c"],
+              "line-width": 1.5,
+              "line-opacity": ["min", 1, ["+", ["get", "opacity"], 0.3]]
+            }
+          },
+          {
+            "id": "feature-raised-areas",
+            "type": "fill-extrusion",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "raisedAreas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "paint": {
+              "fill-extrusion-color": [
+                "interpolate",
+                ["linear"],
+                ["get", "opacity"],
+                0,
+                "#fbf7f0",
+                1,
+                ["coalesce", ["get", "color"], "#c2410c"]
+              ],
+              "fill-extrusion-height": ["get", "height"],
+              "fill-extrusion-base": ["get", "base"]
+            }
+          },
+          {
+            "id": "feature-selected-area",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["geometry-type"], "Polygon"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#2b2118",
+              "line-width": 3
+            }
+          },
+          {
+            "id": "feature-selected-path",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#2b2118",
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 6, 20, 12]
+            }
+          },
+          {
+            "id": "feature-paths",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#c2410c"],
+              "line-opacity": ["get", "opacity"],
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 2, 20, 8]
+            }
+          },
+          {
+            "id": "feature-path-labels",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              ["has", "label"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "symbol-placement": "line",
+              "symbol-sort-key": ["get", "position"],
+              "text-field": ["get", "label"],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": 12
+            },
+            "paint": {
+              "text-color": "#2b2118",
+              "text-halo-color": "#fbf7f0",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["!=", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#c2410c"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#ffffff"],
+              "icon-halo-width": 1.5,
+              "text-color": "#2b2118",
+              "text-halo-color": "#fbf7f0",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-media-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "text-color": "#2b2118",
+              "text-halo-color": "#fbf7f0",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-selected-icon",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["geometry-type"], "Point"],
+              ["==", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.813, "l", 1.381, 1.056],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1.25, "l", 1.721, 1.454],
+                0
+              ],
+              "icon-allow-overlap": true,
+              "text-allow-overlap": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#c2410c"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#ffffff"],
+              "icon-halo-width": 2,
+              "text-color": "#2b2118",
+              "text-halo-color": "#fbf7f0",
+              "text-halo-width": 1.5
+            }
+          }
+        ]
+      },
+      "expectedName": "af7abfe621a4245e74e49b91397bb2fd6b0f51d2a2f3808f30807fbe96e047b3"
+    },
+    {
+      "name": "a tile template instead of an archive; no attribution in the tile file; bounds without center",
+      "input": {
+        "colors": {
+          "background": "#ffffff",
+          "surface": "#f4f4f5",
+          "surfaceRaised": "#ffffff",
+          "border": "#e4e4e7",
+          "text": "#18181b",
+          "muted": "#52525b",
+          "primary": "#4f46e5",
+          "onPrimary": "#ffffff",
+          "accent": "#4338ca",
+          "onAccent": "#ffffff"
+        },
+        "map": {
+          "bounds": {
+            "west": 4.826,
+            "south": 45.754,
+            "east": 4.838,
+            "north": 45.762
+          },
+          "basemap": "streets",
+          "tiles": {
+            "state": "ready"
+          }
+        },
+        "locale": "en",
+        "urls": {
+          "glyphs": "asset://glyphs/{fontstack}/{range}.pbf",
+          "sprite": "asset://sprite",
+          "tiles": "https://tiles.example/{z}/{x}/{y}.mvt"
+        }
+      },
+      "expected": {
+        "version": 8,
+        "center": [4.832, 45.757999999999996],
+        "glyphs": "asset://glyphs/{fontstack}/{range}.pbf",
+        "sprite": "asset://sprite",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "tiles": ["https://tiles.example/{z}/{x}/{y}.mvt"],
+            "minzoom": 0,
+            "maxzoom": 15,
+            "attribution": "© OpenStreetMap contributors"
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#ffffff"
+            }
+          },
+          {
+            "id": "basemap-green",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "landuse",
+            "filter": [
+              "match",
+              ["get", "kind"],
+              [
+                "park",
+                "garden",
+                "cemetery",
+                "national_park",
+                "nature_reserve",
+                "protected_area",
+                "forest",
+                "wood",
+                "grass",
+                "grassland",
+                "scrub",
+                "golf_course",
+                "village_green",
+                "allotments",
+                "playground",
+                "recreation_ground"
+              ],
+              true,
+              false
+            ],
+            "paint": {
+              "fill-color": "#eaf5ea"
+            }
+          },
+          {
+            "id": "basemap-water",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "water",
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#d8e9f6"
+            }
+          },
+          {
+            "id": "basemap-waterways",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "water",
+            "minzoom": 11,
+            "filter": [
+              "all",
+              ["==", ["geometry-type"], "LineString"],
+              ["match", ["get", "kind"], ["river", "canal", "stream"], true, false]
+            ],
+            "paint": {
+              "line-color": "#d8e9f6",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 11, 0.5, 18, 8]
+            }
+          },
+          {
+            "id": "basemap-buildings",
+            "type": "fill",
+            "source": "basemap",
+            "source-layer": "buildings",
+            "minzoom": 13,
+            "paint": {
+              "fill-color": "#efefef"
+            }
+          },
+          {
+            "id": "basemap-paths",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 14,
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["path", "other"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#e1e1e1",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 14, 0.5, 20, 4]
+            }
+          },
+          {
+            "id": "basemap-rail",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 12,
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["rail"], true, false]
+            ],
+            "paint": {
+              "line-color": "#d5d5d6",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 18, 2],
+              "line-dasharray": [2, 2]
+            }
+          },
+          {
+            "id": "basemap-roads",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["minor_road"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#dfdfdf",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 18, 10]
+            }
+          },
+          {
+            "id": "basemap-roads-major",
+            "type": "line",
+            "source": "basemap",
+            "source-layer": "roads",
+            "filter": [
+              "all",
+              ["!", ["has", "is_tunnel"]],
+              ["match", ["get", "kind"], ["major_road", "highway"], true, false]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#d1d1d1",
+              "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 10, 0.8, 18, 16]
+            }
+          },
+          {
+            "id": "basemap-water-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "water",
+            "minzoom": 12,
+            "filter": [
+              "all",
+              ["==", ["geometry-type"], "Polygon"],
+              ["has", "name"],
+              ["match", ["get", "kind"], ["lake", "water", "river"], true, false]
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]],
+              "text-size": 12,
+              "text-max-width": 8,
+              "symbol-placement": "point"
+            },
+            "paint": {
+              "text-color": "#6e93b1",
+              "text-halo-color": "#d8e9f6",
+              "text-halo-width": 1
+            }
+          },
+          {
+            "id": "basemap-road-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "roads",
+            "minzoom": 14,
+            "filter": [
+              "all",
+              ["has", "name"],
+              ["match", ["get", "kind"], ["major_road", "minor_road", "path", "other"], true, false]
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]],
+              "text-size": 11,
+              "symbol-placement": "line"
+            },
+            "paint": {
+              "text-color": "#75757c",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "basemap-place-labels",
+            "type": "symbol",
+            "source": "basemap",
+            "source-layer": "places",
+            "filter": [
+              "match",
+              ["get", "kind"],
+              ["locality", "neighbourhood", "macrohood"],
+              true,
+              false
+            ],
+            "layout": {
+              "text-font": ["Space Grotesk Medium"],
+              "text-field": ["coalesce", ["get", "name:en"], ["get", "name"]],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 16, 14],
+              "text-max-width": 8,
+              "text-transform": "uppercase",
+              "text-letter-spacing": 0.08,
+              "symbol-sort-key": ["coalesce", ["get", "sort_key"], ["get", "min_zoom"], 0]
+            },
+            "paint": {
+              "text-color": "#75757c",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-areas",
+            "type": "fill",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "fill-sort-key": ["get", "position"]
+            },
+            "paint": {
+              "fill-color": ["coalesce", ["get", "color"], "#4f46e5"],
+              "fill-opacity": ["get", "opacity"]
+            }
+          },
+          {
+            "id": "feature-area-outlines",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#4f46e5"],
+              "line-width": 1.5,
+              "line-opacity": ["min", 1, ["+", ["get", "opacity"], 0.3]]
+            }
+          },
+          {
+            "id": "feature-raised-areas",
+            "type": "fill-extrusion",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "raisedAreas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "paint": {
+              "fill-extrusion-color": [
+                "interpolate",
+                ["linear"],
+                ["get", "opacity"],
+                0,
+                "#ffffff",
+                1,
+                ["coalesce", ["get", "color"], "#4f46e5"]
+              ],
+              "fill-extrusion-height": ["get", "height"],
+              "fill-extrusion-base": ["get", "base"]
+            }
+          },
+          {
+            "id": "feature-selected-area",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["geometry-type"], "Polygon"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#18181b",
+              "line-width": 3
+            }
+          },
+          {
+            "id": "feature-selected-path",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#18181b",
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 6, 20, 12]
+            }
+          },
+          {
+            "id": "feature-paths",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#4f46e5"],
+              "line-opacity": ["get", "opacity"],
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 2, 20, 8]
+            }
+          },
+          {
+            "id": "feature-path-labels",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              ["has", "label"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "symbol-placement": "line",
+              "symbol-sort-key": ["get", "position"],
+              "text-field": ["get", "label"],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": 12
+            },
+            "paint": {
+              "text-color": "#18181b",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["!=", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#4f46e5"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#ffffff"],
+              "icon-halo-width": 1.5,
+              "text-color": "#18181b",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-media-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "text-color": "#18181b",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-selected-icon",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["geometry-type"], "Point"],
+              ["==", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.813, "l", 1.381, 1.056],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1.25, "l", 1.721, 1.454],
+                0
+              ],
+              "icon-allow-overlap": true,
+              "text-allow-overlap": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#4f46e5"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#ffffff"],
+              "icon-halo-width": 2,
+              "text-color": "#18181b",
+              "text-halo-color": "#ffffff",
+              "text-halo-width": 1.5
+            }
+          }
+        ]
+      },
+      "expectedName": "fd9fe242f47c7be3fe8bd7edc80d16b235767f168fc5935bfc7c0194ec72bd37"
+    },
+    {
+      "name": "no map: the theme's background and the features",
+      "input": {
+        "colors": {
+          "background": "#0a0a0a",
+          "surface": "#171717",
+          "surfaceRaised": "#262626",
+          "border": "#333333",
+          "text": "#fafafa",
+          "muted": "#a3a3a3",
+          "primary": "#ff3d8b",
+          "onPrimary": "#0a0a0a",
+          "accent": "#2dd4bf",
+          "onAccent": "#0a0a0a"
+        },
+        "map": null,
+        "locale": "en",
+        "urls": {
+          "glyphs": "/_/assets/map/glyphs/{fontstack}/{range}.pbf",
+          "sprite": "/_/assets/map/sprite",
+          "tiles": "pmtiles:///_/map/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+          "overlay": "/_/media/{imageId}/large"
+        }
+      },
+      "expected": {
+        "version": 8,
+        "glyphs": "/_/assets/map/glyphs/{fontstack}/{range}.pbf",
+        "sprite": "/_/assets/map/sprite",
+        "sources": {
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#0a0a0a"
+            }
+          },
+          {
+            "id": "feature-areas",
+            "type": "fill",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "fill-sort-key": ["get", "position"]
+            },
+            "paint": {
+              "fill-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "fill-opacity": ["get", "opacity"]
+            }
+          },
+          {
+            "id": "feature-area-outlines",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "areas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "line-width": 1.5,
+              "line-opacity": ["min", 1, ["+", ["get", "opacity"], 0.3]]
+            }
+          },
+          {
+            "id": "feature-raised-areas",
+            "type": "fill-extrusion",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "raisedAreas"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "paint": {
+              "fill-extrusion-color": [
+                "interpolate",
+                ["linear"],
+                ["get", "opacity"],
+                0,
+                "#0a0a0a",
+                1,
+                ["coalesce", ["get", "color"], "#ff3d8b"]
+              ],
+              "fill-extrusion-height": ["get", "height"],
+              "fill-extrusion-base": ["get", "base"]
+            }
+          },
+          {
+            "id": "feature-selected-area",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["geometry-type"], "Polygon"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#fafafa",
+              "line-width": 3
+            }
+          },
+          {
+            "id": "feature-selected-path",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "id"], ""],
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": "#fafafa",
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 6, 20, 12]
+            }
+          },
+          {
+            "id": "feature-paths",
+            "type": "line",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "line-sort-key": ["get", "position"],
+              "line-cap": "round",
+              "line-join": "round"
+            },
+            "paint": {
+              "line-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "line-opacity": ["get", "opacity"],
+              "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 14, 2, 20, 8]
+            }
+          },
+          {
+            "id": "feature-path-labels",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "paths"],
+              ["has", "label"],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "symbol-placement": "line",
+              "symbol-sort-key": ["get", "position"],
+              "text-field": ["get", "label"],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": 12
+            },
+            "paint": {
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["!=", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#0a0a0a"],
+              "icon-halo-width": 1.5,
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-media-icons",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["get", "iconKind"], "media"],
+              ["!=", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.625, "l", 1.063, 0.813],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1, "l", 1.357, 1.154],
+                0
+              ],
+              "symbol-sort-key": ["get", "position"],
+              "text-optional": true
+            },
+            "paint": {
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          },
+          {
+            "id": "feature-selected-icon",
+            "type": "symbol",
+            "source": "features",
+            "filter": [
+              "all",
+              ["==", ["get", "layer"], "icons"],
+              ["==", ["geometry-type"], "Point"],
+              ["==", ["get", "id"], ""],
+              [">=", ["zoom"], ["get", "minZoom"]]
+            ],
+            "layout": {
+              "icon-image": ["coalesce", ["get", "icon"], ""],
+              "icon-size": ["match", ["get", "size"], "s", 0.813, "l", 1.381, 1.056],
+              "text-field": ["coalesce", ["get", "label"], ""],
+              "text-font": ["Space Grotesk Medium"],
+              "text-size": ["match", ["get", "size"], "s", 12, "l", 14, 13],
+              "text-max-width": 8,
+              "text-anchor": ["case", ["has", "icon"], "top", "center"],
+              "text-radial-offset": [
+                "case",
+                ["has", "icon"],
+                ["match", ["get", "size"], "s", 1.25, "l", 1.721, 1.454],
+                0
+              ],
+              "icon-allow-overlap": true,
+              "text-allow-overlap": true
+            },
+            "paint": {
+              "icon-color": ["coalesce", ["get", "color"], "#ff3d8b"],
+              "icon-halo-color": ["coalesce", ["get", "onColor"], "#0a0a0a"],
+              "icon-halo-width": 2,
+              "text-color": "#fafafa",
+              "text-halo-color": "#0a0a0a",
+              "text-halo-width": 1.5
+            }
+          }
+        ]
+      },
+      "expectedName": "7965c1b8ef6289c9351e8a7ff743e385e65421e5265f25c1c25d91962d47ca10"
+    }
+  ],
+  "selection": [
+    {
+      "selectedId": null,
+      "expected": {
+        "feature-selected-area": [
+          "all",
+          ["==", ["get", "id"], ""],
+          ["==", ["geometry-type"], "Polygon"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-selected-path": [
+          "all",
+          ["==", ["get", "id"], ""],
+          ["==", ["get", "layer"], "paths"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-icons": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["!=", ["get", "iconKind"], "media"],
+          ["!=", ["get", "id"], ""],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-media-icons": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["==", ["get", "iconKind"], "media"],
+          ["!=", ["get", "id"], ""],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-selected-icon": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["==", ["geometry-type"], "Point"],
+          ["==", ["get", "id"], ""],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ]
+      }
+    },
+    {
+      "selectedId": "fea70000-0000-4000-8000-000000000002",
+      "expected": {
+        "feature-selected-area": [
+          "all",
+          ["==", ["get", "id"], "fea70000-0000-4000-8000-000000000002"],
+          ["==", ["geometry-type"], "Polygon"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-selected-path": [
+          "all",
+          ["==", ["get", "id"], "fea70000-0000-4000-8000-000000000002"],
+          ["==", ["get", "layer"], "paths"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-icons": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["!=", ["get", "iconKind"], "media"],
+          ["!=", ["get", "id"], "fea70000-0000-4000-8000-000000000002"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-media-icons": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["==", ["get", "iconKind"], "media"],
+          ["!=", ["get", "id"], "fea70000-0000-4000-8000-000000000002"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ],
+        "feature-selected-icon": [
+          "all",
+          ["==", ["get", "layer"], "icons"],
+          ["==", ["geometry-type"], "Point"],
+          ["==", ["get", "id"], "fea70000-0000-4000-8000-000000000002"],
+          [">=", ["zoom"], ["get", "minZoom"]]
+        ]
+      }
+    }
+  ],
+  "collections": [
+    {
+      "name": "every geometry type, targets to places and to collection items, and scenery",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000001",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 4,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8312, 45.7569]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000003"
+            },
+            "icon": "entrance",
+            "size": "l"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000002",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8323, 45.7583],
+                  [4.8331, 45.7583],
+                  [4.8331, 45.7575],
+                  [4.8323, 45.7575],
+                  [4.8323, 45.7583]
+                ]
+              ]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000002"
+            },
+            "color": "#E4572E",
+            "opacity": 0.8,
+            "height": 12,
+            "base": 2
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000003",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.8312, 45.7569],
+                [4.8318, 45.7574],
+                [4.8327, 45.7579]
+              ]
+            },
+            "name": "River walk",
+            "color": "#3A7CA5",
+            "minZoom": 15
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000004",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.829, 45.758],
+                  [4.83, 45.758],
+                  [4.83, 45.757000000000005],
+                  [4.829, 45.757000000000005],
+                  [4.829, 45.758]
+                ]
+              ]
+            },
+            "name": "Camping"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000005",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 3,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.835, 45.759],
+                  [4.8355, 45.759],
+                  [4.8355, 45.7585],
+                  [4.835, 45.7585],
+                  [4.835, 45.759]
+                ]
+              ]
+            },
+            "color": "#cccccc",
+            "opacity": 0.3
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000006",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8335, 45.7577]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000001"
+            },
+            "size": "s"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000007",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8338, 45.7574],
+                  [4.8340000000000005, 45.7574],
+                  [4.8340000000000005, 45.7572],
+                  [4.8338, 45.7572],
+                  [4.8338, 45.7574]
+                ]
+              ]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000002"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000008",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 7,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7562]
+            },
+            "name": "Meeting point",
+            "showLabel": false
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000009",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 8,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.83, 45.756],
+                [4.831, 45.756]
+              ]
+            }
+          }
+        ],
+        "places": [
+          {
+            "id": "91ace000-0000-4000-8000-000000000002",
+            "kind": "stage",
+            "name": "Main stage",
+            "position": 1,
+            "latitude": 45.7581,
+            "longitude": 4.8327,
+            "tagIds": ["7a900000-0000-4000-8000-000000000001"],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000003",
+            "kind": "poi",
+            "name": "North gate",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1
+          }
+        ],
+        "tags": [
+          {
+            "id": "7a900000-0000-4000-8000-000000000001",
+            "kind": "genre",
+            "name": "Techno",
+            "position": 0
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000002",
+            "kind": "service",
+            "name": "Drinks",
+            "iconId": "3ed1a000-0000-4000-8000-000000000002",
+            "position": 1
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000003",
+            "kind": "service",
+            "name": "Food",
+            "iconId": "3ed1a000-0000-4000-8000-000000000003",
+            "position": 2
+          }
+        ],
+        "collections": {
+          "collection:exhibitors": [
+            {
+              "id": "e0000000-0000-4000-8000-000000000001",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "name": "Acme Audio",
+                "booth": "A1"
+              },
+              "position": 0,
+              "status": "published",
+              "schemaVersion": 1
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000002",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "title": "Brightlights",
+                "booth": "B2"
+              },
+              "position": 1,
+              "status": "published",
+              "schemaVersion": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.8312, 45.7569],
+                [4.8318, 45.7574],
+                [4.8327, 45.7579]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000003",
+              "layer": "paths",
+              "position": 0,
+              "minZoom": 15,
+              "color": "#3a7ca5",
+              "onColor": "#ffffff",
+              "opacity": 0.6,
+              "label": "River walk",
+              "name": "River walk"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8323, 45.7583],
+                  [4.8331, 45.7583],
+                  [4.8331, 45.7575],
+                  [4.8323, 45.7575],
+                  [4.8323, 45.7583]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000002",
+              "layer": "raisedAreas",
+              "position": 1,
+              "minZoom": 0,
+              "color": "#e4572e",
+              "onColor": "#111111",
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000002",
+              "opacity": 0.8,
+              "height": 12,
+              "base": 2,
+              "name": "Main stage"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8327, 45.7579]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000002",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "color": "#e4572e",
+              "onColor": "#111111",
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000002",
+              "icon": "stage",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Main stage",
+              "name": "Main stage"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.829, 45.758],
+                  [4.83, 45.758],
+                  [4.83, 45.757000000000005],
+                  [4.829, 45.757000000000005],
+                  [4.829, 45.758]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000004",
+              "layer": "areas",
+              "position": 2,
+              "minZoom": 0,
+              "opacity": 0.6,
+              "name": "Camping"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8295, 45.7575]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000004",
+              "layer": "icons",
+              "position": 2,
+              "minZoom": 0,
+              "label": "Camping",
+              "name": "Camping"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.835, 45.759],
+                  [4.8355, 45.759],
+                  [4.8355, 45.7585],
+                  [4.835, 45.7585],
+                  [4.835, 45.759]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000005",
+              "layer": "areas",
+              "position": 3,
+              "minZoom": 0,
+              "color": "#cccccc",
+              "onColor": "#111111",
+              "opacity": 0.3
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8312, 45.7569]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000001",
+              "layer": "icons",
+              "position": 4,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000003",
+              "icon": "entrance",
+              "iconKind": "sprite",
+              "size": "l",
+              "label": "North gate",
+              "name": "North gate"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8335, 45.7577]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000006",
+              "layer": "icons",
+              "position": 5,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000001",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "s",
+              "label": "Acme Audio",
+              "name": "Acme Audio"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8338, 45.7574],
+                  [4.8340000000000005, 45.7574],
+                  [4.8340000000000005, 45.7572],
+                  [4.8338, 45.7572],
+                  [4.8338, 45.7574]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000007",
+              "layer": "areas",
+              "position": 6,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000002",
+              "opacity": 0.6,
+              "name": "Brightlights"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8339, 45.7573]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000007",
+              "layer": "icons",
+              "position": 6,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000002",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Brightlights",
+              "name": "Brightlights"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7562]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000008",
+              "layer": "icons",
+              "position": 7,
+              "minZoom": 0,
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "name": "Meeting point"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.83, 45.756],
+                [4.831, 45.756]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000009",
+              "layer": "paths",
+              "position": 8,
+              "minZoom": 0,
+              "opacity": 0.6
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "icon fallback chain",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000011",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.831, 45.757]
+            },
+            "name": "Merch tent",
+            "icon": "merch",
+            "iconId": "3ed1a000-0000-4000-8000-000000000001"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000012",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8311, 45.757]
+            },
+            "name": "Lockers",
+            "icon": "lockers"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000013",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8312, 45.757]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000004"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000014",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 3,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8313, 45.757]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000005"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000015",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 4,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8314, 45.757]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000006"
+            },
+            "icon": "helipad"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000016",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8315, 45.757]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000008"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000017",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8316, 45.757]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000003"
+            }
+          }
+        ],
+        "places": [
+          {
+            "id": "91ace000-0000-4000-8000-000000000001",
+            "kind": "venue",
+            "name": "Festival grounds",
+            "position": 0,
+            "latitude": 45.7578,
+            "longitude": 4.832,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000002",
+            "kind": "stage",
+            "name": "Main stage",
+            "position": 1,
+            "latitude": 45.7581,
+            "longitude": 4.8327,
+            "tagIds": ["7a900000-0000-4000-8000-000000000001"],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000003",
+            "kind": "poi",
+            "name": "North gate",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000004",
+            "kind": "poi",
+            "name": "Bar",
+            "position": 3,
+            "latitude": 45.75712345678,
+            "longitude": 4.83311111111,
+            "tagIds": [
+              "7a900000-0000-4000-8000-000000000001",
+              "7a900000-0000-4000-8000-000000000002",
+              "7a900000-0000-4000-8000-000000000003"
+            ],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000005",
+            "kind": "room",
+            "name": "Press room",
+            "position": 3,
+            "latitude": 45.7575,
+            "longitude": 4.8301,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000006",
+            "kind": "pitch",
+            "name": "Pitch 1",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000007",
+            "kind": "poi",
+            "name": "Lost and found",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000008",
+            "kind": "arena",
+            "name": "Arena",
+            "position": 7,
+            "latitude": 45.756,
+            "longitude": 4.835,
+            "status": "published",
+            "schemaVersion": 1
+          }
+        ],
+        "tags": [
+          {
+            "id": "7a900000-0000-4000-8000-000000000001",
+            "kind": "genre",
+            "name": "Techno",
+            "position": 0
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000002",
+            "kind": "service",
+            "name": "Drinks",
+            "iconId": "3ed1a000-0000-4000-8000-000000000002",
+            "position": 1
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000003",
+            "kind": "service",
+            "name": "Food",
+            "iconId": "3ed1a000-0000-4000-8000-000000000003",
+            "position": 2
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.831, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000011",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "icon": "media:3ed1a000-0000-4000-8000-000000000001",
+              "iconKind": "media",
+              "size": "m",
+              "label": "Merch tent",
+              "name": "Merch tent"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8311, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000012",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "icon": "lockers",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Lockers",
+              "name": "Lockers"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8312, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000013",
+              "layer": "icons",
+              "position": 2,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000004",
+              "icon": "media:3ed1a000-0000-4000-8000-000000000002",
+              "iconKind": "media",
+              "size": "m",
+              "label": "Bar",
+              "name": "Bar"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8313, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000014",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000005",
+              "icon": "room",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Press room",
+              "name": "Press room"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8314, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000015",
+              "layer": "icons",
+              "position": 4,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000006",
+              "icon": "pitch",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Pitch 1",
+              "name": "Pitch 1"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8315, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000016",
+              "layer": "icons",
+              "position": 5,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000008",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Arena",
+              "name": "Arena"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8316, 45.757]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000017",
+              "layer": "icons",
+              "position": 6,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000003",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "North gate",
+              "name": "North gate"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8327, 45.7581]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000002",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000002",
+              "icon": "stage",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Main stage",
+              "name": "Main stage"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": [
+        "3ed1a000-0000-4000-8000-000000000001",
+        "3ed1a000-0000-4000-8000-000000000002"
+      ]
+    },
+    {
+      "name": "raised areas, opacity and minZoom",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000021",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.757],
+                  [4.8303, 45.757],
+                  [4.8303, 45.756699999999995],
+                  [4.83, 45.756699999999995],
+                  [4.83, 45.757]
+                ]
+              ]
+            },
+            "name": "Flat, height 0",
+            "height": 0
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000022",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.831, 45.757],
+                  [4.831300000000001, 45.757],
+                  [4.831300000000001, 45.756699999999995],
+                  [4.831, 45.756699999999995],
+                  [4.831, 45.757]
+                ]
+              ]
+            },
+            "name": "Raised, no base",
+            "height": 4.5,
+            "icon": "booth"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000023",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.832, 45.757],
+                  [4.8323, 45.757],
+                  [4.8323, 45.756699999999995],
+                  [4.832, 45.756699999999995],
+                  [4.832, 45.757]
+                ]
+              ]
+            },
+            "name": "Raised, own opacity",
+            "height": 20,
+            "base": 5,
+            "opacity": 1,
+            "color": "#123456",
+            "showLabel": false
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000024",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.833, 45.757],
+                  [4.8333, 45.757],
+                  [4.8333, 45.756699999999995],
+                  [4.833, 45.756699999999995],
+                  [4.833, 45.757]
+                ]
+              ]
+            },
+            "name": "Flat, zero opacity",
+            "opacity": 0,
+            "minZoom": 18.5
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.832, 45.757],
+                  [4.8323, 45.757],
+                  [4.8323, 45.756699999999995],
+                  [4.832, 45.756699999999995],
+                  [4.832, 45.757]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000023",
+              "layer": "raisedAreas",
+              "position": 0,
+              "minZoom": 0,
+              "color": "#123456",
+              "onColor": "#ffffff",
+              "opacity": 1,
+              "height": 20,
+              "base": 5,
+              "name": "Raised, own opacity"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.833, 45.757],
+                  [4.8333, 45.757],
+                  [4.8333, 45.756699999999995],
+                  [4.833, 45.756699999999995],
+                  [4.833, 45.757]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000024",
+              "layer": "areas",
+              "position": 0,
+              "minZoom": 18.5,
+              "opacity": 0,
+              "name": "Flat, zero opacity"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83315, 45.75685]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000024",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 18.5,
+              "label": "Flat, zero opacity",
+              "name": "Flat, zero opacity"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.831, 45.757],
+                  [4.831300000000001, 45.757],
+                  [4.831300000000001, 45.756699999999995],
+                  [4.831, 45.756699999999995],
+                  [4.831, 45.757]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000022",
+              "layer": "raisedAreas",
+              "position": 1,
+              "minZoom": 0,
+              "opacity": 0.6,
+              "height": 4.5,
+              "base": 0,
+              "name": "Raised, no base"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83115, 45.75685]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000022",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "icon": "booth",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Raised, no base",
+              "name": "Raised, no base"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.757],
+                  [4.8303, 45.757],
+                  [4.8303, 45.756699999999995],
+                  [4.83, 45.756699999999995],
+                  [4.83, 45.757]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000021",
+              "layer": "areas",
+              "position": 2,
+              "minZoom": 0,
+              "opacity": 0.6,
+              "name": "Flat, height 0"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83015, 45.75685]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000021",
+              "layer": "icons",
+              "position": 2,
+              "minZoom": 0,
+              "label": "Flat, height 0",
+              "name": "Flat, height 0"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "places with coordinates and no feature are drawn as points",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000031",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8327, 45.7581]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000002"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000032",
+            "mapId": "3a900000-0000-4000-8000-000000000002",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8, 45.7]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000005"
+            }
+          }
+        ],
+        "places": [
+          {
+            "id": "91ace000-0000-4000-8000-000000000001",
+            "kind": "venue",
+            "name": "Festival grounds",
+            "position": 0,
+            "latitude": 45.7578,
+            "longitude": 4.832,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000002",
+            "kind": "stage",
+            "name": "Main stage",
+            "position": 1,
+            "latitude": 45.7581,
+            "longitude": 4.8327,
+            "tagIds": ["7a900000-0000-4000-8000-000000000001"],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000003",
+            "kind": "poi",
+            "name": "North gate",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000004",
+            "kind": "poi",
+            "name": "Bar",
+            "position": 3,
+            "latitude": 45.75712345678,
+            "longitude": 4.83311111111,
+            "tagIds": [
+              "7a900000-0000-4000-8000-000000000001",
+              "7a900000-0000-4000-8000-000000000002",
+              "7a900000-0000-4000-8000-000000000003"
+            ],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000005",
+            "kind": "room",
+            "name": "Press room",
+            "position": 3,
+            "latitude": 45.7575,
+            "longitude": 4.8301,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000006",
+            "kind": "pitch",
+            "name": "Pitch 1",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000007",
+            "kind": "poi",
+            "name": "Lost and found",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000008",
+            "kind": "arena",
+            "name": "Arena",
+            "position": 7,
+            "latitude": 45.756,
+            "longitude": 4.835,
+            "status": "published",
+            "schemaVersion": 1
+          }
+        ],
+        "tags": [
+          {
+            "id": "7a900000-0000-4000-8000-000000000001",
+            "kind": "genre",
+            "name": "Techno",
+            "position": 0
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000002",
+            "kind": "service",
+            "name": "Drinks",
+            "iconId": "3ed1a000-0000-4000-8000-000000000002",
+            "position": 1
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000003",
+            "kind": "service",
+            "name": "Food",
+            "iconId": "3ed1a000-0000-4000-8000-000000000003",
+            "position": 2
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8327, 45.7581]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000031",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000002",
+              "icon": "stage",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Main stage",
+              "name": "Main stage"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8331111, 45.7571235]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000004",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000004",
+              "icon": "media:3ed1a000-0000-4000-8000-000000000002",
+              "iconKind": "media",
+              "size": "m",
+              "label": "Bar",
+              "name": "Bar"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7575]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000005",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000005",
+              "icon": "room",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Press room",
+              "name": "Press room"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.835, 45.756]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000008",
+              "layer": "icons",
+              "position": 7,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000008",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Arena",
+              "name": "Arena"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": ["3ed1a000-0000-4000-8000-000000000002"]
+    },
+    {
+      "name": "no map: just the places, the map's venue among them",
+      "input": {
+        "map": null,
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000001",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 4,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8312, 45.7569]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000003"
+            },
+            "icon": "entrance",
+            "size": "l"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000002",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8323, 45.7583],
+                  [4.8331, 45.7583],
+                  [4.8331, 45.7575],
+                  [4.8323, 45.7575],
+                  [4.8323, 45.7583]
+                ]
+              ]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000002"
+            },
+            "color": "#E4572E",
+            "opacity": 0.8,
+            "height": 12,
+            "base": 2
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000003",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.8312, 45.7569],
+                [4.8318, 45.7574],
+                [4.8327, 45.7579]
+              ]
+            },
+            "name": "River walk",
+            "color": "#3A7CA5",
+            "minZoom": 15
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000004",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.829, 45.758],
+                  [4.83, 45.758],
+                  [4.83, 45.757000000000005],
+                  [4.829, 45.757000000000005],
+                  [4.829, 45.758]
+                ]
+              ]
+            },
+            "name": "Camping"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000005",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 3,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.835, 45.759],
+                  [4.8355, 45.759],
+                  [4.8355, 45.7585],
+                  [4.835, 45.7585],
+                  [4.835, 45.759]
+                ]
+              ]
+            },
+            "color": "#cccccc",
+            "opacity": 0.3
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000006",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8335, 45.7577]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000001"
+            },
+            "size": "s"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000007",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.8338, 45.7574],
+                  [4.8340000000000005, 45.7574],
+                  [4.8340000000000005, 45.7572],
+                  [4.8338, 45.7572],
+                  [4.8338, 45.7574]
+                ]
+              ]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000002"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000008",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 7,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7562]
+            },
+            "name": "Meeting point",
+            "showLabel": false
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000009",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 8,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [4.83, 45.756],
+                [4.831, 45.756]
+              ]
+            }
+          }
+        ],
+        "places": [
+          {
+            "id": "91ace000-0000-4000-8000-000000000001",
+            "kind": "venue",
+            "name": "Festival grounds",
+            "position": 0,
+            "latitude": 45.7578,
+            "longitude": 4.832,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000002",
+            "kind": "stage",
+            "name": "Main stage",
+            "position": 1,
+            "latitude": 45.7581,
+            "longitude": 4.8327,
+            "tagIds": ["7a900000-0000-4000-8000-000000000001"],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000003",
+            "kind": "poi",
+            "name": "North gate",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000004",
+            "kind": "poi",
+            "name": "Bar",
+            "position": 3,
+            "latitude": 45.75712345678,
+            "longitude": 4.83311111111,
+            "tagIds": [
+              "7a900000-0000-4000-8000-000000000001",
+              "7a900000-0000-4000-8000-000000000002",
+              "7a900000-0000-4000-8000-000000000003"
+            ],
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000005",
+            "kind": "room",
+            "name": "Press room",
+            "position": 3,
+            "latitude": 45.7575,
+            "longitude": 4.8301,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000006",
+            "kind": "pitch",
+            "name": "Pitch 1",
+            "position": 5,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000007",
+            "kind": "poi",
+            "name": "Lost and found",
+            "position": 6,
+            "status": "published",
+            "schemaVersion": 1
+          },
+          {
+            "id": "91ace000-0000-4000-8000-000000000008",
+            "kind": "arena",
+            "name": "Arena",
+            "position": 7,
+            "latitude": 45.756,
+            "longitude": 4.835,
+            "status": "published",
+            "schemaVersion": 1
+          }
+        ],
+        "tags": [
+          {
+            "id": "7a900000-0000-4000-8000-000000000001",
+            "kind": "genre",
+            "name": "Techno",
+            "position": 0
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000002",
+            "kind": "service",
+            "name": "Drinks",
+            "iconId": "3ed1a000-0000-4000-8000-000000000002",
+            "position": 1
+          },
+          {
+            "id": "7a900000-0000-4000-8000-000000000003",
+            "kind": "service",
+            "name": "Food",
+            "iconId": "3ed1a000-0000-4000-8000-000000000003",
+            "position": 2
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.832, 45.7578]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000001",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000001",
+              "icon": "venue",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Festival grounds",
+              "name": "Festival grounds"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8327, 45.7581]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000002",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000002",
+              "icon": "stage",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Main stage",
+              "name": "Main stage"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8331111, 45.7571235]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000004",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000004",
+              "icon": "media:3ed1a000-0000-4000-8000-000000000002",
+              "iconKind": "media",
+              "size": "m",
+              "label": "Bar",
+              "name": "Bar"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7575]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000005",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000005",
+              "icon": "room",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Press room",
+              "name": "Press room"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.835, 45.756]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000008",
+              "layer": "icons",
+              "position": 7,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000008",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Arena",
+              "name": "Arena"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": ["3ed1a000-0000-4000-8000-000000000002"]
+    },
+    {
+      "name": "an unknown geometry type is skipped and its place drawn as a point",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000041",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "MultiPoint",
+              "coordinates": [
+                [4.83, 45.75],
+                [4.84, 45.76]
+              ]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000005"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000042",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "name": "Kept"
+          }
+        ],
+        "places": [
+          {
+            "id": "91ace000-0000-4000-8000-000000000005",
+            "kind": "room",
+            "name": "Press room",
+            "position": 3,
+            "latitude": 45.7575,
+            "longitude": 4.8301,
+            "status": "published",
+            "schemaVersion": 1
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000042",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Kept",
+              "name": "Kept"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.8301, 45.7575]
+            },
+            "properties": {
+              "id": "place:91ace000-0000-4000-8000-000000000005",
+              "layer": "icons",
+              "position": 3,
+              "minZoom": 0,
+              "targetEntity": "place",
+              "targetId": "91ace000-0000-4000-8000-000000000005",
+              "icon": "room",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Press room",
+              "name": "Press room"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "a feature whose target is not given is skipped",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000051",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "target": {
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000007"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000052",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "target": {
+              "entity": "collection:sponsors",
+              "id": "e0000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000053",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000001"
+            }
+          }
+        ],
+        "places": [],
+        "collections": {
+          "collection:exhibitors": [
+            {
+              "id": "e0000000-0000-4000-8000-000000000001",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "name": "Acme Audio",
+                "booth": "A1"
+              },
+              "position": 0,
+              "status": "published",
+              "schemaVersion": 1
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000002",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "title": "Brightlights",
+                "booth": "B2"
+              },
+              "position": 1,
+              "status": "published",
+              "schemaVersion": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000053",
+              "layer": "icons",
+              "position": 2,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000001",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Acme Audio",
+              "name": "Acme Audio"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "a custom item is named by its collection's title role, else its name, and without either has no label",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000060",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000061",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.751]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000002"
+            }
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000062",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 2,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.752]
+            },
+            "target": {
+              "entity": "collection:exhibitors",
+              "id": "e0000000-0000-4000-8000-000000000003"
+            }
+          }
+        ],
+        "places": [],
+        "collections": {
+          "collection:exhibitors": [
+            {
+              "id": "e0000000-0000-4000-8000-000000000001",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "name": "acme",
+                "company": "Acme Audio",
+                "booth": "A1"
+              },
+              "position": 1,
+              "status": "published",
+              "schemaVersion": 1
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000002",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "name": "Brightlights",
+                "company": "",
+                "booth": "B2"
+              },
+              "position": 2,
+              "status": "published",
+              "schemaVersion": 1
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000003",
+              "collectionId": "c0000000-0000-4000-8000-000000000001",
+              "data": {
+                "booth": "C3"
+              },
+              "position": 3,
+              "status": "published",
+              "schemaVersion": 1
+            }
+          ]
+        },
+        "collectionSchemas": {
+          "collection:exhibitors": {
+            "type": "object",
+            "properties": {
+              "company": {
+                "type": "string",
+                "x-odeon-role": "title"
+              },
+              "name": {
+                "type": "string"
+              },
+              "booth": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000060",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000001",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Acme Audio",
+              "name": "Acme Audio"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.751]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000061",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000002",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Brightlights",
+              "name": "Brightlights"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.752]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000062",
+              "layer": "icons",
+              "position": 2,
+              "minZoom": 0,
+              "targetEntity": "collection:exhibitors",
+              "targetId": "e0000000-0000-4000-8000-000000000003",
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "concave areas put their point inside",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000061",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.76],
+                  [4.8301, 45.76],
+                  [4.8301, 45.7591],
+                  [4.831, 45.7591],
+                  [4.831, 45.759],
+                  [4.83, 45.759],
+                  [4.83, 45.76]
+                ]
+              ]
+            },
+            "name": "L"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000062",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 1,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.76],
+                  [4.833, 45.76],
+                  [4.833, 45.7597],
+                  [4.8303, 45.7597],
+                  [4.8303, 45.7593],
+                  [4.833, 45.7593],
+                  [4.833, 45.759],
+                  [4.83, 45.759],
+                  [4.83, 45.76]
+                ]
+              ]
+            },
+            "name": "C",
+            "icon": "stage"
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.76],
+                  [4.8301, 45.76],
+                  [4.8301, 45.7591],
+                  [4.831, 45.7591],
+                  [4.831, 45.759],
+                  [4.83, 45.759],
+                  [4.83, 45.76]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000061",
+              "layer": "areas",
+              "position": 0,
+              "minZoom": 0,
+              "opacity": 0.6,
+              "name": "L"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83005, 45.7592868]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000061",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "label": "L",
+              "name": "L"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [4.83, 45.76],
+                  [4.833, 45.76],
+                  [4.833, 45.7597],
+                  [4.8303, 45.7597],
+                  [4.8303, 45.7593],
+                  [4.833, 45.7593],
+                  [4.833, 45.759],
+                  [4.83, 45.759],
+                  [4.83, 45.76]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000062",
+              "layer": "areas",
+              "position": 1,
+              "minZoom": 0,
+              "opacity": 0.6,
+              "name": "C"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83015, 45.7595]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000062",
+              "layer": "icons",
+              "position": 1,
+              "minZoom": 0,
+              "icon": "stage",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "C",
+              "name": "C"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    },
+    {
+      "name": "same position: by id",
+      "input": {
+        "map": {
+          "id": "3a900000-0000-4000-8000-000000000001",
+          "placeId": "91ace000-0000-4000-8000-000000000001"
+        },
+        "features": [
+          {
+            "id": "fea70000-0000-4000-8000-000000000072",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "name": "Second"
+          },
+          {
+            "id": "fea70000-0000-4000-8000-000000000071",
+            "mapId": "3a900000-0000-4000-8000-000000000001",
+            "position": 0,
+            "status": "published",
+            "schemaVersion": 1,
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "name": "First"
+          }
+        ]
+      },
+      "expected": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000071",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "First",
+              "name": "First"
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.83, 45.75]
+            },
+            "properties": {
+              "id": "fea70000-0000-4000-8000-000000000072",
+              "layer": "icons",
+              "position": 0,
+              "minZoom": 0,
+              "icon": "pin",
+              "iconKind": "sprite",
+              "size": "m",
+              "label": "Second",
+              "name": "Second"
+            }
+          }
+        ]
+      },
+      "expectedMediaIcons": []
+    }
+  ],
+  "labelPoints": [
+    {
+      "name": "a square: its centroid",
+      "ring": [
+        [4.83, 45.76],
+        [4.831, 45.76],
+        [4.831, 45.759],
+        [4.83, 45.759],
+        [4.83, 45.76]
+      ],
+      "expected": [4.8305, 45.7595]
+    },
+    {
+      "name": "a triangle: its centroid",
+      "ring": [
+        [0, 0],
+        [3, 0],
+        [0, 3],
+        [0, 0]
+      ],
+      "expected": [1, 1]
+    },
+    {
+      "name": "an L: the widest stretch along the centroid's latitude",
+      "ring": [
+        [4.83, 45.76],
+        [4.8301, 45.76],
+        [4.8301, 45.7591],
+        [4.831, 45.7591],
+        [4.831, 45.759],
+        [4.83, 45.759],
+        [4.83, 45.76]
+      ],
+      "expected": [4.83005, 45.7592868]
+    },
+    {
+      "name": "a C: the widest stretch along the centroid's latitude",
+      "ring": [
+        [4.83, 45.76],
+        [4.833, 45.76],
+        [4.833, 45.7597],
+        [4.8303, 45.7597],
+        [4.8303, 45.7593],
+        [4.833, 45.7593],
+        [4.833, 45.759],
+        [4.83, 45.759],
+        [4.83, 45.76]
+      ],
+      "expected": [4.83015, 45.7595]
+    },
+    {
+      "name": "a ring of zero area: the mean of its points",
+      "ring": [
+        [1, 1],
+        [2, 2],
+        [3, 3],
+        [1, 1]
+      ],
+      "expected": [2, 2]
+    },
+    {
+      "name": "clockwise like counter-clockwise",
+      "ring": [
+        [0, 0],
+        [0, 2],
+        [4, 2],
+        [4, 0],
+        [0, 0]
+      ],
+      "expected": [2, 1]
+    }
+  ],
+  "appStyles": [
+    {
+      "name": "streets and overlays, one image drawn twice",
+      "style": {
+        "version": 8,
+        "name": "map",
+        "center": [4.832, 45.758],
+        "zoom": 16,
+        "sprite": "odeon://map/sprite/sprite",
+        "glyphs": "odeon://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "url": "pmtiles://odeon://map-tiles/0b5e0000-0000-4000-8000-000000000001/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+            "attribution": "© OpenStreetMap contributors"
+          },
+          "overlay-plan": {
+            "type": "image",
+            "url": "odeon://media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-hall": {
+            "type": "image",
+            "url": "odeon://media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000010/0th3rs1g/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "overlay-plan-again": {
+            "type": "image",
+            "url": "odeon://media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "layout": {
+              "text-field": "odeon://map/not-a-url"
+            }
+          }
+        ]
+      },
+      "locations": {
+        "assets": "file:///app/map-assets",
+        "apiBase": "https://api.example.org",
+        "files": "file:///data/store"
+      },
+      "expectedOnline": {
+        "version": 8,
+        "name": "map",
+        "center": [4.832, 45.758],
+        "zoom": 16,
+        "sprite": "file:///app/map-assets/sprite/sprite",
+        "glyphs": "file:///app/map-assets/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "url": "pmtiles://https://api.example.org/v1/map-tiles/0b5e0000-0000-4000-8000-000000000001/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+            "attribution": "© OpenStreetMap contributors"
+          },
+          "overlay-plan": {
+            "type": "image",
+            "url": "https://api.example.org/v1/media-files/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-hall": {
+            "type": "image",
+            "url": "https://api.example.org/v1/media-files/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000010/0th3rs1g/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "overlay-plan-again": {
+            "type": "image",
+            "url": "https://api.example.org/v1/media-files/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "layout": {
+              "text-field": "odeon://map/not-a-url"
+            }
+          }
+        ]
+      },
+      "expectedOffline": {
+        "version": 8,
+        "name": "map",
+        "center": [4.832, 45.758],
+        "zoom": 16,
+        "sprite": "file:///app/map-assets/sprite/sprite",
+        "glyphs": "file:///app/map-assets/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "url": "pmtiles://file:///data/store/map-tiles/0b5e0000-0000-4000-8000-000000000001/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+            "attribution": "© OpenStreetMap contributors"
+          },
+          "overlay-plan": {
+            "type": "image",
+            "url": "file:///data/store/media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-hall": {
+            "type": "image",
+            "url": "file:///data/store/media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000010/0th3rs1g/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "overlay-plan-again": {
+            "type": "image",
+            "url": "file:///data/store/media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          },
+          {
+            "id": "feature-icons",
+            "type": "symbol",
+            "source": "features",
+            "layout": {
+              "text-field": "odeon://map/not-a-url"
+            }
+          }
+        ]
+      },
+      "expectedFiles": [
+        {
+          "path": "map-tiles/0b5e0000-0000-4000-8000-000000000001/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+          "url": "https://api.example.org/v1/map-tiles/0b5e0000-0000-4000-8000-000000000001/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles"
+        },
+        {
+          "path": "media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp",
+          "url": "https://api.example.org/v1/media-files/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000009/s1gn4tur3/w2048.webp"
+        },
+        {
+          "path": "media/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000010/0th3rs1g/w2048.webp",
+          "url": "https://api.example.org/v1/media-files/0b5e0000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000010/0th3rs1g/w2048.webp"
+        }
+      ]
+    },
+    {
+      "name": "no tile file and no overlays: the bundled sprite and glyphs only",
+      "style": {
+        "version": 8,
+        "sprite": "odeon://map/sprite/sprite",
+        "glyphs": "odeon://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "locations": {
+        "assets": "asset://map",
+        "apiBase": "https://api.example.org",
+        "files": "file:///data/store"
+      },
+      "expectedOnline": {
+        "version": 8,
+        "sprite": "asset://map/sprite/sprite",
+        "glyphs": "asset://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "expectedOffline": {
+        "version": 8,
+        "sprite": "asset://map/sprite/sprite",
+        "glyphs": "asset://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "expectedFiles": []
+    },
+    {
+      "name": "trailing slashes, an API under a path, a sprite list, and a path that is not a file stays online",
+      "style": {
+        "version": 8,
+        "sprite": [
+          {
+            "id": "default",
+            "url": "odeon://map/sprite/sprite"
+          },
+          {
+            "id": "extra",
+            "url": "https://cdn.example/sprite"
+          }
+        ],
+        "glyphs": "odeon://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "tiles": ["https://tiles.example/{z}/{x}/{y}.mvt"],
+            "minzoom": 0,
+            "maxzoom": 15
+          },
+          "overlay-bad": {
+            "type": "image",
+            "url": "odeon://media/org/../../secret/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-ok": {
+            "type": "image",
+            "url": "odeon://media/org/m1/sig/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "locations": {
+        "assets": "asset://map/",
+        "apiBase": "https://api.example.org/odeon/",
+        "files": "file:///data/store/"
+      },
+      "expectedOnline": {
+        "version": 8,
+        "sprite": [
+          {
+            "id": "default",
+            "url": "asset://map/sprite/sprite"
+          },
+          {
+            "id": "extra",
+            "url": "https://cdn.example/sprite"
+          }
+        ],
+        "glyphs": "asset://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "tiles": ["https://tiles.example/{z}/{x}/{y}.mvt"],
+            "minzoom": 0,
+            "maxzoom": 15
+          },
+          "overlay-bad": {
+            "type": "image",
+            "url": "https://api.example.org/odeon/v1/media-files/org/../../secret/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-ok": {
+            "type": "image",
+            "url": "https://api.example.org/odeon/v1/media-files/org/m1/sig/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "expectedOffline": {
+        "version": 8,
+        "sprite": [
+          {
+            "id": "default",
+            "url": "asset://map/sprite/sprite"
+          },
+          {
+            "id": "extra",
+            "url": "https://cdn.example/sprite"
+          }
+        ],
+        "glyphs": "asset://map/glyphs/{fontstack}/{range}.pbf",
+        "sources": {
+          "basemap": {
+            "type": "vector",
+            "tiles": ["https://tiles.example/{z}/{x}/{y}.mvt"],
+            "minzoom": 0,
+            "maxzoom": 15
+          },
+          "overlay-bad": {
+            "type": "image",
+            "url": "https://api.example.org/odeon/v1/media-files/org/../../secret/w2048.webp",
+            "coordinates": [
+              [4.8295, 45.7595],
+              [4.8345, 45.7595],
+              [4.8345, 45.7565],
+              [4.8295, 45.7565]
+            ]
+          },
+          "overlay-ok": {
+            "type": "image",
+            "url": "file:///data/store/media/org/m1/sig/w2048.webp",
+            "coordinates": [
+              [4.83, 45.759],
+              [4.831, 45.759],
+              [4.831, 45.758],
+              [4.83, 45.758]
+            ]
+          },
+          "features": {
+            "type": "geojson",
+            "data": {
+              "type": "FeatureCollection",
+              "features": []
+            }
+          }
+        },
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {
+              "background-color": "#f6f4ef"
+            }
+          }
+        ]
+      },
+      "expectedFiles": [
+        {
+          "path": "media/org/m1/sig/w2048.webp",
+          "url": "https://api.example.org/odeon/v1/media-files/org/m1/sig/w2048.webp"
+        }
+      ]
+    }
+  ],
+  "openingViews": [
+    {
+      "name": "the map's view, turned and tilted",
+      "map": {
+        "bounds": {
+          "west": 6.128,
+          "south": 45.897,
+          "east": 6.143,
+          "north": 45.906
+        },
+        "view": {
+          "west": 6.1336,
+          "south": 45.9004,
+          "east": 6.1376,
+          "north": 45.9033
+        },
+        "bearing": 12,
+        "pitch": 35
+      },
+      "collection": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [6.1358, 45.9024],
+                  [6.1365, 45.9024],
+                  [6.1365, 45.9019],
+                  [6.1358, 45.9024]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "raisedAreas",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [6.1352, 45.9028],
+                [6.1369, 45.9012]
+              ]
+            },
+            "properties": {
+              "id": "b",
+              "layer": "paths",
+              "position": 1
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.13615, 45.90215]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "icons",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.1338, 45.9031]
+            },
+            "properties": {
+              "id": "c",
+              "layer": "icons",
+              "position": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "bounds": [
+          [6.1336, 45.9004],
+          [6.1376, 45.9033]
+        ],
+        "padding": 0,
+        "maxZoom": 22,
+        "bearing": 12,
+        "pitch": 35
+      }
+    },
+    {
+      "name": "no view: every feature",
+      "map": {
+        "bounds": {
+          "west": 6.128,
+          "south": 45.897,
+          "east": 6.143,
+          "north": 45.906
+        },
+        "bearing": 12,
+        "pitch": 35
+      },
+      "collection": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [6.1358, 45.9024],
+                  [6.1365, 45.9024],
+                  [6.1365, 45.9019],
+                  [6.1358, 45.9024]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "raisedAreas",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [6.1352, 45.9028],
+                [6.1369, 45.9012]
+              ]
+            },
+            "properties": {
+              "id": "b",
+              "layer": "paths",
+              "position": 1
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.13615, 45.90215]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "icons",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.1338, 45.9031]
+            },
+            "properties": {
+              "id": "c",
+              "layer": "icons",
+              "position": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "bounds": [
+          [6.1338, 45.9012],
+          [6.1369, 45.9031]
+        ],
+        "padding": 40,
+        "maxZoom": 17,
+        "bearing": 12,
+        "pitch": 35
+      }
+    },
+    {
+      "name": "no view, one point",
+      "map": {
+        "bounds": {
+          "west": 6.128,
+          "south": 45.897,
+          "east": 6.143,
+          "north": 45.906
+        }
+      },
+      "collection": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [4.4883, 51.9066]
+            },
+            "properties": {
+              "id": "p",
+              "layer": "icons",
+              "position": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "bounds": [
+          [4.4883, 51.9066],
+          [4.4883, 51.9066]
+        ],
+        "padding": 40,
+        "maxZoom": 17,
+        "bearing": 0,
+        "pitch": 0
+      }
+    },
+    {
+      "name": "places alone, without a map",
+      "map": null,
+      "collection": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [6.1358, 45.9024],
+                  [6.1365, 45.9024],
+                  [6.1365, 45.9019],
+                  [6.1358, 45.9024]
+                ]
+              ]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "raisedAreas",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [6.1352, 45.9028],
+                [6.1369, 45.9012]
+              ]
+            },
+            "properties": {
+              "id": "b",
+              "layer": "paths",
+              "position": 1
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.13615, 45.90215]
+            },
+            "properties": {
+              "id": "a",
+              "layer": "icons",
+              "position": 0
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [6.1338, 45.9031]
+            },
+            "properties": {
+              "id": "c",
+              "layer": "icons",
+              "position": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "bounds": [
+          [6.1338, 45.9012],
+          [6.1369, 45.9031]
+        ],
+        "padding": 40,
+        "maxZoom": 17,
+        "bearing": 0,
+        "pitch": 0
+      }
+    },
+    {
+      "name": "no view and no feature: the bounds",
+      "map": {
+        "bounds": {
+          "west": 6.128,
+          "south": 45.897,
+          "east": 6.143,
+          "north": 45.906
+        },
+        "bearing": 90
+      },
+      "collection": {
+        "type": "FeatureCollection",
+        "features": []
+      },
+      "expected": {
+        "bounds": [
+          [6.128, 45.897],
+          [6.143, 45.906]
+        ],
+        "padding": 0,
+        "maxZoom": 22,
+        "bearing": 90,
+        "pitch": 0
+      }
+    },
+    {
+      "name": "nothing to frame",
+      "map": {
+        "bearing": 10
+      },
+      "collection": {
+        "type": "FeatureCollection",
+        "features": []
+      },
+      "expected": null
+    }
+  ],
+  "minZooms": [
+    {
+      "name": "a festival ground on a phone",
+      "bounds": [
+        [6.128, 45.897],
+        [6.143, 45.906]
+      ],
+      "width": 390,
+      "height": 600,
+      "expected": 14.158077099132885
+    },
+    {
+      "name": "the same ground on a wide page",
+      "bounds": [
+        [6.128, 45.897],
+        [6.143, 45.906]
+      ],
+      "width": 1376,
+      "height": 512,
+      "expected": 14.764651839962525
+    },
+    {
+      "name": "a hall",
+      "bounds": [
+        [4.486, 51.9056],
+        [4.4906, 51.9076]
+      ],
+      "width": 390,
+      "height": 844,
+      "expected": 15.863333833571742
+    },
+    {
+      "name": "an empty view",
+      "bounds": [
+        [6.128, 45.897],
+        [6.143, 45.906]
+      ],
+      "width": 0,
+      "height": 600,
+      "expected": 0
+    }
+  ]
+}

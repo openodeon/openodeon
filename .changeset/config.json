@@ -1,0 +1,30 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "baseBranch": "main",
+  "access": "public",
+  "format": "oxfmt",
+  "updateInternalDependencies": "patch",
+  "privatePackages": {
+    "version": true,
+    "tag": false
+  },
+  "ignore": [
+    "@openodeon/admin",
+    "@openodeon/build-agent",
+    "@openodeon/cli",
+    "@openodeon/codegen",
+    "@openodeon/core",
+    "@openodeon/core-node",
+    "@openodeon/core-wasm",
+    "@openodeon/db",
+    "@openodeon/demo",
+    "@openodeon/document",
+    "@openodeon/i18n",
+    "@openodeon/renderer-web",
+    "@openodeon/server",
+    "@openodeon/site",
+    "@openodeon/ui"
+  ]
+}

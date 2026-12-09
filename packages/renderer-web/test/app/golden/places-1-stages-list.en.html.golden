@@ -1,0 +1,78 @@
+<section data-block-id="fx-places-stages" class="oa-places">
+<h2 class="oa-heading">Stages</h2>
+<div class="oa-places-groups">
+<div class="oa-places-group">
+<div class="oa-card oa-places-rows">
+<ul>
+<li class="oa-places-row">
+<span class="oa-media oa-places-thumb">
+<span class="oa-art" style="--art-x:-33px;--art-y:66px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-m8dc7f" x1="0.474" y1="0" x2="0.526" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.813">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.645">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-m8dc7f)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="6.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 9.5v11">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-row-texts">
+<span class="oa-places-row-name">Main stage</span>
+<span class="oa-places-row-excerpt">Open air, standing only.</span>
+</span>
+<svg class="oa-icon oa-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</li>
+<li class="oa-places-row">
+<span class="oa-media oa-places-thumb">
+<span class="oa-art" style="--art-x:22px;--art-y:-28px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-nmbcoa" x1="0.57" y1="0" x2="0.43" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.703">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.777">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-nmbcoa)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="6.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 9.5v11">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-row-texts">
+<span class="oa-places-row-name">The Club</span>
+</span>
+<svg class="oa-icon oa-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>

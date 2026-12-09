@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // No Node types: the runtime uses only what browsers and Node 24 share (fetch, URL, Headers).
+    "types": [],
+    "noEmit": false,
+    "incremental": false,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,18 @@
+<section data-block-id="fx-lineup-headliners" class="band lineup lineup-list">
+<div class="wrap">
+<h2 class="block-heading">Headliners</h2>
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<div class="lineup-set">
+<ul class="lineup-names">
+<li class="lineup-rank-1">Les Étoiles <span class="lineup-days">
+<time datetime="2027-07-09">Fr</time> · <time datetime="2027-07-11">So</time>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>

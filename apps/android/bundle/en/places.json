@@ -1,0 +1,526 @@
+{
+  "proto": 1,
+  "collection": "places",
+  "cursor": "9330000000000000000528",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "kind": "venue",
+      "name": "El Pinar festival site",
+      "slug": "recinto-del-pinar",
+      "description": "Fourteen hectares of pines and grass right behind the beach, west of Cambrils harbour. It is a five-minute walk from the main gate to the sand.",
+      "latitude": 41.058886,
+      "longitude": 1.036299,
+      "floorPlanId": "71684f38-9425-44c8-83c7-c810222ff1a3",
+      "schemaVersion": 1,
+      "position": 0,
+      "updatedAt": "2026-12-04T15:46:14.894404Z"
+    },
+    {
+      "id": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "kind": "stage",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Levante Stage",
+      "slug": "escenario-levante",
+      "description": "The big stage, its back to the town and its face to the sea. Open air and standing, with a raised platform for people with reduced mobility.",
+      "latitude": 41.059345,
+      "longitude": 1.037001,
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "2026-12-04T15:46:14.896473Z"
+    },
+    {
+      "id": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "kind": "stage",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Pinar Dub",
+      "slug": "pinar-dub",
+      "description": "A clearing in the pines where a different sound system sets up its rig every night. Bare earth underfoot, hammocks around the edge and bass until four.",
+      "latitude": 41.058617,
+      "longitude": 1.034834,
+      "schemaVersion": 1,
+      "position": 2,
+      "updatedAt": "2026-12-04T15:46:14.897905Z"
+    },
+    {
+      "id": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "kind": "stage",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "La Lonja",
+      "slug": "la-lonja",
+      "description": "A former fishermen's auction hall turned dance floor. It opens at eleven at night and is the only stage with a roof.",
+      "latitude": 41.058473,
+      "longitude": 1.038038,
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "2026-12-04T15:46:14.899377Z"
+    },
+    {
+      "id": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "kind": "stage",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Garbí Stage",
+      "slug": "escenario-garbi",
+      "description": "The stage for bands starting out and bands coming from far away for the first time. Short sets, before dinner.",
+      "latitude": 41.05912,
+      "longitude": 1.038026,
+      "schemaVersion": 1,
+      "position": 4,
+      "updatedAt": "2026-12-04T15:46:14.900833Z"
+    },
+    {
+      "id": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "kind": "stage",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "El Espigón",
+      "slug": "el-espigon",
+      "description": "A platform at the end of the breakwater, with water on three sides. One concert each evening, at sunset; in strong wind it moves ashore.",
+      "latitude": 41.057404,
+      "longitude": 1.037502,
+      "schemaVersion": 1,
+      "position": 5,
+      "updatedAt": "2026-12-04T15:46:14.902217Z"
+    },
+    {
+      "id": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "kind": "room",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Forum tent",
+      "slug": "carpa-foro",
+      "description": "Talks at midday and in the afternoon, open-air cinema at night. Four hundred chairs, shade and fans.",
+      "latitude": 41.059497,
+      "longitude": 1.035012,
+      "schemaVersion": 1,
+      "position": 6,
+      "updatedAt": "2026-12-04T15:46:14.903576Z"
+    },
+    {
+      "id": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "kind": "room",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Open Workshop",
+      "slug": "taller-abierto",
+      "description": "A tent without walls for the music, dance and craft workshops.",
+      "latitude": 41.059138,
+      "longitude": 1.035429,
+      "schemaVersion": 1,
+      "position": 7,
+      "updatedAt": "2026-12-04T15:46:14.904864Z"
+    },
+    {
+      "id": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "kind": "room",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Mundo Peque kids' area",
+      "slug": "mundo-peque",
+      "description": "The families' space: fenced grass, shade, a changing table, a microwave and activities from morning to evening.",
+      "latitude": 41.059138,
+      "longitude": 1.034655,
+      "schemaVersion": 1,
+      "position": 8,
+      "updatedAt": "2026-12-04T15:46:14.906113Z"
+    },
+    {
+      "id": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "kind": "room",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Calm Space",
+      "slug": "espacio-calma",
+      "description": "Yoga, tai chi and meditation in the quietest corner of the site. Between classes, a place to lie down in silence.",
+      "latitude": 41.059839,
+      "longitude": 1.034774,
+      "schemaVersion": 1,
+      "position": 9,
+      "updatedAt": "2026-12-04T15:46:14.907423Z"
+    },
+    {
+      "id": "c6e63c3f-ec95-4acc-8272-f25b2ec33805",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Main gate",
+      "slug": "acceso-principal",
+      "latitude": 41.06,
+      "longitude": 1.036025,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 10,
+      "updatedAt": "2026-12-04T15:46:14.908672Z"
+    },
+    {
+      "id": "173f87ef-9702-4581-be9b-583ffa7eaee2",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Beach gate",
+      "slug": "acceso-playa",
+      "description": "Straight out onto the sand, open 9:00 to 21:00. Your wristband lets you come and go as often as you like.",
+      "latitude": 41.058222,
+      "longitude": 1.038335,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 11,
+      "updatedAt": "2026-12-04T15:46:14.909918Z"
+    },
+    {
+      "id": "07dc1a65-e5b5-49a9-b8e4-c1edb80f0406",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Box office and wristbands",
+      "slug": "taquillas-y-pulseras",
+      "latitude": 41.060144,
+      "longitude": 1.036025,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 12,
+      "updatedAt": "2026-12-04T15:46:14.911148Z"
+    },
+    {
+      "id": "0b608523-ac65-43df-808c-4b5f2926bcbe",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Campsite",
+      "slug": "zona-de-acampada",
+      "description": "Across from the main gate, in four areas: Pinar, Duna, Familiar and Glamping.",
+      "latitude": 41.060252,
+      "longitude": 1.034977,
+      "tagIds": [
+        "50eb4639-ca69-4d3b-b73e-450322115abd"
+      ],
+      "schemaVersion": 1,
+      "position": 13,
+      "updatedAt": "2026-12-04T15:46:14.912487Z"
+    },
+    {
+      "id": "af80ff1b-6dec-422c-bcf5-8a6e5813b9bd",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Campsite showers",
+      "slug": "duchas-del-camping",
+      "latitude": 41.060252,
+      "longitude": 1.034476,
+      "tagIds": [
+        "50eb4639-ca69-4d3b-b73e-450322115abd"
+      ],
+      "schemaVersion": 1,
+      "position": 14,
+      "updatedAt": "2026-12-04T15:46:14.913692Z"
+    },
+    {
+      "id": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Craft market",
+      "slug": "mercado-artesano",
+      "description": "Forty stalls of crafts, records and clothes, and the exhibition tent. 11:00 to 1:00.",
+      "latitude": 41.059749,
+      "longitude": 1.035548,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 15,
+      "updatedAt": "2026-12-04T15:46:14.914807Z"
+    },
+    {
+      "id": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Food court",
+      "slug": "zona-de-comidas",
+      "description": "Eighteen stalls and long tables in the shade. Open 12:00 to 3:00.",
+      "latitude": 41.058572,
+      "longitude": 1.035703,
+      "tagIds": [
+        "b761b4a7-5f16-4604-9bc4-5cc29468f251"
+      ],
+      "schemaVersion": 1,
+      "position": 16,
+      "updatedAt": "2026-12-04T15:46:14.915844Z"
+    },
+    {
+      "id": "2a8125b2-b264-4d97-9602-413106f6f020",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Promenade beach bar",
+      "slug": "chiringuito-del-paseo",
+      "latitude": 41.058312,
+      "longitude": 1.037037,
+      "tagIds": [
+        "b761b4a7-5f16-4604-9bc4-5cc29468f251"
+      ],
+      "schemaVersion": 1,
+      "position": 17,
+      "updatedAt": "2026-12-04T15:46:14.916838Z"
+    },
+    {
+      "id": "564dc331-781e-4c4d-ae7c-9ff34386f793",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Information point",
+      "slug": "punto-de-informacion",
+      "description": "Questions, printed timetables and lost property.",
+      "latitude": 41.059857,
+      "longitude": 1.036215,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 18,
+      "updatedAt": "2026-12-04T15:46:14.917872Z"
+    },
+    {
+      "id": "ae729231-c2e9-4264-b049-cd0124a83d82",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "First aid",
+      "slug": "primeros-auxilios",
+      "description": "Medical staff around the clock.",
+      "latitude": 41.059569,
+      "longitude": 1.035763,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 19,
+      "updatedAt": "2026-12-04T15:46:14.918922Z"
+    },
+    {
+      "id": "0358a13e-5018-4af8-b851-559bd5a35262",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Purple point",
+      "slug": "punto-violeta",
+      "description": "Help and support in any case of assault or harassment. Open all night.",
+      "latitude": 41.059407,
+      "longitude": 1.035763,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 20,
+      "updatedAt": "2026-12-04T15:46:14.91995Z"
+    },
+    {
+      "id": "70e22f12-6093-456b-895f-ed9005ad375e",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Lockers",
+      "slug": "consignas",
+      "latitude": 41.059533,
+      "longitude": 1.036215,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 21,
+      "updatedAt": "2026-12-04T15:46:14.921042Z"
+    },
+    {
+      "id": "84fa7408-f2cd-4e29-80ba-33f7a0bfe599",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Wristband top-up",
+      "slug": "recarga-de-pulsera",
+      "latitude": 41.059695,
+      "longitude": 1.036215,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 22,
+      "updatedAt": "2026-12-04T15:46:14.921997Z"
+    },
+    {
+      "id": "76e552e9-a42d-490e-b5a2-0061b45a4421",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Festival shop",
+      "slug": "tienda-del-festival",
+      "latitude": 41.059372,
+      "longitude": 1.036215,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 23,
+      "updatedAt": "2026-12-04T15:46:14.923211Z"
+    },
+    {
+      "id": "4e023296-434d-422f-a926-c90fa714b760",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Accessible viewing platform",
+      "slug": "plataforma-accesible",
+      "description": "A raised platform facing the Levante Stage, with a ramp, for people with reduced mobility and one companion.",
+      "latitude": 41.058931,
+      "longitude": 1.037573,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 24,
+      "updatedAt": "2026-12-04T15:46:14.924416Z"
+    },
+    {
+      "id": "413d49bc-3afb-4cd1-a6ec-e973318ce6c7",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Avenue water point",
+      "slug": "fuente-de-la-avenida",
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 25,
+      "updatedAt": "2026-12-04T15:46:14.925612Z"
+    },
+    {
+      "id": "67c0c38a-f130-4a5b-981e-492d2aca966f",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Pines water point",
+      "slug": "fuente-del-pinar",
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 26,
+      "updatedAt": "2026-12-04T15:46:14.926891Z"
+    },
+    {
+      "id": "342fa7db-43bf-447f-b5bd-2180e531c3e7",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Campsite water point",
+      "slug": "fuente-del-camping",
+      "tagIds": [
+        "50eb4639-ca69-4d3b-b73e-450322115abd"
+      ],
+      "schemaVersion": 1,
+      "position": 27,
+      "updatedAt": "2026-12-04T15:46:14.928094Z"
+    },
+    {
+      "id": "d2887130-71f1-407c-8a02-a4ce3a818a84",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Gate toilets",
+      "slug": "aseos-del-acceso",
+      "latitude": 41.059875,
+      "longitude": 1.036561,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 28,
+      "updatedAt": "2026-12-04T15:46:14.929359Z"
+    },
+    {
+      "id": "f98300aa-0b17-431b-b848-e305946d0071",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Arena toilets",
+      "slug": "aseos-de-la-explanada",
+      "latitude": 41.058761,
+      "longitude": 1.037716,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 29,
+      "updatedAt": "2026-12-04T15:46:14.930552Z"
+    },
+    {
+      "id": "6e4aa9d8-834b-455e-a13b-1fda0e433025",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Pines toilets",
+      "slug": "aseos-del-pinar",
+      "latitude": 41.059372,
+      "longitude": 1.034429,
+      "tagIds": [
+        "67a068a9-ba8a-4f41-b5f4-666a9e02c905"
+      ],
+      "schemaVersion": 1,
+      "position": 30,
+      "updatedAt": "2026-12-04T15:46:14.931849Z"
+    },
+    {
+      "id": "31fb1c97-e59e-4836-9aa8-a5ef55cfce09",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Bus stop",
+      "slug": "parada-de-autobus",
+      "description": "Shuttles to the railway station and night buses to Salou, Reus and Tarragona.",
+      "latitude": 41.060485,
+      "longitude": 1.035787,
+      "tagIds": [
+        "1e99eb14-0b7d-4dcf-a9cc-87f9e96f1d84"
+      ],
+      "schemaVersion": 1,
+      "position": 31,
+      "updatedAt": "2026-12-04T15:46:14.933165Z"
+    },
+    {
+      "id": "922b4666-c598-4367-b681-497fd3431b61",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Beach shuttle train",
+      "slug": "trenecito-de-la-playa",
+      "description": "It runs along the promenade to the harbour every twenty minutes, 10:00 to 20:00.",
+      "latitude": 41.060485,
+      "longitude": 1.036561,
+      "tagIds": [
+        "1e99eb14-0b7d-4dcf-a9cc-87f9e96f1d84"
+      ],
+      "schemaVersion": 1,
+      "position": 32,
+      "updatedAt": "2026-12-04T15:46:14.934468Z"
+    },
+    {
+      "id": "d8681585-b2ac-40eb-8c0f-edf6271a2000",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Supervised bike park",
+      "slug": "aparcabicis-vigilado",
+      "latitude": 41.060108,
+      "longitude": 1.036382,
+      "tagIds": [
+        "1e99eb14-0b7d-4dcf-a9cc-87f9e96f1d84"
+      ],
+      "schemaVersion": 1,
+      "position": 33,
+      "updatedAt": "2026-12-04T15:46:14.935699Z"
+    },
+    {
+      "id": "24465020-d7d8-4540-9abb-5a5687d2b508",
+      "kind": "poi",
+      "parentId": "a272f2bc-d03d-4495-99c8-fdc862344dc1",
+      "name": "Car park",
+      "slug": "aparcamiento",
+      "description": "By advance booking only. The spaces for people with reduced mobility are next to the entrance.",
+      "latitude": 41.060261,
+      "longitude": 1.037514,
+      "tagIds": [
+        "1e99eb14-0b7d-4dcf-a9cc-87f9e96f1d84"
+      ],
+      "schemaVersion": 1,
+      "position": 34,
+      "updatedAt": "2026-12-04T15:46:14.936999Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "9847c61d-83b2-475d-9ba6-e23a41040c2f",
+      "deletedAt": "2026-12-04T15:46:14.93828Z"
+    }
+  ]
+}

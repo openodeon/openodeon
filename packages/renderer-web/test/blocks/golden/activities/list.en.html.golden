@@ -1,0 +1,47 @@
+<section data-block-id="fx-activities-list" class="band activities activities-list">
+<div class="wrap">
+<ul class="activities-items" aria-label="Activities">
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="6rem"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="6rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 11:30 PM · Main stage</p>
+<p class="activities-times">2 times</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 4:00 PM · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="6rem"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="6rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 min</p>
+</div>
+</li>
+</ul>
+</div>
+</section>

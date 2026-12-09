@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src",
+    "test",
+    "vitest.config.ts",
+    // Test context the reused server and database helpers read (`inject("pgUrl")`, `inject("s3")`).
+    "../../packages/db/test/global-setup.ts",
+    "../server/test/global-setup.ts"
+  ]
+}

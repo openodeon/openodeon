@@ -1,0 +1,26 @@
+{
+  "proto": 1,
+  "collection": "categories",
+  "cursor": "19860000000000000012523",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "7aac0000-0000-4000-8000-000000000001",
+      "name": "Musique",
+      "color": "#d33f49",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-27T14:11:25.550693Z"
+    },
+    {
+      "id": "7aac0000-0000-4000-8000-000000000002",
+      "name": "Rencontres",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-27T14:11:25.55202Z"
+    }
+  ],
+  "tombstones": []
+}

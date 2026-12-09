@@ -1,0 +1,52 @@
+# Build context is the repository root; send only what the server image needs.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!apps/*/package.json
+!packages/*/package.json
+!crates/bindings-node/package.json
+!crates/bindings-wasm/package.json
+!deploy/cli/package.json
+!apps/server/src
+# The MCP tools the server lists, read at run time (src/mcp/tools.ts).
+!apps/server/mcp
+!packages/db/src
+!packages/db/migrations
+!packages/db/scripts
+!packages/schema/src
+!packages/i18n/src
+!packages/document/src
+!packages/core/src
+!packages/core/scripts
+# The map's style builder, sprite and glyphs: the core builds styles, the renderer's
+# build copies the sprite and glyphs.
+!packages/map-style/src
+!packages/map-style/assets
+# The admin's sources and what its build reads (the admin stage).
+!tsconfig.base.json
+!apps/admin/index.html
+!apps/admin/vite.config.ts
+!apps/admin/catalogs.ts
+!apps/admin/site-assets.ts
+!apps/admin/map-assets.ts
+!apps/admin/tsconfig.json
+!apps/admin/src
+!apps/admin/public
+!packages/ui/src
+!packages/sdk-js/src
+!packages/sdk-js/tsconfig.json
+!packages/sdk-js/tsconfig.build.json
+# The renderer and its client build, for the site editor's preview (the admin stage).
+!packages/renderer-web/src
+!packages/renderer-web/client
+!packages/renderer-web/assets
+!packages/renderer-web/scripts/build-client.ts
+!packages/renderer-web/tsconfig.json
+!packages/renderer-web/tsconfig.build.json
+# Rust sources for the napi and wasm build stages.
+!Cargo.toml
+!Cargo.lock
+!crates/*/Cargo.toml
+!crates/*/build.rs
+!crates/*/src

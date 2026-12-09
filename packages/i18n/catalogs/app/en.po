@@ -1,0 +1,2509 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activities.days"
+msgstr "{first} – {last}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activities.now"
+msgstr "Now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activities.other"
+msgstr "Other"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activities.search"
+msgstr "Search by title"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activities.seeAll"
+msgstr "See all"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivityViews.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Details/FavoritesView.swift
+#: apps/ios/Sources/Search/SearchView.swift
+#: packages/renderer-web/src/app/blocks/activities.tsx
+msgid "app.activity.plural"
+msgstr "Activities"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.activity.sessions"
+msgstr "Sessions"
+
+#: apps/admin/src/editor/preview/app-strings.ts
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+msgid "app.back"
+msgstr "Back"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/ios/Sources/DataLayer/EventTime.swift
+msgid "app.bar.day"
+msgstr "Day {day} of {days}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.bar.offline"
+msgstr "Offline"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/CountdownBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/countdown.tsx
+msgid "app.countdown.days"
+msgstr "{count, plural, one {# day} other {# days}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/CountdownBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/countdown.tsx
+msgid "app.countdown.hours"
+msgstr "{count, plural, one {# hour} other {# hours}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/CountdownBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/countdown.tsx
+msgid "app.countdown.minutes"
+msgstr "{count, plural, one {# minute} other {# minutes}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/CountdownBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/countdown.tsx
+msgid "app.countdown.seconds"
+msgstr "{count, plural, one {# second} other {# seconds}}"
+
+#: packages/core/src/app/default.ts
+msgid "app.default.comingUp"
+msgstr "Coming up"
+
+#: packages/core/src/app/default.ts
+msgid "app.default.latestNews"
+msgstr "Latest news"
+
+#: packages/core/src/app/default.ts
+msgid "app.default.partners"
+msgstr "Partners"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/core/src/app/default.ts
+#: packages/renderer-web/src/app/blocks/countdown.tsx
+msgid "app.default.startsIn"
+msgstr "Starts in"
+
+#: packages/core/src/app/default.ts
+msgid "app.default.upNext"
+msgstr "Up next"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.detail.links"
+msgstr "Links"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.error.generic"
+msgstr "Something went wrong. Check your connection and try again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/Components.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleTimetable.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Map/MapItemCard.swift
+#: apps/ios/Sources/UI/Components.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.favorite.add"
+msgstr "Add to favorites"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/Components.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleTimetable.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Map/MapItemCard.swift
+#: apps/ios/Sources/UI/Components.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.favorite.remove"
+msgstr "Remove from favorites"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+msgid "app.favorites.empty"
+msgstr "No favorites yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+msgid "app.favorites.empty.hint"
+msgstr "Tap the heart on a session or an artist to keep it here."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+msgid "app.favorites.people"
+msgstr "People"
+
+#: apps/admin/src/editor/preview/app-strings.ts
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.favorites.title"
+msgstr "My schedule"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/Components.kt
+#: apps/ios/Sources/UI/Components.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.all"
+msgstr "All"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.clear"
+msgstr "Clear"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.clearAll"
+msgstr "Clear all"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/LineupBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/LineupBlock.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.day"
+msgstr "Day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.empty"
+msgstr "Nothing matches these filters."
+
+#: apps/ios/Sources/Map/MapSheet.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.noMatch"
+msgstr "Nothing matches this filter."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.place"
+msgstr "Place"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.results"
+msgstr "{count, plural, one {# result} other {# results}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.search"
+msgstr "Search"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.selected"
+msgstr "{count, plural, one {# selected} other {# selected}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FilterViews.kt
+#: apps/ios/Sources/UI/FilterViews.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.show"
+msgstr "{count, plural, one {Show # result} other {Show # results}}"
+
+#: apps/ios/Sources/Map/MapSheet.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+msgid "app.filter.tags"
+msgstr "Filter"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.filter.type"
+msgstr "Type"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.form.close"
+msgstr "Close"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.form.discard"
+msgstr "Discard"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.form.discardBody"
+msgstr "What you typed in this form will be lost."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.form.discardTitle"
+msgstr "Discard your answers?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.form.keep"
+msgstr "Keep editing"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/FormBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/FormBlock.swift
+#: packages/renderer-web/src/app/blocks/form.tsx
+msgid "app.form.open"
+msgstr "Open the form"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.banner"
+msgstr "Draft preview"
+
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.cameraUsage"
+msgstr "openodeon Go uses the camera to scan the QR code of a preview link."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.cancel"
+msgstr "Cancel"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.clipboard.empty"
+msgstr "There is no preview link on the clipboard."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.close"
+msgstr "Close preview"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.expired.body"
+msgstr "Ask for a new one. It is made from the app editor in openodeon."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.expired.title"
+msgstr "This preview link has expired"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.invalid.body"
+msgstr "Scan the QR code again, or ask for the link again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.invalid.title"
+msgstr "This is not a preview link"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.offline.body"
+msgstr "Check your connection and try again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.offline.title"
+msgstr "The server could not be reached"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.unsupported.body"
+msgstr "This preview needs a newer version of openodeon Go."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.error.unsupported.title"
+msgstr "Update openodeon Go"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.host"
+msgstr "From {host}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.intro"
+msgstr "See an event's app on your phone while it is being built. Scan the QR code shown in openodeon, or open a preview link."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.launch"
+msgstr "Launch screen"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.menu.button"
+msgstr "Floating button"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.menu.launch"
+msgstr "Show launch screen"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.menu.open"
+msgstr "Open the preview menu"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.menu.reload"
+msgstr "Reload the draft"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.menu.shake"
+msgstr "With the button hidden, shake the device to open this menu."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.opening"
+msgstr "Opening the preview…"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.paste"
+msgstr "Paste a link"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.scan"
+msgstr "Scan a QR code"
+
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.scan.denied"
+msgstr "openodeon Go needs the camera to scan a QR code. Allow it in Settings, or paste the link instead."
+
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.scan.hint"
+msgstr "Point the camera at the QR code shown in openodeon."
+
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.scan.settings"
+msgstr "Open Settings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoScanner.swift
+msgid "app.go.scan.unavailable"
+msgstr "This device cannot scan a QR code. Paste the link instead."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/ios/Sources/Go/GoViews.swift
+msgid "app.go.updated"
+msgstr "Draft updated"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PictureViewer.kt
+#: apps/ios/Sources/UI/PictureViewer.swift
+msgid "app.image.close"
+msgstr "Close"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/Components.kt
+#: apps/ios/Sources/UI/PictureViewer.swift
+msgid "app.image.open"
+msgstr "View full screen"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PictureViewer.kt
+#: apps/ios/Sources/UI/PictureViewer.swift
+msgid "app.image.position"
+msgstr "{index} of {count}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/LineupBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/LineupBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+#: packages/renderer-web/src/app/blocks/faq.tsx
+#: packages/renderer-web/src/app/blocks/lineup.tsx
+msgid "app.lineup.other"
+msgstr "Other"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/LineupBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/LineupBlock.swift
+#: packages/renderer-web/src/app/blocks/lineup.tsx
+msgid "app.lineup.search"
+msgstr "Search by name"
+
+#: apps/ios/Sources/Forms/FormSheet.swift
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.loading"
+msgstr "Loading…"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.maintenance.default"
+msgstr "We’re doing some maintenance. Please check back in a few minutes."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.maintenance.title"
+msgstr "Back soon"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapSheet.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+msgid "app.map.all"
+msgstr "All"
+
+#: apps/ios/Sources/Map/MapItemCard.swift
+#: apps/ios/Sources/Map/MapScreen.swift
+msgid "app.map.close"
+msgstr "Close"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+msgid "app.map.details"
+msgstr "See details"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapItemCard.swift
+msgid "app.map.directions"
+msgstr "Directions"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapScreen.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+msgid "app.map.empty"
+msgstr "No map yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapScreen.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+msgid "app.map.locate"
+msgstr "Show my position"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapScreen.swift
+msgid "app.map.locationDenied"
+msgstr "Location is turned off for this app"
+
+#: apps/ios/Sources/Map/MapFiles.swift
+msgid "app.map.locationUsage"
+msgstr "Your position is shown on the event's map when you ask for it."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapItemCard.swift
+msgid "app.map.next"
+msgstr "Next"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapScreen.swift
+msgid "app.map.north"
+msgstr "Face north"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapItemCard.swift
+msgid "app.map.now"
+msgstr "Now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapScreen.swift
+msgid "app.map.openSettings"
+msgstr "Open Settings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+msgid "app.map.outside"
+msgstr "You are outside this map"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapSheet.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+msgid "app.map.search"
+msgstr "Search the map"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Map/MapBlocks.swift
+#: packages/renderer-web/src/app/blocks/map.tsx
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.map.seeOnMap"
+msgstr "See on map"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/ios/Sources/Map/MapItemCard.swift
+msgid "app.map.share"
+msgstr "Share"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.measurement.ask.body"
+msgstr "The app would count which screens and pages you open and send the event totals only. Nothing identifies you or this phone, and you can change this in settings."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.measurement.ask.no"
+msgstr "No thanks"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.measurement.ask.title"
+msgstr "Help the event with anonymous statistics?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.measurement.ask.yes"
+msgstr "Allow"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.measurement.switch"
+msgstr "Count my use in the event's statistics"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+#: packages/renderer-web/src/app/blocks/news.tsx
+msgid "app.news.more"
+msgstr "Show more"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+#: packages/renderer-web/src/app/blocks/news.tsx
+msgid "app.news.pinned"
+msgstr "Pinned"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.noContent"
+msgstr "Nothing to show yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.noContentHint"
+msgstr "Connect to the internet to load the event."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/ios/Sources/Details/DetailData.swift
+#: apps/ios/Sources/Forms/FormSheet.swift
+msgid "app.not.found"
+msgstr "This page is no longer available."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+msgid "app.offline"
+msgstr "Offline: showing what is saved on this device"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+msgid "app.person.about"
+msgstr "About"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.person.sessions"
+msgstr "Performances"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.place.sessions"
+msgstr "Sessions here"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/PlacesBlock.swift
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.places.kind.pitch"
+msgstr "Pitches"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/PlacesBlock.swift
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.places.kind.poi"
+msgstr "Points of interest"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/PlacesBlock.swift
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.places.kind.room"
+msgstr "Rooms"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/PlacesBlock.swift
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.places.kind.stage"
+msgstr "Stages"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/PlacesBlock.swift
+#: packages/renderer-web/src/app/blocks/places.tsx
+msgid "app.places.kind.venue"
+msgstr "Venues"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+msgid "app.privacy.delete.cancel"
+msgstr "Cancel"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.delete.confirm"
+msgstr "Delete"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.delete.done"
+msgstr "Your data was deleted from the event's server. This phone no longer syncs with it."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.delete.failed"
+msgstr "Could not reach the event's server. Try again later."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.delete.message"
+msgstr "This removes this phone's registration, its favorites, its notification settings, the email address you verified and its record of your tickets from the event's server. Your favorites and tickets stay on this phone."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.delete.title"
+msgstr "Delete my data on this event's server"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.hint"
+msgstr "The event's server keeps your favorites and notification settings so it can send you notifications. No account, no name."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.measurement"
+msgstr "The app counts which screens and pages are opened and sends the event totals only, with nothing that identifies you or this phone."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.resume"
+msgstr "Sync with the event's server again"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.privacy.title"
+msgstr "Privacy"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/push/Notifier.kt
+msgid "app.push.channel.description"
+msgstr "News and updates from the organizers"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/push/Notifier.kt
+msgid "app.push.channel.name"
+msgstr "Announcements"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.denied.hint"
+msgstr "Notifications are turned off for this app in the system settings, so news and reminders cannot show."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.openSettings"
+msgstr "Open system settings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.prompt.allow"
+msgstr "Allow notifications"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.prompt.body"
+msgstr "Allow notifications to get a reminder before the sessions you saved and news from the organizers."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.prompt.later"
+msgstr "Not now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.prompt.title"
+msgstr "Never miss a set"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.status.off"
+msgstr "Off"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.status.on"
+msgstr "On"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.title"
+msgstr "Notifications"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.turnOn"
+msgstr "Turn on"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/device/DeviceServices.kt
+#: apps/ios/Sources/Reminders/Reminders.swift
+msgid "app.reminders.body"
+msgstr "Starts at {time}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/device/DeviceServices.kt
+#: apps/ios/Sources/Reminders/Reminders.swift
+msgid "app.reminders.body.place"
+msgstr "Starts at {time} · {place}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/push/Notifier.kt
+msgid "app.reminders.channel.description"
+msgstr "Before the sessions you saved start"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/push/Notifier.kt
+msgid "app.reminders.channel.name"
+msgstr "Reminders"
+
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.reminders.hint"
+msgstr "A notification before each session you saved starts."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.reminders.leadTime"
+msgstr "Session reminders"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.reminders.minutesBefore"
+msgstr "{count, plural, one {# minute before} other {# minutes before}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.reminders.off"
+msgstr "Off"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+msgid "app.reminders.prompt.body"
+msgstr "Allow notifications to get a reminder before the sessions you saved."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/go/GoScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/FormSheet.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Forms/FormSheet.swift
+#: apps/ios/Sources/Go/GoViews.swift
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.retry"
+msgstr "Try again"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.clear"
+msgstr "Clear"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.cleared"
+msgstr "Selection cleared"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.close"
+msgstr "Close"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.code"
+msgstr "Codes are entered at checkout."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.continue"
+msgstr "Continue"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.count"
+msgstr "{count, plural, one {# ticket} other {# tickets}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.ended"
+msgstr "No longer on sale"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+msgid "app.sale.hint"
+msgstr "Tap a ticket to choose it."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.less"
+msgstr "One fewer: {name}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.max"
+msgstr "At most {count} per order"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.min"
+msgstr "At least {count} per order"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.more"
+msgstr "One more: {name}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.offline"
+msgstr "You're offline. You can choose now; Continue needs a connection."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+msgid "app.sale.owned"
+msgstr "{count, plural, one {You have # ticket} other {You have # tickets}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+msgid "app.sale.owned.view"
+msgstr "View"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.session.failed"
+msgstr "The tickets of this session could not be loaded."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.session.offline"
+msgstr "You're offline: the tickets of this session show once you're connected."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.total"
+msgstr "Total {amount}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.sale.undo"
+msgstr "Undo"
+
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.advice.notYetValid"
+msgstr "Too early for this ticket."
+
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.advice.refused"
+msgstr "Do not admit."
+
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.advice.test"
+msgstr "Made for a test: it admits no one."
+
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.advice.wrongList"
+msgstr "This ticket is not for this entrance."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+msgid "app.scan.back"
+msgstr "Back"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ScanActivity.kt
+#: apps/ios/Sources/Scan/ScanCamera.swift
+msgid "app.scan.camera.allow"
+msgstr "Allow the camera"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ScanCamera.swift
+msgid "app.scan.camera.denied"
+msgstr "The camera is off for openodeon Scan. Turn it on in Settings."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ScanActivity.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ScanCamera.swift
+msgid "app.scan.camera.settings"
+msgstr "Open Settings"
+
+#: apps/ios/Sources/Scan/ScanCamera.swift
+msgid "app.scan.camera.unavailable"
+msgstr "No camera here. Paste the code, or use a phone with a camera."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ScanCamera.swift
+msgid "app.scan.camera.why"
+msgstr "openodeon Scan uses the camera to read the pairing code and the QR codes of tickets."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.cancel"
+msgstr "Cancel"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.checkin"
+msgstr "Check in"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.checkin.needsConnection"
+msgstr "Checking in by name needs a connection."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.counts.admitted"
+msgstr "{admitted} in"
+
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.counts.none"
+msgstr "Counting…"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.counts.of"
+msgstr "{admitted} of {expected} in"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.edition"
+msgstr "Edition"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.expires"
+msgstr "Erases itself"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.gate"
+msgstr "Gate"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.lastSync"
+msgstr "Last sync"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.name"
+msgstr "Name"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.never"
+msgstr "Never"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.profile"
+msgstr "Profile"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.profile.gate"
+msgstr "Gate, no buyer data"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.profile.names"
+msgstr "Names and search"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.queued"
+msgstr "Waiting to upload"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.device.title"
+msgstr "This scanner"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.device.version"
+msgstr "Version"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+#: apps/ios/Sources/Scan/ScanApp.swift
+#: apps/ios/Sources/Scan/ScannerView.swift
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.done"
+msgstr "Done"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.failed"
+msgstr "Something went wrong. Scan again."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/ScanApp.swift
+msgid "app.scan.link.paired.body"
+msgstr "To use the invite link, choose Unpair and erase under This scanner, then open the link again."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/ScanApp.swift
+msgid "app.scan.link.paired.title"
+msgstr "This scanner is already paired"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.list.cancelled"
+msgstr "Session cancelled"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.list.closed"
+msgstr "Closed"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.list.edition"
+msgstr "Whole edition"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.list.fast"
+msgstr "Fast mode"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.list.notYet"
+msgstr "Not open yet"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.list.open"
+msgstr "Open now"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.list.session"
+msgstr "Session"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.lists.empty"
+msgstr "No list to scan yet. Sync, or ask staff to give this scanner a list."
+
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.lists.syncing"
+msgstr "Syncing…"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.lists.title"
+msgstr "Check-in lists"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.offline"
+msgstr "Offline"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ScanApp.swift
+msgid "app.scan.openFailed"
+msgstr "The check-in store could not be opened"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.alreadyUsed"
+msgstr "Already used"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.outcome.blocked"
+msgstr "Blocked"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.outcome.cancelled"
+msgstr "Cancelled"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.expired"
+msgstr "Expired"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.notYetValid"
+msgstr "Not valid yet"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.ok"
+msgstr "Valid"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.revoked"
+msgstr "Revoked"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.test"
+msgstr "Test ticket"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.unknown"
+msgstr "Unknown ticket"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.outcome.wrongList"
+msgstr "Wrong entrance"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.camera"
+msgstr "Camera for the pairing code"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+msgid "app.scan.pair.clipboard"
+msgstr "Paste"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.failed"
+msgstr "Pairing failed. Try again with a new code."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.intro"
+msgstr "In the admin, open Check-in, then Devices, and show a pairing code. Scan it here. If you were sent an invite link, open it on this phone."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.invalid"
+msgstr "This code or link was used already or has lapsed. Ask for a new one from the admin."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.notACode"
+msgstr "This is not a pairing code or an invite link of openodeon Scan."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.pairing"
+msgstr "Pairing…"
+
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.paste"
+msgstr "Or paste the code’s text or the invite link"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.placeholder"
+msgstr "Pairing code or link"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.submit"
+msgstr "Pair"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.title"
+msgstr "Pair this scanner"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.pair.unreachable"
+msgstr "The server did not answer. Check the connection and try again."
+
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.result.check"
+msgstr "Check: {text}"
+
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.result.checkTitle"
+msgstr "Check before admitting"
+
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.result.checked"
+msgstr "Checked"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+msgid "app.scan.result.count"
+msgstr "{count, plural, one {Scanned once} other {Scanned # times}}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.result.firstScan"
+msgstr "First scanned {time} by {device}"
+
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.result.next"
+msgstr "Next"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.result.onDevice"
+msgstr "Decided on this phone"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+msgid "app.scan.result.order"
+msgstr "Order {code}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.result.queued"
+msgstr "Decided on this phone, uploads at the next sync"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.scanner.hint"
+msgstr "Camera: point it at a ticket’s QR code"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.fromDevice"
+msgstr "From this phone’s last sync"
+
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.fromServer"
+msgstr "From the server, just now"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+msgid "app.scan.search.in"
+msgstr "In at {time} by {device}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.none"
+msgstr "No ticket found."
+
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.notScanned"
+msgstr "Not scanned on this list"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.search.open"
+msgstr "Search"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.placeholder"
+msgstr "Name or order code"
+
+#: apps/ios/Sources/Scan/SearchView.swift
+msgid "app.scan.search.title"
+msgstr "Search tickets"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.status.justNow"
+msgstr "just now"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.status.offline"
+msgstr "Offline, synced {ago}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.status.offlineNever"
+msgstr "Offline, never synced"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ScanText.swift
+msgid "app.scan.status.online"
+msgstr "Online"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.status.queued"
+msgstr "{count, plural, one {# scan waiting to upload} other {# scans waiting to upload}}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.suspended"
+msgstr "This organization is suspended. Contact the platform’s operator."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.sync"
+msgstr "Sync now"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.sync.failed"
+msgstr "Sync failed. It will try again."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Lists.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.sync.unreachable"
+msgstr "The server did not answer: scans are decided on this phone."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/ListsView.swift
+msgid "app.scan.title"
+msgstr "openodeon Scan"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.torch"
+msgstr "Torch"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo"
+msgstr "Undo last"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.alreadyUndone"
+msgstr "Already undone"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.notFound"
+msgstr "This scan is not this phone’s"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.nothing"
+msgstr "No scan of the last 15 minutes to undo"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.one"
+msgstr "Undo"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.queued"
+msgstr "Undone here; the server learns it at the next sync"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.recent"
+msgstr "Recent scans"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.tooLate"
+msgstr "More than 15 minutes ago: staff can undo it in the admin"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Scanner.kt
+#: apps/ios/Sources/Scan/ScannerView.swift
+msgid "app.scan.undo.undone"
+msgstr "Scan undone"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.unpair"
+msgstr "Unpair and erase"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.unpair.confirm"
+msgstr "Erase this scanner"
+
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.unpair.lost"
+msgstr "{count, plural, one {# scan not uploaded yet will be lost.} other {# scans not uploaded yet will be lost.}}"
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+msgid "app.scan.unpair.warning"
+msgstr "This erases the pairing, the tickets and the scans from this phone. Pairing again needs a new code from the admin."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.unpaired.expired"
+msgstr "This scanner’s pairing ended a week after the edition. Everything it held was erased."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.unpaired.localExpiry"
+msgstr "This scanner’s pairing expired. Everything it held was erased."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.unpaired.revoked"
+msgstr "This scanner was revoked in the admin. Everything it held was erased."
+
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Pairing.kt
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.unpaired.unauthorized"
+msgstr "The server no longer knows this scanner. Everything it held was erased."
+
+#: apps/ios/Sources/Scan/PairingView.swift
+msgid "app.scan.unpaired.wiped"
+msgstr "Unpaired. Everything this scanner held was erased."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.allSeasons"
+msgstr "All seasons"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.days"
+msgstr "Days"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.doors"
+msgstr "Doors {time}"
+
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.schedule.empty"
+msgstr "No sessions yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleControls.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+msgid "app.schedule.favorites.count"
+msgstr "{count, plural, one {# favorite} other {# favorites}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.favorites.empty"
+msgstr "None of your favorites here"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.favorites.hint"
+msgstr "Tap the heart on a session to add it to your schedule."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleControls.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.favorites.only"
+msgstr "My favorites"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.favorites.showAll"
+msgstr "Show all sessions"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: apps/ios/Sources/Details/ActivityRows.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.live"
+msgstr "On now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.nextDay"
+msgstr "Next day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.nextMonth"
+msgstr "Next month"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleTimetable.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleTimetable.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.noPlace"
+msgstr "Other places"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.nothingOn"
+msgstr "Nothing on this day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleTimetable.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleTimetable.swift
+msgid "app.schedule.now"
+msgstr "Now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.pickDay"
+msgstr "Pick a day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.previousDay"
+msgstr "Previous day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+msgid "app.schedule.previousMonth"
+msgstr "Previous month"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.seasons"
+msgstr "Seasons"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.sessions"
+msgstr "{count, plural, one {# session} other {# sessions}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: apps/ios/Sources/Details/ActivityRows.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.timeTba"
+msgstr "Time to be announced"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.timezone"
+msgstr "Times in {timeZone}"
+
+#: packages/core/src/app/default.ts
+msgid "app.schedule.title"
+msgstr "Schedule"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleControls.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleDates.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleDates.swift
+#: packages/renderer-web/src/app/blocks/schedule-dates.tsx
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.today"
+msgstr "Today"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleControls.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.view.grid"
+msgstr "Timetable view"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleControls.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleControls.swift
+#: packages/renderer-web/src/app/blocks/schedule.tsx
+msgid "app.schedule.view.list"
+msgstr "List view"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/ScreenPage.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.screen.empty"
+msgstr "Nothing here right now"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/ScreenPage.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.screen.emptyHint"
+msgstr "Check back later: this page changes as the event gets closer."
+
+#: packages/core/src/app/default.ts
+msgid "app.screen.home.title"
+msgstr "Home"
+
+#: packages/core/src/app/default.ts
+msgid "app.screen.info.title"
+msgstr "Info"
+
+#: packages/core/src/app/default.ts
+msgid "app.screen.lineup.title"
+msgstr "Lineup"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapViews.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Shell.kt
+#: packages/core/src/app/default.ts
+msgid "app.screen.map.title"
+msgstr "Map"
+
+#: packages/core/src/app/default.ts
+msgid "app.screen.news.title"
+msgstr "News"
+
+#: apps/admin/src/editor/preview/app-strings.ts
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search"
+msgstr "Search"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/Components.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Map/MapSheet.swift
+#: apps/ios/Sources/Scan/SearchView.swift
+#: apps/ios/Sources/UI/Components.swift
+msgid "app.search.clear"
+msgstr "Clear search"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.faq"
+msgstr "Questions"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.news"
+msgstr "News"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.people"
+msgstr "People"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.places"
+msgstr "Places"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.sessions"
+msgstr "Sessions"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.kind.sponsors"
+msgstr "Partners"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapScreen.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.no.results"
+msgstr "No results"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.no.results.hint"
+msgstr "Nothing matches “{query}”. Try another word."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.placeholder"
+msgstr "Search the event"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.start"
+msgstr "What are you looking for?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SearchPage.kt
+#: apps/ios/Sources/Search/SearchView.swift
+msgid "app.search.start.hint"
+msgstr "Find artists, sessions, places, news and answers."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+msgid "app.session.add.calendar"
+msgstr "Add to calendar"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/DataLayer/EventTime.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.session.cancelled"
+msgstr "Cancelled"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.comingSoon"
+msgstr "Tickets on sale soon"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/PlacesBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Map/MapBlocks.swift
+msgid "app.session.directions"
+msgstr "Directions"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.doors"
+msgstr "Doors {time}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/DataLayer/EventTime.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.session.fewLeft"
+msgstr "Few tickets left"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.minimumAge"
+msgstr "{age}+"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.session.onSale"
+msgstr "On sale {date}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.otherTimes"
+msgstr "Other times"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/ios/Sources/DataLayer/EventTime.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.session.postponed"
+msgstr "Postponed"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivityViews.kt
+#: apps/ios/Sources/Details/ActivityRows.swift
+msgid "app.session.presentedWith"
+msgstr "Presented with {titles}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.support"
+msgstr "Support"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivitiesBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivityViews.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ActivitiesBlock.swift
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.session.times"
+msgstr "{count, plural, one {# time} other {# times}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.session.with"
+msgstr "With"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ActivityViews.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ScheduleBlock.swift
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.session.withNames"
+msgstr "with {names}"
+
+#: apps/admin/src/editor/preview/app-strings.ts
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings"
+msgstr "Settings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.about"
+msgstr "About"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.appVersion"
+msgstr "App content version"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.language"
+msgstr "Language"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.languageDevice"
+msgstr "Device language"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.sourceCode"
+msgstr "Source code"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/android/scan/src/main/kotlin/com/openodeon/scan/ui/Device.kt
+#: apps/ios/Sources/Scan/DeviceView.swift
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.sourceCode.detail"
+msgstr "openodeon {version}, free software under the GNU AGPL"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.timeFormat"
+msgstr "Time format"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.timeFormat.auto"
+msgstr "Automatic"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.timeFormat.h12"
+msgstr "12-hour"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.timeFormat.h24"
+msgstr "24-hour"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/ios/Sources/Settings/SettingsView.swift
+msgid "app.settings.version"
+msgstr "Version"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.share"
+msgstr "Share"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.sponsor.website"
+msgstr "Visit website"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+#: packages/renderer-web/src/app/blocks/sponsors.tsx
+msgid "app.sponsors.other"
+msgstr "More partners"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapSheet.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+msgid "app.state.collapsed"
+msgstr "Collapsed"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/map/MapSheet.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
+msgid "app.state.expanded"
+msgstr "Expanded"
+
+#: apps/admin/src/editor/preview/app-strings.ts
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Shell.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+msgid "app.tab.more"
+msgstr "More"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.allDay"
+msgstr "valid all day"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book"
+msgstr "Book with my pass"
+
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.bookable"
+msgstr "Can be booked"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.cancel"
+msgstr "Cancel booking"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.checkedIn"
+msgstr "This booking was already used at the entrance."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.closed"
+msgstr "Booking has closed"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.failed"
+msgstr "That did not work. Try again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.noUsesLeft"
+msgstr "No bookings left on this pass"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.notOpen"
+msgstr "Booking opens {date}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.offline"
+msgstr "Booking needs a connection."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.overlaps"
+msgstr "Overlaps your booking of {title} at {time}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.overlapsOther"
+msgstr "Overlaps one of your bookings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.book.pick"
+msgstr "Book with which pass?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.bookedWith"
+msgstr "Booked with {pass}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
+msgid "app.tickets.buy"
+msgstr "Buy tickets"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.anonymized"
+msgstr "This order's details were erased: its tickets can no longer be saved."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.dismiss"
+msgstr "Dismiss"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.done"
+msgstr "{count, plural, one {# ticket saved on this phone} other {# tickets saved on this phone}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.invalid"
+msgstr "This ticket link is incomplete. Open it again from your mail or the order page."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.notFound"
+msgstr "This link opens no ticket of this event. A newer link may have replaced it."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.paused"
+msgstr "This phone no longer syncs with the event's server. Turn syncing back on in Settings to save tickets."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+msgid "app.tickets.claim.unavailable"
+msgstr "The event's server cannot save tickets right now. The link is kept and tried again later."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.unpaid"
+msgstr "Order saved. Its tickets show here once it is paid."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.claim.waiting"
+msgstr "No connection: the link is kept and its tickets are added once the phone is online."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+msgid "app.tickets.claim.working"
+msgstr "Saving your tickets…"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
+msgid "app.tickets.comingSoon"
+msgstr "Coming soon"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.editName"
+msgstr "Change the name on the ticket's page"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.cancel"
+msgstr "Cancel"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.change"
+msgstr "Change"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.code.field"
+msgstr "6-digit code"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.code.sent"
+msgstr "We sent a 6-digit code to {email}. It is good for 10 minutes."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.code.title"
+msgstr "Enter the code"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.confirm"
+msgstr "Confirm my email"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.code"
+msgstr "That code is not right. Check it, or send a new one."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.invalid"
+msgstr "That doesn't look like an email address."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.mail"
+msgstr "The code could not be sent. Try again in a moment."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.offline"
+msgstr "No connection. Try again once you're online."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.rateLimited"
+msgstr "{count, plural, one {Too many tries. Try again in # minute.} other {Too many tries. Try again in # minutes.}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.error.unavailable"
+msgstr "Finding tickets by email is not available for this event."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.field"
+msgstr "Email address"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.email.found"
+msgstr "{count, plural, one {# ticket found for this address} other {# tickets found for this address}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.header"
+msgstr "Tickets by email"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.intro"
+msgstr "We'll send a 6-digit code to it. Then every ticket bought with it, on the web or on another phone, shows here."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.lapsed"
+msgstr "Confirm your email again to keep these tickets up to date"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.lead"
+msgstr "Bought on the web or on another phone? Find your tickets by email."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.lead.title"
+msgstr "Which address did you buy with?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.linked.hint"
+msgstr "Tickets bought with this address show here, wherever you buy them."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.email.none"
+msgstr "No tickets for this address yet. Tickets you buy with it will appear here."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.open"
+msgstr "Find my tickets by email"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.otherAddress"
+msgstr "Use another address"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.remove"
+msgstr "Remove from this phone"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.remove.body"
+msgstr "Tickets found with this address leave this phone. Tickets saved from a link or bought in the app stay."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.remove.confirm"
+msgstr "Remove"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.remove.failed"
+msgstr "The address could not be removed. Try again once you're online."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.remove.title"
+msgstr "Remove the address from this phone?"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.resend"
+msgstr "Send a new code"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.resendIn"
+msgstr "Send a new code in {time}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.send"
+msgstr "Send code"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.email.ticketNote"
+msgstr "Found by your email address. It leaves this phone when you remove the address in My tickets."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.title"
+msgstr "Find my tickets"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+msgid "app.tickets.email.verify"
+msgstr "Confirm"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.empty"
+msgstr "No tickets on this phone yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.empty.hint"
+msgstr "After paying, tap “Save to the app” on the order page. The link in your order mail adds tickets too."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
+msgid "app.tickets.free"
+msgstr "Free"
+
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.gone"
+msgstr "This ticket is no longer on this phone"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.holder"
+msgstr "Holder"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+msgid "app.tickets.inCheckout"
+msgstr "All remaining tickets are in checkouts. Try again in a few minutes."
+
+#: apps/ios/Sources/Details/DetailViews.swift
+msgid "app.tickets.inCheckoutShort"
+msgstr "In checkouts"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+msgid "app.tickets.lastChecked"
+msgstr "Availability as of {time}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.offline"
+msgstr "Offline: showing the tickets saved on this phone."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.order"
+msgstr "Order"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.pass.booked"
+msgstr "{count, plural, one {# session booked} other {# sessions booked}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.pass.bookings"
+msgstr "Bookings"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.pass.left"
+msgstr "{count, plural, one {# booking left} other {# bookings left}}"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.passes"
+msgstr "Passes and day tickets"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.past"
+msgstr "Past and cancelled"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.qr.blocked"
+msgstr "This ticket is blocked. Contact the organizer."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.qr.cancelled"
+msgstr "This ticket was cancelled. It does not let you in."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.qr.description"
+msgstr "Ticket code to show at the entrance"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.qr.unpaid"
+msgstr "The code shows once the order is paid."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove"
+msgstr "Remove from this phone"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove.body"
+msgstr "The ticket stays valid. Its link adds it again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove.confirm"
+msgstr "Remove"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove.failed"
+msgstr "Not removed. Removing needs a connection; try again."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/EmailViews.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove.keep"
+msgstr "Keep"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.remove.title"
+msgstr "Remove this ticket from this phone?"
+
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.sessionCancelled"
+msgstr "This session was cancelled."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.share"
+msgstr "Share ticket"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
+msgid "app.tickets.shop"
+msgstr "Open the ticket shop"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.show"
+msgstr "Show ticket"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ScheduleBlockView.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/SalePicker.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: apps/ios/Sources/DataLayer/EventTime.swift
+#: apps/ios/Sources/Details/DetailViews.swift
+#: apps/ios/Sources/Tickets/SalePicker.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
+#: packages/renderer-web/src/app/messages.ts
+msgid "app.tickets.soldOut"
+msgstr "Sold out"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.state.blocked"
+msgstr "Blocked"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.state.cancelled"
+msgstr "Cancelled"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.state.over"
+msgstr "Over"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.state.sessionCancelled"
+msgstr "Session cancelled"
+
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.state.unpaid"
+msgstr "Not paid yet"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.test"
+msgstr "Test ticket"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.testMode"
+msgstr "Test mode: pay with a test card such as 4242 4242 4242 4242. Nothing is charged, and the tickets are test tickets."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Navigation/AppShellView.swift
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.title"
+msgstr "My tickets"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.today"
+msgstr "Today"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.upcoming"
+msgstr "Coming up"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.tickets.yours"
+msgstr "Your tickets"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.available.body"
+msgstr "A new version of the app is available with the latest improvements."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.available.title"
+msgstr "Update available"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.button"
+msgstr "Update"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.later"
+msgstr "Later"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.required.body"
+msgstr "This version of the app is no longer supported. Update it to keep using it."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/update/GateScreens.kt
+#: apps/ios/Sources/UpdateGate/UpdateGate.swift
+msgid "app.update.title"
+msgstr "Update required"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/ContentBlocks.kt
+#: apps/ios/Sources/BlockRegistry/Blocks/ContentBlocks.swift
+#: packages/renderer-web/src/app/blocks/video.tsx
+msgid "app.video.play"
+msgstr "Play video"
+
+#: apps/ios/Sources/BlockRegistry/Blocks/ContentBlocks.swift
+#: packages/renderer-web/src/app/blocks/video.tsx
+msgid "app.video.watch"
+msgstr "Watch the video"

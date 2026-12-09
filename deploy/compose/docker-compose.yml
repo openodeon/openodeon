@@ -1,0 +1,240 @@
+# Reference install: Postgres, a one-shot migrate step, the server, the website and Caddy in front.
+#
+#   cp deploy/compose/.env.example deploy/compose/.env    # then fill in the secrets
+#   docker compose -f deploy/compose/docker-compose.yml up -d --build
+#
+# Caddy runs with the `caddy` profile, which .env.example turns on (COMPOSE_PROFILES=caddy). It
+# publishes 80 and 443 and gets certificates on demand (Caddyfile). The server and the
+# site listen on 127.0.0.1 only: for a trial without a domain, for tests and for another proxy.
+# Add `--profile s3` to also start MinIO for testing the S3 file driver (see .env.example).
+# With ODEON_PG_HOST set, the migrate step and the server use that database instead of the
+# `postgres` service, and `odeon` starts no `postgres` container (see .env.example, Database).
+# The service stays in this file without a profile: Compose cannot turn a service off from a
+# variable, and a profile would make the bundled database opt-in for every install. The database
+# URLs below are built from one host setting and the role variables, not given whole, so a user
+# name or password cannot disagree between a URL and the variables the migrate step creates the
+# server's role from.
+
+name: openodeon
+
+x-image: &image
+  image: ${ODEON_IMAGE:-openodeon/server:dev}
+  build:
+    context: ../..
+    dockerfile: apps/server/Dockerfile
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${ODEON_PG_OWNER_USER:-odeon_owner}
+      POSTGRES_PASSWORD: ${ODEON_PG_OWNER_PASSWORD:?set ODEON_PG_OWNER_PASSWORD in deploy/compose/.env}
+      POSTGRES_DB: ${ODEON_PG_DATABASE:-openodeon}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Loopback only, for psql and backups from the host. Not 5432, so it never collides with a
+      # Postgres already running on the host.
+      - "127.0.0.1:${ODEON_PG_HOST_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Applies database migrations and graphile-worker's job schema as the owner role, then creates or
+  # updates the server's login role.
+  migrate:
+    <<: *image
+    command: ["node", "packages/db/scripts/migrate.ts"]
+    environment:
+      ODEON_MIGRATE_DATABASE_URL: postgres://${ODEON_PG_OWNER_USER:-odeon_owner}:${ODEON_PG_OWNER_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_PORT:-5432}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
+      ODEON_APP_DB_USER: ${ODEON_APP_DB_USER:-odeon_server}
+      ODEON_APP_DB_PASSWORD: ${ODEON_APP_DB_PASSWORD:?set ODEON_APP_DB_PASSWORD in deploy/compose/.env}
+      ODEON_RELEASE: ${ODEON_RELEASE:-}
+    volumes:
+      # The certificate authority of an external database (ODEON_PG_SSLROOTCERT); empty without one.
+      - ${ODEON_PG_SSLROOTCERT:-/dev/null}:/etc/odeon/pg-ca.pem:ro
+    # Not required: with an external database (ODEON_PG_HOST) the postgres service is not started.
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    restart: "no"
+
+  server:
+    <<: *image
+    environment:
+      ODEON_CONFIG_VERSION: ${ODEON_CONFIG_VERSION:-1}
+      ODEON_DATABASE_URL: postgres://${ODEON_APP_DB_USER:-odeon_server}:${ODEON_APP_DB_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_PORT:-5432}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
+      ODEON_BASE_URL: ${ODEON_BASE_URL:-http://localhost:3000}
+      ODEON_MEDIA_BASE_URL: ${ODEON_MEDIA_BASE_URL:-}
+      # The two secrets (README.md, "Secrets"): short-lived signatures, and what lasts.
+      ODEON_AUTH_SECRET: ${ODEON_AUTH_SECRET:?set ODEON_AUTH_SECRET in deploy/compose/.env}
+      ODEON_SECRETS_KEY: ${ODEON_SECRETS_KEY:?set ODEON_SECRETS_KEY in deploy/compose/.env}
+      ODEON_SECRETS_KEY_PREVIOUS: ${ODEON_SECRETS_KEY_PREVIOUS:-}
+      ODEON_TRUSTED_ORIGINS: ${ODEON_TRUSTED_ORIGINS:-}
+      ODEON_SMTP_URL: ${ODEON_SMTP_URL:-}
+      ODEON_MAIL_FROM: ${ODEON_MAIL_FROM:-}
+      ODEON_FILES_DRIVER: ${ODEON_FILES_DRIVER:-local}
+      ODEON_FILES_MAX_BYTES: ${ODEON_FILES_MAX_BYTES:-52428800}
+      ODEON_S3_ENDPOINT: ${ODEON_S3_ENDPOINT:-}
+      ODEON_S3_REGION: ${ODEON_S3_REGION:-us-east-1}
+      ODEON_S3_BUCKET: ${ODEON_S3_BUCKET:-}
+      ODEON_S3_ACCESS_KEY_ID: ${ODEON_S3_ACCESS_KEY_ID:-}
+      ODEON_S3_SECRET_ACCESS_KEY: ${ODEON_S3_SECRET_ACCESS_KEY:-}
+      ODEON_S3_FORCE_PATH_STYLE: ${ODEON_S3_FORCE_PATH_STYLE:-true}
+      ODEON_WORKER_ENABLED: ${ODEON_WORKER_ENABLED:-true}
+      ODEON_WORKER_CONCURRENCY: ${ODEON_WORKER_CONCURRENCY:-2}
+      ODEON_MEDIA_RENDER_CONCURRENCY: ${ODEON_MEDIA_RENDER_CONCURRENCY:-2}
+      ODEON_MAP_TILES_SOURCE: ${ODEON_MAP_TILES_SOURCE:-}
+      ODEON_COUNTRY_DB: ${ODEON_COUNTRY_DB:-}
+      ODEON_IMPORT_MAX_BYTES: ${ODEON_IMPORT_MAX_BYTES:-10485760}
+      ODEON_IMPORT_MAX_ROWS: ${ODEON_IMPORT_MAX_ROWS:-5000}
+      ODEON_LISTEN_BACKLOG: ${ODEON_LISTEN_BACKLOG:-65535}
+      ODEON_DATABASE_POOL_SIZE: ${ODEON_DATABASE_POOL_SIZE:-10}
+      ODEON_DATABASE_STATEMENT_TIMEOUT_MS: ${ODEON_DATABASE_STATEMENT_TIMEOUT_MS:-30000}
+      ODEON_SERVER_TASKS: ${ODEON_SERVER_TASKS:-1}
+      ODEON_LIVE_MAX_SUBSCRIBERS: ${ODEON_LIVE_MAX_SUBSCRIBERS:-10000}
+      ODEON_LIVE_DEBOUNCE_MS: ${ODEON_LIVE_DEBOUNCE_MS:-1000}
+      ODEON_FEED_SHARE: ${ODEON_FEED_SHARE:-true}
+      ODEON_FEED_CACHE_TTL_MS: ${ODEON_FEED_CACHE_TTL_MS:-}
+      ODEON_FEED_CACHE_MAX_ENTRIES: ${ODEON_FEED_CACHE_MAX_ENTRIES:-1000}
+      ODEON_FEED_CACHE_MAX_BYTES: ${ODEON_FEED_CACHE_MAX_BYTES:-67108864}
+      ODEON_FORMS_POW_BITS: ${ODEON_FORMS_POW_BITS:-16}
+      # App installs and push.
+      ODEON_DEVICES_POW_BITS: ${ODEON_DEVICES_POW_BITS:-16}
+      ODEON_PUSH_TRANSPORT: ${ODEON_PUSH_TRANSPORT:-direct}
+      # App links: `false` stops matching App Store taps to first launches.
+      ODEON_APP_LINK_MATCHING: ${ODEON_APP_LINK_MATCHING:-true}
+      # Months a deleted organization's apps are sent to where it moved.
+      ODEON_MOVED_MONTHS: ${ODEON_MOVED_MONTHS:-24}
+      # Logos beside web links: a logo.dev publishable key; empty: no logos.
+      ODEON_LOGO_DEV_TOKEN: ${ODEON_LOGO_DEV_TOKEN:-}
+      # The install's Stripe App: payment accounts connect in one step; empty: with a key.
+      ODEON_STRIPE_APP_INSTALL_URL: ${ODEON_STRIPE_APP_INSTALL_URL:-}
+      ODEON_STRIPE_APP_SECRET_KEY: ${ODEON_STRIPE_APP_SECRET_KEY:-}
+      ODEON_STRIPE_APP_WEBHOOK_SECRET: ${ODEON_STRIPE_APP_WEBHOOK_SECRET:-}
+      ODEON_STRIPE_APP_TEST_INSTALL_URL: ${ODEON_STRIPE_APP_TEST_INSTALL_URL:-}
+      ODEON_STRIPE_APP_TEST_SECRET_KEY: ${ODEON_STRIPE_APP_TEST_SECRET_KEY:-}
+      ODEON_STRIPE_APP_TEST_WEBHOOK_SECRET: ${ODEON_STRIPE_APP_TEST_WEBHOOK_SECRET:-}
+      # Website routing and the proxies in front.
+      ODEON_SITE_BASE_DOMAIN: ${ODEON_SITE_BASE_DOMAIN:-}
+      ODEON_SITE_IPV4: ${ODEON_SITE_IPV4:-}
+      ODEON_SITE_IPV6: ${ODEON_SITE_IPV6:-}
+      ODEON_SITE_URL: ${ODEON_SITE_URL:-}
+      ODEON_TRUSTED_PROXIES: ${ODEON_TRUSTED_PROXIES:-}
+      # The version the MCP server reports; the image's own when unset.
+      ODEON_RELEASE: ${ODEON_RELEASE:-}
+      # The source the native apps' Settings › About links to (LICENSE-APP-STORE).
+      ODEON_SOURCE_URL: ${ODEON_SOURCE_URL:-}
+      # The commercial license, if any (TRADEMARK.md).
+      ODEON_LICENSE: ${ODEON_LICENSE:-}
+    # The kernel caps the server's listen backlog at somaxconn (4096 on recent Linux, 128 on older
+    # kernels). After a live event thousands of apps connect in the same second; a full queue
+    # drops their connections and they retry seconds later. Per container, not the host.
+    # tcp_max_syn_backlog is left alone: the kernel answers a full SYN queue with SYN cookies and
+    # drops nothing there.
+    sysctls:
+      net.core.somaxconn: 65535
+    volumes:
+      - files:/data/files
+      - ${ODEON_PG_SSLROOTCERT:-/dev/null}:/etc/odeon/pg-ca.pem:ro
+    ports:
+      - "127.0.0.1:${ODEON_HTTP_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # The public website of every event, found by the Host header. Reads the server's
+  # public API; no database access. ODEON_SITE_EVENT (a slug) is served on hosts that resolve to
+  # no event.
+  site:
+    image: ${ODEON_SITE_IMAGE:-openodeon/site:dev}
+    build:
+      context: ../..
+      dockerfile: apps/site/Dockerfile
+    environment:
+      ODEON_API_URL: http://server:3000
+      ODEON_SITE_EVENT: ${ODEON_SITE_EVENT:-}
+      ODEON_SITE_PORT: 3001
+      ODEON_SITE_DATA_MAX_BYTES: ${ODEON_SITE_DATA_MAX_BYTES:-}
+      ODEON_SITE_PAGE_CACHE_MAX_BYTES: ${ODEON_SITE_PAGE_CACHE_MAX_BYTES:-}
+      ODEON_TRUSTED_PROXIES: ${ODEON_TRUSTED_PROXIES:-}
+      # The admin frames draft previews and asks /_/host from the browser.
+      ODEON_SITE_ADMIN_ORIGINS: ${ODEON_SITE_ADMIN_ORIGINS:-${ODEON_BASE_URL:-http://localhost:3000}}
+    ports:
+      - "127.0.0.1:${ODEON_SITE_HTTP_PORT:-3001}:3001"
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Only with the `caddy` profile (on in .env.example). Stock Caddy, pinned by digest (v2.11.9,
+  # alpine, multi-platform index); ODEON_CADDY_IMAGE is what `odeon upgrade` writes when a release
+  # pins another. Certificates live in caddy_data, which `odeon backup` leaves out: a backup that
+  # holds private keys is a liability, and a lost volume costs one issuance per name.
+  caddy:
+    profiles: [caddy]
+    image: ${ODEON_CADDY_IMAGE:-caddy@sha256:0bbb055bda6793c999bde78b1b5ce3e89f829fb031af2cf50056ea1246559fee}
+    environment:
+      ODEON_ACME_EMAIL: ${ODEON_ACME_EMAIL:-}
+      ODEON_API_HOST: ${ODEON_API_HOST:-localhost}
+      ODEON_TLS_ISSUER: ${ODEON_TLS_ISSUER:-acme}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "${ODEON_CADDY_HTTP_PORT:-80}:80"
+      - "${ODEON_CADDY_HTTPS_PORT:-443}:443"
+      - "${ODEON_CADDY_HTTPS_PORT:-443}:443/udp"
+    # The admin API answers once the configuration is loaded.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      server:
+        condition: service_healthy
+      site:
+        condition: service_started
+    restart: unless-stopped
+
+  # Only with --profile s3. MinIO no longer publishes images on Docker Hub; this is Chainguard's
+  # build, pinned by digest.
+  minio:
+    profiles: [s3]
+    image: cgr.dev/chainguard/minio@sha256:616286de6ef3a1892876b126e745e152d8e03add6357203f8a1f854bdd1dce76
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${ODEON_S3_ACCESS_KEY_ID:-}
+      MINIO_ROOT_PASSWORD: ${ODEON_S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - minio:/data
+    ports:
+      - "127.0.0.1:${ODEON_MINIO_HOST_PORT:-9000}:9000"
+    restart: unless-stopped
+
+  # Never started by `up`: `odeon` runs psql, pg_dump and pg_restore in a throwaway container of it
+  # when the database is external (ODEON_PG_HOST), so the client tools match the server's major
+  # (ODEON_PG_CLIENT_MAJOR, which odeon sets to the major it finds). The connection settings come
+  # from odeon's own environment (PGHOST, PGPASSWORD...), never from the command line. A service
+  # of its own because the server image carries no client tools. The alpine image, because it
+  # carries the public certificate authorities that ODEON_PG_SSLMODE=verify-full checks against.
+  pgclient:
+    profiles: [pgclient]
+    image: postgres:${ODEON_PG_CLIENT_MAJOR:-17}-alpine
+    volumes:
+      - ${ODEON_PG_SSLROOTCERT:-/dev/null}:/etc/odeon/pg-ca.pem:ro
+    restart: "no"
+
+volumes:
+  pgdata:
+  files:
+  minio:
+  caddy_data:
+  caddy_config:

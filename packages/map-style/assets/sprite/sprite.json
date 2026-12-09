@@ -1,0 +1,186 @@
+{
+  "pin": {
+    "x": 0,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "venue": {
+    "x": 40,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "stage": {
+    "x": 80,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "room": {
+    "x": 120,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "pitch": {
+    "x": 160,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "booth": {
+    "x": 200,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "info": {
+    "x": 0,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "entrance": {
+    "x": 40,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "exit": {
+    "x": 80,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "tickets": {
+    "x": 120,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "bar": {
+    "x": 160,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "food": {
+    "x": 200,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "water": {
+    "x": 0,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "toilets": {
+    "x": 40,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "firstAid": {
+    "x": 80,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "accessibility": {
+    "x": 120,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "lockers": {
+    "x": 160,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "charging": {
+    "x": 200,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "atm": {
+    "x": 0,
+    "y": 120,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "merch": {
+    "x": 40,
+    "y": 120,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "parking": {
+    "x": 80,
+    "y": 120,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "camping": {
+    "x": 120,
+    "y": 120,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  },
+  "transport": {
+    "x": 160,
+    "y": 120,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1,
+    "sdf": true
+  }
+}

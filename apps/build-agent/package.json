@@ -1,0 +1,24 @@
+{
+  "name": "@openodeon/build-agent",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Builds an install's native apps on a Mac: pulls jobs from the server, writes the tenant, runs fastlane.",
+  "license": "AGPL-3.0-only",
+  "bin": {
+    "odeon-build-agent": "./src/main.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "agent": "node src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@openodeon/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "proto": 1,
+  "collection": "media",
+  "cursor": "19860000000000000012467",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "3ed1a000-0000-4000-8000-000000000001",
+      "fileId": "f11e0000-0000-4000-8000-000000000001",
+      "contentType": "image/jpeg",
+      "size": 182340,
+      "width": 1200,
+      "height": 800,
+      "alt": "Le groupe sur scène sous des lumières bleues",
+      "credit": "Photo: A. Photographer",
+      "schemaVersion": 1,
+      "url": "http://localhost:3000/v1/media-files/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/tg32gp9L0_N-rYhy1OfcqBuwkg",
+      "updatedAt": "2026-11-27T14:11:25.514362Z"
+    },
+    {
+      "id": "3ed1a000-0000-4000-8000-000000000002",
+      "fileId": "f11e0000-0000-4000-8000-000000000002",
+      "contentType": "application/pdf",
+      "size": 412000,
+      "schemaVersion": 1,
+      "url": "http://localhost:3000/v1/media-files/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000002/tg324d-X_QkEqqxmCFacsScjnP",
+      "updatedAt": "2026-11-27T14:11:25.517556Z"
+    },
+    {
+      "id": "3ed1a000-0000-4000-8000-000000000003",
+      "fileId": "f11e0000-0000-4000-8000-000000000003",
+      "contentType": "image/svg+xml",
+      "size": 4120,
+      "width": 240,
+      "height": 80,
+      "alt": "Brasserie du Coin logo",
+      "schemaVersion": 1,
+      "url": "http://localhost:3000/v1/media-files/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/tg32b31FMs9E8gXq3Slm8R9KPU",
+      "updatedAt": "2026-11-27T14:11:25.518563Z"
+    }
+  ],
+  "tombstones": []
+}

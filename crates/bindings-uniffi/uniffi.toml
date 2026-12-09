@@ -1,0 +1,9 @@
+[bindings.swift]
+module_name = "OpenodeonCore"
+ffi_module_name = "OpenodeonCoreFFI"
+ffi_module_filename = "OpenodeonCoreFFI"
+
+[bindings.kotlin]
+package_name = "com.openodeon.core"
+cdylib_name = "openodeon_ffi"
+android = true

@@ -1,0 +1,24 @@
+{
+  "proto": 1,
+  "collection": "seasons",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "<season-1>",
+      "name": "Saison 2026/27",
+      "startsOn": "2026-09-01",
+      "endsOn": "2027-06-30",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "<season-2>",
+      "deletedAt": "<time>"
+    }
+  ]
+}

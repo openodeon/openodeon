@@ -1,0 +1,32 @@
+<div data-block-id="fx-cards-grid" class="oa-cards">
+<h2 class="oa-heading">On site</h2>
+<div class="oa-cards-grid">
+<div class="oa-card oa-cards-card">
+<span class="oa-media oa-cards-picture">
+<span class="oa-art" style="--art-x:56px;--art-y:62px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1xkrakk" x1="0.22" y1="0" x2="0.78" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.703">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.777">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1xkrakk)">
+</rect>
+</svg>
+</span>
+</span>
+<span class="oa-cards-texts">
+<span class="oa-cards-heading">Camping</span>
+<span class="oa-cards-body">Open from Thursday.</span>
+</span>
+</div>
+<div class="oa-card oa-cards-card">
+<span class="oa-cards-texts">
+<span class="oa-cards-heading">Food trucks</span>
+</span>
+</div>
+</div>
+</div>

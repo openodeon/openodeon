@@ -1,0 +1,21 @@
+{
+  "proto": 1,
+  "collection": "articles",
+  "cursor": "7700000000000000000087",
+  "upserts": [
+    {
+      "id": "a471c1e0-0000-4000-8000-000000000001",
+      "editionId": "ed000000-0000-4000-8000-000000002027",
+      "slug": "lineup-announced",
+      "title": "The 2027 lineup is out",
+      "body": "Three days, four stages.",
+      "coverId": "3ed1a000-0000-4000-8000-000000000001",
+      "pinned": true,
+      "status": "published",
+      "publishedAt": "2027-03-01T09:00:00Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:52Z"
+    }
+  ],
+  "tombstones": []
+}

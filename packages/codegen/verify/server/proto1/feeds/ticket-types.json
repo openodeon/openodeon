@@ -1,0 +1,40 @@
+{
+  "proto": 1,
+  "collection": "ticket-types",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "7c700000-0000-4000-8000-000000000001",
+      "name": "Pass festival",
+      "description": "Tous les jours, toutes les scènes.",
+      "kind": "admission",
+      "scope": "edition",
+      "price": 18900,
+      "taxRate": 10,
+      "saleUntil": "2027-07-12T04:00:00Z",
+      "maxPerOrder": 6,
+      "personalized": true,
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    },
+    {
+      "id": "7c700000-0000-4000-8000-000000000002",
+      "name": "Adulte",
+      "kind": "admission",
+      "scope": "session",
+      "price": 1200,
+      "taxRate": 10,
+      "saleFrom": "2027-05-01T08:00:00Z",
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

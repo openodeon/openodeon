@@ -1,0 +1,1233 @@
+{
+  "description": "Flatten vectors. paths: flattenPaths(value, paths, chain) with chain = localeChain(requested, defaultLocale). A path is dot-separated, one object key per part and * for every element of a list; the { locale: value } map at its end is replaced by the first non-empty value (a string, or a whole list) along the chain, and removed when there is none. blocks: flattenBlocks(layout, paths, chain), where paths maps a block type to the paths of its props; it visits the blocks of pages and screens and their children. Object key order does not matter.",
+  "paths": [
+    {
+      "name": "top-level keys",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": {
+          "en": "Fest",
+          "fr": "Feste"
+        },
+        "seoTitle": {
+          "en": "Fest 2027"
+        },
+        "homePageId": "p1"
+      },
+      "paths": ["title", "seoTitle", "seoDescription"],
+      "expected": {
+        "title": "Feste",
+        "seoTitle": "Fest 2027",
+        "homePageId": "p1"
+      }
+    },
+    {
+      "name": "the chain is tried in order",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": {
+          "en": "c",
+          "fr": "b",
+          "fr-CA": "a"
+        }
+      },
+      "paths": ["title"],
+      "expected": {
+        "title": "a"
+      }
+    },
+    {
+      "name": "an empty value is skipped",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": {
+          "fr-CA": "",
+          "fr": "b",
+          "en": "c"
+        }
+      },
+      "paths": ["title"],
+      "expected": {
+        "title": "b"
+      }
+    },
+    {
+      "name": "a value no locale of the chain holds is removed",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": {
+          "de": "Fest"
+        },
+        "text": {},
+        "note": {
+          "fr": ""
+        },
+        "kept": 1
+      },
+      "paths": ["title", "text", "note"],
+      "expected": {
+        "kept": 1
+      }
+    },
+    {
+      "name": "a key of a nested object",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "footer": {
+          "text": {
+            "en": "Bye",
+            "fr": "Salut"
+          },
+          "links": []
+        },
+        "headerButton": {
+          "kind": "url",
+          "url": "https://example.org",
+          "label": {
+            "en": "Tickets"
+          }
+        }
+      },
+      "paths": ["footer.text", "headerButton.label"],
+      "expected": {
+        "footer": {
+          "text": "Salut",
+          "links": []
+        },
+        "headerButton": {
+          "kind": "url",
+          "url": "https://example.org",
+          "label": "Tickets"
+        }
+      }
+    },
+    {
+      "name": "a key of every list item",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "items": [
+          {
+            "id": "a",
+            "caption": {
+              "en": "One",
+              "fr": "Un"
+            }
+          },
+          {
+            "id": "b",
+            "caption": {
+              "de": "Zwei"
+            }
+          },
+          {
+            "id": "c"
+          },
+          {
+            "id": "d",
+            "caption": {
+              "en": "Four"
+            }
+          }
+        ]
+      },
+      "paths": ["items.*.caption"],
+      "expected": {
+        "items": [
+          {
+            "id": "a",
+            "caption": "Un"
+          },
+          {
+            "id": "b"
+          },
+          {
+            "id": "c"
+          },
+          {
+            "id": "d",
+            "caption": "Four"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lists inside lists",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "navigation": [
+          {
+            "id": "n1",
+            "label": {
+              "en": "Program",
+              "fr": "Programme"
+            },
+            "children": [
+              {
+                "id": "n1a",
+                "link": {
+                  "kind": "page",
+                  "pageId": "p2",
+                  "label": {
+                    "fr": "Horaire"
+                  }
+                }
+              },
+              {
+                "id": "n1b",
+                "link": {
+                  "kind": "page",
+                  "pageId": "p3"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n2",
+            "link": {
+              "kind": "url",
+              "url": "https://example.org",
+              "label": {
+                "en": "Shop"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      "paths": [
+        "navigation.*.label",
+        "navigation.*.link.label",
+        "navigation.*.children.*.link.label"
+      ],
+      "expected": {
+        "navigation": [
+          {
+            "id": "n1",
+            "label": "Programme",
+            "children": [
+              {
+                "id": "n1a",
+                "link": {
+                  "kind": "page",
+                  "pageId": "p2",
+                  "label": "Horaire"
+                }
+              },
+              {
+                "id": "n1b",
+                "link": {
+                  "kind": "page",
+                  "pageId": "p3"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n2",
+            "link": {
+              "kind": "url",
+              "url": "https://example.org",
+              "label": "Shop"
+            },
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "a path ending with * flattens the elements and removes the ones without a value",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "lines": [
+          {
+            "en": "One",
+            "fr": "Un"
+          },
+          {
+            "de": "Zwei"
+          },
+          "plain",
+          {
+            "en": "Three"
+          }
+        ]
+      },
+      "paths": ["lines.*"],
+      "expected": {
+        "lines": ["Un", "plain", "Three"]
+      }
+    },
+    {
+      "name": "values already flat, and paths that lead nowhere, change nothing",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": "Fest",
+        "count": 3,
+        "items": {
+          "caption": {
+            "en": "not a list"
+          }
+        },
+        "list": [1, "a", null],
+        "link": null
+      },
+      "paths": [
+        "title",
+        "count",
+        "items.*.caption",
+        "list.*.caption",
+        "link.label",
+        "missing.deep.path",
+        ""
+      ],
+      "expected": {
+        "title": "Fest",
+        "count": 3,
+        "items": {
+          "caption": {
+            "en": "not a list"
+          }
+        },
+        "list": [1, "a", null],
+        "link": null
+      }
+    },
+    {
+      "name": "a path not listed is left as a map",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "title": {
+          "en": "Fest"
+        },
+        "other": {
+          "en": "kept"
+        }
+      },
+      "paths": ["title"],
+      "expected": {
+        "title": "Fest",
+        "other": {
+          "en": "kept"
+        }
+      }
+    },
+    {
+      "name": "* does not match an object key, and a key does not match a list",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": {
+        "a": {
+          "*": {
+            "en": "x"
+          },
+          "b": {
+            "en": "y"
+          }
+        },
+        "c": [
+          {
+            "en": "z"
+          }
+        ]
+      },
+      "paths": ["a.*.en", "c.en"],
+      "expected": {
+        "a": {
+          "*": {
+            "en": "x"
+          },
+          "b": {
+            "en": "y"
+          }
+        },
+        "c": [
+          {
+            "en": "z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a value that is not an object is returned as it is",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": [1, "two"],
+      "paths": ["title"],
+      "expected": [1, "two"]
+    },
+    {
+      "name": "the top-level value may be a list",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "value": [
+        {
+          "label": {
+            "en": "A"
+          }
+        },
+        {
+          "label": {
+            "de": "B"
+          }
+        }
+      ],
+      "paths": ["*.label"],
+      "expected": [
+        {
+          "label": "A"
+        },
+        {}
+      ]
+    },
+    {
+      "name": "the default locale ends the chain",
+      "requested": "pt-BR",
+      "defaultLocale": "pt",
+      "value": {
+        "title": {
+          "en": "Fest",
+          "pt": "Festa"
+        }
+      },
+      "paths": ["title"],
+      "expected": {
+        "title": "Festa"
+      }
+    },
+    {
+      "name": "a list is picked whole, an empty one is skipped",
+      "requested": "fr",
+      "defaultLocale": "en",
+      "value": {
+        "links": { "fr": [], "en": [{ "kind": "website", "url": "https://example.org" }] },
+        "details": { "fr": [{ "label": "Origine", "value": "Lyon" }], "en": [] },
+        "notes": { "fr": [], "de": [{ "label": "Ort", "value": "Lyon" }] }
+      },
+      "paths": ["links", "details", "notes"],
+      "expected": {
+        "links": [{ "kind": "website", "url": "https://example.org" }],
+        "details": [{ "label": "Origine", "value": "Lyon" }]
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "name": "blocks of pages",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "title": {
+              "en": "Home"
+            },
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": {
+                    "en": "Welcome",
+                    "fr": "Bienvenue"
+                  },
+                  "eyebrow": {
+                    "de": "Sommer"
+                  },
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": {
+                      "en": "Program",
+                      "fr-CA": "Programmation"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b2",
+                "type": "image@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "i1",
+                      "imageId": "m2",
+                      "caption": {
+                        "en": "Stage",
+                        "fr": "Scène"
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "imageId": "m3",
+                      "caption": {
+                        "de": "Zelt"
+                      }
+                    },
+                    {
+                      "id": "i3",
+                      "imageId": "m4"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "blocks": []
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "title": {
+              "en": "Home"
+            },
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": "Bienvenue",
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": "Programmation"
+                  }
+                }
+              },
+              {
+                "id": "b2",
+                "type": "image@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "i1",
+                      "imageId": "m2",
+                      "caption": "Scène"
+                    },
+                    {
+                      "id": "i2",
+                      "imageId": "m3"
+                    },
+                    {
+                      "id": "i3",
+                      "imageId": "m4"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "blocks": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "blocks of screens, as a list or an object",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "screens": {
+          "home": {
+            "id": "home",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": {
+                    "en": "Welcome",
+                    "fr": "Bienvenue"
+                  },
+                  "eyebrow": {
+                    "de": "Sommer"
+                  },
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": {
+                      "en": "Program",
+                      "fr-CA": "Programmation"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b2",
+                "type": "image@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "i1",
+                      "imageId": "m2",
+                      "caption": {
+                        "en": "Stage",
+                        "fr": "Scène"
+                      }
+                    },
+                    {
+                      "id": "i2",
+                      "imageId": "m3",
+                      "caption": {
+                        "de": "Zelt"
+                      }
+                    },
+                    {
+                      "id": "i3",
+                      "imageId": "m4"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "screens": {
+          "home": {
+            "id": "home",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": "Bienvenue",
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": "Programmation"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b2",
+                "type": "image@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "i1",
+                      "imageId": "m2",
+                      "caption": "Scène"
+                    },
+                    {
+                      "id": "i2",
+                      "imageId": "m3"
+                    },
+                    {
+                      "id": "i3",
+                      "imageId": "m4"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "children are flattened, whatever the parent's type",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "s1",
+                "type": "section@1",
+                "props": {
+                  "background": "accent"
+                },
+                "children": [
+                  {
+                    "id": "b1",
+                    "type": "hero@1",
+                    "variant": "poster",
+                    "moments": ["before"],
+                    "props": {
+                      "heading": {
+                        "en": "Welcome",
+                        "fr": "Bienvenue"
+                      },
+                      "eyebrow": {
+                        "de": "Sommer"
+                      },
+                      "imageId": "m1",
+                      "link": {
+                        "kind": "page",
+                        "pageId": "p2",
+                        "label": {
+                          "en": "Program",
+                          "fr-CA": "Programmation"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "s2",
+                    "type": "futureThing@1",
+                    "children": [
+                      {
+                        "id": "b2",
+                        "type": "image@1",
+                        "props": {
+                          "items": [
+                            {
+                              "id": "i1",
+                              "imageId": "m2",
+                              "caption": {
+                                "en": "Stage",
+                                "fr": "Scène"
+                              }
+                            },
+                            {
+                              "id": "i2",
+                              "imageId": "m3",
+                              "caption": {
+                                "de": "Zelt"
+                              }
+                            },
+                            {
+                              "id": "i3",
+                              "imageId": "m4"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "s1",
+                "type": "section@1",
+                "props": {
+                  "background": "accent"
+                },
+                "children": [
+                  {
+                    "id": "b1",
+                    "type": "hero@1",
+                    "variant": "poster",
+                    "moments": ["before"],
+                    "props": {
+                      "heading": "Bienvenue",
+                      "imageId": "m1",
+                      "link": {
+                        "kind": "page",
+                        "pageId": "p2",
+                        "label": "Programmation"
+                      }
+                    }
+                  },
+                  {
+                    "id": "s2",
+                    "type": "futureThing@1",
+                    "children": [
+                      {
+                        "id": "b2",
+                        "type": "image@1",
+                        "props": {
+                          "items": [
+                            {
+                              "id": "i1",
+                              "imageId": "m2",
+                              "caption": "Scène"
+                            },
+                            {
+                              "id": "i2",
+                              "imageId": "m3"
+                            },
+                            {
+                              "id": "i3",
+                              "imageId": "m4"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "a block of a type without paths is left untouched",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "futureThing@1",
+                "props": {
+                  "heading": {
+                    "en": "Kept as a map"
+                  }
+                }
+              },
+              {
+                "id": "b2",
+                "type": "hero@2",
+                "props": {
+                  "heading": {
+                    "en": "Another major"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "futureThing@1",
+                "props": {
+                  "heading": {
+                    "en": "Kept as a map"
+                  }
+                }
+              },
+              {
+                "id": "b2",
+                "type": "hero@2",
+                "props": {
+                  "heading": {
+                    "en": "Another major"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "only props are flattened, and only at the block's own paths",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "richText@1",
+                "heading": {
+                  "en": "outside props"
+                },
+                "props": {
+                  "heading": {
+                    "en": "Title"
+                  },
+                  "body": {
+                    "en": "Text",
+                    "fr": "Texte"
+                  },
+                  "text": {
+                    "en": "a hero path"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "richText@1",
+                "heading": {
+                  "en": "outside props"
+                },
+                "props": {
+                  "heading": "Title",
+                  "body": "Texte",
+                  "text": {
+                    "en": "a hero path"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "values that are not blocks, and blocks without props, are left as they are",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              "text",
+              3,
+              null,
+              {
+                "id": "x"
+              },
+              {
+                "id": "b1",
+                "type": "hero@1"
+              },
+              {
+                "id": "b2",
+                "type": "hero@1",
+                "props": null
+              },
+              {
+                "id": "b3",
+                "type": "linkList@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "l1",
+                      "link": {
+                        "kind": "url",
+                        "url": "https://example.org",
+                        "label": {
+                          "en": "Site"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2"
+          },
+          "not a page"
+        ],
+        "screens": 4
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              "text",
+              3,
+              null,
+              {
+                "id": "x"
+              },
+              {
+                "id": "b1",
+                "type": "hero@1"
+              },
+              {
+                "id": "b2",
+                "type": "hero@1",
+                "props": null
+              },
+              {
+                "id": "b3",
+                "type": "linkList@1",
+                "props": {
+                  "items": [
+                    {
+                      "id": "l1",
+                      "link": {
+                        "kind": "url",
+                        "url": "https://example.org",
+                        "label": "Site"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2"
+          },
+          "not a page"
+        ],
+        "screens": 4
+      }
+    },
+    {
+      "name": "everything else in the layout is untouched",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "site": {
+          "title": {
+            "en": "Fest"
+          }
+        },
+        "navigation": {
+          "header": [
+            {
+              "id": "n1",
+              "label": {
+                "en": "Home"
+              }
+            }
+          ]
+        },
+        "strings": {},
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": {
+                    "en": "Welcome",
+                    "fr": "Bienvenue"
+                  },
+                  "eyebrow": {
+                    "de": "Sommer"
+                  },
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": {
+                      "en": "Program",
+                      "fr-CA": "Programmation"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {
+        "hero@1": ["heading", "eyebrow", "text", "link.label"],
+        "image@1": ["heading", "items.*.caption"],
+        "linkList@1": ["heading", "items.*.link.label"],
+        "richText@1": ["heading", "body"]
+      },
+      "expected": {
+        "site": {
+          "title": {
+            "en": "Fest"
+          }
+        },
+        "navigation": {
+          "header": [
+            {
+              "id": "n1",
+              "label": {
+                "en": "Home"
+              }
+            }
+          ]
+        },
+        "strings": {},
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": "Bienvenue",
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": "Programmation"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "an empty paths table changes nothing",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "layout": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": {
+                    "en": "Welcome",
+                    "fr": "Bienvenue"
+                  },
+                  "eyebrow": {
+                    "de": "Sommer"
+                  },
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": {
+                      "en": "Program",
+                      "fr-CA": "Programmation"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "paths": {},
+      "expected": {
+        "pages": [
+          {
+            "id": "p1",
+            "blocks": [
+              {
+                "id": "b1",
+                "type": "hero@1",
+                "variant": "poster",
+                "moments": ["before"],
+                "props": {
+                  "heading": {
+                    "en": "Welcome",
+                    "fr": "Bienvenue"
+                  },
+                  "eyebrow": {
+                    "de": "Sommer"
+                  },
+                  "imageId": "m1",
+                  "link": {
+                    "kind": "page",
+                    "pageId": "p2",
+                    "label": {
+                      "en": "Program",
+                      "fr-CA": "Programmation"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

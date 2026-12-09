@@ -1,0 +1,136 @@
+{
+  "description": "A custom collection with every role and every kind of field, as the feeds `collections` and `collection:exhibitors` serve it in English, and a collection@1 block of each variant. Refs point at the schema fixtures (fixtures/en.json): a participant, a media item, and a participant that is not there. CollectionTest and CollectionGoldenTest read it.",
+  "feeds": {
+    "collections": [
+      {
+        "id": "c0110000-0000-4000-8000-0000000000e1",
+        "key": "exhibitors",
+        "name": "Exhibitors",
+        "jsonSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "x-odeon-order": [
+            "company",
+            "tagline",
+            "booth",
+            "hall",
+            "opens",
+            "founded",
+            "rating",
+            "contact",
+            "category",
+            "brochure",
+            "organic",
+            "stepFree"
+          ],
+          "properties": {
+            "company": { "type": "string", "title": "Company", "x-odeon-role": "title" },
+            "tagline": { "type": "string", "title": "Tagline", "x-odeon-role": "subtitle" },
+            "logo": { "type": "string", "x-odeon-ref": "media", "x-odeon-role": "image" },
+            "about": { "type": "string", "x-odeon-role": "text" },
+            "website": { "type": "string", "format": "uri", "x-odeon-role": "link" },
+            "booth": { "type": "string", "title": "Booth" },
+            "hall": { "type": "integer", "title": "Hall" },
+            "opens": { "type": "string", "format": "date-time", "title": "Opens" },
+            "founded": { "type": "string", "format": "date", "title": "Founded" },
+            "rating": { "type": "number", "title": "Rating" },
+            "contact": { "type": "string", "x-odeon-ref": "participant", "title": "Contact" },
+            "category": {
+              "type": "string",
+              "enum": ["food", "crafts", "music"],
+              "title": "Category"
+            },
+            "brochure": { "type": "string", "format": "uri", "title": "Brochure" },
+            "organic": { "type": "boolean", "title": "Organic" },
+            "stepFree": { "type": "boolean", "title": "Step-free" }
+          }
+        },
+        "schemaVersion": 1,
+        "updatedAt": "2027-07-01T00:00:00Z"
+      }
+    ],
+    "collection:exhibitors": [
+      {
+        "id": "e0000000-0000-4000-8000-000000000001",
+        "collectionId": "c0110000-0000-4000-8000-0000000000e1",
+        "data": {
+          "company": "Atelier Lumière",
+          "tagline": "Hand-made lamps",
+          "logo": "3ed1a000-0000-4000-8000-000000000001",
+          "about": "Lamps from recycled glass, made in Lyon.\n\nWorkshops every afternoon.",
+          "website": "https://www.atelier-lumiere.example/stand",
+          "booth": "B12",
+          "hall": 2,
+          "opens": "2027-07-10T08:30:00Z",
+          "founded": "2014-03-01",
+          "rating": 4.5,
+          "contact": "9a470000-0000-4000-8000-000000000004",
+          "category": "crafts",
+          "organic": false,
+          "stepFree": true
+        },
+        "position": 1,
+        "status": "published",
+        "schemaVersion": 1,
+        "updatedAt": "2027-07-01T00:00:00Z"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000002",
+        "collectionId": "c0110000-0000-4000-8000-0000000000e1",
+        "data": {
+          "company": "Café Nomade",
+          "about": "Coffee roasted on site.",
+          "contact": "9a470000-0000-4000-8000-0000000000ff",
+          "category": "food",
+          "organic": true,
+          "stepFree": true
+        },
+        "position": 2,
+        "status": "published",
+        "schemaVersion": 1,
+        "updatedAt": "2027-07-01T00:00:00Z"
+      },
+      {
+        "id": "e0000000-0000-4000-8000-000000000003",
+        "collectionId": "c0110000-0000-4000-8000-0000000000e1",
+        "data": {
+          "company": "Les Cordes Sensibles",
+          "tagline": "Luthiers",
+          "logo": "3ed1a000-0000-4000-8000-000000000003",
+          "booth": "C3",
+          "brochure": "https://cordes.example/brochure.pdf",
+          "category": "music"
+        },
+        "position": 3,
+        "status": "published",
+        "schemaVersion": 1,
+        "updatedAt": "2027-07-01T00:00:00Z"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "name": "grid",
+      "block": {
+        "id": "exhibitors-grid",
+        "type": "collection@1",
+        "props": {
+          "heading": "Exhibitors",
+          "query": { "source": "custom", "collection": "exhibitors", "sort": "position" }
+        }
+      }
+    },
+    {
+      "name": "list",
+      "block": {
+        "id": "exhibitors-list",
+        "type": "collection@1",
+        "variant": "list",
+        "props": {
+          "heading": "Exhibitors",
+          "query": { "source": "custom", "collection": "exhibitors", "sort": "position" }
+        }
+      }
+    }
+  ]
+}

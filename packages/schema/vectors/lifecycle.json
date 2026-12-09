@@ -1,0 +1,569 @@
+{
+  "description": "Moment vectors: moment(event, now) must equal expected ({ moment, windowStart?, windowEnd?, nextTransition? }, instants in RFC 3339 UTC). event is { perpetual, timeZone, dayStartsAt?, startsOn?, endsOn? }; now is an RFC 3339 instant. A venue (perpetual true) is always open, with no window and the three instants absent, whatever its dates. For a dated event (perpetual false) the window runs from the first instant of startsOn to dayStartsAt on the day after endsOn, in the event's time zone, with the festival day rule of days.json inside a clock change. Without a window the moment is before and the three instants are absent. nextTransition is absent once the moment is after. With expectedError the call fails with an invalid context error.",
+  "cases": [
+    {
+      "name": "long before",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-01-01T00:00:00Z",
+      "expected": {
+        "moment": "before",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-08T22:00:00Z"
+      }
+    },
+    {
+      "name": "the second before the window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-08T21:59:59Z",
+      "expected": {
+        "moment": "before",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-08T22:00:00Z"
+      }
+    },
+    {
+      "name": "the window starts at local midnight of the first day, not at dayStartsAt",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-08T22:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "during, with now given in another offset",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T20:00:00+02:00",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "after midnight of the last night is still during",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-12T03:59:59Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "the window ends at dayStartsAt the morning after the last day",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-12T04:00:00Z",
+      "expected": {
+        "moment": "after",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "long after",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "expected": {
+        "moment": "after",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "without dayStartsAt the window ends at midnight after the last day",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-11T21:59:59Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-11T22:00:00Z",
+        "nextTransition": "2027-07-11T22:00:00Z"
+      }
+    },
+    {
+      "name": "null dayStartsAt means 00:00",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11",
+        "dayStartsAt": null
+      },
+      "now": "2027-07-11T22:00:00Z",
+      "expected": {
+        "moment": "after",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-11T22:00:00Z"
+      }
+    },
+    {
+      "name": "a one-day event",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-09"
+      },
+      "now": "2027-07-09T12:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-10T04:00:00Z",
+        "nextTransition": "2027-07-10T04:00:00Z"
+      }
+    },
+    {
+      "name": "other keys of the snapshot event are ignored",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11",
+        "id": "e1",
+        "defaultLocale": "fr",
+        "editionId": "ed1"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-12T04:00:00Z",
+        "nextTransition": "2027-07-12T04:00:00Z"
+      }
+    },
+    {
+      "name": "west of UTC",
+      "event": {
+        "perpetual": false,
+        "timeZone": "America/Los_Angeles",
+        "dayStartsAt": "04:00",
+        "startsOn": "2027-08-06",
+        "endsOn": "2027-08-08"
+      },
+      "now": "2027-08-06T06:59:59Z",
+      "expected": {
+        "moment": "before",
+        "windowStart": "2027-08-06T07:00:00Z",
+        "windowEnd": "2027-08-09T11:00:00Z",
+        "nextTransition": "2027-08-06T07:00:00Z"
+      }
+    },
+    {
+      "name": "east of UTC, no DST",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Asia/Tokyo",
+        "dayStartsAt": "05:00",
+        "startsOn": "2027-08-06",
+        "endsOn": "2027-08-08"
+      },
+      "now": "2027-08-05T15:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-08-05T15:00:00Z",
+        "windowEnd": "2027-08-08T20:00:00Z",
+        "nextTransition": "2027-08-08T20:00:00Z"
+      }
+    },
+    {
+      "name": "a window across the spring clock change keeps local times",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-03-27",
+        "endsOn": "2027-03-28"
+      },
+      "now": "2027-03-28T12:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-03-26T23:00:00Z",
+        "windowEnd": "2027-03-29T04:00:00Z",
+        "nextTransition": "2027-03-29T04:00:00Z"
+      }
+    },
+    {
+      "name": "an end inside the skipped spring hour falls when the clocks jump",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "02:30",
+        "startsOn": "2027-03-26",
+        "endsOn": "2027-03-27"
+      },
+      "now": "2027-03-28T00:59:59Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-03-25T23:00:00Z",
+        "windowEnd": "2027-03-28T01:00:00Z",
+        "nextTransition": "2027-03-28T01:00:00Z"
+      }
+    },
+    {
+      "name": "the jump itself is after",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "02:30",
+        "startsOn": "2027-03-26",
+        "endsOn": "2027-03-27"
+      },
+      "now": "2027-03-28T01:00:00Z",
+      "expected": {
+        "moment": "after",
+        "windowStart": "2027-03-25T23:00:00Z",
+        "windowEnd": "2027-03-28T01:00:00Z"
+      }
+    },
+    {
+      "name": "an end at the start of the skipped hour falls at the jump too",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "02:00",
+        "startsOn": "2027-03-26",
+        "endsOn": "2027-03-27"
+      },
+      "now": "2027-03-28T00:30:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-03-25T23:00:00Z",
+        "windowEnd": "2027-03-28T01:00:00Z",
+        "nextTransition": "2027-03-28T01:00:00Z"
+      }
+    },
+    {
+      "name": "an end inside the repeated autumn hour falls on its first pass",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "02:30",
+        "startsOn": "2027-10-29",
+        "endsOn": "2027-10-30"
+      },
+      "now": "2027-10-31T00:29:59Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-10-28T22:00:00Z",
+        "windowEnd": "2027-10-31T00:30:00Z",
+        "nextTransition": "2027-10-31T00:30:00Z"
+      }
+    },
+    {
+      "name": "the second pass of the boundary is after",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "02:30",
+        "startsOn": "2027-10-29",
+        "endsOn": "2027-10-30"
+      },
+      "now": "2027-10-31T01:30:00Z",
+      "expected": {
+        "moment": "after",
+        "windowStart": "2027-10-28T22:00:00Z",
+        "windowEnd": "2027-10-31T00:30:00Z"
+      }
+    },
+    {
+      "name": "a first day whose midnight is skipped starts when the clocks jump",
+      "event": {
+        "perpetual": false,
+        "timeZone": "America/Havana",
+        "startsOn": "2025-03-09",
+        "endsOn": "2025-03-10"
+      },
+      "now": "2025-03-09T04:59:59Z",
+      "expected": {
+        "moment": "before",
+        "windowStart": "2025-03-09T05:00:00Z",
+        "windowEnd": "2025-03-11T04:00:00Z",
+        "nextTransition": "2025-03-09T05:00:00Z"
+      }
+    },
+    {
+      "name": "a first day whose midnight comes twice starts on the first pass",
+      "event": {
+        "perpetual": false,
+        "timeZone": "America/Havana",
+        "startsOn": "2027-11-07",
+        "endsOn": "2027-11-08"
+      },
+      "now": "2027-11-07T04:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-11-07T04:00:00Z",
+        "windowEnd": "2027-11-09T05:00:00Z",
+        "nextTransition": "2027-11-09T05:00:00Z"
+      }
+    },
+    {
+      "name": "a first day the calendar skipped starts at the jump over it",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Pacific/Apia",
+        "startsOn": "2011-12-30",
+        "endsOn": "2011-12-31"
+      },
+      "now": "2011-12-30T09:59:59Z",
+      "expected": {
+        "moment": "before",
+        "windowStart": "2011-12-30T10:00:00Z",
+        "windowEnd": "2011-12-31T10:00:00Z",
+        "nextTransition": "2011-12-30T10:00:00Z"
+      }
+    },
+    {
+      "name": "no dates: before, with no window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "only a start date: before, with no window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "only an end date: before, with no window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "an end before the start: before, with no window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-11",
+        "endsOn": "2027-07-09"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "an impossible date counts as absent",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-02-30",
+        "endsOn": "2027-03-02"
+      },
+      "now": "2027-03-01T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "a date in another shape counts as absent",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09T00:00:00Z",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "null dates count as absent",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": null,
+        "endsOn": null
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expected": {
+        "moment": "before"
+      }
+    },
+    {
+      "name": "unknown time zone",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Mars/Olympus",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expectedError": true
+    },
+    {
+      "name": "missing time zone",
+      "event": {
+        "perpetual": false,
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expectedError": true
+    },
+    {
+      "name": "invalid dayStartsAt",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "6am",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T00:00:00Z",
+      "expectedError": true
+    },
+    {
+      "name": "now without an offset",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T00:00:00",
+      "expectedError": true
+    },
+    {
+      "name": "now that is not an instant",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "tomorrow",
+      "expectedError": true
+    },
+    {
+      "name": "a venue is open",
+      "event": {
+        "perpetual": true,
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00"
+      },
+      "now": "2027-07-10T12:00:00Z",
+      "expected": {
+        "moment": "open"
+      }
+    },
+    {
+      "name": "a venue is open whatever dates it is given",
+      "event": {
+        "perpetual": true,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T12:00:00Z",
+      "expected": {
+        "moment": "open"
+      }
+    },
+    {
+      "name": "a dated event follows its window",
+      "event": {
+        "perpetual": false,
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T12:00:00Z",
+      "expected": {
+        "moment": "during",
+        "windowStart": "2027-07-08T22:00:00Z",
+        "windowEnd": "2027-07-11T22:00:00Z",
+        "nextTransition": "2027-07-11T22:00:00Z"
+      }
+    },
+    {
+      "name": "no perpetual",
+      "event": {
+        "timeZone": "Europe/Paris",
+        "startsOn": "2027-07-09",
+        "endsOn": "2027-07-11"
+      },
+      "now": "2027-07-10T12:00:00Z",
+      "expectedError": true
+    }
+  ]
+}

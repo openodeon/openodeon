@@ -1,0 +1,33 @@
+{
+  "proto": 1,
+  "collection": "articles",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "a471c1e0-0000-4000-8000-000000000001",
+      "editionId": "ed000000-0000-4000-8000-000000002027",
+      "slug": "programmation-annoncee",
+      "title": "La programmation 2027 est là",
+      "body": "Trois jours, quatre scènes.",
+      "coverId": "3ed1a000-0000-4000-8000-000000000001",
+      "pinned": true,
+      "seoTitle": "Lineup 2027",
+      "seoDescription": "Everyone playing the Demo Festival in 2027.",
+      "seoImageId": "3ed1a000-0000-4000-8000-000000000001",
+      "tagIds": ["7a900000-0000-4000-8000-000000000002"],
+      "status": "published",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "a471c1e0-0000-4000-8000-000000000002",
+      "deletedAt": "2027-07-01T00:00:00Z"
+    }
+  ]
+}

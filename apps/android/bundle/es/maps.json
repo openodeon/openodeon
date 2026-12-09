@@ -1,0 +1,65 @@
+{
+  "proto": 1,
+  "collection": "maps",
+  "cursor": "11570000000000000003620",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "name": "Plano del recinto",
+      "bounds": {
+        "west": 1.0322,
+        "south": 41.0562,
+        "east": 1.0404,
+        "north": 41.0614
+      },
+      "center": {
+        "latitude": 41.0589,
+        "longitude": 1.0363
+      },
+      "zoom": 16.2,
+      "bearing": 0,
+      "pitch": 30,
+      "basemap": "streets",
+      "overlays": [
+        {
+          "id": "plan",
+          "imageId": "71684f38-9425-44c8-83c7-c810222ff1a3",
+          "corners": [
+            [
+              1.034,
+              41.0606
+            ],
+            [
+              1.0386,
+              41.0606
+            ],
+            [
+              1.0386,
+              41.057
+            ],
+            [
+              1.034,
+              41.057
+            ]
+          ],
+          "opacity": 0.85
+        }
+      ],
+      "tiles": {
+        "state": "building"
+      },
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "styles": {
+        "web": "3a1564f5bc3048cfb3ecb52c1d65381505f6243dfed9cc9a187d20e5e8ea74e1",
+        "app": "af7525b504735867c973fb75da728fa3b731ef2257ea0614d2ea38e0b36b5ddc"
+      },
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    }
+  ],
+  "tombstones": []
+}

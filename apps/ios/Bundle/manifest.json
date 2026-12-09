@@ -1,0 +1,27 @@
+{
+  "apiUrl": "http://localhost:3000",
+  "event": "e7e00000-0000-4000-8000-000000000001",
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "feeds": [
+    "activities",
+    "activity-types",
+    "articles",
+    "categories",
+    "faqs",
+    "media",
+    "participants",
+    "partners",
+    "places",
+    "promos",
+    "sessions",
+    "tags"
+  ],
+  "source": {
+    "release": "5cca396f348f",
+    "url": "https://github.com/openodeon/openodeon/tree/5cca396f348ff75679ef8da8a774d155e0c644b7"
+  }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "openodeon-bindings-uniffi"
+version = "0.0.0"
+description = "Swift and Kotlin binding (UniFFI) of the openodeon core, shipped as an XCFramework and an AAR."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "openodeon_ffi"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+openodeon-core.workspace = true
+openodeon-sync.workspace = true
+openodeon-store.workspace = true
+uniffi.workspace = true
+# Exact float parsing, so the map functions write numbers as JavaScript does (`map::js`).
+serde_json = { workspace = true, features = ["float_roundtrip"] }

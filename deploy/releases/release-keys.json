@@ -1,0 +1,13 @@
+{
+  "keyringVersion": 1,
+  "keys": [
+    {
+      "id": "dev-1",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkxjml3Pt+SimyqC6OS4sxPRQNdpu\nhRvTPIhip95j+9LNj52SaBfwkYT+rNrhzvgQapkCKKiMEnmfDdBAppMheA==\n-----END PUBLIC KEY-----\n",
+      "validFrom": "2026-01-01T00:00:00Z",
+      "validUntil": null,
+      "transparencyLog": false,
+      "development": true
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+# XcodeGen spec. The .xcodeproj is generated and gitignored: run `xcodegen` in apps/ios, or
+# scripts/test.sh, which also builds the Rust core's XCFramework when it is missing.
+#
+# Inputs outside this directory:
+# - crates/bindings-uniffi: the Rust core as the OpenodeonCore Swift package (UniFFI).
+# - packages/map-style/assets: the map's sprite and glyphs, copied into the app as the
+#   folder `assets`, which an `app` style's `odeon://map/` URLs name (MapAssets.swift).
+# Generated inputs inside it (never edited by hand, `pnpm codegen`):
+# - Generated/: Codable decoders from the schema.
+# - Resources/Localizable.xcstrings: interface strings from packages/i18n/catalogs/app.
+# - .tenant/ (scripts/apply-tenant.sh, run before and after generating): the tenant seam.
+#   The bundle id, the bundled content, the icon and the name come from it; with no
+#   ODEON_TENANT_DIR it is today's app. It also writes the privacy manifest (PrivacyInfo.xcprivacy)
+#   into .tenant/Resources and .go/Resources.
+# - .go/Info.plist: openodeon Go's, written from the OpenodeonGo target below.
+# - .scan/Info.plist: openodeon Scan's, written from the OpenodeonScan target below.
+# - .scan/Resources (apply-tenant.sh): the camera prompt in every locale.
+name: Openodeon
+options:
+  bundleIdPrefix: com.openodeon
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  preGenCommand: sh scripts/apply-tenant.sh
+  postGenCommand: sh scripts/apply-tenant.sh --plist
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # The XCFramework has arm64 slices only.
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+packages:
+  OpenodeonCore:
+    path: ../../crates/bindings-uniffi
+  # The map's renderer, the app's one third-party dependency.
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    exactVersion: 7.0.0
+  # Golden tests only.
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: 1.17.0
+
+targets:
+  Openodeon:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes: ["Scan/**"]
+      - path: Generated
+      - path: Resources
+      - path: .tenant/Resources
+      # Bundled content (scripts/bundle-content.sh, or the tenant's), copied as a folder.
+      - path: .tenant/Bundle
+        type: folder
+        buildPhase: resources
+      - path: ../../packages/map-style/assets
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: OpenodeonCore
+        product: OpenodeonCore
+      - package: MapLibre
+    configFiles:
+      Debug: .tenant/Tenant.xcconfig
+      Release: .tenant/Tenant.xcconfig
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: openodeon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr, es, de, it, nl, pt, en-XA]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Deep links (`openodeon://session/<id>`); a tenant's own scheme replaces it, and a tenant
+        # without one has none (apply-tenant.sh). A tenant with
+        # link hosts also opens `https://{host}{linkPath}/session/<id>`: apply-tenant.sh
+        # adds OdeonLinkHosts and OdeonLinkPath here and an associated domain per host.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.openodeon.app
+            CFBundleURLSchemes: [openodeon]
+        # A map's directions offer Google Maps when it is installed.
+        LSApplicationQueriesSchemes: [comgooglemaps]
+        # A development server on the local network; Release builds leave it out
+        # (scripts/release-ats.sh).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    # Release builds leave out the pseudo-locale en-XA, which App Store Connect refuses, and plain HTTP
+    # to the local network.
+    postBuildScripts:
+      - name: Strip the pseudo-locale
+        script: sh "$SRCROOT/scripts/strip-pseudo-locales.sh"
+        basedOnDependencyAnalysis: false
+      - name: Release transport security
+        script: sh "$SRCROOT/scripts/release-ats.sh"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_NAME: Openodeon
+        GENERATE_INFOPLIST_FILE: NO
+        # iPhone only. On the target: XcodeGen's iOS preset sets iPhone and iPad there.
+        TARGETED_DEVICE_FAMILY: "1"
+
+  # openodeon Go: the same sources, opened on the draft of any event's app by a link. No
+  # bundled content and no tenant seam; ODEON_GO picks its entry point (Sources/Go) and leaves out
+  # what touches notifications.
+  OpenodeonGo:
+    type: application
+    platform: iOS
+    sources:
+      # The event's app's Info.plist is generated there.
+      - path: Sources
+        excludes: [Info.plist, "Scan/**"]
+      - path: Generated
+      - path: Resources
+      - path: .go/Resources
+      # The app icon, the brand's.
+      - path: GoResources
+      - path: ../../packages/map-style/assets
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: OpenodeonCore
+        product: OpenodeonCore
+      - package: MapLibre
+    info:
+      path: .go/Info.plist
+      properties:
+        CFBundleDisplayName: openodeon Go
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr, es, de, it, nl, pt, en-XA]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # The page at `{server}/go/{token}` links to `openodeon-go://open?link=...`.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.openodeon.go
+            CFBundleURLSchemes: [openodeon-go]
+        NSCameraUsageDescription: openodeon Go uses the camera to scan the QR code of a preview link.
+        LSApplicationQueriesSchemes: [comgooglemaps]
+        # A link names any server, a development one on the local network included.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    # Release builds leave out the pseudo-locale en-XA, which App Store Connect refuses.
+    postBuildScripts:
+      - name: Strip the pseudo-locale
+        script: sh "$SRCROOT/scripts/strip-pseudo-locales.sh"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_NAME: OpenodeonGo
+        PRODUCT_BUNDLE_IDENTIFIER: com.openodeon.go
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) ODEON_GO
+
+  # openodeon Scan: check-in at the door, and nothing else (CONTRACT.md, "openodeon Scan"). Its own
+  # sources (Sources/Scan) over the Rust core's ScanEngine; of the app's code it takes only the
+  # interface strings' lookup (UI/L10n.swift) and their catalog. No event content, no tenant seam.
+  OpenodeonScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/Scan
+      - path: Sources/UI/L10n.swift
+      - path: Resources
+      # The app icon and the privacy manifest.
+      - path: ScanResources
+      - path: .scan/Resources
+    dependencies:
+      - package: OpenodeonCore
+        product: OpenodeonCore
+    info:
+      path: .scan/Info.plist
+      properties:
+        CFBundleDisplayName: openodeon Scan
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr, es, de, it, nl, pt, en-XA]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # The page at `{server}/scan/pair/{token}` links to `openodeon-scan://pair?link=...`.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.openodeon.scan
+            CFBundleURLSchemes: [openodeon-scan]
+        NSCameraUsageDescription: openodeon Scan uses the camera to read the pairing code and the QR codes of tickets.
+        # A pairing code names any server, a development one on the local network included.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    # Release builds leave out the pseudo-locale en-XA, which App Store Connect refuses.
+    postBuildScripts:
+      - name: Strip the pseudo-locale
+        script: sh "$SRCROOT/scripts/strip-pseudo-locales.sh"
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_NAME: OpenodeonScan
+        PRODUCT_BUNDLE_IDENTIFIER: com.openodeon.scan
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+
+  # openodeon Scan's flows over a fake transport, and its golden images.
+  OpenodeonScanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OpenodeonScanTests
+        excludes: ["**/__Snapshots__/**", ".swiftlint.yml"]
+      - path: OpenodeonSnapshotTests/Golden.swift
+    dependencies:
+      - target: OpenodeonScan
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openodeon.scan.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/OpenodeonScan.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OpenodeonScan
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+
+  OpenodeonTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OpenodeonTests
+        excludes: [".swiftlint.yml"]
+    dependencies:
+      - target: Openodeon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openodeon.app.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Openodeon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Openodeon
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+
+  # Golden tests of every block fixture (README: pinned simulator).
+  OpenodeonSnapshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OpenodeonSnapshotTests
+        excludes: ["**/__Snapshots__/**", "Resources/**", ".swiftlint.yml"]
+      - path: OpenodeonSnapshotTests/Resources
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: Openodeon
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openodeon.app.snapshottests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Openodeon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Openodeon
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Openodeon:
+    build:
+      targets:
+        Openodeon: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - OpenodeonTests
+        - OpenodeonSnapshotTests
+  OpenodeonGo:
+    build:
+      targets:
+        OpenodeonGo: all
+    run:
+      config: Debug
+  OpenodeonScan:
+    build:
+      targets:
+        OpenodeonScan: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - OpenodeonScanTests

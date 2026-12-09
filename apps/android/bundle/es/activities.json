@@ -1,0 +1,1067 @@
+{
+  "proto": 1,
+  "collection": "activities",
+  "cursor": "9390000000000000001252",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "2f5453b3-c542-4569-8e28-c2861e62c62d",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Cómo se levanta una ciudad para 30.000 personas en doce días",
+      "slug": "como-se-levanta-una-ciudad-para-30-000-personas-en-doce-dias",
+      "description": "Del primer camión a la primera nota: agua, luz, escenarios, sombra y baños. El director de producción cuenta el montaje con planos, fotos y algún susto.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "040e24e0-998a-42cf-a241-a2045d841880",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 0,
+      "updatedAt": "2026-12-04T15:46:15.546625Z"
+    },
+    {
+      "id": "c35ec52d-2cda-40cd-89d4-053c268c3343",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Del sound system al festival: setenta años de bafles en la calle",
+      "slug": "del-sound-system-al-festival-setenta-anos-de-bafles-en-la-calle",
+      "description": "Cómo unos altavoces subidos a un camión en Kingston acabaron cambiando la música popular de medio mundo. Con audios, fotos de archivo y un mapa de por dónde viajó el invento.",
+      "imageId": "2050aeff-60f6-43aa-9432-7e238d3c1d87",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 75,
+      "participants": [
+        {
+          "participantId": "fd18f074-22e6-4948-882d-632c8afb9210",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "2026-12-04T15:46:15.54905Z"
+    },
+    {
+      "id": "be9950d8-7d99-45d7-b1b6-c0907e7c4132",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "África suena en español",
+      "slug": "africa-suena-en-espanol",
+      "description": "Highlife en Barcelona, afrobeats en Móstoles: dos artistas del cartel hablan de hacer música africana desde aquí, de los idiomas en que se canta y de quién la escucha.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+          "role": "moderator"
+        },
+        {
+          "participantId": "0c898274-59d8-41d0-8ecd-35df92d0c366",
+          "role": "speaker"
+        },
+        {
+          "participantId": "ab3ec835-bbef-4a1b-9d5f-5faff1db1886",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 2,
+      "updatedAt": "2026-12-04T15:46:15.551495Z"
+    },
+    {
+      "id": "b9d95043-9dd0-40f5-acde-797933c65c3a",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Posidonia: el bosque que no ves desde la toalla",
+      "slug": "posidonia-el-bosque-que-no-ves-desde-la-toalla",
+      "description": "A cien metros de la orilla hay una pradera submarina que da oxígeno, frena el oleaje y fabrica la arena que pisas. Qué es, por qué retrocede y qué hace el festival para no fondear encima.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 45,
+      "participants": [
+        {
+          "participantId": "391484b8-e65c-4097-b17a-f533f002bf92",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "2026-12-04T15:46:15.554249Z"
+    },
+    {
+      "id": "21a62875-9df7-4203-8d56-44270496aa2e",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Mujeres al mando del selector",
+      "slug": "mujeres-al-mando-del-selector",
+      "description": "Quién elige los discos, quién monta las cajas y quién coge el micro. Lady Calima y el colectivo Dones del Dub repasan lo que ha cambiado en diez años y lo que sigue igual.",
+      "imageId": "0da411a8-4a05-4dce-8b0d-6837ceececed",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+          "role": "moderator"
+        },
+        {
+          "participantId": "ffc3b072-d449-4d20-a68c-e41fd3f22be8",
+          "role": "speaker"
+        },
+        {
+          "participantId": "e1d771b6-f547-46d9-a43e-7ff025c8c581",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 4,
+      "updatedAt": "2026-12-04T15:46:15.555732Z"
+    },
+    {
+      "id": "2acc3f9f-200e-4123-b09d-efa54168db3d",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Dubplates: la cultura del disco que nadie más tiene",
+      "slug": "dubplates-la-cultura-del-disco-que-nadie-mas-tiene",
+      "description": "Un acetato con una versión única, grabada para un solo sound system. Un coleccionista y un constructor de equipos explican por qué se sigue haciendo y ponen algunos, con cuidado.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "972ce32d-d3a7-4df0-b268-f8befb86fcf2",
+          "role": "speaker"
+        },
+        {
+          "participantId": "9a6ba45d-6d80-4b7e-8125-f69b944a3743",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 5,
+      "updatedAt": "2026-12-04T15:46:15.558925Z"
+    },
+    {
+      "id": "8ce3871f-7c26-4764-85c6-03e85d6cdd80",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Encuentro con Papa Zeke Montrose",
+      "slug": "encuentro-con-papa-zeke-montrose",
+      "description": "Cincuenta años de canciones contados por quien las escribió: los estudios de Kingston en los setenta, las giras en autobús y cómo se cuida una voz. Habrá turno de preguntas.",
+      "imageId": "67292cf7-e3ce-45bf-8240-f56f499d9cd0",
+      "data": {
+        "language": "Inglés, con traducción al castellano"
+      },
+      "durationMinutes": 75,
+      "participants": [
+        {
+          "participantId": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+          "role": "moderator"
+        },
+        {
+          "participantId": "779b4c0d-540f-4459-98ef-7da4a78d2ab7",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 6,
+      "updatedAt": "2026-12-04T15:46:15.560413Z"
+    },
+    {
+      "id": "4696ecc9-8149-40cb-ae23-ac96943e3a14",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Cumbia: un ritmo, veinte países",
+      "slug": "cumbia-un-ritmo-veinte-paises",
+      "description": "De la costa colombiana a Lima, Buenos Aires, Monterrey y el delta del Ebro. Una etnomusicóloga y una banda de chicha siguen el rastro de un compás que cambia de acento en cada frontera.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "fd18f074-22e6-4948-882d-632c8afb9210",
+          "role": "speaker"
+        },
+        {
+          "participantId": "7a32b155-6b3f-4dfb-ae2b-c262af3f1339",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 7,
+      "updatedAt": "2026-12-04T15:46:15.562342Z"
+    },
+    {
+      "id": "6dd1f530-ff53-4e60-9dc3-7ca95d150831",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Un festival que no deja huella en la arena",
+      "slug": "un-festival-que-no-deja-huella-en-la-arena",
+      "description": "Placas solares, vasos que vuelven, agua de red y 30.000 personas junto a una playa. Lo que ha funcionado este año, lo que no, y las cifras encima de la mesa.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "a6136559-d11c-4327-acdf-3765535987b6",
+          "role": "speaker"
+        },
+        {
+          "participantId": "040e24e0-998a-42cf-a241-a2045d841880",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 8,
+      "updatedAt": "2026-12-04T15:46:15.565605Z"
+    },
+    {
+      "id": "f9e93303-7fc2-48ea-af8b-823b4ff3bb1f",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Migrar con un instrumento a cuestas",
+      "slug": "migrar-con-un-instrumento-a-cuestas",
+      "description": "Una kora no cabe en el equipaje de mano. Músicos del cartel cuentan qué se llevaron al irse, qué dejaron y cómo suena su música lejos de donde nació.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+          "role": "moderator"
+        },
+        {
+          "participantId": "b66796dc-1a38-4646-98a9-d826f0006191",
+          "role": "speaker"
+        },
+        {
+          "participantId": "0684bd0f-f18b-4db3-8437-0f50bbc19702",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 9,
+      "updatedAt": "2026-12-04T15:46:15.567269Z"
+    },
+    {
+      "id": "48fc6948-4ff7-428b-8da7-130623bcf43c",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Vivir de tocar en directo",
+      "slug": "vivir-de-tocar-en-directo",
+      "description": "Cachés, furgonetas, plataformas y por qué una entrada cuesta lo que cuesta. Un cantautor y un director de producción hacen las cuentas en voz alta.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "85b99d3d-11be-4234-b0fe-7b94ce861e95",
+          "role": "moderator"
+        },
+        {
+          "participantId": "5407382d-7acb-4014-9dfd-61972e686455",
+          "role": "speaker"
+        },
+        {
+          "participantId": "040e24e0-998a-42cf-a241-a2045d841880",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 10,
+      "updatedAt": "2026-12-04T15:46:15.569016Z"
+    },
+    {
+      "id": "7d2c46b3-d0b9-48dd-a55f-fe6012a65987",
+      "activityTypeId": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "title": "Asamblea abierta: el festival que quieres el año que viene",
+      "slug": "asamblea-abierta-el-festival-que-quieres-el-ano-que-viene",
+      "description": "Micro abierto con el equipo del festival. Qué sobra, qué falta y qué cambiarías: se toma nota de todo y se responde por escrito en otoño.",
+      "data": {
+        "language": "Castellano"
+      },
+      "durationMinutes": 90,
+      "participants": [
+        {
+          "participantId": "040e24e0-998a-42cf-a241-a2045d841880",
+          "role": "speaker"
+        },
+        {
+          "participantId": "a6136559-d11c-4327-acdf-3765535987b6",
+          "role": "speaker"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 11,
+      "updatedAt": "2026-12-04T15:46:15.570532Z"
+    },
+    {
+      "id": "dade41db-3484-4744-abf4-fba8e89682fb",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Percusión afrocubana para manos nuevas",
+      "slug": "percusion-afrocubana-para-manos-nuevas",
+      "description": "Tumbadoras, bongós y claves para quien no ha tocado nunca. En hora y media sales tocando un tumbao en grupo. Hay instrumentos para treinta personas.",
+      "imageId": "c0d3e9a4-93c0-4443-bb6d-686f64d83b6b",
+      "data": {
+        "level": "Iniciación"
+      },
+      "durationMinutes": 90,
+      "participants": [
+        {
+          "participantId": "214407fd-d6d2-408f-b722-6816725a5e11",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 12,
+      "updatedAt": "2026-12-04T15:46:15.573572Z"
+    },
+    {
+      "id": "d7ea8e99-dfee-4cb5-84e2-35232f186b65",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Danza afro con percusión en directo",
+      "slug": "danza-afro-con-percusion-en-directo",
+      "description": "Pasos de Guinea y Senegal con dos percusionistas marcando el ritmo. Se suda: trae agua y ropa cómoda. No hace falta experiencia.",
+      "imageId": "8e5ee9e1-de5e-43f8-a485-7d0cdc16f348",
+      "data": {
+        "bring": "Agua y ropa cómoda",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 75,
+      "participants": [
+        {
+          "participantId": "ae242bd4-98d4-4581-b9cd-068387f84d5a",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 13,
+      "updatedAt": "2026-12-04T15:46:15.57587Z"
+    },
+    {
+      "id": "844dd181-d9e2-4d15-aebc-b2fb34b41a5b",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Cómo se construye un sound system",
+      "slug": "como-se-construye-un-sound-system",
+      "description": "Madera, altavoces, filtros y mucha lija. Aurelio desmonta una caja de graves delante de ti y explica por qué suena como suena. Sales con los planos de una caja pequeña.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 120,
+      "participants": [
+        {
+          "participantId": "9a6ba45d-6d80-4b7e-8125-f69b944a3743",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "schemaVersion": 1,
+      "position": 14,
+      "updatedAt": "2026-12-04T15:46:15.577105Z"
+    },
+    {
+      "id": "632cd2c8-24ae-4156-a7d8-0fd9fa6b5b34",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Tu primera sesión con vinilos",
+      "slug": "tu-primera-sesion-con-vinilos",
+      "description": "Cómo se coge un disco, cómo se pincha el siguiente y qué hacer cuando la aguja salta. Dos platos, un preamplificador y turnos de diez minutos para cada participante.",
+      "data": {
+        "level": "Iniciación"
+      },
+      "durationMinutes": 90,
+      "participants": [
+        {
+          "participantId": "89ca6c4e-5d0a-448d-9138-d9a31ec58c33",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47"
+      ],
+      "schemaVersion": 1,
+      "position": 15,
+      "updatedAt": "2026-12-04T15:46:15.578641Z"
+    },
+    {
+      "id": "587faabd-3653-49dc-b208-c02d47577107",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Serigrafía: estampa tu camiseta",
+      "slug": "serigrafia-estampa-tu-camiseta",
+      "description": "Trae una camiseta lisa, o cómprala allí, y llévate el cartel de este año estampado por ti. Amina explica el proceso desde el dibujo hasta la pantalla.",
+      "data": {
+        "bring": "Una camiseta lisa de algodón",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 90,
+      "participants": [
+        {
+          "participantId": "e7eaeacc-a360-43d4-b2e9-8f9fd06d1021",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 16,
+      "updatedAt": "2026-12-04T15:46:15.581745Z"
+    },
+    {
+      "id": "9b14b18c-cd84-4a2d-82b7-aab940b6b09f",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Cocina ital: comer sin prisa y sin carne",
+      "slug": "cocina-ital-comer-sin-prisa-y-sin-carne",
+      "description": "Guiso de coco y calabaza, arroz con guandules y plátano macho, cocinados entre todos en ollas grandes. Al final se come lo que se ha hecho. Plazas limitadas.",
+      "imageId": "81305c9d-99ac-498a-b007-420b4acdd39c",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 120,
+      "participants": [
+        {
+          "participantId": "f7cb6394-d0d7-41f2-8b4d-165638632838",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 17,
+      "updatedAt": "2026-12-04T15:46:15.58448Z"
+    },
+    {
+      "id": "b35ca043-c481-4ce5-8bae-852d900b01b0",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Armonías vocales con Empress Odalys",
+      "slug": "armonias-vocales-con-empress-odalys",
+      "description": "Calentamiento, respiración y un estribillo a tres voces montado en una hora. No hace falta saber solfeo, solo ganas de cantar en grupo.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 75,
+      "participants": [
+        {
+          "participantId": "19a1098d-534c-4eef-9f94-f5291849f7ca",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 18,
+      "updatedAt": "2026-12-04T15:46:15.58606Z"
+    },
+    {
+      "id": "86a5481c-6d95-4c48-b929-353890bbfe2b",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Pasos de dancehall con Ms. Guava",
+      "slug": "pasos-de-dancehall-con-ms-guava",
+      "description": "Ocho pasos clásicos, con su nombre y su historia, y una coreografía corta para estrenar esa misma noche en La Lonja.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "b64b0cbd-de34-4fdd-a448-b2b6cacc92fc",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 19,
+      "updatedAt": "2026-12-04T15:46:15.588144Z"
+    },
+    {
+      "id": "adbd4605-ac3d-4a09-a831-5d644fd61b07",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Snorkel en la pradera de posidonia",
+      "slug": "snorkel-en-la-pradera-de-posidonia",
+      "description": "Salida guiada de una hora por la pradera frente al recinto, con un biólogo marino. Se prestan gafas, tubo y chaleco. Hay que saber nadar; menores, con una persona adulta.",
+      "imageId": "41d7ca97-736c-4cd2-9d25-31f4cac81c38",
+      "data": {
+        "bring": "Bañador, toalla y crema solar mineral",
+        "level": "Hay que saber nadar"
+      },
+      "durationMinutes": 90,
+      "minimumAge": 10,
+      "participants": [
+        {
+          "participantId": "391484b8-e65c-4097-b17a-f533f002bf92",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 20,
+      "updatedAt": "2026-12-04T15:46:15.590202Z"
+    },
+    {
+      "id": "f17381e8-3e5e-4047-b117-326acef4ef0c",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Kora: las primeras notas",
+      "slug": "kora-las-primeras-notas",
+      "description": "Sona Dramé presenta el instrumento, enseña a sujetarlo y deja que pruebes un patrón sencillo. Tres koras para compartir en grupos pequeños.",
+      "data": {
+        "level": "Iniciación"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "0684bd0f-f18b-4db3-8437-0f50bbc19702",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 21,
+      "updatedAt": "2026-12-04T15:46:15.592257Z"
+    },
+    {
+      "id": "c2786111-9876-4803-ab71-da61b315e4fd",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Fotografiar conciertos con el móvil",
+      "slug": "fotografiar-conciertos-con-el-movil",
+      "description": "Luz en contra, humo y gente que se mueve. Trucos de encuadre y exposición para hacer menos fotos y mejores, y guardar el teléfono el resto del concierto.",
+      "data": {
+        "bring": "Tu móvil, con batería",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "81685d84-481e-450f-a20e-57aeca82f2d5",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 22,
+      "updatedAt": "2026-12-04T15:46:15.595485Z"
+    },
+    {
+      "id": "f932e7f0-bbbc-4174-bcb6-60b378d40fff",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Cajón y compás con Las Hermanas Zaguán",
+      "slug": "cajon-y-compas-con-las-hermanas-zaguan",
+      "description": "Palmas sordas, palmas claras y el compás de tangos sobre un cajón. Una hora para dejar de dar palmas a destiempo.",
+      "data": {
+        "level": "Iniciación"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "144152bf-cdc8-4093-b224-d8ad409e5c41",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 23,
+      "updatedAt": "2026-12-04T15:46:15.597084Z"
+    },
+    {
+      "id": "dfcbccc7-63da-496d-b80b-3c35338275e7",
+      "activityTypeId": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "title": "Del cuaderno al micro: escribir letras",
+      "slug": "del-cuaderno-al-micro-escribir-letras",
+      "description": "Hermano León trae canciones a medias y cuenta cómo las termina. Después escribes una estrofa sobre tu semana en el festival y, si quieres, la cantas.",
+      "data": {
+        "bring": "Cuaderno y boli",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 90,
+      "participants": [
+        {
+          "participantId": "5407382d-7acb-4014-9dfd-61972e686455",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "schemaVersion": 1,
+      "position": 24,
+      "updatedAt": "2026-12-04T15:46:15.599045Z"
+    },
+    {
+      "id": "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Cuentos del mar con Carmela",
+      "slug": "cuentos-del-mar-con-carmela",
+      "description": "Un pulpo que toca el bajo, una gaviota que no sabe silbar y otros cuentos con títeres y canción. Cada día, historias distintas.",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "data": {
+        "ages": "De 3 a 8 años"
+      },
+      "durationMinutes": 45,
+      "participants": [
+        {
+          "participantId": "13785387-7d72-480f-a84a-38c18d256cc8",
+          "role": "host"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 25,
+      "updatedAt": "2026-12-04T15:46:15.602184Z"
+    },
+    {
+      "id": "16dfcf2b-c34a-4e2e-b365-d34838b908e7",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Fabrica tu maraca",
+      "slug": "fabrica-tu-maraca",
+      "description": "Con botes, arroz, garbanzos y pintura. Al acabar, todas las maracas tocan juntas una canción.",
+      "data": {
+        "ages": "De 4 a 10 años, con una persona adulta"
+      },
+      "durationMinutes": 60,
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 26,
+      "updatedAt": "2026-12-04T15:46:15.603797Z"
+    },
+    {
+      "id": "a5a4f60f-fd59-423b-beb5-82fb8a3a4aad",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Concierto para peques: La Banda del Cangrejo",
+      "slug": "concierto-para-peques-la-banda-del-cangrejo",
+      "description": "Ska a volumen de siesta para bailar descalzos sobre el césped. Se reparten protectores auditivos para los más pequeños.",
+      "imageId": "8a102c85-07a2-40a7-a391-021e66ef4f48",
+      "data": {
+        "ages": "Para todas las edades"
+      },
+      "durationMinutes": 50,
+      "participants": [
+        {
+          "participantId": "d140fb10-546e-4a89-bed8-512d0b24a62e",
+          "role": "host"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 27,
+      "updatedAt": "2026-12-04T15:46:15.605469Z"
+    },
+    {
+      "id": "4375ad16-8435-4cd4-ab9f-ae8f5d5fe190",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Castillos de arena gigantes",
+      "slug": "castillos-de-arena-gigantes",
+      "description": "Palas grandes, cubos grandes y un castillo por equipos antes de que suba la brisa. Quedamos en el acceso de la playa.",
+      "data": {
+        "ages": "A partir de 4 años"
+      },
+      "durationMinutes": 90,
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 28,
+      "updatedAt": "2026-12-04T15:46:15.607414Z"
+    },
+    {
+      "id": "c57a5284-117e-408a-baef-9cf894e6df0e",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Circo en familia: malabares y equilibrios",
+      "slug": "circo-en-familia-malabares-y-equilibrios",
+      "description": "Pañuelos, platos chinos, zancos bajos y una cuerda floja a un palmo del suelo. Los mayores también prueban.",
+      "data": {
+        "ages": "A partir de 5 años"
+      },
+      "durationMinutes": 75,
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 29,
+      "updatedAt": "2026-12-04T15:46:15.609248Z"
+    },
+    {
+      "id": "042dccc4-77a2-4321-b93a-5c08f36c0312",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Pequeños científicos del mar",
+      "slug": "pequenos-cientificos-del-mar",
+      "description": "Lupas, cubetas y lo que ha traído la marea: conchas, hojas de posidonia y huevos de raya. Pau explica qué es cada cosa y todo vuelve al agua.",
+      "data": {
+        "ages": "De 6 a 12 años"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "391484b8-e65c-4097-b17a-f533f002bf92",
+          "role": "host"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 30,
+      "updatedAt": "2026-12-04T15:46:15.610887Z"
+    },
+    {
+      "id": "0048f086-41a1-48c3-b7a2-6ed5b75d091e",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Pintacaras y disfraces de reciclaje",
+      "slug": "pintacaras-y-disfraces-de-reciclaje",
+      "description": "Cartón, telas y tapones para salir convertido en pez, en tambor o en lo que se te ocurra, a tiempo para el pasacalles de la tarde.",
+      "data": {
+        "ages": "A partir de 3 años"
+      },
+      "durationMinutes": 90,
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 31,
+      "updatedAt": "2026-12-04T15:46:15.612749Z"
+    },
+    {
+      "id": "2b7dc06d-4f22-421f-adaa-b5654d110841",
+      "activityTypeId": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "title": "Batucada peque",
+      "slug": "batucada-peque",
+      "description": "Tambores pequeños, baquetas blanditas y un ritmo que se aprende en diez minutos. Chano dirige y los padres hacen de público.",
+      "data": {
+        "ages": "De 5 a 12 años"
+      },
+      "durationMinutes": 45,
+      "participants": [
+        {
+          "participantId": "214407fd-d6d2-408f-b722-6816725a5e11",
+          "role": "host"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 32,
+      "updatedAt": "2026-12-04T15:46:15.614448Z"
+    },
+    {
+      "id": "114a58ab-90b3-4931-88cc-4cf10d3d9825",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Yoga al amanecer frente al mar",
+      "slug": "yoga-al-amanecer-frente-al-mar",
+      "description": "Una hora de hatha suave para estirar lo bailado la noche anterior, con el sol saliendo por detrás del espigón. Si vienes de empalme, también vale.",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "data": {
+        "bring": "Esterilla o toalla, y agua",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 60,
+      "participants": [
+        {
+          "participantId": "e139c365-3ae2-4af6-973a-65c4df60cde2",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 33,
+      "updatedAt": "2026-12-04T15:46:15.617337Z"
+    },
+    {
+      "id": "56236a14-3a1f-4fa7-b1fd-f17a9a6af5d8",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Taichí en la arena",
+      "slug": "taichi-en-la-arena",
+      "description": "Movimientos lentos, descalzos y en silencio, antes de que apriete el calor. Una forma corta que puedes repetir en casa.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 45,
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 34,
+      "updatedAt": "2026-12-04T15:46:15.618764Z"
+    },
+    {
+      "id": "eba1f355-8ac7-4f27-92fa-ddb1194c501c",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Meditación guiada al atardecer",
+      "slug": "meditacion-guiada-al-atardecer",
+      "description": "Media hora sentados, con la respiración como único trabajo, mientras a lo lejos prueban sonido. Para empezar la noche con la cabeza despejada.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 30,
+      "participants": [
+        {
+          "participantId": "e139c365-3ae2-4af6-973a-65c4df60cde2",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 35,
+      "updatedAt": "2026-12-04T15:46:15.620409Z"
+    },
+    {
+      "id": "1fa5ff1f-26cc-4449-8056-da609b255e7c",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Baño de sonido con cuencos y gongs",
+      "slug": "bano-de-sonido-con-cuencos-y-gongs",
+      "description": "Tumbados y con los ojos cerrados: cuencos, gongs y un monocordio durante cincuenta minutos. Hay quien se duerme, y no pasa nada.",
+      "imageId": "8c4b0cfb-79c5-401d-af87-e263389a04e3",
+      "data": {
+        "bring": "Esterilla o toalla, y agua",
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 50,
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "schemaVersion": 1,
+      "position": 36,
+      "updatedAt": "2026-12-04T15:46:15.622233Z"
+    },
+    {
+      "id": "b3f04fb1-a45d-46f0-910b-3ad3cf7d2e5e",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Estira antes de bailar",
+      "slug": "estira-antes-de-bailar",
+      "description": "Tobillos, caderas y lumbares: veinte minutos de movilidad pensados para aguantar de pie hasta las cuatro.",
+      "data": {
+        "level": "Todos los niveles"
+      },
+      "durationMinutes": 20,
+      "participants": [
+        {
+          "participantId": "e139c365-3ae2-4af6-973a-65c4df60cde2",
+          "role": "teacher"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 37,
+      "updatedAt": "2026-12-04T15:46:15.623791Z"
+    },
+    {
+      "id": "a00cc168-fedc-4f84-bbaf-8fe6067366be",
+      "activityTypeId": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "title": "Acroyoga para parejas y amistades",
+      "slug": "acroyoga-para-parejas-y-amistades",
+      "description": "Posturas de equilibrio a dos y a tres, sobre césped y con ayudantes. Ven con alguien o encuentra pareja allí mismo.",
+      "data": {
+        "level": "Iniciación"
+      },
+      "durationMinutes": 75,
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "schemaVersion": 1,
+      "position": 38,
+      "updatedAt": "2026-12-04T15:46:15.62557Z"
+    },
+    {
+      "id": "acb041a3-8b14-4c62-a2b6-3b15e9f10a96",
+      "activityTypeId": "0bb061d9-f689-4900-973e-3d4e9e71dee5",
+      "title": "Cuatro bafles y una furgoneta",
+      "slug": "cuatro-bafles-y-una-furgoneta",
+      "description": "Tres veranos de carretera con un sound system valenciano: montajes al sol, plazas de pueblo, averías y una boda. Documental. Bruno Vidal Armengol lo presenta y se queda al coloquio.",
+      "imageId": "46e66e4c-d940-472e-9a6a-232943db8278",
+      "data": {
+        "director": "Bruno Vidal Armengol",
+        "language": "Castellano y valenciano, con subtítulos en inglés",
+        "runtime": "82 min"
+      },
+      "durationMinutes": 110,
+      "participants": [
+        {
+          "participantId": "38c33aa4-f022-4a94-b7f3-ee19c9b1126f",
+          "role": "guest"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 39,
+      "updatedAt": "2026-12-04T15:46:15.628086Z"
+    },
+    {
+      "id": "ff96fcd1-430f-40f9-81a9-f7082691cddb",
+      "activityTypeId": "0bb061d9-f689-4900-973e-3d4e9e71dee5",
+      "title": "La orilla de enfrente",
+      "slug": "la-orilla-de-enfrente",
+      "description": "Cuatro músicos de Dakar, Tánger, Malabo y Bamako, y la vida que han armado en ciudades españolas. Un documental sobre ensayos en trasteros y conciertos en bodas.",
+      "imageId": "b213a4b0-e157-41f7-a289-75fa5faaa055",
+      "data": {
+        "language": "Versión original con subtítulos en castellano",
+        "runtime": "74 min"
+      },
+      "durationMinutes": 80,
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 40,
+      "updatedAt": "2026-12-04T15:46:15.62955Z"
+    },
+    {
+      "id": "11c191ef-2635-45fc-956b-1e3206c7c4a5",
+      "activityTypeId": "0bb061d9-f689-4900-973e-3d4e9e71dee5",
+      "title": "Kiko y la ola",
+      "slug": "kiko-y-la-ola",
+      "description": "Un niño, una tabla rota y una ola que habla. Película de animación para ver en familia, sobre cojines.",
+      "imageId": "0fb3d271-c33c-4feb-a06e-051e28521a87",
+      "data": {
+        "language": "Doblada al castellano",
+        "runtime": "68 min"
+      },
+      "durationMinutes": 70,
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "schemaVersion": 1,
+      "position": 41,
+      "updatedAt": "2026-12-04T15:46:15.631214Z"
+    },
+    {
+      "id": "c35ba699-8cd6-4ba4-9d1e-7d0bff7d2438",
+      "activityTypeId": "0bb061d9-f689-4900-973e-3d4e9e71dee5",
+      "title": "Cortos de las dos orillas",
+      "slug": "cortos-de-las-dos-orillas",
+      "description": "Siete cortometrajes de Túnez, Marruecos, Italia, Grecia y España elegidos por el equipo del festival. Hay ficción, animación y un musical de seis minutos.",
+      "data": {
+        "language": "Versión original con subtítulos en castellano",
+        "runtime": "95 min en total"
+      },
+      "durationMinutes": 100,
+      "minimumAge": 12,
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "schemaVersion": 1,
+      "position": 42,
+      "updatedAt": "2026-12-04T15:46:15.63297Z"
+    },
+    {
+      "id": "ef3cb84e-f83c-4a07-9408-749cdf32b5d2",
+      "activityTypeId": "19744221-87ac-4a0f-9578-a567df7cefdf",
+      "title": "Veinte veranos desde el foso",
+      "slug": "veinte-veranos-desde-el-foso",
+      "description": "Sesenta fotografías de Jordi Vallverdú, de la primera edición a la última: artistas, público y montajes. La exposición está abierta todo el día en el mercado; el autor la recorre contigo en las visitas guiadas.",
+      "imageId": "c94d0d13-f7d0-472d-972b-be6e262637ce",
+      "durationMinutes": 45,
+      "participants": [
+        {
+          "participantId": "81685d84-481e-450f-a20e-57aeca82f2d5",
+          "role": "artist"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 43,
+      "updatedAt": "2026-12-04T15:46:15.634678Z"
+    },
+    {
+      "id": "ccf9eaa7-a1c5-435d-bdb4-0a4c59133270",
+      "activityTypeId": "19744221-87ac-4a0f-9578-a567df7cefdf",
+      "title": "Carteles a mano",
+      "slug": "carteles-a-mano",
+      "description": "Los carteles del festival y sus bocetos, pantallas y pruebas de color. Amina El Idrissi enseña cómo se pasa de un dibujo a lápiz a mil copias serigrafiadas.",
+      "durationMinutes": 40,
+      "participants": [
+        {
+          "participantId": "e7eaeacc-a360-43d4-b2e9-8f9fd06d1021",
+          "role": "artist"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "schemaVersion": 1,
+      "position": 44,
+      "updatedAt": "2026-12-04T15:46:15.636542Z"
+    }
+  ],
+  "tombstones": []
+}

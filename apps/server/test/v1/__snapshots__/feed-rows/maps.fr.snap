@@ -1,0 +1,70 @@
+{
+  "proto": 1,
+  "collection": "maps",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "3a900000-0000-4000-8000-000000000001",
+      "name": "Plan du site",
+      "placeId": "91ace000-0000-4000-8000-000000000001",
+      "bounds": {
+        "west": 4.826,
+        "south": 45.754,
+        "east": 4.838,
+        "north": 45.762
+      },
+      "center": {
+        "latitude": 45.7578,
+        "longitude": 4.832
+      },
+      "zoom": 16.5,
+      "bearing": 15,
+      "pitch": 30,
+      "basemap": "streets",
+      "overlays": [
+        {
+          "id": "plan",
+          "imageId": "3ed1a000-0000-4000-8000-000000000001",
+          "corners": [
+            [
+              4.8295,
+              45.7595
+            ],
+            [
+              4.8345,
+              45.7595
+            ],
+            [
+              4.8345,
+              45.7565
+            ],
+            [
+              4.8295,
+              45.7565
+            ]
+          ],
+          "opacity": 0.8
+        }
+      ],
+      "tiles": {
+        "state": "ready",
+        "name": "5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c",
+        "size": 3481220,
+        "attribution": "© OpenStreetMap contributors"
+      },
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "styles": {
+        "web": "<style>",
+        "app": "<style>"
+      },
+      "tilesUrl": "http://localhost:3000/v1/map-tiles/<org>/5d1c0f9a2b3e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3c4b5a6f7e8d9c.pmtiles",
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

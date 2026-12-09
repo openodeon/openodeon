@@ -1,0 +1,127 @@
+{
+  "proto": 1,
+  "schemaVersion": 1,
+  "locale": "fr",
+  "capsHash": "be848b4d471a840dd9e55729a9ce0b55f5797ab4e968eacd07108afa66516d39",
+  "minSupportedBuild": 0,
+  "recommendedBuild": 0,
+  "event": {
+    "id": "e7e00000-0000-4000-8000-000000000001",
+    "perpetual": false,
+    "timeZone": "Europe/Paris",
+    "defaultLocale": "en",
+    "enabledLocales": ["en", "fr"],
+    "editionId": "0c000000-0000-4000-8000-000000000001",
+    "dayStartsAt": "06:00",
+    "startsOn": "2027-07-09",
+    "endsOn": "2027-07-11"
+  },
+  "screens": [],
+  "strings": {},
+  "site": {
+    "version": 2,
+    "title": "Festival démo",
+    "homePageId": "9a9e0000-0000-4000-8000-000000000001",
+    "seo": { "description": "Trois jours de musique." },
+    "headerButton": { "kind": "url", "url": "https://tickets.example/demo", "label": "Billets" },
+    "design": { "id": "default", "settings": { "wideHeader": true, "columns": 3, "tone": "warm" } },
+    "redirects": [{ "from": "/blog/*", "to": "https://blog.example/*" }],
+    "measurement": false,
+    "detailPages": { "participants": "9a9e0000-0000-4000-8000-000000000002", "futureType": "x" },
+    "futureSiteKey": 1
+  },
+  "navigation": {
+    "header": [
+      {
+        "id": "more",
+        "label": "Plus",
+        "children": [
+          {
+            "id": "legal",
+            "link": { "kind": "page", "pageId": "9a9e0000-0000-4000-8000-000000000002" }
+          }
+        ]
+      },
+      { "id": "odd", "link": { "kind": "carrier-pigeon", "coop": "north" }, "children": [] }
+    ],
+    "footer": { "text": "Fait avec *openodeon*.", "links": [] }
+  },
+  "theme": {
+    "colors": { "primary": "#ff3d8b", "futureToken": "#000000" },
+    "fonts": { "display": "unbounded", "body": "comicSans" },
+    "radius": "huge",
+    "motion": "subtle"
+  },
+  "pages": [
+    {
+      "id": "9a9e0000-0000-4000-8000-000000000001",
+      "slug": "accueil",
+      "slugs": { "en": "home", "fr": "accueil" },
+      "title": "Accueil",
+      "seo": {},
+      "draft": true,
+      "blocks": [
+        {
+          "id": "hero",
+          "type": "hero@1",
+          "variant": "poster",
+          "props": {
+            "heading": "Festival démo",
+            "shade": "pitch-black",
+            "link": {
+              "kind": "entity",
+              "entity": "hologram",
+              "id": "9a470000-0000-4000-8000-000000000001"
+            }
+          },
+          "moments": ["before", "someday"]
+        },
+        {
+          "id": "section",
+          "type": "section@1",
+          "variant": "columns",
+          "props": { "background": "accent" },
+          "children": [
+            { "id": "text", "type": "richText@1", "props": { "body": "Venez **tôt**." } },
+            { "id": "holo", "type": "hologram@1", "props": {} },
+            {
+              "id": "img",
+              "type": "image@1",
+              "props": {
+                "items": [
+                  {
+                    "id": "a",
+                    "imageId": "3ed1a000-0000-4000-8000-000000000001",
+                    "caption": "L'an dernier"
+                  },
+                  { "id": "b", "imageId": "3ed1a000-0000-4000-8000-000000000002" }
+                ]
+              }
+            },
+            { "id": "broken", "type": "button@1", "props": {} }
+          ]
+        },
+        { "id": "future", "type": "lineup@4", "props": { "query": { "source": "people" } } },
+        {
+          "id": "tickets",
+          "type": "tickets@1",
+          "props": {
+            "items": [
+              {
+                "id": "pass",
+                "name": "Pass 3 jours",
+                "price": 129.5,
+                "availability": "waitlist",
+                "highlight": true
+              }
+            ],
+            "currency": "EUR"
+          }
+        },
+        { "id": "no-target", "type": "countdown@1", "props": { "heading": "Bientôt" } },
+        "not a block",
+        { "id": "empty-section", "type": "section@1", "props": {} }
+      ]
+    }
+  ]
+}

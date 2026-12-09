@@ -1,0 +1,222 @@
+<section data-block-id="fx-activities-filters" class="band activities activities-grid" data-odeon-filtered="">
+<div class="wrap">
+<h2 class="block-heading">Programme</h2>
+<div class="filters" data-odeon-filters="">
+<div class="filter-search" role="search" data-odeon-filter-search="" hidden="">
+<label class="visually-hidden" for="activities-search-fx-activities-filters">Suchen</label>
+<input type="search" id="activities-search-fx-activities-filters" placeholder="Suchen" autocomplete="off" spellcheck="false"/>
+</div>
+<div class="filter-bar">
+<details class="filter" data-odeon-filter="type" data-odeon-filter-name="Art">
+<summary class="filter-control" aria-label="Art" data-other="Art, # ausgewählt" data-one="Art, # ausgewählt">
+<span data-odeon-filter-label="">Art</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Art">
+<div class="filter-head">
+<p class="filter-title">Art</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?type=ac770000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="ac770000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Talk</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?type=ac770000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="ac770000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Show</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">4 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="tag.genre" data-odeon-filter-name="Genre">
+<summary class="filter-control" aria-label="Genre" data-other="Genre, # ausgewählt" data-one="Genre, # ausgewählt">
+<span data-odeon-filter-label="">Genre</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Genre">
+<div class="filter-head">
+<p class="filter-title">Genre</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?tag.genre=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Electronic</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?tag.genre=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">French pop</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">4 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="day" data-odeon-filter-name="Tag">
+<summary class="filter-control" aria-label="Tag" data-other="Tag, # ausgewählt" data-one="Tag, # ausgewählt">
+<span data-odeon-filter-label="">Tag</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Tag">
+<div class="filter-head">
+<p class="filter-title">Tag</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?day=2027-07-09" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-09">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Freitag, 9. Juli</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?day=2027-07-10" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-10">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Samstag, 10. Juli</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?day=2027-07-11" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-11">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Sonntag, 11. Juli</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">4 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="place" data-odeon-filter-name="Ort">
+<summary class="filter-control" aria-label="Ort" data-other="Ort, # ausgewählt" data-one="Ort, # ausgewählt">
+<span data-odeon-filter-label="">Ort</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Ort">
+<div class="filter-head">
+<p class="filter-title">Ort</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?place=91ace000-0000-4000-8000-000000000003" role="checkbox" aria-checked="false" data-odeon-filter-value="91ace000-0000-4000-8000-000000000003">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Main stage</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?place=91ace000-0000-4000-8000-000000000005" role="checkbox" aria-checked="false" data-odeon-filter-value="91ace000-0000-4000-8000-000000000005">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Talks tent</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">4 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="# Ergebnisse" data-one="# Ergebnis">4 Ergebnisse</span>
+<a href="/de/" data-odeon-filter-clear-all="">Alle zurücksetzen</a>
+</p>
+</div>
+</div>
+<ul class="activities-items">
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000001" data-odeon-days="2027-07-09" data-odeon-places="91ace000-0000-4000-8000-000000000005" data-odeon-name="Making of the festival">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000002" data-odeon-tags="7a900000-0000-4000-8000-000000000001 7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-10 2027-07-11" data-odeon-places="91ace000-0000-4000-8000-000000000003" data-odeon-name="Midnight Choir">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 Min.</p>
+<p class="activities-next">Nächster Termin: Samstag, 10. Juli, 23:30 · Main stage</p>
+<p class="activities-times">2 Termine</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000001" data-odeon-days="2027-07-10" data-odeon-places="91ace000-0000-4000-8000-000000000005" data-odeon-name="Sound engineering 101">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 Min.</p>
+<p class="activities-next">Nächster Termin: Samstag, 10. Juli, 16:00 · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000002" data-odeon-name="Summer opera">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 Min.</p>
+</div>
+</li>
+</ul>
+<div class="filter-empty" role="status" data-odeon-filter-empty="" hidden="">
+<p>Nichts passt zu diesen Filtern.</p>
+<a class="cta cta-secondary" href="/de/" data-odeon-filter-clear-all="">Alle zurücksetzen</a>
+</div>
+</div>
+</section>

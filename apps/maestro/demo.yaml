@@ -1,0 +1,36 @@
+# One flow for both apps, against the demo server's chanclachella: elements are named by id,
+# the same string in the iOS app (accessibilityIdentifier) and the Android app (testTag,
+# apps/android/app/src/main/kotlin/com/openodeon/app/ui/ElementIds.kt).
+#
+#   apps/ios/scripts/run.sh --demo       then  maestro --device <udid> test apps/maestro/demo.yaml
+#   apps/android/scripts/run.sh --demo   then  maestro --device <serial> test apps/maestro/demo.yaml
+#
+# It starts the app again, keeping its data. The server and the event are launch arguments on iOS
+# and part of the build on Android (run.sh --demo), where the arguments are ignored.
+appId: com.openodeon.app
+---
+- launchApp:
+    arguments:
+      OdeonApiURL: "http://localhost:3000"
+      OdeonEvent: "5adb5d25-9de6-45f9-992c-8ec6772c2dd5"
+- extendedWaitUntil:
+    visible:
+      id: "tab.schedule"
+    timeout: 20000
+# The schedule. Its day picker names a day by its date (`schedule.day.<yyyy-mm-dd>`), which
+# depends on the day the demo was seeded.
+- tapOn:
+    id: "tab.schedule"
+- assertVisible:
+    id: "screen.schedule"
+# Search, opened from the home screen's bar.
+- tapOn:
+    id: "tab.home"
+- assertVisible:
+    id: "open.search"
+# More, and the favorites under it.
+- tapOn:
+    id: "tab.more"
+- tapOn:
+    id: "more.favorites"
+- assertVisible: "My schedule"

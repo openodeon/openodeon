@@ -1,0 +1,18 @@
+<section data-block-id="fx-faq-grouped" class="band faq faq-list">
+<div class="wrap">
+<h2 class="block-heading">Questions</h2>
+<div class="faq-group">
+<h3 class="faq-category">Getting there</h3>
+<dl class="faq-items">
+<div class="faq-item">
+<dt class="faq-question">Can I bring water?</dt>
+<dd class="faq-answer">
+<div class="md">
+<p>Yes, in a plastic bottle of up to <strong>1 litre</strong>.</p>
+</div>
+</dd>
+</div>
+</dl>
+</div>
+</div>
+</section>

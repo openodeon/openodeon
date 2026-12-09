@@ -1,0 +1,30 @@
+{
+  "name": "@openodeon/demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A local install with made-up festivals for trying the platform by hand, seeded through the management API. Needs Docker.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./session": "./src/session.ts"
+  },
+  "scripts": {
+    "demo": "node --env-file-if-exists=../../.env.demo src/main.ts",
+    "pictures": "node src/pictures.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@openodeon/schema": "workspace:*",
+    "sharp": "catalog:"
+  },
+  "devDependencies": {
+    "@openodeon/core": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

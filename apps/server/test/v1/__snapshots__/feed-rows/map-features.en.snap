@@ -1,0 +1,104 @@
+{
+  "proto": 1,
+  "collection": "map-features",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "fea70000-0000-4000-8000-000000000001",
+      "mapId": "3a900000-0000-4000-8000-000000000001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.8312,
+          45.7569
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "91ace000-0000-4000-8000-000000000002"
+      },
+      "icon": "entrance",
+      "size": "l",
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "fea70000-0000-4000-8000-000000000002",
+      "mapId": "3a900000-0000-4000-8000-000000000001",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8323,
+              45.7583
+            ],
+            [
+              4.8331,
+              45.7583
+            ],
+            [
+              4.8331,
+              45.7579
+            ],
+            [
+              4.8323,
+              45.7579
+            ],
+            [
+              4.8323,
+              45.7583
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "91ace000-0000-4000-8000-000000000003"
+      },
+      "color": "#E4572E",
+      "opacity": 0.8,
+      "height": 12,
+      "base": 2,
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "fea70000-0000-4000-8000-000000000003",
+      "mapId": "3a900000-0000-4000-8000-000000000001",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            4.8312,
+            45.7569
+          ],
+          [
+            4.8318,
+            45.7574
+          ],
+          [
+            4.8327,
+            45.7579
+          ]
+        ]
+      },
+      "name": "River walk",
+      "color": "#3A7CA5",
+      "showLabel": true,
+      "minZoom": 15,
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

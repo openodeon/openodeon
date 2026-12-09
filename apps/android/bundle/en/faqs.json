@@ -1,0 +1,196 @@
+{
+  "proto": 1,
+  "collection": "faqs",
+  "cursor": "9460000000000000001934",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "ef0979c2-3c74-4646-880d-d563d2dc17e2",
+      "question": "How do I get to the festival without a car?",
+      "answer": "Take the train to Cambrils station and then the free shuttle, which leaves every 15 minutes from 10:00 to 4:30. On foot it is about 35 minutes along the promenade. Night buses to Salou, Reus and Tarragona also leave from the stop at the site.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.437231Z"
+    },
+    {
+      "id": "9d7175d5-c3a5-4761-89ce-92d43bf38d09",
+      "question": "Is there a car park?",
+      "answer": "Yes, but it is small and **must be booked in advance**, when you buy your pass. If you drive without a booking, leave the car at the park-and-ride by the station and take the shuttle.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.43946Z"
+    },
+    {
+      "id": "0ba0c1e6-6ec9-41ef-832b-9024ec9141ad",
+      "question": "Can I come by bike?",
+      "answer": "Of course. The promenade cycle lane leads to the main gate, where there is a free, supervised bike park with 1,500 places. Bring your own lock.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.441158Z"
+    },
+    {
+      "id": "718a8b04-38db-450c-aaf6-dd5e9b2d4a8d",
+      "question": "What does camping include?",
+      "answer": "A pitch for your tent from the day before the festival to the day after, showers, toilets, drinking water and security around the clock. Camping is bought separately from the pass and there are four areas: see which one suits you in the camping section.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.44271Z"
+    },
+    {
+      "id": "6ebad62d-9dd4-48b5-9e73-f1c0dc420ee9",
+      "question": "Can I cook at the campsite?",
+      "answer": "No fires or camping stoves of any kind are allowed: this is a pine wood in August. The common area has microwaves, kettles and tables, and the food court is open from 12:00 to 3:00.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.444421Z"
+    },
+    {
+      "id": "4848c8ba-1584-4fe8-bf50-59cbe1ab4222",
+      "question": "Is there a quiet area for sleeping?",
+      "answer": "Yes: the Familiar area is the furthest from the stages and asks for quiet from midnight. It is still a festival, though: earplugs will not go amiss.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 5,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.446258Z"
+    },
+    {
+      "id": "bd025292-8883-44b4-adf0-ea42bd517db6",
+      "question": "How do I pay on site?",
+      "answer": "With your wristband. Top it up in the app or at the top-up points, by card or in cash, and use it at every bar, stall and shop. Cash is not taken directly anywhere on site.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 6,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.448012Z"
+    },
+    {
+      "id": "369cc008-eb69-4676-9ba1-eaf34544273b",
+      "question": "Do I get unspent credit back?",
+      "answer": "Yes. You have 30 days from the end of the festival to ask for a refund in the app or on the website. Anything over €1 is returned, with no fee.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 7,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.449677Z"
+    },
+    {
+      "id": "0256f262-1caf-4688-b192-b471be294a55",
+      "question": "Can I leave the site and come back in?",
+      "answer": "As often as you like, through the main gate or the beach gate. Your wristband is scanned each time you come in; keep it on all week.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 8,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.451378Z"
+    },
+    {
+      "id": "78d8b6d9-d4e0-47dc-8172-9f672957ead5",
+      "question": "What should I pack?",
+      "answer": "A hat, sun cream, an empty water bottle (there are free water points), a layer for the small-hours breeze, earplugs and closed shoes for dancing. For the campsite, a head torch and a padlock.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 9,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.453121Z"
+    },
+    {
+      "id": "e4d25245-e4aa-4053-bc11-353e4bda921a",
+      "question": "What can I not bring?",
+      "answer": "Glass, cans, alcohol, parasols, rigid chairs, drones and speakers. Food for yourself is fine, as long as it is not in glass.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 10,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.454831Z"
+    },
+    {
+      "id": "51763328-ae5b-42d1-ad8e-83a593fb4c50",
+      "question": "Can I swim at the beach during the festival?",
+      "answer": "Yes. The beach is public and lifeguards are on duty from 10:00 to 20:00. At night the beach gate closes and swimming is not allowed. There is no swimming beside the breakwater during concerts.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 11,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.45644Z"
+    },
+    {
+      "id": "e0f235b6-e66a-4908-9c91-2c650b561812",
+      "question": "Do children need a ticket?",
+      "answer": "Children up to 12 come in free with an adult pass holder, but they need a child wristband of their own, which you add when you book. Ages 13 to 17 get a half-price youth pass and must come with an adult.",
+      "tagIds": [
+        "9f6c3a25-24b6-4d10-9c3c-3c57d09ceeda"
+      ],
+      "position": 12,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.458108Z"
+    },
+    {
+      "id": "e9681401-fbbb-4b54-a250-41b4e8458dd2",
+      "question": "Is the festival suitable for young children?",
+      "answer": "By day, very much so: Mundo Peque has activities from 10:00 to 19:00, shade, a changing table and a nursing area. At night it gets loud; the information point lends children's ear defenders for a €5 deposit.",
+      "tagIds": [
+        "9f6c3a25-24b6-4d10-9c3c-3c57d09ceeda"
+      ],
+      "position": 13,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.459857Z"
+    },
+    {
+      "id": "bc149978-a332-41ec-97d0-2a824f925577",
+      "question": "Is the site accessible to wheelchair users?",
+      "answer": "The main paths are paved or covered with matting, and the Levante Stage has a raised platform. The Pinar Dub is on compacted earth. Write to us before you come and someone from the team will meet you at the gate.",
+      "tagIds": [
+        "481ea0a4-05b9-4bdc-9f24-562c57e6f920"
+      ],
+      "position": 14,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.461591Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "e613115e-111b-49f4-99d7-6a168b4874e6",
+      "deletedAt": "2026-12-04T15:46:16.463257Z"
+    }
+  ]
+}

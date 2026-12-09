@@ -1,0 +1,35 @@
+{
+  "proto": 1,
+  "collection": "collection:food-trucks",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "c0111000-0000-4000-8000-000000000001",
+      "collectionId": "c0110000-0000-4000-8000-000000000001",
+      "editionId": "ed000000-0000-4000-8000-000000002027",
+      "data": {
+        "menu": "Crêpes sucrées et salées.",
+        "name": "La Crêpe Mobile",
+        "placeId": "91ace000-0000-4000-8000-000000000006",
+        "cuisines": [
+          "crepes"
+        ],
+        "priceFrom": 4.5,
+        "vegetarian": true
+      },
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "c0111000-0000-4000-8000-000000000002",
+      "deletedAt": "<time>"
+    }
+  ]
+}

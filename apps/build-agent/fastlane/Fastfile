@@ -1,0 +1,187 @@
+# frozen_string_literal: true
+#
+# Build lanes of the openodeon build agent, run as
+#   fastlane <ios|android> <dry_run|build|upload>
+# from apps/build-agent, with every input in ODEON_* and ASC_* environment variables set by the
+# agent (src/agent.ts). Paths of what a lane built go to ODEON_RESULT_PATH as JSON.
+#
+#   dry_run  unsigned: an iOS simulator build or an Android debug APK. No account, no upload.
+#   build    signed: an App Store .ipa, or a Play .aab signed with the upload key.
+#   upload   TestFlight internal testing or App Store review; a Play track.
+#
+# Both apps are built for the tenant in ODEON_TENANT_DIR through their tenant seams
+# (apps/ios/scripts/apply-tenant.sh, apps/android/app/tenant.gradle).
+#
+# With ODEON_GO=1 the lanes build openodeon Go instead: the OpenodeonGo scheme and
+# Gradle's -Pgo, with ODEON_VERSION and ODEON_BUILD as its version and build number. Go is not an
+# event's app, so there is no tenant directory and ODEON_TENANT_DIR must not be set. The agent
+# never sets ODEON_GO; .github/workflows/openodeon-go.yml does.
+
+require "json"
+require "shellwords"
+
+opt_out_usage
+default_platform(:ios)
+
+REPO_ROOT = File.expand_path(ENV.fetch("ODEON_REPO_ROOT", File.join(__dir__, "..", "..", "..")))
+IOS_DIR = File.join(REPO_ROOT, "apps", "ios")
+ANDROID_DIR = File.join(REPO_ROOT, "apps", "android")
+UNIFFI_DIR = File.join(REPO_ROOT, "crates", "bindings-uniffi")
+WORKDIR = ENV.fetch("ODEON_WORKDIR")
+GO = ENV["ODEON_GO"] == "1"
+if GO && !ENV["ODEON_TENANT_DIR"].to_s.empty?
+  raise "ODEON_GO and ODEON_TENANT_DIR cannot be combined: openodeon Go is not an event's app"
+end
+TENANT_DIR = GO ? nil : ENV.fetch("ODEON_TENANT_DIR")
+IOS_SCHEME = GO ? "OpenodeonGo" : "Openodeon"
+
+# Go's version and build number as build settings. A tenant's are in its Tenant.xcconfig.
+def ios_version_settings
+  return [] unless GO
+  ["MARKETING_VERSION=#{ENV.fetch("ODEON_VERSION")}", "CURRENT_PROJECT_VERSION=#{ENV.fetch("ODEON_BUILD")}"]
+end
+
+# What tells Gradle which app to build: the tenant's directory, or Go with its version.
+def android_app_properties
+  return { "tenant" => TENANT_DIR } unless GO
+  { "go" => "true", "versionName" => ENV.fetch("ODEON_VERSION"), "versionCode" => ENV.fetch("ODEON_BUILD") }
+end
+
+def write_result(patch)
+  path = ENV.fetch("ODEON_RESULT_PATH")
+  current = File.exist?(path) ? JSON.parse(File.read(path)) : {}
+  File.write(path, JSON.pretty_generate(current.merge(patch.transform_keys(&:to_s))))
+end
+
+def read_result
+  path = ENV.fetch("ODEON_RESULT_PATH")
+  File.exist?(path) ? JSON.parse(File.read(path)) : {}
+end
+
+platform :ios do
+  # The Rust core's XCFramework, then the Xcode project for the tenant: XcodeGen runs the tenant
+  # seam before and after it generates.
+  private_lane :project do
+    unless File.directory?(File.join(UNIFFI_DIR, "build", "OpenodeonCoreFFI.xcframework"))
+      sh("sh", File.join(UNIFFI_DIR, "scripts", "build-xcframework.sh"))
+    end
+    Dir.chdir(IOS_DIR) { sh("xcodegen", "generate", "--quiet") }
+    File.join(IOS_DIR, "Openodeon.xcodeproj")
+  end
+
+  lane :dry_run do
+    project_path = project
+    dd = File.join(WORKDIR, "DerivedData")
+    sh("xcodebuild", "build", "-project", project_path, "-scheme", IOS_SCHEME,
+       "-configuration", "Debug", "-sdk", "iphonesimulator",
+       "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", dd,
+       "CODE_SIGNING_ALLOWED=NO", *ios_version_settings, "-quiet")
+    write_result(app: File.join(dd, "Build", "Products", "Debug-iphonesimulator", "#{IOS_SCHEME}.app"))
+  end
+
+  private_lane :api_key do
+    app_store_connect_api_key(key_id: ENV.fetch("ASC_KEY_ID"), issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+                              key_content: ENV.fetch("ASC_KEY_CONTENT"), in_house: false)
+  end
+
+  # Signs in an ephemeral keychain the agent names; it is deleted after the job.
+  lane :build do
+    key = api_key
+    name = ENV.fetch("ODEON_KEYCHAIN_NAME")
+    password = ENV.fetch("ODEON_KEYCHAIN_PASSWORD")
+    create_keychain(name: name, password: password, default_keychain: false, unlock: true,
+                    timeout: 3600, lock_when_sleeps: false, add_to_search_list: true)
+    keychain_path = File.expand_path("~/Library/Keychains/#{name}-db")
+    team_id = ENV.fetch("ODEON_TEAM_ID")
+    bundle_id = ENV.fetch("ODEON_APP_ID")
+    # A distribution certificate with its key (ODEON_DIST_CERT_P12, base64), for a machine that
+    # keeps no keychain between builds: get_certificates then finds it in the keychain. Without
+    # it get_certificates makes a new certificate, and Apple allows a team only a few.
+    p12 = ENV["ODEON_DIST_CERT_P12"].to_s
+    unless p12.empty?
+      p12_path = File.join(WORKDIR, "distribution.p12")
+      File.binwrite(p12_path, p12.unpack1("m"), perm: 0o600)
+      begin
+        import_certificate(certificate_path: p12_path,
+                           certificate_password: ENV.fetch("ODEON_DIST_CERT_PASSWORD", ""),
+                           keychain_path: keychain_path, keychain_password: password, log_output: false)
+      ensure
+        File.delete(p12_path)
+      end
+    end
+    get_certificates(api_key: key, development: false, output_path: File.join(WORKDIR, "certs"),
+                     keychain_path: keychain_path, keychain_password: password)
+    get_provisioning_profile(api_key: key, app_identifier: bundle_id, readonly: false,
+                             output_path: WORKDIR, filename: "AppStore.mobileprovision")
+    profile = lane_context[SharedValues::SIGH_NAME]
+    xcargs = [
+      "DEVELOPMENT_TEAM=#{team_id}",
+      "CODE_SIGN_STYLE=Manual",
+      "CODE_SIGN_IDENTITY=Apple Distribution",
+      "PROVISIONING_PROFILE_SPECIFIER=#{profile}",
+      "OTHER_CODE_SIGN_FLAGS=--keychain #{keychain_path}",
+      *ios_version_settings
+    ].map { |a| Shellwords.escape(a) }.join(" ")
+    build_app(project: project, scheme: IOS_SCHEME, configuration: "Release",
+              export_method: "app-store", output_directory: WORKDIR, output_name: "app.ipa",
+              clean: true, xcargs: xcargs,
+              export_options: { signingStyle: "manual", teamID: team_id,
+                                provisioningProfiles: { bundle_id => profile } })
+    write_result(ipa: lane_context[SharedValues::IPA_OUTPUT_PATH],
+                 dsym: lane_context[SharedValues::DSYM_OUTPUT_PATH])
+  end
+
+  lane :upload do
+    key = api_key
+    ipa = read_result["ipa"] || UI.user_error!("no .ipa from build")
+    notes = ENV.fetch("ODEON_RELEASE_NOTES", "")
+    if ENV.fetch("ODEON_TARGET") == "store"
+      upload_to_app_store(api_key: key, ipa: ipa, submit_for_review: true, force: true,
+                          skip_metadata: true, skip_screenshots: true, precheck_include_in_app_purchases: false,
+                          automatic_release: false)
+    else
+      upload_to_testflight(api_key: key, ipa: ipa, changelog: notes, distribute_external: false,
+                           skip_waiting_for_build_processing: true)
+    end
+  end
+end
+
+platform :android do
+  private_lane :aar do
+    unless File.exist?(File.join(UNIFFI_DIR, "build", "android", "OpenodeonCore.aar"))
+      sh("sh", File.join(UNIFFI_DIR, "scripts", "build-aar.sh"))
+    end
+  end
+
+  lane :dry_run do
+    aar
+    gradle(project_dir: ANDROID_DIR, task: ":app:assemble", build_type: "Debug",
+           properties: android_app_properties, flags: "--quiet")
+    write_result(apk: File.join(ANDROID_DIR, "app", "build", "outputs", "apk", "debug", "app-debug.apk"))
+  end
+
+  lane :build do
+    aar
+    gradle(project_dir: ANDROID_DIR, task: ":app:bundle", build_type: "Release",
+           properties: android_app_properties.merge(
+             "android.injected.signing.store.file" => ENV.fetch("ODEON_KEYSTORE_PATH"),
+             "android.injected.signing.store.password" => ENV.fetch("ODEON_KEYSTORE_PASSWORD"),
+             "android.injected.signing.key.alias" => ENV.fetch("ODEON_KEY_ALIAS"),
+             "android.injected.signing.key.password" => ENV.fetch("ODEON_KEY_PASSWORD")
+           ),
+           print_command: false) # keeps the passwords out of the log
+    write_result(aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+                 mapping: lane_context[SharedValues::GRADLE_MAPPING_TXT_OUTPUT_PATH])
+  end
+
+  lane :upload do
+    aab = read_result["aab"] || UI.user_error!("no .aab from build")
+    track = ENV.fetch("ODEON_TARGET") == "store" ? "production" : ENV.fetch("ODEON_PLAY_TRACK", "internal")
+    upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"), track: track, aab: aab,
+                         json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
+                         # Play takes only draft releases for an app it has not reviewed yet.
+                         release_status: ENV.fetch("ODEON_PLAY_RELEASE_STATUS", "completed"),
+                         skip_upload_metadata: true, skip_upload_changelogs: true,
+                         skip_upload_images: true, skip_upload_screenshots: true)
+  end
+end

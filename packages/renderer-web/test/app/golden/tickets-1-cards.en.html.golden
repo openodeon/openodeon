@@ -1,0 +1,34 @@
+<div data-block-id="fx-tickets-cards" class="oa-tickets">
+<h2 class="oa-heading">Tickets</h2>
+<p class="oa-tickets-text">Children under 12 come free.</p>
+<div class="oa-tickets-cards">
+<div class="oa-card oa-tickets-card oa-tickets-highlight">
+<div class="oa-tickets-top">
+<h3 class="oa-tickets-name">3-day pass</h3>
+<span class="oa-tickets-price">€129.50</span>
+</div>
+<p class="oa-tickets-note">plus fees</p>
+<p class="oa-tickets-details">All three days, camping included.</p>
+<a class="oa-action oa-tickets-buy" href="https://tickets.example/demo-2027/pass">
+<span>Buy tickets</span>
+<svg class="oa-icon oa-action-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 7h10v10M7 17 17 7">
+</path>
+</svg>
+</a>
+</div>
+<div class="oa-card oa-tickets-card">
+<div class="oa-tickets-top">
+<h3 class="oa-tickets-name">Day ticket</h3>
+<span class="oa-tickets-price">€55.50</span>
+</div>
+<span class="oa-badge oa-tickets-coming-soon">Coming soon</span>
+</div>
+<div class="oa-card oa-tickets-card">
+<div class="oa-tickets-top">
+<h3 class="oa-tickets-name">VIP</h3>
+</div>
+<span class="oa-badge oa-tickets-sold-out">Sold out</span>
+</div>
+</div>
+</div>

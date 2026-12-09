@@ -1,0 +1,15 @@
+{
+  "proto": 1,
+  "collection": "seasons",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": [
+    {
+      "id": "<season-2>",
+      "deletedAt": "<time>"
+    }
+  ]
+}

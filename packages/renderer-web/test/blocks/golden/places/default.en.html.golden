@@ -1,0 +1,39 @@
+<section data-block-id="fx-places-default" class="band places places-grid">
+<div class="wrap">
+<div class="places-group">
+<ul class="places-items">
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">F</span>
+<div class="places-body">
+<h3 class="places-name">Festival grounds</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main gate</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main stage</h3>
+<p class="places-excerpt">Open air, standing only.</p>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">The Club</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">Talks tent</h3>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>

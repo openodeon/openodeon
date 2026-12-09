@@ -1,0 +1,59 @@
+# Smoke test from the bundle alone (no network): tabs, a detail screen, a favorite, search.
+#   maestro --device <udid> test maestro/smoke.yaml
+appId: com.openodeon.app
+---
+- launchApp:
+    clearState: true
+    arguments:
+      OdeonOffline: "YES"
+- extendedWaitUntil:
+    visible:
+      id: "screen.home"
+    timeout: 20000
+- assertVisible: "Home"
+# The programme tab, then the screen of a session of an activity.
+- tapOn:
+    id: "tab.programme"
+- assertVisible:
+    id: "screen.programme"
+- scrollUntilVisible:
+    element:
+      id: "session.5e550000-0000-4000-8000-000000000002"
+    direction: DOWN
+- tapOn:
+    id: "session.5e550000-0000-4000-8000-000000000002"
+- assertVisible:
+    id: "detail.title"
+- assertVisible: "Making of the festival"
+# Favorite it; the first favorite explains notifications once ("Not now" keeps them off); the
+# session is in the favorites under More.
+- tapOn:
+    id: "detail.favorite"
+- extendedWaitUntil:
+    visible:
+      id: "push.prompt.later"
+    timeout: 5000
+- tapOn:
+    id: "push.prompt.later"
+- tapOn:
+    id: "tab.more"
+- tapOn:
+    id: "more.favorites"
+- assertVisible: "My schedule"
+- assertVisible: "Making of the festival"
+# Search, as the person types; an artist's result is their lineup row.
+- tapOn:
+    id: "tab.home"
+- tapOn:
+    id: "open.search"
+- tapOn: "Search the event"
+- inputText: "etoil"
+- extendedWaitUntil:
+    visible:
+      id: "participant.9a470000-0000-4000-8000-000000000001"
+    timeout: 5000
+- tapOn:
+    id: "participant.9a470000-0000-4000-8000-000000000001"
+- assertVisible:
+    id: "detail.title"
+- assertVisible: "Les Étoiles"

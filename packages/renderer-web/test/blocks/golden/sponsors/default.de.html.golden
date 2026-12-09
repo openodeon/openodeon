@@ -1,0 +1,13 @@
+<section data-block-id="fx-sponsors-default" class="band sponsors sponsors-tiers">
+<div class="wrap">
+<div class="sponsors-tier">
+<ul class="sponsors-logos">
+<li class="sponsors-logo" data-odeon-partner="ba470000-0000-4000-8000-000000000001">
+<a href="https://brasserie.example" rel="noopener">
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>

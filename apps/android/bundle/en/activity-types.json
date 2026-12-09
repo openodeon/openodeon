@@ -1,0 +1,176 @@
+{
+  "proto": 1,
+  "collection": "activity-types",
+  "cursor": "9370000000000000000982",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "392ab989-d168-44c8-b099-6d45e1f45277",
+      "name": "Talk",
+      "namePlural": "Talks",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "title": "Idioma",
+            "type": "string",
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object"
+      },
+      "roles": [
+        {
+          "key": "speaker",
+          "label": "Speaker"
+        },
+        {
+          "key": "moderator",
+          "label": "Chair"
+        }
+      ],
+      "position": 0,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.358261Z"
+    },
+    {
+      "id": "28ba5393-b380-4cc6-96a4-a87c4e64e8ab",
+      "name": "Workshop",
+      "namePlural": "Workshops",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bring": {
+            "title": "Qué traer",
+            "type": "string",
+            "x-odeon-translatable": true
+          },
+          "level": {
+            "title": "Nivel",
+            "type": "string",
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object"
+      },
+      "roles": [
+        {
+          "key": "teacher",
+          "label": "Teacher"
+        }
+      ],
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.360312Z"
+    },
+    {
+      "id": "6f0d56d3-1651-48cb-8f25-57cfe5059e12",
+      "name": "Kids' activity",
+      "namePlural": "Kids' activities",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ages": {
+            "title": "Edades",
+            "type": "string",
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object"
+      },
+      "roles": [
+        {
+          "key": "host",
+          "label": "With"
+        }
+      ],
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.361764Z"
+    },
+    {
+      "id": "d3972dc4-6a12-43e7-9596-4bd818ed04a2",
+      "name": "Wellness session",
+      "namePlural": "Wellness",
+      "sessionsName": "Classes",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bring": {
+            "title": "Qué traer",
+            "type": "string",
+            "x-odeon-translatable": true
+          },
+          "level": {
+            "title": "Nivel",
+            "type": "string",
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object"
+      },
+      "roles": [
+        {
+          "key": "teacher",
+          "label": "Teacher"
+        }
+      ],
+      "position": 3,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.363374Z"
+    },
+    {
+      "id": "0bb061d9-f689-4900-973e-3d4e9e71dee5",
+      "name": "Screening",
+      "namePlural": "Open-air cinema",
+      "sessionsName": "Showings",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "director": {
+            "title": "Dirección",
+            "type": "string"
+          },
+          "language": {
+            "title": "Idioma",
+            "type": "string",
+            "x-odeon-translatable": true
+          },
+          "runtime": {
+            "title": "Duración",
+            "type": "string",
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object"
+      },
+      "roles": [
+        {
+          "key": "guest",
+          "label": "Introduced by"
+        }
+      ],
+      "position": 4,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.364921Z"
+    },
+    {
+      "id": "19744221-87ac-4a0f-9578-a567df7cefdf",
+      "name": "Exhibition",
+      "namePlural": "Exhibitions",
+      "sessionsName": "Guided tours",
+      "roles": [
+        {
+          "key": "artist",
+          "label": "Artist"
+        }
+      ],
+      "position": 5,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:15.36642Z"
+    }
+  ],
+  "tombstones": []
+}

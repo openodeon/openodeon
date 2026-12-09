@@ -1,0 +1,30 @@
+{
+  "name": "@openodeon/codegen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generates Swift, Kotlin, Rust and JSON Schema from @openodeon/schema.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/cli.ts generate",
+    "check": "node src/cli.ts check",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "verify:swift": "sh scripts/verify-swift.sh",
+    "verify:kotlin": "sh scripts/verify-kotlin.sh",
+    "verify:rust": "sh scripts/verify-rust.sh"
+  },
+  "dependencies": {
+    "@lingui/format-po": "catalog:",
+    "@messageformat/parser": "catalog:",
+    "@openodeon/core": "workspace:*",
+    "@openodeon/schema": "workspace:*",
+    "oxfmt": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The integration test runs the server app in process. It imports the server's test harness by
+    // path (the MIT SDK does not depend on the AGPL server), so the binding the server loads and the
+    // server's sources are named here.
+    "typecheck": {
+      "dependsOn": ["^build", "@openodeon/core-node#build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/server/src/**",
+        "$TURBO_ROOT$/apps/server/test/**",
+        "$TURBO_ROOT$/packages/core/src/**",
+        "$TURBO_ROOT$/packages/db/src/**",
+        "$TURBO_ROOT$/packages/db/test/**"
+      ]
+    },
+    "test": {
+      "dependsOn": ["^build", "@openodeon/core-node#build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/server/src/**",
+        "$TURBO_ROOT$/apps/server/test/**",
+        "$TURBO_ROOT$/packages/core/src/**",
+        "$TURBO_ROOT$/packages/db/src/**",
+        "$TURBO_ROOT$/packages/db/test/**",
+        "$TURBO_ROOT$/packages/db/migrations/**"
+      ]
+    }
+  }
+}

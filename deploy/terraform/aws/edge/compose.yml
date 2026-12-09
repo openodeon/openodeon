@@ -1,0 +1,72 @@
+# The edge of an AWS install: Caddy and the site only. The server runs on ECS and the database on
+# RDS. user-data.sh.tftpl writes this file to /opt/odeon/compose.yml and the .env beside it.
+#
+# Both services use the host's network: Caddy reaches the site on 127.0.0.1:3001 and the server
+# tasks through the VPC's DNS, and tens of thousands of streams pass no Docker NAT. The security
+# group opens only 80 and 443.
+
+name: odeon-edge
+
+services:
+  # The public website of every event, found by the Host header. Reads the server's
+  # public API at its private DNS name; no database access.
+  site:
+    image: ${ODEON_SITE_IMAGE:?}
+    network_mode: host
+    environment:
+      ODEON_API_URL: http://${ODEON_SERVER_HOST:?}:3000
+      ODEON_SITE_PORT: 3001
+      ODEON_SITE_EVENT: ${ODEON_SITE_EVENT:-}
+      # Only Caddy, on loopback, is in front.
+      ODEON_TRUSTED_PROXIES: 127.0.0.0/8,::1/128
+      ODEON_SITE_ADMIN_ORIGINS: https://${ODEON_API_HOST:?}
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${ODEON_AWS_REGION:?}
+        awslogs-group: ${ODEON_EDGE_LOG_GROUP:?}
+        awslogs-create-group: "false"
+        tag: site
+    restart: unless-stopped
+
+  caddy:
+    image: ${ODEON_CADDY_IMAGE:?}
+    network_mode: host
+    environment:
+      ODEON_ACME_EMAIL: ${ODEON_ACME_EMAIL:?}
+      ODEON_API_HOST: ${ODEON_API_HOST:?}
+      ODEON_SERVER_HOST: ${ODEON_SERVER_HOST:?}
+      ODEON_TLS_ISSUER: ${ODEON_TLS_ISSUER:-acme}
+      # Caddy holds every live stream, at about 160 KB each with this setting and 185 KB with
+      # Go's default of 100; it costs a few points of CPU.
+      GOGC: "25"
+    # What the machine has less 512 MiB for the site and the system (deploy-site.sh). Without a
+    # limit a full machine stops answering, the API included; with it the kernel ends Caddy alone
+    # and Docker starts it again. Caddy sets its GOMEMLIMIT to 90% of it.
+    mem_limit: ${ODEON_CADDY_MEMORY:?}
+    memswap_limit: ${ODEON_CADDY_MEMORY:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates and the ACME account. Lost with the machine, and issued again.
+      - /var/lib/odeon/caddy/data:/data
+      - /var/lib/odeon/caddy/config:/config
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${ODEON_AWS_REGION:?}
+        awslogs-group: ${ODEON_EDGE_LOG_GROUP:?}
+        awslogs-create-group: "false"
+        tag: caddy
+    depends_on:
+      site:
+        condition: service_started
+    restart: unless-stopped

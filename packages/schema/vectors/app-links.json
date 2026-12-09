@@ -1,0 +1,1781 @@
+{
+  "description": "App link vectors (crates/core/src/app_link.rs, packages/schema/src/app-link.ts, CONTRACT.md \"App links\"). An expected value is what an address opens: {kind: home}, {kind: entity, entity, id}, {kind: screen, id}, {kind: collection, key, id}, {kind: map, mapId, feature}, {kind: settings}, {kind: order | ticket, token}, {kind: badClaim, claim: order | ticket} for a buyer's link whose token is not one of its kind, or null for an address that is refused. targets: what follows <scheme>:// (scheme, which refuses what the grammar does not allow) and what follows an app link's path (web, which opens the closest parent the grammar allows, else the home). The server reads a target as the scheme does, but for three things: the empty target is the home, settings is refused, and a bad claim is refused. addresses: a whole address in a build, which answers its URL scheme and the https hosts with the path its app links are under. claimed: a target handed over outside an address, by a link claim or an install referrer, read as the web reads it; null when it is empty, is an address of its own, or carries a buyer's link. ids, collectionKeys, featureIds: what is one and what is not. tokens: an access token and what it names (order, view, manage), or null. written: a target and the one form it is written in after <scheme>:// or an app link's path, which reads back as the same target; the server writes no settings.",
+  "ids": {
+    "valid": [
+      "a",
+      "abc_D-9",
+      "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "invalid": [
+      "",
+      "a b",
+      "a.b",
+      "a/b",
+      "é",
+      "place:p1",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "collectionKeys": {
+    "valid": [
+      "trucks",
+      "food-trucks",
+      "a1-b2-c3",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "invalid": [
+      "",
+      "Trucks",
+      "-trucks",
+      "trucks-",
+      "food--trucks",
+      "food_trucks",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "featureIds": {
+    "valid": ["f1", "place:b1", "place:0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"],
+    "invalid": ["", "place:", "place:a b", "place:place:b1", "stage:b1"]
+  },
+  "tokens": [
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": "order"
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": "view"
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.m.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": "manage"
+    },
+    {
+      "token": "",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.x.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-.x",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-A",
+      "expected": null
+    },
+    {
+      "token": "0B7C1F2E-3A4B-4C5D-8E9F-A0B1C2D3E4F5.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_+",
+      "expected": null
+    },
+    {
+      "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.",
+      "expected": null
+    }
+  ],
+  "targets": [
+    {
+      "target": "session/abc_D-9",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc_D-9"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc_D-9"
+      }
+    },
+    {
+      "target": "activity/abc_D-9",
+      "scheme": {
+        "kind": "entity",
+        "entity": "activity",
+        "id": "abc_D-9"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "activity",
+        "id": "abc_D-9"
+      }
+    },
+    {
+      "target": "participant/abc_D-9",
+      "scheme": {
+        "kind": "entity",
+        "entity": "participant",
+        "id": "abc_D-9"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "participant",
+        "id": "abc_D-9"
+      }
+    },
+    {
+      "target": "place/abc_D-9",
+      "scheme": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "abc_D-9"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "abc_D-9"
+      }
+    },
+    {
+      "target": "article/abc_D-9",
+      "scheme": {
+        "kind": "entity",
+        "entity": "article",
+        "id": "abc_D-9"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "article",
+        "id": "abc_D-9"
+      }
+    },
+    {
+      "target": "session/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      }
+    },
+    {
+      "target": "screen/faq",
+      "scheme": {
+        "kind": "screen",
+        "id": "faq"
+      },
+      "web": {
+        "kind": "screen",
+        "id": "faq"
+      }
+    },
+    {
+      "target": "collection/food-trucks/c1",
+      "scheme": {
+        "kind": "collection",
+        "key": "food-trucks",
+        "id": "c1"
+      },
+      "web": {
+        "kind": "collection",
+        "key": "food-trucks",
+        "id": "c1"
+      }
+    },
+    {
+      "target": "collection/stalls2/x_1",
+      "scheme": {
+        "kind": "collection",
+        "key": "stalls2",
+        "id": "x_1"
+      },
+      "web": {
+        "kind": "collection",
+        "key": "stalls2",
+        "id": "x_1"
+      }
+    },
+    {
+      "target": "map",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": null
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": null
+      }
+    },
+    {
+      "target": "map/m1",
+      "scheme": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": null
+      },
+      "web": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": null
+      }
+    },
+    {
+      "target": "map?feature=f2",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f2"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f2"
+      }
+    },
+    {
+      "target": "map/m1?feature=place:b1",
+      "scheme": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:b1"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:b1"
+      }
+    },
+    {
+      "target": "map/m1?feature=place%3A0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5",
+      "scheme": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      }
+    },
+    {
+      "target": "map?feature=",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": null
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": null
+      },
+      "note": "An empty feature is none."
+    },
+    {
+      "target": "settings",
+      "scheme": {
+        "kind": "settings"
+      },
+      "web": {
+        "kind": "home"
+      },
+      "note": "A screen of the app, not content: the scheme's only."
+    },
+    {
+      "target": "settings/",
+      "scheme": {
+        "kind": "settings"
+      },
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "No target: an app link's home; the scheme has none."
+    },
+    {
+      "target": "/",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/abc/",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "note": "Empty segments are dropped."
+    },
+    {
+      "target": "session//abc",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      }
+    },
+    {
+      "target": "map/m1/",
+      "scheme": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": null
+      },
+      "web": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": null
+      }
+    },
+    {
+      "target": "collection/trucks/c1/",
+      "scheme": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      },
+      "web": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      }
+    },
+    {
+      "target": "SESSION/abc",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "note": "The kind in any case."
+    },
+    {
+      "target": "Place/p1",
+      "scheme": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      }
+    },
+    {
+      "target": "MAP?feature=f1",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f1"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f1"
+      }
+    },
+    {
+      "target": "Collection/trucks/c1",
+      "scheme": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      },
+      "web": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      }
+    },
+    {
+      "target": "SETTINGS",
+      "scheme": {
+        "kind": "settings"
+      },
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/abc?utm_source=mail",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "note": "The query is ignored but for a map's first feature."
+    },
+    {
+      "target": "screen/faq?utm_source=mail&utm_medium=poster",
+      "scheme": {
+        "kind": "screen",
+        "id": "faq"
+      },
+      "web": {
+        "kind": "screen",
+        "id": "faq"
+      }
+    },
+    {
+      "target": "map?feature=a&x=1",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "a"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "a"
+      }
+    },
+    {
+      "target": "map/m1?x=1&feature=a",
+      "scheme": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "a"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "a"
+      }
+    },
+    {
+      "target": "map?feature=a&feature=b",
+      "scheme": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "a"
+      },
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "a"
+      }
+    },
+    {
+      "target": "session/abc#top",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      },
+      "note": "A fragment is dropped."
+    },
+    {
+      "target": "%73ession/5e55",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "note": "Segments are percent-decoded once."
+    },
+    {
+      "target": "session/5e%35%35",
+      "scheme": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "target": "place/p%31",
+      "scheme": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      },
+      "web": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      }
+    },
+    {
+      "target": "session",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/a/b",
+      "scheme": null,
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "a"
+      },
+      "note": "Extra segments: the closest parent."
+    },
+    {
+      "target": "session/abc/reviews",
+      "scheme": null,
+      "web": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      }
+    },
+    {
+      "target": "map/a1/b2",
+      "scheme": null,
+      "web": {
+        "kind": "map",
+        "mapId": "a1",
+        "feature": null
+      }
+    },
+    {
+      "target": "collection/trucks/c1/menu",
+      "scheme": null,
+      "web": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      }
+    },
+    {
+      "target": "collection",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/trucks",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/Trucks/c1",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/-trucks/c1",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/trucks-/c1",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/food--trucks/c1",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/food_trucks/c1",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "collection/trucks/%2E%2E%2Fx",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "partner/x",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "A kind the grammar does not know."
+    },
+    {
+      "target": "lineup",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "lineup/2027",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/%2E%2E%2Fx",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "Decoded, not an id."
+    },
+    {
+      "target": "session/../x",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/a.b",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/ab%20c",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/%2561bc",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "Decoded once: %61bc is not an id."
+    },
+    {
+      "target": "session%2F5e55",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "An encoded slash is not a separator."
+    },
+    {
+      "target": "session/ab%",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "A malformed escape."
+    },
+    {
+      "target": "session/%ZZ",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/%FF",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "Not UTF-8."
+    },
+    {
+      "target": "session/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "An id of 65 characters."
+    },
+    {
+      "target": "map?feature=a%20b",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "map/m1?feature=place:a%20b",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "map?feature=a+b",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "map/m%20?feature=a",
+      "scheme": null,
+      "web": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "a"
+      },
+      "note": "The map id is not one: the parent is the map, on the feature."
+    },
+    {
+      "target": "map?feature=%ZZ",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "settings/x",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "screen",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "screen/a/b",
+      "scheme": null,
+      "web": {
+        "kind": "screen",
+        "id": "a"
+      }
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "note": "A buyer's link: the token of its kind."
+    },
+    {
+      "target": "ticket/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "ticket",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "ticket",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-"
+      }
+    },
+    {
+      "target": "ticket/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.m.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "ticket",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.m.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "ticket",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.m.A1b2C3d4E5f6G7h8I9j0_-"
+      }
+    },
+    {
+      "target": "ORDER/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-?utm_source=mail",
+      "scheme": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      }
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-/",
+      "scheme": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      }
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "note": "A token of the other kind: a bad claim, in either form, never a parent or the home."
+    },
+    {
+      "target": "ticket/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "ticket/t1?utm_source=mail",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "order",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "order"
+      }
+    },
+    {
+      "target": "ticket/",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-/x",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "order"
+      }
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "order"
+      }
+    },
+    {
+      "target": "ticket/0B7C1F2E-3A4B-4C5D-8E9F-A0B1C2D3E4F5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "order/%ZZ",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "order"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "order"
+      }
+    },
+    {
+      "target": "ticket/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.x.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "%6Frder/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "web": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "note": "The kind of a buyer's link is decoded like any other."
+    },
+    {
+      "target": "%74icket/t1",
+      "scheme": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      },
+      "web": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "target": "ticKet/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      },
+      "note": "Only ASCII letters are read in any case: the Kelvin sign is not a k."
+    },
+    {
+      "target": "tic%E2%84%AAet/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-",
+      "scheme": null,
+      "web": {
+        "kind": "home"
+      }
+    }
+  ],
+  "addresses": [
+    {
+      "address": "fest://session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "address": "FEST://participant/p1",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "participant",
+        "id": "p1"
+      },
+      "note": "The scheme in any case."
+    },
+    {
+      "address": "fest://settings",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "settings"
+      }
+    },
+    {
+      "address": "fest://settings/",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "settings"
+      }
+    },
+    {
+      "address": "fest://map/m1?feature=place:b1",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:b1"
+      }
+    },
+    {
+      "address": "fest://",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "The scheme has no home."
+    },
+    {
+      "address": "fest://lineup",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "fest://session/a/b",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "other://session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "festival://session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "fest:session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://example.org/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "fest://session/5e55",
+      "build": {
+        "scheme": null,
+        "hosts": [],
+        "path": ""
+      },
+      "expected": null,
+      "note": "A build without a scheme."
+    },
+    {
+      "address": "https://fest.odeon.example/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/session/5e55/",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/map/m1?feature=place:b1",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:b1"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/map?feature=f2",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f2"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      },
+      "note": "The home opens the app where it is."
+    },
+    {
+      "address": "https://fest.odeon.example/app/",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app?utm_source=poster",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app#top",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/?x=1",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/settings",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      },
+      "note": "settings is not a target of the web."
+    },
+    {
+      "address": "https://fest.odeon.example/app/session/5e55/reviews",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/lineup",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/ticket/t1?utm_source=mail",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "badClaim",
+        "claim": "ticket"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example/app/order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      }
+    },
+    {
+      "address": "https://FEST.Odeon.EXAMPLE/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "note": "Hosts compare without case."
+    },
+    {
+      "address": "https://app.example.com/app/screen/faq",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "screen",
+        "id": "faq"
+      },
+      "note": "Any host of the build."
+    },
+    {
+      "address": "HTTPS://fest.odeon.example/app/Session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      }
+    },
+    {
+      "address": "https://fest.odeon.example:443/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "note": "Any port."
+    },
+    {
+      "address": "https://fest.odeon.example/app/session%2F5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://other.example.org/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "Only the build's hosts."
+    },
+    {
+      "address": "https://odeon.example/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example.evil.org/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example@evil.org/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "The host is what follows the user."
+    },
+    {
+      "address": "http://fest.odeon.example/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "https only."
+    },
+    {
+      "address": "https://fest.odeon.example/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example/",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example/programme/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example/apple",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "/apple is not under /app."
+    },
+    {
+      "address": "https://fest.odeon.example/app2/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example/apps/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://fest.odeon.example/App/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "The path is case-sensitive."
+    },
+    {
+      "address": "https://fest.odeon.example/ap%70/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": ["fest.odeon.example", "App.Example.com"],
+        "path": "/app"
+      },
+      "expected": null,
+      "note": "The path is matched as sent."
+    },
+    {
+      "address": "https://fest.odeon.example/app/session/5e55",
+      "build": {
+        "scheme": "fest",
+        "hosts": [],
+        "path": ""
+      },
+      "expected": null,
+      "note": "A build without link hosts."
+    },
+    {
+      "address": "https://odeon.example.org/app/e7e00000-0000-4000-8000-000000000001/session/5e55",
+      "build": {
+        "scheme": null,
+        "hosts": ["odeon.example.org"],
+        "path": "/app/e7e00000-0000-4000-8000-000000000001"
+      },
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "5e55"
+      },
+      "note": "A path with the event's id."
+    },
+    {
+      "address": "https://odeon.example.org/app/e7e00000-0000-4000-8000-000000000001",
+      "build": {
+        "scheme": null,
+        "hosts": ["odeon.example.org"],
+        "path": "/app/e7e00000-0000-4000-8000-000000000001"
+      },
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "address": "https://odeon.example.org/app/session/5e55",
+      "build": {
+        "scheme": null,
+        "hosts": ["odeon.example.org"],
+        "path": "/app/e7e00000-0000-4000-8000-000000000001"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://odeon.example.org/app/e7e00000-0000-4000-8000-000000000001x/session/5e55",
+      "build": {
+        "scheme": null,
+        "hosts": ["odeon.example.org"],
+        "path": "/app/e7e00000-0000-4000-8000-000000000001"
+      },
+      "expected": null
+    },
+    {
+      "address": "https://odeon.example.org/app/other-event/session/5e55",
+      "build": {
+        "scheme": null,
+        "hosts": ["odeon.example.org"],
+        "path": "/app/e7e00000-0000-4000-8000-000000000001"
+      },
+      "expected": null
+    }
+  ],
+  "claimed": [
+    {
+      "target": "session/abc",
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      }
+    },
+    {
+      "target": "map/m1?feature=f2",
+      "expected": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "f2"
+      }
+    },
+    {
+      "target": "collection/trucks/c1",
+      "expected": {
+        "kind": "collection",
+        "key": "trucks",
+        "id": "c1"
+      }
+    },
+    {
+      "target": "place/p%31",
+      "expected": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      }
+    },
+    {
+      "target": "place/p1/photos",
+      "expected": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "p1"
+      }
+    },
+    {
+      "target": "settings",
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session",
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "partner/x",
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "session/../x",
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "lineup/2027",
+      "expected": {
+        "kind": "home"
+      }
+    },
+    {
+      "target": "/session/abc",
+      "expected": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "abc"
+      }
+    },
+    {
+      "target": "",
+      "expected": null
+    },
+    {
+      "target": "https://evil.org/app/session/abc",
+      "expected": null
+    },
+    {
+      "target": "//evil.org/session/abc",
+      "expected": null
+    },
+    {
+      "target": "fest://session/abc",
+      "expected": null
+    },
+    {
+      "target": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-",
+      "expected": null
+    },
+    {
+      "target": "ticket/t1",
+      "expected": null
+    }
+  ],
+  "written": [
+    {
+      "target": {
+        "kind": "home"
+      },
+      "written": ""
+    },
+    {
+      "target": {
+        "kind": "entity",
+        "entity": "session",
+        "id": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      },
+      "written": "session/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+    },
+    {
+      "target": {
+        "kind": "entity",
+        "entity": "place",
+        "id": "abc_D-9"
+      },
+      "written": "place/abc_D-9"
+    },
+    {
+      "target": {
+        "kind": "screen",
+        "id": "faq"
+      },
+      "written": "screen/faq"
+    },
+    {
+      "target": {
+        "kind": "collection",
+        "key": "food-trucks",
+        "id": "c1"
+      },
+      "written": "collection/food-trucks/c1"
+    },
+    {
+      "target": {
+        "kind": "map",
+        "mapId": null,
+        "feature": null
+      },
+      "written": "map"
+    },
+    {
+      "target": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": null
+      },
+      "written": "map/m1"
+    },
+    {
+      "target": {
+        "kind": "map",
+        "mapId": null,
+        "feature": "f1"
+      },
+      "written": "map?feature=f1"
+    },
+    {
+      "target": {
+        "kind": "map",
+        "mapId": "m1",
+        "feature": "place:0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+      },
+      "written": "map/m1?feature=place%3A0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5"
+    },
+    {
+      "target": {
+        "kind": "settings"
+      },
+      "written": "settings"
+    },
+    {
+      "target": {
+        "kind": "order",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "written": "order/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.A1b2C3d4E5f6G7h8I9j0_-"
+    },
+    {
+      "target": {
+        "kind": "ticket",
+        "token": "0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-"
+      },
+      "written": "ticket/0b7c1f2e-3a4b-4c5d-8e9f-a0b1c2d3e4f5.v.A1b2C3d4E5f6G7h8I9j0_-"
+    }
+  ]
+}

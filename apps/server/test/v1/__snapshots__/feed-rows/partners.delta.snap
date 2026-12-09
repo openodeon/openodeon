@@ -1,0 +1,15 @@
+{
+  "proto": 1,
+  "collection": "partners",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": [
+    {
+      "id": "ba470000-0000-4000-8000-000000000001",
+      "deletedAt": "<time>"
+    }
+  ]
+}

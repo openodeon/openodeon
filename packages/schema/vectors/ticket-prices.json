@@ -1,0 +1,1045 @@
+{
+  "description": "The money of a ticket sale (packages/schema/src/ticket-prices.ts, codes.ts): currency exponents, discounts per ticket, the tax a tax-inclusive price holds (rounded per ticket, a half up), receipt totals per rate, amounts written as decimals, the smallest charge, and which tickets of a basket take a code (`applyCode`).",
+  "exponents": [
+    {
+      "currency": "EUR",
+      "expected": 2
+    },
+    {
+      "currency": "eur",
+      "expected": 2
+    },
+    {
+      "currency": "USD",
+      "expected": 2
+    },
+    {
+      "currency": "JPY",
+      "expected": 0
+    },
+    {
+      "currency": "KRW",
+      "expected": 0
+    },
+    {
+      "currency": "KWD",
+      "expected": 3
+    },
+    {
+      "currency": "CLF",
+      "expected": 4
+    }
+  ],
+  "discounts": [
+    {
+      "name": "no discount",
+      "listPrice": 1000,
+      "expected": 1000
+    },
+    {
+      "name": "set",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "set",
+        "value": 500
+      },
+      "expected": 500
+    },
+    {
+      "name": "set to free",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "set",
+        "value": 0
+      },
+      "expected": 0
+    },
+    {
+      "name": "set above the list price keeps the list price",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "set",
+        "value": 1500
+      },
+      "expected": 1000
+    },
+    {
+      "name": "subtract",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "subtract",
+        "value": 250
+      },
+      "expected": 750
+    },
+    {
+      "name": "subtract more than the price",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "subtract",
+        "value": 1500
+      },
+      "expected": 0
+    },
+    {
+      "name": "percent",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "percent",
+        "value": 15
+      },
+      "expected": 850
+    },
+    {
+      "name": "percent with decimals",
+      "listPrice": 1000,
+      "discount": {
+        "effect": "percent",
+        "value": 33.333
+      },
+      "expected": 667
+    },
+    {
+      "name": "percent rounds a half up",
+      "listPrice": 999,
+      "discount": {
+        "effect": "percent",
+        "value": 12.5
+      },
+      "expected": 874
+    },
+    {
+      "name": "percent of all",
+      "listPrice": 999,
+      "discount": {
+        "effect": "percent",
+        "value": 100
+      },
+      "expected": 0
+    },
+    {
+      "name": "percent of a zero-decimal currency",
+      "listPrice": 1500,
+      "discount": {
+        "effect": "percent",
+        "value": 10
+      },
+      "expected": 1350
+    }
+  ],
+  "taxes": [
+    {
+      "name": "exact",
+      "price": 1200,
+      "taxRate": 20,
+      "expected": 200
+    },
+    {
+      "name": "rounds down",
+      "price": 1000,
+      "taxRate": 7.7,
+      "expected": 71
+    },
+    {
+      "name": "rounds down again",
+      "price": 999,
+      "taxRate": 5.5,
+      "expected": 52
+    },
+    {
+      "name": "a cent under a half",
+      "price": 1,
+      "taxRate": 21,
+      "expected": 0
+    },
+    {
+      "name": "rounds up",
+      "price": 3,
+      "taxRate": 21,
+      "expected": 1
+    },
+    {
+      "name": "a half rounds up",
+      "price": 5,
+      "taxRate": 100,
+      "expected": 3
+    },
+    {
+      "name": "zero-decimal currency",
+      "price": 1500,
+      "taxRate": 10,
+      "expected": 136
+    },
+    {
+      "name": "free",
+      "price": 0,
+      "taxRate": 20,
+      "expected": 0
+    },
+    {
+      "name": "no rate",
+      "price": 1000,
+      "expected": 0
+    },
+    {
+      "name": "rate zero",
+      "price": 1000,
+      "taxRate": 0,
+      "expected": 0
+    }
+  ],
+  "tickets": [
+    {
+      "name": "discount before tax",
+      "listPrice": 1200,
+      "taxRate": 20,
+      "discount": {
+        "effect": "percent",
+        "value": 50
+      },
+      "expected": {
+        "listPrice": 1200,
+        "discount": 600,
+        "price": 600,
+        "tax": 100,
+        "taxRate": 20
+      }
+    },
+    {
+      "name": "no discount, no rate",
+      "listPrice": 800,
+      "expected": {
+        "listPrice": 800,
+        "discount": 0,
+        "price": 800,
+        "tax": 0,
+        "taxRate": 0
+      }
+    },
+    {
+      "name": "subtract in a zero-decimal currency, tax per ticket",
+      "listPrice": 1500,
+      "taxRate": 10,
+      "discount": {
+        "effect": "subtract",
+        "value": 500
+      },
+      "expected": {
+        "listPrice": 1500,
+        "discount": 500,
+        "price": 1000,
+        "tax": 91,
+        "taxRate": 10
+      }
+    }
+  ],
+  "lines": [
+    {
+      "name": "tax per ticket, summed",
+      "listPrice": 1000,
+      "quantity": 3,
+      "taxRate": 7.7,
+      "expected": {
+        "listPrice": 1000,
+        "discount": 0,
+        "price": 1000,
+        "tax": 71,
+        "taxRate": 7.7,
+        "quantity": 3,
+        "total": 3000,
+        "taxTotal": 213
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "name": "per rate, ascending",
+      "tickets": [
+        {
+          "price": 1200,
+          "tax": 200,
+          "taxRate": 20
+        },
+        {
+          "price": 1200,
+          "tax": 200,
+          "taxRate": 20
+        },
+        {
+          "price": 1000,
+          "tax": 71,
+          "taxRate": 7.7
+        },
+        {
+          "price": 500,
+          "tax": 0,
+          "taxRate": 0
+        }
+      ],
+      "expected": {
+        "total": 3900,
+        "tax": 471,
+        "taxes": [
+          {
+            "rate": 0,
+            "gross": 500,
+            "tax": 0,
+            "net": 500
+          },
+          {
+            "rate": 7.7,
+            "gross": 1000,
+            "tax": 71,
+            "net": 929
+          },
+          {
+            "rate": 20,
+            "gross": 2400,
+            "tax": 400,
+            "net": 2000
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing",
+      "tickets": [],
+      "expected": {
+        "total": 0,
+        "tax": 0,
+        "taxes": []
+      }
+    }
+  ],
+  "formats": [
+    {
+      "amount": 1250,
+      "currency": "EUR",
+      "expected": "12.50"
+    },
+    {
+      "amount": 5,
+      "currency": "EUR",
+      "expected": "0.05"
+    },
+    {
+      "amount": -5,
+      "currency": "EUR",
+      "expected": "-0.05"
+    },
+    {
+      "amount": 0,
+      "currency": "EUR",
+      "expected": "0.00"
+    },
+    {
+      "amount": 1250,
+      "currency": "JPY",
+      "expected": "1250"
+    },
+    {
+      "amount": 1234,
+      "currency": "KWD",
+      "expected": "1.234"
+    }
+  ],
+  "minimums": [
+    {
+      "currency": "EUR",
+      "expected": 50
+    },
+    {
+      "currency": "usd",
+      "expected": 50
+    },
+    {
+      "currency": "GBP",
+      "expected": 30
+    },
+    {
+      "currency": "JPY",
+      "expected": 50
+    },
+    {
+      "currency": "XYZ",
+      "expected": 50
+    }
+  ],
+  "codes": [
+    {
+      "name": "only the tickets in scope, mixed tax rates",
+      "lines": [
+        {
+          "ticketTypeId": "pass",
+          "pools": ["p"],
+          "listPrice": 5000,
+          "taxRate": 21,
+          "quantity": 2
+        },
+        {
+          "ticketTypeId": "reduced",
+          "pools": ["p"],
+          "listPrice": 3000,
+          "taxRate": 10,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 50,
+        "appliesTo": "ticketTypes",
+        "ticketTypeIds": ["pass"]
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 2,
+            "coded": true,
+            "listPrice": 5000,
+            "discount": 2500,
+            "price": 2500,
+            "tax": 434,
+            "taxRate": 21
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 3000,
+            "discount": 0,
+            "price": 3000,
+            "tax": 273,
+            "taxRate": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "every type, said so",
+      "lines": [
+        {
+          "ticketTypeId": "a",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "b",
+          "sessionId": "s1",
+          "pools": [],
+          "listPrice": 800,
+          "taxRate": 7.7,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "subtract",
+        "value": 100,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1000,
+            "discount": 100,
+            "price": 900,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 800,
+            "discount": 100,
+            "price": 700,
+            "tax": 50,
+            "taxRate": 7.7
+          }
+        ]
+      }
+    },
+    {
+      "name": "a session's code, a pool's code",
+      "lines": [
+        {
+          "ticketTypeId": "adult",
+          "sessionId": "s1",
+          "pools": ["room1"],
+          "listPrice": 1200,
+          "taxRate": 10,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "adult",
+          "sessionId": "s2",
+          "pools": ["room2"],
+          "listPrice": 1200,
+          "taxRate": 10,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "set",
+        "value": 900,
+        "appliesTo": "session",
+        "sessionId": "s2"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 1,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 1200,
+            "discount": 0,
+            "price": 1200,
+            "tax": 109,
+            "taxRate": 10
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1200,
+            "discount": 300,
+            "price": 900,
+            "tax": 82,
+            "taxRate": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "a pool's code",
+      "lines": [
+        {
+          "ticketTypeId": "adult",
+          "sessionId": "s1",
+          "pools": ["room1"],
+          "listPrice": 1200,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "pass",
+          "pools": ["passes"],
+          "listPrice": 5000,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 10,
+        "appliesTo": "allocation",
+        "allocationId": "passes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 1,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 1200,
+            "discount": 0,
+            "price": 1200,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 5000,
+            "discount": 500,
+            "price": 4500,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "maxPerOrder splits a line",
+      "lines": [
+        {
+          "ticketTypeId": "pass",
+          "pools": [],
+          "listPrice": 5000,
+          "quantity": 3
+        }
+      ],
+      "code": {
+        "effect": "subtract",
+        "value": 1000,
+        "appliesTo": "allTypes",
+        "maxPerOrder": 2
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 2,
+            "coded": true,
+            "listPrice": 5000,
+            "discount": 1000,
+            "price": 4000,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 5000,
+            "discount": 0,
+            "price": 5000,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "the uses left cap it too, in line order",
+      "lines": [
+        {
+          "ticketTypeId": "a",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "b",
+          "pools": [],
+          "listPrice": 2000,
+          "quantity": 2
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 25,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": 2,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1000,
+            "discount": 250,
+            "price": 750,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 2000,
+            "discount": 500,
+            "price": 1500,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 2000,
+            "discount": 0,
+            "price": 2000,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "a locked line takes the code first",
+      "lines": [
+        {
+          "ticketTypeId": "pub",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 2
+        },
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 50,
+        "appliesTo": "ticketTypes",
+        "ticketTypeIds": ["pub", "crew"],
+        "maxPerOrder": 2
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1000,
+            "discount": 500,
+            "price": 500,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 1000,
+            "discount": 0,
+            "price": 1000,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1000,
+            "discount": 500,
+            "price": 500,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "an unlock-only code takes no use on a public type",
+      "lines": [
+        {
+          "ticketTypeId": "pub",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 0,
+          "quantity": 2,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "none",
+        "appliesTo": "ticketTypes",
+        "ticketTypeIds": ["pub", "crew"]
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 2,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 1000,
+            "discount": 0,
+            "price": 1000,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 2,
+            "coded": true,
+            "listPrice": 0,
+            "discount": 0,
+            "price": 0,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "a ticket the code makes no cheaper does not take it",
+      "lines": [
+        {
+          "ticketTypeId": "free",
+          "pools": [],
+          "listPrice": 0,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "cheap",
+          "pools": [],
+          "listPrice": 400,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "set",
+        "value": 500,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 0,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 0,
+            "discount": 0,
+            "price": 0,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 400,
+            "discount": 0,
+            "price": 400,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "percent in a zero-decimal currency",
+      "lines": [
+        {
+          "ticketTypeId": "a",
+          "pools": [],
+          "listPrice": 1500,
+          "taxRate": 10,
+          "quantity": 1
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 33.333,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 1,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1500,
+            "discount": 500,
+            "price": 1000,
+            "tax": 91,
+            "taxRate": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "a locked line without a code",
+      "lines": [
+        {
+          "ticketTypeId": "pub",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1,
+          "locked": true
+        }
+      ],
+      "code": null,
+      "usesLeft": null,
+      "expected": {
+        "ok": false,
+        "reason": "code_required",
+        "index": 1
+      }
+    },
+    {
+      "name": "a locked line out of the code's scope",
+      "lines": [
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "none",
+        "appliesTo": "ticketTypes",
+        "ticketTypeIds": ["other"]
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": false,
+        "reason": "code_required",
+        "index": 0
+      }
+    },
+    {
+      "name": "a locked line beyond the order's limit",
+      "lines": [
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 3,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "none",
+        "appliesTo": "ticketTypes",
+        "ticketTypeIds": ["crew"],
+        "maxPerOrder": 5
+      },
+      "usesLeft": 2,
+      "expected": {
+        "ok": false,
+        "reason": "code_limit",
+        "index": 0,
+        "available": 2
+      }
+    },
+    {
+      "name": "a scope of every type does not unlock a locked line",
+      "lines": [
+        {
+          "ticketTypeId": "crew",
+          "pools": ["room"],
+          "listPrice": 1000,
+          "quantity": 1,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "percent",
+        "value": 20,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": false,
+        "reason": "code_required",
+        "index": 0
+      }
+    },
+    {
+      "name": "a pool's scope does not unlock a locked line drawing from it",
+      "lines": [
+        {
+          "ticketTypeId": "crew",
+          "pools": ["room"],
+          "listPrice": 1000,
+          "quantity": 1,
+          "locked": true
+        }
+      ],
+      "code": {
+        "effect": "none",
+        "appliesTo": "allocation",
+        "allocationId": "room"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": false,
+        "reason": "code_required",
+        "index": 0
+      }
+    },
+    {
+      "name": "a scope of every type leaves a restricted line at its price",
+      "lines": [
+        {
+          "ticketTypeId": "pub",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1
+        },
+        {
+          "ticketTypeId": "crew",
+          "pools": [],
+          "listPrice": 1000,
+          "quantity": 1,
+          "restricted": true
+        }
+      ],
+      "code": {
+        "effect": "subtract",
+        "value": 300,
+        "appliesTo": "allTypes"
+      },
+      "usesLeft": null,
+      "expected": {
+        "ok": true,
+        "uses": 1,
+        "lines": [
+          {
+            "index": 0,
+            "quantity": 1,
+            "coded": true,
+            "listPrice": 1000,
+            "discount": 300,
+            "price": 700,
+            "tax": 0,
+            "taxRate": 0
+          },
+          {
+            "index": 1,
+            "quantity": 1,
+            "coded": false,
+            "listPrice": 1000,
+            "discount": 0,
+            "price": 1000,
+            "tax": 0,
+            "taxRate": 0
+          }
+        ]
+      }
+    }
+  ]
+}

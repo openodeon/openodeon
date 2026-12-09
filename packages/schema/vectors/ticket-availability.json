@@ -1,0 +1,1024 @@
+{
+  "description": "Ticket availability vectors: what packages/schema/src/tickets.ts derives, the rules its doc comments state. pools: poolState({ size, taken, held }, previous) must equal expected. size null is unlimited; held is the part of taken live holds keep; previous is the availability last derived (absent: none). A pool with nothing left is inCheckout while holds keep part of it and their lapsing frees a ticket, else soldOut. It has few left at or under max(5, ceil(10% of size)) tickets left, and once previous is not onSale, under that plus max(2, ceil(5% of size)). stock: stockState(pools, previous), the worst pool deciding (soldOut, inCheckout, fewLeft, onSale). at: availabilityAt({ stock, onSaleAt, saleUntil }, now) must equal expected. sessions: sessionSales(input) must equal expected, and for each of at, sessionAvailabilityAt(that result, cancelled, now) must equal expected. saleEnds: passSaleUntil(type, edition) must equal expected (null: absent): a days type's sale ends when its last festival day ends (the start of the next day, at dayStartsAt in timeZone, 00:00 when absent; a start inside a skipped hour falls at the jump), an edition type's when the edition's last day (endsOn) ends, an earlier saleUntil ends it earlier, a later one is cut to that end; a session type, and an edition type of an edition without endsOn, keep their saleUntil. editionTypes: editionTypeAvailability(type, edition, pools, now), its window ending at passSaleUntil. money: minorToDecimal(amount, currency). Instants are RFC 3339; now compares as an instant.",
+  "pools": [
+    {
+      "name": "unlimited",
+      "pool": { "size": null, "taken": 1000 },
+      "expected": "onSale"
+    },
+    {
+      "name": "plenty left",
+      "pool": { "size": 100, "taken": 50 },
+      "expected": "onSale"
+    },
+    {
+      "name": "at the threshold",
+      "pool": { "size": 100, "taken": 90 },
+      "expected": "fewLeft"
+    },
+    {
+      "name": "one above the threshold",
+      "pool": { "size": 100, "taken": 89 },
+      "expected": "onSale"
+    },
+    {
+      "name": "one above the threshold, previously few left",
+      "pool": { "size": 100, "taken": 89 },
+      "previous": "fewLeft",
+      "expected": "fewLeft"
+    },
+    {
+      "name": "above the margin, previously few left",
+      "pool": { "size": 100, "taken": 84 },
+      "previous": "fewLeft",
+      "expected": "onSale"
+    },
+    {
+      "name": "at the margin, previously sold out",
+      "pool": { "size": 100, "taken": 85 },
+      "previous": "soldOut",
+      "expected": "fewLeft"
+    },
+    {
+      "name": "one above the threshold, previously on sale",
+      "pool": { "size": 100, "taken": 89 },
+      "previous": "onSale",
+      "expected": "onSale"
+    },
+    {
+      "name": "full with live holds",
+      "pool": { "size": 100, "taken": 100, "held": 3 },
+      "expected": "inCheckout"
+    },
+    {
+      "name": "full without holds",
+      "pool": { "size": 100, "taken": 100, "held": 0 },
+      "expected": "soldOut"
+    },
+    {
+      "name": "size lowered below sales, holds would free nothing",
+      "pool": { "size": 80, "taken": 100, "held": 10 },
+      "expected": "soldOut"
+    },
+    {
+      "name": "size lowered below sales, holds would free some",
+      "pool": { "size": 80, "taken": 100, "held": 30 },
+      "expected": "inCheckout"
+    },
+    {
+      "name": "small pool at the minimum threshold",
+      "pool": { "size": 20, "taken": 15 },
+      "expected": "fewLeft"
+    },
+    {
+      "name": "small pool within the minimum margin",
+      "pool": { "size": 20, "taken": 14 },
+      "previous": "fewLeft",
+      "expected": "fewLeft"
+    },
+    {
+      "name": "size zero",
+      "pool": { "size": 0, "taken": 0 },
+      "expected": "soldOut"
+    }
+  ],
+  "stock": [
+    { "name": "no pool", "pools": [], "expected": "onSale" },
+    {
+      "name": "one full pool with holds",
+      "pools": [
+        { "size": 100, "taken": 50 },
+        { "size": 40, "taken": 40, "held": 2 }
+      ],
+      "expected": "inCheckout"
+    },
+    {
+      "name": "few left and unlimited",
+      "pools": [
+        { "size": 100, "taken": 95 },
+        { "size": null, "taken": 0 }
+      ],
+      "expected": "fewLeft"
+    },
+    {
+      "name": "sold out wins over in checkout",
+      "pools": [
+        { "size": 100, "taken": 100, "held": 0 },
+        { "size": 40, "taken": 40, "held": 2 }
+      ],
+      "expected": "soldOut"
+    },
+    {
+      "name": "previous holds every pool with few left",
+      "pools": [
+        { "size": 100, "taken": 88 },
+        { "size": 1000, "taken": 0 }
+      ],
+      "previous": "inCheckout",
+      "expected": "fewLeft"
+    }
+  ],
+  "at": [
+    {
+      "name": "before the sale",
+      "sale": { "stock": "onSale", "onSaleAt": "2027-06-01T08:00:00Z" },
+      "now": "2027-05-31T08:00:00Z",
+      "expected": "comingSoon"
+    },
+    {
+      "name": "sold out during the sale",
+      "sale": {
+        "stock": "soldOut",
+        "onSaleAt": "2027-06-01T08:00:00Z",
+        "saleUntil": "2027-07-09T22:00:00Z"
+      },
+      "now": "2027-06-02T08:00:00Z",
+      "expected": "soldOut"
+    },
+    {
+      "name": "at the opening",
+      "sale": { "stock": "fewLeft", "onSaleAt": "2027-06-01T08:00:00Z" },
+      "now": "2027-06-01T08:00:00Z",
+      "expected": "fewLeft"
+    },
+    {
+      "name": "at the end",
+      "sale": { "stock": "onSale", "saleUntil": "2027-07-09T22:00:00Z" },
+      "now": "2027-07-09T22:00:00Z",
+      "expected": "ended"
+    },
+    {
+      "name": "before the sale, already ended by its stock",
+      "sale": { "stock": "ended", "onSaleAt": "2027-06-01T08:00:00Z" },
+      "now": "2027-05-01T08:00:00Z",
+      "expected": "ended"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "price list, a sub-pool sold out, a hidden type and a pass",
+      "input": {
+        "session": {
+          "id": "5e550000-0000-4000-8000-000000000001",
+          "startsAt": "2027-07-09T20:00:00Z",
+          "endsAt": "2027-07-09T22:00:00Z"
+        },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1400
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000b",
+            "price": 900
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000c",
+            "price": 0
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000d",
+            "price": 500
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-00000000000b",
+            "scope": "session",
+            "price": 1000,
+            "status": "published"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-00000000000c",
+            "scope": "session",
+            "price": 0,
+            "status": "published",
+            "hidden": true
+          },
+          {
+            "id": "7a000000-0000-4000-8000-00000000000d",
+            "scope": "session",
+            "price": 500,
+            "status": "draft"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-00000000000e",
+            "scope": "edition",
+            "price": 9000,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000001",
+            "sessionId": "5e550000-0000-4000-8000-000000000001",
+            "allTypes": true,
+            "size": 100,
+            "taken": 10
+          },
+          {
+            "id": "a1000000-0000-4000-8000-000000000002",
+            "sessionId": "5e550000-0000-4000-8000-000000000001",
+            "ticketTypeIds": ["7a000000-0000-4000-8000-00000000000b"],
+            "size": 10,
+            "taken": 10,
+            "held": 0
+          },
+          {
+            "id": "a1000000-0000-4000-8000-000000000003",
+            "ticketTypeIds": ["7a000000-0000-4000-8000-00000000000a"],
+            "size": null,
+            "taken": 0
+          },
+          {
+            "id": "a1000000-0000-4000-8000-000000000004",
+            "sessionId": "5e550000-0000-4000-8000-000000000099",
+            "allTypes": true,
+            "size": 1,
+            "taken": 1
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1400,
+            "saleUntil": "2027-07-09T22:00:00Z",
+            "public": true,
+            "stock": "onSale"
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000b",
+            "price": 900,
+            "saleUntil": "2027-07-09T22:00:00Z",
+            "public": true,
+            "stock": "soldOut"
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000c",
+            "price": 0,
+            "saleUntil": "2027-07-09T22:00:00Z",
+            "public": false,
+            "stock": "onSale"
+          }
+        ],
+        "priceMin": 9,
+        "priceMax": 14,
+        "currency": "EUR",
+        "saleUntil": "2027-07-09T22:00:00Z",
+        "availability": "onSale"
+      },
+      "at": [
+        {
+          "now": "2027-07-09T21:00:00Z",
+          "cancelled": false,
+          "expected": {
+            "availability": "onSale",
+            "types": {
+              "7a000000-0000-4000-8000-00000000000a": "onSale",
+              "7a000000-0000-4000-8000-00000000000b": "soldOut",
+              "7a000000-0000-4000-8000-00000000000c": "onSale"
+            }
+          }
+        },
+        {
+          "now": "2027-07-09T23:00:00Z",
+          "cancelled": false,
+          "expected": {
+            "availability": "ended",
+            "types": {
+              "7a000000-0000-4000-8000-00000000000a": "ended",
+              "7a000000-0000-4000-8000-00000000000b": "ended",
+              "7a000000-0000-4000-8000-00000000000c": "ended"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "overrides: a price, a window, a type disabled, one added, one without a price",
+      "input": {
+        "session": {
+          "id": "5e550000-0000-4000-8000-000000000002",
+          "startsAt": "2027-07-10T20:00:00Z"
+        },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1400
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000b",
+            "price": 900
+          }
+        ],
+        "overrides": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1500,
+            "saleFrom": "2027-06-01T08:00:00Z"
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000b",
+            "disabled": true
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-0000000000f1",
+            "price": 1800
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-0000000000f2",
+            "saleUntil": "2027-07-01T00:00:00Z"
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published",
+            "saleFrom": "2027-05-01T08:00:00Z"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-00000000000b",
+            "scope": "session",
+            "price": 1000,
+            "status": "published"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-0000000000f1",
+            "scope": "session",
+            "price": 2000,
+            "status": "published",
+            "saleFrom": "2027-06-15T08:00:00Z",
+            "saleUntil": "2027-07-10T19:00:00Z"
+          },
+          {
+            "id": "7a000000-0000-4000-8000-0000000000f2",
+            "scope": "session",
+            "price": 2500,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000005",
+            "sessionId": "5e550000-0000-4000-8000-000000000002",
+            "allTypes": true,
+            "size": 100,
+            "taken": 95
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1500,
+            "saleFrom": "2027-06-01T08:00:00Z",
+            "saleUntil": "2027-07-10T20:00:00Z",
+            "public": true,
+            "stock": "fewLeft"
+          },
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-0000000000f1",
+            "price": 1800,
+            "saleFrom": "2027-06-15T08:00:00Z",
+            "saleUntil": "2027-07-10T19:00:00Z",
+            "public": true,
+            "stock": "fewLeft"
+          }
+        ],
+        "priceMin": 15,
+        "priceMax": 18,
+        "currency": "EUR",
+        "onSaleAt": "2027-06-01T08:00:00Z",
+        "saleUntil": "2027-07-10T20:00:00Z",
+        "availability": "fewLeft"
+      },
+      "at": [
+        {
+          "now": "2027-05-15T08:00:00Z",
+          "cancelled": false,
+          "expected": {
+            "availability": "comingSoon",
+            "types": {
+              "7a000000-0000-4000-8000-00000000000a": "comingSoon",
+              "7a000000-0000-4000-8000-0000000000f1": "comingSoon"
+            }
+          }
+        },
+        {
+          "now": "2027-07-10T19:30:00Z",
+          "cancelled": false,
+          "expected": {
+            "availability": "fewLeft",
+            "types": {
+              "7a000000-0000-4000-8000-00000000000a": "fewLeft",
+              "7a000000-0000-4000-8000-0000000000f1": "ended"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancelled",
+      "input": {
+        "session": {
+          "id": "5e550000-0000-4000-8000-000000000003",
+          "startsAt": "2027-07-11T20:00:00Z",
+          "cancelledAt": "2027-07-01T10:00:00Z"
+        },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1400
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000006",
+            "sessionId": "5e550000-0000-4000-8000-000000000003",
+            "allTypes": true,
+            "size": 100,
+            "taken": 0
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1400,
+            "saleUntil": "2027-07-11T20:00:00Z",
+            "public": true,
+            "stock": "onSale"
+          }
+        ],
+        "priceMin": 14,
+        "currency": "EUR",
+        "saleUntil": "2027-07-11T20:00:00Z",
+        "availability": "ended"
+      },
+      "at": [
+        {
+          "now": "2027-07-05T10:00:00Z",
+          "cancelled": true,
+          "expected": {
+            "availability": "ended",
+            "types": { "7a000000-0000-4000-8000-00000000000a": "ended" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "free, with no times",
+      "input": {
+        "session": { "id": "5e550000-0000-4000-8000-000000000004" },
+        "currency": "EUR",
+        "prices": [{ "ticketTypeId": "7a000000-0000-4000-8000-00000000000a", "price": 0 }],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000007",
+            "sessionId": "5e550000-0000-4000-8000-000000000004",
+            "allTypes": true,
+            "size": null,
+            "taken": 0
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 0,
+            "public": true,
+            "stock": "onSale"
+          }
+        ],
+        "priceMin": 0,
+        "availability": "onSale"
+      },
+      "at": []
+    },
+    {
+      "name": "a currency without decimals, in checkout",
+      "input": {
+        "session": {
+          "id": "5e550000-0000-4000-8000-000000000005",
+          "startsAt": "2027-07-11T20:00:00Z"
+        },
+        "currency": "JPY",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1500
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000008",
+            "sessionId": "5e550000-0000-4000-8000-000000000005",
+            "allTypes": true,
+            "size": 50,
+            "taken": 50,
+            "held": 4
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1500,
+            "saleUntil": "2027-07-11T20:00:00Z",
+            "public": true,
+            "stock": "inCheckout"
+          }
+        ],
+        "priceMin": 1500,
+        "currency": "JPY",
+        "saleUntil": "2027-07-11T20:00:00Z",
+        "availability": "inCheckout"
+      },
+      "at": []
+    },
+    {
+      "name": "only a type that needs a code",
+      "input": {
+        "session": { "id": "5e550000-0000-4000-8000-000000000006" },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 500
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1200,
+            "status": "published",
+            "requiresCode": true
+          }
+        ],
+        "pools": []
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 500,
+            "public": false,
+            "stock": "onSale"
+          }
+        ]
+      },
+      "at": [
+        {
+          "now": "2027-07-05T10:00:00Z",
+          "cancelled": false,
+          "expected": {
+            "types": { "7a000000-0000-4000-8000-00000000000a": "onSale" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "few left held by the previous state",
+      "input": {
+        "session": { "id": "5e550000-0000-4000-8000-000000000007" },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1000
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1000,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000009",
+            "sessionId": "5e550000-0000-4000-8000-000000000007",
+            "allTypes": true,
+            "size": 100,
+            "taken": 88
+          }
+        ],
+        "previous": "fewLeft"
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1000,
+            "public": true,
+            "stock": "fewLeft"
+          }
+        ],
+        "priceMin": 10,
+        "currency": "EUR",
+        "availability": "fewLeft"
+      },
+      "at": []
+    },
+    {
+      "name": "the same stock without a previous state",
+      "input": {
+        "session": { "id": "5e550000-0000-4000-8000-000000000007" },
+        "currency": "EUR",
+        "prices": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1000
+          }
+        ],
+        "types": [
+          {
+            "id": "7a000000-0000-4000-8000-00000000000a",
+            "scope": "session",
+            "price": 1000,
+            "status": "published"
+          }
+        ],
+        "pools": [
+          {
+            "id": "a1000000-0000-4000-8000-000000000009",
+            "sessionId": "5e550000-0000-4000-8000-000000000007",
+            "allTypes": true,
+            "size": 100,
+            "taken": 88
+          }
+        ]
+      },
+      "expected": {
+        "types": [
+          {
+            "ticketTypeId": "7a000000-0000-4000-8000-00000000000a",
+            "price": 1000,
+            "public": true,
+            "stock": "onSale"
+          }
+        ],
+        "priceMin": 10,
+        "currency": "EUR",
+        "availability": "onSale"
+      },
+      "at": []
+    }
+  ],
+  "saleEnds": [
+    {
+      "name": "a day ticket of two days, no window",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08", "2027-07-09"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-07-10T04:00:00Z"
+    },
+    {
+      "name": "a day ticket whose window ends earlier",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08", "2027-07-09"],
+        "saleUntil": "2027-07-08T12:00:00Z"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-07-08T12:00:00Z"
+    },
+    {
+      "name": "a day ticket whose window ends later",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08"],
+        "saleUntil": "2027-08-01T00:00:00Z"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-07-09T04:00:00Z"
+    },
+    {
+      "name": "days listed out of order",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-09", "2027-07-07"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-07-10T04:00:00Z"
+    },
+    {
+      "name": "days start at midnight by default",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-09"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid"
+      },
+      "expected": "2027-07-09T22:00:00Z"
+    },
+    {
+      "name": "the next day starts inside the skipped hour",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-03-27"]
+      },
+      "edition": {
+        "endsOn": "2027-03-28",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "02:30"
+      },
+      "expected": "2027-03-28T01:00:00Z"
+    },
+    {
+      "name": "a pass, no window",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-07-12T04:00:00Z"
+    },
+    {
+      "name": "a pass of an edition without dates",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published"
+      },
+      "edition": {
+        "timeZone": "Europe/Madrid"
+      },
+      "expected": null
+    },
+    {
+      "name": "a pass of an edition without dates, with a window",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published",
+        "saleUntil": "2027-08-01T00:00:00Z"
+      },
+      "edition": {
+        "timeZone": "Europe/Madrid"
+      },
+      "expected": "2027-08-01T00:00:00Z"
+    },
+    {
+      "name": "a session type keeps its window",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000a",
+        "scope": "session",
+        "price": 1400,
+        "status": "published",
+        "saleUntil": "2027-08-01T00:00:00Z"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "expected": "2027-08-01T00:00:00Z"
+    }
+  ],
+  "editionTypes": [
+    {
+      "name": "a pass with few left",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [
+        {
+          "id": "a1000000-0000-4000-8000-000000000010",
+          "ticketTypeIds": ["7a000000-0000-4000-8000-00000000000e"],
+          "size": 1000,
+          "taken": 999
+        },
+        {
+          "id": "a1000000-0000-4000-8000-000000000011",
+          "sessionId": "5e550000-0000-4000-8000-000000000001",
+          "allTypes": true,
+          "size": 1,
+          "taken": 1
+        }
+      ],
+      "now": "2027-06-01T08:00:00Z",
+      "expected": "fewLeft"
+    },
+    {
+      "name": "a day ticket after its window, before its day",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "saleUntil": "2027-07-09T00:00:00Z",
+        "days": ["2027-07-10"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [],
+      "now": "2027-07-09T00:00:01Z",
+      "expected": "ended"
+    },
+    {
+      "name": "a day ticket of two days on its second day",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08", "2027-07-09"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [],
+      "now": "2027-07-09T10:00:00Z",
+      "expected": "onSale"
+    },
+    {
+      "name": "a day ticket in the night after its last day",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08", "2027-07-09"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [],
+      "now": "2027-07-10T03:59:59Z",
+      "expected": "onSale"
+    },
+    {
+      "name": "a day ticket the morning after its last day",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000f",
+        "scope": "days",
+        "price": 4000,
+        "status": "published",
+        "days": ["2027-07-08", "2027-07-09"]
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [],
+      "now": "2027-07-10T04:00:00Z",
+      "expected": "ended"
+    },
+    {
+      "name": "a pass once the edition is over",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [],
+      "now": "2027-07-12T04:00:00Z",
+      "expected": "ended"
+    },
+    {
+      "name": "a pass before its sale",
+      "type": {
+        "id": "7a000000-0000-4000-8000-00000000000e",
+        "scope": "edition",
+        "price": 9000,
+        "status": "published",
+        "saleFrom": "2027-03-01T10:00:00Z"
+      },
+      "edition": {
+        "endsOn": "2027-07-11",
+        "timeZone": "Europe/Madrid",
+        "dayStartsAt": "06:00"
+      },
+      "pools": [
+        {
+          "id": "a1000000-0000-4000-8000-000000000010",
+          "ticketTypeIds": ["7a000000-0000-4000-8000-00000000000e"],
+          "size": 1000,
+          "taken": 1000
+        }
+      ],
+      "now": "2027-02-01T10:00:00Z",
+      "expected": "comingSoon"
+    }
+  ],
+  "money": [
+    { "amount": 1250, "currency": "EUR", "expected": 12.5 },
+    { "amount": 5, "currency": "EUR", "expected": 0.05 },
+    { "amount": 1500, "currency": "JPY", "expected": 1500 },
+    { "amount": 12345, "currency": "KWD", "expected": 12.345 },
+    { "amount": 0, "currency": "USD", "expected": 0 }
+  ]
+}

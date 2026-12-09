@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+# Listed explicitly: the napi CLI creates temporary `crates/.bindings-node.napi-stage-*` dirs
+# during a build, and a `crates/*` glob would pick them up and break a parallel cargo run.
+members = [
+  "crates/core",
+  "crates/sync",
+  "crates/store",
+  "crates/bindings-node",
+  "crates/bindings-wasm",
+  "crates/bindings-uniffi",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+license = "AGPL-3.0-only"
+repository = "https://github.com/openodeon/openodeon"
+
+[workspace.dependencies]
+openodeon-core = { path = "crates/core" }
+openodeon-sync = { path = "crates/sync" }
+openodeon-store = { path = "crates/store" }
+# Bundled tzdb, no system lookup: every binding resolves times from the same data.
+# An old Android tzdata or an image without /usr/share/zoneinfo cannot change a result. The
+# database is about 87 KB of the gzipped wasm module. jiff with it measured about 28 KB smaller
+# gzipped than chrono with chrono-tz (114 KB against 142 KB in a scratch crate).
+jiff = { version = "1.0.3", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# Ticket secrets (crates/core/src/ticket.rs). Default features: the precomputed tables (`fast`)
+# for signing on the server, and private keys zeroed on drop.
+ed25519-dalek = "3.0.0"
+# Random scan nonces in openodeon Scan's check-in engine (crates/store/src/checkin).
+getrandom = "0.4.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+proptest = "1.12.0"
+# SQLite compiled into the binary (with FTS5), so every app runs the same SQLite whatever the OS
+# ships. No default features: no statement cache, no wasm FFI.
+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }
+sha2 = { version = "0.11.2", default-features = false }
+napi = { version = "3.16.3", default-features = false, features = ["napi4"] }
+napi-derive = "3.7.2"
+napi-build = "2.7.0"
+wasm-bindgen = "0.2.130"
+# Must equal the version in crates/bindings-uniffi/bindgen/Cargo.toml.
+uniffi = { version = "=0.33.0", default-features = false, features = ["macro-scaffolding"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# Used by wasm-pack for the wasm binding; size over speed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+panic = "abort"

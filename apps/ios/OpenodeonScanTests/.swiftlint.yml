@@ -1,0 +1,6 @@
+# Tests unwrap, try and cast by force: a failure there fails the test (../.swiftlint.yml).
+disabled_rules:
+  - force_unwrapping
+  - force_try
+  - force_cast
+  - implicitly_unwrapped_optional

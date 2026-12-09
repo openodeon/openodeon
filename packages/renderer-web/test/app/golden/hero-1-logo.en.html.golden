@@ -1,0 +1,26 @@
+<div data-block-id="fx-hero-logo" class="oa-hero">
+<div class="oa-hero-box">
+<span class="oa-media oa-hero-media">
+<span class="oa-art" style="--art-x:-10px;--art-y:-15px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-pemha2" x1="0.671" y1="0" x2="0.329" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.788">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.675">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-pemha2)">
+</rect>
+</svg>
+</span>
+</span>
+<div class="oa-hero-over" style="--hero-scrim:linear-gradient(to bottom,rgb(0 0 0/0) 0px,rgb(0 0 0/0.102) 35px,rgb(0 0 0/0.325) 70px,rgb(0 0 0/0.548) 105px,rgb(0 0 0/0.65) 140px,rgb(0 0 0/0.75) 100%)">
+<div class="oa-hero-texts">
+<p class="oa-hero-eyebrow">9 to 11 July 2027</p>
+<h1 class="oa-hero-heading">Demo Festival</h1>
+</div>
+</div>
+</div>
+</div>

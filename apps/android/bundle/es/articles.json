@@ -1,0 +1,112 @@
+{
+  "proto": 1,
+  "collection": "articles",
+  "cursor": "9470000000000000001952",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "6d767da3-8476-43df-9545-35c29b082226",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "cartel-completo",
+      "title": "Ya está aquí el cartel completo",
+      "body": "Siete noches, cinco escenarios y más de setenta artistas de veinticinco países.\n\n**Los Trasnochadores**, **Harmattan Express**, **Lady Calima**, **Papa Zeke Montrose**, **La Chalupa Eléctrica**, **The Windward Assembly** y **Los Hijos del Faro** encabezan cada una de las noches, de la fiesta ska de apertura al cierre de siempre con los gaditanos.\n\n## Novedades de este año\n\n- *El Espigón*, un escenario al final del espigón para un concierto diario a la puesta de sol\n- Una noche entera de cumbia, del acordeón al sonidero\n- El Pinar Dub crece: tres sound systems por noche, hasta las cuatro\n\nFalta un nombre por anunciar. Te lo contamos dentro de unas semanas.",
+      "coverId": "e2cb18a6-6f48-410b-b27d-0f81f745c5a9",
+      "pinned": true,
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "status": "published",
+      "publishedAt": "2026-10-20T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.473975Z"
+    },
+    {
+      "id": "dff7a975-71a5-4e35-8311-feb3a5eb399b",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "horarios-dia-a-dia",
+      "title": "Los horarios, día a día",
+      "body": "Ya puedes consultar los horarios de los cinco escenarios y de todo el programa de día. Las puertas abren el primer día a las 16:00 y la última sesión termina a las cuatro de la madrugada de la séptima noche.\n\nLos horarios pueden cambiar, sobre todo en El Espigón si sopla viento: la app tiene siempre la última versión y te avisa si se mueve algo que has guardado.",
+      "coverId": "bd480be7-5005-4223-9882-ac022bf4007b",
+      "status": "published",
+      "publishedAt": "2026-11-20T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.477113Z"
+    },
+    {
+      "id": "e62219a1-5c7e-4abb-b357-ef9f964a840c",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "venir-sin-coche",
+      "title": "Cómo venir sin coche",
+      "body": "El año pasado, ocho de cada diez personas llegaron al festival sin coche. Así se hace.\n\n**En tren.** La estación de Cambrils está a diez minutos en lanzadera. Hay trenes de refuerzo de madrugada durante toda la semana.\n\n**En autobús.** Autocares Costa Ámbar pone autobuses directos desde Barcelona, Valencia, Zaragoza y Madrid el día de apertura, con vuelta el día después del cierre.\n\n**En bici.** El carril del paseo marítimo llega hasta la puerta. El aparcabicis es gratuito y está vigilado.\n\n**En avión.** El aeropuerto más cercano es el de Reus. Desde allí hay autobús a Cambrils.",
+      "coverId": "6f774400-ce5a-42ff-8003-86e5b899f570",
+      "status": "published",
+      "publishedAt": "2026-11-04T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.479424Z"
+    },
+    {
+      "id": "a970c37e-f4d9-4044-b5b7-012a433bcb53",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "programa-de-dia",
+      "title": "De día también pasan cosas",
+      "body": "Doce charlas, trece talleres, cine de verano, dos exposiciones y yoga cada mañana frente al mar. Todo está incluido en el abono, salvo tres talleres con plazas limitadas que se reservan aparte.\n\nEste año la Carpa Foro recibe a **Papa Zeke Montrose** para repasar cincuenta años de canciones, y dedica una mañana a la posidonia, el bosque submarino que tenemos delante. En Mundo Peque hay cuentos, circo y conciertos a volumen de siesta.",
+      "coverId": "bd82b6b6-0a9d-45d0-ad7a-864294ab0ed8",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-12T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.481713Z"
+    },
+    {
+      "id": "11e838ce-45d2-433d-833a-be843bb45fce",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "el-espigon",
+      "title": "Un escenario con el agua a tres lados",
+      "body": "El Espigón es el escenario nuevo de este año: una tarima de madera al final del espigón, con sitio para una banda pequeña y el público sentado en las rocas y en la arena. Un solo concierto al día, a las 18:00, sin luces ni pantallas.\n\nFunciona con baterías cargadas durante el día por las placas del recinto. Si el viento pasa de 40 km/h, el concierto se traslada al Escenario Garbí.",
+      "coverId": "9ef4ba45-b710-4274-80c9-316c1e964280",
+      "status": "published",
+      "publishedAt": "2026-11-16T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.484068Z"
+    },
+    {
+      "id": "fff24b3c-cc7c-463e-8f29-b0219f7c5323",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "vasos-que-vuelven",
+      "title": "Vasos que vuelven, agua de la fuente",
+      "body": "En la última edición se lavaron y reutilizaron 410.000 vasos y no se vendió ni una botella de plástico. Este año sumamos doce fuentes de agua fría repartidas por el recinto y el camping, y un punto de devolución de vasos en cada barra.\n\nEl vaso tiene una fianza de 1 € que recuperas al devolverlo, o que puedes donar a la limpieza de la pradera de posidonia.",
+      "coverId": "065965bd-7500-4e9b-a9f6-ef260c082306",
+      "status": "published",
+      "publishedAt": "2026-11-25T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.486232Z"
+    },
+    {
+      "id": "20a38d34-10d1-4885-b195-2003425d9161",
+      "slug": "voluntariado",
+      "title": "Buscamos 600 personas voluntarias",
+      "body": "Barras, accesos, información, Mundo Peque y montaje. Cuatro turnos de seis horas a lo largo de la semana te dan el abono completo, acampada, una comida por turno y la camiseta del equipo.\n\nSi es tu primera vez, te ponemos con alguien que ya ha venido. Las inscripciones se abren cada primavera.",
+      "coverId": "09fbd7ea-3b1f-48c9-a6cb-766e5e09fdb0",
+      "status": "published",
+      "publishedAt": "2026-09-25T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.488291Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "699eb0fe-5273-425f-8877-cc7cfc6d026a",
+      "deletedAt": "2026-12-04T15:46:16.490466Z"
+    },
+    {
+      "id": "d2dd9a24-7468-456c-91a0-9896883b6d65",
+      "deletedAt": "2026-12-04T15:46:16.492518Z"
+    }
+  ]
+}

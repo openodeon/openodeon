@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-motion="subtle" data-page="article" data-odeon-locale="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lineup 2027 · Demo Festival</title>
+<meta name="description" content="Everyone playing the Demo Festival in 2027."/>
+<link rel="canonical" href="https://festival.example/practical-info/lineup-announced"/>
+<link rel="alternate" hreflang="en" href="https://festival.example/practical-info/lineup-announced"/>
+<link rel="alternate" hreflang="fr" href="https://festival.example/fr/infos-pratiques/programmation-annoncee"/>
+<link rel="alternate" hreflang="x-default" href="https://festival.example/practical-info/lineup-announced"/>
+<meta property="og:site_name" content="Demo Festival"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://festival.example/practical-info/lineup-announced"/>
+<meta property="og:title" content="Lineup 2027 · Demo Festival"/>
+<meta property="og:description" content="Everyone playing the Demo Festival in 2027."/>
+<meta property="og:image" content="https://festival.example/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w1200-h630-cover.jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Lineup 2027 · Demo Festival"/>
+<meta name="twitter:description" content="Everyone playing the Demo Festival in 2027."/>
+<meta name="twitter:image" content="https://festival.example/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w1200-h630-cover.jpeg"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/unbounded.woff2" crossorigin="anonymous"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/space-grotesk.woff2" crossorigin="anonymous"/>
+<style>
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The 2027 lineup is out","description":"Everyone playing the Demo Festival in 2027.","inLanguage":"en","datePublished":"2027-03-01T09:00:00Z","dateModified":"2027-03-01T09:00:00Z","image":"https://festival.example/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w1200-h630-cover.jpeg","url":"https://festival.example/practical-info/lineup-announced","publisher":{"@type":"Organization","name":"Demo Festival"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Demo Festival","item":"https://festival.example/"},{"@type":"ListItem","position":2,"name":"The 2027 lineup is out","item":"https://festival.example/practical-info/lineup-announced"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script type="application/json" id="odeon-alternates">{"locale":"en","alternates":[{"locale":"fr","href":"/fr/infos-pratiques/programmation-annoncee","text":"Cette page existe en Français.","action":"Voir en Français","dismiss":"Fermer"}]}</script>
+<div class="language-banner" data-odeon-language-banner="true" hidden="">
+<p data-odeon-language-text="true">
+</p>
+<a data-odeon-language-link="true" href="">
+</a>
+<button type="button" data-odeon-language-dismiss="true">
+</button>
+</div>
+<header class="bar bar-wide" data-odeon-region="header">
+<div class="bar-inner">
+<a class="brand" href="/">
+<span>Demo Festival</span>
+</a>
+<a class="cta bar-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<button type="button" class="menu-toggle" data-odeon-menu="true" aria-expanded="false" aria-controls="site-nav">
+<span class="menu-icon" aria-hidden="true">
+</span>
+<span class="menu-label">Menu</span>
+</button>
+<nav class="menu" id="site-nav" aria-label="Main menu" data-odeon-nav="true">
+<ul>
+<li>
+<a href="/">Practical information</a>
+</li>
+<li class="has-children">
+<button type="button" aria-expanded="false" aria-controls="nav-sub-1" data-odeon-submenu="true">More</button>
+<ul id="nav-sub-1">
+<li>
+<a href="/legal">Legal notice</a>
+</li>
+</ul>
+</li>
+</ul>
+<a class="cta menu-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<details class="languages" data-odeon-languages="true">
+<summary aria-label="Language: English">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18">
+</path>
+</svg>EN</summary>
+<ul>
+<li>
+<a href="/practical-info/lineup-announced" hreflang="en" lang="en" data-odeon-locale="en" aria-current="true">English</a>
+</li>
+<li>
+<a href="/fr/infos-pratiques/programmation-annoncee" hreflang="fr" lang="fr" data-odeon-locale="fr">Français</a>
+</li>
+</ul>
+</details>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="band detail detail-article" data-odeon-detail="">
+<div class="wrap">
+<a class="back" href="/" data-odeon-back="true">
+<span aria-hidden="true">‹</span> <span data-odeon-back-label="true">Practical information</span>
+</a>
+<p class="meta">
+<time datetime="2027-03-01T09:00:00Z">March 1, 2027</time>
+</p>
+<h1 class="display">The 2027 lineup is out</h1>
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width: 52rem) 52rem, 100vw"/>
+<img class="article-cover" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width: 52rem) 52rem, 100vw" width="960" height="640" alt="The band on stage under blue lights" fetchpriority="high" decoding="async"/>
+</picture>
+<div class="md">
+<p>Three days, four stages.</p>
+</div>
+</div>
+</article>
+</main>
+<footer class="colophon" data-odeon-region="footer">
+<div class="colophon-inner">
+<p class="colophon-name">Demo Festival</p>
+<div class="md">
+<p>Made with <em>openodeon</em>.</p>
+</div>
+<nav aria-label="Footer links">
+<a href="/legal">Legal notice</a>
+<a href="mailto:hello@festival.example">hello@festival.example</a>
+</nav>
+<p class="built-with" data-odeon-attribution="">
+<a href="https://openodeon.com" rel="noopener">Built with openodeon</a>
+</p>
+</div>
+</footer>
+</body>
+</html>

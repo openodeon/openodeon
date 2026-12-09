@@ -1,0 +1,40 @@
+<section data-block-id="fx-collection-vegetarian" class="oa-collection">
+<h2 class="oa-heading">Vegetarian food</h2>
+<ul class="oa-collection-items oa-collection-list">
+<li>
+<div class="oa-card oa-collection-row" data-item-id="c0111000-0000-4000-8000-000000000001">
+<span class="oa-media oa-collection-thumb">
+<span class="oa-art" style="--art-x:6px;--art-y:-4px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-dgadd6" x1="0.003" y1="0" x2="0.997" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.833">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.621">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-dgadd6)">
+</rect>
+</svg>
+</span>
+</span>
+<span class="oa-collection-texts">
+<span class="oa-collection-title">La Crêpe Mobile</span>
+<span class="oa-collection-text">Sweet and savoury crêpes.</span>
+<span class="oa-collection-badges">
+<span class="oa-badge">Vegetarian</span>
+</span>
+<span class="oa-collection-field" data-field="cuisines">
+<span class="oa-collection-label">Cuisines</span>
+<span class="oa-collection-value">crepes</span>
+</span>
+<span class="oa-collection-field" data-field="priceFrom">
+<span class="oa-collection-label">Price from</span>
+<span class="oa-collection-value">4,5</span>
+</span>
+</span>
+</div>
+</li>
+</ul>
+</section>

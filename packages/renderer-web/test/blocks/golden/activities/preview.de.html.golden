@@ -1,0 +1,52 @@
+<section data-block-id="fx-activities-preview" class="band activities activities-grid activities-preview">
+<div class="wrap">
+<div class="activities-head">
+<h2 class="block-heading">Shows</h2>
+<a class="activities-all" href="/de/">Alle anzeigen<span aria-hidden="true"> →</span>
+</a>
+</div>
+<ul class="activities-items">
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 Min.</p>
+<p class="activities-next">Nächster Termin: Samstag, 10. Juli, 16:00 · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 Min.</p>
+<p class="activities-next">Nächster Termin: Samstag, 10. Juli, 23:30 · Main stage</p>
+<p class="activities-times">2 Termine</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 Min.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>

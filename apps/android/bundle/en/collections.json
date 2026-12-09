@@ -1,0 +1,154 @@
+{
+  "proto": 1,
+  "collection": "collections",
+  "cursor": "9490000000000000001972",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "key": "food-stalls",
+      "name": "Food stalls",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cuisines": {
+            "items": {
+              "enum": [
+                "caribbean",
+                "african",
+                "rice",
+                "latin",
+                "vegan",
+                "grill",
+                "sweets"
+              ],
+              "type": "string"
+            },
+            "title": "Cocina",
+            "type": "array"
+          },
+          "glutenFree": {
+            "title": "Opciones sin gluten",
+            "type": "boolean"
+          },
+          "menu": {
+            "maxLength": 500,
+            "title": "Carta",
+            "type": "string",
+            "x-odeon-role": "text",
+            "x-odeon-translatable": true
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Nombre",
+            "type": "string",
+            "x-odeon-role": "title"
+          },
+          "photo": {
+            "title": "Foto",
+            "type": "string",
+            "x-odeon-ref": "media",
+            "x-odeon-role": "image"
+          },
+          "placeId": {
+            "title": "Dónde",
+            "type": "string",
+            "x-odeon-ref": "place"
+          },
+          "priceFrom": {
+            "minimum": 0,
+            "title": "Platos desde (€)",
+            "type": "number"
+          },
+          "vegan": {
+            "title": "Opciones veganas",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-odeon-order": [
+          "name",
+          "menu",
+          "photo",
+          "cuisines",
+          "placeId",
+          "priceFrom",
+          "vegan",
+          "glutenFree"
+        ]
+      },
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.542826Z"
+    },
+    {
+      "id": "41bbfc15-3b54-4608-9b26-2024cca30f9d",
+      "key": "campsites",
+      "name": "Camping areas",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "maxLength": 500,
+            "title": "Descripción",
+            "type": "string",
+            "x-odeon-role": "text",
+            "x-odeon-translatable": true
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Nombre",
+            "type": "string",
+            "x-odeon-role": "title"
+          },
+          "photo": {
+            "title": "Foto",
+            "type": "string",
+            "x-odeon-ref": "media",
+            "x-odeon-role": "image"
+          },
+          "placeId": {
+            "title": "Dónde",
+            "type": "string",
+            "x-odeon-ref": "place"
+          },
+          "pricePerPerson": {
+            "minimum": 0,
+            "title": "Precio por persona (€)",
+            "type": "number"
+          },
+          "quiet": {
+            "title": "Silencio desde medianoche",
+            "type": "boolean"
+          },
+          "shade": {
+            "title": "Sombra",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "x-odeon-order": [
+          "name",
+          "description",
+          "photo",
+          "placeId",
+          "pricePerPerson",
+          "shade",
+          "quiet"
+        ]
+      },
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.544921Z"
+    }
+  ],
+  "tombstones": []
+}

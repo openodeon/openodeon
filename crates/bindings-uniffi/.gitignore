@@ -1,0 +1,4 @@
+# Build output of scripts/ and SwiftPM, and downloaded tools.
+build/
+.build/
+.cache/

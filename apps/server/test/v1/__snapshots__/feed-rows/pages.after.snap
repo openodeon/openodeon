@@ -1,0 +1,31 @@
+{
+  "proto": 1,
+  "collection": "pages",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "9a9e0000-0000-4000-8000-000000000001",
+      "slug": "infos-pratiques",
+      "title": "Infos pratiques",
+      "seoDescription": "Getting there, opening hours, what to bring.",
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "9a9e0000-0000-4000-8000-000000000002",
+      "slug": "legal",
+      "title": "Mentions légales",
+      "noindex": true,
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

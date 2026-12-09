@@ -1,0 +1,73 @@
+{
+  "proto": 1,
+  "collection": "places",
+  "cursor": "8160000000000000000114",
+  "upserts": [
+    {
+      "id": "91ace000-0000-4000-8000-000000000003",
+      "kind": "stage",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Main stage",
+      "slug": "main-stage",
+      "description": "Open air, standing only.",
+      "latitude": 45.7581,
+      "longitude": 4.8327,
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.95764Z"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000001",
+      "kind": "venue",
+      "name": "Festival grounds",
+      "slug": "festival-grounds",
+      "latitude": 45.7578,
+      "longitude": 4.832,
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:25:00.404336Z"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000002",
+      "kind": "poi",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Main gate",
+      "slug": "main-gate",
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:25:00.408177Z"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000004",
+      "kind": "stage",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "The Club",
+      "slug": "the-club",
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:25:00.410661Z"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000005",
+      "kind": "room",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Talks tent",
+      "slug": "talks-tent",
+      "floorPlanId": "3ed1a000-0000-4000-8000-000000000002",
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:25:00.413717Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "91ace000-0000-4000-8000-000000000006",
+      "deletedAt": "2026-11-14T11:25:00.416936Z"
+    }
+  ]
+}

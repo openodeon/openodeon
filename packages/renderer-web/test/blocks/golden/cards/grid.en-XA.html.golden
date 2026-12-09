@@ -1,0 +1,25 @@
+<section data-block-id="fx-cards-grid" class="band cards cards-grid">
+<div class="wrap">
+<h2 class="block-heading">On site</h2>
+<ul class="cards-items">
+<li class="cards-card cards-photo" data-card="true">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width:720px) 50vw, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width:720px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="cards-body">
+<h3 class="cards-heading">Camping</h3>
+<div class="md">
+<p>Open from <em>Thursday</em>.</p>
+</div>
+<a class="cta" href="/en-XA/" data-card-link="true">Read more</a>
+</div>
+</li>
+<li class="cards-card">
+<div class="cards-body">
+<h3 class="cards-heading">Food trucks</h3>
+</div>
+</li>
+</ul>
+</div>
+</section>

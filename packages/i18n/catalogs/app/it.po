@@ -1,0 +1,1421 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: it\n"
+
+msgid "app.activities.days"
+msgstr "{first} – {last}"
+
+msgid "app.activities.now"
+msgstr "Ora"
+
+msgid "app.activities.other"
+msgstr "Altre"
+
+msgid "app.activities.search"
+msgstr "Cerca per titolo"
+
+msgid "app.activities.seeAll"
+msgstr "Vedi tutto"
+
+msgid "app.activity.plural"
+msgstr "Attività"
+
+msgid "app.activity.sessions"
+msgstr "Date"
+
+msgid "app.back"
+msgstr "Indietro"
+
+msgid "app.bar.day"
+msgstr "Giorno {day} di {days}"
+
+msgid "app.bar.offline"
+msgstr "Offline"
+
+msgid "app.countdown.days"
+msgstr "{count, plural, one {# giorno} other {# giorni}}"
+
+msgid "app.countdown.hours"
+msgstr "{count, plural, one {# ora} other {# ore}}"
+
+msgid "app.countdown.minutes"
+msgstr "{count, plural, one {# minuto} other {# minuti}}"
+
+msgid "app.countdown.seconds"
+msgstr "{count, plural, one {# secondo} other {# secondi}}"
+
+msgid "app.default.comingUp"
+msgstr "In arrivo"
+
+msgid "app.default.latestNews"
+msgstr "Ultime notizie"
+
+msgid "app.default.partners"
+msgstr "Partner"
+
+msgid "app.default.startsIn"
+msgstr "Inizia tra"
+
+msgid "app.default.upNext"
+msgstr "A seguire"
+
+msgid "app.detail.links"
+msgstr "Link"
+
+msgid "app.error.generic"
+msgstr "Qualcosa è andato storto. Controlla la connessione e riprova."
+
+msgid "app.favorite.add"
+msgstr "Aggiungi ai preferiti"
+
+msgid "app.favorite.remove"
+msgstr "Rimuovi dai preferiti"
+
+msgid "app.favorites.empty"
+msgstr "Ancora nessun preferito"
+
+msgid "app.favorites.empty.hint"
+msgstr "Tocca il cuore di un evento o di un artista per ritrovarlo qui."
+
+msgid "app.favorites.people"
+msgstr "Persone"
+
+msgid "app.favorites.title"
+msgstr "Il mio programma"
+
+msgid "app.filter.all"
+msgstr "Tutti"
+
+msgid "app.filter.clear"
+msgstr "Cancella"
+
+msgid "app.filter.clearAll"
+msgstr "Cancella tutto"
+
+msgid "app.filter.day"
+msgstr "Giorno"
+
+msgid "app.filter.empty"
+msgstr "Nessun risultato con questi filtri."
+
+msgid "app.filter.noMatch"
+msgstr "Nessun risultato per questo filtro."
+
+msgid "app.filter.place"
+msgstr "Luogo"
+
+msgid "app.filter.results"
+msgstr "{count, plural, one {# risultato} other {# risultati}}"
+
+msgid "app.filter.search"
+msgstr "Cerca"
+
+msgid "app.filter.selected"
+msgstr "{count, plural, one {# selezionato} other {# selezionati}}"
+
+msgid "app.filter.show"
+msgstr "{count, plural, one {Mostra # risultato} other {Mostra # risultati}}"
+
+msgid "app.filter.tags"
+msgstr "Filtra"
+
+msgid "app.filter.type"
+msgstr "Tipo"
+
+msgid "app.form.close"
+msgstr "Chiudi"
+
+msgid "app.form.discard"
+msgstr "Elimina"
+
+msgid "app.form.discardBody"
+msgstr "Ciò che hai scritto in questo modulo andrà perso."
+
+msgid "app.form.discardTitle"
+msgstr "Eliminare le tue risposte?"
+
+msgid "app.form.keep"
+msgstr "Continua a modificare"
+
+msgid "app.form.open"
+msgstr "Apri il modulo"
+
+msgid "app.go.banner"
+msgstr "Anteprima della bozza"
+
+msgid "app.go.cameraUsage"
+msgstr "openodeon Go usa la fotocamera per scansionare il codice QR di un link di anteprima."
+
+msgid "app.go.cancel"
+msgstr "Annulla"
+
+msgid "app.go.clipboard.empty"
+msgstr "Negli appunti non c'è nessun link di anteprima."
+
+msgid "app.go.close"
+msgstr "Chiudi l'anteprima"
+
+msgid "app.go.error.expired.body"
+msgstr "Chiedine uno nuovo. Si crea dall'editor dell'app in openodeon."
+
+msgid "app.go.error.expired.title"
+msgstr "Questo link di anteprima è scaduto"
+
+msgid "app.go.error.invalid.body"
+msgstr "Scansiona di nuovo il codice QR o richiedi il link."
+
+msgid "app.go.error.invalid.title"
+msgstr "Questo non è un link di anteprima"
+
+msgid "app.go.error.offline.body"
+msgstr "Controlla la connessione e riprova."
+
+msgid "app.go.error.offline.title"
+msgstr "Impossibile raggiungere il server"
+
+msgid "app.go.error.unsupported.body"
+msgstr "Questa anteprima richiede una versione più recente di openodeon Go."
+
+msgid "app.go.error.unsupported.title"
+msgstr "Aggiorna openodeon Go"
+
+msgid "app.go.host"
+msgstr "Da {host}"
+
+msgid "app.go.intro"
+msgstr "Guarda l'app di un evento sul telefono mentre viene creata. Scansiona il codice QR mostrato in openodeon o apri un link di anteprima."
+
+msgid "app.go.launch"
+msgstr "Schermata di avvio"
+
+msgid "app.go.menu.button"
+msgstr "Pulsante mobile"
+
+msgid "app.go.menu.launch"
+msgstr "Mostra la schermata di avvio"
+
+msgid "app.go.menu.open"
+msgstr "Apri il menu dell'anteprima"
+
+msgid "app.go.menu.reload"
+msgstr "Ricarica la bozza"
+
+msgid "app.go.menu.shake"
+msgstr "Con il pulsante nascosto, scuoti il dispositivo per aprire questo menu."
+
+msgid "app.go.opening"
+msgstr "Apertura dell'anteprima…"
+
+msgid "app.go.paste"
+msgstr "Incolla un link"
+
+msgid "app.go.scan"
+msgstr "Scansiona un codice QR"
+
+msgid "app.go.scan.denied"
+msgstr "openodeon Go ha bisogno della fotocamera per scansionare un codice QR. Consentilo nelle Impostazioni o incolla il link."
+
+msgid "app.go.scan.hint"
+msgstr "Inquadra il codice QR mostrato in openodeon."
+
+msgid "app.go.scan.settings"
+msgstr "Apri Impostazioni"
+
+msgid "app.go.scan.unavailable"
+msgstr "Questo dispositivo non può scansionare codici QR. Incolla il link."
+
+msgid "app.go.updated"
+msgstr "Bozza aggiornata"
+
+msgid "app.image.close"
+msgstr "Chiudi"
+
+msgid "app.image.open"
+msgstr "Visualizza a schermo intero"
+
+msgid "app.image.position"
+msgstr "{index} di {count}"
+
+msgid "app.lineup.other"
+msgstr "Altro"
+
+msgid "app.lineup.search"
+msgstr "Cerca per nome"
+
+msgid "app.loading"
+msgstr "Caricamento…"
+
+msgid "app.maintenance.default"
+msgstr "Stiamo effettuando una manutenzione. Riprova tra qualche minuto."
+
+msgid "app.maintenance.title"
+msgstr "Torniamo presto"
+
+msgid "app.map.all"
+msgstr "Tutti"
+
+msgid "app.map.close"
+msgstr "Chiudi"
+
+msgid "app.map.details"
+msgstr "Vedi dettagli"
+
+msgid "app.map.directions"
+msgstr "Indicazioni"
+
+msgid "app.map.empty"
+msgstr "Ancora nessuna mappa"
+
+msgid "app.map.locate"
+msgstr "Mostra la mia posizione"
+
+msgid "app.map.locationDenied"
+msgstr "La posizione è disattivata per questa app"
+
+msgid "app.map.locationUsage"
+msgstr "La tua posizione appare sulla mappa dell'evento quando la chiedi."
+
+msgid "app.map.next"
+msgstr "Dopo"
+
+msgid "app.map.north"
+msgstr "Orienta a nord"
+
+msgid "app.map.now"
+msgstr "Adesso"
+
+msgid "app.map.openSettings"
+msgstr "Apri Impostazioni"
+
+msgid "app.map.outside"
+msgstr "Sei fuori da questa mappa"
+
+msgid "app.map.search"
+msgstr "Cerca sulla mappa"
+
+msgid "app.map.seeOnMap"
+msgstr "Vedi sulla mappa"
+
+msgid "app.map.share"
+msgstr "Condividi"
+
+msgid "app.measurement.ask.body"
+msgstr "L’app conterebbe quali schermate e pagine apri e invierebbe all’evento solo i totali. Nulla identifica te o questo telefono, e puoi cambiare idea nelle impostazioni."
+
+msgid "app.measurement.ask.no"
+msgstr "No, grazie"
+
+msgid "app.measurement.ask.title"
+msgstr "Aiutare l’evento con statistiche anonime?"
+
+msgid "app.measurement.ask.yes"
+msgstr "Consenti"
+
+msgid "app.measurement.switch"
+msgstr "Conta il mio utilizzo nelle statistiche dell’evento"
+
+msgid "app.news.more"
+msgstr "Mostra altro"
+
+msgid "app.news.pinned"
+msgstr "In evidenza"
+
+msgid "app.noContent"
+msgstr "Ancora niente da mostrare"
+
+msgid "app.noContentHint"
+msgstr "Connettiti a Internet per caricare l’evento."
+
+msgid "app.not.found"
+msgstr "Questa pagina non è più disponibile."
+
+msgid "app.offline"
+msgstr "Offline: contenuti salvati su questo dispositivo"
+
+msgid "app.person.about"
+msgstr "Informazioni"
+
+msgid "app.person.sessions"
+msgstr "Esibizioni"
+
+msgid "app.place.sessions"
+msgstr "Eventi qui"
+
+msgid "app.places.kind.pitch"
+msgstr "Campi"
+
+msgid "app.places.kind.poi"
+msgstr "Punti di interesse"
+
+msgid "app.places.kind.room"
+msgstr "Sale"
+
+msgid "app.places.kind.stage"
+msgstr "Palchi"
+
+msgid "app.places.kind.venue"
+msgstr "Luoghi"
+
+msgid "app.privacy.delete.cancel"
+msgstr "Annulla"
+
+msgid "app.privacy.delete.confirm"
+msgstr "Elimina"
+
+msgid "app.privacy.delete.done"
+msgstr "I tuoi dati sono stati eliminati dal server dell’evento. Questo telefono non si sincronizza più con esso."
+
+msgid "app.privacy.delete.failed"
+msgstr "Impossibile raggiungere il server dell’evento. Riprova più tardi."
+
+msgid "app.privacy.delete.message"
+msgstr "Verranno rimossi dal server dell’evento la registrazione di questo telefono, i suoi preferiti, le impostazioni delle notifiche, l’indirizzo email che hai verificato e il suo elenco dei tuoi biglietti. I tuoi preferiti e i tuoi biglietti restano su questo telefono."
+
+msgid "app.privacy.delete.title"
+msgstr "Elimina i miei dati dal server dell’evento"
+
+msgid "app.privacy.hint"
+msgstr "Il server dell’evento conserva i tuoi preferiti e le impostazioni delle notifiche per poterti inviare notifiche. Nessun account, nessun nome."
+
+msgid "app.privacy.measurement"
+msgstr "L’app conta quali schermate e pagine vengono aperte e invia all’evento solo i totali, senza nulla che identifichi te o questo telefono."
+
+msgid "app.privacy.resume"
+msgstr "Sincronizza di nuovo con il server dell’evento"
+
+msgid "app.privacy.title"
+msgstr "Privacy"
+
+msgid "app.push.channel.description"
+msgstr "Novità e aggiornamenti dagli organizzatori"
+
+msgid "app.push.channel.name"
+msgstr "Annunci"
+
+msgid "app.push.denied.hint"
+msgstr "Le notifiche sono disattivate per questa app nelle impostazioni di sistema, quindi notizie e promemoria non possono comparire."
+
+msgid "app.push.openSettings"
+msgstr "Apri le impostazioni di sistema"
+
+msgid "app.push.prompt.allow"
+msgstr "Consenti le notifiche"
+
+msgid "app.push.prompt.body"
+msgstr "Consenti le notifiche per ricevere un promemoria prima delle sessioni salvate e le notizie degli organizzatori."
+
+msgid "app.push.prompt.later"
+msgstr "Non ora"
+
+msgid "app.push.prompt.title"
+msgstr "Non perderti nulla"
+
+msgid "app.push.status.off"
+msgstr "Disattivate"
+
+msgid "app.push.status.on"
+msgstr "Attive"
+
+msgid "app.push.title"
+msgstr "Notifiche"
+
+msgid "app.push.turnOn"
+msgstr "Attiva"
+
+msgid "app.reminders.body"
+msgstr "Inizia alle {time}"
+
+msgid "app.reminders.body.place"
+msgstr "Inizia alle {time} · {place}"
+
+msgid "app.reminders.channel.description"
+msgstr "Prima dell’inizio degli eventi che hai salvato"
+
+msgid "app.reminders.channel.name"
+msgstr "Promemoria"
+
+msgid "app.reminders.hint"
+msgstr "Una notifica prima dell’inizio di ogni sessione salvata."
+
+msgid "app.reminders.leadTime"
+msgstr "Promemoria delle sessioni"
+
+msgid "app.reminders.minutesBefore"
+msgstr "{count, plural, one {# minuto prima} other {# minuti prima}}"
+
+msgid "app.reminders.off"
+msgstr "Disattivati"
+
+msgid "app.reminders.prompt.body"
+msgstr "Consenti le notifiche per ricevere un promemoria prima degli eventi che hai salvato."
+
+msgid "app.retry"
+msgstr "Riprova"
+
+msgid "app.sale.clear"
+msgstr "Azzera"
+
+msgid "app.sale.cleared"
+msgstr "Selezione azzerata"
+
+msgid "app.sale.close"
+msgstr "Chiudi"
+
+msgid "app.sale.code"
+msgstr "I codici si inseriscono al pagamento."
+
+msgid "app.sale.continue"
+msgstr "Continua"
+
+msgid "app.sale.count"
+msgstr "{count, plural, one {# biglietto} other {# biglietti}}"
+
+msgid "app.sale.ended"
+msgstr "Non più in vendita"
+
+msgid "app.sale.hint"
+msgstr "Tocca un biglietto per sceglierlo."
+
+msgid "app.sale.less"
+msgstr "Uno in meno: {name}"
+
+msgid "app.sale.max"
+msgstr "Al massimo {count} per ordine"
+
+msgid "app.sale.min"
+msgstr "Almeno {count} per ordine"
+
+msgid "app.sale.more"
+msgstr "Uno in più: {name}"
+
+msgid "app.sale.offline"
+msgstr "Sei offline. Puoi scegliere ora; Continua richiede una connessione."
+
+msgid "app.sale.owned"
+msgstr "{count, plural, one {Hai # biglietto} other {Hai # biglietti}}"
+
+msgid "app.sale.owned.view"
+msgstr "Vedi"
+
+msgid "app.sale.session.failed"
+msgstr "Non è stato possibile caricare i biglietti di questo evento."
+
+msgid "app.sale.session.offline"
+msgstr "Sei offline: i biglietti di questo evento compaiono appena sei connesso."
+
+msgid "app.sale.total"
+msgstr "Totale {amount}"
+
+msgid "app.sale.undo"
+msgstr "Annulla"
+
+msgid "app.scan.advice.notYetValid"
+msgstr "Troppo presto per questo biglietto."
+
+msgid "app.scan.advice.refused"
+msgstr "Non far entrare."
+
+msgid "app.scan.advice.test"
+msgstr "Creato per un test: non dà accesso."
+
+msgid "app.scan.advice.wrongList"
+msgstr "Questo biglietto non è per questo ingresso."
+
+msgid "app.scan.back"
+msgstr "Indietro"
+
+msgid "app.scan.camera.allow"
+msgstr "Consenti la fotocamera"
+
+msgid "app.scan.camera.denied"
+msgstr "La fotocamera è disattivata per openodeon Scan. Attivala in Impostazioni."
+
+msgid "app.scan.camera.settings"
+msgstr "Apri Impostazioni"
+
+msgid "app.scan.camera.unavailable"
+msgstr "Nessuna fotocamera. Incolla il codice o usa un telefono con fotocamera."
+
+msgid "app.scan.camera.why"
+msgstr "openodeon Scan usa la fotocamera per leggere il codice di associazione e i codici QR dei biglietti."
+
+msgid "app.scan.cancel"
+msgstr "Annulla"
+
+msgid "app.scan.checkin"
+msgstr "Registra l’ingresso"
+
+msgid "app.scan.checkin.needsConnection"
+msgstr "L’ingresso per nome richiede una connessione."
+
+msgid "app.scan.counts.admitted"
+msgstr "{admitted} entrati"
+
+msgid "app.scan.counts.none"
+msgstr "Conteggio…"
+
+msgid "app.scan.counts.of"
+msgstr "{admitted} di {expected} entrati"
+
+msgid "app.scan.device.edition"
+msgstr "Edizione"
+
+msgid "app.scan.device.expires"
+msgstr "Si cancella"
+
+msgid "app.scan.device.gate"
+msgstr "Varco"
+
+msgid "app.scan.device.lastSync"
+msgstr "Ultima sincronizzazione"
+
+msgid "app.scan.device.name"
+msgstr "Nome"
+
+msgid "app.scan.device.never"
+msgstr "Mai"
+
+msgid "app.scan.device.profile"
+msgstr "Profilo"
+
+msgid "app.scan.device.profile.gate"
+msgstr "Varco, senza dati degli acquirenti"
+
+msgid "app.scan.device.profile.names"
+msgstr "Nomi e ricerca"
+
+msgid "app.scan.device.queued"
+msgstr "Da inviare"
+
+msgid "app.scan.device.title"
+msgstr "Questo scanner"
+
+msgid "app.scan.device.version"
+msgstr "Versione"
+
+msgid "app.scan.done"
+msgstr "Fine"
+
+msgid "app.scan.failed"
+msgstr "Qualcosa è andato storto. Scansiona di nuovo."
+
+msgid "app.scan.link.paired.body"
+msgstr "Per usare il link di invito, scegli Dissocia e cancella in Questo scanner, poi riapri il link."
+
+msgid "app.scan.link.paired.title"
+msgstr "Questo scanner è già associato"
+
+msgid "app.scan.list.cancelled"
+msgstr "Sessione annullata"
+
+msgid "app.scan.list.closed"
+msgstr "Chiusa"
+
+msgid "app.scan.list.edition"
+msgstr "Intera edizione"
+
+msgid "app.scan.list.fast"
+msgstr "Modalità rapida"
+
+msgid "app.scan.list.notYet"
+msgstr "Non ancora aperta"
+
+msgid "app.scan.list.open"
+msgstr "Aperta"
+
+msgid "app.scan.list.session"
+msgstr "Sessione"
+
+msgid "app.scan.lists.empty"
+msgstr "Ancora nessuna lista. Sincronizza o chiedi allo staff di assegnare una lista a questo scanner."
+
+msgid "app.scan.lists.syncing"
+msgstr "Sincronizzazione…"
+
+msgid "app.scan.lists.title"
+msgstr "Liste di controllo"
+
+msgid "app.scan.offline"
+msgstr "Offline"
+
+msgid "app.scan.openFailed"
+msgstr "Impossibile aprire i dati di controllo"
+
+msgid "app.scan.outcome.alreadyUsed"
+msgstr "Già usato"
+
+msgid "app.scan.outcome.blocked"
+msgstr "Bloccato"
+
+msgid "app.scan.outcome.cancelled"
+msgstr "Annullato"
+
+msgid "app.scan.outcome.expired"
+msgstr "Scaduto"
+
+msgid "app.scan.outcome.notYetValid"
+msgstr "Non ancora valido"
+
+msgid "app.scan.outcome.ok"
+msgstr "Valido"
+
+msgid "app.scan.outcome.revoked"
+msgstr "Revocato"
+
+msgid "app.scan.outcome.test"
+msgstr "Biglietto di prova"
+
+msgid "app.scan.outcome.unknown"
+msgstr "Biglietto sconosciuto"
+
+msgid "app.scan.outcome.wrongList"
+msgstr "Ingresso sbagliato"
+
+msgid "app.scan.pair.camera"
+msgstr "Fotocamera per il codice di associazione"
+
+msgid "app.scan.pair.clipboard"
+msgstr "Incolla"
+
+msgid "app.scan.pair.failed"
+msgstr "Associazione non riuscita. Riprova con un nuovo codice."
+
+msgid "app.scan.pair.intro"
+msgstr "Nell’admin apri Controllo accessi, poi Dispositivi, e mostra un codice di associazione. Scansionalo qui. Se hai ricevuto un link di invito, aprilo su questo telefono."
+
+msgid "app.scan.pair.invalid"
+msgstr "Questo codice o link è già stato usato o è scaduto. Chiedine uno nuovo dall’admin."
+
+msgid "app.scan.pair.notACode"
+msgstr "Non è un codice di associazione né un link di invito di openodeon Scan."
+
+msgid "app.scan.pair.pairing"
+msgstr "Associazione…"
+
+msgid "app.scan.pair.paste"
+msgstr "Oppure incolla il testo del codice o il link di invito"
+
+msgid "app.scan.pair.placeholder"
+msgstr "Codice di associazione o link"
+
+msgid "app.scan.pair.submit"
+msgstr "Associa"
+
+msgid "app.scan.pair.title"
+msgstr "Associa questo scanner"
+
+msgid "app.scan.pair.unreachable"
+msgstr "Il server non ha risposto. Controlla la connessione e riprova."
+
+msgid "app.scan.result.check"
+msgstr "Verifica: {text}"
+
+msgid "app.scan.result.checkTitle"
+msgstr "Verifica prima di far entrare"
+
+msgid "app.scan.result.checked"
+msgstr "Verificato"
+
+msgid "app.scan.result.count"
+msgstr "{count, plural, one {Scansionato una volta} other {Scansionato # volte}}"
+
+msgid "app.scan.result.firstScan"
+msgstr "Prima scansione alle {time} da {device}"
+
+msgid "app.scan.result.next"
+msgstr "Avanti"
+
+msgid "app.scan.result.onDevice"
+msgstr "Deciso su questo telefono"
+
+msgid "app.scan.result.order"
+msgstr "Ordine {code}"
+
+msgid "app.scan.result.queued"
+msgstr "Deciso su questo telefono, inviato alla prossima sincronizzazione"
+
+msgid "app.scan.scanner.hint"
+msgstr "Fotocamera: inquadra il codice QR di un biglietto"
+
+msgid "app.scan.search.fromDevice"
+msgstr "Dall’ultima sincronizzazione di questo telefono"
+
+msgid "app.scan.search.fromServer"
+msgstr "Dal server, proprio ora"
+
+msgid "app.scan.search.in"
+msgstr "Entrato alle {time} da {device}"
+
+msgid "app.scan.search.none"
+msgstr "Nessun biglietto trovato."
+
+msgid "app.scan.search.notScanned"
+msgstr "Non scansionato su questa lista"
+
+msgid "app.scan.search.open"
+msgstr "Cerca"
+
+msgid "app.scan.search.placeholder"
+msgstr "Nome o codice ordine"
+
+msgid "app.scan.search.title"
+msgstr "Cerca biglietti"
+
+msgid "app.scan.status.justNow"
+msgstr "proprio ora"
+
+msgid "app.scan.status.offline"
+msgstr "Offline, sincronizzato {ago}"
+
+msgid "app.scan.status.offlineNever"
+msgstr "Offline, mai sincronizzato"
+
+msgid "app.scan.status.online"
+msgstr "Online"
+
+msgid "app.scan.status.queued"
+msgstr "{count, plural, one {# scansione da inviare} other {# scansioni da inviare}}"
+
+msgid "app.scan.suspended"
+msgstr "Questa organizzazione è sospesa. Contatta il gestore della piattaforma."
+
+msgid "app.scan.sync"
+msgstr "Sincronizza"
+
+msgid "app.scan.sync.failed"
+msgstr "Sincronizzazione non riuscita. Verrà ritentata."
+
+msgid "app.scan.sync.unreachable"
+msgstr "Il server non ha risposto: le scansioni sono decise su questo telefono."
+
+msgid "app.scan.title"
+msgstr "openodeon Scan"
+
+msgid "app.scan.torch"
+msgstr "Torcia"
+
+msgid "app.scan.undo"
+msgstr "Annulla l’ultima"
+
+msgid "app.scan.undo.alreadyUndone"
+msgstr "Già annullata"
+
+msgid "app.scan.undo.notFound"
+msgstr "Questa scansione non è di questo telefono"
+
+msgid "app.scan.undo.nothing"
+msgstr "Nessuna scansione degli ultimi 15 minuti da annullare"
+
+msgid "app.scan.undo.one"
+msgstr "Annulla"
+
+msgid "app.scan.undo.queued"
+msgstr "Annullata qui; il server lo saprà alla prossima sincronizzazione"
+
+msgid "app.scan.undo.recent"
+msgstr "Scansioni recenti"
+
+msgid "app.scan.undo.tooLate"
+msgstr "Più di 15 minuti fa: lo staff può annullarla nell’admin"
+
+msgid "app.scan.undo.undone"
+msgstr "Scansione annullata"
+
+msgid "app.scan.unpair"
+msgstr "Dissocia e cancella"
+
+msgid "app.scan.unpair.confirm"
+msgstr "Cancella questo scanner"
+
+msgid "app.scan.unpair.lost"
+msgstr "{count, plural, one {# scansione non ancora inviata andrà persa.} other {# scansioni non ancora inviate andranno perse.}}"
+
+msgid "app.scan.unpair.warning"
+msgstr "Questo cancella l’associazione, i biglietti e le scansioni da questo telefono. Per associarlo di nuovo serve un nuovo codice dall’admin."
+
+msgid "app.scan.unpaired.expired"
+msgstr "L’associazione di questo scanner è terminata una settimana dopo l’edizione. Tutto ciò che conteneva è stato cancellato."
+
+msgid "app.scan.unpaired.localExpiry"
+msgstr "L’associazione di questo scanner è scaduta. Tutto ciò che conteneva è stato cancellato."
+
+msgid "app.scan.unpaired.revoked"
+msgstr "Questo scanner è stato revocato nell’admin. Tutto ciò che conteneva è stato cancellato."
+
+msgid "app.scan.unpaired.unauthorized"
+msgstr "Il server non riconosce più questo scanner. Tutto ciò che conteneva è stato cancellato."
+
+msgid "app.scan.unpaired.wiped"
+msgstr "Dissociato. Tutto ciò che questo scanner conteneva è stato cancellato."
+
+msgid "app.schedule.allSeasons"
+msgstr "Tutte le stagioni"
+
+msgid "app.schedule.days"
+msgstr "Giorni"
+
+msgid "app.schedule.doors"
+msgstr "Apertura porte {time}"
+
+msgid "app.schedule.empty"
+msgstr "Ancora nessuna sessione"
+
+msgid "app.schedule.favorites.count"
+msgstr "{count, plural, one {# preferito} many {# preferiti} other {# preferiti}}"
+
+msgid "app.schedule.favorites.empty"
+msgstr "Nessuno dei tuoi preferiti qui"
+
+msgid "app.schedule.favorites.hint"
+msgstr "Tocca il cuore di un evento per aggiungerlo al tuo programma."
+
+msgid "app.schedule.favorites.only"
+msgstr "I miei preferiti"
+
+msgid "app.schedule.favorites.showAll"
+msgstr "Mostra tutti gli eventi"
+
+msgid "app.schedule.live"
+msgstr "In corso"
+
+msgid "app.schedule.nextDay"
+msgstr "Giorno successivo"
+
+msgid "app.schedule.nextMonth"
+msgstr "Mese successivo"
+
+msgid "app.schedule.noPlace"
+msgstr "Altri luoghi"
+
+msgid "app.schedule.nothingOn"
+msgstr "Niente in questo giorno"
+
+msgid "app.schedule.now"
+msgstr "Adesso"
+
+msgid "app.schedule.pickDay"
+msgstr "Scegli un giorno"
+
+msgid "app.schedule.previousDay"
+msgstr "Giorno precedente"
+
+msgid "app.schedule.previousMonth"
+msgstr "Mese precedente"
+
+msgid "app.schedule.seasons"
+msgstr "Stagioni"
+
+msgid "app.schedule.sessions"
+msgstr "{count, plural, one {# sessione} many {# sessioni} other {# sessioni}}"
+
+msgid "app.schedule.timeTba"
+msgstr "Orario da definire"
+
+msgid "app.schedule.timezone"
+msgstr "Orari in {timeZone}"
+
+msgid "app.schedule.title"
+msgstr "Programma"
+
+msgid "app.schedule.today"
+msgstr "Oggi"
+
+msgid "app.schedule.view.grid"
+msgstr "Vista a griglia oraria"
+
+msgid "app.schedule.view.list"
+msgstr "Vista a elenco"
+
+msgid "app.screen.empty"
+msgstr "Niente qui per ora"
+
+msgid "app.screen.emptyHint"
+msgstr "Torna più tardi: questa pagina cambia man mano che l’evento si avvicina."
+
+msgid "app.screen.home.title"
+msgstr "Home"
+
+msgid "app.screen.info.title"
+msgstr "Info"
+
+msgid "app.screen.lineup.title"
+msgstr "Line-up"
+
+msgid "app.screen.map.title"
+msgstr "Mappa"
+
+msgid "app.screen.news.title"
+msgstr "Notizie"
+
+msgid "app.search"
+msgstr "Cerca"
+
+msgid "app.search.clear"
+msgstr "Cancella ricerca"
+
+msgid "app.search.kind.faq"
+msgstr "Domande"
+
+msgid "app.search.kind.news"
+msgstr "Notizie"
+
+msgid "app.search.kind.people"
+msgstr "Persone"
+
+msgid "app.search.kind.places"
+msgstr "Luoghi"
+
+msgid "app.search.kind.sessions"
+msgstr "Eventi"
+
+msgid "app.search.kind.sponsors"
+msgstr "Partner"
+
+msgid "app.search.no.results"
+msgstr "Nessun risultato"
+
+msgid "app.search.no.results.hint"
+msgstr "Nessun risultato per “{query}”. Prova con un’altra parola."
+
+msgid "app.search.placeholder"
+msgstr "Cerca nell’evento"
+
+msgid "app.search.start"
+msgstr "Cosa stai cercando?"
+
+msgid "app.search.start.hint"
+msgstr "Trova artisti, eventi, luoghi, notizie e risposte."
+
+msgid "app.session.add.calendar"
+msgstr "Aggiungi al calendario"
+
+msgid "app.session.cancelled"
+msgstr "Annullato"
+
+msgid "app.session.comingSoon"
+msgstr "Biglietti presto in vendita"
+
+msgid "app.session.directions"
+msgstr "Indicazioni"
+
+msgid "app.session.doors"
+msgstr "Porte {time}"
+
+msgid "app.session.fewLeft"
+msgstr "Ultimi biglietti"
+
+msgid "app.session.minimumAge"
+msgstr "{age}+"
+
+msgid "app.session.onSale"
+msgstr "In vendita dal {date}"
+
+msgid "app.session.otherTimes"
+msgstr "Altri orari"
+
+msgid "app.session.postponed"
+msgstr "Rinviato"
+
+msgid "app.session.presentedWith"
+msgstr "Presentato con {titles}"
+
+msgid "app.session.support"
+msgstr "Apertura"
+
+msgid "app.session.times"
+msgstr "{count, plural, one {# volta} other {# volte}}"
+
+msgid "app.session.with"
+msgstr "Con"
+
+msgid "app.session.withNames"
+msgstr "con {names}"
+
+msgid "app.settings"
+msgstr "Impostazioni"
+
+msgid "app.settings.about"
+msgstr "Informazioni"
+
+msgid "app.settings.appVersion"
+msgstr "Versione dei contenuti dell’app"
+
+msgid "app.settings.language"
+msgstr "Lingua"
+
+msgid "app.settings.languageDevice"
+msgstr "Lingua del dispositivo"
+
+msgid "app.settings.sourceCode"
+msgstr "Codice sorgente"
+
+msgid "app.settings.sourceCode.detail"
+msgstr "openodeon {version}, software libero con licenza GNU AGPL"
+
+msgid "app.settings.timeFormat"
+msgstr "Formato dell’ora"
+
+msgid "app.settings.timeFormat.auto"
+msgstr "Automatico"
+
+msgid "app.settings.timeFormat.h12"
+msgstr "12 ore"
+
+msgid "app.settings.timeFormat.h24"
+msgstr "24 ore"
+
+msgid "app.settings.version"
+msgstr "Versione"
+
+msgid "app.share"
+msgstr "Condividi"
+
+msgid "app.sponsor.website"
+msgstr "Visita il sito"
+
+msgid "app.sponsors.other"
+msgstr "Altri partner"
+
+msgid "app.state.collapsed"
+msgstr "Compresso"
+
+msgid "app.state.expanded"
+msgstr "Espanso"
+
+msgid "app.tab.more"
+msgstr "Altro"
+
+msgid "app.tickets.allDay"
+msgstr "valido tutto il giorno"
+
+msgid "app.tickets.book"
+msgstr "Prenota con il mio pass"
+
+msgid "app.tickets.book.bookable"
+msgstr "Prenotabile"
+
+msgid "app.tickets.book.cancel"
+msgstr "Annulla la prenotazione"
+
+msgid "app.tickets.book.checkedIn"
+msgstr "Questa prenotazione è già stata usata all'ingresso."
+
+msgid "app.tickets.book.closed"
+msgstr "Le prenotazioni sono chiuse"
+
+msgid "app.tickets.book.failed"
+msgstr "Non ha funzionato. Riprova."
+
+msgid "app.tickets.book.noUsesLeft"
+msgstr "Nessuna prenotazione rimasta su questo pass"
+
+msgid "app.tickets.book.notOpen"
+msgstr "Le prenotazioni aprono il {date}"
+
+msgid "app.tickets.book.offline"
+msgstr "Per prenotare serve una connessione."
+
+msgid "app.tickets.book.overlaps"
+msgstr "Si sovrappone alla tua prenotazione di {title} alle {time}"
+
+msgid "app.tickets.book.overlapsOther"
+msgstr "Si sovrappone a una delle tue prenotazioni"
+
+msgid "app.tickets.book.pick"
+msgstr "Prenotare con quale pass?"
+
+msgid "app.tickets.bookedWith"
+msgstr "Prenotato con {pass}"
+
+msgid "app.tickets.buy"
+msgstr "Acquista biglietti"
+
+msgid "app.tickets.claim.anonymized"
+msgstr "I dati di questo ordine sono stati cancellati: i suoi biglietti non si possono più salvare."
+
+msgid "app.tickets.claim.dismiss"
+msgstr "Chiudi"
+
+msgid "app.tickets.claim.done"
+msgstr "{count, plural, one {# biglietto salvato su questo telefono} other {# biglietti salvati su questo telefono}}"
+
+msgid "app.tickets.claim.invalid"
+msgstr "Questo link del biglietto è incompleto. Aprilo di nuovo dalla tua email o dalla pagina dell'ordine."
+
+msgid "app.tickets.claim.notFound"
+msgstr "Questo link non apre nessun biglietto di questo evento. Forse un link più recente lo ha sostituito."
+
+msgid "app.tickets.claim.paused"
+msgstr "Questo telefono non si sincronizza più con il server dell'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti."
+
+msgid "app.tickets.claim.unavailable"
+msgstr "Il server dell'evento non può salvare biglietti in questo momento. Il link è conservato e riprovato più tardi."
+
+msgid "app.tickets.claim.unpaid"
+msgstr "Ordine salvato. I suoi biglietti compaiono qui una volta pagato."
+
+msgid "app.tickets.claim.waiting"
+msgstr "Nessuna connessione: il link è conservato e i suoi biglietti vengono aggiunti appena il telefono è online."
+
+msgid "app.tickets.claim.working"
+msgstr "Salvataggio dei biglietti…"
+
+msgid "app.tickets.comingSoon"
+msgstr "Presto disponibile"
+
+msgid "app.tickets.editName"
+msgstr "Cambia il nome nella pagina del biglietto"
+
+msgid "app.tickets.email.cancel"
+msgstr "Annulla"
+
+msgid "app.tickets.email.change"
+msgstr "Cambia"
+
+msgid "app.tickets.email.code.field"
+msgstr "Codice di 6 cifre"
+
+msgid "app.tickets.email.code.sent"
+msgstr "Abbiamo inviato un codice di 6 cifre a {email}. È valido per 10 minuti."
+
+msgid "app.tickets.email.code.title"
+msgstr "Inserisci il codice"
+
+msgid "app.tickets.email.confirm"
+msgstr "Conferma la mia e-mail"
+
+msgid "app.tickets.email.error.code"
+msgstr "Questo codice non è corretto. Controllalo o richiedine uno nuovo."
+
+msgid "app.tickets.email.error.invalid"
+msgstr "Non sembra un indirizzo e-mail."
+
+msgid "app.tickets.email.error.mail"
+msgstr "Non è stato possibile inviare il codice. Riprova tra poco."
+
+msgid "app.tickets.email.error.offline"
+msgstr "Nessuna connessione. Riprova quando sei online."
+
+msgid "app.tickets.email.error.rateLimited"
+msgstr "{count, plural, one {Troppi tentativi. Riprova tra # minuto.} other {Troppi tentativi. Riprova tra # minuti.}}"
+
+msgid "app.tickets.email.error.unavailable"
+msgstr "La ricerca dei biglietti via e-mail non è disponibile per questo evento."
+
+msgid "app.tickets.email.field"
+msgstr "Indirizzo e-mail"
+
+msgid "app.tickets.email.found"
+msgstr "{count, plural, one {# biglietto trovato per questo indirizzo} other {# biglietti trovati per questo indirizzo}}"
+
+msgid "app.tickets.email.header"
+msgstr "Biglietti via e-mail"
+
+msgid "app.tickets.email.intro"
+msgstr "Ti invieremo un codice di 6 cifre. Poi ogni biglietto acquistato con questo indirizzo, sul web o su un altro telefono, apparirà qui."
+
+msgid "app.tickets.email.lapsed"
+msgstr "Conferma di nuovo la tua e-mail per mantenere aggiornati questi biglietti"
+
+msgid "app.tickets.email.lead"
+msgstr "Acquistati sul web o su un altro telefono? Trova i tuoi biglietti via e-mail."
+
+msgid "app.tickets.email.lead.title"
+msgstr "Con quale indirizzo hai acquistato?"
+
+msgid "app.tickets.email.linked.hint"
+msgstr "I biglietti acquistati con questo indirizzo appaiono qui, ovunque tu li compri."
+
+msgid "app.tickets.email.none"
+msgstr "Ancora nessun biglietto per questo indirizzo. I biglietti acquistati con esso appariranno qui."
+
+msgid "app.tickets.email.open"
+msgstr "Trova i miei biglietti via e-mail"
+
+msgid "app.tickets.email.otherAddress"
+msgstr "Usa un altro indirizzo"
+
+msgid "app.tickets.email.remove"
+msgstr "Rimuovi da questo telefono"
+
+msgid "app.tickets.email.remove.body"
+msgstr "I biglietti trovati con questo indirizzo lasciano questo telefono. Quelli salvati da un link o acquistati nell'app restano."
+
+msgid "app.tickets.email.remove.confirm"
+msgstr "Rimuovi"
+
+msgid "app.tickets.email.remove.failed"
+msgstr "Non è stato possibile rimuovere l'indirizzo. Riprova quando sei online."
+
+msgid "app.tickets.email.remove.title"
+msgstr "Rimuovere l'indirizzo da questo telefono?"
+
+msgid "app.tickets.email.resend"
+msgstr "Invia un nuovo codice"
+
+msgid "app.tickets.email.resendIn"
+msgstr "Nuovo codice tra {time}"
+
+msgid "app.tickets.email.send"
+msgstr "Invia codice"
+
+msgid "app.tickets.email.ticketNote"
+msgstr "Trovato tramite il tuo indirizzo e-mail. Lascia questo telefono quando rimuovi l'indirizzo in I miei biglietti."
+
+msgid "app.tickets.email.title"
+msgstr "Trova i miei biglietti"
+
+msgid "app.tickets.email.verify"
+msgstr "Conferma"
+
+msgid "app.tickets.empty"
+msgstr "Ancora nessun biglietto su questo telefono"
+
+msgid "app.tickets.empty.hint"
+msgstr "Dopo il pagamento, tocca «Salva nell'app» nella pagina dell'ordine. Anche il link nell'email dell'ordine aggiunge i biglietti."
+
+msgid "app.tickets.free"
+msgstr "Gratuito"
+
+msgid "app.tickets.gone"
+msgstr "Questo biglietto non è più su questo telefono"
+
+msgid "app.tickets.holder"
+msgstr "Intestatario"
+
+msgid "app.tickets.inCheckout"
+msgstr "Tutti i biglietti rimasti sono in fase di pagamento. Riprova tra qualche minuto."
+
+msgid "app.tickets.inCheckoutShort"
+msgstr "In fase di pagamento"
+
+msgid "app.tickets.lastChecked"
+msgstr "Disponibilità al {time}"
+
+msgid "app.tickets.offline"
+msgstr "Offline: sono mostrati i biglietti salvati su questo telefono."
+
+msgid "app.tickets.order"
+msgstr "Ordine"
+
+msgid "app.tickets.pass.booked"
+msgstr "{count, plural, one {# sessione prenotata} other {# sessioni prenotate}}"
+
+msgid "app.tickets.pass.bookings"
+msgstr "Prenotazioni"
+
+msgid "app.tickets.pass.left"
+msgstr "{count, plural, one {# prenotazione rimasta} other {# prenotazioni rimaste}}"
+
+msgid "app.tickets.passes"
+msgstr "Pass e biglietti giornalieri"
+
+msgid "app.tickets.past"
+msgstr "Passati e annullati"
+
+msgid "app.tickets.qr.blocked"
+msgstr "Questo biglietto è bloccato. Contatta l'organizzatore."
+
+msgid "app.tickets.qr.cancelled"
+msgstr "Questo biglietto è stato annullato. Non dà accesso."
+
+msgid "app.tickets.qr.description"
+msgstr "Codice del biglietto da mostrare all'ingresso"
+
+msgid "app.tickets.qr.unpaid"
+msgstr "Il codice compare una volta pagato l'ordine."
+
+msgid "app.tickets.remove"
+msgstr "Rimuovi da questo telefono"
+
+msgid "app.tickets.remove.body"
+msgstr "Il biglietto resta valido. Il suo link lo aggiunge di nuovo."
+
+msgid "app.tickets.remove.confirm"
+msgstr "Rimuovi"
+
+msgid "app.tickets.remove.failed"
+msgstr "Non rimosso. Serve una connessione; riprova."
+
+msgid "app.tickets.remove.keep"
+msgstr "Tieni"
+
+msgid "app.tickets.remove.title"
+msgstr "Rimuovere questo biglietto da questo telefono?"
+
+msgid "app.tickets.sessionCancelled"
+msgstr "Questa sessione è stata annullata."
+
+msgid "app.tickets.share"
+msgstr "Condividi il biglietto"
+
+msgid "app.tickets.shop"
+msgstr "Apri la biglietteria"
+
+msgid "app.tickets.show"
+msgstr "Mostra biglietto"
+
+msgid "app.tickets.soldOut"
+msgstr "Esaurito"
+
+msgid "app.tickets.state.blocked"
+msgstr "Bloccato"
+
+msgid "app.tickets.state.cancelled"
+msgstr "Annullato"
+
+msgid "app.tickets.state.over"
+msgstr "Concluso"
+
+msgid "app.tickets.state.sessionCancelled"
+msgstr "Sessione annullata"
+
+msgid "app.tickets.state.unpaid"
+msgstr "Non ancora pagato"
+
+msgid "app.tickets.test"
+msgstr "Biglietto di prova"
+
+msgid "app.tickets.testMode"
+msgstr "Modalità di prova: paga con una carta di prova come 4242 4242 4242 4242. Non viene addebitato nulla e i biglietti sono biglietti di prova."
+
+msgid "app.tickets.title"
+msgstr "I miei biglietti"
+
+msgid "app.tickets.today"
+msgstr "Oggi"
+
+msgid "app.tickets.upcoming"
+msgstr "In arrivo"
+
+msgid "app.tickets.yours"
+msgstr "I tuoi biglietti"
+
+msgid "app.update.available.body"
+msgstr "È disponibile una nuova versione dell’app con gli ultimi miglioramenti."
+
+msgid "app.update.available.title"
+msgstr "Aggiornamento disponibile"
+
+msgid "app.update.button"
+msgstr "Aggiorna"
+
+msgid "app.update.later"
+msgstr "Più tardi"
+
+msgid "app.update.required.body"
+msgstr "Questa versione dell’app non è più supportata. Aggiornala per continuare a usarla."
+
+msgid "app.update.title"
+msgstr "Aggiornamento necessario"
+
+msgid "app.video.play"
+msgstr "Riproduci video"
+
+msgid "app.video.watch"
+msgstr "Guarda il video"

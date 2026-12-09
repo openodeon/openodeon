@@ -1,0 +1,4023 @@
+{
+  "proto": 1,
+  "collection": "sessions",
+  "cursor": "9400000000000000001810",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "b611cfa3-2f69-43f2-9275-024a11904ab8",
+      "label": "Gates open",
+      "startsAt": "2026-12-18T15:00:00Z",
+      "endsAt": "2026-12-18T15:30:00Z",
+      "placeId": "c6e63c3f-ec95-4acc-8272-f25b2ec33805",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Gates open",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.650018Z"
+    },
+    {
+      "id": "b7e44d1e-0151-4445-9235-7a42fd0cffd8",
+      "participants": [
+        {
+          "participantId": "7c5b23ef-9083-4a2e-909a-bb7dca021d30",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T17:00:00Z",
+      "endsAt": "2026-12-18T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Vermut Rocksteady Club",
+      "imageId": "a7e1db4f-5e1a-46a7-9f77-9641c2cbf4fa",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.655178Z"
+    },
+    {
+      "id": "c01d54e4-2ef7-4fe8-8bb8-1b8f81984ed7",
+      "participants": [
+        {
+          "participantId": "1b3f16cb-12e0-478c-a36d-d896151ab3c5",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T18:30:00Z",
+      "endsAt": "2026-12-18T19:20:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Escalabrados",
+      "imageId": "45b2aecd-7700-48e1-a013-b945e6f13a39",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.658791Z"
+    },
+    {
+      "id": "93c98a58-8cf0-46d3-831d-8ed8588648fb",
+      "participants": [
+        {
+          "participantId": "5d18c5bf-4392-4dd0-874c-3ba142cba2a2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T18:00:00Z",
+      "endsAt": "2026-12-18T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Xarxa Roots",
+      "imageId": "f4e5f5aa-4626-4904-981a-e207cc0320cb",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.662039Z"
+    },
+    {
+      "id": "bc2f1540-e979-478b-b619-7121d0627766",
+      "participants": [
+        {
+          "participantId": "bc89e866-1174-4cf5-987c-02d624253ecc",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T19:15:00Z",
+      "endsAt": "2026-12-18T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "La Nyora Ska Band",
+      "imageId": "cc6496a0-1baa-49de-adbc-93e3808ec4e6",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.665392Z"
+    },
+    {
+      "id": "5e12aa0a-d724-4cb2-be89-d3b02fd04940",
+      "participants": [
+        {
+          "participantId": "2ea0f887-b287-43b0-8aa5-052dc78e7e09",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T20:30:00Z",
+      "endsAt": "2026-12-18T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 5,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Salmuera Ska Club",
+      "imageId": "8cf30c8c-27cf-4c73-bee8-d53fed066373",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.668691Z"
+    },
+    {
+      "id": "95e77462-344a-4a6d-b39d-532cd713e8a6",
+      "participants": [
+        {
+          "participantId": "949c4996-9b38-4a8d-b477-661fe9d265cc",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T19:30:00Z",
+      "endsAt": "2026-12-18T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 6,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Niños del Garbí",
+      "imageId": "380d0d7e-a5c7-42f8-a5ac-6b2b343e8cbe",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.671976Z"
+    },
+    {
+      "id": "55e22c66-8ca8-4b95-9eeb-090b0df81b90",
+      "participants": [
+        {
+          "participantId": "6f1bdf87-cdc9-4688-8881-ff04beac680e",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T21:00:00Z",
+      "endsAt": "2026-12-18T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 7,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Banda Malecón 62",
+      "imageId": "d2abb0de-bd7e-43ba-8974-8344bde895f0",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.675183Z"
+    },
+    {
+      "id": "9dc02a85-ee2b-4efb-bb9c-cd3cee1fc434",
+      "participants": [
+        {
+          "participantId": "84f5c6a2-026e-4333-9089-c0601aabdfa2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T22:45:00Z",
+      "endsAt": "2026-12-19T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 8,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Trasnochadores",
+      "imageId": "64c7443c-4734-4b4b-9113-2a8cc4853bbe",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.67833Z"
+    },
+    {
+      "id": "17aa9fd4-69c5-4191-a695-7de9f936957a",
+      "participants": [
+        {
+          "participantId": "f44ce7bb-32b6-42f8-95ab-d259c002cc28",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T00:45:00Z",
+      "endsAt": "2026-12-19T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 9,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "The Brixham Shufflers",
+      "imageId": "3dd9e954-c3fd-4755-a358-6570b482c8e4",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.681544Z"
+    },
+    {
+      "id": "9e8c5698-82b5-49a6-a62f-caff525bbe6c",
+      "participants": [
+        {
+          "participantId": "40aeccbd-0984-4361-bfdb-d2b621b0d6a6",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T21:00:00Z",
+      "endsAt": "2026-12-18T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 10,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Llevant Hi-Fi",
+      "imageId": "e37f7405-8ada-4d7e-94a2-e7d5faabb36c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.6847Z"
+    },
+    {
+      "id": "46be91a2-9e3e-4fc9-91e2-2791119bf1c7",
+      "participants": [
+        {
+          "participantId": "4635bc21-dcb0-4b98-b6cc-95accf6ed86b",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T23:00:00Z",
+      "endsAt": "2026-12-19T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 11,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "La Abuela Hi-Fi",
+      "imageId": "fc6a8392-1642-4c0f-bf64-e7798a1559cc",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.687785Z"
+    },
+    {
+      "id": "799371ef-9c55-447f-b447-69e91586c18c",
+      "participants": [
+        {
+          "participantId": "dc45803f-e898-4bdc-9965-8a78c469b182",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T01:00:00Z",
+      "endsAt": "2026-12-19T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 12,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Marea Baja Sound System",
+      "imageId": "970cb0af-4dc2-4bf2-9322-a592c09a8789",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.690975Z"
+    },
+    {
+      "id": "f9f413aa-3576-4b72-8198-53e13490278e",
+      "participants": [
+        {
+          "participantId": "f1175101-fb60-43b7-9f4c-417cefba393c",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T22:00:00Z",
+      "endsAt": "2026-12-18T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 13,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Deejay Anchoa",
+      "imageId": "0c5c119f-d2d2-4a9d-881a-32da154c423e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.694149Z"
+    },
+    {
+      "id": "42632e4b-4cbb-4ee8-9145-38ff40d5cc9d",
+      "participants": [
+        {
+          "participantId": "c42c8af7-db82-4d87-8337-397889a9d23a",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-18T23:30:00Z",
+      "endsAt": "2026-12-19T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 14,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Chévere Hi-Power",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.69748Z"
+    },
+    {
+      "id": "ef674ea9-fd5f-43ff-aaf7-76ba458fb35a",
+      "participants": [
+        {
+          "participantId": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T01:00:00Z",
+      "endsAt": "2026-12-19T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 15,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "DJ Buganvilla",
+      "imageId": "b71e9045-6332-4b32-b3cb-8f812650eda5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.700853Z"
+    },
+    {
+      "id": "9038e8f4-84ae-4e76-a969-27673dc2a5d8",
+      "participants": [
+        {
+          "participantId": "0684bd0f-f18b-4db3-8437-0f50bbc19702",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T17:00:00Z",
+      "endsAt": "2026-12-19T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 16,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sona Dramé",
+      "imageId": "441b191c-df8b-4ebd-9f76-8da1c16097d1",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.704388Z"
+    },
+    {
+      "id": "a267dffe-a0b1-4d73-b7e6-2f603ef9bc7c",
+      "participants": [
+        {
+          "participantId": "f932ffc3-e375-4ccf-8189-402d0ff3c1b4",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T18:00:00Z",
+      "endsAt": "2026-12-19T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 17,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Iya Ilu Ensemble",
+      "imageId": "af810a59-5782-406b-a33d-3c2749b792cb",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.707817Z"
+    },
+    {
+      "id": "849551d4-ffd8-4d24-94b5-044874fbcea1",
+      "participants": [
+        {
+          "participantId": "7ea91968-ebf1-4cff-8b37-05a39791d2ba",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T19:15:00Z",
+      "endsAt": "2026-12-19T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "position": 18,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Mawu Rhythm Collective",
+      "imageId": "a3416454-963c-4cce-8d75-637607b2772d",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.713232Z"
+    },
+    {
+      "id": "1d8bbe33-7a68-4ff9-b779-85bd112f3e09",
+      "participants": [
+        {
+          "participantId": "888f0b38-57ef-4508-b78d-31b158eaf5fa",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T20:30:00Z",
+      "endsAt": "2026-12-19T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 19,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Fanfarria Ultramarina",
+      "imageId": "ef8a056d-93e7-49eb-a3c6-665e22bf461f",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.716958Z"
+    },
+    {
+      "id": "dc2fcedd-3bb3-438c-b9c4-78b6b51b5073",
+      "participants": [
+        {
+          "participantId": "736e84ce-d49c-4cf4-9870-2550f7e15c3d",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T19:30:00Z",
+      "endsAt": "2026-12-19T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "position": 20,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Lagos Night Shift",
+      "imageId": "c171b04d-fe61-4ab7-84dc-1f73865f1cd3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.720595Z"
+    },
+    {
+      "id": "730a4ffd-f49a-4f2e-a376-aa0304e3c198",
+      "participants": [
+        {
+          "participantId": "b065a072-3bce-4acb-b6e7-99506d35e443",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T21:00:00Z",
+      "endsAt": "2026-12-19T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 21,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Efua Lartekai",
+      "imageId": "48362d99-c700-4b1c-8063-be3e03e16ed4",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.723677Z"
+    },
+    {
+      "id": "8be160f2-f31f-4d2a-90eb-0b86faf15bbb",
+      "participants": [
+        {
+          "participantId": "bece7cf6-ac65-480b-b47b-e8e7d839af6b",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T22:45:00Z",
+      "endsAt": "2026-12-20T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "position": 22,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Harmattan Express",
+      "imageId": "3b39eb14-a9ac-4e75-8a0d-989829ff7cba",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.726691Z"
+    },
+    {
+      "id": "d984dd23-789b-41c0-af5f-4f59b39c9617",
+      "participants": [
+        {
+          "participantId": "0c898274-59d8-41d0-8ecd-35df92d0c366",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T00:45:00Z",
+      "endsAt": "2026-12-20T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "position": 23,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Kwabena Osafo y Los Vientos",
+      "imageId": "8d4bf417-0f63-45d8-84b0-4ef2c21b59b9",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.730086Z"
+    },
+    {
+      "id": "2c79a56e-509d-4a3c-981b-bc8a775b901a",
+      "participants": [
+        {
+          "participantId": "910a8a22-7899-4672-a3f4-5af5ea4bafe2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T21:00:00Z",
+      "endsAt": "2026-12-19T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 24,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dub de Secano",
+      "imageId": "b0d635cf-69ca-4da4-a015-945740608d63",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.733592Z"
+    },
+    {
+      "id": "0b663da9-7438-4cc8-9115-55edf13c4e24",
+      "participants": [
+        {
+          "participantId": "972ce32d-d3a7-4df0-b268-f8befb86fcf2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T23:00:00Z",
+      "endsAt": "2026-12-20T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 25,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Selector Tramuntana",
+      "imageId": "8f6f458b-fa87-47fd-b2be-4f9875c05d2e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.737202Z"
+    },
+    {
+      "id": "c098f0d9-561d-4e03-8a49-0e248c16dd0a",
+      "participants": [
+        {
+          "participantId": "7a9ec8ea-3303-414c-af2e-b8fad71b8fb4",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T01:00:00Z",
+      "endsAt": "2026-12-20T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 26,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Lechuza Dub Foundation",
+      "imageId": "2fb27743-48f1-4c55-9173-6e5817e88748",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.740654Z"
+    },
+    {
+      "id": "ff641f4b-b3fe-4cf3-b345-8eeb4d4e17d4",
+      "participants": [
+        {
+          "participantId": "f1175101-fb60-43b7-9f4c-417cefba393c",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T22:00:00Z",
+      "endsAt": "2026-12-19T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 27,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Deejay Anchoa",
+      "imageId": "0c5c119f-d2d2-4a9d-881a-32da154c423e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.744158Z"
+    },
+    {
+      "id": "664ca713-f631-44cd-8732-94ce7dead5a0",
+      "participants": [
+        {
+          "participantId": "8f98132c-587d-43cb-965f-ff11e829b870",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-19T23:30:00Z",
+      "endsAt": "2026-12-20T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 28,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "El Picó de la Esquina",
+      "imageId": "2d27324d-99c7-4f1a-9ed1-c873f7772bfd",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.747563Z"
+    },
+    {
+      "id": "762a86d6-e95d-48ad-99de-05d798bd9ace",
+      "participants": [
+        {
+          "participantId": "c42c8af7-db82-4d87-8337-397889a9d23a",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T01:00:00Z",
+      "endsAt": "2026-12-20T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 29,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Chévere Hi-Power",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.751187Z"
+    },
+    {
+      "id": "dc767a34-eb09-4733-950b-0f1b0ce4d40d",
+      "participants": [
+        {
+          "participantId": "f96cf1ef-6246-44e8-b572-6bb078c3a18b",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T17:00:00Z",
+      "endsAt": "2026-12-20T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 30,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Soledad Brava",
+      "imageId": "63eef11b-32bb-4785-bb95-290e4a64877c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.754806Z"
+    },
+    {
+      "id": "16e641b8-df04-4571-94ff-f24c240b89d9",
+      "participants": [
+        {
+          "participantId": "0d93a389-b6d8-4d61-9684-a53f044562a5",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T18:00:00Z",
+      "endsAt": "2026-12-20T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 31,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Papaya Riddim Section",
+      "imageId": "7e50f122-a14b-493d-8c4d-f41e7731d8a5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.758389Z"
+    },
+    {
+      "id": "2e257870-ef2c-4c73-b5f7-26321b7daeda",
+      "participants": [
+        {
+          "participantId": "d02c6bfa-d14b-469e-b518-3107bd075719",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T19:15:00Z",
+      "endsAt": "2026-12-20T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 32,
+      "status": "published",
+      "cancelledAt": "2026-12-03T15:46:13.943Z",
+      "schemaVersion": 1,
+      "title": "Elbe Riddim Kollektiv",
+      "imageId": "5b8874b4-b71d-49b0-9599-7bc42288af6c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.762009Z"
+    },
+    {
+      "id": "cf19cd2d-f452-40cc-936e-cdb9d1129171",
+      "participants": [
+        {
+          "participantId": "b64b0cbd-de34-4fdd-a448-b2b6cacc92fc",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T20:30:00Z",
+      "endsAt": "2026-12-20T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 33,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Ms. Guava",
+      "imageId": "1aee0f40-2e0a-486f-8477-6af93fb3ecc1",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.765446Z"
+    },
+    {
+      "id": "704edeb1-1343-4cfe-af72-79c3584c4701",
+      "participants": [
+        {
+          "participantId": "fb2fa4d6-8eac-4ff8-9846-b7847d9d8507",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T19:30:00Z",
+      "endsAt": "2026-12-20T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 34,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Queen Marabú",
+      "imageId": "d763a4db-a23a-4061-87ce-c9ae9bf137f2",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.769026Z"
+    },
+    {
+      "id": "622679f5-1446-43dd-b92d-b136492134b1",
+      "participants": [
+        {
+          "participantId": "20fbc763-74ab-4874-beb3-93a8d699870f",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T21:00:00Z",
+      "endsAt": "2026-12-20T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 35,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tommy Pimento",
+      "imageId": "8a7ed437-a518-4c0d-9503-dea7078c6d4e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.772513Z"
+    },
+    {
+      "id": "b609e3dc-6f98-4fa5-bbee-a961d9fc6fe7",
+      "participants": [
+        {
+          "participantId": "ffc3b072-d449-4d20-a68c-e41fd3f22be8",
+          "billing": "headliner"
+        }
+      ],
+      "label": "Album launch",
+      "startsAt": "2026-12-20T22:45:00Z",
+      "endsAt": "2026-12-21T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 36,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Lady Calima",
+      "imageId": "502047c8-c610-42a3-90b1-3091f6be906b",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.776222Z"
+    },
+    {
+      "id": "2082fa6d-b249-404c-b030-b5ce05e82ddf",
+      "participants": [
+        {
+          "participantId": "ab3ec835-bbef-4a1b-9d5f-5faff1db1886",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T00:45:00Z",
+      "endsAt": "2026-12-21T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e",
+        "601f5850-f787-4ad9-8e27-0b264d3e0e2f"
+      ],
+      "position": 37,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dama Ébano",
+      "imageId": "986e330f-d821-4eb3-acd8-235757e5abde",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.780134Z"
+    },
+    {
+      "id": "495d1a83-49a5-4b5e-af4e-50cabe1468d2",
+      "participants": [
+        {
+          "participantId": "eb37f24a-2e8b-4573-b44e-00392ae6696e",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T21:00:00Z",
+      "endsAt": "2026-12-20T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 38,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Limonero Sound",
+      "imageId": "4ee63d1f-ac52-4ae6-8bc7-1d0260f27bc4",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.78435Z"
+    },
+    {
+      "id": "b647008f-0c54-444e-8929-22b6ba4517e0",
+      "participants": [
+        {
+          "participantId": "e1d771b6-f547-46d9-a43e-7ff025c8c581",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T23:00:00Z",
+      "endsAt": "2026-12-21T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 39,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dones del Dub",
+      "imageId": "779ad2dd-a030-467b-842e-2ea3e8dd6822",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.788064Z"
+    },
+    {
+      "id": "f5f83b64-46fc-4804-8f6b-ed0585a699c9",
+      "participants": [
+        {
+          "participantId": "5a8760a0-5ad3-4791-b44c-c3eb0aa9f8a7",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T01:00:00Z",
+      "endsAt": "2026-12-21T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 40,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tortuga Steppers",
+      "imageId": "4a2d37d0-4ea8-4cdd-9701-7bdc4f0dc24f",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.791738Z"
+    },
+    {
+      "id": "9cc847e8-9b90-474d-a6c8-c44e1bfc141a",
+      "participants": [
+        {
+          "participantId": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-20T23:00:00Z",
+      "endsAt": "2026-12-21T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 41,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "DJ Buganvilla",
+      "imageId": "b71e9045-6332-4b32-b3cb-8f812650eda5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.795466Z"
+    },
+    {
+      "id": "2616b6ac-c08e-4f01-bbca-480d6949e4fd",
+      "participants": [
+        {
+          "participantId": "c42c8af7-db82-4d87-8337-397889a9d23a",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T01:00:00Z",
+      "endsAt": "2026-12-21T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 42,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Chévere Hi-Power",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.799116Z"
+    },
+    {
+      "id": "10e965dd-9b87-4ac1-bcd1-697ee0192b87",
+      "participants": [
+        {
+          "participantId": "7bbfa5dd-ecbb-465f-9060-7e0972bbb72d",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2026-12-21T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 43,
+      "status": "published",
+      "postponedAt": "2026-12-02T15:46:13.943Z",
+      "schemaVersion": 1,
+      "title": "Gnawa Atlántica",
+      "imageId": "142526f4-e7eb-44e7-8800-a67632ca7e32",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.802717Z"
+    },
+    {
+      "id": "4baf3770-8d14-40ab-b5ff-f71cfa1c05ed",
+      "participants": [
+        {
+          "participantId": "7bc1a3c7-4074-45ef-bb39-5bb379fce572",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T18:00:00Z",
+      "endsAt": "2026-12-21T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 44,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Cerro Alegre Reggae",
+      "imageId": "36119b15-8ca8-4866-9d8c-7dfe94066f2c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.806284Z"
+    },
+    {
+      "id": "9de5e8ab-bc06-4310-bffd-55855d07d866",
+      "participants": [
+        {
+          "participantId": "de39ac47-3f51-4b34-9329-7afee446aed3",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T19:15:00Z",
+      "endsAt": "2026-12-21T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 45,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Kowhai Roots",
+      "imageId": "f26051ab-5f4c-4f37-ab4e-79647553d530",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.809831Z"
+    },
+    {
+      "id": "ad276653-73c4-4faf-b42c-c9101d35f92a",
+      "participants": [
+        {
+          "participantId": "b7b05158-da6b-4807-a17a-0b7baf910fbd",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T20:30:00Z",
+      "endsAt": "2026-12-21T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 46,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Mar de Leva",
+      "imageId": "b9cdb25e-5920-44d8-b818-be598a1c0c32",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.813433Z"
+    },
+    {
+      "id": "31f9c88d-02d1-410a-aec2-3dc47973f03d",
+      "participants": [
+        {
+          "participantId": "59dc5cb5-bfe8-4cef-a97c-44dc18b96b3f",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T19:30:00Z",
+      "endsAt": "2026-12-21T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 47,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Ceiba Sound",
+      "imageId": "0c28c28f-4af4-4c36-9664-baf23da5339a",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.817248Z"
+    },
+    {
+      "id": "3521dd0b-97d6-48bb-9b84-c795007c9f6d",
+      "participants": [
+        {
+          "participantId": "f0820201-20f4-45a3-a4e9-e960d61cd6df",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T21:00:00Z",
+      "endsAt": "2026-12-21T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 48,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Nyah Solstice",
+      "imageId": "ac1c3bfa-a0f6-4dbb-9752-d4d98ac53a24",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.821001Z"
+    },
+    {
+      "id": "d8c8b659-5173-46b6-80df-da9b6dc6643d",
+      "participants": [
+        {
+          "participantId": "779b4c0d-540f-4459-98ef-7da4a78d2ab7",
+          "billing": "headliner"
+        },
+        {
+          "participantId": "5407382d-7acb-4014-9dfd-61972e686455",
+          "billing": "support"
+        }
+      ],
+      "startsAt": "2026-12-21T22:45:00Z",
+      "endsAt": "2026-12-22T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 49,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Papa Zeke Montrose",
+      "imageId": "da0d335d-1d31-477e-9d45-da5e00087aa6",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.824692Z"
+    },
+    {
+      "id": "634c1a89-0a55-4104-8af3-efdbf47d64cb",
+      "participants": [
+        {
+          "participantId": "19a1098d-534c-4eef-9f94-f5291849f7ca",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T00:45:00Z",
+      "endsAt": "2026-12-22T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 50,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Empress Odalys",
+      "imageId": "865bcc37-6c38-4d3b-9344-3b9f895feba8",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.828178Z"
+    },
+    {
+      "id": "309bf3a8-b208-4c2b-a480-15718a1c98a1",
+      "participants": [
+        {
+          "participantId": "3e4cecd2-e69c-4a91-918c-0d7520f07a78",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T21:00:00Z",
+      "endsAt": "2026-12-21T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 51,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Atalaya Dub Station",
+      "imageId": "c88f96fc-33f1-491a-951a-66a90b7d9901",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.831569Z"
+    },
+    {
+      "id": "278f7950-fda9-4db6-bfdf-d25a32defd14",
+      "participants": [
+        {
+          "participantId": "b1613414-77e0-4ee6-85e8-6f8ca2749d16",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T23:00:00Z",
+      "endsAt": "2026-12-22T00:30:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 52,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Arquitectos del Eco",
+      "imageId": "4edc065b-40ed-40f9-a794-10deb8448dee",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.834905Z"
+    },
+    {
+      "id": "f0887815-f34b-4160-b226-80a1d2ce298e",
+      "participants": [
+        {
+          "participantId": "64de249f-ad74-4426-aabb-ff34610822ef",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T01:00:00Z",
+      "endsAt": "2026-12-22T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 53,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Ironbridge Dub Collective",
+      "imageId": "bdabe777-b6eb-4eb2-9874-dac76881d8a2",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.838411Z"
+    },
+    {
+      "id": "b6a549f8-c658-41df-be64-02f5723a88e6",
+      "participants": [
+        {
+          "participantId": "f1175101-fb60-43b7-9f4c-417cefba393c",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T22:00:00Z",
+      "endsAt": "2026-12-21T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 54,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Deejay Anchoa",
+      "imageId": "0c5c119f-d2d2-4a9d-881a-32da154c423e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.84184Z"
+    },
+    {
+      "id": "59d4f542-b21c-4ac4-941a-3c690f1c0026",
+      "participants": [
+        {
+          "participantId": "fb2fa4d6-8eac-4ff8-9846-b7847d9d8507",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-21T23:30:00Z",
+      "endsAt": "2026-12-22T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 55,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Queen Marabú",
+      "imageId": "d763a4db-a23a-4061-87ce-c9ae9bf137f2",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.84528Z"
+    },
+    {
+      "id": "a9efac1e-fd9b-4d76-abef-d352feaf1574",
+      "participants": [
+        {
+          "participantId": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T01:00:00Z",
+      "endsAt": "2026-12-22T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 56,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "DJ Buganvilla",
+      "imageId": "b71e9045-6332-4b32-b3cb-8f812650eda5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.84884Z"
+    },
+    {
+      "id": "94e3237e-eeea-417c-9f17-6b241268eb43",
+      "participants": [
+        {
+          "participantId": "01ff3326-a18d-47dd-aa86-9d4d168610fa",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T17:00:00Z",
+      "endsAt": "2026-12-22T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 57,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Addis Tezeta Band",
+      "imageId": "60483a9c-971c-4333-9297-1b8dd5c19987",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.852179Z"
+    },
+    {
+      "id": "27414465-d2ef-4c32-8b26-ae2aa36db799",
+      "label": "Secret set",
+      "day": "2026-12-22",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "position": 58,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Secret set",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.854742Z"
+    },
+    {
+      "id": "b7ca2f1a-edef-4347-ba5f-fd62e411c197",
+      "participants": [
+        {
+          "participantId": "8f48d6e1-4439-4c41-af63-28cffc03dd16",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T18:00:00Z",
+      "endsAt": "2026-12-22T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 59,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Son del Varadero",
+      "imageId": "fdaeee87-3301-4339-94d9-5afb9a7e746f",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.858504Z"
+    },
+    {
+      "id": "25d2fdb6-1017-4bbf-90e7-777fb14d457a",
+      "participants": [
+        {
+          "participantId": "eb3a2303-69fc-4b8d-9673-2b8ed1b2cbd2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T19:15:00Z",
+      "endsAt": "2026-12-22T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 60,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Cumbia del Desvío",
+      "imageId": "b587161c-7194-4802-af4a-3029ac797ba1",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.861929Z"
+    },
+    {
+      "id": "3a7881de-da7b-41a1-ac14-7dee2e7f6a9f",
+      "participants": [
+        {
+          "participantId": "b2acca3a-9614-48b6-8486-75b86c0af429",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T20:30:00Z",
+      "endsAt": "2026-12-22T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 61,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sonido Jacaranda",
+      "imageId": "75274944-22e9-4927-93f8-1a5051c4243e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.865254Z"
+    },
+    {
+      "id": "18751a50-9a15-4345-abee-14cddb51aed3",
+      "participants": [
+        {
+          "participantId": "eadf4fe9-470e-446a-af5b-89ad1a38fd28",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T19:30:00Z",
+      "endsAt": "2026-12-22T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 62,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Primos del Delta",
+      "imageId": "1b9d5f12-5d00-4c25-bd10-a85139598511",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.86846Z"
+    },
+    {
+      "id": "459a18a7-6fa8-443f-92e6-808111aa4a2d",
+      "participants": [
+        {
+          "participantId": "7a32b155-6b3f-4dfb-ae2b-c262af3f1339",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T21:00:00Z",
+      "endsAt": "2026-12-22T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 63,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Cumbia Salitre",
+      "imageId": "64babe0a-ebde-4a15-881e-08904f7f3444",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.871884Z"
+    },
+    {
+      "id": "23065b16-7aa3-4e3a-a012-57156d0b8990",
+      "participants": [
+        {
+          "participantId": "baba93e8-d097-41cf-8e36-965a6eb46c8e",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T22:45:00Z",
+      "endsAt": "2026-12-23T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 64,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "La Chalupa Eléctrica",
+      "imageId": "7087f048-1099-4534-a7d0-2dd1563725cf",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.875327Z"
+    },
+    {
+      "id": "f46271da-d4a8-42f8-9e68-44d8c58479f3",
+      "participants": [
+        {
+          "participantId": "43111ce6-b6be-4aca-bcd3-4ebaf264e725",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T00:45:00Z",
+      "endsAt": "2026-12-23T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451",
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 65,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Raíz Pacífica",
+      "imageId": "9051477a-2bc8-4bef-b4c7-5694f765a85d",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.878717Z"
+    },
+    {
+      "id": "cccb1706-029b-43ab-a09e-228177a7d2bb",
+      "participants": [
+        {
+          "participantId": "d38e3b39-d302-4ff2-9f95-2e061edc0c1b",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T21:00:00Z",
+      "endsAt": "2026-12-22T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 66,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Garonne Steppers",
+      "imageId": "7401a6fe-8e7b-431b-8afd-23e471b4197e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.882328Z"
+    },
+    {
+      "id": "bdb936af-0541-4e8b-a5d7-5d1387afcc58",
+      "participants": [
+        {
+          "participantId": "3bd21fae-df1e-47f3-802c-b343214ea2b7",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T23:00:00Z",
+      "endsAt": "2026-12-23T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 67,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sardinha Dub Club",
+      "imageId": "048f12e9-bbe6-471d-a8f1-1e64744e1ac9",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.885815Z"
+    },
+    {
+      "id": "96e22b6a-775f-4c76-b9a9-909d139450ec",
+      "participants": [
+        {
+          "participantId": "dc45803f-e898-4bdc-9965-8a78c469b182",
+          "billing": "headliner"
+        },
+        {
+          "participantId": "4635bc21-dcb0-4b98-b6cc-95accf6ed86b",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T01:00:00Z",
+      "endsAt": "2026-12-23T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 68,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Marea Baja Sound System and La Abuela Hi-Fi",
+      "imageId": "970cb0af-4dc2-4bf2-9322-a592c09a8789",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.889373Z"
+    },
+    {
+      "id": "d86b88ef-10c8-4c66-b7c8-8705527460a1",
+      "participants": [
+        {
+          "participantId": "8f98132c-587d-43cb-965f-ff11e829b870",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T22:00:00Z",
+      "endsAt": "2026-12-22T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 69,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "El Picó de la Esquina",
+      "imageId": "2d27324d-99c7-4f1a-9ed1-c873f7772bfd",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.892739Z"
+    },
+    {
+      "id": "4d8b62e0-9679-415d-b29a-ad82762ca66d",
+      "participants": [
+        {
+          "participantId": "b2acca3a-9614-48b6-8486-75b86c0af429",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-22T23:30:00Z",
+      "endsAt": "2026-12-23T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "position": 70,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sonido Jacaranda",
+      "imageId": "75274944-22e9-4927-93f8-1a5051c4243e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.896239Z"
+    },
+    {
+      "id": "80eaf3e2-cbf0-4e60-8e43-da309e4e9f8f",
+      "participants": [
+        {
+          "participantId": "c42c8af7-db82-4d87-8337-397889a9d23a",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T01:00:00Z",
+      "endsAt": "2026-12-23T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 71,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Chévere Hi-Power",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.901674Z"
+    },
+    {
+      "id": "de59cd14-b0f5-4cb6-b547-36797b20a902",
+      "participants": [
+        {
+          "participantId": "89ca6c4e-5d0a-448d-9138-d9a31ec58c33",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T17:00:00Z",
+      "endsAt": "2026-12-23T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 72,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Selectora Ponent",
+      "imageId": "cf4c6e14-107d-4691-b723-60205d4fbbe3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.905488Z"
+    },
+    {
+      "id": "53958d52-4ec5-41c9-b2ec-27bdcfd08ff6",
+      "participants": [
+        {
+          "participantId": "7b66eb0b-2bf6-4d4f-ab47-3dee6597bd78",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T18:00:00Z",
+      "endsAt": "2026-12-23T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 74,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Petirrojo",
+      "imageId": "59d90457-5d3c-4312-8de6-95fb3793be41",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.91259Z"
+    },
+    {
+      "id": "6610242d-47fa-4aca-9c2d-08588b3f2156",
+      "participants": [
+        {
+          "participantId": "43778dd7-2196-4e8c-b044-d56154c72ee3",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T19:15:00Z",
+      "endsAt": "2026-12-23T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 75,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Abril Carmesí",
+      "imageId": "a9320643-0a90-4feb-9464-ff54aee2189c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.916529Z"
+    },
+    {
+      "id": "04bf75ae-fdc8-4f95-8c87-dc98f608a1d6",
+      "participants": [
+        {
+          "participantId": "2ce29ce9-469e-446c-8c33-034aa15d5357",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T20:30:00Z",
+      "endsAt": "2026-12-23T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 76,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Township Echo",
+      "imageId": "9c44695a-aa28-4163-9ca5-d655633e2e37",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.920848Z"
+    },
+    {
+      "id": "a3a3bd65-9d63-4e36-a1f6-e56f11a1bbd3",
+      "participants": [
+        {
+          "participantId": "5407382d-7acb-4014-9dfd-61972e686455",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T19:30:00Z",
+      "endsAt": "2026-12-23T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 77,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Hermano León",
+      "imageId": "e746439e-0073-4f9d-875f-287b6259444c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.924332Z"
+    },
+    {
+      "id": "e31aaec5-3609-43cf-87bf-b13d9d374c00",
+      "participants": [
+        {
+          "participantId": "b66796dc-1a38-4646-98a9-d826f0006191",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T21:00:00Z",
+      "endsAt": "2026-12-23T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 78,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Djeliya Nova",
+      "imageId": "2102a22b-450b-4a6f-8a60-c2bf1fb58d0f",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.927445Z"
+    },
+    {
+      "id": "d6f2ac9b-1d12-4293-a393-7d5f94df9560",
+      "participants": [
+        {
+          "participantId": "6b63a967-0897-4188-9311-a16ad9aa3c86",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T22:45:00Z",
+      "endsAt": "2026-12-24T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 79,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "The Windward Assembly",
+      "imageId": "b02edce7-b840-4b57-b933-b8c2c14df102",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.930321Z"
+    },
+    {
+      "id": "679b1573-394d-4ef0-b21e-d3d910967dcf",
+      "participants": [
+        {
+          "participantId": "b63c56eb-008e-4861-bf8e-307c85488c59",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T00:45:00Z",
+      "endsAt": "2026-12-24T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 80,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Huerta Rockers",
+      "imageId": "a92ab8ed-e8f4-4831-b45c-bf312cb66db6",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.933122Z"
+    },
+    {
+      "id": "22ca7b42-b509-4c41-878d-150be701ce08",
+      "participants": [
+        {
+          "participantId": "e1d771b6-f547-46d9-a43e-7ff025c8c581",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T21:00:00Z",
+      "endsAt": "2026-12-23T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 81,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dones del Dub",
+      "imageId": "779ad2dd-a030-467b-842e-2ea3e8dd6822",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.936408Z"
+    },
+    {
+      "id": "1d6a70d7-e2b9-4b5a-9917-b77c0255d106",
+      "participants": [
+        {
+          "participantId": "972ce32d-d3a7-4df0-b268-f8befb86fcf2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T23:00:00Z",
+      "endsAt": "2026-12-24T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 82,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Selector Tramuntana",
+      "imageId": "8f6f458b-fa87-47fd-b2be-4f9875c05d2e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.940686Z"
+    },
+    {
+      "id": "5129f1fd-e022-4703-a8a5-eabc1b701da8",
+      "participants": [
+        {
+          "participantId": "64de249f-ad74-4426-aabb-ff34610822ef",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T01:00:00Z",
+      "endsAt": "2026-12-24T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 83,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Ironbridge Dub Collective",
+      "imageId": "bdabe777-b6eb-4eb2-9874-dac76881d8a2",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.944457Z"
+    },
+    {
+      "id": "78f84892-a584-4a84-807c-222e259690fb",
+      "participants": [
+        {
+          "participantId": "b64b0cbd-de34-4fdd-a448-b2b6cacc92fc",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T22:00:00Z",
+      "endsAt": "2026-12-23T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 84,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Ms. Guava",
+      "imageId": "1aee0f40-2e0a-486f-8477-6af93fb3ecc1",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.947585Z"
+    },
+    {
+      "id": "ad917c3b-b19c-4166-8548-ba1745a1074f",
+      "participants": [
+        {
+          "participantId": "0d93a389-b6d8-4d61-9684-a53f044562a5",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-23T23:30:00Z",
+      "endsAt": "2026-12-24T01:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 85,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Papaya Riddim Section",
+      "imageId": "7e50f122-a14b-493d-8c4d-f41e7731d8a5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.950862Z"
+    },
+    {
+      "id": "f373b503-3bf5-41bf-9bdc-050173aa4295",
+      "participants": [
+        {
+          "participantId": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T01:00:00Z",
+      "endsAt": "2026-12-24T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 86,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "DJ Buganvilla",
+      "imageId": "b71e9045-6332-4b32-b3cb-8f812650eda5",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.962727Z"
+    },
+    {
+      "id": "64e916c8-ce89-4ab8-a194-6765c79c67e2",
+      "participants": [
+        {
+          "participantId": "fd94ae84-fe41-4668-90e4-c97ca2b68bfc",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T17:00:00Z",
+      "endsAt": "2026-12-24T18:00:00Z",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 87,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Naniwa Ska Parade",
+      "imageId": "b534b0c4-542a-4e99-a747-384e878b4c66",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.967603Z"
+    },
+    {
+      "id": "18410844-5dc4-4cf8-9bf3-db23fdf1caf1",
+      "participants": [
+        {
+          "participantId": "b7d46f64-23ce-424b-92f2-15d69977b200",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T18:00:00Z",
+      "endsAt": "2026-12-24T18:45:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 88,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Calle Zumaque",
+      "imageId": "6f905457-74af-4e85-987f-fa188163c956",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.971198Z"
+    },
+    {
+      "id": "985914e5-e47f-4e23-a13f-2e7fc9038d27",
+      "participants": [
+        {
+          "participantId": "c8240e68-3e0e-459a-9213-e0b6a9aa95a3",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T19:15:00Z",
+      "endsAt": "2026-12-24T20:00:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96"
+      ],
+      "position": 89,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Brigada Chancleta",
+      "imageId": "24510f3a-9cb8-401f-b94a-016cdf27f17c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.97479Z"
+    },
+    {
+      "id": "2c11ba89-7455-44d0-bbb5-b6928f1912be",
+      "participants": [
+        {
+          "participantId": "3bfb9d6e-a3b6-4c01-90a7-269c8c2efe75",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T20:30:00Z",
+      "endsAt": "2026-12-24T21:20:00Z",
+      "placeId": "ce3e07b8-4935-4427-9719-9caa97c92067",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06"
+      ],
+      "position": 90,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Scirocco Ska Orchestra",
+      "imageId": "14e60bc6-a84e-4a7f-9603-017bd8a087d9",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.978503Z"
+    },
+    {
+      "id": "fa765023-32fc-47da-a857-b6f68ceb0785",
+      "participants": [
+        {
+          "participantId": "144152bf-cdc8-4093-b224-d8ad409e5c41",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T19:30:00Z",
+      "endsAt": "2026-12-24T20:30:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96",
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 91,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Las Hermanas Zaguán",
+      "imageId": "379da51b-5f72-4f05-ac92-1eaf48407e57",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.982259Z"
+    },
+    {
+      "id": "082f0199-8103-4941-aad8-9140efd6a5d5",
+      "participants": [
+        {
+          "participantId": "fd3c9133-b4f6-4596-a71f-122f8d2366dd",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T21:00:00Z",
+      "endsAt": "2026-12-24T22:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 92,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tambores de Ultramar",
+      "imageId": "1b63bdf8-3094-4fdc-acf9-a84392946015",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.985819Z"
+    },
+    {
+      "id": "3a7d59eb-34ce-4507-bc30-8f465e516e67",
+      "participants": [
+        {
+          "participantId": "53aab8bc-e93d-42b2-8a77-6ac507b20d80",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T22:45:00Z",
+      "endsAt": "2026-12-25T00:15:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "9741588d-f971-4a2f-a3c0-7b5567f04f96",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 93,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Hijos del Faro",
+      "imageId": "0aa88d72-c00f-413f-9939-716bebb1d1fd",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.989476Z"
+    },
+    {
+      "id": "6de6cfdd-9ceb-4f95-9550-0824fdd0c35e",
+      "participants": [
+        {
+          "participantId": "9b5bdc69-ac01-49ef-b464-a5c83d7a5c03",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-25T00:45:00Z",
+      "endsAt": "2026-12-25T02:00:00Z",
+      "placeId": "5821e069-1ebd-4b0d-b522-6c63f15467f4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451"
+      ],
+      "position": 94,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Orkestar Sedam Vetrova",
+      "imageId": "d9309cf3-e8d5-4c33-8231-f129faf28d01",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.993044Z"
+    },
+    {
+      "id": "0677372d-647f-4b87-8194-444f912a3d76",
+      "participants": [
+        {
+          "participantId": "910a8a22-7899-4672-a3f4-5af5ea4bafe2",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T21:00:00Z",
+      "endsAt": "2026-12-24T23:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 95,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dub de Secano",
+      "imageId": "b0d635cf-69ca-4da4-a015-945740608d63",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.996524Z"
+    },
+    {
+      "id": "00b07bce-908c-481a-98e8-95660c459ea4",
+      "participants": [
+        {
+          "participantId": "b1613414-77e0-4ee6-85e8-6f8ca2749d16",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T23:00:00Z",
+      "endsAt": "2026-12-25T01:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3"
+      ],
+      "position": 96,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Los Arquitectos del Eco",
+      "imageId": "4edc065b-40ed-40f9-a794-10deb8448dee",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:15.999968Z"
+    },
+    {
+      "id": "4662f70f-04db-4ae2-a861-a805da1c6d7c",
+      "participants": [
+        {
+          "participantId": "dc45803f-e898-4bdc-9965-8a78c469b182",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-25T01:00:00Z",
+      "endsAt": "2026-12-25T03:00:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd"
+      ],
+      "position": 97,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Marea Baja Sound System",
+      "imageId": "970cb0af-4dc2-4bf2-9322-a592c09a8789",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.00344Z"
+    },
+    {
+      "id": "e8d66c2e-127b-414a-b1f3-2bd8e7d29749",
+      "participants": [
+        {
+          "participantId": "f1175101-fb60-43b7-9f4c-417cefba393c",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-24T22:00:00Z",
+      "endsAt": "2026-12-24T23:30:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 98,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Deejay Anchoa",
+      "imageId": "0c5c119f-d2d2-4a9d-881a-32da154c423e",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.006838Z"
+    },
+    {
+      "id": "bb6d96a2-e844-4431-8a1e-3a1d9f367af8",
+      "participants": [
+        {
+          "participantId": "c42c8af7-db82-4d87-8337-397889a9d23a",
+          "billing": "headliner"
+        },
+        {
+          "participantId": "c4cb6c64-1f1c-4c07-9c34-371391a2f562",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2026-12-25T01:00:00Z",
+      "endsAt": "2026-12-25T03:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "tagIds": [
+        "c016df2c-c18a-409f-8db0-fd31c30c578e"
+      ],
+      "position": 100,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Chévere Hi-Power and DJ Buganvilla",
+      "imageId": "7b572a96-6010-42da-b993-788dc98aba3c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.014407Z"
+    },
+    {
+      "id": "8c0263d1-3ffd-40ac-917e-da4935ec92eb",
+      "label": "Last shuttle to the station",
+      "startsAt": "2026-12-25T03:30:00Z",
+      "endsAt": "2026-12-25T03:45:00Z",
+      "placeId": "31fb1c97-e59e-4836-9aa8-a5ef55cfce09",
+      "position": 101,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Last shuttle to the station",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.016858Z"
+    },
+    {
+      "id": "407cd389-db9f-4111-a856-c91c204775b2",
+      "label": "Sunrise vinyl session",
+      "placeId": "7790e1a3-f924-4390-8315-8fd0e8ff1603",
+      "categoryId": "2c182b2f-b881-4fd3-8d7c-26f03fe3d599",
+      "position": 102,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise vinyl session",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.019951Z"
+    },
+    {
+      "id": "26489f5b-c2f1-4763-b286-7769837991f2",
+      "activityIds": [
+        "2f5453b3-c542-4569-8e28-c2861e62c62d"
+      ],
+      "startsAt": "2026-12-18T17:00:00Z",
+      "endsAt": "2026-12-18T18:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 103,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "How to build a town for 30,000 people in twelve days",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.024392Z"
+    },
+    {
+      "id": "f90f4e85-5aa6-49be-bb58-c6704c45ba2a",
+      "activityIds": [
+        "c35ec52d-2cda-40cd-89d4-053c268c3343"
+      ],
+      "startsAt": "2026-12-19T11:00:00Z",
+      "endsAt": "2026-12-19T12:15:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 104,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "From sound system to festival: seventy years of speakers in the street",
+      "imageId": "2050aeff-60f6-43aa-9432-7e238d3c1d87",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.028146Z"
+    },
+    {
+      "id": "09b4292e-7142-4f27-bdaa-126be4022500",
+      "activityIds": [
+        "be9950d8-7d99-45d7-b1b6-c0907e7c4132"
+      ],
+      "startsAt": "2026-12-19T16:00:00Z",
+      "endsAt": "2026-12-19T17:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 105,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Africa sounds in Spanish",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.031754Z"
+    },
+    {
+      "id": "f9ee0734-1b7e-42af-a81c-003977611a9e",
+      "activityIds": [
+        "b9d95043-9dd0-40f5-acde-797933c65c3a"
+      ],
+      "startsAt": "2026-12-20T11:00:00Z",
+      "endsAt": "2026-12-20T11:45:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 106,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Posidonia: the forest you cannot see from your towel",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.035372Z"
+    },
+    {
+      "id": "1ac4cf30-9ecf-491f-930f-14d78dc13f69",
+      "activityIds": [
+        "21a62875-9df7-4203-8d56-44270496aa2e"
+      ],
+      "startsAt": "2026-12-20T16:00:00Z",
+      "endsAt": "2026-12-20T17:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 107,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Women at the controls",
+      "imageId": "0da411a8-4a05-4dce-8b0d-6837ceececed",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.038837Z"
+    },
+    {
+      "id": "b6e11b20-ac7d-4cfe-bd01-caa2097812c8",
+      "activityIds": [
+        "2acc3f9f-200e-4123-b09d-efa54168db3d"
+      ],
+      "startsAt": "2026-12-21T11:00:00Z",
+      "endsAt": "2026-12-21T12:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 108,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dubplates: the culture of the record nobody else has",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.042379Z"
+    },
+    {
+      "id": "edb161f0-d3c6-41dc-be45-108a2f727a7c",
+      "activityIds": [
+        "8ce3871f-7c26-4764-85c6-03e85d6cdd80"
+      ],
+      "startsAt": "2026-12-21T16:00:00Z",
+      "endsAt": "2026-12-21T17:15:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 109,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "In conversation with Papa Zeke Montrose",
+      "imageId": "67292cf7-e3ce-45bf-8240-f56f499d9cd0",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.045687Z"
+    },
+    {
+      "id": "11b1d4ac-63e2-4c8f-b187-d6875401f477",
+      "activityIds": [
+        "4696ecc9-8149-40cb-ae23-ac96943e3a14"
+      ],
+      "startsAt": "2026-12-22T11:00:00Z",
+      "endsAt": "2026-12-22T12:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 110,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Cumbia: one rhythm, twenty countries",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.049251Z"
+    },
+    {
+      "id": "19983b3a-8dfe-4f83-9731-44504b4ed8d6",
+      "activityIds": [
+        "6dd1f530-ff53-4e60-9dc3-7ca95d150831"
+      ],
+      "startsAt": "2026-12-22T16:00:00Z",
+      "endsAt": "2026-12-22T17:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 111,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "A festival that leaves no mark on the sand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.052847Z"
+    },
+    {
+      "id": "6385a3f4-c8c7-4a24-91ce-4ff6c4e75003",
+      "activityIds": [
+        "f9e93303-7fc2-48ea-af8b-823b4ff3bb1f"
+      ],
+      "startsAt": "2026-12-23T11:00:00Z",
+      "endsAt": "2026-12-23T12:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 112,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Migrating with an instrument on your back",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.05621Z"
+    },
+    {
+      "id": "d6946c85-c5a0-4bbc-ba1b-57cba9186b99",
+      "activityIds": [
+        "48fc6948-4ff7-428b-8da7-130623bcf43c"
+      ],
+      "startsAt": "2026-12-23T16:00:00Z",
+      "endsAt": "2026-12-23T17:00:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 113,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Making a living from playing live",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.059851Z"
+    },
+    {
+      "id": "d03fe1ca-25a9-4e6c-baca-7f836d5bd17f",
+      "activityIds": [
+        "7d2c46b3-d0b9-48dd-a55f-fe6012a65987"
+      ],
+      "startsAt": "2026-12-24T11:00:00Z",
+      "endsAt": "2026-12-24T12:30:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "9d85587c-38b6-41db-9c3f-fd940e0fd4c2",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 114,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Open assembly: the festival you want next year",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.063324Z"
+    },
+    {
+      "id": "02109ddf-e731-48e3-bee0-c525f5b4abae",
+      "activityIds": [
+        "dade41db-3484-4744-abf4-fba8e89682fb"
+      ],
+      "startsAt": "2026-12-19T10:00:00Z",
+      "endsAt": "2026-12-19T11:30:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 115,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Afro-Cuban percussion for new hands",
+      "imageId": "c0d3e9a4-93c0-4443-bb6d-686f64d83b6b",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.066803Z"
+    },
+    {
+      "id": "1948e35b-d355-4164-a9f8-14f95fb642e5",
+      "activityIds": [
+        "dade41db-3484-4744-abf4-fba8e89682fb"
+      ],
+      "startsAt": "2026-12-21T10:00:00Z",
+      "endsAt": "2026-12-21T11:30:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 116,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Afro-Cuban percussion for new hands",
+      "imageId": "c0d3e9a4-93c0-4443-bb6d-686f64d83b6b",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.070323Z"
+    },
+    {
+      "id": "0e1dbef2-56be-4395-a7a3-159b0d8c2ef6",
+      "activityIds": [
+        "dade41db-3484-4744-abf4-fba8e89682fb"
+      ],
+      "startsAt": "2026-12-23T10:00:00Z",
+      "endsAt": "2026-12-23T11:30:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 117,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Afro-Cuban percussion for new hands",
+      "imageId": "c0d3e9a4-93c0-4443-bb6d-686f64d83b6b",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.073754Z"
+    },
+    {
+      "id": "ed60a504-0387-4c94-83ef-3f1613e9af0c",
+      "activityIds": [
+        "d7ea8e99-dfee-4cb5-84e2-35232f186b65"
+      ],
+      "startsAt": "2026-12-19T12:00:00Z",
+      "endsAt": "2026-12-19T13:15:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 118,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "African dance to live drums",
+      "imageId": "8e5ee9e1-de5e-43f8-a485-7d0cdc16f348",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.077094Z"
+    },
+    {
+      "id": "52db4097-b751-48ad-a25d-bcd5647b3ccf",
+      "activityIds": [
+        "d7ea8e99-dfee-4cb5-84e2-35232f186b65"
+      ],
+      "startsAt": "2026-12-20T12:00:00Z",
+      "endsAt": "2026-12-20T13:15:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 119,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "African dance to live drums",
+      "imageId": "8e5ee9e1-de5e-43f8-a485-7d0cdc16f348",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.080724Z"
+    },
+    {
+      "id": "e05b8cdb-0cac-4731-9049-2445329464b8",
+      "activityIds": [
+        "d7ea8e99-dfee-4cb5-84e2-35232f186b65"
+      ],
+      "startsAt": "2026-12-22T12:00:00Z",
+      "endsAt": "2026-12-22T13:15:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 120,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "African dance to live drums",
+      "imageId": "8e5ee9e1-de5e-43f8-a485-7d0cdc16f348",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.084304Z"
+    },
+    {
+      "id": "688e1079-fbed-498f-aaf9-0bc8f4717714",
+      "activityIds": [
+        "d7ea8e99-dfee-4cb5-84e2-35232f186b65"
+      ],
+      "startsAt": "2026-12-23T12:00:00Z",
+      "endsAt": "2026-12-23T13:15:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 121,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "African dance to live drums",
+      "imageId": "8e5ee9e1-de5e-43f8-a485-7d0cdc16f348",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.087858Z"
+    },
+    {
+      "id": "089b03b3-301b-4417-ba72-85b459e1a412",
+      "activityIds": [
+        "844dd181-d9e2-4d15-aebc-b2fb34b41a5b"
+      ],
+      "startsAt": "2026-12-20T15:00:00Z",
+      "endsAt": "2026-12-20T17:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 122,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "How a sound system is built",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.091307Z"
+    },
+    {
+      "id": "1c2ccf4b-254c-4d78-92da-b502331f9408",
+      "activityIds": [
+        "844dd181-d9e2-4d15-aebc-b2fb34b41a5b"
+      ],
+      "startsAt": "2026-12-22T15:00:00Z",
+      "endsAt": "2026-12-22T17:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 123,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "How a sound system is built",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.094755Z"
+    },
+    {
+      "id": "83225d7a-add6-49ec-a0d0-644b8e30a6d5",
+      "activityIds": [
+        "632cd2c8-24ae-4156-a7d8-0fd9fa6b5b34"
+      ],
+      "startsAt": "2026-12-19T15:00:00Z",
+      "endsAt": "2026-12-19T16:30:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/your-first-vinyl-session"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47"
+      ],
+      "position": 124,
+      "status": "published",
+      "priceMin": 5,
+      "currency": "EUR",
+      "schemaVersion": 1,
+      "title": "Your first vinyl session",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.098206Z"
+    },
+    {
+      "id": "c1d04d91-ad7b-4b41-b967-37de83e9427e",
+      "activityIds": [
+        "632cd2c8-24ae-4156-a7d8-0fd9fa6b5b34"
+      ],
+      "startsAt": "2026-12-23T15:00:00Z",
+      "endsAt": "2026-12-23T16:30:00Z",
+      "placeId": "9d8d18bd-0ef7-4078-a6be-03f87133e28f",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/your-first-vinyl-session"
+        }
+      ],
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47"
+      ],
+      "position": 125,
+      "status": "published",
+      "priceMin": 5,
+      "currency": "EUR",
+      "schemaVersion": 1,
+      "title": "Your first vinyl session",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.104228Z"
+    },
+    {
+      "id": "0c9ccac3-9303-4043-94a9-e5b5dc24a62d",
+      "activityIds": [
+        "587faabd-3653-49dc-b208-c02d47577107"
+      ],
+      "startsAt": "2026-12-19T16:30:00Z",
+      "endsAt": "2026-12-19T18:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 126,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Screen printing: print your own T-shirt",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.108063Z"
+    },
+    {
+      "id": "eb33f3a7-3235-4fcf-a2db-b72744d01de0",
+      "activityIds": [
+        "587faabd-3653-49dc-b208-c02d47577107"
+      ],
+      "startsAt": "2026-12-21T16:30:00Z",
+      "endsAt": "2026-12-21T18:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 127,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Screen printing: print your own T-shirt",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.111596Z"
+    },
+    {
+      "id": "32e27f5d-3231-4880-a0ce-2769a5839de1",
+      "activityIds": [
+        "587faabd-3653-49dc-b208-c02d47577107"
+      ],
+      "startsAt": "2026-12-24T16:30:00Z",
+      "endsAt": "2026-12-24T18:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687",
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 128,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Screen printing: print your own T-shirt",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.114969Z"
+    },
+    {
+      "id": "9d7f3652-3592-465d-ad2a-7ee17d286d80",
+      "activityIds": [
+        "9b14b18c-cd84-4a2d-82b7-aab940b6b09f"
+      ],
+      "startsAt": "2026-12-20T11:30:00Z",
+      "endsAt": "2026-12-20T13:30:00Z",
+      "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/ital-cooking-slow-food-no-meat"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 129,
+      "status": "published",
+      "priceMin": 8,
+      "currency": "EUR",
+      "availability": "fewLeft",
+      "schemaVersion": 1,
+      "title": "Ital cooking: slow food, no meat",
+      "imageId": "81305c9d-99ac-498a-b007-420b4acdd39c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.11849Z"
+    },
+    {
+      "id": "8ce5925b-a174-4b65-9617-6fff84844c2b",
+      "activityIds": [
+        "9b14b18c-cd84-4a2d-82b7-aab940b6b09f"
+      ],
+      "startsAt": "2026-12-23T11:30:00Z",
+      "endsAt": "2026-12-23T13:30:00Z",
+      "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/ital-cooking-slow-food-no-meat"
+        }
+      ],
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 130,
+      "status": "published",
+      "priceMin": 8,
+      "currency": "EUR",
+      "availability": "fewLeft",
+      "schemaVersion": 1,
+      "title": "Ital cooking: slow food, no meat",
+      "imageId": "81305c9d-99ac-498a-b007-420b4acdd39c",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.122357Z"
+    },
+    {
+      "id": "88472f22-3094-4e47-a581-ff368fbc17f1",
+      "activityIds": [
+        "b35ca043-c481-4ce5-8bae-852d900b01b0"
+      ],
+      "startsAt": "2026-12-21T15:00:00Z",
+      "endsAt": "2026-12-21T16:15:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 131,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Vocal harmonies with Empress Odalys",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.126464Z"
+    },
+    {
+      "id": "bbc7d756-d5d1-44b8-a497-3cebb18e0ffc",
+      "activityIds": [
+        "86a5481c-6d95-4c48-b929-353890bbfe2b"
+      ],
+      "startsAt": "2026-12-20T17:00:00Z",
+      "endsAt": "2026-12-20T18:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 132,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dancehall steps with Ms. Guava",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.129399Z"
+    },
+    {
+      "id": "71aaefdc-19b2-4ab0-aaeb-2bc1353e0d90",
+      "activityIds": [
+        "86a5481c-6d95-4c48-b929-353890bbfe2b"
+      ],
+      "startsAt": "2026-12-23T17:00:00Z",
+      "endsAt": "2026-12-23T18:00:00Z",
+      "placeId": "e337d389-3215-4c78-8a2e-fca5ff8223c4",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 133,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Dancehall steps with Ms. Guava",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.132511Z"
+    },
+    {
+      "id": "0f36d542-10a0-4554-a6ba-d8e151f5c069",
+      "activityIds": [
+        "adbd4605-ac3d-4a09-a831-5d644fd61b07"
+      ],
+      "startsAt": "2026-12-21T09:00:00Z",
+      "endsAt": "2026-12-21T10:30:00Z",
+      "placeId": "173f87ef-9702-4581-be9b-583ffa7eaee2",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/snorkelling-over-the-posidonia-meadow"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 134,
+      "status": "published",
+      "priceMin": 12,
+      "currency": "EUR",
+      "availability": "fewLeft",
+      "schemaVersion": 1,
+      "title": "Snorkelling over the posidonia meadow",
+      "imageId": "41d7ca97-736c-4cd2-9d25-31f4cac81c38",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.135871Z"
+    },
+    {
+      "id": "9ad89252-c3c4-48bd-b40a-21abb2ff244b",
+      "activityIds": [
+        "adbd4605-ac3d-4a09-a831-5d644fd61b07"
+      ],
+      "startsAt": "2026-12-23T09:00:00Z",
+      "endsAt": "2026-12-23T10:30:00Z",
+      "placeId": "173f87ef-9702-4581-be9b-583ffa7eaee2",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "links": [
+        {
+          "kind": "tickets",
+          "url": "https://tickets.example/chanclachella/snorkelling-over-the-posidonia-meadow"
+        }
+      ],
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 135,
+      "status": "published",
+      "priceMin": 12,
+      "currency": "EUR",
+      "availability": "fewLeft",
+      "schemaVersion": 1,
+      "title": "Snorkelling over the posidonia meadow",
+      "imageId": "41d7ca97-736c-4cd2-9d25-31f4cac81c38",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.139082Z"
+    },
+    {
+      "id": "ce0e66cd-87fe-4925-b859-c4a6980b6464",
+      "activityIds": [
+        "f17381e8-3e5e-4047-b117-326acef4ef0c"
+      ],
+      "startsAt": "2026-12-21T12:00:00Z",
+      "endsAt": "2026-12-21T13:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 136,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Kora: the first notes",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.142437Z"
+    },
+    {
+      "id": "547645b0-10c4-4c1b-9e62-65c24cae257d",
+      "activityIds": [
+        "c2786111-9876-4803-ab71-da61b315e4fd"
+      ],
+      "startsAt": "2026-12-22T18:00:00Z",
+      "endsAt": "2026-12-22T19:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 137,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Shooting gigs on your phone",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.145647Z"
+    },
+    {
+      "id": "87912d3a-337f-493a-b55a-5aee7295a013",
+      "activityIds": [
+        "f932e7f0-bbbc-4174-bcb6-60b378d40fff"
+      ],
+      "startsAt": "2026-12-24T12:00:00Z",
+      "endsAt": "2026-12-24T13:00:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 138,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Cajón and compás with Las Hermanas Zaguán",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.14914Z"
+    },
+    {
+      "id": "6d7fc9be-0794-4258-b101-ea977aa740bb",
+      "activityIds": [
+        "dfcbccc7-63da-496d-b80b-3c35338275e7"
+      ],
+      "startsAt": "2026-12-24T15:00:00Z",
+      "endsAt": "2026-12-24T16:30:00Z",
+      "placeId": "98f1383b-1e5e-48cd-94ed-b0f79074efa6",
+      "categoryId": "d13e277a-667c-4e86-a5bd-525a63e31cec",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 139,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "From notebook to mic: writing lyrics",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.152745Z"
+    },
+    {
+      "id": "3d53c5e7-5e7d-42af-90df-3b6ce3b9a068",
+      "activityIds": [
+        "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4"
+      ],
+      "startsAt": "2026-12-19T10:00:00Z",
+      "endsAt": "2026-12-19T10:45:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 140,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sea stories with Carmela",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.15607Z"
+    },
+    {
+      "id": "952088ef-5401-4730-aa0a-6b2201ceb782",
+      "activityIds": [
+        "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4"
+      ],
+      "startsAt": "2026-12-20T10:00:00Z",
+      "endsAt": "2026-12-20T10:45:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 141,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sea stories with Carmela",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.159324Z"
+    },
+    {
+      "id": "ba6ed73b-0469-47ac-9993-5b51f8ed8d5a",
+      "activityIds": [
+        "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4"
+      ],
+      "startsAt": "2026-12-21T10:00:00Z",
+      "endsAt": "2026-12-21T10:45:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 142,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sea stories with Carmela",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.162749Z"
+    },
+    {
+      "id": "49aeacd3-42be-458a-b880-8623883cd305",
+      "activityIds": [
+        "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4"
+      ],
+      "startsAt": "2026-12-22T10:00:00Z",
+      "endsAt": "2026-12-22T10:45:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 143,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sea stories with Carmela",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.166132Z"
+    },
+    {
+      "id": "2a645b15-c80b-4143-84de-8fc86931c9dc",
+      "activityIds": [
+        "1df0f5cb-d7ab-411f-be4d-b7a4c19918d4"
+      ],
+      "startsAt": "2026-12-23T10:00:00Z",
+      "endsAt": "2026-12-23T10:45:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 144,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sea stories with Carmela",
+      "imageId": "cb88009d-b0f7-4053-8689-0f1c64477e33",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.169484Z"
+    },
+    {
+      "id": "c117a2fd-fc75-424c-bdd0-c6d5cf27ac9f",
+      "activityIds": [
+        "16dfcf2b-c34a-4e2e-b365-d34838b908e7"
+      ],
+      "startsAt": "2026-12-19T11:15:00Z",
+      "endsAt": "2026-12-19T12:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 145,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Make your own maraca",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.172821Z"
+    },
+    {
+      "id": "fb9219a5-9f0d-4c2a-8f10-77b9e61a596a",
+      "activityIds": [
+        "16dfcf2b-c34a-4e2e-b365-d34838b908e7"
+      ],
+      "startsAt": "2026-12-21T11:15:00Z",
+      "endsAt": "2026-12-21T12:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 146,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Make your own maraca",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.176351Z"
+    },
+    {
+      "id": "6409285d-6860-4074-ade4-c4f26e61c56b",
+      "activityIds": [
+        "16dfcf2b-c34a-4e2e-b365-d34838b908e7"
+      ],
+      "startsAt": "2026-12-23T11:15:00Z",
+      "endsAt": "2026-12-23T12:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 147,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Make your own maraca",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.180429Z"
+    },
+    {
+      "id": "1ddd673f-847e-4485-9f84-6abdcc2e0310",
+      "activityIds": [
+        "a5a4f60f-fd59-423b-beb5-82fb8a3a4aad"
+      ],
+      "startsAt": "2026-12-20T17:00:00Z",
+      "endsAt": "2026-12-20T17:50:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 148,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Kids' concert: La Banda del Cangrejo",
+      "imageId": "8a102c85-07a2-40a7-a391-021e66ef4f48",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.183868Z"
+    },
+    {
+      "id": "e71242f4-3b00-4327-aab3-cd79dd6a6ee7",
+      "activityIds": [
+        "a5a4f60f-fd59-423b-beb5-82fb8a3a4aad"
+      ],
+      "startsAt": "2026-12-23T17:00:00Z",
+      "endsAt": "2026-12-23T17:50:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 149,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Kids' concert: La Banda del Cangrejo",
+      "imageId": "8a102c85-07a2-40a7-a391-021e66ef4f48",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.187321Z"
+    },
+    {
+      "id": "94cc6678-e3c9-4f12-a04f-f933331b7fe9",
+      "activityIds": [
+        "4375ad16-8435-4cd4-ab9f-ae8f5d5fe190"
+      ],
+      "startsAt": "2026-12-20T09:00:00Z",
+      "endsAt": "2026-12-20T10:30:00Z",
+      "placeId": "173f87ef-9702-4581-be9b-583ffa7eaee2",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 150,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Giant sandcastles",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.190821Z"
+    },
+    {
+      "id": "4953b33e-be9e-430e-83b2-1dbd69c4a08e",
+      "activityIds": [
+        "4375ad16-8435-4cd4-ab9f-ae8f5d5fe190"
+      ],
+      "startsAt": "2026-12-22T09:00:00Z",
+      "endsAt": "2026-12-22T10:30:00Z",
+      "placeId": "173f87ef-9702-4581-be9b-583ffa7eaee2",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 151,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Giant sandcastles",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.19411Z"
+    },
+    {
+      "id": "3b2888a6-3a8a-4178-8a89-ee995b9f770f",
+      "activityIds": [
+        "c57a5284-117e-408a-baef-9cf894e6df0e"
+      ],
+      "startsAt": "2026-12-19T16:00:00Z",
+      "endsAt": "2026-12-19T17:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 152,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Family circus: juggling and balancing",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.197477Z"
+    },
+    {
+      "id": "7dec030d-91fd-42d0-8e81-24af72d62c7e",
+      "activityIds": [
+        "c57a5284-117e-408a-baef-9cf894e6df0e"
+      ],
+      "startsAt": "2026-12-22T16:00:00Z",
+      "endsAt": "2026-12-22T17:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 153,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Family circus: juggling and balancing",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.200895Z"
+    },
+    {
+      "id": "712a5b4d-027b-44c2-a4c4-c23a5c85841c",
+      "activityIds": [
+        "042dccc4-77a2-4321-b93a-5c08f36c0312"
+      ],
+      "startsAt": "2026-12-20T11:15:00Z",
+      "endsAt": "2026-12-20T12:15:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 154,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Little sea scientists",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.204311Z"
+    },
+    {
+      "id": "c7058a0e-9b5e-47ac-99c1-d61eed45f8e8",
+      "activityIds": [
+        "0048f086-41a1-48c3-b7a2-6ed5b75d091e"
+      ],
+      "startsAt": "2026-12-21T16:00:00Z",
+      "endsAt": "2026-12-21T17:30:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 155,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Face painting and recycled costumes",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.207658Z"
+    },
+    {
+      "id": "ece8b642-8842-4feb-9516-46f8d21accb8",
+      "activityIds": [
+        "0048f086-41a1-48c3-b7a2-6ed5b75d091e"
+      ],
+      "startsAt": "2026-12-24T16:00:00Z",
+      "endsAt": "2026-12-24T17:30:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 156,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Face painting and recycled costumes",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.211015Z"
+    },
+    {
+      "id": "d1d40811-d4a2-4de5-a11f-7384e825d3d1",
+      "activityIds": [
+        "2b7dc06d-4f22-421f-adaa-b5654d110841"
+      ],
+      "startsAt": "2026-12-22T11:15:00Z",
+      "endsAt": "2026-12-22T12:00:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 157,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Little drummers' batucada",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.214533Z"
+    },
+    {
+      "id": "dc5c383c-f5a8-4c69-97bd-41e1315c8501",
+      "activityIds": [
+        "2b7dc06d-4f22-421f-adaa-b5654d110841"
+      ],
+      "startsAt": "2026-12-24T11:15:00Z",
+      "endsAt": "2026-12-24T12:00:00Z",
+      "placeId": "854940ec-323f-4bac-8814-efe123d2aa09",
+      "categoryId": "30282654-7a4b-4820-a553-afa3c4b6fd27",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 158,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Little drummers' batucada",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.217942Z"
+    },
+    {
+      "id": "763e9d02-420a-465e-b7a1-a2ffae4491fa",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-19T07:00:00Z",
+      "endsAt": "2026-12-19T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 159,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.221402Z"
+    },
+    {
+      "id": "345ad907-53ce-4578-8ed6-f4ab590790ea",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-20T07:00:00Z",
+      "endsAt": "2026-12-20T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 160,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.224747Z"
+    },
+    {
+      "id": "7f85e832-73e5-4a10-bcd5-aeaa99206e08",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-21T07:00:00Z",
+      "endsAt": "2026-12-21T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 161,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.22804Z"
+    },
+    {
+      "id": "70dbd7bb-bc50-4c65-af95-ef67c837a6b8",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-22T07:00:00Z",
+      "endsAt": "2026-12-22T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 162,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.231342Z"
+    },
+    {
+      "id": "9c5dc8eb-9676-4359-bc09-48e6defcb23a",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-23T07:00:00Z",
+      "endsAt": "2026-12-23T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 163,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.234681Z"
+    },
+    {
+      "id": "a1bd6dea-4a3e-495b-96db-f102a8c7f1d9",
+      "activityIds": [
+        "114a58ab-90b3-4931-88cc-4cf10d3d9825"
+      ],
+      "startsAt": "2026-12-24T07:00:00Z",
+      "endsAt": "2026-12-24T08:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 164,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sunrise yoga by the sea",
+      "imageId": "dcc8691a-a725-4b06-ad27-49593c0cbbb3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.237902Z"
+    },
+    {
+      "id": "cc62c193-e668-443d-ba03-8a89702f7f4c",
+      "activityIds": [
+        "56236a14-3a1f-4fa7-b1fd-f17a9a6af5d8"
+      ],
+      "startsAt": "2026-12-20T08:30:00Z",
+      "endsAt": "2026-12-20T09:15:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 165,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tai chi on the sand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.241268Z"
+    },
+    {
+      "id": "ddb65e92-7d73-4e02-bf97-1c1bee330a7b",
+      "activityIds": [
+        "56236a14-3a1f-4fa7-b1fd-f17a9a6af5d8"
+      ],
+      "startsAt": "2026-12-22T08:30:00Z",
+      "endsAt": "2026-12-22T09:15:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 166,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tai chi on the sand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.244845Z"
+    },
+    {
+      "id": "6a95d6b9-9804-42eb-a5d0-dfba0264f465",
+      "activityIds": [
+        "56236a14-3a1f-4fa7-b1fd-f17a9a6af5d8"
+      ],
+      "startsAt": "2026-12-24T08:30:00Z",
+      "endsAt": "2026-12-24T09:15:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 167,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Tai chi on the sand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.248214Z"
+    },
+    {
+      "id": "7f17391b-f050-49fe-a58f-1469d9ab9d59",
+      "activityIds": [
+        "eba1f355-8ac7-4f27-92fa-ddb1194c501c"
+      ],
+      "startsAt": "2026-12-19T18:30:00Z",
+      "endsAt": "2026-12-19T19:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 168,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Guided meditation at sunset",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.251659Z"
+    },
+    {
+      "id": "00078497-6d2b-43cb-b1dd-dd8e06f0a370",
+      "activityIds": [
+        "eba1f355-8ac7-4f27-92fa-ddb1194c501c"
+      ],
+      "startsAt": "2026-12-21T18:30:00Z",
+      "endsAt": "2026-12-21T19:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 169,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Guided meditation at sunset",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.255161Z"
+    },
+    {
+      "id": "299d11dd-003c-4353-8fd0-3ccae83df36a",
+      "activityIds": [
+        "eba1f355-8ac7-4f27-92fa-ddb1194c501c"
+      ],
+      "startsAt": "2026-12-23T18:30:00Z",
+      "endsAt": "2026-12-23T19:00:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 170,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Guided meditation at sunset",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.258643Z"
+    },
+    {
+      "id": "217bdff0-de1d-4391-9055-0246b719cdf8",
+      "activityIds": [
+        "1fa5ff1f-26cc-4449-8056-da609b255e7c"
+      ],
+      "startsAt": "2026-12-20T16:00:00Z",
+      "endsAt": "2026-12-20T16:50:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 171,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sound bath with bowls and gongs",
+      "imageId": "8c4b0cfb-79c5-401d-af87-e263389a04e3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.262061Z"
+    },
+    {
+      "id": "0ba4e887-626e-40be-8b6c-65aec6734bc0",
+      "activityIds": [
+        "1fa5ff1f-26cc-4449-8056-da609b255e7c"
+      ],
+      "startsAt": "2026-12-23T16:00:00Z",
+      "endsAt": "2026-12-23T16:50:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 172,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sound bath with bowls and gongs",
+      "imageId": "8c4b0cfb-79c5-401d-af87-e263389a04e3",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.265546Z"
+    },
+    {
+      "id": "ad58191a-fce5-483c-bde1-111ae8072f95",
+      "activityIds": [
+        "b3f04fb1-a45d-46f0-910b-3ad3cf7d2e5e"
+      ],
+      "startsAt": "2026-12-18T18:00:00Z",
+      "endsAt": "2026-12-18T18:20:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 173,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Stretch before you dance",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.269203Z"
+    },
+    {
+      "id": "511fcd1d-3907-4d86-83ae-ced9ee694fc9",
+      "activityIds": [
+        "b3f04fb1-a45d-46f0-910b-3ad3cf7d2e5e"
+      ],
+      "startsAt": "2026-12-22T18:00:00Z",
+      "endsAt": "2026-12-22T18:20:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 174,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Stretch before you dance",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.272812Z"
+    },
+    {
+      "id": "c3d13688-c965-418f-a002-a672ecbf14dc",
+      "activityIds": [
+        "a00cc168-fedc-4f84-bbaf-8fe6067366be"
+      ],
+      "startsAt": "2026-12-21T10:00:00Z",
+      "endsAt": "2026-12-21T11:15:00Z",
+      "placeId": "0f17f99e-15ae-417b-b8bf-d77add795442",
+      "categoryId": "06b3a4dc-0902-45b8-803f-c52e61a73795",
+      "tagIds": [
+        "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 175,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Acroyoga for couples and friends",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.276174Z"
+    },
+    {
+      "id": "b3a72825-6842-4ea3-8fef-e58828c674ab",
+      "activityIds": [
+        "acb041a3-8b14-4c62-a2b6-3b15e9f10a96"
+      ],
+      "startsAt": "2026-12-19T21:00:00Z",
+      "endsAt": "2026-12-19T22:50:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 176,
+      "status": "published",
+      "priceMin": 0,
+      "schemaVersion": 1,
+      "title": "Cuatro bafles y una furgoneta",
+      "imageId": "46e66e4c-d940-472e-9a6a-232943db8278",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.279542Z"
+    },
+    {
+      "id": "dc6f3a1c-4bcf-4521-bcfc-9b61ddd3260b",
+      "activityIds": [
+        "acb041a3-8b14-4c62-a2b6-3b15e9f10a96"
+      ],
+      "startsAt": "2026-12-22T21:00:00Z",
+      "endsAt": "2026-12-22T22:50:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 177,
+      "status": "published",
+      "priceMin": 0,
+      "schemaVersion": 1,
+      "title": "Cuatro bafles y una furgoneta",
+      "imageId": "46e66e4c-d940-472e-9a6a-232943db8278",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.283012Z"
+    },
+    {
+      "id": "3bcaac9f-01c2-47ec-9ec0-f76a215c2164",
+      "activityIds": [
+        "ff96fcd1-430f-40f9-81a9-f7082691cddb"
+      ],
+      "startsAt": "2026-12-20T21:00:00Z",
+      "endsAt": "2026-12-20T22:20:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 178,
+      "status": "published",
+      "priceMin": 0,
+      "schemaVersion": 1,
+      "title": "The Far Shore",
+      "imageId": "b213a4b0-e157-41f7-a289-75fa5faaa055",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.288221Z"
+    },
+    {
+      "id": "8b097c66-f20a-4083-87f7-760ceeda6f5e",
+      "activityIds": [
+        "11c191ef-2635-45fc-956b-1e3206c7c4a5"
+      ],
+      "startsAt": "2026-12-21T18:15:00Z",
+      "endsAt": "2026-12-21T19:25:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "position": 179,
+      "status": "published",
+      "priceMin": 0,
+      "schemaVersion": 1,
+      "title": "Kiko and the Wave",
+      "imageId": "0fb3d271-c33c-4feb-a06e-051e28521a87",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.291902Z"
+    },
+    {
+      "id": "b9672e06-a34a-458c-8030-35ceee3c9d89",
+      "activityIds": [
+        "c35ba699-8cd6-4ba4-9d1e-7d0bff7d2438"
+      ],
+      "startsAt": "2026-12-23T21:00:00Z",
+      "endsAt": "2026-12-23T22:40:00Z",
+      "placeId": "65035a17-700b-4b31-9a0c-84f463c42f8b",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "a315dff7-7e01-43e1-ad7f-954342bb124d"
+      ],
+      "position": 180,
+      "status": "published",
+      "priceMin": 0,
+      "schemaVersion": 1,
+      "title": "Shorts from both shores",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.295264Z"
+    },
+    {
+      "id": "35da92d0-1746-4283-bc7d-38915b840a32",
+      "activityIds": [
+        "ef3cb84e-f83c-4a07-9408-749cdf32b5d2"
+      ],
+      "startsAt": "2026-12-19T12:30:00Z",
+      "endsAt": "2026-12-19T13:15:00Z",
+      "placeId": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 181,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Twenty summers from the pit",
+      "imageId": "c94d0d13-f7d0-472d-972b-be6e262637ce",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.298677Z"
+    },
+    {
+      "id": "a6ba06c7-6c87-4814-97f3-0d6bc733a18a",
+      "activityIds": [
+        "ef3cb84e-f83c-4a07-9408-749cdf32b5d2"
+      ],
+      "startsAt": "2026-12-21T12:30:00Z",
+      "endsAt": "2026-12-21T13:15:00Z",
+      "placeId": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 182,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Twenty summers from the pit",
+      "imageId": "c94d0d13-f7d0-472d-972b-be6e262637ce",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.302056Z"
+    },
+    {
+      "id": "f92dac97-877a-4b1b-b748-71a045986da3",
+      "activityIds": [
+        "ef3cb84e-f83c-4a07-9408-749cdf32b5d2"
+      ],
+      "startsAt": "2026-12-23T12:30:00Z",
+      "endsAt": "2026-12-23T13:15:00Z",
+      "placeId": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 183,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Twenty summers from the pit",
+      "imageId": "c94d0d13-f7d0-472d-972b-be6e262637ce",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.305523Z"
+    },
+    {
+      "id": "2f8ad4dc-2deb-431c-b4af-4e3334c3e70a",
+      "activityIds": [
+        "ccf9eaa7-a1c5-435d-bdb4-0a4c59133270"
+      ],
+      "startsAt": "2026-12-20T17:30:00Z",
+      "endsAt": "2026-12-20T18:10:00Z",
+      "placeId": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 184,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Posters by hand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.308935Z"
+    },
+    {
+      "id": "dd5285f4-0c88-4850-9c90-598327d6b40e",
+      "activityIds": [
+        "ccf9eaa7-a1c5-435d-bdb4-0a4c59133270"
+      ],
+      "startsAt": "2026-12-24T17:30:00Z",
+      "endsAt": "2026-12-24T18:10:00Z",
+      "placeId": "4fb4d861-502c-494e-84ce-579f37c16d7e",
+      "categoryId": "63b03094-b667-4336-85db-a5b315afa0ed",
+      "tagIds": [
+        "2113488c-b818-4c6c-9349-f04fb6ee7687"
+      ],
+      "position": 185,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Posters by hand",
+      "sellsNatively": false,
+      "updatedAt": "2026-12-04T15:46:16.312272Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "73b05fd1-d5a2-4e43-8a50-274a06af40e0",
+      "deletedAt": "2026-12-04T15:46:15.909108Z"
+    },
+    {
+      "id": "2ae981aa-fed1-4fd6-a889-a763c31e9670",
+      "deletedAt": "2026-12-04T15:46:16.010563Z"
+    }
+  ]
+}

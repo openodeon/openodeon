@@ -1,0 +1,202 @@
+{
+  "proto": 1,
+  "collection": "partners",
+  "cursor": "9420000000000000001862",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "6ab1ff57-0350-456b-b33f-c27a70c487d9",
+      "name": "Cervezas Faro Rojo",
+      "logoId": "25eea7fa-6c68-48d3-a66c-a84079608e90",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://farorojo.example"
+        }
+      ],
+      "tagIds": [
+        "a7981bac-a37f-42b6-ad26-39e84dda2b1a"
+      ],
+      "schemaVersion": 1,
+      "position": 0,
+      "updatedAt": "2026-12-04T15:46:16.36107Z"
+    },
+    {
+      "id": "60937d90-4c17-46eb-8c98-5aa227057aa2",
+      "name": "Caja Litoral",
+      "logoId": "b3948bbe-6128-4f2d-aede-3845d010586b",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://cajalitoral.example"
+        }
+      ],
+      "tagIds": [
+        "a7981bac-a37f-42b6-ad26-39e84dda2b1a"
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "2026-12-04T15:46:16.362871Z"
+    },
+    {
+      "id": "453bca7e-a211-49b9-95a1-bd51632f6e86",
+      "name": "Garbí Solar",
+      "logoId": "27317839-6629-4b8a-9982-9e9d6e2d7e5a",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://garbisolar.example"
+        }
+      ],
+      "tagIds": [
+        "a7981bac-a37f-42b6-ad26-39e84dda2b1a"
+      ],
+      "schemaVersion": 1,
+      "position": 2,
+      "updatedAt": "2026-12-04T15:46:16.364397Z"
+    },
+    {
+      "id": "d0fae855-d912-4891-a734-83844b71c309",
+      "name": "Autocares Costa Ámbar",
+      "logoId": "4716284e-5f2e-42e4-8055-d0430fad208f",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://costaambar.example"
+        }
+      ],
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "2026-12-04T15:46:16.365987Z"
+    },
+    {
+      "id": "55eedd59-4a2b-421c-945b-e66849f10b0f",
+      "name": "Aguas Fontclara",
+      "logoId": "2227d7f4-90a3-4fdc-9d8a-d0449e3c319c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://fontclara.example"
+        }
+      ],
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 4,
+      "updatedAt": "2026-12-04T15:46:16.367721Z"
+    },
+    {
+      "id": "f57b27aa-6d24-4730-9960-fe508f363d02",
+      "name": "Horchatería La Barraca",
+      "logoId": "65fcf3ed-e8f3-4ca0-ab20-aa0984fddbe5",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://labarraca.example"
+        }
+      ],
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 5,
+      "updatedAt": "2026-12-04T15:46:16.369356Z"
+    },
+    {
+      "id": "bb1d51ce-bad5-4632-b8ca-e4a67e214363",
+      "name": "Bicis Ponent",
+      "logoId": "aacef6ae-81a7-4019-8cd2-b3d34aca8b8c",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://bicisponent.example"
+        }
+      ],
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 6,
+      "updatedAt": "2026-12-04T15:46:16.37089Z"
+    },
+    {
+      "id": "034487c0-fb74-4c63-b213-6fa35b37832f",
+      "name": "Helados Cala Blanca",
+      "logoId": "ca4cf112-1b44-4c27-8129-f15b22a71e9f",
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 7,
+      "updatedAt": "2026-12-04T15:46:16.37234Z"
+    },
+    {
+      "id": "0c2359a1-babe-42fa-8482-2f9555c12ae8",
+      "name": "Cofradía de Pescadores del Pinar",
+      "logoId": "36750788-4f09-42ad-a96d-fe47cf138f55",
+      "tagIds": [
+        "c929f32f-3024-4f8a-9a1f-5b0fa838463c"
+      ],
+      "schemaVersion": 1,
+      "position": 8,
+      "updatedAt": "2026-12-04T15:46:16.373781Z"
+    },
+    {
+      "id": "e96fdc0d-eac2-4bb0-948c-fea180502f08",
+      "name": "Radio Marejada",
+      "logoId": "6dccfdd9-b1c1-4592-8a85-f9d13c7ba985",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://radiomarejada.example"
+        }
+      ],
+      "tagIds": [
+        "46aa3de7-5f74-4651-b842-f1d59d2e895d"
+      ],
+      "schemaVersion": 1,
+      "position": 9,
+      "updatedAt": "2026-12-04T15:46:16.375061Z"
+    },
+    {
+      "id": "62feda55-e1ac-4d52-8c01-efc1a1179c6b",
+      "name": "Revista Contratiempo",
+      "logoId": "c92b7600-359c-4787-87dc-cef6e9da09ca",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://contratiempo.example"
+        }
+      ],
+      "tagIds": [
+        "46aa3de7-5f74-4651-b842-f1d59d2e895d"
+      ],
+      "schemaVersion": 1,
+      "position": 10,
+      "updatedAt": "2026-12-04T15:46:16.376345Z"
+    },
+    {
+      "id": "6f24fe88-975e-412b-af49-c0a36fc0160f",
+      "name": "Canal Litoral",
+      "logoId": "f4d55fe0-8528-459d-a8cf-50834217be9c",
+      "tagIds": [
+        "46aa3de7-5f74-4651-b842-f1d59d2e895d"
+      ],
+      "schemaVersion": 1,
+      "position": 11,
+      "updatedAt": "2026-12-04T15:46:16.377724Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "da7f8a60-77dc-44ca-ba76-73d1c4e41da1",
+      "deletedAt": "2026-12-04T15:46:16.379001Z"
+    }
+  ]
+}

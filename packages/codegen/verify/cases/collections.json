@@ -1,0 +1,28 @@
+{
+  "proto": 1,
+  "collection": "collections",
+  "cursor": "9",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "c0110000-0000-4000-8000-000000000001",
+      "key": "food-trucks",
+      "name": "Food trucks",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "title": "Name", "x-odeon-role": "title" },
+          "priceFrom": { "type": "number", "title": "Price from", "minimum": 0 }
+        },
+        "x-odeon-order": ["name", "priceFrom"]
+      },
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T09:00:00Z"
+    }
+  ],
+  "tombstones": [
+    { "id": "c0110000-0000-4000-8000-000000000002", "deletedAt": "2027-07-01T10:00:00Z" }
+  ]
+}

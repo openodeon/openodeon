@@ -1,0 +1,400 @@
+/*
+ * Design tokens of the admin, for Tailwind v4: openodeon's identity, Open Air Mono. Greys, white
+ * and a soft graphite: no accent hue, no pure black, no gradients. Colour is kept for what a state
+ * says (published, a warning, an error), never for decoration. Import after `tailwindcss`:
+ *
+ *   @import "tailwindcss";
+ *   @import "@openodeon/ui/theme.css";
+ *   @source "<path to>/packages/ui/src";
+ *
+ * Light is the default; `.dark` on <html> switches to dark. Text and background pairs meet WCAG AA
+ * (4.5:1 for text, 3:1 for borders of controls and focus rings) in both themes. The faces are the
+ * identity's, Sora and JetBrains Mono, served with the app: nothing is loaded from another host.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: Sora;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./fonts/Sora-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/JetBrainsMono-Medium.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  /* The identity's eight tones, from the darkest. The same in both themes: the roles below pick. */
+  --graphite: #2a2b2e;
+  --basalt: #46484c;
+  --slate: #6c6f74;
+  --stone: #9c9ea2;
+  --limestone: #c9cacc;
+  --fog: #e4e4e2;
+  --chalk: #f4f4f2;
+  --white: #ffffff;
+
+  --background: var(--chalk);
+  --foreground: var(--graphite);
+  --surface: var(--white);
+  --surface-foreground: var(--graphite);
+  --muted: #ebebe9;
+  --muted-foreground: #63666b;
+  --primary: var(--graphite);
+  --primary-foreground: var(--white);
+  --secondary: var(--fog);
+  --secondary-foreground: var(--graphite);
+  --accent: #e7e7e5;
+  --accent-foreground: var(--graphite);
+  --destructive: #b23a30;
+  --destructive-foreground: var(--white);
+  /*
+   * A state has three tones: the one its words are written in, a soft ground for them, and a
+   * brighter fill for what is drawn without words (a dot, a bar), which the first is too dark for.
+   */
+  --success: #2f6b4a;
+  --success-soft: #e6f0ea;
+  --success-fill: #3d9b68;
+  --warning: #7a5a1e;
+  --warning-soft: #f3ecdd;
+  --warning-fill: #d6992b;
+  --info: var(--basalt);
+  --info-soft: #ebebe9;
+  --border: #dededc;
+  --border-strong: var(--limestone);
+  --input: #85888d;
+  --ring: var(--graphite);
+  --sidebar: #ededeb;
+  /* The rail, graphite in both themes, and what is written on it. */
+  --rail: var(--graphite);
+  --rail-foreground: var(--chalk);
+  --rail-muted: #b4b6ba;
+  --rail-hover: #37383c;
+  --rail-active: #46484c;
+  --overlay: rgb(42 43 46 / 0.45);
+  --shadow-color: 42 43 46;
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1b1c1e;
+  --foreground: #ededeb;
+  --surface: #232427;
+  --surface-foreground: #ededeb;
+  --muted: #2d2e32;
+  --muted-foreground: #a3a5a9;
+  --primary: var(--chalk);
+  --primary-foreground: var(--graphite);
+  --secondary: #34363a;
+  --secondary-foreground: #ededeb;
+  --accent: #34363a;
+  --accent-foreground: var(--chalk);
+  --destructive: #f08a80;
+  --destructive-foreground: #1b1c1e;
+  --success: #7cc79c;
+  --success-soft: #22362b;
+  --warning: #d9b25f;
+  --warning-soft: #3a311c;
+  --success-fill: var(--success);
+  --warning-fill: var(--warning);
+  --info: var(--limestone);
+  --info-soft: #2d2e32;
+  --border: #36383c;
+  --border-strong: #4c4e53;
+  --input: #7c7f84;
+  --ring: var(--chalk);
+  --sidebar: #1f2022;
+  --overlay: rgb(10 10 11 / 0.6);
+  --shadow-color: 0 0 0;
+}
+
+/*
+ * The rail is a dark island in the light theme (`.dark` on it gives what is drawn on it the dark
+ * theme's tones), so its own tones change with the page's theme only: deeper under a dark page.
+ */
+:root.dark {
+  --rail: #141516;
+  --rail-muted: var(--stone);
+  --rail-hover: #232427;
+  --rail-active: #303236;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  /* `bg-success` and `bg-warning` draw (a dot, a bar): they take the fills. */
+  --background-color-success: var(--success-fill);
+  --background-color-warning: var(--warning-fill);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-hover: var(--rail-hover);
+  --color-rail-active: var(--rail-active);
+  --color-overlay: var(--overlay);
+  /* Controls 10px, cards 14px, what opens over the page 20px; buttons and chips are pills. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+  /* What floats over the page: a menu, then a dialog. Nothing on the page itself casts a shadow. */
+  --shadow-lg:
+    0 12px 32px -8px rgb(var(--shadow-color) / 0.16), 0 2px 6px rgb(var(--shadow-color) / 0.06);
+  --shadow-xl:
+    0 28px 64px -16px rgb(var(--shadow-color) / 0.28), 0 4px 12px rgb(var(--shadow-color) / 0.08);
+  --font-sans:
+    Sora, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Native radios, ranges and progress bars take the primary, like the drawn controls. */
+  :root {
+    accent-color: var(--primary);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    /* Sora is set a little tight, as on the website. */
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* The code face is drawn wide: its own spacing, and a size that sits with Sora's. */
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+  /*
+   * The identity's label: small capitals set wide, in the muted tone. It names a group (a section
+   * of the sidebar, the columns of a table, a block of a dashboard) and is never a control.
+   */
+  .ui-label {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  /*
+   * A display line (the name of what a dashboard is about): light and tight, as the website's
+   * headings. What matters in it can be set in `<b>`.
+   */
+  .ui-display {
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .ui-display b {
+    font-weight: 600;
+  }
+  /*
+   * A link in running text. With no accent hue, the underline is what says it is one: soft at
+   * rest, full under the pointer.
+   */
+  .ui-link {
+    color: var(--foreground);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--input);
+    transition: text-decoration-color 150ms;
+  }
+  .ui-link:hover {
+    text-decoration-color: currentColor;
+  }
+  /* One visible focus style for everything that can take focus from the keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /*
+   * A select draws its own mark, the combobox's (two chevrons), at the same distance from the
+   * edge: the native one sits against the border. A mid grey that reads on both themes.
+   */
+  select.ui-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: right 0.75rem center;
+  }
+  /*
+   * A checkbox draws its own box and mark, so it reads the same in every browser and theme: the
+   * control's border, the primary once ticked, a dash when only part of what it stands for is.
+   */
+  input[type="checkbox"].ui-checkbox {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    margin: 0;
+    border: 1px solid var(--input);
+    border-radius: 0.3125rem;
+    background: var(--surface);
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+  input[type="checkbox"].ui-checkbox::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--primary-foreground);
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 9%, 37% 70%);
+    scale: 0;
+    transition: scale 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  input[type="checkbox"].ui-checkbox:checked,
+  input[type="checkbox"].ui-checkbox:indeterminate {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  input[type="checkbox"].ui-checkbox:checked::before {
+    scale: 1;
+  }
+  input[type="checkbox"].ui-checkbox:indeterminate::before {
+    clip-path: inset(40% 5% 40% 5% round 1px);
+    scale: 1;
+  }
+  input[type="checkbox"].ui-checkbox:hover:not(:disabled, :checked, :indeterminate) {
+    border-color: color-mix(in oklab, var(--input) 70%, var(--foreground));
+  }
+  input[type="checkbox"].ui-checkbox:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  @media (forced-colors: active) {
+    input[type="checkbox"].ui-checkbox {
+      appearance: auto;
+    }
+    input[type="checkbox"].ui-checkbox::before {
+      content: none;
+    }
+  }
+  /*
+   * A box that scrolls sideways (a table wider than its box) shades the edge that has more
+   * behind it. The shades stay at the box's edges; the covers move with the content, so each
+   * hides its shade once that end is reached. Symmetric, so the same in both directions.
+   */
+  .ui-scroll-edges {
+    --edge: color-mix(in oklab, var(--foreground) 18%, transparent);
+    background-image:
+      linear-gradient(to right, var(--surface) 30%, transparent),
+      linear-gradient(to left, var(--surface) 30%, transparent),
+      linear-gradient(to right, var(--edge), transparent),
+      linear-gradient(to left, var(--edge), transparent);
+    background-position:
+      left center,
+      right center,
+      left center,
+      right center;
+    background-size:
+      2.5rem 100%,
+      2.5rem 100%,
+      0.75rem 100%,
+      0.75rem 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+  /*
+   * What opens over the page arrives: a dialog and its backdrop fade in, the dialog from slightly
+   * small; a toast rises into place. Short, once, and never the only sign that something opened.
+   */
+  .ui-overlay {
+    animation: ui-fade-in 150ms ease-out;
+  }
+  .ui-dialog {
+    animation: ui-dialog-in 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  /* A menu or a popover grows from the control that opened it. */
+  .ui-pop {
+    transform-origin: var(--radix-popper-transform-origin, center);
+    animation: ui-pop-in 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .ui-toast {
+    animation: ui-toast-in 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  @keyframes ui-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes ui-dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes ui-pop-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes ui-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

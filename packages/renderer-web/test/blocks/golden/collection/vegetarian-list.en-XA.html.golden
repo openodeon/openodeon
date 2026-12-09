@@ -1,0 +1,29 @@
+<section data-block-id="fx-collection-vegetarian" class="band collection collection-list collection-bare">
+<div class="wrap">
+<h2 class="block-heading">Vegetarian food</h2>
+<ul class="collection-items">
+<li class="collection-item">
+<div class="collection-body">
+<h3 class="collection-title">La Crêpe Mobile</h3>
+<div class="collection-text">
+<p>Sweet and savoury crêpes.</p>
+</div>
+<dl class="collection-fields">
+<div>
+<dt>Cuisines</dt>
+<dd>crepes</dd>
+</div>
+<div>
+<dt>Price from</dt>
+<dd>4.5</dd>
+</div>
+<div>
+<dt>Vegetarian</dt>
+<dd>[Ýéš one]</dd>
+</div>
+</dl>
+</div>
+</li>
+</ul>
+</div>
+</section>

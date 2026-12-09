@@ -1,0 +1,34 @@
+<div data-block-id="fx-hero-image" class="oa-hero">
+<div class="oa-hero-box">
+<span class="oa-media oa-hero-media">
+<span class="oa-art" style="--art-x:54px;--art-y:59px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1jkp13u" x1="0.997" y1="0" x2="0.003" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.65">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.84">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1jkp13u)">
+</rect>
+</svg>
+</span>
+</span>
+<div class="oa-hero-over" style="--hero-scrim:linear-gradient(to bottom,rgb(0 0 0/0) 0px,rgb(0 0 0/0.102) 35px,rgb(0 0 0/0.325) 70px,rgb(0 0 0/0.548) 105px,rgb(0 0 0/0.65) 140px,rgb(0 0 0/0.75) 100%)">
+<div class="oa-hero-texts">
+<p class="oa-hero-eyebrow">9 to 11 July 2027</p>
+<h1 class="oa-hero-heading">Demo Festival</h1>
+<p class="oa-hero-text">Three days of music by the lake.</p>
+<a class="oa-hero-link" href="https://tickets.example/demo-2027">
+<span>Get tickets</span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14M12 5l7 7-7 7">
+</path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</div>

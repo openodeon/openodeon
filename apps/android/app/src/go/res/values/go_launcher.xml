@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The brand's graphite, the ground of its app icon. -->
+    <color name="go_launcher_background">#2A2B2E</color>
+</resources>

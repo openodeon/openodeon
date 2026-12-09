@@ -1,0 +1,9 @@
+<section data-block-id="fx-linklist-buttons" class="band linklist linklist-buttons">
+<div class="wrap">
+<ul class="linklist-items">
+<li>
+<a class="cta cta-secondary" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+</li>
+</ul>
+</div>
+</section>

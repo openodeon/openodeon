@@ -1,0 +1,181 @@
+{
+  "description": "Foregrounds of a palette (themeForegrounds in packages/schema/src/theme.ts). Where a client draws the primary or the accent colour as text or an icon on background, surface or surfaceRaised, it draws the first of the colour itself, the other brand colour and text that reaches the threshold on all three: 4.5:1 for text (primaryText, accentText), 3:1 for an icon or a mark alone (primaryIcon, accentIcon); text when none does. Contrast is the WCAG 2.x ratio of relative luminances. palette holds all ten colours resolved; expected the four foregrounds.",
+  "cases": [
+    {
+      "name": "light preset",
+      "note": "Every brand colour reads on the grounds: each is itself.",
+      "palette": {
+        "background": "#ffffff",
+        "surface": "#f4f4f5",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#4f46e5",
+        "onPrimary": "#ffffff",
+        "accent": "#4338ca",
+        "onAccent": "#ffffff"
+      },
+      "expected": {
+        "primaryText": "#4f46e5",
+        "primaryIcon": "#4f46e5",
+        "accentText": "#4338ca",
+        "accentIcon": "#4338ca"
+      }
+    },
+    {
+      "name": "dark preset",
+      "note": "Every brand colour reads on the dark grounds: each is itself.",
+      "palette": {
+        "background": "#09090b",
+        "surface": "#18181b",
+        "surfaceRaised": "#27272a",
+        "border": "#3f3f46",
+        "text": "#fafafa",
+        "muted": "#a1a1aa",
+        "primary": "#818cf8",
+        "onPrimary": "#1e1b4b",
+        "accent": "#a5b4fc",
+        "onAccent": "#1e1b4b"
+      },
+      "expected": {
+        "primaryText": "#818cf8",
+        "primaryIcon": "#818cf8",
+        "accentText": "#a5b4fc",
+        "accentIcon": "#a5b4fc"
+      }
+    },
+    {
+      "name": "light primary on a cream ground",
+      "note": "A yellow primary is under 3:1 on cream: its text and icons are the accent, which reads; the accent is itself.",
+      "palette": {
+        "background": "#f2e7cc",
+        "surface": "#ebdcb8",
+        "surfaceRaised": "#f8f1df",
+        "border": "#e4e4e7",
+        "text": "#3b2a12",
+        "muted": "#6b5634",
+        "primary": "#ffb800",
+        "onPrimary": "#000000",
+        "accent": "#00602b",
+        "onAccent": "#ffffff"
+      },
+      "expected": {
+        "primaryText": "#00602b",
+        "primaryIcon": "#00602b",
+        "accentText": "#00602b",
+        "accentIcon": "#00602b"
+      }
+    },
+    {
+      "name": "light primary and light accent",
+      "note": "Neither brand colour reads on white: both take the text colour.",
+      "palette": {
+        "background": "#ffffff",
+        "surface": "#f4f4f5",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#ffd400",
+        "onPrimary": "#000000",
+        "accent": "#7fe3ff",
+        "onAccent": "#000000"
+      },
+      "expected": {
+        "primaryText": "#18181b",
+        "primaryIcon": "#18181b",
+        "accentText": "#18181b",
+        "accentIcon": "#18181b"
+      }
+    },
+    {
+      "name": "primary for icons only",
+      "note": "An orange primary reaches 3:1 but not 4.5:1 on white: icons keep it, text takes the accent.",
+      "palette": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#e8700a",
+        "onPrimary": "#000000",
+        "accent": "#1d4ed8",
+        "onAccent": "#ffffff"
+      },
+      "expected": {
+        "primaryText": "#1d4ed8",
+        "primaryIcon": "#e8700a",
+        "accentText": "#1d4ed8",
+        "accentIcon": "#1d4ed8"
+      }
+    },
+    {
+      "name": "accent falls back to primary",
+      "note": "A pale accent on white: its text and icons take the primary, which reads.",
+      "palette": {
+        "background": "#ffffff",
+        "surface": "#f4f4f5",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#b91c1c",
+        "onPrimary": "#ffffff",
+        "accent": "#fde68a",
+        "onAccent": "#000000"
+      },
+      "expected": {
+        "primaryText": "#b91c1c",
+        "primaryIcon": "#b91c1c",
+        "accentText": "#b91c1c",
+        "accentIcon": "#b91c1c"
+      }
+    },
+    {
+      "name": "one ground fails",
+      "note": "A primary that reads on white but not on a grey surface: the near-black accent reaches 3:1 there but not 4.5:1, so icons take the accent and text the text colour, under 4.5:1 too.",
+      "palette": {
+        "background": "#ffffff",
+        "surface": "#7a7a7a",
+        "surfaceRaised": "#ffffff",
+        "border": "#e4e4e7",
+        "text": "#18181b",
+        "muted": "#52525b",
+        "primary": "#4f46e5",
+        "onPrimary": "#ffffff",
+        "accent": "#111111",
+        "onAccent": "#ffffff"
+      },
+      "expected": {
+        "primaryText": "#18181b",
+        "primaryIcon": "#111111",
+        "accentText": "#18181b",
+        "accentIcon": "#111111"
+      }
+    },
+    {
+      "name": "dark ground, dark primary",
+      "note": "A navy primary on near black: the accent reads, so text and icons are the accent.",
+      "palette": {
+        "background": "#09090b",
+        "surface": "#18181b",
+        "surfaceRaised": "#27272a",
+        "border": "#3f3f46",
+        "text": "#fafafa",
+        "muted": "#a1a1aa",
+        "primary": "#1e3a8a",
+        "onPrimary": "#ffffff",
+        "accent": "#fbbf24",
+        "onAccent": "#000000"
+      },
+      "expected": {
+        "primaryText": "#fbbf24",
+        "primaryIcon": "#fbbf24",
+        "accentText": "#fbbf24",
+        "accentIcon": "#fbbf24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "proto": 1,
+  "collection": "tags",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": [
+    {
+      "id": "<tag>",
+      "deletedAt": "<time>"
+    }
+  ]
+}

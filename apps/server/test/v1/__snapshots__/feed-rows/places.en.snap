@@ -1,0 +1,73 @@
+{
+  "proto": 1,
+  "collection": "places",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "91ace000-0000-4000-8000-000000000001",
+      "kind": "venue",
+      "name": "Festival grounds",
+      "latitude": 45.7578,
+      "longitude": 4.832,
+      "links": [
+        {
+          "kind": "other",
+          "url": "https://maps.example/grounds"
+        }
+      ],
+      "schemaVersion": 1,
+      "position": 0,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000002",
+      "kind": "poi",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Main gate",
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000003",
+      "kind": "stage",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Main stage",
+      "slug": "main-stage",
+      "description": "Open air, standing only.",
+      "latitude": 45.7581,
+      "longitude": 4.8327,
+      "schemaVersion": 1,
+      "position": 2,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000004",
+      "kind": "stage",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "The Club",
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "91ace000-0000-4000-8000-000000000005",
+      "kind": "room",
+      "parentId": "91ace000-0000-4000-8000-000000000001",
+      "name": "Talks tent",
+      "floorPlanId": "3ed1a000-0000-4000-8000-000000000002",
+      "schemaVersion": 1,
+      "position": 4,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "91ace000-0000-4000-8000-000000000006",
+      "deletedAt": "<time>"
+    }
+  ]
+}

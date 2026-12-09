@@ -1,0 +1,30 @@
+<section data-block-id="fx-image-grid" class="band image image-grid">
+<div class="wrap">
+<h2 class="block-heading">Last year</h2>
+<div class="image-list">
+<figure class="image-item">
+<a class="image-open" href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" title="View full screen" data-odeon-picture="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320-h240-cover.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640-h480-cover.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h720-cover.avif 960w" sizes="(min-width:1200px) 25vw, (min-width:720px) 33vw, (min-width:480px) 50vw, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320-h240-cover.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640-h480-cover.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h720-cover.webp 960w" sizes="(min-width:1200px) 25vw, (min-width:720px) 33vw, (min-width:480px) 50vw, 100vw" width="480" height="360" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+</a>
+</figure>
+</div>
+</div>
+<dialog class="image-viewer" aria-label="Last year" data-odeon-viewer="">
+<div class="image-viewer-bar">
+<p class="image-viewer-position" aria-live="polite" data-odeon-viewer-position="{index} of {count}" hidden="">
+</p>
+<form method="dialog">
+<button type="submit" class="image-viewer-button image-viewer-close" aria-label="Close">
+<span aria-hidden="true">×</span>
+</button>
+</form>
+</div>
+<div class="image-viewer-track" data-odeon-viewer-track="">
+</div>
+<button type="button" class="image-viewer-button image-viewer-previous" aria-label="Previous image" data-odeon-viewer-previous="" hidden="">‹</button>
+<button type="button" class="image-viewer-button image-viewer-next" aria-label="Next image" data-odeon-viewer-next="" hidden="">›</button>
+</dialog>
+</section>

@@ -1,0 +1,146 @@
+<section data-block-id="fx-activities-default" class="oa-acts" aria-label="Activities">
+<div class="oa-acts-groups">
+<div class="oa-acts-group">
+<h3 class="oa-group-heading">Talks</h3>
+<ul class="oa-acts-grid">
+<li class="oa-acts-card">
+<span class="oa-acts-picture">
+<span class="oa-media oa-acts-image">
+<span class="oa-art" style="--art-x:-34px;--art-y:41px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1p4fiwq" x1="0.949" y1="0" x2="0.051" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.815">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.642">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1p4fiwq)">
+</rect>
+</svg>
+</span>
+<span class="oa-acts-initials">MO</span>
+</span>
+<span class="oa-acts-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-acts-texts">
+<span class="oa-acts-title">Making of the festival</span>
+<span class="oa-acts-when">Fri 9 · 5:00 PM · Talks tent</span>
+</span>
+</li>
+<li class="oa-acts-card">
+<span class="oa-acts-picture">
+<span class="oa-media oa-acts-image">
+<span class="oa-art" style="--art-x:27px;--art-y:40px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1oufx7r" x1="0.054" y1="0" x2="0.946" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.737">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.735">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1oufx7r)">
+</rect>
+</svg>
+</span>
+<span class="oa-acts-initials">SE</span>
+</span>
+<span class="oa-acts-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-acts-texts">
+<span class="oa-acts-title">Sound engineering 101</span>
+<span class="oa-acts-when">Sat 10 · 4:00 PM · Talks tent</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="oa-acts-group">
+<h3 class="oa-group-heading">Shows</h3>
+<ul class="oa-acts-grid">
+<li class="oa-acts-card">
+<span class="oa-acts-picture">
+<span class="oa-media oa-acts-image">
+<span class="oa-art" style="--art-x:-32px;--art-y:39px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1okgbis" x1="0.941" y1="0" x2="0.059" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.658">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.831">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1okgbis)">
+</rect>
+</svg>
+</span>
+<span class="oa-acts-initials">MC</span>
+</span>
+<span class="oa-acts-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-acts-texts">
+<span class="oa-acts-title">Midnight Choir</span>
+<span class="oa-acts-when">Sat 10 · 11:30 PM · Main stage</span>
+<span class="oa-acts-times">2 times</span>
+</span>
+</li>
+<li class="oa-acts-card">
+<span class="oa-acts-picture">
+<span class="oa-media oa-acts-image">
+<span class="oa-art" style="--art-x:29px;--art-y:38px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1oagptt" x1="0.063" y1="0" x2="0.937" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.83">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.624">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1oagptt)">
+</rect>
+</svg>
+</span>
+<span class="oa-acts-initials">SO</span>
+</span>
+<span class="oa-acts-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-acts-texts">
+<span class="oa-acts-title">Summer opera</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>

@@ -1,0 +1,60 @@
+# The map screen against the demo (`pnpm demo`; Chanclachella has a site map with features): a map
+# link opens it, a row of the sheet chooses a place, and the place's own screen opens from there.
+#   maestro --device <udid> test maestro/map.yaml
+# The app reads the API of its bundle's manifest (http://localhost:3000, the demo's port); launch
+# arguments are not interpolated, so a demo on another port needs OdeonApiURL edited below.
+appId: com.openodeon.app
+---
+- launchApp:
+    clearState: true
+    arguments:
+      OdeonApiURL: http://localhost:3000
+      # The demo festival chanclachella, by its id.
+      OdeonEvent: 5adb5d25-9de6-45f9-992c-8ec6772c2dd5
+- extendedWaitUntil:
+    visible:
+      id: "screen.home"
+    timeout: 20000
+# The edition's map, from a link (`<scheme>://map[/<mapId>][?feature=<id>]`).
+- openLink: openodeon://map
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible:
+      id: "map.search"
+    timeout: 20000
+# The sheet at full height, then a place chosen from its list.
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+    duration: 400
+- extendedWaitUntil:
+    visible: "Food court"
+    timeout: 10000
+- tapOn: "Food court"
+- extendedWaitUntil:
+    visible:
+      id: "map.item"
+    timeout: 5000
+- assertVisible: "Directions"
+# Its screen, and back to the map from it.
+- tapOn:
+    id: "map.item.open"
+- extendedWaitUntil:
+    visible:
+      id: "detail.title"
+    timeout: 5000
+- assertVisible: "Food court"
+- scrollUntilVisible:
+    element:
+      id: "place.seeOnMap"
+    direction: DOWN
+- tapOn:
+    id: "place.seeOnMap"
+- extendedWaitUntil:
+    visible:
+      id: "map.item"
+    timeout: 10000

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "pkg/**", "*.node"]
+    },
+    "@openodeon/admin#build": {
+      "dependsOn": ["^build", "@openodeon/core-wasm#build", "@openodeon/renderer-web#build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": [".cache/tsbuildinfo.json"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    }
+  },
+  "globalPassThroughEnv": ["CI", "NODE_ENV"]
+}

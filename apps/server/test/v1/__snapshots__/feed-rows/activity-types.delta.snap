@@ -1,0 +1,10 @@
+{
+  "proto": 1,
+  "collection": "activity-types",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [],
+  "tombstones": []
+}

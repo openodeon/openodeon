@@ -1,0 +1,152 @@
+<section data-block-id="fx-schedule-archive" class="oa-schedule">
+<h2 class="oa-heading">Past shows</h2>
+<div class="oa-schedule-header">
+</div>
+<div class="oa-schedule-body">
+<div class="oa-schedule-groups">
+<div class="oa-schedule-group oa-agenda-month" data-month="2027-06">
+<div class="oa-schedule-group-head">
+<h3 class="oa-group-heading">Juni</h3>
+</div>
+<div class="oa-card oa-schedule-card">
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000104">
+<span class="oa-agenda-date" aria-hidden="true">
+<b>25</b>
+<span>Fr</span>
+</span>
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-06-25T18:30:00Z" data-odeon-time-end="2027-06-25T20:00:00Z">20:30–22:00 Uhr</time>
+</p>
+<p class="oa-schedule-row-title">Les Étoiles</p>
+<p class="oa-schedule-row-meta">Main stage</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-media oa-agenda-thumb">
+<span class="oa-art" style="--art-x:8px;--art-y:46px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-sh4w98" x1="0.005" y1="0" x2="0.995" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.705">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.774">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-sh4w98)">
+</rect>
+</svg>
+</span>
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider oa-agenda-divider-day">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000103">
+<span class="oa-agenda-date" aria-hidden="true">
+<b>11</b>
+<span>Fr</span>
+</span>
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-06-11T17:00:00Z" data-odeon-time-end="2027-06-11T19:00:00Z">19:00–21:00 Uhr</time>
+</p>
+<p class="oa-schedule-row-title">Poetry night</p>
+<p class="oa-schedule-row-meta">Talks tent</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-schedule-group oa-agenda-month" data-month="2027-05">
+<div class="oa-schedule-group-head">
+<h3 class="oa-group-heading">Mai</h3>
+</div>
+<div class="oa-card oa-schedule-card">
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000102">
+<span class="oa-agenda-date" aria-hidden="true">
+<b>28</b>
+<span>Fr</span>
+</span>
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-05-28T18:00:00Z" data-odeon-time-end="2027-05-28T19:30:00Z">20:00–21:30 Uhr</time>
+</p>
+<p class="oa-schedule-row-title">String quartet</p>
+<p class="oa-schedule-row-meta">The Club</p>
+<span class="oa-schedule-row-cancelled">
+<span class="oa-badge">Ausverkauft</span>
+</span>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider oa-agenda-divider-day">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000101">
+<span class="oa-agenda-date" aria-hidden="true">
+<b>14</b>
+<span>Fr</span>
+</span>
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-05-14T17:30:00Z" data-odeon-time-end="2027-05-14T20:00:00Z">19:30–22:00 Uhr</time>
+<span class="oa-agenda-doors">Einlass 19:00</span>
+</p>
+<p class="oa-schedule-row-title">Spring gala</p>
+<p class="oa-schedule-row-meta">Main stage</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+<p class="oa-schedule-zone">Zeiten in Mitteleuropäische Zeit</p>
+</div>
+</section>

@@ -1,0 +1,83 @@
+{
+  "proto": 1,
+  "collection": "collection:campsites",
+  "cursor": "9500000000000000001994",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "3eedfba1-fab3-4a3a-80ed-af9b13284945",
+      "collectionId": "41bbfc15-3b54-4608-9b26-2024cca30f9d",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "name": "Pinar",
+        "photo": "b66e6d4e-84d4-4834-aeb7-3b7521d8487f",
+        "quiet": false,
+        "shade": true,
+        "placeId": "0b608523-ac65-43df-808c-4b5f2926bcbe",
+        "description": "The general area, under the pines and two minutes from the gate. The liveliest one: people sleep little and late here.",
+        "pricePerPerson": 45
+      },
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.566699Z"
+    },
+    {
+      "id": "02c9ac21-e8e7-4b93-b652-298ec9a0d1e2",
+      "collectionId": "41bbfc15-3b54-4608-9b26-2024cca30f9d",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "name": "Duna",
+        "photo": "31af00d1-f889-4baf-b9d0-8bf394651a0d",
+        "quiet": false,
+        "shade": false,
+        "placeId": "0b608523-ac65-43df-808c-4b5f2926bcbe",
+        "description": "The closest to the beach, on sand and in the breeze. No natural shade: bring an awning.",
+        "pricePerPerson": 45
+      },
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.569057Z"
+    },
+    {
+      "id": "a57ed2fa-dd7f-4155-acf3-3cfb01dcf788",
+      "collectionId": "41bbfc15-3b54-4608-9b26-2024cca30f9d",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "name": "Familiar",
+        "photo": "c419e25a-f5f5-448d-afe9-ed7bd1210609",
+        "quiet": true,
+        "shade": true,
+        "placeId": "0b608523-ac65-43df-808c-4b5f2926bcbe",
+        "description": "For people with children or people who want to sleep. Far from the stages, with its own showers, an accessible shower and quiet from midnight.",
+        "pricePerPerson": 50
+      },
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.571256Z"
+    },
+    {
+      "id": "52380616-3354-4fa8-984b-591cc4e561e6",
+      "collectionId": "41bbfc15-3b54-4608-9b26-2024cca30f9d",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "name": "Glamping",
+        "photo": "e095614d-9519-4039-b0cf-82c310647f2c",
+        "quiet": true,
+        "shade": true,
+        "placeId": "0b608523-ac65-43df-808c-4b5f2926bcbe",
+        "description": "Canvas tents already pitched for two or four people, with beds, a light and a padlock. Very limited numbers.",
+        "pricePerPerson": 160
+      },
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.573539Z"
+    }
+  ],
+  "tombstones": []
+}

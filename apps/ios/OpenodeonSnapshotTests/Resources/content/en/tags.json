@@ -1,0 +1,49 @@
+{
+  "proto": 1,
+  "collection": "tags",
+  "cursor": "7700000000000000000016",
+  "upserts": [
+    {
+      "id": "7a900000-0000-4000-8000-000000000001",
+      "kind": "genre",
+      "name": "Electronic",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.886521Z"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000002",
+      "kind": "genre",
+      "name": "French pop",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.893688Z"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000003",
+      "kind": "faq-category",
+      "name": "Getting there",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.897501Z"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000004",
+      "kind": "partner-tier",
+      "name": "Main partner",
+      "iconId": "3ed1a000-0000-4000-8000-000000000003",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.902537Z"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000005",
+      "kind": "place-type",
+      "name": "Food",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.905414Z"
+    }
+  ],
+  "tombstones": []
+}

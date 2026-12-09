@@ -1,0 +1,67 @@
+#!/bin/bash
+# First boot of the edge (Amazon Linux 2023, arm64): Docker, the Compose plugin, the edge's
+# compose.yml, Caddyfile and deploy-site.sh, and a unit that starts them at every boot.
+# Rendered by edge.tf. Terraform ignores later changes to it: a changed edge configuration reaches
+# a running machine through a deploy, or by replacing the machine (README.md).
+set -euxo pipefail
+
+dnf install -y docker
+systemctl enable --now docker
+
+# The Compose plugin is not packaged for Amazon Linux 2023. Pinned, checked against its release's
+# checksums.txt.
+compose_version="${compose_version}"
+compose_sha256="${compose_sha256}"
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose \
+  "https://github.com/docker/compose/releases/download/$${compose_version}/docker-compose-linux-aarch64"
+echo "$${compose_sha256}  /usr/local/lib/docker/cli-plugins/docker-compose" | sha256sum -c -
+chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose
+
+# Connection bursts after a live event, as on the server tasks.
+cat > /etc/sysctl.d/90-odeon.conf <<'EOF'
+net.core.somaxconn = 65535
+net.ipv4.tcp_max_syn_backlog = 65535
+net.ipv4.ip_local_port_range = 1024 65535
+fs.file-max = 2097152
+EOF
+sysctl --system
+
+mkdir -p /opt/odeon /var/lib/odeon/caddy/data /var/lib/odeon/caddy/config
+echo '${compose_yml}' | base64 -d > /opt/odeon/compose.yml
+echo '${caddyfile}' | base64 -d > /opt/odeon/Caddyfile
+echo '${deploy_site_sh}' | base64 -d > /opt/odeon/deploy-site.sh
+chmod 755 /opt/odeon/deploy-site.sh
+
+cat > /opt/odeon/edge.env <<'EOF'
+ODEON_AWS_REGION=${region}
+ODEON_EDGE_LOG_GROUP=${log_group}
+ODEON_SERVER_HOST=${server_host}
+ODEON_API_HOST=${api_host}
+ODEON_ACME_EMAIL=${acme_email}
+ODEON_TLS_ISSUER=${tls_issuer}
+ODEON_SITE_IMAGE_PARAMETER=${site_image_parameter}
+ODEON_CADDY_IMAGE_PARAMETER=${caddy_image_parameter}
+EOF
+chmod 600 /opt/odeon/edge.env
+
+cat > /etc/systemd/system/odeon-edge.service <<'EOF'
+[Unit]
+Description=openodeon edge (Caddy and the site)
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/odeon
+ExecStart=/opt/odeon/deploy-site.sh
+ExecStop=/usr/bin/docker compose down
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now odeon-edge.service

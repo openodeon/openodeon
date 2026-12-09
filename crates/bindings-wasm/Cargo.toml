@@ -1,0 +1,20 @@
+[package]
+name = "openodeon-bindings-wasm"
+version = "0.0.0"
+description = "WebAssembly binding (wasm-bindgen) of the openodeon core, published as @openodeon/core-wasm."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+openodeon-core.workspace = true
+openodeon-sync.workspace = true
+wasm-bindgen.workspace = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz"]

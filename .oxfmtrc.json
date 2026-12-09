@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "**/*.md",
+    "pnpm-lock.yaml",
+    "apps/ios/Bundle/**",
+    "apps/ios/OpenodeonSnapshotTests/Resources/**",
+    "apps/android/bundle/**",
+    "apps/android/app/src/test/resources/fixtures/**",
+    "packages/demo/festivals/*/_summary.json",
+    "deploy/releases/*/**"
+  ]
+}

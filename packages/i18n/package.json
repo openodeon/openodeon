@@ -1,0 +1,31 @@
+{
+  "name": "@openodeon/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Interface string catalogs (admin, site, app), the en-XA pseudo-locale and the runtime that reads them.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./translator": "./src/translator.ts"
+  },
+  "scripts": {
+    "update": "node tools/cli.ts update",
+    "check": "node tools/cli.ts check",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@lingui/core": "catalog:",
+    "@lingui/message-utils": "catalog:"
+  },
+  "devDependencies": {
+    "@lingui/format-po": "catalog:",
+    "@messageformat/parser": "catalog:",
+    "@types/node": "catalog:",
+    "oxc-parser": "catalog:",
+    "oxfmt": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "proto": 1,
+  "collection": "participants",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "9a470000-0000-4000-8000-000000000001",
+      "kind": "group",
+      "name": "Les Étoiles",
+      "bio": "Electric chanson quartet from Lyon.",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://les-etoiles.example"
+        },
+        {
+          "kind": "music",
+          "url": "https://music.example/les-etoiles",
+          "label": "Listen"
+        }
+      ],
+      "details": [
+        {
+          "label": "From",
+          "value": "Lyon"
+        },
+        {
+          "label": "Members",
+          "value": "4"
+        }
+      ],
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "rank": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "9a470000-0000-4000-8000-000000000003",
+      "kind": "person",
+      "name": "Aurore",
+      "links": [
+        {
+          "kind": "social",
+          "url": "https://social.example/aurore"
+        }
+      ],
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "schemaVersion": 1,
+      "position": 2,
+      "rank": 2,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "9a470000-0000-4000-8000-000000000004",
+      "kind": "person",
+      "name": "Léa Martin",
+      "bio": "Production manager.",
+      "sortName": "Martin, Léa",
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "9a470000-0000-4000-8000-000000000005",
+      "deletedAt": "<time>"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "proto": 1,
+  "collection": "sessions",
+  "cursor": "c-42",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "futureTopLevelKey": { "ignored": true },
+  "upserts": [
+    {
+      "id": "5e550000-0000-4000-8000-000000000002",
+      "title": "Les coulisses du festival",
+      "activityIds": ["ac710000-0000-4000-8000-000000000001"],
+      "participants": [
+        { "participantId": "9a470000-0000-4000-8000-000000000004", "billing": "headliner" }
+      ],
+      "startsAt": "2027-07-09T15:00:00Z",
+      "endsAt": "2027-07-09T16:00:00Z",
+      "placeId": "place-tent",
+      "categoryId": "category-talks",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 2,
+      "updatedAt": "2027-07-01T09:00:00.123456Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000099",
+      "title": "Atelier",
+      "participants": [{ "participantId": "p1", "billing": "opener", "since": 2028 }],
+      "startsAt": "2027-07-10T08:00:00Z",
+      "endsAt": "2027-07-10T09:00:00Z",
+      "position": 0,
+      "status": "archived",
+      "schemaVersion": 3,
+      "updatedAt": "2027-07-01T09:30:00Z",
+      "speakerIds": ["p1"]
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000011",
+      "title": "Set surprise",
+      "label": "Set surprise",
+      "day": "2027-07-10",
+      "participants": [
+        { "participantId": "9a470000-0000-4000-8000-000000000001", "billing": "headliner" }
+      ],
+      "links": [
+        { "kind": "music", "url": "https://music.example/x" },
+        { "kind": "fanzine", "url": "https://z.example" }
+      ],
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 2,
+      "updatedAt": "2027-07-01T09:45:00Z"
+    }
+  ],
+  "tombstones": [
+    { "id": "5e550000-0000-4000-8000-000000000001", "deletedAt": "2027-07-01T10:00:00Z" }
+  ]
+}

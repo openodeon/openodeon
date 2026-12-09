@@ -1,0 +1,10 @@
+{
+  "appId": "com.openodeon.fixture",
+  "displayName": { "en": "Fixture Fest" },
+  "defaultLocale": "en",
+  "version": "1.0.0",
+  "buildNumber": "1",
+  "urlScheme": "fixturefest",
+  "splashColor": "#E4572E",
+  "push": false
+}

@@ -1,0 +1,1590 @@
+{
+  "description": "Check-in decision vectors (crates/core/src/checkin.rs, CONTRACT.md 'Ticket secrets and check-in decision'). For each case, decideCheckIn({ secret, now, edition, keys, list, ticket?, scans?, revoked?, types }) with edition, keys and types from the group and the rest from the case (absent scans and revoked are empty) must equal expected. The edition runs Thursday 8 to Sunday 11 July 2027 in Europe/Paris (UTC+2) with days starting at 06:00. Secrets are signed with the keys of ticket-secrets.json. errors: decideCheckIn must fail.",
+  "groups": [
+    {
+      "name": "not in the scanner's list: signature, revoked list, type, session, window",
+      "edition": {
+        "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-08"
+      },
+      "keys": [
+        {
+          "kid": 1,
+          "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+        },
+        {
+          "kid": 2,
+          "publicKey": "S8oZhpih3XM7gUuKh02xsAqHj4ggEf_xIA4GF0iR7J8"
+        }
+      ],
+      "types": [
+        {
+          "shortId": 1,
+          "kind": "admission"
+        },
+        {
+          "shortId": 2,
+          "kind": "admission"
+        },
+        {
+          "shortId": 3,
+          "kind": "admission"
+        },
+        {
+          "shortId": 4,
+          "kind": "addon"
+        }
+      ],
+      "cases": [
+        {
+          "name": "pass on the edition's list",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "pass signed with the second key",
+          "secret": "X50K208-7P0BM 7NNDBYB-C3480F.5UEOFR6UHOQWT5HH7WGCTS*M452D1GV.G67Z3UL6GP7DJH$T2G+FS97DIC75O9CNW24FK9Q2E*MF+NU:3NOX9 94L*V45LH46+9GLUA80",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "bj6cVxw9yWr3XQga",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "not Base45",
+          "secret": "HELLO WORLD!",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "empty",
+          "secret": "",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "a byte changed",
+          "secret": "W50310NF6OFNPPHOV350KHEH480136UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "signed for another edition",
+          "secret": "W50610 AHDD0YMK1DRPHF/0D480F.5UEOFR6NDOXMT/I2TUR0+3$U4E12UPG72MJHES.G%1HGEM517$AS7.JD4A*28W7O%V3N9GG58CJCY0F4S1 JOT1DVO7N3LUCUS2JPOTE0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "kid the edition has no key for",
+          "secret": "+50610WAQKHIJL2SGC02Q99I480F.5UEOFR62FOO2MD573806%EQC4%75275%$KQWE-M16QAEC89YQ$/J3/C2Q5MCU2XRGGQ9/SYPNYNB/ORPAI+IJU:PR217 SSN0D1026Q70",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "signed by another key under kid 1",
+          "secret": "W50X30*TJ*WG3:U:OJEY1+B1480F.5UEOFR6GEO.DVAY6O9V$ASOWBXGQ WP6388X9:9A1HCO.6ZBM$K4%GLO8W+I2SQVCH5TV4%EEP EH2IHJH5EATZQ/KJH3H749F9G 6KF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "test ticket never synced",
+          "secret": "W50Y70N62.$2723FBCM29C97480F.5UEOFR6PGONYBU332 27$NHZFG8S24LU-N6D4Q48-%VAYMF9NU+L8NTI35*NAWTVUY3Q-S+N04IF9Y33%M+S6F3I39WP7IP 6ITS9+RF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "test",
+            "seed": "XRD3Fn0YHGDqR6E5",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "test ticket on a list that would refuse it, after its window",
+          "secret": "W50Y70N62.$2723FBCM29C97480F.5UEOFR6PGONYBU332 27$NHZFG8S24LU-N6D4Q48-%VAYMF9NU+L8NTI35*NAWTVUY3Q-S+N04IF9Y33%M+S6F3I39WP7IP 6ITS9+RF0",
+          "now": "2027-08-01T00:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70002
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "test",
+            "seed": "XRD3Fn0YHGDqR6E5",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "test flag but a kid without a key",
+          "secret": "+50:502S4/N3RSPKK3HVJV*M480F.5UEOFR6+HOTICQBKJBHELVMMGOIMN-UIXF9ASV0U$X0L39EK6R-UIH4//AWPU -RF24P9M29DOOK8E5VSPTPQPYU5KTP.T7+QJBLB2A00",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "revoked seed",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "revoked": ["Buedy2mrTvHiYxL7"],
+          "expected": {
+            "outcome": "revoked",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "revoked before the wrong list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70002
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "revoked": ["Buedy2mrTvHiYxL7"],
+          "expected": {
+            "outcome": "revoked",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "type not in the catalog",
+          "secret": "W50%10Z$MUB8O6DF:BXLQVPS%U0F.5UEOFR6LCO9 QQIED06GCOF9AF/ID+F89G5CHX28:3GVVR%57$NJ2+RP$OSHNM/G3$CHH85 MX 2JQ6YO68HFOEPV0Q8D4D P6VE%2R10",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "unknown",
+            "seed": "U7SqQVVn-17O0Xzi",
+            "typeShortId": 5
+          }
+        },
+        {
+          "name": "add-on on a list without types",
+          "secret": "W50R20C4UESL.+2LU3%T6SJ57P0F.5UEOFR6%FOX1WM*EK0MM%PSE8SCJOYI$9EN.RYKQNA6WOL49R2%KSIA PFHQLXZH40RXTA2YFVKHUOI8*V$%LGPNC/5MOA/6BXLMCY850",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "de4OqxcXBB0WNLUr",
+            "typeShortId": 4
+          }
+        },
+        {
+          "name": "add-on on its list",
+          "secret": "W50R20C4UESL.+2LU3%T6SJ57P0F.5UEOFR6%FOX1WM*EK0MM%PSE8SCJOYI$9EN.RYKQNA6WOL49R2%KSIA PFHQLXZH40RXTA2YFVKHUOI8*V$%LGPNC/5MOA/6BXLMCY850",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "typeShortIds": [4]
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "de4OqxcXBB0WNLUr",
+            "typeShortId": 4
+          }
+        },
+        {
+          "name": "pass on the add-on's list",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "typeShortIds": [4]
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "pass on a list of passes",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "typeShortIds": [1]
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "days ticket on a list of passes",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "typeShortIds": [1]
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "session ticket on its session's list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session ticket on another session's list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70002
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session ticket on the edition's list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session ticket on a day's list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "pass on a session's list",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "session list: a second before its window",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T16:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session list: its window opens",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T17:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session list: a second before its window ends",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T20:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session list: its window ends",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T21:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "session ticket on the wrong list before the window",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T10:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70002
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "expected": {
+            "outcome": "wrong_list",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "already scanned on this list, without a record",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "scans": [
+            {
+              "at": "2027-07-09T17:40:00Z",
+              "device": "Gate 2"
+            },
+            {
+              "at": "2027-07-09T17:02:13Z",
+              "device": "Gate 3"
+            }
+          ],
+          "expected": {
+            "outcome": "already_used",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3,
+            "firstScan": {
+              "at": "2027-07-09T17:02:13Z",
+              "device": "Gate 3"
+            },
+            "scanCount": 2
+          }
+        },
+        {
+          "name": "pass: a second before validFrom",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-08T03:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "pass: at validFrom",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-08T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "pass: a second before validUntil",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-12T03:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "pass: at validUntil",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-12T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "edition list window: before it",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T15:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "validFrom": "2027-07-09T16:00:00Z",
+            "validUntil": "2027-07-10T02:00:00Z"
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "edition list window: in it",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-10T01:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "validFrom": "2027-07-09T16:00:00Z",
+            "validUntil": "2027-07-10T02:00:00Z"
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "edition list window: at its end",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-10T02:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "validFrom": "2027-07-09T16:00:00Z",
+            "validUntil": "2027-07-10T02:00:00Z"
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "expired before already used",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-12T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "scans": [
+            {
+              "at": "2027-07-09T17:40:00Z",
+              "device": "Gate 2"
+            },
+            {
+              "at": "2027-07-09T17:02:13Z",
+              "device": "Gate 3"
+            }
+          ],
+          "expected": {
+            "outcome": "expired",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "days tickets and day lists",
+      "edition": {
+        "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-08"
+      },
+      "keys": [
+        {
+          "kid": 1,
+          "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+        },
+        {
+          "kid": 2,
+          "publicKey": "S8oZhpih3XM7gUuKh02xsAqHj4ggEf_xIA4GF0iR7J8"
+        }
+      ],
+      "types": [
+        {
+          "shortId": 1,
+          "kind": "admission"
+        },
+        {
+          "shortId": 2,
+          "kind": "admission"
+        },
+        {
+          "shortId": 3,
+          "kind": "admission"
+        },
+        {
+          "shortId": 4,
+          "kind": "addon"
+        }
+      ],
+      "cases": [
+        {
+          "name": "Friday and Sunday ticket on Thursday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-08T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Friday at 05:59, still Thursday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T03:59:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Friday at 06:00",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Saturday at 02:00, still Friday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T00:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Saturday at 05:59, still Friday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T03:59:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Saturday at 06:00, a day between its days",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Sunday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-11T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Monday at 05:59, still Sunday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-12T03:59:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... on Monday at 06:00",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-12T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "... a week before the edition",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-01T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Thursday ticket on Thursday",
+          "secret": "W50CC0LBPY.E98J+ES4ALD:VHB00000002B0RJMIXLIE4F/8VSOEJFUTG2W3IFPIH638A44E/EVXQPM95G8OWD5%*CN9UPWDQX1-8SKW0TPLJWSNCG8Z2PAK3DBQ-8%-JE0",
+          "now": "2027-07-08T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "KMfFdkKXvOAap-P9",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Thursday ticket on Friday",
+          "secret": "W50CC0LBPY.E98J+ES4ALD:VHB00000002B0RJMIXLIE4F/8VSOEJFUTG2W3IFPIH638A44E/EVXQPM95G8OWD5%*CN9UPWDQX1-8SKW0TPLJWSNCG8Z2PAK3DBQ-8%-JE0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "KMfFdkKXvOAap-P9",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "bit 31: day 33 of the edition",
+          "secret": "W50MC00T0.KK-465ZFTSMQKIHB0AE0000550ONC+SEBV3AUP9B53.EEBCZKB%3GN5S4XDT$I+B7O-HPXJYMTTSOJB0PXROM83I9JBB-L8MXAN11:/2$T7-KO9D1I6EU*700",
+          "now": "2027-08-10T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MgUZoeIwU3zTsw-S",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "bit 31: the day before",
+          "secret": "W50MC00T0.KK-465ZFTSMQKIHB0AE0000550ONC+SEBV3AUP9B53.EEBCZKB%3GN5S4XDT$I+B7O-HPXJYMTTSOJB0PXROM83I9JBB-L8MXAN11:/2$T7-KO9D1I6EU*700",
+          "now": "2027-08-09T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "MgUZoeIwU3zTsw-S",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "bit 31: the day after",
+          "secret": "W50MC00T0.KK-465ZFTSMQKIHB0AE0000550ONC+SEBV3AUP9B53.EEBCZKB%3GN5S4XDT$I+B7O-HPXJYMTTSOJB0PXROM83I9JBB-L8MXAN11:/2$T7-KO9D1I6EU*700",
+          "now": "2027-08-11T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "MgUZoeIwU3zTsw-S",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: Friday and Sunday ticket",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: at 03:00 on Saturday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T01:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: at 06:00 on Saturday, its day is over",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T04:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: on Thursday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-08T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Saturday's list: Friday and Sunday ticket",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-10"
+            }
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Sunday's list on Sunday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-11T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-11"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: Thursday ticket",
+          "secret": "W50CC0LBPY.E98J+ES4ALD:VHB00000002B0RJMIXLIE4F/8VSOEJFUTG2W3IFPIH638A44E/EVXQPM95G8OWD5%*CN9UPWDQX1-8SKW0TPLJWSNCG8Z2PAK3DBQ-8%-JE0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "KMfFdkKXvOAap-P9",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Thursday's list: Thursday ticket",
+          "secret": "W50CC0LBPY.E98J+ES4ALD:VHB00000002B0RJMIXLIE4F/8VSOEJFUTG2W3IFPIH638A44E/EVXQPM95G8OWD5%*CN9UPWDQX1-8SKW0TPLJWSNCG8Z2PAK3DBQ-8%-JE0",
+          "now": "2027-07-08T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-08"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "KMfFdkKXvOAap-P9",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list: pass",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            }
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "Friday's list with its own window: before it",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T13:59:59Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            },
+            "validFrom": "2027-07-09T14:00:00Z",
+            "validUntil": "2027-07-09T23:00:00Z"
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        },
+        {
+          "name": "Friday's list with its own window: after it, still Friday",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-09T23:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "day",
+              "day": "2027-07-09"
+            },
+            "validFrom": "2027-07-09T14:00:00Z",
+            "validUntil": "2027-07-09T23:00:00Z"
+          },
+          "expected": {
+            "outcome": "expired",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "in the scanner's list: the full check",
+      "edition": {
+        "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+        "timeZone": "Europe/Paris",
+        "dayStartsAt": "06:00",
+        "startsOn": "2027-07-08"
+      },
+      "keys": [
+        {
+          "kid": 1,
+          "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+        },
+        {
+          "kid": 2,
+          "publicKey": "S8oZhpih3XM7gUuKh02xsAqHj4ggEf_xIA4GF0iR7J8"
+        }
+      ],
+      "types": [
+        {
+          "shortId": 1,
+          "kind": "admission"
+        },
+        {
+          "shortId": 2,
+          "kind": "admission"
+        },
+        {
+          "shortId": 3,
+          "kind": "admission"
+        },
+        {
+          "shortId": 4,
+          "kind": "addon"
+        }
+      ],
+      "cases": [
+        {
+          "name": "valid record",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 1
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "cancelled",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "cancelled",
+            "typeShortId": 1
+          },
+          "expected": {
+            "outcome": "cancelled",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "blocked",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "blocked",
+            "typeShortId": 1
+          },
+          "expected": {
+            "outcome": "blocked",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "cancelled and revoked: the record's state first",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "cancelled",
+            "typeShortId": 1
+          },
+          "revoked": ["MDIwuKqK9x1GnjmJ"],
+          "expected": {
+            "outcome": "cancelled",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "valid record but revoked",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 1
+          },
+          "revoked": ["MDIwuKqK9x1GnjmJ"],
+          "expected": {
+            "outcome": "revoked",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "blocked test ticket",
+          "secret": "W50Y70N62.$2723FBCM29C97480F.5UEOFR6PGONYBU332 27$NHZFG8S24LU-N6D4Q48-%VAYMF9NU+L8NTI35*NAWTVUY3Q-S+N04IF9Y33%M+S6F3I39WP7IP 6ITS9+RF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "blocked",
+            "typeShortId": 1
+          },
+          "expected": {
+            "outcome": "test",
+            "seed": "XRD3Fn0YHGDqR6E5",
+            "typeShortId": 1
+          }
+        },
+        {
+          "name": "a record does not rescue a bad signature",
+          "secret": "W50310NF6OFNPPHOV350KHEH480136UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 1
+          },
+          "expected": {
+            "outcome": "unknown"
+          }
+        },
+        {
+          "name": "already used",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 1
+          },
+          "scans": [
+            {
+              "at": "2027-07-09T17:40:00Z",
+              "device": "Gate 2"
+            },
+            {
+              "at": "2027-07-09T17:02:13Z",
+              "device": "Gate 3"
+            }
+          ],
+          "expected": {
+            "outcome": "already_used",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 1,
+            "firstScan": {
+              "at": "2027-07-09T17:02:13Z",
+              "device": "Gate 3"
+            },
+            "scanCount": 2
+          }
+        },
+        {
+          "name": "already used, one scan",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70001
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 3,
+            "sessionShortId": 70001
+          },
+          "scans": [
+            {
+              "at": "2027-07-09T17:40:00Z",
+              "device": "Gate 2"
+            }
+          ],
+          "expected": {
+            "outcome": "already_used",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3,
+            "firstScan": {
+              "at": "2027-07-09T17:40:00Z",
+              "device": "Gate 2"
+            },
+            "scanCount": 1
+          }
+        },
+        {
+          "name": "the record's type decides the list",
+          "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            },
+            "typeShortIds": [4]
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 4
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "MDIwuKqK9x1GnjmJ",
+            "typeShortId": 4
+          }
+        },
+        {
+          "name": "the record's session decides the list",
+          "secret": "W50+M0SCT8WPOTL2QURNC-WV3H0360FDEZC7BESS2PLV4GU7*/52WO+AAU50M6H%3CQ/1$1U24S6%9%01GH97RT/6MDCSR0LSWS1%F1SP53QVOMO-38.1KDAN333VJC0",
+          "now": "2027-07-09T18:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "session",
+              "sessionShortId": 70002
+            },
+            "validFrom": "2027-07-09T17:00:00Z",
+            "validUntil": "2027-07-09T21:00:00Z"
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 3,
+            "sessionShortId": 70002
+          },
+          "expected": {
+            "outcome": "ok",
+            "seed": "Buedy2mrTvHiYxL7",
+            "typeShortId": 3
+          }
+        },
+        {
+          "name": "days validity still comes from the secret",
+          "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+          "now": "2027-07-10T12:00:00Z",
+          "list": {
+            "admits": {
+              "kind": "edition"
+            }
+          },
+          "ticket": {
+            "state": "valid",
+            "typeShortId": 2
+          },
+          "expected": {
+            "outcome": "not_yet_valid",
+            "seed": "Fu7WLHns0OaPvPzv",
+            "typeShortId": 2
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "name": "days ticket for an edition without startsOn",
+      "input": {
+        "secret": "W50*B0W8U0S59.TS6T5+NT9UHB0V50000UX0Q1I6%B3CHH0FH6DJPHFBEUB3Y2GCV7.6SPIU/OK SDJG2/BH BW*1OK8ARX4KYUJ0H1+P.XDYEIEYN*DH1/T7074%T5$TC0",
+        "now": "2027-07-09T18:00:00Z",
+        "edition": {
+          "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+          "timeZone": "Europe/Paris",
+          "dayStartsAt": "06:00"
+        },
+        "keys": [
+          {
+            "kid": 1,
+            "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+          }
+        ],
+        "list": {
+          "admits": {
+            "kind": "edition"
+          }
+        },
+        "types": [
+          {
+            "shortId": 1,
+            "kind": "admission"
+          },
+          {
+            "shortId": 2,
+            "kind": "admission"
+          },
+          {
+            "shortId": 3,
+            "kind": "admission"
+          },
+          {
+            "shortId": 4,
+            "kind": "addon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown time zone",
+      "input": {
+        "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+        "now": "2027-07-09T18:00:00Z",
+        "edition": {
+          "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+          "timeZone": "Europe/Nowhere",
+          "dayStartsAt": "06:00",
+          "startsOn": "2027-07-08"
+        },
+        "keys": [
+          {
+            "kid": 1,
+            "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+          }
+        ],
+        "list": {
+          "admits": {
+            "kind": "edition"
+          }
+        },
+        "types": [
+          {
+            "shortId": 1,
+            "kind": "admission"
+          },
+          {
+            "shortId": 2,
+            "kind": "admission"
+          },
+          {
+            "shortId": 3,
+            "kind": "admission"
+          },
+          {
+            "shortId": 4,
+            "kind": "addon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "edition id not a uuid",
+      "input": {
+        "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+        "now": "2027-07-09T18:00:00Z",
+        "edition": {
+          "id": "edition-1",
+          "timeZone": "Europe/Paris",
+          "dayStartsAt": "06:00",
+          "startsOn": "2027-07-08"
+        },
+        "keys": [
+          {
+            "kid": 1,
+            "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+          }
+        ],
+        "list": {
+          "admits": {
+            "kind": "edition"
+          }
+        },
+        "types": [
+          {
+            "shortId": 1,
+            "kind": "admission"
+          },
+          {
+            "shortId": 2,
+            "kind": "admission"
+          },
+          {
+            "shortId": 3,
+            "kind": "admission"
+          },
+          {
+            "shortId": 4,
+            "kind": "addon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "revoked seed not 12 bytes",
+      "input": {
+        "secret": "W50310NF6OFNPPHOV350KHEH480F.5UEOFR6RFOPWVJQTX.0.9TD9M3WQ:NKC-D*E0H DW0SITI3 9QI4SDG3HTFS4QU4AZMZTANH1%K20Z45/RX2JHL0:RD9SEA4LT-M44PF0",
+        "now": "2027-07-09T18:00:00Z",
+        "edition": {
+          "id": "01977c2e-5b1a-7d3e-9a4f-3c2b1a0e9d8c",
+          "timeZone": "Europe/Paris",
+          "dayStartsAt": "06:00",
+          "startsOn": "2027-07-08"
+        },
+        "keys": [
+          {
+            "kid": 1,
+            "publicKey": "YbUN2B5AsBoym3BqIYVyGRDWY6O5MIPL8lTiOowLxdU"
+          }
+        ],
+        "list": {
+          "admits": {
+            "kind": "edition"
+          }
+        },
+        "types": [
+          {
+            "shortId": 1,
+            "kind": "admission"
+          },
+          {
+            "shortId": 2,
+            "kind": "admission"
+          },
+          {
+            "shortId": 3,
+            "kind": "admission"
+          },
+          {
+            "shortId": 4,
+            "kind": "addon"
+          }
+        ],
+        "revoked": ["AAAA"]
+      }
+    }
+  ]
+}

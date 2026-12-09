@@ -1,0 +1,18 @@
+<div data-block-id="fx-promo-default" class="oa-promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="block">
+<span class="oa-promo-frame" style="aspect-ratio:240/80">
+<span class="oa-art" style="--art-x:-2px;--art-y:36px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-2t9cwy" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.643">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.849">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-2t9cwy)">
+</rect>
+</svg>
+</span>
+</span>
+</div>

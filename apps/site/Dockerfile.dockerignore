@@ -1,0 +1,31 @@
+# Build context is the repository root; send only what the site image needs.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps/*/package.json
+!packages/*/package.json
+!crates/bindings-node/package.json
+!crates/bindings-wasm/package.json
+!deploy/cli/package.json
+!apps/site/src
+!packages/schema/src
+!packages/i18n/src
+# The map's style builder, sprite and glyphs: the renderer draws styles with it, its
+# build copies the sprite and glyphs, and the site answers missing glyph ranges.
+!packages/map-style/src
+!packages/map-style/assets
+!packages/renderer-web/src
+!packages/renderer-web/assets
+# The client runtime and the script that builds it into dist/client/.
+!packages/renderer-web/client
+!packages/renderer-web/scripts
+!packages/renderer-web/tsconfig.json
+!packages/renderer-web/tsconfig.build.json
+# Rust sources for the napi build stage.
+!Cargo.toml
+!Cargo.lock
+!crates/*/Cargo.toml
+!crates/*/build.rs
+!crates/*/src

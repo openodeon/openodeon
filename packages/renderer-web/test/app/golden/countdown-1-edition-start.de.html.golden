@@ -1,0 +1,26 @@
+<div data-block-id="fx-countdown-edition" class="oa-countdown" data-odeon-countdown="2027-07-08T22:00:00Z">
+<span class="oa-countdown-running" data-odeon-countdown-clock="true" hidden="">
+</span>
+<div class="oa-countdown-tiles">
+<p class="oa-countdown-tiles-heading">It starts in</p>
+<div class="oa-countdown-units" role="timer">
+<span class="oa-countdown-unit" data-odeon-countdown-unit="days">
+<b class="oa-countdown-value" data-odeon-countdown-value="true">06</b>
+<small class="oa-countdown-label" data-odeon-countdown-label="true" data-other="Tage" data-one="Tag">Tage</small>
+</span>
+<span class="oa-countdown-unit" data-odeon-countdown-unit="hours">
+<b class="oa-countdown-value" data-odeon-countdown-value="true">12</b>
+<small class="oa-countdown-label" data-odeon-countdown-label="true" data-other="Stunden" data-one="Stunde">Stunden</small>
+</span>
+<span class="oa-countdown-unit" data-odeon-countdown-unit="minutes">
+<b class="oa-countdown-value" data-odeon-countdown-value="true">00</b>
+<small class="oa-countdown-label" data-odeon-countdown-label="true" data-other="Minuten" data-one="Minute">Minuten</small>
+</span>
+<span class="oa-countdown-unit oa-countdown-still">
+<b class="oa-countdown-value">00</b>
+<small class="oa-countdown-label">Sekunden</small>
+</span>
+</div>
+<p class="oa-countdown-tiles-text">Doors open at noon.</p>
+</div>
+</div>

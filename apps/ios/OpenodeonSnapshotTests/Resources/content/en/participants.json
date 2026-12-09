@@ -1,0 +1,55 @@
+{
+  "proto": 1,
+  "collection": "participants",
+  "cursor": "8130000000000000000109",
+  "upserts": [
+    {
+      "id": "9a470000-0000-4000-8000-000000000001",
+      "kind": "group",
+      "name": "Les Étoiles",
+      "bio": "Electric chanson quartet from Lyon.",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "status": "published",
+      "schemaVersion": 1,
+      "position": 1,
+      "rank": 1,
+      "updatedAt": "2026-11-14T11:24:51.939518Z"
+    },
+    {
+      "id": "9a470000-0000-4000-8000-000000000003",
+      "kind": "person",
+      "name": "Aurore",
+      "slug": "aurore",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "status": "published",
+      "schemaVersion": 1,
+      "position": 2,
+      "rank": 2,
+      "updatedAt": "2026-11-14T11:25:00.381706Z"
+    },
+    {
+      "id": "9a470000-0000-4000-8000-000000000004",
+      "kind": "person",
+      "name": "Léa Martin",
+      "slug": "lea-martin",
+      "bio": "Production manager.",
+      "sortName": "Martin, Léa",
+      "status": "published",
+      "schemaVersion": 1,
+      "position": 3,
+      "updatedAt": "2026-11-14T11:25:00.38762Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "9a470000-0000-4000-8000-000000000005",
+      "deletedAt": "2026-11-14T11:25:00.391621Z"
+    }
+  ]
+}

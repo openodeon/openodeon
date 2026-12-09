@@ -1,0 +1,2275 @@
+<!doctype html>
+<html lang="en" data-motion="subtle" data-page="page" data-odeon-locale="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Demo Festival</title>
+<meta name="description" content="Getting there, opening hours, what to bring."/>
+<link rel="canonical" href="https://festival.example/"/>
+<link rel="alternate" hreflang="en" href="https://festival.example/"/>
+<link rel="alternate" hreflang="fr" href="https://festival.example/fr/"/>
+<link rel="alternate" hreflang="x-default" href="https://festival.example/"/>
+<meta property="og:site_name" content="Demo Festival"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://festival.example/"/>
+<meta property="og:title" content="Demo Festival"/>
+<meta property="og:description" content="Getting there, opening hours, what to bring."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Demo Festival"/>
+<meta name="twitter:description" content="Getting there, opening hours, what to bring."/>
+<meta name="theme-color" content="#0a0a0a"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/unbounded.woff2" crossorigin="anonymous"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/space-grotesk.woff2" crossorigin="anonymous"/>
+<style>
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Demo Festival","url":"https://festival.example/","inLanguage":"en","description":"Three days of music by the lake."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Demo Festival","description":"Three days of music by the lake.","inLanguage":"en","startDate":"2027-07-09","endDate":"2027-07-11","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Festival grounds","geo":{"@type":"GeoCoordinates","latitude":45.7578,"longitude":4.832}},"url":"https://festival.example/","performer":[{"@type":"PerformingGroup","name":"Les Étoiles"},{"@type":"Person","name":"Aurore"},{"@type":"Person","name":"Léa Martin"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script type="application/json" id="odeon-alternates">{"locale":"en","alternates":[{"locale":"fr","href":"/fr/","text":"Cette page existe en Français.","action":"Voir en Français","dismiss":"Fermer"}]}</script>
+<div class="language-banner" data-odeon-language-banner="true" hidden="">
+<p data-odeon-language-text="true">
+</p>
+<a data-odeon-language-link="true" href="">
+</a>
+<button type="button" data-odeon-language-dismiss="true">
+</button>
+</div>
+<header class="bar bar-wide" data-odeon-region="header">
+<div class="bar-inner">
+<a class="brand" href="/">
+<span>Demo Festival</span>
+</a>
+<a class="cta bar-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<button type="button" class="menu-toggle" data-odeon-menu="true" aria-expanded="false" aria-controls="site-nav">
+<span class="menu-icon" aria-hidden="true">
+</span>
+<span class="menu-label">Menu</span>
+</button>
+<nav class="menu" id="site-nav" aria-label="Main menu" data-odeon-nav="true">
+<ul>
+<li>
+<a href="/" aria-current="page">Practical information</a>
+</li>
+<li class="has-children">
+<button type="button" aria-expanded="false" aria-controls="nav-sub-1" data-odeon-submenu="true">More</button>
+<ul id="nav-sub-1">
+<li>
+<a href="/legal">Legal notice</a>
+</li>
+</ul>
+</li>
+</ul>
+<a class="cta menu-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<details class="languages" data-odeon-languages="true">
+<summary aria-label="Language: English">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18">
+</path>
+</svg>EN</summary>
+<ul>
+<li>
+<a href="/" hreflang="en" lang="en" data-odeon-locale="en" aria-current="true">English</a>
+</li>
+<li>
+<a href="/fr/" hreflang="fr" lang="fr" data-odeon-locale="fr">Français</a>
+</li>
+</ul>
+</details>
+</nav>
+</div>
+</header>
+<main id="main">
+<section data-block-id="fx-activities-default" class="band activities activities-grid">
+<div class="wrap">
+<ul class="activities-items" aria-label="Activities">
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 4:00 PM · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 11:30 PM · Main stage</p>
+<p class="activities-times">2 times</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 min</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-activities-filters" class="band activities activities-grid" data-odeon-filtered="">
+<div class="wrap">
+<h2 class="block-heading">Programme</h2>
+<div class="filters" data-odeon-filters="">
+<div class="filter-search" role="search" data-odeon-filter-search="" hidden="">
+<label class="visually-hidden" for="activities-search-fx-activities-filters">Search</label>
+<input type="search" id="activities-search-fx-activities-filters" placeholder="Search" autocomplete="off" spellcheck="false"/>
+</div>
+<div class="filter-bar">
+<details class="filter" data-odeon-filter="type" data-odeon-filter-name="Type">
+<summary class="filter-control" aria-label="Type" data-other="Type, # selected" data-one="Type, # selected">
+<span data-odeon-filter-label="">Type</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Type">
+<div class="filter-head">
+<p class="filter-title">Type</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?type=ac770000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="ac770000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Talk</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?type=ac770000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="ac770000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Show</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 4 results</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="tag.genre" data-odeon-filter-name="Genre">
+<summary class="filter-control" aria-label="Genre" data-other="Genre, # selected" data-one="Genre, # selected">
+<span data-odeon-filter-label="">Genre</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Genre">
+<div class="filter-head">
+<p class="filter-title">Genre</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?tag.genre=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Electronic</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?tag.genre=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">French pop</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 4 results</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="day" data-odeon-filter-name="Day">
+<summary class="filter-control" aria-label="Day" data-other="Day, # selected" data-one="Day, # selected">
+<span data-odeon-filter-label="">Day</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Day">
+<div class="filter-head">
+<p class="filter-title">Day</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?day=2027-07-09" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-09">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Friday, July 9</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?day=2027-07-10" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-10">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Saturday, July 10</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?day=2027-07-11" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-11">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Sunday, July 11</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 4 results</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="place" data-odeon-filter-name="Place">
+<summary class="filter-control" aria-label="Place" data-other="Place, # selected" data-one="Place, # selected">
+<span data-odeon-filter-label="">Place</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Place">
+<div class="filter-head">
+<p class="filter-title">Place</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?place=91ace000-0000-4000-8000-000000000003" role="checkbox" aria-checked="false" data-odeon-filter-value="91ace000-0000-4000-8000-000000000003">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Main stage</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?place=91ace000-0000-4000-8000-000000000005" role="checkbox" aria-checked="false" data-odeon-filter-value="91ace000-0000-4000-8000-000000000005">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Talks tent</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 4 results</button>
+</div>
+</div>
+</details>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="# results" data-one="# result">4 results</span>
+<a href="/" data-odeon-filter-clear-all="">Clear all</a>
+</p>
+</div>
+</div>
+<ul class="activities-items">
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000001" data-odeon-days="2027-07-09" data-odeon-places="91ace000-0000-4000-8000-000000000005" data-odeon-name="Making of the festival">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000002" data-odeon-tags="7a900000-0000-4000-8000-000000000001 7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-10 2027-07-11" data-odeon-places="91ace000-0000-4000-8000-000000000003" data-odeon-name="Midnight Choir">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 11:30 PM · Main stage</p>
+<p class="activities-times">2 times</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000001" data-odeon-days="2027-07-10" data-odeon-places="91ace000-0000-4000-8000-000000000005" data-odeon-name="Sound engineering 101">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 4:00 PM · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="" data-odeon-item="" data-odeon-types="ac770000-0000-4000-8000-000000000002" data-odeon-name="Summer opera">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 min</p>
+</div>
+</li>
+</ul>
+<div class="filter-empty" role="status" data-odeon-filter-empty="" hidden="">
+<p>Nothing matches these filters.</p>
+<a class="cta cta-secondary" href="/" data-odeon-filter-clear-all="">Clear all</a>
+</div>
+</div>
+</section>
+<section data-block-id="fx-activities-list" class="band activities activities-list">
+<div class="wrap">
+<ul class="activities-items" aria-label="Activities">
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="6rem"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="6rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 11:30 PM · Main stage</p>
+<p class="activities-times">2 times</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 4:00 PM · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="6rem"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="6rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 min</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-activities-preview" class="band activities activities-grid activities-preview">
+<div class="wrap">
+<div class="activities-head">
+<h2 class="block-heading">Shows</h2>
+<a class="activities-all" href="/">See all<span aria-hidden="true"> →</span>
+</a>
+</div>
+<ul class="activities-items">
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">M</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Making of the festival</p>
+<p class="activities-who">Léa Martin</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<span class="activities-ph" aria-hidden="true">S</span>
+<div class="activities-body">
+<p class="activities-type">Talk</p>
+<p class="activities-title">Sound engineering 101</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 4:00 PM · Talks tent</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Midnight Choir</p>
+<p class="activities-who">60 min</p>
+<p class="activities-next">Next: Saturday, July 10, 11:30 PM · Main stage</p>
+<p class="activities-times">2 times</p>
+</div>
+</li>
+<li class="activities-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.avif 720w" sizes="(min-width: 720px) 20vw, 100vw"/>
+<img class="activities-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h240-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h360-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h480-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h720-cover.webp 720w" sizes="(min-width: 720px) 20vw, 100vw" width="360" height="360" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="activities-body">
+<p class="activities-type">Show</p>
+<p class="activities-title">Summer opera</p>
+<p class="activities-who">Aurore · 150 min</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<div data-block-id="fx-button-primary" class="band block-button">
+<div class="wrap">
+<a class="cta" href="https://tickets.example/demo-2027" rel="noopener">Buy a pass</a>
+</div>
+</div>
+<div data-block-id="fx-button-secondary" class="band block-button">
+<div class="wrap">
+<a class="cta cta-secondary" href="/">Practical information</a>
+</div>
+</div>
+<div data-block-id="fx-button-email" class="band block-button">
+<div class="wrap">
+<a class="cta" href="mailto:hello@festival.example">Write to us</a>
+</div>
+</div>
+<section data-block-id="fx-cards-grid" class="band cards cards-grid">
+<div class="wrap">
+<h2 class="block-heading">On site</h2>
+<ul class="cards-items">
+<li class="cards-card cards-photo" data-card="true">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width:720px) 50vw, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width:720px) 50vw, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="cards-body">
+<h3 class="cards-heading">Camping</h3>
+<div class="md">
+<p>Open from <em>Thursday</em>.</p>
+</div>
+<a class="cta" href="/" data-card-link="true">Read more</a>
+</div>
+</li>
+<li class="cards-card">
+<div class="cards-body">
+<h3 class="cards-heading">Food trucks</h3>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-cards-list" class="band cards cards-list">
+<div class="wrap">
+<ul class="cards-items">
+<li class="cards-card" data-card="true">
+<div class="cards-body">
+<h3 class="cards-heading">Volunteer</h3>
+<a class="cta" href="mailto:volunteers@festival.example" data-card-link="true">volunteers@festival.example</a>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-collection-default" class="band collection collection-grid collection-bare">
+<div class="wrap">
+<ul class="collection-items">
+<li class="collection-item">
+<div class="collection-body">
+<h3 class="collection-title">La Crêpe Mobile</h3>
+<div class="collection-text">
+<p>Sweet and savoury crêpes.</p>
+</div>
+<dl class="collection-fields">
+<div>
+<dt>Cuisines</dt>
+<dd>crepes</dd>
+</div>
+<div>
+<dt>Price from</dt>
+<dd>4.5</dd>
+</div>
+<div>
+<dt>Vegetarian</dt>
+<dd>Yes</dd>
+</div>
+</dl>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-collection-vegetarian" class="band collection collection-list collection-bare">
+<div class="wrap">
+<h2 class="block-heading">Vegetarian food</h2>
+<ul class="collection-items">
+<li class="collection-item">
+<div class="collection-body">
+<h3 class="collection-title">La Crêpe Mobile</h3>
+<div class="collection-text">
+<p>Sweet and savoury crêpes.</p>
+</div>
+<dl class="collection-fields">
+<div>
+<dt>Cuisines</dt>
+<dd>crepes</dd>
+</div>
+<div>
+<dt>Price from</dt>
+<dd>4.5</dd>
+</div>
+<div>
+<dt>Vegetarian</dt>
+<dd>Yes</dd>
+</div>
+</dl>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-embed-shop" class="band embed">
+<div class="wrap">
+<iframe class="embed-frame" src="https://shop.example/embed/demo-2027" title="Ticket shop" style="block-size:640px" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</section>
+<section data-block-id="fx-embed-bare" class="band embed">
+<div class="wrap">
+<iframe class="embed-frame" src="https://maps.example/embed?site=demo" title="Embedded content" style="block-size:480px" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</section>
+<section data-block-id="fx-faq-default" class="band faq faq-accordion">
+<div class="wrap">
+<div class="faq-group">
+<div class="faq-items">
+<details class="faq-item">
+<summary class="faq-question">Can I bring water?</summary>
+<div class="faq-answer">
+<div class="md">
+<p>Yes, in a plastic bottle of up to <strong>1 litre</strong>.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section data-block-id="fx-faq-grouped" class="band faq faq-list">
+<div class="wrap">
+<h2 class="block-heading">Questions</h2>
+<div class="faq-group">
+<h3 class="faq-category">Getting there</h3>
+<dl class="faq-items">
+<div class="faq-item">
+<dt class="faq-question">Can I bring water?</dt>
+<dd class="faq-answer">
+<div class="md">
+<p>Yes, in a plastic bottle of up to <strong>1 litre</strong>.</p>
+</div>
+</dd>
+</div>
+</dl>
+</div>
+</div>
+</section>
+<section data-block-id="fx-form-card" class="band form form-card form-dark" id="form-contact">
+<div class="wrap">
+<div class="form-box">
+<h2 class="block-heading">Contact us</h2>
+<p class="lede">We answer within two days.</p>
+<form class="form-fields" method="post" action="/_/forms/f0a00000-0000-4000-8000-000000000001" data-odeon-form="f0a00000-0000-4000-8000-000000000001" data-odeon-form-challenge="/_/forms/f0a00000-0000-4000-8000-000000000001/challenge" data-odeon-form-messages="{&quot;required&quot;:&quot;This field is required.&quot;,&quot;email&quot;:&quot;Enter a valid email address.&quot;,&quot;option&quot;:&quot;Choose one of the options.&quot;,&quot;too_long&quot;:&quot;This text is too long.&quot;,&quot;consent&quot;:&quot;Your agreement is needed to send this form.&quot;,&quot;phone&quot;:&quot;Enter a valid phone number.&quot;,&quot;number&quot;:&quot;Enter a number.&quot;,&quot;range&quot;:&quot;This number is outside the allowed range.&quot;,&quot;date&quot;:&quot;Enter a valid date.&quot;}">
+<noscript>
+<p class="form-noscript">Sending this form needs JavaScript.</p>
+</noscript>
+<p class="form-required-note">Fields marked * are required.</p>
+<div class="form-progress" data-odeon-form-progress="" hidden="">
+<p class="form-progress-text" id="form-contact-progress" tabindex="-1" data-odeon-form-progress-text="Step {step} of {total}">
+</p>
+<div class="form-progress-bar" data-odeon-form-progress-bar="" aria-hidden="true">
+</div>
+</div>
+<div class="form-step" data-odeon-form-step="">
+<div class="form-field" data-odeon-field="name" data-odeon-field-type="text" data-odeon-required="">
+<label for="form-contact-name">Your name<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="text" maxlength="5000" placeholder="Ada Lovelace" autocomplete="name" id="form-contact-name" name="name" required=""/>
+</div>
+<div class="form-field" data-odeon-field="email" data-odeon-field-type="email" data-odeon-required="">
+<label for="form-contact-email">Email<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="email" maxlength="254" autocomplete="email" id="form-contact-email" name="email" required=""/>
+</div>
+<div class="form-field" data-odeon-field="phone" data-odeon-field-type="phone">
+<label for="form-contact-phone">Phone</label>
+<p class="form-help" id="form-contact-phone-help">Only if you prefer a call.</p>
+<input type="tel" inputmode="tel" maxlength="30" autocomplete="tel" id="form-contact-phone" name="phone" aria-describedby="form-contact-phone-help"/>
+</div>
+</div>
+<div class="form-step" id="form-contact-question" role="group" aria-labelledby="form-contact-question-title" data-odeon-form-step="" data-odeon-field="question" data-odeon-field-type="step">
+<h3 class="form-step-title" id="form-contact-question-title" tabindex="-1" aria-describedby="form-contact-progress">Your question</h3>
+<fieldset class="form-field form-group" id="form-contact-topic" role="radiogroup" data-odeon-field="topic" data-odeon-field-type="select">
+<legend>Topic</legend>
+<div class="form-choices">
+<div class="form-choice">
+<input type="radio" id="form-contact-topic-0" name="topic" value="tickets"/>
+<label for="form-contact-topic-0">Tickets</label>
+</div>
+<div class="form-choice">
+<input type="radio" id="form-contact-topic-1" name="topic" value="press"/>
+<label for="form-contact-topic-1">Press</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="tickets" data-odeon-field-type="number" data-odeon-min="1" data-odeon-max="10" data-odeon-range-text="Enter a number between 1 and 10." data-odeon-show-if="topic" data-odeon-show-in="[&quot;tickets&quot;]">
+<label for="form-contact-tickets">How many tickets?</label>
+<input type="text" inputmode="decimal" maxlength="30" id="form-contact-tickets" name="tickets"/>
+</div>
+<fieldset class="form-field form-group" id="form-contact-days" data-odeon-field="days" data-odeon-field-type="multiselect">
+<legend>Days you are coming</legend>
+<div class="form-pills">
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-0" name="days" value="friday"/>
+<label for="form-contact-days-0">Friday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-1" name="days" value="saturday"/>
+<label for="form-contact-days-1">Saturday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-2" name="days" value="sunday"/>
+<label for="form-contact-days-2">Sunday</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="arrival" data-odeon-field-type="date">
+<label for="form-contact-arrival">Arrival date</label>
+<input type="date" id="form-contact-arrival" name="arrival"/>
+</div>
+<div class="form-info" id="form-contact-answer_time" data-odeon-field="answer_time" data-odeon-field-type="info">
+<h4 class="form-info-title">When we answer</h4>
+<p class="form-info-text">We answer within two working days.</p>
+</div>
+<div class="form-field" data-odeon-field="message" data-odeon-field-type="textarea" data-odeon-required="">
+<label for="form-contact-message">Message<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<textarea rows="5" maxlength="5000" id="form-contact-message" name="message" required="">
+</textarea>
+</div>
+<div class="form-field form-check" data-odeon-field="newsletter" data-odeon-field-type="checkbox">
+<input type="checkbox" value="yes" id="form-contact-newsletter" name="newsletter"/>
+<label for="form-contact-newsletter">Send me news</label>
+</div>
+</div>
+<div class="form-field form-check form-consent" data-odeon-field="_consent" data-odeon-field-type="consent">
+<input type="checkbox" id="form-contact-consent" name="_consent" value="yes" required=""/>
+<label for="form-contact-consent">
+<span>I accept the <a href="https://festival.example/privacy" rel="noopener">privacy notice</a>.</span>
+<span class="form-required" aria-hidden="true"> *</span>
+<span class="visually-hidden"> (required)</span>
+</label>
+</div>
+<div class="form-hp" aria-hidden="true">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off"/>
+</div>
+<input type="hidden" name="_next" value="/"/>
+<input type="hidden" name="_pow" value=""/>
+<input type="hidden" name="_locale" value="en"/>
+<input type="hidden" name="_source" value="web"/>
+<div class="form-actions">
+<button class="cta cta-secondary" type="button" data-odeon-form-back="" hidden="">Back</button>
+<button class="cta" type="button" data-odeon-form-continue="" hidden="">Continue</button>
+<button class="cta" type="submit" data-odeon-busy-text="Sending…">Send</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<section data-block-id="fx-form-inline" class="band form form-inline form-dark" id="form-contact-fx-form-inline">
+<div class="wrap">
+<div class="form-box">
+<form class="form-fields" method="post" action="/_/forms/f0a00000-0000-4000-8000-000000000001" data-odeon-form="f0a00000-0000-4000-8000-000000000001" data-odeon-form-challenge="/_/forms/f0a00000-0000-4000-8000-000000000001/challenge" data-odeon-form-messages="{&quot;required&quot;:&quot;This field is required.&quot;,&quot;email&quot;:&quot;Enter a valid email address.&quot;,&quot;option&quot;:&quot;Choose one of the options.&quot;,&quot;too_long&quot;:&quot;This text is too long.&quot;,&quot;consent&quot;:&quot;Your agreement is needed to send this form.&quot;,&quot;phone&quot;:&quot;Enter a valid phone number.&quot;,&quot;number&quot;:&quot;Enter a number.&quot;,&quot;range&quot;:&quot;This number is outside the allowed range.&quot;,&quot;date&quot;:&quot;Enter a valid date.&quot;}">
+<noscript>
+<p class="form-noscript">Sending this form needs JavaScript.</p>
+</noscript>
+<p class="form-required-note">Fields marked * are required.</p>
+<div class="form-progress" data-odeon-form-progress="" hidden="">
+<p class="form-progress-text" id="form-contact-fx-form-inline-progress" tabindex="-1" data-odeon-form-progress-text="Step {step} of {total}">
+</p>
+<div class="form-progress-bar" data-odeon-form-progress-bar="" aria-hidden="true">
+</div>
+</div>
+<div class="form-step" data-odeon-form-step="">
+<div class="form-field" data-odeon-field="name" data-odeon-field-type="text" data-odeon-required="">
+<label for="form-contact-fx-form-inline-name">Your name<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="text" maxlength="5000" placeholder="Ada Lovelace" autocomplete="name" id="form-contact-fx-form-inline-name" name="name" required=""/>
+</div>
+<div class="form-field" data-odeon-field="email" data-odeon-field-type="email" data-odeon-required="">
+<label for="form-contact-fx-form-inline-email">Email<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="email" maxlength="254" autocomplete="email" id="form-contact-fx-form-inline-email" name="email" required=""/>
+</div>
+<div class="form-field" data-odeon-field="phone" data-odeon-field-type="phone">
+<label for="form-contact-fx-form-inline-phone">Phone</label>
+<p class="form-help" id="form-contact-fx-form-inline-phone-help">Only if you prefer a call.</p>
+<input type="tel" inputmode="tel" maxlength="30" autocomplete="tel" id="form-contact-fx-form-inline-phone" name="phone" aria-describedby="form-contact-fx-form-inline-phone-help"/>
+</div>
+</div>
+<div class="form-step" id="form-contact-fx-form-inline-question" role="group" aria-labelledby="form-contact-fx-form-inline-question-title" data-odeon-form-step="" data-odeon-field="question" data-odeon-field-type="step">
+<h3 class="form-step-title" id="form-contact-fx-form-inline-question-title" tabindex="-1" aria-describedby="form-contact-fx-form-inline-progress">Your question</h3>
+<fieldset class="form-field form-group" id="form-contact-fx-form-inline-topic" role="radiogroup" data-odeon-field="topic" data-odeon-field-type="select">
+<legend>Topic</legend>
+<div class="form-choices">
+<div class="form-choice">
+<input type="radio" id="form-contact-fx-form-inline-topic-0" name="topic" value="tickets"/>
+<label for="form-contact-fx-form-inline-topic-0">Tickets</label>
+</div>
+<div class="form-choice">
+<input type="radio" id="form-contact-fx-form-inline-topic-1" name="topic" value="press"/>
+<label for="form-contact-fx-form-inline-topic-1">Press</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="tickets" data-odeon-field-type="number" data-odeon-min="1" data-odeon-max="10" data-odeon-range-text="Enter a number between 1 and 10." data-odeon-show-if="topic" data-odeon-show-in="[&quot;tickets&quot;]">
+<label for="form-contact-fx-form-inline-tickets">How many tickets?</label>
+<input type="text" inputmode="decimal" maxlength="30" id="form-contact-fx-form-inline-tickets" name="tickets"/>
+</div>
+<fieldset class="form-field form-group" id="form-contact-fx-form-inline-days" data-odeon-field="days" data-odeon-field-type="multiselect">
+<legend>Days you are coming</legend>
+<div class="form-pills">
+<div class="form-pill">
+<input type="checkbox" id="form-contact-fx-form-inline-days-0" name="days" value="friday"/>
+<label for="form-contact-fx-form-inline-days-0">Friday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-fx-form-inline-days-1" name="days" value="saturday"/>
+<label for="form-contact-fx-form-inline-days-1">Saturday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-fx-form-inline-days-2" name="days" value="sunday"/>
+<label for="form-contact-fx-form-inline-days-2">Sunday</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="arrival" data-odeon-field-type="date">
+<label for="form-contact-fx-form-inline-arrival">Arrival date</label>
+<input type="date" id="form-contact-fx-form-inline-arrival" name="arrival"/>
+</div>
+<div class="form-info" id="form-contact-fx-form-inline-answer_time" data-odeon-field="answer_time" data-odeon-field-type="info">
+<h4 class="form-info-title">When we answer</h4>
+<p class="form-info-text">We answer within two working days.</p>
+</div>
+<div class="form-field" data-odeon-field="message" data-odeon-field-type="textarea" data-odeon-required="">
+<label for="form-contact-fx-form-inline-message">Message<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<textarea rows="5" maxlength="5000" id="form-contact-fx-form-inline-message" name="message" required="">
+</textarea>
+</div>
+<div class="form-field form-check" data-odeon-field="newsletter" data-odeon-field-type="checkbox">
+<input type="checkbox" value="yes" id="form-contact-fx-form-inline-newsletter" name="newsletter"/>
+<label for="form-contact-fx-form-inline-newsletter">Send me news</label>
+</div>
+</div>
+<div class="form-field form-check form-consent" data-odeon-field="_consent" data-odeon-field-type="consent">
+<input type="checkbox" id="form-contact-fx-form-inline-consent" name="_consent" value="yes" required=""/>
+<label for="form-contact-fx-form-inline-consent">
+<span>I accept the <a href="https://festival.example/privacy" rel="noopener">privacy notice</a>.</span>
+<span class="form-required" aria-hidden="true"> *</span>
+<span class="visually-hidden"> (required)</span>
+</label>
+</div>
+<div class="form-hp" aria-hidden="true">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off"/>
+</div>
+<input type="hidden" name="_next" value="/"/>
+<input type="hidden" name="_pow" value=""/>
+<input type="hidden" name="_locale" value="en"/>
+<input type="hidden" name="_source" value="web"/>
+<div class="form-actions">
+<button class="cta cta-secondary" type="button" data-odeon-form-back="" hidden="">Back</button>
+<button class="cta" type="button" data-odeon-form-continue="" hidden="">Continue</button>
+<button class="cta" type="submit" data-odeon-busy-text="Sending…">Send</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<section data-block-id="fx-hero-image" class="hero hero-image hero-shade-medium">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="100vw"/>
+<img class="hero-photo" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="100vw" width="960" height="640" alt="The band on stage under blue lights" fetchpriority="high" decoding="async"/>
+</picture>
+<div class="wrap hero-body">
+<p class="hero-eyebrow">9 to 11 July 2027</p>
+<h1 class="display hero-name">Demo Festival</h1>
+<p class="lede">Three days of music by the lake.</p>
+<a class="cta hero-cta" href="https://tickets.example/demo-2027" rel="noopener">Get tickets</a>
+</div>
+</section>
+<section data-block-id="fx-hero-logo" class="hero hero-image hero-shade-medium">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="100vw"/>
+<img class="hero-photo" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+<div class="wrap hero-body">
+<p class="hero-eyebrow">9 to 11 July 2027</p>
+<h2 class="display hero-name hero-logo-heading">
+<img class="hero-logo hero-logo-sized" style="--logo-ratio:3" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Demo Festival" loading="lazy" decoding="async"/>
+</h2>
+</div>
+</section>
+<section data-block-id="fx-image-single" class="band image image-single">
+<div class="wrap">
+<div class="image-list">
+<figure class="image-item">
+<a class="image-open" href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" title="View full screen" data-odeon-picture="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width:1216px) 1216px, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width:1216px) 1216px, 100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+</a>
+<figcaption>The main stage</figcaption>
+</figure>
+</div>
+</div>
+<dialog class="image-viewer" aria-label="Images" data-odeon-viewer="">
+<div class="image-viewer-bar">
+<p class="image-viewer-position" aria-live="polite" data-odeon-viewer-position="{index} of {count}" hidden="">
+</p>
+<form method="dialog">
+<button type="submit" class="image-viewer-button image-viewer-close" aria-label="Close">
+<span aria-hidden="true">×</span>
+</button>
+</form>
+</div>
+<div class="image-viewer-track" data-odeon-viewer-track="">
+</div>
+<button type="button" class="image-viewer-button image-viewer-previous" aria-label="Previous image" data-odeon-viewer-previous="" hidden="">‹</button>
+<button type="button" class="image-viewer-button image-viewer-next" aria-label="Next image" data-odeon-viewer-next="" hidden="">›</button>
+</dialog>
+</section>
+<section data-block-id="fx-image-grid" class="band image image-grid">
+<div class="wrap">
+<h2 class="block-heading">Last year</h2>
+<div class="image-list">
+<figure class="image-item">
+<a class="image-open" href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" title="View full screen" data-odeon-picture="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320-h240-cover.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640-h480-cover.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h720-cover.avif 960w" sizes="(min-width:1200px) 25vw, (min-width:720px) 33vw, (min-width:480px) 50vw, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320-h240-cover.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h360-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640-h480-cover.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h720-cover.webp 960w" sizes="(min-width:1200px) 25vw, (min-width:720px) 33vw, (min-width:480px) 50vw, 100vw" width="480" height="360" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+</a>
+</figure>
+</div>
+</div>
+<dialog class="image-viewer" aria-label="Last year" data-odeon-viewer="">
+<div class="image-viewer-bar">
+<p class="image-viewer-position" aria-live="polite" data-odeon-viewer-position="{index} of {count}" hidden="">
+</p>
+<form method="dialog">
+<button type="submit" class="image-viewer-button image-viewer-close" aria-label="Close">
+<span aria-hidden="true">×</span>
+</button>
+</form>
+</div>
+<div class="image-viewer-track" data-odeon-viewer-track="">
+</div>
+<button type="button" class="image-viewer-button image-viewer-previous" aria-label="Previous image" data-odeon-viewer-previous="" hidden="">‹</button>
+<button type="button" class="image-viewer-button image-viewer-next" aria-label="Next image" data-odeon-viewer-next="" hidden="">›</button>
+</dialog>
+</section>
+<section data-block-id="fx-lineup-default" class="band lineup lineup-grid">
+<div class="wrap">
+<div class="lineup-set">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<ul class="lineup-cards">
+<li class="lineup-card lineup-headliner" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h320-cover.avif 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h480-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h640-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h960-cover.avif 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h1280-cover.avif 960w" sizes="(min-width: 720px) 30vw, 100vw"/>
+<img class="lineup-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h640-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w240-h320-cover.webp 240w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h480-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h640-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h960-cover.webp 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h1280-cover.webp 960w" sizes="(min-width: 720px) 30vw, 100vw" width="480" height="640" alt="" loading="lazy" decoding="async"/>
+</picture>
+<span class="lineup-text">
+<span class="lineup-name">Les Étoiles</span>
+</span>
+</li>
+<li class="lineup-card" data-card="">
+<span class="lineup-ph" aria-hidden="true">A</span>
+<span class="lineup-text">
+<span class="lineup-name">Aurore</span>
+</span>
+</li>
+<li class="lineup-card" data-card="">
+<span class="lineup-ph" aria-hidden="true">L</span>
+<span class="lineup-text">
+<span class="lineup-name">Léa Martin</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-lineup-headliners" class="band lineup lineup-list">
+<div class="wrap">
+<h2 class="block-heading">Headliners</h2>
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<div class="lineup-set">
+<ul class="lineup-names">
+<li class="lineup-rank-1">Les Étoiles <span class="lineup-days">
+<time datetime="2027-07-09">Fri</time> · <time datetime="2027-07-11">Sun</time>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-lineup-directory" class="band lineup lineup-directory">
+<div class="wrap">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<div class="lineup-set">
+<h3 class="lineup-group">Electronic</h3>
+<ul class="lineup-index">
+<li class="lineup-row" data-card="">
+<span class="lineup-ph" aria-hidden="true">A</span>
+<span class="lineup-text">
+<span class="lineup-name">Aurore</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="lineup-set">
+<h3 class="lineup-group">French pop</h3>
+<ul class="lineup-index">
+<li class="lineup-row" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="3rem"/>
+<img class="lineup-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="3rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<span class="lineup-text">
+<span class="lineup-name">Les Étoiles</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="lineup-set">
+<h3 class="lineup-group">Other</h3>
+<ul class="lineup-index">
+<li class="lineup-row" data-card="">
+<span class="lineup-ph" aria-hidden="true">L</span>
+<span class="lineup-text">
+<span class="lineup-name">Léa Martin</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-lineup-filters" class="band lineup lineup-directory" data-odeon-filtered="">
+<div class="wrap">
+<h2 class="block-heading">Who plays</h2>
+<div class="filters" data-odeon-filters="">
+<div class="filter-search" role="search" data-odeon-filter-search="" hidden="">
+<label class="visually-hidden" for="lineup-search-fx-lineup-filters">Search the lineup</label>
+<input type="search" id="lineup-search-fx-lineup-filters" placeholder="Search the lineup" autocomplete="off" spellcheck="false"/>
+</div>
+<div class="filter-bar">
+<details class="filter" data-odeon-filter="tag" data-odeon-filter-name="Genre">
+<summary class="filter-control" aria-label="Genre" data-other="Genre, # selected" data-one="Genre, # selected">
+<span data-odeon-filter-label="">Genre</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Genre">
+<div class="filter-head">
+<p class="filter-title">Genre</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?tag=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Electronic</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?tag=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">French pop</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 3 results</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="day" data-odeon-filter-name="Day">
+<summary class="filter-control" aria-label="Day" data-other="Day, # selected" data-one="Day, # selected">
+<span data-odeon-filter-label="">Day</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Day">
+<div class="filter-head">
+<p class="filter-title">Day</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Clear</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/?day=2027-07-09" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-09">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Friday, July 9</span>
+<span class="filter-count" data-odeon-filter-count="">3</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/?day=2027-07-11" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-11">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Sunday, July 11</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="Show # results" data-one="Show # result">Show 3 results</button>
+</div>
+</div>
+</details>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="# results" data-one="# result">3 results</span>
+<a href="/" data-odeon-filter-clear-all="">Clear all</a>
+</p>
+</div>
+</div>
+<div class="lineup-set" data-odeon-filter-group="">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<ul class="lineup-index">
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-tags="7a900000-0000-4000-8000-000000000001 7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-09 2027-07-11" data-odeon-name="Aurore">
+<span class="lineup-ph" aria-hidden="true">A</span>
+<span class="lineup-text">
+<span class="lineup-name">Aurore</span>
+</span>
+</li>
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-tags="7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-09 2027-07-11" data-odeon-name="Les Étoiles">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="3rem"/>
+<img class="lineup-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="3rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<span class="lineup-text">
+<span class="lineup-name">Les Étoiles</span>
+</span>
+</li>
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-days="2027-07-09" data-odeon-name="Léa Martin">
+<span class="lineup-ph" aria-hidden="true">L</span>
+<span class="lineup-text">
+<span class="lineup-name">Léa Martin</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="filter-empty" role="status" data-odeon-filter-empty="" hidden="">
+<p>Nothing matches these filters.</p>
+<a class="cta cta-secondary" href="/" data-odeon-filter-clear-all="">Clear all</a>
+</div>
+</div>
+</section>
+<section data-block-id="fx-linklist-list" class="band linklist linklist-list">
+<div class="wrap">
+<h2 class="block-heading">Practical</h2>
+<ul class="linklist-items">
+<li>
+<a href="/">Practical information</a>
+</li>
+<li>
+<a href="tel:+33123456789">+33 1 23 45 67 89</a>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-linklist-buttons" class="band linklist linklist-buttons">
+<div class="wrap">
+<ul class="linklist-items">
+<li>
+<a class="cta cta-secondary" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-map-default" class="band map map-inline">
+<div class="wrap">
+<div class="map-frame map-frame-inline" role="region" aria-label="Map" data-odeon-map="">
+<script type="application/json" data-odeon-map-config="">{"variant":"inline","style":"/_/map/styles/5e1e0000000000000000000000000000000000000000000000000000000000a1.json","bounds":[[4.826,45.754],[4.838,45.762]],"opening":{"bounds":[[4.8312,45.7569],[4.8331,45.7583]],"padding":40,"maxZoom":17,"bearing":15,"pitch":30},"features":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[4.8312,45.7569],[4.8318,45.7574],[4.8327,45.7579]]},"properties":{"id":"fea70000-0000-4000-8000-000000000003","layer":"paths","position":0,"minZoom":15,"color":"#3a7ca5","onColor":"#ffffff","name":"River walk","opacity":0.6,"label":"River walk"}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[4.8323,45.7583],[4.8331,45.7583],[4.8331,45.7579],[4.8323,45.7579],[4.8323,45.7583]]]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"raisedAreas","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","opacity":0.8,"height":12,"base":2}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8327,45.7581]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"icons","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","icon":"stage","iconKind":"sprite","size":"m","label":"Main stage"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8312,45.7569]},"properties":{"id":"fea70000-0000-4000-8000-000000000001","layer":"icons","position":2,"minZoom":0,"targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000002","name":"Main gate","icon":"entrance","iconKind":"sprite","size":"l","label":"Main gate"}}]},"icons":{},"notes":{"locateFailed":"Your position is not available","locateOutside":"You are not on this map"},"locale":{"Map.Title":"Map","NavigationControl.ZoomIn":"Zoom in","NavigationControl.ZoomOut":"Zoom out","NavigationControl.ResetBearing":"Turn the map to face north","GeolocateControl.FindMyLocation":"Show my position","GeolocateControl.LocationNotAvailable":"Your position is not available","AttributionControl.ToggleAttribution":"Show the map's credits","Popup.Close":"Close","CooperativeGesturesHandler.WindowsHelpText":"Hold Ctrl and scroll to zoom the map","CooperativeGesturesHandler.MacHelpText":"Hold ⌘ and scroll to zoom the map","CooperativeGesturesHandler.MobileHelpText":"Use two fingers to move the map"}}</script>
+</div>
+<ul class="map-items">
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000003">
+<p class="map-item-name">River walk</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: River walk</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000002">
+<p class="map-item-name">Main stage</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main stage</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000001">
+<p class="map-item-name">Main gate</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main gate</span>
+</button>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-map-full" class="band map map-full">
+<div class="wrap">
+<h2 class="block-heading">Site map</h2>
+<div class="map-frame map-frame-full" role="region" aria-label="Map" data-odeon-map="">
+<script type="application/json" data-odeon-map-config="">{"variant":"full","style":"/_/map/styles/5e1e0000000000000000000000000000000000000000000000000000000000a1.json","bounds":[[4.826,45.754],[4.838,45.762]],"opening":{"bounds":[[4.8312,45.7569],[4.8331,45.7583]],"padding":40,"maxZoom":17,"bearing":15,"pitch":30},"features":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[4.8312,45.7569],[4.8318,45.7574],[4.8327,45.7579]]},"properties":{"id":"fea70000-0000-4000-8000-000000000003","layer":"paths","position":0,"minZoom":15,"color":"#3a7ca5","onColor":"#ffffff","name":"River walk","opacity":0.6,"label":"River walk"}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[4.8323,45.7583],[4.8331,45.7583],[4.8331,45.7579],[4.8323,45.7579],[4.8323,45.7583]]]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"raisedAreas","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","opacity":0.8,"height":12,"base":2}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8327,45.7581]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"icons","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","icon":"stage","iconKind":"sprite","size":"m","label":"Main stage"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8312,45.7569]},"properties":{"id":"fea70000-0000-4000-8000-000000000001","layer":"icons","position":2,"minZoom":0,"targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000002","name":"Main gate","icon":"entrance","iconKind":"sprite","size":"l","label":"Main gate"}}]},"icons":{},"notes":{"locateFailed":"Your position is not available","locateOutside":"You are not on this map"},"locale":{"Map.Title":"Map","NavigationControl.ZoomIn":"Zoom in","NavigationControl.ZoomOut":"Zoom out","NavigationControl.ResetBearing":"Turn the map to face north","GeolocateControl.FindMyLocation":"Show my position","GeolocateControl.LocationNotAvailable":"Your position is not available","AttributionControl.ToggleAttribution":"Show the map's credits","Popup.Close":"Close","CooperativeGesturesHandler.WindowsHelpText":"Hold Ctrl and scroll to zoom the map","CooperativeGesturesHandler.MacHelpText":"Hold ⌘ and scroll to zoom the map","CooperativeGesturesHandler.MobileHelpText":"Use two fingers to move the map"}}</script>
+</div>
+<ul class="map-items">
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000003">
+<p class="map-item-name">River walk</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: River walk</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000002">
+<p class="map-item-name">Main stage</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main stage</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000001">
+<p class="map-item-name">Main gate</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main gate</span>
+</button>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-news-default" class="band news news-list">
+<div class="wrap">
+<ul class="news-items">
+<li class="news-item" data-card="">
+<div class="news-body">
+<time class="news-date" datetime="2027-03-01T09:00:00Z">March 1, 2027</time>
+<h3 class="news-title">
+<a href="/practical-info/lineup-announced" data-card-link="">The 2027 lineup is out</a>
+</h3>
+<p class="news-excerpt">Three days, four stages.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-news-all" class="band news news-grid">
+<div class="wrap">
+<h2 class="block-heading">News</h2>
+<ul class="news-items">
+<li class="news-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h240-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h480-cover.avif 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h640-cover.avif 960w" sizes="(min-width: 720px) 33vw, 100vw"/>
+<img class="news-cover" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h240-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h480-cover.webp 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h640-cover.webp 960w" sizes="(min-width: 720px) 33vw, 100vw" width="480" height="320" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="news-body">
+<time class="news-date" datetime="2027-03-01T09:00:00Z">March 1, 2027</time>
+<h3 class="news-title">
+<a href="/practical-info/lineup-announced" data-card-link="">The 2027 lineup is out</a>
+</h3>
+<p class="news-excerpt">Three days, four stages.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-places-default" class="band places places-grid">
+<div class="wrap">
+<div class="places-group">
+<ul class="places-items">
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">F</span>
+<div class="places-body">
+<h3 class="places-name">Festival grounds</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main gate</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main stage</h3>
+<p class="places-excerpt">Open air, standing only.</p>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">The Club</h3>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">Talks tent</h3>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-places-stages" class="band places places-list">
+<div class="wrap">
+<h2 class="block-heading">Stages</h2>
+<div class="places-group">
+<ul class="places-items">
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main stage</h3>
+<p class="places-excerpt">Open air, standing only.</p>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">The Club</h3>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-places-map" class="band places places-map">
+<div class="wrap">
+<h2 class="block-heading">Site map</h2>
+<div class="map-frame map-frame-inline" role="region" aria-label="Map" data-odeon-map="">
+<script type="application/json" data-odeon-map-config="">{"variant":"inline","style":"/_/map/styles/5e1e0000000000000000000000000000000000000000000000000000000000a1.json","bounds":[[4.826,45.754],[4.838,45.762]],"opening":{"bounds":[[4.8312,45.7569],[4.8331,45.7583]],"padding":40,"maxZoom":17,"bearing":15,"pitch":30},"features":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[4.8312,45.7569],[4.8318,45.7574],[4.8327,45.7579]]},"properties":{"id":"fea70000-0000-4000-8000-000000000003","layer":"paths","position":0,"minZoom":15,"color":"#3a7ca5","onColor":"#ffffff","name":"River walk","opacity":0.6,"label":"River walk"}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[4.8323,45.7583],[4.8331,45.7583],[4.8331,45.7579],[4.8323,45.7579],[4.8323,45.7583]]]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"raisedAreas","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","opacity":0.8,"height":12,"base":2}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8327,45.7581]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"icons","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","icon":"stage","iconKind":"sprite","size":"m","label":"Main stage"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8312,45.7569]},"properties":{"id":"fea70000-0000-4000-8000-000000000001","layer":"icons","position":2,"minZoom":0,"targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000002","name":"Main gate","icon":"entrance","iconKind":"sprite","size":"l","label":"Main gate"}}]},"icons":{},"notes":{"locateFailed":"Your position is not available","locateOutside":"You are not on this map"},"locale":{"Map.Title":"Map","NavigationControl.ZoomIn":"Zoom in","NavigationControl.ZoomOut":"Zoom out","NavigationControl.ResetBearing":"Turn the map to face north","GeolocateControl.FindMyLocation":"Show my position","GeolocateControl.LocationNotAvailable":"Your position is not available","AttributionControl.ToggleAttribution":"Show the map's credits","Popup.Close":"Close","CooperativeGesturesHandler.WindowsHelpText":"Hold Ctrl and scroll to zoom the map","CooperativeGesturesHandler.MacHelpText":"Hold ⌘ and scroll to zoom the map","CooperativeGesturesHandler.MobileHelpText":"Use two fingers to move the map"}}</script>
+</div>
+<div class="places-group" data-kind="venue">
+<h3 class="places-kind">Venues</h3>
+<ul class="places-items">
+<li class="places-item" data-card="" data-place-id="91ace000-0000-4000-8000-000000000001" data-lat="45.7578" data-lng="4.832">
+<span class="places-ph" aria-hidden="true">F</span>
+<div class="places-body">
+<h4 class="places-name">Festival grounds</h4>
+<p class="places-map-link">
+<a href="https://www.openstreetmap.org/?mlat=45.7578&amp;mlon=4.832#map=17/45.7578/4.832" rel="noopener">Open in maps<span class="visually-hidden">: Festival grounds</span>
+</a>
+</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="places-group" data-kind="stage">
+<h3 class="places-kind">Stages</h3>
+<ul class="places-items">
+<li class="places-item" data-card="" data-place-id="91ace000-0000-4000-8000-000000000003" data-lat="45.7581" data-lng="4.8327" data-odeon-map-feature="fea70000-0000-4000-8000-000000000002">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h4 class="places-name">Main stage</h4>
+<p class="places-excerpt">Open air, standing only.</p>
+<p class="places-map-link">
+<a href="https://www.openstreetmap.org/?mlat=45.7581&amp;mlon=4.8327#map=17/45.7581/4.8327" rel="noopener">Open in maps<span class="visually-hidden">: Main stage</span>
+</a>
+</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main stage</span>
+</button>
+</div>
+</li>
+<li class="places-item" data-card="" data-place-id="91ace000-0000-4000-8000-000000000004">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h4 class="places-name">The Club</h4>
+</div>
+</li>
+</ul>
+</div>
+<div class="places-group" data-kind="room">
+<h3 class="places-kind">Rooms</h3>
+<ul class="places-items">
+<li class="places-item" data-card="" data-place-id="91ace000-0000-4000-8000-000000000005">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h4 class="places-name">Talks tent</h4>
+</div>
+</li>
+</ul>
+</div>
+<div class="places-group" data-kind="poi">
+<h3 class="places-kind">Points of interest</h3>
+<ul class="places-items">
+<li class="places-item" data-card="" data-place-id="91ace000-0000-4000-8000-000000000002" data-odeon-map-feature="fea70000-0000-4000-8000-000000000001">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h4 class="places-name">Main gate</h4>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Show on map<span class="visually-hidden">: Main gate</span>
+</button>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<div data-block-id="fx-promo-default" class="band promo-band">
+<div class="wrap">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="block">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+</div>
+</div>
+<div data-block-id="fx-promo-chosen" class="band promo-band">
+<div class="wrap">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="block">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+</div>
+</div>
+<section data-block-id="fx-richtext-prose" class="band richtext richtext-prose">
+<div class="wrap">
+<h2 class="block-heading">Getting there</h2>
+<div class="md">
+<p>Take the <strong>shuttle</strong> from the station. See <a href="/">the map</a>.</p>
+</div>
+</div>
+</section>
+<section data-block-id="fx-richtext-centered" class="band richtext richtext-centered">
+<div class="wrap">
+<div class="md">
+<p>See you in July.</p>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-by-day" class="band schedule schedule-list">
+<div class="wrap">
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="2027-07-09">Friday, July 9</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000001">
+<time datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">4:00 – 4:30 PM</time>
+<span class="session-title">Doors open</span>
+<p class="session-place">Main gate</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000002">
+<time datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">5:00 – 6:00 PM</time>
+<span class="session-title">Making of the festival</span>
+<p class="session-place">Talks tent</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000003">
+<time datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">9:00 – 10:30 PM</time>
+<span class="session-title">Les Étoiles</span>
+<p class="session-place">Main stage</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000004">
+<time datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">11:00 PM – 1:00 AM</time>
+<span class="session-title">Night Shift</span>
+<p class="session-place">The Club</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000005">
+<time datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">12:30 – 2:30 AM</time>
+<span class="session-title">Aurore</span>
+<p class="session-place">The Club</p>
+</li>
+</ol>
+</div>
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="2027-07-10">Saturday, July 10</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000006">
+<time datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+<span class="session-title">Exhibition match</span>
+<p class="session-place">Talks tent</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000007">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+<span class="session-title">Sound engineering 101</span>
+<p class="session-place">Talks tent</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000008">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+<span class="session-title">Midnight Choir</span>
+<p class="session-place">Main stage · 2 times</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000011">
+<span class="session-tba">Time to be announced</span>
+<span class="session-title">Secret set</span>
+<p class="session-place">Main stage</p>
+</li>
+</ol>
+</div>
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="2027-07-11">Sunday, July 11</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000013">
+<time datetime="2027-07-11T15:00:00Z" data-odeon-time-end="2027-07-11T16:00:00Z">5:00 – 6:00 PM</time>
+<span class="session-title">Les Étoiles</span>
+<p class="session-place">Main stage · with Aurore</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000009">
+<time datetime="2027-07-11T18:00:00Z" data-odeon-time-end="2027-07-11T20:00:00Z">8:00 – 10:00 PM</time>
+<span class="session-title">Midnight Choir</span>
+<p class="session-place">Closing concert · Main stage · with Les Étoiles · 2 times</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000010">
+<time datetime="2027-07-11T21:45:00Z" data-odeon-time-end="2027-07-11T22:15:00Z">11:45 PM – 12:15 AM</time>
+<span class="session-title">Last shuttle</span>
+<p class="session-place">Main gate</p>
+</li>
+</ol>
+</div>
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="">Time to be announced</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000012">
+<span class="session-title">Silent disco</span>
+<p class="session-place">The Club</p>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-one-day-by-place" class="band schedule schedule-list">
+<div class="wrap">
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="91ace000-0000-4000-8000-000000000005">Talks tent</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000006">
+<time datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+<span class="session-title">Exhibition match</span>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000007">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+<span class="session-title">Sound engineering 101</span>
+</li>
+</ol>
+</div>
+<div class="schedule-set">
+<h2 class="schedule-group" data-group="91ace000-0000-4000-8000-000000000003">Main stage</h2>
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000008">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+<span class="session-title">Midnight Choir</span>
+<p class="session-place">2 times</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000011">
+<span class="session-tba">Time to be announced</span>
+<span class="session-title">Secret set</span>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-up-next" class="band schedule schedule-list">
+<div class="wrap">
+<div class="schedule-set">
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000007">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+<span class="session-title">Sound engineering 101</span>
+<p class="session-place">Talks tent</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000008">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+<span class="session-title">Midnight Choir</span>
+<p class="session-place">Main stage · 2 times</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000013">
+<time datetime="2027-07-11T15:00:00Z" data-odeon-time-end="2027-07-11T16:00:00Z">5:00 – 6:00 PM</time>
+<span class="session-title">Les Étoiles</span>
+<p class="session-place">Main stage · with Aurore</p>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-timetable" class="band schedule schedule-timetable">
+<div class="wrap">
+<h2 class="block-heading">Timetable</h2>
+<nav class="schedule-days" aria-label="Days" data-odeon-param="day">
+<a href="/?day=2027-07-09" data-day="2027-07-09">Friday, July 9</a>
+<a href="/?day=2027-07-10" data-day="2027-07-10" aria-current="true">Saturday, July 10</a>
+<a href="/?day=2027-07-11" data-day="2027-07-11">Sunday, July 11</a>
+</nav>
+<h3 class="schedule-group visually-hidden" data-group="2027-07-10">Saturday, July 10</h3>
+<div class="schedule-scroll" role="region" aria-label="Saturday, July 10" tabindex="0" style="--minutes:660" data-odeon-axis="2027-07-10T12:00:00Z" data-odeon-axis-minutes="660">
+<div class="schedule-axis" aria-hidden="true">
+<span class="schedule-corner">
+</span>
+<div class="schedule-hours">
+<span class="schedule-hour" style="--m:0">
+<time datetime="2027-07-10T12:00:00Z">2:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:60">
+<time datetime="2027-07-10T13:00:00Z">3:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:120">
+<time datetime="2027-07-10T14:00:00Z">4:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:180">
+<time datetime="2027-07-10T15:00:00Z">5:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:240">
+<time datetime="2027-07-10T16:00:00Z">6:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:300">
+<time datetime="2027-07-10T17:00:00Z">7:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:360">
+<time datetime="2027-07-10T18:00:00Z">8:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:420">
+<time datetime="2027-07-10T19:00:00Z">9:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:480">
+<time datetime="2027-07-10T20:00:00Z">10:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:540">
+<time datetime="2027-07-10T21:00:00Z">11:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:600">
+<time datetime="2027-07-10T22:00:00Z">12:00 AM</time>
+</span>
+</div>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000005">
+<h4 class="schedule-lane-name">Talks tent</h4>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000006" style="--m:0;--d:90;--row:0">
+<span>
+<span class="schedule-slot-name">Exhibition match</span>
+<time class="schedule-slot-time" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+</span>
+</li>
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000007" style="--m:120;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Sound engineering 101</span>
+<time class="schedule-slot-time" datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+</span>
+</li>
+</ol>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000003">
+<h4 class="schedule-lane-name">Main stage</h4>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000008" style="--m:570;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Midnight Choir</span>
+<time class="schedule-slot-time" datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+</span>
+</li>
+</ol>
+</div>
+</div>
+<div class="schedule-untimed">
+<h4 class="small-heading">Time to be announced</h4>
+<ul>
+<li data-session-id="5e550000-0000-4000-8000-000000000011">
+<span class="schedule-untimed-name">Secret set</span> <span class="schedule-untimed-place">Main stage</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-calendar" class="band schedule schedule-calendar">
+<div class="wrap">
+<div class="filters" data-odeon-filters="">
+<div class="chips filter-chips" role="group" aria-label="Genre" data-odeon-filter="tag">
+<a href="/?tag=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">Electronic</a>
+<a href="/?tag=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">French pop</a>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="# results" data-one="# result">13 results</span>
+<a href="/" data-odeon-filter-clear-all="">Clear all</a>
+</p>
+</div>
+</div>
+<div class="calendar">
+<div class="calendar-bar">
+<h2 class="calendar-month" id="calendar-fx-schedule-calendar" data-month="2027-07">July</h2>
+<nav class="calendar-nav" aria-label="Months">
+<span class="calendar-step" aria-hidden="true">
+</span>
+<a class="calendar-today" href="/">Today</a>
+<span class="calendar-step" aria-hidden="true">
+</span>
+</nav>
+</div>
+<table class="calendar-grid" aria-labelledby="calendar-fx-schedule-calendar">
+<thead>
+<tr>
+<th scope="col" abbr="Sunday">Sun</th>
+<th scope="col" abbr="Monday">Mon</th>
+<th scope="col" abbr="Tuesday">Tue</th>
+<th scope="col" abbr="Wednesday">Wed</th>
+<th scope="col" abbr="Thursday">Thu</th>
+<th scope="col" abbr="Friday">Fri</th>
+<th scope="col" abbr="Saturday">Sat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="calendar-out">
+</td>
+<td class="calendar-out">
+</td>
+<td class="calendar-out">
+</td>
+<td class="calendar-out">
+</td>
+<td data-day="2027-07-01">
+<a href="/?month=2027-07&amp;day=2027-07-01" rel="nofollow" aria-label="Thursday, July 1: nothing on">
+<span class="calendar-num" aria-hidden="true">1</span>
+</a>
+</td>
+<td data-day="2027-07-02">
+<a href="/?month=2027-07&amp;day=2027-07-02" rel="nofollow" aria-label="Friday, July 2: nothing on">
+<span class="calendar-num" aria-hidden="true">2</span>
+</a>
+</td>
+<td data-day="2027-07-03">
+<a href="/?month=2027-07&amp;day=2027-07-03" rel="nofollow" aria-label="Saturday, July 3: nothing on">
+<span class="calendar-num" aria-hidden="true">3</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-04">
+<a href="/?month=2027-07&amp;day=2027-07-04" rel="nofollow" aria-label="Sunday, July 4: nothing on">
+<span class="calendar-num" aria-hidden="true">4</span>
+</a>
+</td>
+<td data-day="2027-07-05">
+<a href="/?month=2027-07&amp;day=2027-07-05" rel="nofollow" aria-label="Monday, July 5: nothing on">
+<span class="calendar-num" aria-hidden="true">5</span>
+</a>
+</td>
+<td data-day="2027-07-06">
+<a href="/?month=2027-07&amp;day=2027-07-06" rel="nofollow" aria-label="Tuesday, July 6: nothing on">
+<span class="calendar-num" aria-hidden="true">6</span>
+</a>
+</td>
+<td data-day="2027-07-07">
+<a href="/?month=2027-07&amp;day=2027-07-07" rel="nofollow" aria-label="Wednesday, July 7: nothing on">
+<span class="calendar-num" aria-hidden="true">7</span>
+</a>
+</td>
+<td data-day="2027-07-08">
+<a href="/?month=2027-07&amp;day=2027-07-08" rel="nofollow" aria-label="Thursday, July 8: nothing on">
+<span class="calendar-num" aria-hidden="true">8</span>
+</a>
+</td>
+<td class="calendar-on" data-day="2027-07-09">
+<a href="/?month=2027-07&amp;day=2027-07-09" rel="nofollow" aria-label="Friday, July 9: 5 sessions">
+<span class="calendar-num" aria-hidden="true">9</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:var(--accent-icon)">Doors open</span>
+<span class="calendar-title" style="--category:var(--accent-icon)">Making of the festival</span>
+<span class="calendar-more">+3 more</span>
+</span>
+</a>
+</td>
+<td class="calendar-on calendar-is-today" data-day="2027-07-10">
+<a href="/?month=2027-07&amp;day=2027-07-10" rel="nofollow" aria-label="Saturday, July 10: 4 sessions" aria-current="true">
+<span class="calendar-num" aria-hidden="true">10</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:var(--accent-icon)">Exhibition match</span>
+<span class="calendar-title" style="--category:var(--accent-icon)">Sound engineering 101</span>
+<span class="calendar-more">+2 more</span>
+</span>
+</a>
+</td>
+</tr>
+<tr>
+<td class="calendar-on" data-day="2027-07-11">
+<a href="/?month=2027-07&amp;day=2027-07-11" rel="nofollow" aria-label="Sunday, July 11: 3 sessions">
+<span class="calendar-num" aria-hidden="true">11</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:#d33f49">Les Étoiles</span>
+<span class="calendar-title" style="--category:#d33f49">Midnight Choir</span>
+<span class="calendar-more">+1 more</span>
+</span>
+</a>
+</td>
+<td data-day="2027-07-12">
+<a href="/?month=2027-07&amp;day=2027-07-12" rel="nofollow" aria-label="Monday, July 12: nothing on">
+<span class="calendar-num" aria-hidden="true">12</span>
+</a>
+</td>
+<td data-day="2027-07-13">
+<a href="/?month=2027-07&amp;day=2027-07-13" rel="nofollow" aria-label="Tuesday, July 13: nothing on">
+<span class="calendar-num" aria-hidden="true">13</span>
+</a>
+</td>
+<td data-day="2027-07-14">
+<a href="/?month=2027-07&amp;day=2027-07-14" rel="nofollow" aria-label="Wednesday, July 14: nothing on">
+<span class="calendar-num" aria-hidden="true">14</span>
+</a>
+</td>
+<td data-day="2027-07-15">
+<a href="/?month=2027-07&amp;day=2027-07-15" rel="nofollow" aria-label="Thursday, July 15: nothing on">
+<span class="calendar-num" aria-hidden="true">15</span>
+</a>
+</td>
+<td data-day="2027-07-16">
+<a href="/?month=2027-07&amp;day=2027-07-16" rel="nofollow" aria-label="Friday, July 16: nothing on">
+<span class="calendar-num" aria-hidden="true">16</span>
+</a>
+</td>
+<td data-day="2027-07-17">
+<a href="/?month=2027-07&amp;day=2027-07-17" rel="nofollow" aria-label="Saturday, July 17: nothing on">
+<span class="calendar-num" aria-hidden="true">17</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-18">
+<a href="/?month=2027-07&amp;day=2027-07-18" rel="nofollow" aria-label="Sunday, July 18: nothing on">
+<span class="calendar-num" aria-hidden="true">18</span>
+</a>
+</td>
+<td data-day="2027-07-19">
+<a href="/?month=2027-07&amp;day=2027-07-19" rel="nofollow" aria-label="Monday, July 19: nothing on">
+<span class="calendar-num" aria-hidden="true">19</span>
+</a>
+</td>
+<td data-day="2027-07-20">
+<a href="/?month=2027-07&amp;day=2027-07-20" rel="nofollow" aria-label="Tuesday, July 20: nothing on">
+<span class="calendar-num" aria-hidden="true">20</span>
+</a>
+</td>
+<td data-day="2027-07-21">
+<a href="/?month=2027-07&amp;day=2027-07-21" rel="nofollow" aria-label="Wednesday, July 21: nothing on">
+<span class="calendar-num" aria-hidden="true">21</span>
+</a>
+</td>
+<td data-day="2027-07-22">
+<a href="/?month=2027-07&amp;day=2027-07-22" rel="nofollow" aria-label="Thursday, July 22: nothing on">
+<span class="calendar-num" aria-hidden="true">22</span>
+</a>
+</td>
+<td data-day="2027-07-23">
+<a href="/?month=2027-07&amp;day=2027-07-23" rel="nofollow" aria-label="Friday, July 23: nothing on">
+<span class="calendar-num" aria-hidden="true">23</span>
+</a>
+</td>
+<td data-day="2027-07-24">
+<a href="/?month=2027-07&amp;day=2027-07-24" rel="nofollow" aria-label="Saturday, July 24: nothing on">
+<span class="calendar-num" aria-hidden="true">24</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-25">
+<a href="/?month=2027-07&amp;day=2027-07-25" rel="nofollow" aria-label="Sunday, July 25: nothing on">
+<span class="calendar-num" aria-hidden="true">25</span>
+</a>
+</td>
+<td data-day="2027-07-26">
+<a href="/?month=2027-07&amp;day=2027-07-26" rel="nofollow" aria-label="Monday, July 26: nothing on">
+<span class="calendar-num" aria-hidden="true">26</span>
+</a>
+</td>
+<td data-day="2027-07-27">
+<a href="/?month=2027-07&amp;day=2027-07-27" rel="nofollow" aria-label="Tuesday, July 27: nothing on">
+<span class="calendar-num" aria-hidden="true">27</span>
+</a>
+</td>
+<td data-day="2027-07-28">
+<a href="/?month=2027-07&amp;day=2027-07-28" rel="nofollow" aria-label="Wednesday, July 28: nothing on">
+<span class="calendar-num" aria-hidden="true">28</span>
+</a>
+</td>
+<td data-day="2027-07-29">
+<a href="/?month=2027-07&amp;day=2027-07-29" rel="nofollow" aria-label="Thursday, July 29: nothing on">
+<span class="calendar-num" aria-hidden="true">29</span>
+</a>
+</td>
+<td data-day="2027-07-30">
+<a href="/?month=2027-07&amp;day=2027-07-30" rel="nofollow" aria-label="Friday, July 30: nothing on">
+<span class="calendar-num" aria-hidden="true">30</span>
+</a>
+</td>
+<td data-day="2027-07-31">
+<a href="/?month=2027-07&amp;day=2027-07-31" rel="nofollow" aria-label="Saturday, July 31: nothing on">
+<span class="calendar-num" aria-hidden="true">31</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="calendar-day" data-day="2027-07-10">
+<h3 class="calendar-day-name">Saturday, July 10</h3>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000006">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+</p>
+<p class="agenda-title">Exhibition match</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000007">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+</p>
+<p class="agenda-title">Sound engineering 101</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000008" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+</p>
+<p class="agenda-title">Midnight Choir</p>
+<p class="agenda-place">Main stage · 2 times</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000011" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<span>Time to be announced</span>
+</p>
+<p class="agenda-title">Secret set</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-archive" class="band schedule schedule-agenda">
+<div class="wrap">
+<h2 class="block-heading">Past shows</h2>
+<div class="agenda-month" data-month="2027-07">
+<h3 class="schedule-group">July</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-07-09">
+<time class="agenda-date" datetime="2027-07-09">
+<span class="agenda-daynum" aria-hidden="true">9</span>
+<span class="agenda-weekday" aria-hidden="true">Fri</span>
+<span class="visually-hidden">Friday, July 9</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000005" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">12:30 – 2:30 AM</time>
+</p>
+<p class="agenda-title">Aurore</p>
+<p class="agenda-place">The Club</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">11:00 PM – 1:00 AM</time>
+</p>
+<p class="agenda-title">Night Shift</p>
+<p class="agenda-place">The Club</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000003" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">9:00 – 10:30 PM</time>
+</p>
+<p class="agenda-title">Les Étoiles</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000002">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">5:00 – 6:00 PM</time>
+</p>
+<p class="agenda-title">Making of the festival</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">4:00 – 4:30 PM</time>
+</p>
+<p class="agenda-title">Doors open</p>
+<p class="agenda-place">Main gate</p>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section data-block-id="fx-schedule-long-timetable" class="band schedule schedule-timetable">
+<div class="wrap">
+<nav class="schedule-days" aria-label="Days" data-odeon-param="day">
+<a href="/?day=2027-07-09" data-day="2027-07-09">Friday, July 9</a>
+<a href="/?day=2027-07-10" data-day="2027-07-10" aria-current="true">Saturday, July 10</a>
+<a href="/?day=2027-07-11" data-day="2027-07-11">Sunday, July 11</a>
+</nav>
+<h2 class="schedule-group visually-hidden" data-group="2027-07-10">Saturday, July 10</h2>
+<div class="schedule-scroll" role="region" aria-label="Saturday, July 10" tabindex="0" style="--minutes:660" data-odeon-axis="2027-07-10T12:00:00Z" data-odeon-axis-minutes="660">
+<div class="schedule-axis" aria-hidden="true">
+<span class="schedule-corner">
+</span>
+<div class="schedule-hours">
+<span class="schedule-hour" style="--m:0">
+<time datetime="2027-07-10T12:00:00Z">2:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:60">
+<time datetime="2027-07-10T13:00:00Z">3:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:120">
+<time datetime="2027-07-10T14:00:00Z">4:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:180">
+<time datetime="2027-07-10T15:00:00Z">5:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:240">
+<time datetime="2027-07-10T16:00:00Z">6:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:300">
+<time datetime="2027-07-10T17:00:00Z">7:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:360">
+<time datetime="2027-07-10T18:00:00Z">8:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:420">
+<time datetime="2027-07-10T19:00:00Z">9:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:480">
+<time datetime="2027-07-10T20:00:00Z">10:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:540">
+<time datetime="2027-07-10T21:00:00Z">11:00 PM</time>
+</span>
+<span class="schedule-hour" style="--m:600">
+<time datetime="2027-07-10T22:00:00Z">12:00 AM</time>
+</span>
+</div>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000005">
+<h3 class="schedule-lane-name">Talks tent</h3>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000006" style="--m:0;--d:90;--row:0">
+<span>
+<span class="schedule-slot-name">Exhibition match</span>
+<time class="schedule-slot-time" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+</span>
+</li>
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000007" style="--m:120;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Sound engineering 101</span>
+<time class="schedule-slot-time" datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+</span>
+</li>
+</ol>
+</div>
+<div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000003">
+<h3 class="schedule-lane-name">Main stage</h3>
+<ol class="schedule-lane-track">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000008" style="--m:570;--d:60;--row:0">
+<span>
+<span class="schedule-slot-name">Midnight Choir</span>
+<time class="schedule-slot-time" datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+</span>
+</li>
+</ol>
+</div>
+</div>
+<div class="schedule-untimed">
+<h3 class="small-heading">Time to be announced</h3>
+<ul>
+<li data-session-id="5e550000-0000-4000-8000-000000000011">
+<span class="schedule-untimed-name">Secret set</span> <span class="schedule-untimed-place">Main stage</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-section-stack" class="band section section-stack section-surface" id="about">
+<div class="wrap section-inner">
+<section data-block-id="fx-section-stack-text" class="band richtext richtext-prose">
+<div class="wrap">
+<h2 class="block-heading">About</h2>
+<div class="md">
+<p>Three days by the lake.</p>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section data-block-id="fx-section-columns" class="band section section-columns">
+<div class="wrap section-inner">
+<section data-block-id="fx-section-columns-text" class="band richtext richtext-prose">
+<div class="wrap">
+<div class="md">
+<p>Come <strong>early</strong>.</p>
+</div>
+</div>
+</section>
+<section data-block-id="fx-section-columns-image" class="band image image-single">
+<div class="wrap">
+<div class="image-list">
+<figure class="image-item">
+<a class="image-open" href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" title="View full screen" data-odeon-picture="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width:1216px) 1216px, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width:1216px) 1216px, 100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+</a>
+<figcaption>Last year</figcaption>
+</figure>
+</div>
+</div>
+<dialog class="image-viewer" aria-label="Images" data-odeon-viewer="">
+<div class="image-viewer-bar">
+<p class="image-viewer-position" aria-live="polite" data-odeon-viewer-position="{index} of {count}" hidden="">
+</p>
+<form method="dialog">
+<button type="submit" class="image-viewer-button image-viewer-close" aria-label="Close">
+<span aria-hidden="true">×</span>
+</button>
+</form>
+</div>
+<div class="image-viewer-track" data-odeon-viewer-track="">
+</div>
+<button type="button" class="image-viewer-button image-viewer-previous" aria-label="Previous image" data-odeon-viewer-previous="" hidden="">‹</button>
+<button type="button" class="image-viewer-button image-viewer-next" aria-label="Next image" data-odeon-viewer-next="" hidden="">›</button>
+</dialog>
+</section>
+</div>
+</section>
+<section data-block-id="fx-sponsors-default" class="band sponsors sponsors-tiers">
+<div class="wrap">
+<div class="sponsors-tier">
+<ul class="sponsors-logos">
+<li class="sponsors-logo" data-odeon-partner="ba470000-0000-4000-8000-000000000001">
+<a href="https://brasserie.example" rel="noopener">
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-sponsors-tiers" class="band sponsors sponsors-tiers">
+<div class="wrap">
+<h2 class="block-heading">Our partners</h2>
+<div class="sponsors-tier">
+<h3 class="sponsors-tier-name">Main partner</h3>
+<ul class="sponsors-logos">
+<li class="sponsors-logo" data-odeon-partner="ba470000-0000-4000-8000-000000000001">
+<a href="https://brasserie.example" rel="noopener">
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-sponsors-strip" class="band sponsors sponsors-strip">
+<div class="wrap">
+<div class="sponsors-tier">
+<ul class="sponsors-logos">
+<li class="sponsors-logo" data-odeon-partner="ba470000-0000-4000-8000-000000000001">
+<a href="https://brasserie.example" rel="noopener">
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section data-block-id="fx-tickets-cards" class="band tickets tickets-cards">
+<div class="wrap">
+<h2 class="block-heading">Tickets</h2>
+<p class="tickets-text">Children under 12 come free.</p>
+<ul class="tickets-types">
+<li class="tickets-type tickets-highlight" data-availability="onSale">
+<h3 class="tickets-name">3-day pass</h3>
+<p class="tickets-price">
+<b>€129.50</b>
+<small> plus fees</small>
+</p>
+<p class="tickets-details">All three days, camping included.</p>
+<p class="tickets-action">
+<a class="cta" href="https://tickets.example/demo-2027/pass" rel="noopener">Buy</a>
+</p>
+</li>
+<li class="tickets-type" data-availability="comingSoon">
+<h3 class="tickets-name">Day ticket</h3>
+<p class="tickets-price">
+<b>€55.50</b>
+</p>
+<p class="tickets-action">
+<span class="tickets-state tickets-comingSoon">Coming soon</span>
+</p>
+</li>
+<li class="tickets-type" data-availability="soldOut">
+<h3 class="tickets-name">VIP</h3>
+<p class="tickets-action">
+<span class="tickets-state tickets-soldOut">Sold out</span>
+</p>
+</li>
+</ul>
+</div>
+</section>
+<section data-block-id="fx-tickets-button" class="band tickets tickets-button">
+<div class="wrap">
+<p class="tickets-cta">
+<a class="cta" href="https://tickets.example/demo-2027" rel="noopener">Get your tickets</a>
+</p>
+</div>
+</section>
+<section data-block-id="fx-tickets-shop" class="band tickets tickets-shopped">
+<div class="wrap">
+<h2 class="block-heading">Tickets</h2>
+<div class="tickets-shop" data-odeon-shop="weezevent">
+<iframe class="tickets-shop-frame" src="https://widget.weezevent.com/ticket/E123456?locale=en-gb&amp;width_auto=1&amp;v=2&amp;neo=1&amp;jsintegration=1" title="Ticket shop (Weezevent)" loading="lazy" allow="payment" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+<p class="tickets-shop-open">
+<a href="https://widget.weezevent.com/ticket/E123456?locale=en-gb&amp;width_auto=1" target="_blank" rel="noopener">Open the ticket shop in a new tab</a>
+</p>
+</div>
+</div>
+</section>
+<section data-block-id="fx-video-youtube" class="band video">
+<div class="wrap">
+<h2 class="block-heading">Aftermovie</h2>
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="Aftermovie" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</div>
+</section>
+<section data-block-id="fx-video-vimeo" class="band video">
+<div class="wrap">
+<div class="video-frame">
+<iframe src="https://player.vimeo.com/video/76979871?dnt=1" title="Video" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</div>
+</section>
+</main>
+<footer class="colophon" data-odeon-region="footer">
+<div class="colophon-inner">
+<p class="colophon-name">Demo Festival</p>
+<div class="md">
+<p>Made with <em>openodeon</em>.</p>
+</div>
+<nav aria-label="Footer links">
+<a href="/legal">Legal notice</a>
+<a href="mailto:hello@festival.example">hello@festival.example</a>
+</nav>
+<p class="built-with" data-odeon-attribution="">
+<a href="https://openodeon.com" rel="noopener">Built with openodeon</a>
+</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,461 @@
+{
+  "description": "Timetable vectors (packages/schema/src/timetable.ts, CONTRACT.md \"Timetables\"). places is the places' order. now, when present, is the current instant and the day shown is the current festival day. expected.lanes: the lanes in order, a place's id or null for the lane of sessions at no listed place. expected.axisStart and axisEnd: the hour ruler, on whole hours of timeZone's clock, from at or before the first start to at or after the last drawn end (a session is drawn at least 20 minutes long, 45 without an end). expected.rows: for each session, the row it is drawn in within its lane, 0 the first: the first row free at its start, a row being free from the drawn end of the session last put in it; a lane's sessions are taken in the order given. expected.opensAt: the instant the timetable shows at the leading edge of what is in view when it opens (now when on the ruler and the day is current, else axisStart); a client may keep a margin before now.",
+  "cases": [
+    {
+      "name": "quiet morning",
+      "note": "One class in the morning, the rest from the afternoon: the class's lane comes first and the timetable opens on it; the other lanes follow by their first start, ties in the places' order.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "class",
+          "startsAt": "2027-08-20T08:00:00Z",
+          "endsAt": "2027-08-20T09:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "d1",
+          "startsAt": "2027-08-20T13:30:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "c2",
+          "startsAt": "2027-08-20T14:00:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-20T20:00:00Z",
+          "endsAt": "2027-08-20T22:00:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["tent-c", "stage-a", "stage-b", "beach-d"],
+        "axisStart": "2027-08-20T08:00:00Z",
+        "axisEnd": "2027-08-20T22:00:00Z",
+        "opensAt": "2027-08-20T08:00:00Z",
+        "rows": {
+          "class": 0,
+          "a1": 0,
+          "b1": 0,
+          "d1": 0,
+          "c2": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "dense evening",
+      "note": "Sessions at no place and at a place not in the list share one lane, last on a tie; a session without an end is drawn 45 minutes.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "d1",
+          "startsAt": "2027-08-21T17:00:00Z",
+          "endsAt": "2027-08-21T18:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "c1",
+          "startsAt": "2027-08-21T19:15:00Z",
+          "endsAt": "2027-08-21T20:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "x1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T18:30:00Z"
+        },
+        {
+          "id": "y1",
+          "startsAt": "2027-08-21T22:00:00Z",
+          "placeId": "elsewhere"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-21T23:30:00Z",
+          "endsAt": "2027-08-22T01:10:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["beach-d", "stage-a", "stage-b", null, "tent-c"],
+        "axisStart": "2027-08-21T17:00:00Z",
+        "axisEnd": "2027-08-22T02:00:00Z",
+        "opensAt": "2027-08-21T17:00:00Z",
+        "rows": {
+          "d1": 0,
+          "a1": 0,
+          "b1": 0,
+          "c1": 0,
+          "x1": 0,
+          "y1": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "current day, afternoon",
+      "note": "On the current day a lane is ordered by its first session still to end: the class has ended, so its lane goes by its afternoon session; the timetable opens at now.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "class",
+          "startsAt": "2027-08-20T08:00:00Z",
+          "endsAt": "2027-08-20T09:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "d1",
+          "startsAt": "2027-08-20T13:30:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "c2",
+          "startsAt": "2027-08-20T14:00:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-20T20:00:00Z",
+          "endsAt": "2027-08-20T22:00:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "now": "2027-08-20T14:10:00Z",
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["stage-a", "beach-d", "tent-c", "stage-b"],
+        "axisStart": "2027-08-20T08:00:00Z",
+        "axisEnd": "2027-08-20T22:00:00Z",
+        "opensAt": "2027-08-20T14:10:00Z",
+        "rows": {
+          "class": 0,
+          "a1": 0,
+          "b1": 0,
+          "d1": 0,
+          "c2": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "current day, late",
+      "note": "Lanes whose sessions have all ended go after the others, ordered by their first session.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "class",
+          "startsAt": "2027-08-20T08:00:00Z",
+          "endsAt": "2027-08-20T09:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "d1",
+          "startsAt": "2027-08-20T13:30:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "c2",
+          "startsAt": "2027-08-20T14:00:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-20T20:00:00Z",
+          "endsAt": "2027-08-20T22:00:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "now": "2027-08-20T21:00:00Z",
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["stage-a", "tent-c", "stage-b", "beach-d"],
+        "axisStart": "2027-08-20T08:00:00Z",
+        "axisEnd": "2027-08-20T22:00:00Z",
+        "opensAt": "2027-08-20T21:00:00Z",
+        "rows": {
+          "class": 0,
+          "a1": 0,
+          "b1": 0,
+          "d1": 0,
+          "c2": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "current day, before the first session",
+      "note": "now is before the ruler: the timetable opens at its start.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "class",
+          "startsAt": "2027-08-20T08:00:00Z",
+          "endsAt": "2027-08-20T09:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-20T13:00:00Z",
+          "endsAt": "2027-08-20T14:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "d1",
+          "startsAt": "2027-08-20T13:30:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "c2",
+          "startsAt": "2027-08-20T14:00:00Z",
+          "endsAt": "2027-08-20T15:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-20T20:00:00Z",
+          "endsAt": "2027-08-20T22:00:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "now": "2027-08-20T06:00:00Z",
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["tent-c", "stage-a", "stage-b", "beach-d"],
+        "axisStart": "2027-08-20T08:00:00Z",
+        "axisEnd": "2027-08-20T22:00:00Z",
+        "opensAt": "2027-08-20T08:00:00Z",
+        "rows": {
+          "class": 0,
+          "a1": 0,
+          "b1": 0,
+          "d1": 0,
+          "c2": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "current day, no end is never over",
+      "note": "A session without an end is never over, so its lane is never ended.",
+      "timeZone": "Europe/Madrid",
+      "sessions": [
+        {
+          "id": "d1",
+          "startsAt": "2027-08-21T17:00:00Z",
+          "endsAt": "2027-08-21T18:00:00Z",
+          "placeId": "beach-d"
+        },
+        {
+          "id": "a1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "b1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:00:00Z",
+          "placeId": "stage-b"
+        },
+        {
+          "id": "c1",
+          "startsAt": "2027-08-21T19:15:00Z",
+          "endsAt": "2027-08-21T20:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "x1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T18:30:00Z"
+        },
+        {
+          "id": "y1",
+          "startsAt": "2027-08-21T22:00:00Z",
+          "placeId": "elsewhere"
+        },
+        {
+          "id": "a2",
+          "startsAt": "2027-08-21T23:30:00Z",
+          "endsAt": "2027-08-22T01:10:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "now": "2027-08-22T02:00:00Z",
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": [null, "beach-d", "stage-a", "stage-b", "tent-c"],
+        "axisStart": "2027-08-21T17:00:00Z",
+        "axisEnd": "2027-08-22T02:00:00Z",
+        "opensAt": "2027-08-22T02:00:00Z",
+        "rows": {
+          "d1": 0,
+          "a1": 0,
+          "b1": 0,
+          "c1": 0,
+          "x1": 0,
+          "y1": 0,
+          "a2": 0
+        }
+      }
+    },
+    {
+      "name": "half-hour time zone",
+      "note": "The ruler starts on the hour of the event's clock, half past the hour in UTC.",
+      "timeZone": "Asia/Kolkata",
+      "sessions": [
+        {
+          "id": "k1",
+          "startsAt": "2027-01-10T04:50:00Z",
+          "endsAt": "2027-01-10T06:00:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "k2",
+          "startsAt": "2027-01-10T05:00:00Z",
+          "endsAt": "2027-01-10T05:10:00Z",
+          "placeId": "stage-b"
+        }
+      ],
+      "places": ["stage-a", "stage-b", "tent-c", "beach-d"],
+      "expected": {
+        "lanes": ["stage-a", "stage-b"],
+        "axisStart": "2027-01-10T04:30:00Z",
+        "axisEnd": "2027-01-10T06:30:00Z",
+        "opensAt": "2027-01-10T04:30:00Z",
+        "rows": {
+          "k1": 0,
+          "k2": 0
+        }
+      }
+    },
+    {
+      "name": "overlaps in a lane",
+      "note": "Sessions that overlap as drawn stack into rows: each takes the first row free at its start. A row is free from the drawn end of its last session, so a session that starts when another ends follows it, and a short session holds its row for 20 minutes, one without an end for 45.",
+      "timeZone": "Europe/Madrid",
+      "places": ["stage-a", "tent-c"],
+      "sessions": [
+        {
+          "id": "s1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:00:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "t1",
+          "startsAt": "2027-08-21T18:00:00Z",
+          "endsAt": "2027-08-21T19:00:00Z",
+          "placeId": "tent-c"
+        },
+        {
+          "id": "s2",
+          "startsAt": "2027-08-21T18:30:00Z",
+          "endsAt": "2027-08-21T19:30:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "s3",
+          "startsAt": "2027-08-21T18:45:00Z",
+          "endsAt": "2027-08-21T18:50:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "s4",
+          "startsAt": "2027-08-21T19:00:00Z",
+          "endsAt": "2027-08-21T20:00:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "s5",
+          "startsAt": "2027-08-21T19:10:00Z",
+          "placeId": "stage-a"
+        },
+        {
+          "id": "s6",
+          "startsAt": "2027-08-21T19:30:00Z",
+          "endsAt": "2027-08-21T20:00:00Z",
+          "placeId": "stage-a"
+        }
+      ],
+      "expected": {
+        "lanes": ["stage-a", "tent-c"],
+        "axisStart": "2027-08-21T18:00:00Z",
+        "axisEnd": "2027-08-21T20:00:00Z",
+        "opensAt": "2027-08-21T18:00:00Z",
+        "rows": {
+          "s1": 0,
+          "t1": 0,
+          "s2": 1,
+          "s3": 2,
+          "s4": 0,
+          "s5": 2,
+          "s6": 1
+        }
+      }
+    }
+  ]
+}

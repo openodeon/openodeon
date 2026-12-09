@@ -1,0 +1,35 @@
+{
+  "name": "@openodeon/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript client for the openodeon /v1 API, generated from its OpenAPI document.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "generate": "node scripts/generate.ts generate",
+    "check": "node scripts/generate.ts check",
+    "test": "vitest run",
+    "typecheck": "tsc -p . && tsc -p test/integration"
+  },
+  "devDependencies": {
+    "@openodeon/schema": "workspace:*",
+    "@types/node": "catalog:",
+    "oxfmt": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

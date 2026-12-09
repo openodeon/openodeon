@@ -1,0 +1,110 @@
+packages:
+  - apps/*
+  - packages/*
+  - deploy/cli
+  - crates/bindings-node
+  - crates/bindings-wasm
+  # native shells, the UI flows that drive them and their fixtures are not JS packages
+  - "!apps/ios"
+  - "!apps/android"
+  - "!apps/maestro"
+  - "!apps/fixtures"
+
+# pnpm's default, stated so it is visible: a version must be a day old before it installs.
+minimumReleaseAge: 1440
+
+# Packages allowed to run install scripts. Add entries as dependencies need them.
+allowBuilds:
+  # db/server: install scripts of testcontainers dependencies. Not needed to talk to Docker.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+  # renderer-web: esbuild's install script only swaps its launcher for the native binary. The
+  # JavaScript API finds the platform package without it.
+  esbuild: false
+
+catalog:
+  # tooling
+  "@changesets/cli": ^3.0.3
+  "@types/node": ^24.19.2
+  knip: ^6.48.0
+  oxfmt: ^0.80.0
+  oxlint: ^1.95.0
+  sherif: ^1.13.0
+  turbo: ^2.11.13
+  typescript: ^7.0.2
+  vitest: ^5.1.1
+  # server
+  "@hono/node-server": ^2.1.11
+  "@hono/zod-openapi": ^1.6.3
+  better-auth: ^1.7.28
+  drizzle-orm: ^0.45.4
+  hono: ^4.13.22
+  pg: ^8.23.1
+  zod: ^4.6.7
+  # i18n
+  "@lingui/core": ^6.12.0
+  "@lingui/format-po": ^6.12.0
+  "@lingui/message-utils": ^6.12.0
+  "@messageformat/parser": ^5.2.0
+  oxc-parser: ^0.160.0
+  # db/server
+  "@testcontainers/postgresql": ^12.2.2
+  "@types/nodemailer": ^8.0.2
+  "@types/pg": ^8.23.1
+  aws4fetch: ^1.0.20
+  nodemailer: ^10.6.1
+  testcontainers: ^12.2.2
+  # jobs
+  graphile-worker: ^0.18.0
+  # media
+  sharp: ^0.35.5
+  # import
+  csv-parse: ^7.0.3
+  # map tiles: the PMTiles reader
+  pmtiles: ^4.5.0
+  # rust bindings
+  "@napi-rs/cli": ^3.11.1
+  # mcp
+  "@better-auth/oauth-provider": ^1.7.28
+  "@modelcontextprotocol/client": ^2.4.0
+  "@modelcontextprotocol/server": ^2.4.0
+  # admin
+  "@dnd-kit/core": ^6.3.1
+  "@dnd-kit/sortable": ^10.0.0
+  "@dnd-kit/utilities": ^3.2.2
+  "@playwright/test": ^1.65.1
+  "@tailwindcss/vite": ^4.3.5
+  "@tanstack/react-form": ^1.33.5
+  "@tanstack/react-query": ^5.108.4
+  "@tanstack/react-router": ^1.170.46
+  "@testing-library/react": ^16.3.3
+  "@testing-library/user-event": ^14.6.13
+  "@types/react": ^19.3.1
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.3.0
+  class-variance-authority: ^0.7.1
+  clsx: ^2.1.1
+  jsdom: ^31.0.1
+  lean-qr: ^2.7.4
+  lucide-react: ^1.80.0
+  micromark: ^4.0.3
+  # admin's map editor: the renderer (its CSP build) and drawing on it
+  # Held on 6.18: the worker of 6.19 is 154 KiB gzipped, over its 150 KiB budget in
+  # packages/renderer-web/scripts/client-size.ts.
+  maplibre-gl: ~6.18.0
+  terra-draw: ^1.40.0
+  terra-draw-maplibre-gl-adapter: ^1.5.0
+  radix-ui: ^1.8.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tailwind-merge: ^3.7.1
+  tailwindcss: ^4.3.5
+  vite: ^8.3.8
+  # renderer-web
+  esbuild: ^0.28.2
+  idiomorph: ^0.8.0
+  # map-style
+  "@maplibre/maplibre-gl-style-spec": ^26.9.0
+  fontkit: ^3.0.0
+  wawoff2: ^2.0.1

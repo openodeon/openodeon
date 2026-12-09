@@ -1,0 +1,5 @@
+<div data-block-id="fx-button-email" class="band block-button">
+<div class="wrap">
+<a class="cta" href="mailto:hello@festival.example">Write to us</a>
+</div>
+</div>

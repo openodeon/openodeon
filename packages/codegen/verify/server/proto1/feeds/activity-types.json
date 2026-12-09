@@ -1,0 +1,100 @@
+{
+  "proto": 1,
+  "collection": "activity-types",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "ac770000-0000-4000-8000-000000000001",
+      "name": "Rencontre",
+      "namePlural": "Rencontres",
+      "jsonSchema": {
+        "properties": {
+          "level": {
+            "enum": ["beginner", "advanced"],
+            "title": "Level",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "enum": ["live", "mixing", "production"],
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object",
+        "x-odeon-order": ["level", "topics"]
+      },
+      "roles": [
+        {
+          "key": "speaker",
+          "label": "Intervenant"
+        },
+        {
+          "key": "moderator",
+          "label": "Modération"
+        }
+      ],
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    },
+    {
+      "id": "ac770000-0000-4000-8000-000000000002",
+      "name": "Spectacle",
+      "namePlural": "Spectacles",
+      "sessionsName": "Représentations",
+      "jsonSchema": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string",
+            "x-odeon-translatable": true
+          },
+          "credits": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "names": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "role": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": ["role", "names"],
+              "type": "object"
+            },
+            "title": "Credits",
+            "type": "array",
+            "x-odeon-credits": true,
+            "x-odeon-translatable": true
+          }
+        },
+        "type": "object",
+        "x-odeon-order": ["country", "credits"]
+      },
+      "roles": [
+        {
+          "key": "lead",
+          "label": "Rôle principal"
+        }
+      ],
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

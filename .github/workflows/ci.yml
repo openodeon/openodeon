@@ -1,0 +1,341 @@
+# Every `run` step is a command that also runs locally.
+#
+# Runners: GitHub's own for the Linux jobs, and Blacksmith's
+# (docs.blacksmith.sh/blacksmith-runners/overview), which boot the images of GitHub's runners, for
+# the two jobs that run many things at once on 8 vCPU (test, android) and for the macOS jobs. The
+# macOS 27 image has Xcode 27, the major apps/ios is built with. On Blacksmith's runners the
+# upstream cache actions are served by Blacksmith's cache, so a job there shares no cache with a
+# job on GitHub's.
+# Rust comes from rust-toolchain.toml through the rustup preinstalled on the runners.
+# Every job has a timeout, a little over twice what it takes: a job that hangs stops there.
+# Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
+# The slow jobs run only for a change that reaches them (job `changes`, scripts/ci/changes.ts);
+# a run started by hand runs them all.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Which of the slow jobs this change needs. They run as well when this job fails.
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # The commit of the last run that passed.
+      actions: read
+    outputs:
+      ios: ${{ steps.jobs.outputs.ios }}
+      android: ${{ steps.jobs.outputs.android }}
+      rust: ${{ steps.jobs.outputs.rust }}
+      admin_e2e: ${{ steps.jobs.outputs.admin_e2e }}
+      compose: ${{ steps.jobs.outputs.compose }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - id: jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # bash, named, stops at the script's failure and not at tee's success.
+        shell: bash
+        run: node scripts/ci/changes.ts --github | tee -a "$GITHUB_OUTPUT"
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # typecheck builds the bindings first (turbo ^build): wasm-pack for core-wasm.
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: wasm-pack
+      # Install the pinned toolchain once: turbo builds napi and wasm in parallel, and two
+      # concurrent first-time rustup installs of rust-toolchain.toml collide.
+      - run: rustup toolchain install
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: bindings
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      # After typecheck, which builds what the configs import: knip loads the admin's Vite config,
+      # and that imports renderer-web's dist. Without it knip reports the admin's tests as unused.
+      - run: pnpm knip
+      - run: pnpm i18n:check
+      - run: pnpm codegen:check
+      - run: pnpm --filter @openodeon/db check:migrations
+      - run: node deploy/cli/scripts/manifest-schema.ts --check
+      # The core's crates the apps ship, listed fresh and within deny.toml's policy.
+      - run: node scripts/licenses/licenses.ts self-test
+      - run: node scripts/ci/changes.ts --self-test
+      - run: node scripts/licenses/licenses.ts rust --check
+
+  test:
+    runs-on: blacksmith-8vcpu-ubuntu-2404
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: wasm-pack
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      # Install the pinned toolchain once: turbo builds napi and wasm in parallel, and two
+      # concurrent first-time rustup installs of rust-toolchain.toml collide.
+      - run: rustup toolchain install
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: bindings
+      # The site's browser test (apps/site/test/browser.test.ts) drives Chromium.
+      - run: pnpm --filter @openodeon/site exec playwright install --with-deps chromium
+      # Postgres 17 and MinIO through testcontainers, on the runner's Docker.
+      - run: pnpm test
+      - run: pnpm client:size
+
+  rust:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: cargo-deny
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: rust
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo deny check
+
+  napi:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-x64-gnu, runner: ubuntu-24.04 }
+          - { target: linux-arm64-gnu, runner: ubuntu-24.04-arm }
+          - { target: darwin-arm64, runner: blacksmith-6vcpu-macos-27 }
+    name: napi (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: napi
+      # Native build on each runner, then the binding's tests (shared vectors).
+      - run: pnpm --filter @openodeon/core-node test
+
+  wasm:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: wasm-pack
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: wasm
+      - run: pnpm --filter @openodeon/core-wasm test
+      - run: pnpm wasm:size
+
+  decoders:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lang: swift, runner: blacksmith-6vcpu-macos-27 }
+          - { lang: kotlin, runner: ubuntu-24.04 }
+          - { lang: rust, runner: ubuntu-24.04 }
+    name: decoders (${{ matrix.lang }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.lang == 'kotlin'
+        uses: fwilhe2/setup-kotlin@b325539ca8f6e1d9ee04efed06f49bdbf5426dbb # v2.1
+        with:
+          version: 2.4.21
+      # The generated decoders against the cases and the server's output. Decoders frozen from a
+      # superseded protocol run here too, once one exists.
+      - run: sh packages/codegen/scripts/verify-${{ matrix.lang }}.sh
+
+  # The XCFramework and its Swift package's tests, then the iOS app's unit and golden tests on it.
+  # The image carries the Xcode and the simulator runtime the golden references are valid on
+  # (apps/ios/scripts/test.sh).
+  ios:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
+    runs-on: blacksmith-6vcpu-macos-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # test.sh checks the golden tests' fixtures against the schema, which needs the workspace.
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: apple
+      # test.sh generates the project with xcodegen and lints with swiftlint.
+      - run: brew install xcodegen swiftlint
+      # Xcode 27.2, whose simulator runtime is iOS 27.2. The image selects an earlier 27.
+      - name: Xcode 27.2 and its simulator runtime
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list runtimes | grep -q 'iOS 27\.2 '
+      - run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
+      - run: swift test --package-path crates/bindings-uniffi
+      - run: sh apps/ios/scripts/test.sh
+
+  # The AAR (crates/bindings-uniffi/scripts/build-aar.sh, which test.sh runs), then the Android app
+  # on it: unit tests with the Rust core on the JVM, the golden images and a debug build.
+  android:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
+    runs-on: blacksmith-8vcpu-ubuntu-2404
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: cargo-ndk
+      - uses: fwilhe2/setup-kotlin@b325539ca8f6e1d9ee04efed06f49bdbf5426dbb # v2.1
+        with:
+          version: 2.4.21
+      # Install the pinned toolchain once: the AAR and the host build of the core both use it.
+      - run: rustup toolchain install
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: android
+      # Gradle's downloads.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('apps/android/gradle/**', 'apps/android/**/*.gradle*') }}
+      # Gradle and the tests on JDK 17, with the image's Android SDK and NDK (ANDROID_HOME).
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      # Node from .nvmrc for test.sh's license gate (scripts/licenses/licenses.ts).
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: sh apps/android/scripts/test.sh
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-goldens
+          path: apps/android/app/build/outputs/roborazzi
+
+  compose:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.compose != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      # The Compose test signs in to the admin in Chromium.
+      - run: pnpm --filter @openodeon/admin exec playwright install --with-deps chromium
+      # odeon init, backup, restore and upgrades on a real Compose install.
+      - run: pnpm --filter @openodeon/cli test:compose
+
+  # The admin in Chromium against the real server and Postgres 17 in Docker: the main
+  # flows, then every main screen in the en-XA pseudo-locale.
+  admin-e2e:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.admin_e2e != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Building the admin builds the wasm binding (the site editor's engine).
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: wasm-pack
+      - run: rustup toolchain install
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: bindings
+      # The server needs the napi binding; the server serves the built admin.
+      - run: pnpm exec turbo run build --filter=@openodeon/admin --filter=@openodeon/core-node
+      - run: pnpm admin:size
+      # Firefox and WebKit run the site editor's preview frame spec only (playwright.config.ts).
+      - run: pnpm --filter @openodeon/admin exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm --filter @openodeon/admin test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: admin-e2e
+          path: apps/admin/test-results
+
+  # The committed OpenAPI document and the SDK generated from it are current.
+  #
+  # Not run until the first release is cut, since there is nothing to stay compatible
+  # with: `node scripts/release/check.ts` (lint job), `pnpm release:upgrade-dumps` (a job of its
+  # own), and here `pnpm openapi:breaking` and `pnpm mcp:breaking` against the base branch and
+  # `pnpm contract:breaking` against the releases (its warnings against the base branch), with
+  # their `--self-test`s.
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm openapi:check
+      - run: pnpm sdk:check

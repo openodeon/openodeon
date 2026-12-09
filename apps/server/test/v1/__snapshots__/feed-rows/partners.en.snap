@@ -1,0 +1,28 @@
+{
+  "proto": 1,
+  "collection": "partners",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "ba470000-0000-4000-8000-000000000001",
+      "name": "Brasserie du Coin",
+      "logoId": "3ed1a000-0000-4000-8000-000000000003",
+      "links": [
+        {
+          "kind": "website",
+          "url": "https://brasserie.example"
+        }
+      ],
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000004"
+      ],
+      "schemaVersion": 1,
+      "position": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

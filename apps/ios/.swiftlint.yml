@@ -1,0 +1,64 @@
+# SwiftLint over the apps' sources and tests (`swiftlint lint --strict`, which scripts/test.sh
+# runs). Only the rules named here run, and only rules that find a crash or a bug: nothing about
+# formatting, naming, length or style. A rule that is noise here is left out rather than disabled
+# line by line. The test directories take the force unwraps, tries and casts back out
+# (their own .swiftlint.yml): a failure there fails the test.
+only_rules:
+  # Crashes on nil, on an error, on another type.
+  - force_unwrapping
+  - force_try
+  - force_cast
+  - implicitly_unwrapped_optional
+  # Retain cycles, dangling references, observers that never go away.
+  - weak_delegate
+  - class_delegate_protocol
+  - unowned_variable_capture
+  - discarded_notification_center_observer
+  - notification_center_detachment
+  # Code that does not do what it reads as.
+  - duplicate_conditions
+  - duplicate_enum_cases
+  - duplicated_key_in_dictionary_literal
+  - identical_operands
+  - unused_optional_binding
+  - unused_closure_parameter
+  - unused_setter_value
+  - unused_control_flow_label
+  - unused_enumerated
+  - self_in_property_initialization
+  - compiler_protocol_init
+  - dynamic_inline
+  - reduce_boolean
+  - nsobject_prefer_isequal
+  - ns_number_init_as_function_reference
+  - non_optional_string_data_conversion
+  - overridden_super_call
+  - prohibited_super_call
+  - incompatible_concurrency_annotation
+  - unavailable_condition
+  - discouraged_direct_init
+  - valid_ibinspectable
+  - duplicate_imports
+  - invisible_character
+  - orphaned_doc_comment
+  # APIs with a safer successor.
+  - legacy_cggeometry_functions
+  - legacy_constant
+  - legacy_constructor
+  - legacy_hashing
+  - legacy_nsgeometry_functions
+  - legacy_random
+  # Tests that do not run or check nothing.
+  - private_unit_test
+  - empty_xctest_method
+  # The disable comments themselves.
+  - invalid_swiftlint_command
+  - superfluous_disable_command
+  - blanket_disable_command
+
+# Generated (the decoders) and the core's bindings (crates/bindings-uniffi) are outside these.
+included:
+  - Sources
+  - OpenodeonTests
+  - OpenodeonSnapshotTests
+  - OpenodeonScanTests

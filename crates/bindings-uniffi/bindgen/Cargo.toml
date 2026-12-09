@@ -1,0 +1,21 @@
+# The uniffi-bindgen CLI, used by the scripts in ../scripts to generate the Swift and Kotlin
+# sources. It is its own workspace so its build-time dependencies (askama, clap, ...) stay out
+# of the shipped dependency graph that `cargo deny` checks at the root. One of them,
+# basic-toml, is marked unmaintained (RUSTSEC-2026-0374) and would fail that check. It runs at
+# build time only and is in no shipped binary.
+[package]
+name = "openodeon-uniffi-bindgen"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/main.rs"
+
+[dependencies]
+# Must equal the uniffi version in the root Cargo.toml.
+uniffi = { version = "=0.33.0", features = ["cli"] }

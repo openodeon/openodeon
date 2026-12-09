@@ -1,0 +1,58 @@
+// openodeon Go: a second build of this app that opens the draft of any event's app from a
+// link or a QR code, without editing tracked files and without renaming a task.
+//
+//   ./gradlew :app:assembleDebug -Pgo     openodeon Go: com.openodeon.go, no bundled content
+//   ./gradlew :app:assembleDebug          today's app, unchanged
+//
+// What differs, all decided here: the application id (installable beside the event's app), the
+// label, the launcher icon (src/go/res), BuildConfig.GO, the `openodeon-go` URL scheme on
+// MainActivity, no bundled content, no notification or boot permissions and no reminder receiver,
+// and Google's code scanner with the one class that uses it (src/go/kotlin). The Kotlin namespace
+// stays com.openodeon.app.
+//
+// Not product flavors: they would rename assembleDebug, which test.sh and the build agent's lanes
+// call. Not the tenant seam either: Go is not an event's app, so -Pgo with -Ptenant is an error.
+//
+// Applied by app/build.gradle.kts before tenant.gradle. Groovy, like tenant.gradle, so it reaches
+// the Android extensions without the plugin's classes on its classpath. Without -Pgo (or with
+// -Pgo=false) it changes nothing.
+def goFlag = providers.gradleProperty('go').getOrNull()
+if (goFlag == null || goFlag == 'false') return
+
+def tenantPath = providers.gradleProperty('tenant').getOrNull()
+if (tenantPath != null && !tenantPath.isEmpty()) {
+    throw new GradleException('-Pgo and -Ptenant cannot be combined: openodeon Go is not an event\'s app')
+}
+
+android {
+    defaultConfig {
+        applicationId 'com.openodeon.go'
+        buildConfigField 'boolean', 'GO', 'true'
+    }
+}
+
+// Nothing bundled: the snapshot comes from the link. The bundle task copies an empty directory, so
+// a previous build's content left in its output does not end up in the APK.
+def emptyBundle = layout.buildDirectory.dir('generated/go/empty-bundle').get().asFile
+emptyBundle.mkdirs()
+tasks.named('bundleAssets') { source.set(emptyBundle) }
+
+// The scanner lives in Play services; only Go has it (the event's app has no Play services code,
+// settings.gradle.kts). Main code finds PlayCodeScanner by name (go/CodeScanner.kt). Google's
+// scanner needs no camera permission and no scanner code here. The price is Play services and its
+// telemetry components in Go's APK.
+def libs = extensions.getByType(VersionCatalogsExtension).named('libs')
+dependencies {
+    implementation libs.findLibrary('play-services-code-scanner').get()
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory(file('src/go/kotlin').path)
+        // The launcher icon.
+        variant.sources.res?.addStaticSourceDirectory(file('src/go/res').path)
+        // Label, URL scheme, and what Go leaves out of the main manifest.
+        variant.sources.manifests.addStaticManifestFile(file('src/go/AndroidManifest.xml').path)
+    }
+}
+logger.lifecycle('go: com.openodeon.go (openodeon Go)')

@@ -1,0 +1,25 @@
+<section data-block-id="fx-countdown-custom" class="band countdown countdown-inline" data-odeon-countdown="2027-03-01T17:00:00Z">
+<div class="wrap countdown-row">
+<h2 class="block-heading countdown-heading">Line-up announcement</h2>
+<div class="countdown-clock" role="timer" data-odeon-countdown-clock="true" hidden="">
+<span class="countdown-unit" data-odeon-countdown-unit="days">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="days" data-one="day">
+</small>
+</span>
+<span class="countdown-unit" data-odeon-countdown-unit="hours">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="hours" data-one="hour">
+</small>
+</span>
+<span class="countdown-unit" data-odeon-countdown-unit="minutes">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="minutes" data-one="minute">
+</small>
+</span>
+</div>
+<p class="countdown-date">
+<time datetime="2027-03-01T17:00:00Z">March 1, 2027</time> · <time datetime="2027-03-01T17:00:00Z">6:00 PM</time>
+</p>
+</div>
+</section>

@@ -1,0 +1,10 @@
+<div data-block-id="fx-cards-list" class="oa-cards">
+<div class="oa-cards-list">
+<a class="oa-card oa-cards-row" href="mailto:volunteers@festival.example">
+<span class="oa-cards-texts">
+<span class="oa-cards-heading">Volunteer</span>
+<span class="oa-cards-link">volunteers@festival.example</span>
+</span>
+</a>
+</div>
+</div>

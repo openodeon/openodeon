@@ -1,0 +1,4 @@
+# Blacksmith's runner labels (.github/workflows/openodeon-go.yml), which actionlint does not know.
+self-hosted-runner:
+  labels:
+    - blacksmith-*

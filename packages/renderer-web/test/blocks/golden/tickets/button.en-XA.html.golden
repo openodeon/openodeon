@@ -1,0 +1,7 @@
+<section data-block-id="fx-tickets-button" class="band tickets tickets-button">
+<div class="wrap">
+<p class="tickets-cta">
+<a class="cta" href="https://tickets.example/demo-2027" rel="noopener">Get your tickets</a>
+</p>
+</div>
+</section>

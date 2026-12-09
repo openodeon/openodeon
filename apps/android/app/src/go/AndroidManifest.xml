@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- openodeon Go only (go.gradle adds it over the main manifest). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- No push and no reminders in Go: neither the permission to notify nor the boot broadcast. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+
+    <!-- The product name, the same in every language, like the main manifest's. -->
+    <application
+        android:label="openodeon Go"
+        android:icon="@mipmap/go_launcher"
+        tools:replace="android:label">
+
+        <!-- openodeon-go://open?link=<the https address of the link>, from /go/{token} or a QR code. -->
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="openodeon-go" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".reminders.ReminderReceiver"
+            tools:node="remove" />
+
+        <!-- A preview counts nothing and sends nothing. -->
+        <service
+            android:name=".insights.StatsJob"
+            tools:node="remove" />
+    </application>
+</manifest>

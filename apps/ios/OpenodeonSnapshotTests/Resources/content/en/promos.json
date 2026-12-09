@@ -1,0 +1,40 @@
+{
+  "proto": 1,
+  "collection": "promos",
+  "cursor": "7700000000000000000201",
+  "upserts": [
+    {
+      "id": "9b0a0000-0000-4000-8000-000000000001",
+      "image": {
+        "id": "3ed1a000-0000-4000-8000-000000000003",
+        "url": "http://localhost:3330/v1/media-files/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/uaDu-7PRa6i-mrR55QCMrr",
+        "width": 240,
+        "height": 80,
+        "alt": "Brasserie du Coin logo"
+      },
+      "link": {
+        "kind": "url",
+        "url": "https://brasserie.example/festival"
+      },
+      "placements": [
+        {
+          "slot": "block",
+          "weight": 1
+        },
+        {
+          "slot": "lineup",
+          "weight": 2
+        },
+        {
+          "slot": "place",
+          "weight": 1,
+          "targetIds": [
+            "91ace000-0000-4000-8000-000000000001"
+          ]
+        }
+      ],
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

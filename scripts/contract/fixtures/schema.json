@@ -1,0 +1,74 @@
+{
+  "protocol": { "current": 1 },
+  "blocks": [
+    {
+      "type": "lineup@1",
+      "props": {
+        "type": "object",
+        "properties": {
+          "heading": { "type": "string", "maxLength": 200 },
+          "columns": { "type": "integer", "minimum": 1, "maximum": 6 }
+        },
+        "required": ["columns"]
+      }
+    }
+  ],
+  "$defs": {
+    "Place": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "name": {
+          "type": "object",
+          "propertyNames": { "type": "string" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "kind": { "type": "string", "enum": ["stage", "room"] },
+        "slug": { "type": "string", "pattern": "^[a-z]+$" },
+        "capacity": { "type": "number" },
+        "rank": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 10 },
+        "geometry": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string", "const": "Point" },
+                "coordinates": {
+                  "type": "array",
+                  "items": { "type": "number" },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "required": ["type", "coordinates"]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string", "const": "LineString" },
+                "coordinates": { "type": "array", "items": { "type": "array" } }
+              },
+              "required": ["type", "coordinates"]
+            }
+          ]
+        },
+        "editionId": { "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }] },
+        "blocks": {
+          "type": "array",
+          "items": { "oneOf": [{ "$ref": "#/$defs/StoredLineupBlock" }] }
+        }
+      },
+      "required": ["id", "name"]
+    },
+    "StoredLineupBlock": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "const": "lineup@1" },
+        "variant": { "type": "string", "enum": ["grid", "list"] }
+      },
+      "required": ["id", "type"]
+    }
+  }
+}

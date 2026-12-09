@@ -1,0 +1,21 @@
+<div data-block-id="fx-image-single" class="oa-image">
+<figure class="oa-image-figure" style="--ratio:1.5">
+<span class="oa-media oa-image-picture">
+<span class="oa-art" style="--art-x:40px;--art-y:8px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1r9wi7g" x1="0.97" y1="0" x2="0.03" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.7">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.78">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1r9wi7g)">
+</rect>
+</svg>
+</span>
+</span>
+<figcaption class="oa-image-caption">The main stage</figcaption>
+</figure>
+</div>

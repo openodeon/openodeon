@@ -1,0 +1,17 @@
+[package]
+name = "openodeon-sync"
+version = "0.0.0"
+description = "openodeon feed sync: cursors, delta merge, tombstones, favorites last-writer-wins."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+openodeon-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

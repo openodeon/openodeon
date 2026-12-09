@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/openodeon/openodeon/security/policy
+    about: Not in a public issue. The security policy says how to report it privately.

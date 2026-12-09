@@ -1,0 +1,16 @@
+<section data-block-id="fx-faq-default" class="band faq faq-accordion">
+<div class="wrap">
+<div class="faq-group">
+<div class="faq-items">
+<details class="faq-item">
+<summary class="faq-question">Can I bring water?</summary>
+<div class="faq-answer">
+<div class="md">
+<p>Yes, in a plastic bottle of up to <strong>1 litre</strong>.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+</section>

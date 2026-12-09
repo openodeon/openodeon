@@ -1,0 +1,37 @@
+# The map on the bundled content (chanclachella), offline: the Map tab's map with its list, a
+# place picked from the list, its page leading to the map screen on that place ("See on map"),
+# back to the sheet's list, and a feature's page opened from the sheet.
+#
+#   scripts/test.sh --maestro      (takes the device offline around the flow; English device language)
+appId: com.openodeon.app
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: unset
+      location: deny
+- tapOn: "Map"
+- assertVisible: "Search the map"
+# A swipe raises the sheet, then a place is picked from its list.
+- swipe:
+    start: 50%, 85%
+    end: 50%, 20%
+- scrollUntilVisible:
+    element: "Food court"
+    direction: DOWN
+- tapOn: "Food court"
+- assertVisible: "Directions"
+- scrollUntilVisible:
+    element: "See details"
+    direction: DOWN
+- tapOn: "See details"
+- assertVisible: "Food court"
+- assertVisible: "See on map"
+- tapOn: "See on map"
+# The sheet opens at half height on the place.
+- assertVisible: "Directions"
+- assertVisible: "Share"
+# Back closes the place: the sheet lists what the map draws.
+- back
+- assertVisible: "Search the map"
+- assertVisible: "Campsite"

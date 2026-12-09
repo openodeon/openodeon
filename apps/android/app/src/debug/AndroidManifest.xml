@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- A push without Firebase, for testing the receive path (DebugPushReceiver). Debug builds only. -->
+        <receiver
+            android:name=".debug.DebugPushReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

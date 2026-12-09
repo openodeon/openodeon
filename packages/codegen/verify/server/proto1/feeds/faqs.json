@@ -1,0 +1,26 @@
+{
+  "proto": 1,
+  "collection": "faqs",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "faa00000-0000-4000-8000-000000000001",
+      "question": "Puis-je apporter de l'eau ?",
+      "answer": "Oui, dans une bouteille en plastique d'**1 litre** au plus.",
+      "tagIds": ["7a900000-0000-4000-8000-000000000003"],
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "faa00000-0000-4000-8000-000000000002",
+      "deletedAt": "2027-07-01T00:00:00Z"
+    }
+  ]
+}

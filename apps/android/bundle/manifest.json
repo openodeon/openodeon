@@ -1,0 +1,37 @@
+{
+  "apiUrl": "http://localhost:3000",
+  "event": "5adb5d25-9de6-45f9-992c-8ec6772c2dd5",
+  "defaultLocale": "es",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "feeds": [
+    "activities",
+    "activity-types",
+    "articles",
+    "categories",
+    "collection:campsites",
+    "collection:food-stalls",
+    "collections",
+    "faqs",
+    "forms",
+    "map-features",
+    "maps",
+    "media",
+    "participants",
+    "partners",
+    "places",
+    "promos",
+    "sessions",
+    "tags",
+    "ticket-types"
+  ],
+  "mapStyles": [
+    "af7525b504735867c973fb75da728fa3b731ef2257ea0614d2ea38e0b36b5ddc"
+  ],
+  "source": {
+    "release": "dae48d4ffc14",
+    "url": "https://github.com/openodeon/openodeon/tree/dae48d4ffc141b3d9949a556bda59f754fa23bd7"
+  }
+}

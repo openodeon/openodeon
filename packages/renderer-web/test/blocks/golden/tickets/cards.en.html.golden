@@ -1,0 +1,34 @@
+<section data-block-id="fx-tickets-cards" class="band tickets tickets-cards">
+<div class="wrap">
+<h2 class="block-heading">Tickets</h2>
+<p class="tickets-text">Children under 12 come free.</p>
+<ul class="tickets-types">
+<li class="tickets-type tickets-highlight" data-availability="onSale">
+<h3 class="tickets-name">3-day pass</h3>
+<p class="tickets-price">
+<b>€129.50</b>
+<small> plus fees</small>
+</p>
+<p class="tickets-details">All three days, camping included.</p>
+<p class="tickets-action">
+<a class="cta" href="https://tickets.example/demo-2027/pass" rel="noopener">Buy</a>
+</p>
+</li>
+<li class="tickets-type" data-availability="comingSoon">
+<h3 class="tickets-name">Day ticket</h3>
+<p class="tickets-price">
+<b>€55.50</b>
+</p>
+<p class="tickets-action">
+<span class="tickets-state tickets-comingSoon">Coming soon</span>
+</p>
+</li>
+<li class="tickets-type" data-availability="soldOut">
+<h3 class="tickets-name">VIP</h3>
+<p class="tickets-action">
+<span class="tickets-state tickets-soldOut">Sold out</span>
+</p>
+</li>
+</ul>
+</div>
+</section>

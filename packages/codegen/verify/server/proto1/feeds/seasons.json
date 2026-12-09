@@ -1,0 +1,27 @@
+{
+  "proto": 1,
+  "collection": "seasons",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "5ea50000-0000-4000-8000-000000000001",
+      "name": "Saison 2026-2027",
+      "startsOn": "2026-09-01",
+      "endsOn": "2027-06-30",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    },
+    {
+      "id": "5ea50000-0000-4000-8000-000000000002",
+      "name": "Saison 2027-2028",
+      "startsOn": "2027-09-01",
+      "endsOn": "2028-06-30",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

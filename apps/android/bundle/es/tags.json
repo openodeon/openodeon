@@ -1,0 +1,211 @@
+{
+  "proto": 1,
+  "collection": "tags",
+  "cursor": "9290000000000000000372",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+      "kind": "genre",
+      "name": "Roots",
+      "position": 0,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.713006Z"
+    },
+    {
+      "id": "b10c5c41-df88-46b3-8d95-b3034d69faa3",
+      "kind": "genre",
+      "name": "Dub",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.714973Z"
+    },
+    {
+      "id": "c016df2c-c18a-409f-8db0-fd31c30c578e",
+      "kind": "genre",
+      "name": "Dancehall",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.716326Z"
+    },
+    {
+      "id": "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+      "kind": "genre",
+      "name": "Ska y rocksteady",
+      "position": 3,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.717832Z"
+    },
+    {
+      "id": "601f5850-f787-4ad9-8e27-0b264d3e0e2f",
+      "kind": "genre",
+      "name": "Afrobeat",
+      "position": 4,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.719373Z"
+    },
+    {
+      "id": "fb3112b4-d4f5-49b5-aedc-7cf2500f4567",
+      "kind": "genre",
+      "name": "Cumbia",
+      "position": 5,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.720878Z"
+    },
+    {
+      "id": "b51b7c60-2e54-4cf1-8a1f-fe5a7b603451",
+      "kind": "genre",
+      "name": "Músicas del mundo",
+      "position": 6,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.722358Z"
+    },
+    {
+      "id": "9741588d-f971-4a2f-a3c0-7b5567f04f96",
+      "kind": "genre",
+      "name": "Mestizaje",
+      "position": 7,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.72383Z"
+    },
+    {
+      "id": "888cbade-0c4f-4536-a544-46e85844751c",
+      "kind": "audience",
+      "name": "En familia",
+      "position": 8,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.725318Z"
+    },
+    {
+      "id": "2113488c-b818-4c6c-9349-f04fb6ee7687",
+      "kind": "audience",
+      "name": "Todos los públicos",
+      "position": 9,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.726848Z"
+    },
+    {
+      "id": "647d7c3f-0e04-4e9f-b120-ae8d946f7f47",
+      "kind": "audience",
+      "name": "Para empezar",
+      "position": 10,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.728385Z"
+    },
+    {
+      "id": "a315dff7-7e01-43e1-ad7f-954342bb124d",
+      "kind": "audience",
+      "name": "Adultos",
+      "position": 11,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.729795Z"
+    },
+    {
+      "id": "014ac03d-7885-4bc6-bfaf-0b38f877b89c",
+      "kind": "faq-category",
+      "name": "Cómo llegar",
+      "position": 12,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.731159Z"
+    },
+    {
+      "id": "18414b3a-5068-41fe-9fb5-fe6e13736fd6",
+      "kind": "faq-category",
+      "name": "Acampada",
+      "position": 13,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.732505Z"
+    },
+    {
+      "id": "f5262cca-2959-4d56-a739-07689ff4849a",
+      "kind": "faq-category",
+      "name": "Entradas y pagos",
+      "position": 14,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.733861Z"
+    },
+    {
+      "id": "9614f858-0c54-4adc-84a0-88d39a94c9f1",
+      "kind": "faq-category",
+      "name": "En el recinto",
+      "position": 15,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.735287Z"
+    },
+    {
+      "id": "9f6c3a25-24b6-4d10-9c3c-3c57d09ceeda",
+      "kind": "faq-category",
+      "name": "Con peques",
+      "position": 16,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.736555Z"
+    },
+    {
+      "id": "481ea0a4-05b9-4bdc-9f24-562c57e6f920",
+      "kind": "faq-category",
+      "name": "Accesibilidad",
+      "position": 17,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.73795Z"
+    },
+    {
+      "id": "a7981bac-a37f-42b6-ad26-39e84dda2b1a",
+      "kind": "partner-tier",
+      "name": "Patrocinadores principales",
+      "position": 18,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.742716Z"
+    },
+    {
+      "id": "c929f32f-3024-4f8a-9a1f-5b0fa838463c",
+      "kind": "partner-tier",
+      "name": "Colaboradores",
+      "position": 19,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.745179Z"
+    },
+    {
+      "id": "46aa3de7-5f74-4651-b842-f1d59d2e895d",
+      "kind": "partner-tier",
+      "name": "Medios colaboradores",
+      "position": 20,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.747844Z"
+    },
+    {
+      "id": "b761b4a7-5f16-4604-9bc4-5cc29468f251",
+      "kind": "place-type",
+      "name": "Comer y beber",
+      "position": 21,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.750769Z"
+    },
+    {
+      "id": "67a068a9-ba8a-4f41-b5f4-666a9e02c905",
+      "kind": "place-type",
+      "name": "Servicios",
+      "position": 22,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.75602Z"
+    },
+    {
+      "id": "1e99eb14-0b7d-4dcf-a9cc-87f9e96f1d84",
+      "kind": "place-type",
+      "name": "Transporte",
+      "position": 23,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.758283Z"
+    },
+    {
+      "id": "50eb4639-ca69-4d3b-b73e-450322115abd",
+      "kind": "place-type",
+      "name": "Acampada",
+      "position": 24,
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:14.759896Z"
+    }
+  ],
+  "tombstones": []
+}

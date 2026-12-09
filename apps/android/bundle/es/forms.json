@@ -1,0 +1,207 @@
+{
+  "proto": 1,
+  "collection": "forms",
+  "cursor": "9430000000000000001890",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "8884ae27-c486-4538-b3d5-85c4124471e9",
+      "key": "contest",
+      "name": "Cervezas Faro Rojo contest",
+      "title": "Gana dos abonos para el año que viene",
+      "intro": "Cervezas Faro Rojo regala dos abonos para Chanclachella del año que viene a cinco personas. Responde antes del último día: el sorteo es al día siguiente y avisamos a los ganadores por correo.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Tu nombre",
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "Correo electrónico",
+          "required": true
+        },
+        {
+          "key": "day",
+          "type": "select",
+          "label": "¿Qué día te gustó más?",
+          "required": true,
+          "options": [
+            {
+              "value": "day1",
+              "label": "Día 1"
+            },
+            {
+              "value": "day2",
+              "label": "Día 2"
+            },
+            {
+              "value": "day3",
+              "label": "Día 3"
+            },
+            {
+              "value": "day4",
+              "label": "Día 4"
+            },
+            {
+              "value": "day5",
+              "label": "Día 5"
+            },
+            {
+              "value": "day6",
+              "label": "Día 6"
+            },
+            {
+              "value": "day7",
+              "label": "Día 7"
+            }
+          ]
+        },
+        {
+          "key": "news",
+          "type": "checkbox",
+          "label": "Quiero recibir las novedades de Cervezas Faro Rojo"
+        }
+      ],
+      "submitLabel": "Participar",
+      "successMessage": "Ya participas en el sorteo. ¡Suerte!",
+      "consentText": "Acepto que Cervezas Faro Rojo y Chanclachella guarden mi nombre y mi dirección para sortear los premios y avisar a los ganadores.",
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.404437Z"
+    },
+    {
+      "id": "b5be5f91-2ce8-4fe8-8354-89b1d1a79cc6",
+      "key": "volunteers",
+      "name": "Volunteer sign-up",
+      "title": "Hazte voluntario",
+      "intro": "Únete al equipo que hace posible el festival. Son dos minutos.",
+      "fields": [
+        {
+          "key": "about",
+          "type": "step",
+          "label": "Sobre ti"
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Tu nombre",
+          "placeholder": "Nombre y apellidos",
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "Correo electrónico",
+          "required": true
+        },
+        {
+          "key": "phone",
+          "type": "phone",
+          "label": "Teléfono",
+          "help": "Con el prefijo del país. Solo llamamos durante el festival."
+        },
+        {
+          "key": "shifts",
+          "type": "step",
+          "label": "Tus turnos"
+        },
+        {
+          "key": "days",
+          "type": "multiselect",
+          "label": "¿Cuándo puedes ayudar?",
+          "required": true,
+          "options": [
+            {
+              "value": "setup",
+              "label": "Montaje"
+            },
+            {
+              "value": "festival",
+              "label": "Durante el festival"
+            },
+            {
+              "value": "teardown",
+              "label": "Desmontaje"
+            }
+          ]
+        },
+        {
+          "key": "team",
+          "type": "select",
+          "label": "¿Qué equipo?",
+          "required": true,
+          "options": [
+            {
+              "value": "bar",
+              "label": "Barra"
+            },
+            {
+              "value": "stage",
+              "label": "Escenario"
+            },
+            {
+              "value": "info",
+              "label": "Punto de información"
+            },
+            {
+              "value": "other",
+              "label": "Otro equipo"
+            }
+          ],
+          "display": "radio"
+        },
+        {
+          "key": "team_other",
+          "type": "text",
+          "label": "¿Cuál?",
+          "required": true,
+          "showIf": {
+            "field": "team",
+            "in": [
+              "other"
+            ]
+          }
+        },
+        {
+          "key": "hours",
+          "type": "number",
+          "label": "Horas al día",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "key": "arrival",
+          "type": "date",
+          "label": "Fecha de llegada"
+        },
+        {
+          "key": "perks",
+          "type": "info",
+          "label": "Lo que recibes",
+          "help": "Un abono para todo el festival, comidas en tus turnos y un sitio en el camping del equipo."
+        },
+        {
+          "key": "comment",
+          "type": "textarea",
+          "label": "¿Algo que debamos saber?"
+        }
+      ],
+      "submitLabel": "Apuntarme",
+      "successMessage": "**¡Gracias!** Te escribiremos en una semana.",
+      "successButtonLabel": "Volver al inicio",
+      "successButtonUrl": "/",
+      "maxSubmissions": 200,
+      "onePerEmail": true,
+      "closedMessage": "El equipo está completo. ¡Nos vemos en el festival!",
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.407873Z"
+    }
+  ],
+  "tombstones": []
+}

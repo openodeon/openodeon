@@ -1,0 +1,26 @@
+<section data-block-id="fx-countdown-edition" class="band countdown countdown-blocks" data-odeon-countdown="2027-07-08T22:00:00Z">
+<div class="wrap countdown-row">
+<h2 class="block-heading countdown-heading">It starts in</h2>
+<div class="countdown-clock" role="timer" data-odeon-countdown-clock="true" hidden="">
+<span class="countdown-unit" data-odeon-countdown-unit="days">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="days" data-one="day">
+</small>
+</span>
+<span class="countdown-unit" data-odeon-countdown-unit="hours">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="hours" data-one="hour">
+</small>
+</span>
+<span class="countdown-unit" data-odeon-countdown-unit="minutes">
+<b data-odeon-countdown-value="true">
+</b> <small data-odeon-countdown-label="true" data-other="minutes" data-one="minute">
+</small>
+</span>
+</div>
+<p class="countdown-text">Doors open at noon.</p>
+<p class="countdown-date">
+<time datetime="2027-07-08T22:00:00Z">July 9, 2027</time>
+</p>
+</div>
+</section>

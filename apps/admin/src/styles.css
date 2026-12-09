@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@openodeon/ui/theme.css";
+@source "../../../packages/ui/src";
+
+/* No rubber band past the edges of the page (a trackpad's big scroll on macOS). */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* The markdown preview: plain, readable defaults for micromark's HTML. */
+.prose-admin :where(p, ul, ol, blockquote, pre) {
+  margin-block: 0.5rem;
+}
+.prose-admin :where(ul) {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.prose-admin :where(ol) {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+}
+.prose-admin :where(a) {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.prose-admin :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  margin-block: 0.75rem 0.25rem;
+}
+.prose-admin :where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.25rem;
+}
+.prose-admin :where(blockquote) {
+  border-inline-start: 3px solid var(--border);
+  padding-inline-start: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/*
+ * The end of the shell's top bar (`TopBarEnd` in `shell/page.tsx`): the screen's other actions,
+ * its primary action, then the section's. A hairline parts the screen's from the section's when
+ * the bar has both.
+ */
+[data-top-bar-end]:has(> [data-top-bar-others] > *, > [data-top-bar-primary] > *)
+  > [data-top-bar-section]:not(:empty)::before {
+  content: "";
+  width: 1px;
+  height: 1.25rem;
+  background: var(--border);
+}
+/* "More actions" is there only for a narrow window with two or more other actions. */
+[data-top-bar-more] {
+  display: none;
+}
+
+/*
+ * A narrow window (below `sm`): the bar keeps to one line beside the title. Two or more other
+ * actions of the screen leave it for a list under it, which "More actions" opens.
+ */
+@media (width < 40rem) {
+  [data-top-bar-end]:has(> [data-top-bar-others] > * + *) > [data-top-bar-more] {
+    display: inline-flex;
+  }
+  [data-top-bar-others]:has(> * + *) {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 100%;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    min-width: 12rem;
+    margin-top: 0.75rem;
+    padding: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--surface);
+    color: var(--surface-foreground);
+    box-shadow: var(--shadow-lg);
+  }
+  [data-top-bar-end][data-open] > [data-top-bar-others]:has(> * + *) {
+    display: flex;
+  }
+  [data-top-bar-others]:has(> * + *) [data-slot="button"] {
+    justify-content: flex-start;
+  }
+  /*
+   * In the bar itself, a button whose icon comes first shows the icon alone, as a square: its
+   * label, an element after the icon, stays its accessible name.
+   */
+  [data-top-bar-end]
+    [data-slot="button"]:has(> svg:first-child):not([data-top-bar-others]:has(> * + *) *) {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+  [data-top-bar-end]
+    [data-slot="button"]:has(> svg:first-child):not([data-top-bar-others]:has(> * + *) *)
+    > :not(svg) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

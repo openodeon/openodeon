@@ -1,0 +1,23 @@
+<section data-block-id="fx-schedule-up-next" class="band schedule schedule-list">
+<div class="wrap">
+<div class="schedule-set">
+<ol class="sessions">
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000007">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+<span class="session-title">Sound engineering 101</span>
+<p class="session-place">Talks tent</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000008">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+<span class="session-title">Midnight Choir</span>
+<p class="session-place">Main stage · [2 ţîɱéš one]</p>
+</li>
+<li class="session" data-session-id="5e550000-0000-4000-8000-000000000013">
+<time datetime="2027-07-11T15:00:00Z" data-odeon-time-end="2027-07-11T16:00:00Z">5:00 – 6:00 PM</time>
+<span class="session-title">Les Étoiles</span>
+<p class="session-place">Main stage · [ŵîţĥ Aurore one]</p>
+</li>
+</ol>
+</div>
+</div>
+</section>

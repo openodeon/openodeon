@@ -1,0 +1,129 @@
+{
+  "protocol": { "current": 1 },
+  "blocks": [
+    {
+      "type": "lineup@1",
+      "surfaces": ["web", "app"],
+      "variants": ["grid", "list"],
+      "defaultVariant": "grid",
+      "children": false,
+      "propsStruct": "LineupProps"
+    },
+    {
+      "type": "section@1",
+      "surfaces": ["web", "app"],
+      "variants": ["plain"],
+      "defaultVariant": "plain",
+      "children": true,
+      "propsStruct": "SectionProps"
+    }
+  ],
+  "types": [
+    { "kind": "enum", "name": "QuerySource", "file": "Query", "values": ["sessions", "places"] },
+    {
+      "kind": "struct",
+      "name": "DataQueryFilter",
+      "file": "Query",
+      "fields": [{ "name": "day", "type": { "k": "string" }, "optional": true }]
+    },
+    {
+      "kind": "struct",
+      "name": "OtherFilter",
+      "file": "Query",
+      "fields": [{ "name": "day", "type": { "k": "string" }, "optional": true }]
+    },
+    {
+      "kind": "struct",
+      "name": "DataQuery",
+      "file": "Query",
+      "fields": [
+        { "name": "source", "type": { "k": "named", "name": "QuerySource" }, "optional": false },
+        { "name": "filter", "type": { "k": "named", "name": "DataQueryFilter" }, "optional": true }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "LineupProps",
+      "file": "Blocks",
+      "fields": [
+        { "name": "heading", "type": { "k": "string" }, "optional": true },
+        { "name": "query", "type": { "k": "named", "name": "DataQuery" }, "optional": false },
+        { "name": "columns", "type": { "k": "int" }, "optional": false },
+        { "name": "ratio", "type": { "k": "double" }, "optional": true },
+        { "name": "extra", "type": { "k": "json" }, "optional": true }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "SectionProps",
+      "file": "Blocks",
+      "fields": [{ "name": "title", "type": { "k": "string" }, "optional": false }]
+    },
+    {
+      "kind": "struct",
+      "name": "MapPoint",
+      "file": "Entities",
+      "fields": [
+        {
+          "name": "coordinates",
+          "type": { "k": "array", "of": { "k": "double" } },
+          "optional": false
+        }
+      ]
+    },
+    {
+      "kind": "union",
+      "name": "MapGeometry",
+      "file": "Entities",
+      "tag": "type",
+      "variants": [
+        { "tag": "Point", "struct": "MapPoint" },
+        { "tag": "Area", "struct": "MapPoint" }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PlaceUpsert",
+      "file": "Feed",
+      "fields": [
+        { "name": "id", "type": { "k": "string" }, "optional": false },
+        { "name": "name", "type": { "k": "string" }, "optional": false },
+        { "name": "geometry", "type": { "k": "named", "name": "MapGeometry" }, "optional": true },
+        { "name": "tags", "type": { "k": "array", "of": { "k": "string" } }, "optional": true },
+        { "name": "labels", "type": { "k": "map", "of": { "k": "string" } }, "optional": true },
+        { "name": "blocks", "type": { "k": "blocks" }, "optional": true }
+      ]
+    },
+    {
+      "kind": "struct",
+      "name": "PlacesFeed",
+      "file": "Feed",
+      "fields": [
+        {
+          "name": "upserts",
+          "type": { "k": "array", "of": { "k": "named", "name": "PlaceUpsert" } },
+          "optional": false
+        }
+      ]
+    },
+    { "kind": "enum", "name": "StatMetric", "file": "Insights", "values": ["view", "click"] },
+    {
+      "kind": "union",
+      "name": "StatTarget",
+      "file": "Insights",
+      "tag": "kind",
+      "variants": [{ "tag": "screen", "struct": "StatsCount" }]
+    },
+    {
+      "kind": "struct",
+      "name": "StatsCount",
+      "file": "Insights",
+      "fields": [
+        { "name": "m", "type": { "k": "named", "name": "StatMetric" }, "optional": false },
+        { "name": "n", "type": { "k": "int" }, "optional": false },
+        { "name": "d", "type": { "k": "int" }, "optional": true },
+        { "name": "w", "type": { "k": "double" }, "optional": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<section data-block-id="fx-image-single" class="band image image-single">
+<div class="wrap">
+<div class="image-list">
+<figure class="image-item">
+<a class="image-open" href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" title="Im Vollbild ansehen" data-odeon-picture="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.avif 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.avif 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.avif 960w" sizes="(min-width:1216px) 1216px, 100vw"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w320.webp 320w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w640.webp 640w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960.webp 960w" sizes="(min-width:1216px) 1216px, 100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"/>
+</picture>
+</a>
+<figcaption>The main stage</figcaption>
+</figure>
+</div>
+</div>
+<dialog class="image-viewer" aria-label="Bilder" data-odeon-viewer="">
+<div class="image-viewer-bar">
+<p class="image-viewer-position" aria-live="polite" data-odeon-viewer-position="{index} von {count}" hidden="">
+</p>
+<form method="dialog">
+<button type="submit" class="image-viewer-button image-viewer-close" aria-label="Schließen">
+<span aria-hidden="true">×</span>
+</button>
+</form>
+</div>
+<div class="image-viewer-track" data-odeon-viewer-track="">
+</div>
+<button type="button" class="image-viewer-button image-viewer-previous" aria-label="Vorheriges Bild" data-odeon-viewer-previous="" hidden="">‹</button>
+<button type="button" class="image-viewer-button image-viewer-next" aria-label="Nächstes Bild" data-odeon-viewer-next="" hidden="">›</button>
+</dialog>
+</section>

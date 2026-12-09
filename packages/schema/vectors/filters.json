@@ -1,0 +1,97 @@
+{
+  "description": "Visitor filter vectors (packages/schema/src/filters.ts, CONTRACT.md \"Visitor filters\"). layout: the numbers of options of a block's filters and how it draws them (chips, bar or null for no filter). picks: a pick as written in the address, the options, the values kept, and the pick written back. lists: items with their values per filter, picks per filter; expected.kept: the ids the picks keep, in order; expected.counts: per filter and option, the items the option would keep with the other filters' picks. labels: a tag kind's slug and its name when the block gives the filter none.",
+  "layout": [
+    { "options": [], "expected": null },
+    { "options": [1], "expected": null },
+    { "options": [2], "expected": "chips" },
+    { "options": [6], "expected": "chips" },
+    { "options": [7], "expected": "bar" },
+    { "options": [40], "expected": "bar" },
+    { "options": [3, 1], "expected": "chips" },
+    { "options": [3, 3], "expected": "bar" },
+    { "options": [3, 8, 22, 40, 14, 12], "expected": "bar" }
+  ],
+  "picks": [
+    { "written": null, "options": ["a", "b", "c"], "kept": [], "rewritten": "" },
+    { "written": "", "options": ["a", "b", "c"], "kept": [], "rewritten": "" },
+    { "written": "c,a", "options": ["a", "b", "c"], "kept": ["a", "c"], "rewritten": "a,c" },
+    { "written": "b,b,z", "options": ["a", "b", "c"], "kept": ["b"], "rewritten": "b" },
+    { "written": "z", "options": ["a", "b", "c"], "kept": [], "rewritten": "" },
+    {
+      "written": "2027-07-11,2027-07-09",
+      "options": ["2027-07-09", "2027-07-10", "2027-07-11"],
+      "kept": ["2027-07-09", "2027-07-11"],
+      "rewritten": "2027-07-09,2027-07-11"
+    }
+  ],
+  "lists": [
+    {
+      "name": "no pick keeps everything",
+      "options": { "genre": ["drama", "comedy"], "day": ["d1", "d2"] },
+      "items": [
+        { "id": "f1", "values": { "genre": ["drama"], "day": ["d1"] } },
+        { "id": "f2", "values": { "genre": ["comedy"], "day": ["d1", "d2"] } },
+        { "id": "f3", "values": {} }
+      ],
+      "picks": {},
+      "expected": {
+        "kept": ["f1", "f2", "f3"],
+        "counts": { "genre": { "drama": 1, "comedy": 1 }, "day": { "d1": 2, "d2": 1 } }
+      }
+    },
+    {
+      "name": "or within a filter, and across filters",
+      "note": "Drama or comedy, on day 2: f1 is a drama on day 1 only, f2 a comedy on both days, f3 a drama on day 2, f4 a documentary on day 2.",
+      "options": { "genre": ["drama", "comedy", "documentary"], "day": ["d1", "d2"] },
+      "items": [
+        { "id": "f1", "values": { "genre": ["drama"], "day": ["d1"] } },
+        { "id": "f2", "values": { "genre": ["comedy"], "day": ["d1", "d2"] } },
+        { "id": "f3", "values": { "genre": ["drama"], "day": ["d2"] } },
+        { "id": "f4", "values": { "genre": ["documentary"], "day": ["d2"] } }
+      ],
+      "picks": { "genre": ["drama", "comedy"], "day": ["d2"] },
+      "expected": {
+        "kept": ["f2", "f3"],
+        "counts": {
+          "genre": { "drama": 1, "comedy": 1, "documentary": 1 },
+          "day": { "d1": 2, "d2": 2 }
+        }
+      }
+    },
+    {
+      "name": "an item holding several values of a filter counts once per option",
+      "options": { "country": ["fr", "be", "ca"], "type": ["feature", "short"] },
+      "items": [
+        { "id": "f1", "values": { "country": ["fr", "be"], "type": ["feature"] } },
+        { "id": "f2", "values": { "country": ["fr", "fr"], "type": ["short"] } },
+        { "id": "f3", "values": { "country": ["ca"], "type": ["feature"] } }
+      ],
+      "picks": { "type": ["feature"] },
+      "expected": {
+        "kept": ["f1", "f3"],
+        "counts": {
+          "country": { "fr": 1, "be": 1, "ca": 1 },
+          "type": { "feature": 2, "short": 1 }
+        }
+      }
+    },
+    {
+      "name": "a pick nothing holds keeps nothing, and the other options still count",
+      "options": { "genre": ["drama", "comedy"], "place": ["p1", "p2"] },
+      "items": [
+        { "id": "f1", "values": { "genre": ["drama"], "place": ["p1"] } },
+        { "id": "f2", "values": { "genre": ["comedy"], "place": ["p1"] } }
+      ],
+      "picks": { "genre": ["drama"], "place": ["p2"] },
+      "expected": {
+        "kept": [],
+        "counts": { "genre": { "drama": 0, "comedy": 0 }, "place": { "p1": 1, "p2": 0 } }
+      }
+    }
+  ],
+  "labels": [
+    { "kind": "genre", "expected": "Genre" },
+    { "kind": "artist-category", "expected": "Artist category" },
+    { "kind": "faq-category", "expected": "Faq category" }
+  ]
+}

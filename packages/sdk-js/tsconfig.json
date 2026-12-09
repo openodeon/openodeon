@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src", "test", "scripts", "vitest.config.ts"],
+  // Type-checked by test/integration/tsconfig.json, with the server's settings (Node, no DOM).
+  "exclude": ["test/integration"]
+}

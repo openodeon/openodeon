@@ -1,0 +1,1312 @@
+{
+  "description": "Collection item vectors, the contract of presentCollectionItem and presentActivityFields (packages/schema/src/collection-present.ts) and of their Rust ports (present_collection_item, present_activity_fields). present: presentCollectionItem(schema, item) must equal expected. activityFields: presentActivityFields(schema, data) must equal expected. A key absent in expected is absent from the output, never null. Items are as feeds serve them (translatable values flattened, a translatable credits list included). Field values compare exactly, numbers included.",
+  "present": [
+    {
+      "name": "every role and every kind of field, in x-odeon-order then by name",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "title": "Company",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "title"
+          },
+          "tagline": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "subtitle"
+          },
+          "logo": {
+            "type": "string",
+            "x-odeon-ref": "media",
+            "x-odeon-role": "image"
+          },
+          "about": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "text"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "x-odeon-role": "link"
+          },
+          "booth": {
+            "type": "string",
+            "title": "Booth"
+          },
+          "hall": {
+            "type": "string",
+            "title": "Hall",
+            "enum": ["north", "south"]
+          },
+          "staff": {
+            "type": "integer",
+            "title": "Staff"
+          },
+          "rating": {
+            "type": "number",
+            "title": "Rating"
+          },
+          "hiring": {
+            "type": "boolean",
+            "title": "Hiring"
+          },
+          "since": {
+            "type": "string",
+            "title": "Exhibiting since",
+            "format": "date"
+          },
+          "demoAt": {
+            "type": "string",
+            "title": "Demo",
+            "format": "date-time"
+          },
+          "shop": {
+            "type": "string",
+            "title": "Shop",
+            "format": "uri"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Stand",
+            "x-odeon-ref": "place"
+          },
+          "partnerOf": {
+            "type": "string",
+            "title": "Partner of",
+            "x-odeon-ref": "collection:sponsors"
+          },
+          "topics": {
+            "type": "array",
+            "title": "Topics",
+            "items": {
+              "type": "string",
+              "enum": ["audio", "light", "video"]
+            }
+          },
+          "speakers": {
+            "type": "array",
+            "title": "Speakers",
+            "items": {
+              "type": "string",
+              "x-odeon-ref": "participant"
+            }
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "address": {
+            "type": "object",
+            "title": "Address",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-odeon-order": [
+          "company",
+          "booth",
+          "hall",
+          "staff",
+          "rating",
+          "hiring",
+          "since",
+          "demoAt",
+          "shop",
+          "placeId",
+          "partnerOf",
+          "topics",
+          "speakers"
+        ],
+        "required": ["company"],
+        "additionalProperties": false
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000001",
+        "data": {
+          "company": "Acme Audio",
+          "tagline": "Speakers since 1972",
+          "logo": "a0000000-0000-4000-8000-000000000001",
+          "about": "We build speakers.\n\nAnd amplifiers.",
+          "website": "https://acme.example",
+          "booth": "A1",
+          "hall": "north",
+          "staff": 12,
+          "rating": 4.5,
+          "hiring": false,
+          "since": "2019-07-01",
+          "demoAt": "2027-07-10T14:00:00Z",
+          "shop": "https://shop.acme.example",
+          "placeId": "b0000000-0000-4000-8000-000000000001",
+          "partnerOf": "c0000000-0000-4000-8000-000000000001",
+          "topics": ["audio", "light"],
+          "speakers": [
+            "d0000000-0000-4000-8000-000000000001",
+            "d0000000-0000-4000-8000-000000000002"
+          ],
+          "sizes": [3, 5],
+          "address": {
+            "city": "Lyon"
+          },
+          "contacts": [
+            {
+              "email": "hi@acme.example"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "title": "Acme Audio",
+        "subtitle": "Speakers since 1972",
+        "imageId": "a0000000-0000-4000-8000-000000000001",
+        "text": "We build speakers.\n\nAnd amplifiers.",
+        "link": "https://acme.example",
+        "fields": [
+          {
+            "name": "booth",
+            "label": "Booth",
+            "value": {
+              "kind": "text",
+              "value": "A1"
+            }
+          },
+          {
+            "name": "hall",
+            "label": "Hall",
+            "value": {
+              "kind": "enum",
+              "value": "north"
+            }
+          },
+          {
+            "name": "staff",
+            "label": "Staff",
+            "value": {
+              "kind": "integer",
+              "value": 12
+            }
+          },
+          {
+            "name": "rating",
+            "label": "Rating",
+            "value": {
+              "kind": "number",
+              "value": 4.5
+            }
+          },
+          {
+            "name": "hiring",
+            "label": "Hiring",
+            "value": {
+              "kind": "boolean",
+              "value": false
+            }
+          },
+          {
+            "name": "since",
+            "label": "Exhibiting since",
+            "value": {
+              "kind": "date",
+              "value": "2019-07-01"
+            }
+          },
+          {
+            "name": "demoAt",
+            "label": "Demo",
+            "value": {
+              "kind": "dateTime",
+              "value": "2027-07-10T14:00:00Z"
+            }
+          },
+          {
+            "name": "shop",
+            "label": "Shop",
+            "value": {
+              "kind": "url",
+              "value": "https://shop.acme.example"
+            }
+          },
+          {
+            "name": "placeId",
+            "label": "Stand",
+            "value": {
+              "kind": "ref",
+              "target": "place",
+              "id": "b0000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "name": "partnerOf",
+            "label": "Partner of",
+            "value": {
+              "kind": "ref",
+              "target": "collection:sponsors",
+              "id": "c0000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "name": "topics",
+            "label": "Topics",
+            "value": {
+              "kind": "list",
+              "items": [
+                {
+                  "kind": "enum",
+                  "value": "audio"
+                },
+                {
+                  "kind": "enum",
+                  "value": "light"
+                }
+              ]
+            }
+          },
+          {
+            "name": "speakers",
+            "label": "Speakers",
+            "value": {
+              "kind": "list",
+              "items": [
+                {
+                  "kind": "ref",
+                  "target": "participant",
+                  "id": "d0000000-0000-4000-8000-000000000001"
+                },
+                {
+                  "kind": "ref",
+                  "target": "participant",
+                  "id": "d0000000-0000-4000-8000-000000000002"
+                }
+              ]
+            }
+          },
+          {
+            "name": "sizes",
+            "label": "sizes",
+            "value": {
+              "kind": "list",
+              "items": [
+                {
+                  "kind": "integer",
+                  "value": 3
+                },
+                {
+                  "kind": "integer",
+                  "value": 5
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "values left out: empty strings and lists, wrong types, objects, properties the schema lacks",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "title": "Company",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "title"
+          },
+          "tagline": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "subtitle"
+          },
+          "logo": {
+            "type": "string",
+            "x-odeon-ref": "media",
+            "x-odeon-role": "image"
+          },
+          "about": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "text"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "x-odeon-role": "link"
+          },
+          "booth": {
+            "type": "string",
+            "title": "Booth"
+          },
+          "hall": {
+            "type": "string",
+            "title": "Hall",
+            "enum": ["north", "south"]
+          },
+          "staff": {
+            "type": "integer",
+            "title": "Staff"
+          },
+          "rating": {
+            "type": "number",
+            "title": "Rating"
+          },
+          "hiring": {
+            "type": "boolean",
+            "title": "Hiring"
+          },
+          "since": {
+            "type": "string",
+            "title": "Exhibiting since",
+            "format": "date"
+          },
+          "demoAt": {
+            "type": "string",
+            "title": "Demo",
+            "format": "date-time"
+          },
+          "shop": {
+            "type": "string",
+            "title": "Shop",
+            "format": "uri"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Stand",
+            "x-odeon-ref": "place"
+          },
+          "partnerOf": {
+            "type": "string",
+            "title": "Partner of",
+            "x-odeon-ref": "collection:sponsors"
+          },
+          "topics": {
+            "type": "array",
+            "title": "Topics",
+            "items": {
+              "type": "string",
+              "enum": ["audio", "light", "video"]
+            }
+          },
+          "speakers": {
+            "type": "array",
+            "title": "Speakers",
+            "items": {
+              "type": "string",
+              "x-odeon-ref": "participant"
+            }
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "address": {
+            "type": "object",
+            "title": "Address",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-odeon-order": [
+          "company",
+          "booth",
+          "hall",
+          "staff",
+          "rating",
+          "hiring",
+          "since",
+          "demoAt",
+          "shop",
+          "placeId",
+          "partnerOf",
+          "topics",
+          "speakers"
+        ],
+        "required": ["company"],
+        "additionalProperties": false
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000002",
+        "data": {
+          "company": "Brightlights",
+          "tagline": "",
+          "about": "",
+          "booth": "",
+          "staff": 2.5,
+          "rating": "high",
+          "hiring": "yes",
+          "topics": [],
+          "speakers": [42, "d0000000-0000-4000-8000-000000000003"],
+          "sizes": ["big"],
+          "extra": "not in the schema"
+        }
+      },
+      "expected": {
+        "title": "Brightlights",
+        "fields": [
+          {
+            "name": "speakers",
+            "label": "Speakers",
+            "value": {
+              "kind": "list",
+              "items": [
+                {
+                  "kind": "ref",
+                  "target": "participant",
+                  "id": "d0000000-0000-4000-8000-000000000003"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "an empty title role falls back to name, which leaves the fields",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "x-odeon-role": "title"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "booth": {
+            "type": "string"
+          }
+        }
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000003",
+        "data": {
+          "label": "",
+          "name": "Gamma Grills",
+          "booth": "C3"
+        }
+      },
+      "expected": {
+        "title": "Gamma Grills",
+        "fields": [
+          {
+            "name": "booth",
+            "label": "booth",
+            "value": {
+              "kind": "text",
+              "value": "C3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "without roles: name is the title and leaves the fields, sorted by name",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "booth": {
+            "type": "string"
+          },
+          "area": {
+            "type": "integer"
+          }
+        }
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000004",
+        "data": {
+          "name": "Acme Audio",
+          "title": "Speakers",
+          "booth": "A1",
+          "area": 20
+        }
+      },
+      "expected": {
+        "title": "Acme Audio",
+        "fields": [
+          {
+            "name": "area",
+            "label": "area",
+            "value": {
+              "kind": "integer",
+              "value": 20
+            }
+          },
+          {
+            "name": "booth",
+            "label": "booth",
+            "value": {
+              "kind": "text",
+              "value": "A1"
+            }
+          },
+          {
+            "name": "title",
+            "label": "title",
+            "value": {
+              "kind": "text",
+              "value": "Speakers"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "without roles: title is the title when name is not a string",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "booth": {
+            "type": "string"
+          }
+        }
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000005",
+        "data": {
+          "name": 7,
+          "title": "Brightlights",
+          "booth": "B2"
+        }
+      },
+      "expected": {
+        "title": "Brightlights",
+        "fields": [
+          {
+            "name": "booth",
+            "label": "booth",
+            "value": {
+              "kind": "text",
+              "value": "B2"
+            }
+          },
+          {
+            "name": "name",
+            "label": "name",
+            "value": {
+              "kind": "integer",
+              "value": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a fallback property with a role of its own is not the title",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-odeon-role": "subtitle"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000006",
+        "data": {
+          "name": "The subtitle",
+          "title": "The title"
+        }
+      },
+      "expected": {
+        "title": "The title",
+        "subtitle": "The subtitle",
+        "fields": []
+      }
+    },
+    {
+      "name": "nothing to name the item by: an empty title",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "booth": {
+            "type": "string",
+            "title": ""
+          }
+        }
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000007",
+        "data": {
+          "booth": "D4"
+        }
+      },
+      "expected": {
+        "title": "",
+        "fields": [
+          {
+            "name": "booth",
+            "label": "booth",
+            "value": {
+              "kind": "text",
+              "value": "D4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "no schema: the title fallback and no fields",
+      "schema": null,
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000008",
+        "data": {
+          "name": "Acme Audio",
+          "booth": "A1"
+        }
+      },
+      "expected": {
+        "title": "Acme Audio",
+        "fields": []
+      }
+    },
+    {
+      "name": "no data",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "title": "Company",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "title"
+          },
+          "tagline": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "subtitle"
+          },
+          "logo": {
+            "type": "string",
+            "x-odeon-ref": "media",
+            "x-odeon-role": "image"
+          },
+          "about": {
+            "type": "string",
+            "x-odeon-translatable": true,
+            "x-odeon-role": "text"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "x-odeon-role": "link"
+          },
+          "booth": {
+            "type": "string",
+            "title": "Booth"
+          },
+          "hall": {
+            "type": "string",
+            "title": "Hall",
+            "enum": ["north", "south"]
+          },
+          "staff": {
+            "type": "integer",
+            "title": "Staff"
+          },
+          "rating": {
+            "type": "number",
+            "title": "Rating"
+          },
+          "hiring": {
+            "type": "boolean",
+            "title": "Hiring"
+          },
+          "since": {
+            "type": "string",
+            "title": "Exhibiting since",
+            "format": "date"
+          },
+          "demoAt": {
+            "type": "string",
+            "title": "Demo",
+            "format": "date-time"
+          },
+          "shop": {
+            "type": "string",
+            "title": "Shop",
+            "format": "uri"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Stand",
+            "x-odeon-ref": "place"
+          },
+          "partnerOf": {
+            "type": "string",
+            "title": "Partner of",
+            "x-odeon-ref": "collection:sponsors"
+          },
+          "topics": {
+            "type": "array",
+            "title": "Topics",
+            "items": {
+              "type": "string",
+              "enum": ["audio", "light", "video"]
+            }
+          },
+          "speakers": {
+            "type": "array",
+            "title": "Speakers",
+            "items": {
+              "type": "string",
+              "x-odeon-ref": "participant"
+            }
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "address": {
+            "type": "object",
+            "title": "Address",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-odeon-order": [
+          "company",
+          "booth",
+          "hall",
+          "staff",
+          "rating",
+          "hiring",
+          "since",
+          "demoAt",
+          "shop",
+          "placeId",
+          "partnerOf",
+          "topics",
+          "speakers"
+        ],
+        "required": ["company"],
+        "additionalProperties": false
+      },
+      "item": {
+        "id": "e0000000-0000-4000-8000-000000000009"
+      },
+      "expected": {
+        "title": "",
+        "fields": []
+      }
+    },
+    {
+      "name": "a multi-value choice is a list of enum values; credits keep their items with a role and names",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-odeon-role": "title"
+          },
+          "genres": {
+            "type": "array",
+            "title": "Genres",
+            "items": {
+              "type": "string",
+              "enum": ["drama", "comedy", "documentary"]
+            },
+            "uniqueItems": true
+          },
+          "crew": {
+            "type": "array",
+            "title": "Crew",
+            "x-odeon-credits": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": ["role", "names"],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "item": {
+        "data": {
+          "name": "Stand 4",
+          "genres": ["comedy", "drama"],
+          "crew": [
+            {
+              "role": "Director",
+              "names": ["Agnès Varda"]
+            },
+            {
+              "role": "",
+              "names": ["Nobody"]
+            },
+            {
+              "role": "Music",
+              "names": ["", "Michel Legrand", ""]
+            },
+            {
+              "role": "Editing",
+              "names": []
+            },
+            "not a credit"
+          ]
+        }
+      },
+      "expected": {
+        "title": "Stand 4",
+        "fields": [
+          {
+            "name": "crew",
+            "label": "Crew",
+            "value": {
+              "kind": "credits",
+              "credits": [
+                {
+                  "role": "Director",
+                  "names": ["Agnès Varda"]
+                },
+                {
+                  "role": "Music",
+                  "names": ["Michel Legrand"]
+                }
+              ]
+            }
+          },
+          {
+            "name": "genres",
+            "label": "Genres",
+            "value": {
+              "kind": "list",
+              "items": [
+                {
+                  "kind": "enum",
+                  "value": "comedy"
+                },
+                {
+                  "kind": "enum",
+                  "value": "drama"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "credits with no role and names are left out",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "crew": {
+            "type": "array",
+            "x-odeon-credits": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": ["role", "names"],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "item": {
+        "data": {
+          "crew": [
+            {
+              "role": "Director",
+              "names": [""]
+            },
+            {
+              "names": ["A"]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "title": "",
+        "fields": []
+      }
+    }
+  ],
+  "activityFields": [
+    {
+      "name": "every property is a field, title and name included, in x-odeon-order then by name",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Original title"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "x-odeon-translatable": true
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "genres": {
+            "type": "array",
+            "title": "Genres",
+            "items": {
+              "type": "string",
+              "enum": ["drama", "comedy", "documentary"]
+            },
+            "uniqueItems": true
+          },
+          "credits": {
+            "type": "array",
+            "title": "Credits",
+            "x-odeon-credits": true,
+            "x-odeon-translatable": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": ["role", "names"],
+              "additionalProperties": false
+            }
+          },
+          "festival": {
+            "type": "string",
+            "title": "Premiere",
+            "x-odeon-ref": "activity"
+          }
+        },
+        "x-odeon-order": ["title", "year", "country", "genres", "credits"]
+      },
+      "data": {
+        "title": "Cléo de 5 à 7",
+        "name": "not in the schema",
+        "year": 1962,
+        "country": "France",
+        "genres": ["drama"],
+        "credits": [
+          {
+            "role": "Director",
+            "names": ["Agnès Varda"]
+          },
+          {
+            "role": "Cast",
+            "names": ["Corinne Marchand", "Antoine Bourseiller"]
+          }
+        ],
+        "festival": "ac710000-0000-4000-8000-000000000001"
+      },
+      "expected": [
+        {
+          "name": "title",
+          "label": "Original title",
+          "value": {
+            "kind": "text",
+            "value": "Cléo de 5 à 7"
+          }
+        },
+        {
+          "name": "year",
+          "label": "Year",
+          "value": {
+            "kind": "integer",
+            "value": 1962
+          }
+        },
+        {
+          "name": "country",
+          "label": "Country",
+          "value": {
+            "kind": "text",
+            "value": "France"
+          }
+        },
+        {
+          "name": "genres",
+          "label": "Genres",
+          "value": {
+            "kind": "list",
+            "items": [
+              {
+                "kind": "enum",
+                "value": "drama"
+              }
+            ]
+          }
+        },
+        {
+          "name": "credits",
+          "label": "Credits",
+          "value": {
+            "kind": "credits",
+            "credits": [
+              {
+                "role": "Director",
+                "names": ["Agnès Varda"]
+              },
+              {
+                "role": "Cast",
+                "names": ["Corinne Marchand", "Antoine Bourseiller"]
+              }
+            ]
+          }
+        },
+        {
+          "name": "festival",
+          "label": "Premiere",
+          "value": {
+            "kind": "ref",
+            "target": "activity",
+            "id": "ac710000-0000-4000-8000-000000000001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "values left out: empty, wrong types, credits without names",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Original title"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "x-odeon-translatable": true
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "genres": {
+            "type": "array",
+            "title": "Genres",
+            "items": {
+              "type": "string",
+              "enum": ["drama", "comedy", "documentary"]
+            },
+            "uniqueItems": true
+          },
+          "credits": {
+            "type": "array",
+            "title": "Credits",
+            "x-odeon-credits": true,
+            "x-odeon-translatable": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": ["role", "names"],
+              "additionalProperties": false
+            }
+          },
+          "festival": {
+            "type": "string",
+            "title": "Premiere",
+            "x-odeon-ref": "activity"
+          }
+        },
+        "x-odeon-order": ["title", "year", "country", "genres", "credits"]
+      },
+      "data": {
+        "title": "",
+        "year": "1962",
+        "genres": [],
+        "credits": [
+          {
+            "role": "Director",
+            "names": []
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "no schema: no fields",
+      "schema": null,
+      "data": {
+        "title": "X"
+      },
+      "expected": []
+    },
+    {
+      "name": "no data",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Original title"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "x-odeon-translatable": true
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "genres": {
+            "type": "array",
+            "title": "Genres",
+            "items": {
+              "type": "string",
+              "enum": ["drama", "comedy", "documentary"]
+            },
+            "uniqueItems": true
+          },
+          "credits": {
+            "type": "array",
+            "title": "Credits",
+            "x-odeon-credits": true,
+            "x-odeon-translatable": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": ["role", "names"],
+              "additionalProperties": false
+            }
+          },
+          "festival": {
+            "type": "string",
+            "title": "Premiere",
+            "x-odeon-ref": "activity"
+          }
+        },
+        "x-odeon-order": ["title", "year", "country", "genres", "credits"]
+      },
+      "data": null,
+      "expected": []
+    }
+  ]
+}

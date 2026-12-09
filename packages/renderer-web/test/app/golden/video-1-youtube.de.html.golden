@@ -1,0 +1,27 @@
+<div data-block-id="fx-video-youtube" class="oa-video">
+<h2 class="oa-heading">Aftermovie</h2>
+<div class="oa-video-body">
+<div class="oa-video-player" role="button" aria-label="Video abspielen">
+<span class="oa-art" style="--art-x:57px;--art-y:2px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1v9z8cl" x1="0.228" y1="0" x2="0.772" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.848">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.603">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1v9z8cl)">
+</rect>
+</svg>
+</span>
+<span class="oa-video-play">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 3 20 12 6 21Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>

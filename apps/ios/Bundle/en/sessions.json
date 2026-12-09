@@ -1,0 +1,230 @@
+{
+  "proto": 1,
+  "collection": "sessions",
+  "cursor": "19860000000000000012584",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "5e550000-0000-4000-8000-000000000001",
+      "label": "Doors open",
+      "startsAt": "2027-07-09T14:00:00Z",
+      "endsAt": "2027-07-09T14:30:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000002",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Doors open",
+      "updatedAt": "2026-11-27T14:11:25.569343Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000004",
+      "label": "Night Shift",
+      "startsAt": "2027-07-09T21:00:00Z",
+      "endsAt": "2027-07-09T23:00:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000004",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Night Shift",
+      "updatedAt": "2026-11-27T14:11:25.572439Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000006",
+      "label": "Exhibition match",
+      "startsAt": "2027-07-10T12:00:00Z",
+      "endsAt": "2027-07-10T13:30:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000005",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Exhibition match",
+      "updatedAt": "2026-11-27T14:11:25.574082Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000010",
+      "label": "Last shuttle",
+      "startsAt": "2027-07-11T21:45:00Z",
+      "endsAt": "2027-07-11T22:15:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000002",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Last shuttle",
+      "updatedAt": "2026-11-27T14:11:25.577444Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000011",
+      "label": "Secret set",
+      "day": "2027-07-10",
+      "placeId": "91ace000-0000-4000-8000-000000000003",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Secret set",
+      "updatedAt": "2026-11-27T14:11:25.578284Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000012",
+      "label": "Silent disco",
+      "placeId": "91ace000-0000-4000-8000-000000000004",
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Silent disco",
+      "updatedAt": "2026-11-27T14:11:25.579111Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000002",
+      "activityIds": [
+        "ac710000-0000-4000-8000-000000000001"
+      ],
+      "startsAt": "2027-07-09T15:00:00Z",
+      "endsAt": "2027-07-09T16:00:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000005",
+      "categoryId": "7aac0000-0000-4000-8000-000000000002",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Making of the festival",
+      "updatedAt": "2026-11-27T14:11:25.581418Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000003",
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000001",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2027-07-09T19:00:00Z",
+      "endsAt": "2027-07-09T20:30:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000003",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Les Étoiles",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "updatedAt": "2026-11-27T14:11:25.582443Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000005",
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000003",
+          "billing": "headliner"
+        }
+      ],
+      "startsAt": "2027-07-09T22:30:00Z",
+      "endsAt": "2027-07-10T00:30:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000004",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Aurore",
+      "updatedAt": "2026-11-27T14:11:25.583665Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000007",
+      "activityIds": [
+        "ac710000-0000-4000-8000-000000000002"
+      ],
+      "startsAt": "2027-07-10T14:00:00Z",
+      "endsAt": "2027-07-10T15:00:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000005",
+      "categoryId": "7aac0000-0000-4000-8000-000000000002",
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Sound engineering 101",
+      "updatedAt": "2026-11-27T14:11:25.584675Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000008",
+      "activityIds": [
+        "ac710000-0000-4000-8000-000000000003"
+      ],
+      "startsAt": "2027-07-10T21:30:00Z",
+      "endsAt": "2027-07-10T22:30:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000003",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Midnight Choir",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "updatedAt": "2026-11-27T14:11:25.585335Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000009",
+      "activityIds": [
+        "ac710000-0000-4000-8000-000000000003"
+      ],
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000001",
+          "billing": "support"
+        }
+      ],
+      "label": "Closing concert",
+      "startsAt": "2027-07-11T18:00:00Z",
+      "endsAt": "2027-07-11T20:00:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000003",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000001",
+        "7a900000-0000-4000-8000-000000000002"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Midnight Choir",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "updatedAt": "2026-11-27T14:11:25.586426Z"
+    },
+    {
+      "id": "5e550000-0000-4000-8000-000000000013",
+      "participants": [
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000001",
+          "billing": "headliner"
+        },
+        {
+          "participantId": "9a470000-0000-4000-8000-000000000003",
+          "billing": "support"
+        }
+      ],
+      "startsAt": "2027-07-11T15:00:00Z",
+      "endsAt": "2027-07-11T16:00:00Z",
+      "placeId": "91ace000-0000-4000-8000-000000000003",
+      "categoryId": "7aac0000-0000-4000-8000-000000000001",
+      "tagIds": [
+        "7a900000-0000-4000-8000-000000000002",
+        "7a900000-0000-4000-8000-000000000001"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "title": "Les Étoiles",
+      "imageId": "3ed1a000-0000-4000-8000-000000000001",
+      "updatedAt": "2026-11-27T14:11:25.588127Z"
+    }
+  ],
+  "tombstones": []
+}

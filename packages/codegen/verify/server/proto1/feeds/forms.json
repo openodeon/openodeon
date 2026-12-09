@@ -1,0 +1,119 @@
+{
+  "proto": 1,
+  "collection": "forms",
+  "cursor": "1",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "f0a00000-0000-4000-8000-000000000001",
+      "key": "contact",
+      "name": "Contact",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Votre nom",
+          "placeholder": "Ada Lovelace",
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "E-mail",
+          "required": true
+        },
+        {
+          "key": "phone",
+          "type": "phone",
+          "label": "Téléphone",
+          "help": "Seulement si vous préférez un appel."
+        },
+        {
+          "key": "question",
+          "type": "step",
+          "label": "Votre question"
+        },
+        {
+          "key": "topic",
+          "type": "select",
+          "label": "Sujet",
+          "options": [
+            {
+              "value": "tickets",
+              "label": "Billetterie"
+            },
+            {
+              "value": "press",
+              "label": "Press"
+            }
+          ],
+          "display": "radio"
+        },
+        {
+          "key": "tickets",
+          "type": "number",
+          "label": "Combien de billets ?",
+          "min": 1,
+          "max": 10,
+          "showIf": {
+            "field": "topic",
+            "in": ["tickets"]
+          }
+        },
+        {
+          "key": "days",
+          "type": "multiselect",
+          "label": "Vos jours de présence",
+          "options": [
+            {
+              "value": "friday",
+              "label": "Vendredi"
+            },
+            {
+              "value": "saturday",
+              "label": "Samedi"
+            },
+            {
+              "value": "sunday",
+              "label": "Dimanche"
+            }
+          ]
+        },
+        {
+          "key": "arrival",
+          "type": "date",
+          "label": "Date d'arrivée"
+        },
+        {
+          "key": "answer_time",
+          "type": "info",
+          "label": "Notre délai de réponse",
+          "help": "Nous répondons sous deux jours ouvrés."
+        },
+        {
+          "key": "message",
+          "type": "textarea",
+          "label": "Message",
+          "required": true
+        },
+        {
+          "key": "newsletter",
+          "type": "checkbox",
+          "label": "Recevoir les nouvelles"
+        }
+      ],
+      "submitLabel": "Envoyer",
+      "successMessage": "Merci, nous répondrons **vite**.",
+      "successButtonLabel": "Retour au programme",
+      "successButtonUrl": "/programme",
+      "closedMessage": "Ce formulaire est fermé.",
+      "consentText": "J'accepte la [politique de confidentialité](https://festival.example/privacy).",
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T00:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

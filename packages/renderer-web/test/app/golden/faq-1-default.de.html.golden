@@ -1,0 +1,22 @@
+<div data-block-id="fx-faq-default" class="oa-faq">
+<div class="oa-faq-groups">
+<div class="oa-faq-group">
+<div class="oa-card oa-faq-folded">
+<details class="oa-faq-row">
+<summary class="oa-faq-summary">
+<span class="oa-faq-row-question">Can I bring water?</span>
+<svg class="oa-icon oa-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 9 6 6 6-6">
+</path>
+</svg>
+</summary>
+<div class="oa-faq-row-answer">
+<div class="oa-md">
+<p>Yes, in a plastic bottle of up to <strong>1 litre</strong>.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+</div>

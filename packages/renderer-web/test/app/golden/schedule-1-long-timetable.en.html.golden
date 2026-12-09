@@ -1,0 +1,1534 @@
+<section data-block-id="fx-schedule-long-timetable" class="oa-schedule">
+<div class="oa-schedule-header">
+<div class="oa-schedule-header-row">
+<div class="oa-daypick">
+<a class="oa-schedule-control" href="/screens/golden?day=2027-06-25" role="button" aria-label="Previous day">
+<span>
+<svg class="oa-icon oa-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m15 18-6-6 6-6">
+</path>
+</svg>
+</span>
+</a>
+<details class="oa-daypick-menu">
+<summary aria-label="Pick a day: Friday, July 9">
+<span>Friday, July 9</span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m6 9 6 6 6-6">
+</path>
+</svg>
+</summary>
+<div class="oa-daypick-sheet">
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">May</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, May 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, May 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, May 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, May 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, May 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, May 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, May 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, May 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, May 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, May 10, Nothing on this day" role="img">
+<b>10</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, May 11, Nothing on this day" role="img">
+<b>11</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, May 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, May 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-05-14" aria-label="Friday, May 14, 1 session">
+<b>14</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, May 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, May 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, May 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, May 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, May 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, May 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, May 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, May 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, May 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, May 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, May 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, May 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, May 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-05-28" aria-label="Friday, May 28, 1 session">
+<b>28</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, May 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, May 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, May 31, Nothing on this day" role="img">
+<b>31</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">June</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, June 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, June 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, June 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, June 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, June 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, June 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, June 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, June 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, June 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, June 10, Nothing on this day" role="img">
+<b>10</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-06-11" aria-label="Friday, June 11, 1 session">
+<b>11</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, June 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, June 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, June 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, June 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, June 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, June 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, June 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, June 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, June 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, June 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, June 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, June 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, June 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-06-25" aria-label="Friday, June 25, 1 session">
+<b>25</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, June 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, June 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, June 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, June 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, June 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">July</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, July 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day oa-month-today" aria-label="Friday, July 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, July 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, July 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, July 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, July 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, July 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, July 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-07-09" aria-label="Friday, July 9, 5 sessions" aria-current="true">
+<b>9</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-07-10" aria-label="Saturday, July 10, 4 sessions">
+<b>10</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-07-11" aria-label="Sunday, July 11, 3 sessions">
+<b>11</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Monday, July 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, July 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, July 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, July 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-07-16" aria-label="Friday, July 16, 2 sessions">
+<b>16</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, July 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, July 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, July 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, July 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, July 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, July 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-07-23" aria-label="Friday, July 23, 1 session">
+<b>23</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, July 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, July 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, July 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, July 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, July 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, July 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, July 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, July 31, Nothing on this day" role="img">
+<b>31</b>
+<span class="oa-month-dots">
+</span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">August</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span class="oa-month-day" aria-label="Sunday, August 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, August 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, August 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, August 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, August 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-08-06" aria-label="Friday, August 6, 1 session">
+<b>6</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, August 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, August 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, August 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, August 10, Nothing on this day" role="img">
+<b>10</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, August 11, Nothing on this day" role="img">
+<b>11</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, August 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, August 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, August 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, August 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, August 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, August 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, August 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, August 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-08-20" aria-label="Friday, August 20, 1 session">
+<b>20</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, August 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, August 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, August 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, August 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, August 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, August 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, August 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, August 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, August 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, August 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, August 31, Nothing on this day" role="img">
+<b>31</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">September</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, September 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, September 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, September 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, September 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, September 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, September 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, September 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, September 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, September 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-09-10" aria-label="Friday, September 10, 1 session">
+<b>10</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, September 11, Nothing on this day" role="img">
+<b>11</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, September 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, September 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, September 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, September 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, September 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, September 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, September 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, September 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, September 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, September 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, September 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, September 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-09-24" aria-label="Friday, September 24, 1 session">
+<b>24</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, September 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, September 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, September 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, September 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, September 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, September 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">October</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span class="oa-month-day" aria-label="Friday, October 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, October 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, October 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, October 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, October 5, Nothing on this day" role="img">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, October 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, October 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-10-08" aria-label="Friday, October 8, 1 session">
+<b>8</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, October 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, October 10, Nothing on this day" role="img">
+<b>10</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, October 11, Nothing on this day" role="img">
+<b>11</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, October 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, October 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, October 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, October 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, October 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, October 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, October 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, October 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, October 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, October 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-10-22" aria-label="Friday, October 22, 1 session">
+<b>22</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, October 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, October 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, October 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, October 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, October 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, October 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, October 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, October 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, October 31, Nothing on this day" role="img">
+<b>31</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-daypick-month">
+<h3 class="oa-group-heading">November</h3>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span class="oa-month-day" aria-label="Monday, November 1, Nothing on this day" role="img">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, November 2, Nothing on this day" role="img">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, November 3, Nothing on this day" role="img">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, November 4, Nothing on this day" role="img">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<a class="oa-month-day oa-month-on" href="/screens/golden?day=2027-11-05" aria-label="Friday, November 5, 1 session">
+<b>5</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<span class="oa-month-day" aria-label="Saturday, November 6, Nothing on this day" role="img">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, November 7, Nothing on this day" role="img">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, November 8, Nothing on this day" role="img">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, November 9, Nothing on this day" role="img">
+<b>9</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, November 10, Nothing on this day" role="img">
+<b>10</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, November 11, Nothing on this day" role="img">
+<b>11</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, November 12, Nothing on this day" role="img">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, November 13, Nothing on this day" role="img">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, November 14, Nothing on this day" role="img">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, November 15, Nothing on this day" role="img">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, November 16, Nothing on this day" role="img">
+<b>16</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, November 17, Nothing on this day" role="img">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, November 18, Nothing on this day" role="img">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, November 19, Nothing on this day" role="img">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, November 20, Nothing on this day" role="img">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, November 21, Nothing on this day" role="img">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, November 22, Nothing on this day" role="img">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, November 23, Nothing on this day" role="img">
+<b>23</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Wednesday, November 24, Nothing on this day" role="img">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Thursday, November 25, Nothing on this day" role="img">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Friday, November 26, Nothing on this day" role="img">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Saturday, November 27, Nothing on this day" role="img">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Sunday, November 28, Nothing on this day" role="img">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Monday, November 29, Nothing on this day" role="img">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span class="oa-month-day" aria-label="Tuesday, November 30, Nothing on this day" role="img">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</details>
+<a class="oa-schedule-control" href="/screens/golden?day=2027-07-10" role="button" aria-label="Next day">
+<span>
+<svg class="oa-icon oa-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</span>
+</a>
+</div>
+<div class="oa-schedule-controls">
+<a class="oa-schedule-control" href="/screens/golden?favorites=1" role="button" aria-label="My favorites" aria-pressed="false">
+<span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</a>
+<a class="oa-schedule-control" href="/screens/golden?view=list" role="button" aria-label="List view">
+<span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13">
+</path>
+</svg>
+</span>
+</a>
+</div>
+</div>
+</div>
+<div class="oa-schedule-body">
+<div class="oa-schedule-grid" style="block-size:494px">
+<div class="oa-schedule-scroll" role="region" aria-label="Friday, July 9" tabindex="0">
+<div class="oa-schedule-canvas" style="inline-size:calc(var(--inset)*2 + 2668px);block-size:494px">
+<div aria-hidden="true">
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 14px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 134px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 254px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 374px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 494px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 614px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 734px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 854px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 974px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1094px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1214px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1334px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1454px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1574px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1694px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1814px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1934px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2054px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2174px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2294px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2414px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2534px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2654px)">
+</i>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + -26px)">4 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 214px)">5 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 454px)">6 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 694px)">7 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 934px)">8 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1174px)">9 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1414px)">10 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1654px)">11 PM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1894px)">12 AM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2134px)">1 AM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2374px)">2 AM</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2614px)">3 AM</span>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000001" style="inset-inline-start:calc(var(--inset) + 14px);inset-block-start:68px;inline-size:116px;block-size:52px">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Doors open</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">4:00 – 4:30 PM</time>
+</div>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000002" style="inset-inline-start:calc(var(--inset) + 254px);inset-block-start:170px;inline-size:236px;block-size:52px">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Making of the festival</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">5:00 – 6:00 PM</time>
+</div>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000003" style="inset-inline-start:calc(var(--inset) + 1214px);inset-block-start:272px;inline-size:356px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Les Étoiles</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">9:00 – 10:30 PM</time>
+</div>
+</div>
+<div class="oa-schedule-slot oa-schedule-slot-favorite" data-session-id="5e550000-0000-4000-8000-000000000004" style="inset-inline-start:calc(var(--inset) + 1694px);inset-block-start:374px;inline-size:476px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Night Shift</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">11:00 PM – 1:00 AM</time>
+</div>
+<span class="oa-schedule-slot-heart" aria-hidden="true">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000005" style="inset-inline-start:calc(var(--inset) + 2054px);inset-block-start:436px;inline-size:476px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Aurore</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">12:30 – 2:30 AM</time>
+</div>
+</div>
+</div>
+</div>
+<div class="oa-schedule-lanes">
+<div class="oa-schedule-lane" style="inset-block-start:34px">
+<div class="oa-schedule-lane-name">
+<h4>Main gate</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:136px">
+<div class="oa-schedule-lane-name">
+<h4>Talks tent</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:238px">
+<div class="oa-schedule-lane-name">
+<h4>Main stage</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:340px">
+<div class="oa-schedule-lane-name">
+<h4>The Club</h4>
+<span class="oa-schedule-count" aria-hidden="true">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+<b>1</b>
+</span>
+</div>
+<i>
+</i>
+</div>
+</div>
+</div>
+<p class="oa-schedule-tba">Time to be announced</p>
+<div class="oa-card oa-schedule-card">
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000012">
+<div class="oa-schedule-row-time">
+<span class="oa-schedule-row-none">–</span>
+</div>
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Silent disco</p>
+<p class="oa-schedule-row-meta">
+<span class="oa-schedule-row-place">The Club</span>
+</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+<p class="oa-schedule-zone">Times in Central European Time</p>
+</div>
+</section>

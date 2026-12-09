@@ -1,0 +1,14 @@
+<section data-block-id="b" class="band form form-card form-dark" id="form-contact">
+<div class="wrap">
+<div class="form-box">
+<div class="form-success" role="status" tabindex="-1" data-odeon-form-sent="f0a00000-0000-4000-8000-000000000001">
+<div class="md">
+<p>Thank you, we will answer <strong>soon</strong>.</p>
+</div>
+<p class="form-success-action">
+<a class="cta" href="/programme">Back to the programme</a>
+</p>
+</div>
+</div>
+</div>
+</section>

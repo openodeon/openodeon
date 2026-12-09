@@ -1,0 +1,12 @@
+<section data-block-id="fx-tickets-shop" class="band tickets tickets-shopped">
+<div class="wrap">
+<h2 class="block-heading">Tickets</h2>
+<div class="tickets-shop" data-odeon-shop="weezevent">
+<iframe class="tickets-shop-frame" src="https://widget.weezevent.com/ticket/E123456?width_auto=1&amp;v=2&amp;neo=1&amp;jsintegration=1" title="Ticketshop (Weezevent)" loading="lazy" allow="payment" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+<p class="tickets-shop-open">
+<a href="https://widget.weezevent.com/ticket/E123456?width_auto=1" target="_blank" rel="noopener">Ticketshop in neuem Tab öffnen</a>
+</p>
+</div>
+</div>
+</section>

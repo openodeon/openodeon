@@ -1,0 +1,25 @@
+<section data-block-id="fx-map-full" class="band map map-full">
+<div class="wrap">
+<h2 class="block-heading">Site map</h2>
+<div class="map-frame map-frame-full" role="region" aria-label="Karte" data-odeon-map="">
+<script type="application/json" data-odeon-map-config="">{"variant":"full","style":"/_/map/styles/5e1e0000000000000000000000000000000000000000000000000000000000a1.json","bounds":[[4.826,45.754],[4.838,45.762]],"opening":{"bounds":[[4.8312,45.7569],[4.8331,45.7583]],"padding":40,"maxZoom":17,"bearing":15,"pitch":30},"features":{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[4.8312,45.7569],[4.8318,45.7574],[4.8327,45.7579]]},"properties":{"id":"fea70000-0000-4000-8000-000000000003","layer":"paths","position":0,"minZoom":15,"color":"#3a7ca5","onColor":"#ffffff","name":"River walk","opacity":0.6,"label":"River walk"}},{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[4.8323,45.7583],[4.8331,45.7583],[4.8331,45.7579],[4.8323,45.7579],[4.8323,45.7583]]]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"raisedAreas","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","opacity":0.8,"height":12,"base":2}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8327,45.7581]},"properties":{"id":"fea70000-0000-4000-8000-000000000002","layer":"icons","position":1,"minZoom":0,"color":"#e4572e","onColor":"#111111","targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000003","name":"Main stage","icon":"stage","iconKind":"sprite","size":"m","label":"Main stage"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[4.8312,45.7569]},"properties":{"id":"fea70000-0000-4000-8000-000000000001","layer":"icons","position":2,"minZoom":0,"targetEntity":"place","targetId":"91ace000-0000-4000-8000-000000000002","name":"Main gate","icon":"entrance","iconKind":"sprite","size":"l","label":"Main gate"}}]},"icons":{},"notes":{"locateFailed":"Ihr Standort ist nicht verfügbar","locateOutside":"Sie sind nicht auf dieser Karte"},"locale":{"Map.Title":"Karte","NavigationControl.ZoomIn":"Vergrößern","NavigationControl.ZoomOut":"Verkleinern","NavigationControl.ResetBearing":"Karte nach Norden ausrichten","GeolocateControl.FindMyLocation":"Meinen Standort zeigen","GeolocateControl.LocationNotAvailable":"Ihr Standort ist nicht verfügbar","AttributionControl.ToggleAttribution":"Quellenangaben der Karte anzeigen","Popup.Close":"Schließen","CooperativeGesturesHandler.WindowsHelpText":"Halten Sie Strg gedrückt und scrollen Sie, um die Karte zu zoomen","CooperativeGesturesHandler.MacHelpText":"Halten Sie ⌘ gedrückt und scrollen Sie, um die Karte zu zoomen","CooperativeGesturesHandler.MobileHelpText":"Verschieben Sie die Karte mit zwei Fingern"}}</script>
+</div>
+<ul class="map-items">
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000003">
+<p class="map-item-name">River walk</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Auf der Karte zeigen<span class="visually-hidden">: River walk</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000002">
+<p class="map-item-name">Main stage</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Auf der Karte zeigen<span class="visually-hidden">: Main stage</span>
+</button>
+</li>
+<li class="map-item" data-odeon-map-feature="fea70000-0000-4000-8000-000000000001">
+<p class="map-item-name">Main gate</p>
+<button type="button" class="map-show" data-odeon-map-show="" hidden="">Auf der Karte zeigen<span class="visually-hidden">: Main gate</span>
+</button>
+</li>
+</ul>
+</div>
+</section>

@@ -1,0 +1,142 @@
+<section data-block-id="fx-schedule-agenda" class="band schedule schedule-agenda">
+<div class="wrap">
+<h2 class="block-heading">Programme</h2>
+<div class="filters">
+<nav class="chips" aria-label="Saisons">
+<a href="/de/" aria-current="true">Alle Saisons</a>
+<a href="/de/?season=5ea50000-0000-4000-8000-000000000002">2027/28</a>
+</nav>
+</div>
+<div class="agenda-month" data-month="2027-07">
+<h3 class="schedule-group">Juli</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-07-16">
+<time class="agenda-date" datetime="2027-07-16">
+<span class="agenda-daynum" aria-hidden="true">16</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 16. Juli</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000105" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-16T18:00:00Z" data-odeon-time-end="2027-07-16T20:30:00Z">20:00–22:30 Uhr</time>
+<span class="agenda-doors">Einlass 19:30</span>
+</p>
+<p class="agenda-title">Summer opera</p>
+<p class="agenda-place">Main stage</p>
+<span class="agenda-status" data-status="fewLeft">Wenige Tickets übrig</span>
+</div>
+<a class="session-buy agenda-buy" href="https://tickets.example/summer-opera" rel="noopener">Tickets</a>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000106">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-16T20:45:00Z" data-odeon-time-end="2027-07-16T21:30:00Z">22:45–23:30 Uhr</time>
+</p>
+<p class="agenda-title">Meet the singers</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+</ol>
+</li>
+<li class="agenda-day" data-day="2027-07-23">
+<time class="agenda-date" datetime="2027-07-23">
+<span class="agenda-daynum" aria-hidden="true">23</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 23. Juli</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000107">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-23T19:30:00Z" data-odeon-time-end="2027-07-23T21:30:00Z">21:30–23:30 Uhr</time>
+</p>
+<p class="agenda-title">Open-air cinema</p>
+<p class="agenda-place">Talks tent</p>
+<span class="agenda-status" data-status="postponed">Verschoben</span>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="agenda-month" data-month="2027-08">
+<h3 class="schedule-group">August</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-08-06">
+<time class="agenda-date" datetime="2027-08-06">
+<span class="agenda-daynum" aria-hidden="true">6</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 6. August</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000108" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-08-06T18:00:00Z" data-odeon-time-end="2027-08-06T20:00:00Z">20:00–22:00 Uhr</time>
+</p>
+<p class="agenda-title">Brass night</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+</ol>
+</li>
+<li class="agenda-day" data-day="2027-08-20">
+<time class="agenda-date" datetime="2027-08-20">
+<span class="agenda-daynum" aria-hidden="true">20</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 20. August</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000109" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-08-20T18:00:00Z" data-odeon-time-end="2027-08-20T21:00:00Z">20:00–23:00 Uhr</time>
+</p>
+<p class="agenda-title">Late summer jam</p>
+<p class="agenda-place">The Club</p>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="agenda-month" data-month="2027-09">
+<h3 class="schedule-group">September</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-09-10">
+<time class="agenda-date" datetime="2027-09-10">
+<span class="agenda-daynum" aria-hidden="true">10</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 10. September</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000110" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-09-10T17:30:00Z" data-odeon-time-end="2027-09-10T20:00:00Z">19:30–22:00 Uhr</time>
+<span class="agenda-doors">Einlass 19:00</span>
+</p>
+<p class="agenda-title">Season opening</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<nav class="pager" aria-label="Programmseiten">
+<span aria-hidden="true">
+</span>
+<span class="pager-status">Seite 1 von 2</span>
+<a href="/de/?page=2" rel="next">Weiter</a>
+</nav>
+</div>
+</section>

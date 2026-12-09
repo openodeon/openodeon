@@ -1,0 +1,161 @@
+<section data-block-id="fx-schedule-archive" class="band schedule schedule-agenda">
+<div class="wrap">
+<h2 class="block-heading">Past shows</h2>
+<div class="agenda-month" data-month="2027-07">
+<h3 class="schedule-group">Juli</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-07-09">
+<time class="agenda-date" datetime="2027-07-09">
+<span class="agenda-daynum" aria-hidden="true">9</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 9. Juli</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000005" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">00:30–02:30 Uhr</time>
+</p>
+<p class="agenda-title">Aurore</p>
+<p class="agenda-place">The Club</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">23:00 – 01:00</time>
+</p>
+<p class="agenda-title">Night Shift</p>
+<p class="agenda-place">The Club</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000003" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">21:00–22:30 Uhr</time>
+</p>
+<p class="agenda-title">Les Étoiles</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000002">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">17:00–18:00 Uhr</time>
+</p>
+<p class="agenda-title">Making of the festival</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">16:00–16:30 Uhr</time>
+</p>
+<p class="agenda-title">Doors open</p>
+<p class="agenda-place">Main gate</p>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="agenda-month" data-month="2027-06">
+<h3 class="schedule-group">Juni</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-06-25">
+<time class="agenda-date" datetime="2027-06-25">
+<span class="agenda-daynum" aria-hidden="true">25</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 25. Juni</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000104" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-06-25T18:30:00Z" data-odeon-time-end="2027-06-25T20:00:00Z">20:30–22:00 Uhr</time>
+</p>
+<p class="agenda-title">Les Étoiles</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+</ol>
+</li>
+<li class="agenda-day" data-day="2027-06-11">
+<time class="agenda-date" datetime="2027-06-11">
+<span class="agenda-daynum" aria-hidden="true">11</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 11. Juni</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000103">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-06-11T17:00:00Z" data-odeon-time-end="2027-06-11T19:00:00Z">19:00–21:00 Uhr</time>
+</p>
+<p class="agenda-title">Poetry night</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+<div class="agenda-month" data-month="2027-05">
+<h3 class="schedule-group">Mai</h3>
+<ol class="agenda">
+<li class="agenda-day" data-day="2027-05-28">
+<time class="agenda-date" datetime="2027-05-28">
+<span class="agenda-daynum" aria-hidden="true">28</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 28. Mai</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000102" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-05-28T18:00:00Z" data-odeon-time-end="2027-05-28T19:30:00Z">20:00–21:30 Uhr</time>
+</p>
+<p class="agenda-title">String quartet</p>
+<p class="agenda-place">The Club</p>
+</div>
+<span class="session-buy agenda-buy is-sold-out" aria-disabled="true">Ausverkauft</span>
+</li>
+</ol>
+</li>
+<li class="agenda-day" data-day="2027-05-14">
+<time class="agenda-date" datetime="2027-05-14">
+<span class="agenda-daynum" aria-hidden="true">14</span>
+<span class="agenda-weekday" aria-hidden="true">Fr</span>
+<span class="visually-hidden">Freitag, 14. Mai</span>
+</time>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000101" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-05-14T17:30:00Z" data-odeon-time-end="2027-05-14T20:00:00Z">19:30–22:00 Uhr</time>
+<span class="agenda-doors">Einlass 19:00</span>
+</p>
+<p class="agenda-title">Spring gala</p>
+<p class="agenda-place">Main stage</p>
+</div>
+<a class="session-buy agenda-buy" href="https://tickets.example/spring-gala" rel="noopener">Tickets</a>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+</section>

@@ -1,0 +1,9 @@
+<section data-block-id="fx-video-youtube" class="band video">
+<div class="wrap">
+<h2 class="block-heading">Aftermovie</h2>
+<div class="video-frame">
+<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="Aftermovie" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+</div>
+</div>
+</section>

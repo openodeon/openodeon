@@ -1,0 +1,2569 @@
+{
+  "description": "The apps' sync and live-channel policy, run by openodeon-sync's policy module, which both apps call through UniFFI. Every random draw is an input in [0, 1) (random, 0 when left out); waits are milliseconds. live: steps of one channel, each an input (or lines, each fed in turn with the step's random) and the actions it answers, with the channel's lastEventId after the step when given. A sync request is { pointer, feeds (null: every feed the snapshot needs), linked? }. neededFeeds: the feeds an app snapshot needs, in the order a round reads them, for a snapshot whose one screen holds blocks (skipped: how many of them a build cannot decode), with its killSwitches, the custom collections the stored map features stand for (mapTargets) and those a link opened an item of (linked). plans: the feeds a round reads, from the snapshot's needed feeds in order. editionPlans: the feeds of the other editions the snapshot lists (editions, in the store's order) that the round also reads, each asked as feed for edition and held under name. feedSteps: one feed's page loop, step by step from no progress. rounds: one scheduler; request answers whether a round starts, take the request the next round runs (null: none), finish a round's reports and the keys of its result that are given. answers: what a round's failures change. gates: the gate over the content. liveAllowed: whether the stream is held. deviceRetries: the wait after a failed device run, null for none. apiAddresses: the address the app moves to when a pointer from current offers offered, null to stay. apiFallbacks: the address a round falls back to when the pointer call to current and its retry failed with failure (no status: no answer), null for none.",
+  "live": [
+    {
+      "name": "an event's round waits up to its spreadMs when the server names a longer time than 1.5 s",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": [
+            "id: 1",
+            "event: feed",
+            "data: {\"collection\":\"sessions\",\"spreadMs\":10000}",
+            ""
+          ],
+          "random": 0.5,
+          "actions": [
+            {
+              "type": "sync",
+              "request": { "pointer": false, "feeds": ["sessions"] },
+              "afterMs": 5000
+            }
+          ]
+        },
+        {
+          "lines": [
+            "id: 2",
+            "event: feed",
+            "data: {\"collection\":\"sessions\",\"spreadMs\":400}",
+            ""
+          ],
+          "random": 0.5,
+          "actions": [
+            {
+              "type": "sync",
+              "request": { "pointer": false, "feeds": ["sessions"] },
+              "afterMs": 750
+            }
+          ]
+        },
+        {
+          "lines": ["id: 3", "event: layout", "data: {\"spreadMs\":4000}", ""],
+          "random": 0.5,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 2000 }
+          ]
+        },
+        {
+          "lines": ["id: 4", "event: resync", "data: {\"spreadMs\":900000}", ""],
+          "random": 0.5,
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 30000 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reconnect on a quiet channel after a drop: the hint, then a full round, no Last-Event-ID",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        { "lines": ["retry: 7342", ": ok", ""], "actions": [] },
+        {
+          "input": { "type": "ended" },
+          "random": 0.5,
+          "actions": [{ "type": "connect", "afterMs": 7342 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "random": 0.5,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 750 }
+          ],
+          "lastEventId": null
+        }
+      ]
+    },
+    {
+      "name": "clean close without a hint waits a random 5 to 10 s",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "input": { "type": "ended" },
+          "random": 0.5,
+          "actions": [{ "type": "connect", "afterMs": 7500 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0.9999999,
+          "actions": [{ "type": "connect", "afterMs": 10000 }]
+        }
+      ]
+    },
+    {
+      "name": "the retry hint is honoured after a drop and bounds the failure backoff from below",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        { "lines": ["retry: 7x", "retry:", "retry: -5", ""], "actions": [] },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        { "lines": ["retry: 9000", ""], "actions": [] },
+        { "input": { "type": "ended" }, "actions": [{ "type": "connect", "afterMs": 9000 }] },
+        {
+          "input": { "type": "failed" },
+          "random": 0.5,
+          "actions": [{ "type": "connect", "afterMs": 9000 }]
+        }
+      ]
+    },
+    {
+      "name": "launch in a dead zone: backoff, the network brings the reconnect forward, the first open syncs",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 1000 }]
+        },
+        {
+          "input": { "type": "failed" },
+          "random": 0.9999,
+          "actions": [{ "type": "connect", "afterMs": 4000 }]
+        },
+        {
+          "input": { "type": "networkAvailable" },
+          "random": 0.2,
+          "actions": [{ "type": "connect", "afterMs": 300 }]
+        },
+        { "input": { "type": "networkAvailable" }, "actions": [] },
+        {
+          "input": { "type": "opened", "behind": true },
+          "random": 0.4,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 600 }
+          ]
+        },
+        { "input": { "type": "networkAvailable" }, "actions": [] }
+      ]
+    },
+    {
+      "name": "the failure backoff doubles from 1 s to 60 s, half to all of it",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed", "status": 500 },
+          "actions": [{ "type": "connect", "afterMs": 1000 }]
+        },
+        {
+          "input": { "type": "failed", "status": 502 },
+          "actions": [{ "type": "connect", "afterMs": 2000 }]
+        },
+        { "input": { "type": "failed" }, "actions": [{ "type": "connect", "afterMs": 4000 }] },
+        { "input": { "type": "failed" }, "actions": [{ "type": "connect", "afterMs": 8000 }] },
+        { "input": { "type": "failed" }, "actions": [{ "type": "connect", "afterMs": 16000 }] },
+        { "input": { "type": "failed" }, "actions": [{ "type": "connect", "afterMs": 30000 }] },
+        {
+          "input": { "type": "failed" },
+          "random": 0.9999999,
+          "actions": [{ "type": "connect", "afterMs": 60000 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }]
+        },
+        {
+          "input": { "type": "failed" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 1000 }]
+        }
+      ]
+    },
+    {
+      "name": "events become rounds after a spread, ids are kept, unknown events and bad data are ignored",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": ["id: 41", "event: feed", "data: {\"collection\":\"sessions\"}", ""],
+          "random": 0.999,
+          "actions": [
+            {
+              "type": "sync",
+              "request": { "pointer": false, "feeds": ["sessions"] },
+              "afterMs": 1499
+            }
+          ],
+          "lastEventId": "41"
+        },
+        {
+          "lines": [
+            "event: feed",
+            "data: {\"collection\":",
+            "data: \"collection:stalls\"}",
+            "id: 42",
+            ""
+          ],
+          "actions": [
+            {
+              "type": "sync",
+              "request": { "pointer": false, "feeds": ["collection:stalls"] },
+              "afterMs": 0
+            }
+          ],
+          "lastEventId": "42"
+        },
+        {
+          "lines": ["event: layout", "data: {}", ""],
+          "random": 0.5,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 750 }
+          ]
+        },
+        {
+          "lines": ["event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": [
+            "event: score",
+            "data: {}",
+            "",
+            "event: feed",
+            "data: nope",
+            "",
+            "event: feed",
+            "",
+            "data",
+            ""
+          ],
+          "actions": []
+        },
+        {
+          "lines": ["id: bad\u0000id", "event: layout", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 }
+          ],
+          "lastEventId": "42"
+        }
+      ]
+    },
+    {
+      "name": "a resumed stream's opening resync is dropped, a later one reads every feed",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": [
+            "retry: 6000",
+            ": ok",
+            "",
+            "id: 7",
+            "event: feed",
+            "data: {\"collection\":\"places\"}",
+            ""
+          ],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": ["places"] }, "afterMs": 0 }
+          ]
+        },
+        {
+          "input": { "type": "ended" },
+          "actions": [{ "type": "connect", "afterMs": 6000 }],
+          "lastEventId": "7"
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["retry: 6000", ": ok", "", "id: 8", "event: resync", "data: {}", ""],
+          "actions": [],
+          "lastEventId": "8"
+        },
+        {
+          "lines": ["id: 9", "event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a resumed stream's resync after another event reads every feed",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": ["id: 5", "event: feed", "data: {\"collection\":\"sessions\"}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": ["sessions"] }, "afterMs": 0 }
+          ]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }],
+          "lastEventId": "5"
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["id: 6", "event: layout", "data: {}", ""],
+          "actions": [{ "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 }]
+        },
+        {
+          "lines": ["id: 7", "event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a stream reopened without an id starts without resync: its first resync reads every feed",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }],
+          "lastEventId": null
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a first stream opened behind without an id reads every feed on its first resync",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "opened", "behind": true },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the first stream after start follows the foreground's round, even resuming from an id",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": ["id: 3", "event: layout", "data: {}", ""],
+          "actions": [{ "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 }]
+        },
+        {
+          "input": { "type": "start" },
+          "actions": [{ "type": "connect", "afterMs": 0 }],
+          "lastEventId": "3"
+        },
+        { "input": { "type": "opened", "behind": false }, "actions": [] },
+        {
+          "lines": ["id: 4", "event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a stream that opens after it was refused or failed is followed by a full round",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed", "status": 503, "code": "live_full", "retryAfter": 30 },
+          "random": 0,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 },
+            { "type": "connect", "afterMs": 30000 }
+          ]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "random": 0.5,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 750 }
+          ]
+        },
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed", "status": 502 },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 1000 }]
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "random": 0,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a stopped channel waits for start",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed", "status": 503, "code": "organization_suspended" },
+          "actions": [{ "type": "stop", "answers": { "suspended": true } }]
+        },
+        { "input": { "type": "networkAvailable" }, "actions": [] },
+        { "input": { "type": "failed" }, "actions": [] },
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] }
+      ]
+    },
+    {
+      "name": "a suspended organization stops the channel; a full server is asked again after Retry-After",
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "failed", "status": 503, "code": "live_full", "retryAfter": 42 },
+          "random": 0.9,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 1350 },
+            { "type": "connect", "afterMs": 42000 }
+          ]
+        },
+        {
+          "input": { "type": "failed", "status": 503, "code": "live_unavailable" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 2000 }]
+        },
+        {
+          "input": { "type": "failed", "status": 404, "code": "edition_not_found" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 4000 }]
+        },
+        {
+          "input": { "type": "failed", "status": 503, "code": "organization_suspended" },
+          "actions": [{ "type": "stop", "answers": { "suspended": true } }]
+        },
+        { "input": { "type": "networkAvailable" }, "actions": [] }
+      ]
+    },
+    {
+      "name": "a preview acts at once, syncs on its first open and asks for the draft when refused",
+      "preview": true,
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "opened", "behind": false },
+          "random": 0.9,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["id: 2", "event: draft", "data: {}", ""],
+          "random": 0.9,
+          "actions": [{ "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 }]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }]
+        },
+        {
+          "input": { "type": "failed", "status": 410, "code": "preview_token_expired" },
+          "random": 0,
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 },
+            { "type": "connect", "afterMs": 1000 }
+          ]
+        },
+        {
+          "input": { "type": "failed", "status": 429 },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 2000 }]
+        },
+        {
+          "input": { "type": "networkAvailable" },
+          "random": 0.9,
+          "actions": [{ "type": "connect", "afterMs": 0 }]
+        },
+        {
+          "input": { "type": "failed", "status": 503, "code": "organization_suspended" },
+          "actions": [{ "type": "stop", "answers": { "suspended": true } }]
+        }
+      ]
+    },
+    {
+      "name": "a preview drops the opening resync only of a stream resumed with an id",
+      "preview": true,
+      "steps": [
+        { "input": { "type": "start" }, "actions": [{ "type": "connect", "afterMs": 0 }] },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        {
+          "lines": ["id: 3", "event: draft", "data: {}", ""],
+          "actions": [{ "type": "sync", "request": { "pointer": true, "feeds": [] }, "afterMs": 0 }]
+        },
+        {
+          "input": { "type": "ended" },
+          "random": 0,
+          "actions": [{ "type": "connect", "afterMs": 5000 }],
+          "lastEventId": "3"
+        },
+        {
+          "input": { "type": "opened", "behind": false },
+          "actions": [
+            { "type": "sync", "request": { "pointer": true, "feeds": null }, "afterMs": 0 }
+          ]
+        },
+        { "lines": ["id: 4", "event: resync", "data: {}", ""], "actions": [] },
+        {
+          "lines": ["event: resync", "data: {}", ""],
+          "actions": [
+            { "type": "sync", "request": { "pointer": false, "feeds": null }, "afterMs": 0 }
+          ]
+        }
+      ]
+    }
+  ],
+  "neededFeeds": [
+    {
+      "name": "no block: media, which every picture resolves through",
+      "blocks": [],
+      "expected": ["media"]
+    },
+    {
+      "name": "text shows no item",
+      "blocks": [{ "id": "t", "type": "richText@1", "props": { "body": "Hi" } }],
+      "expected": ["media"]
+    },
+    {
+      "name": "a schedule: sessions, what their rows and screens name, the map their places are on, and promos with what a promo's link opens",
+      "blocks": [
+        { "id": "b", "type": "schedule@1", "props": { "query": { "source": "sessions" } } }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a lineup: the same feeds, since a participant's screen lists their sessions",
+      "blocks": [
+        { "id": "b", "type": "lineup@1", "props": { "query": { "source": "participants" } } }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "an activities block: the same feeds, since an activity's screen lists its sessions",
+      "blocks": [
+        { "id": "b", "type": "activities@1", "props": { "query": { "source": "activities" } } }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a places list: the same feeds, since a place's screen lists its sessions and shows the place on the map",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "places@1",
+          "props": { "query": { "source": "places" } },
+          "variant": "list"
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a places map",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "places@1",
+          "props": { "query": { "source": "places" } },
+          "variant": "map"
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "the map variant draws a map whatever its query lists",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "places@1",
+          "props": { "query": { "source": "custom", "collection": "stalls" } },
+          "variant": "map"
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "collections",
+        "media",
+        "collection:stalls"
+      ]
+    },
+    {
+      "name": "without the map variant, a list of custom items draws no map",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "places@1",
+          "props": { "query": { "source": "custom", "collection": "stalls" } },
+          "variant": "list"
+        }
+      ],
+      "expected": ["collections", "media", "collection:stalls"]
+    },
+    {
+      "name": "sponsors: partners and the tags that group them",
+      "blocks": [
+        { "id": "b", "type": "sponsors@1", "props": { "query": { "source": "partners" } } }
+      ],
+      "expected": ["tags", "partners", "media"]
+    },
+    {
+      "name": "news: articles alone",
+      "blocks": [{ "id": "b", "type": "news@1", "props": { "query": { "source": "articles" } } }],
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "questions: faqs and the tags that group them",
+      "blocks": [{ "id": "b", "type": "faq@1", "props": { "query": { "source": "faqs" } } }],
+      "expected": ["tags", "faqs", "media"]
+    },
+    {
+      "name": "categories, seasons and tags read nothing else",
+      "blocks": [
+        { "id": "a", "type": "collection@1", "props": { "query": { "source": "categories" } } },
+        { "id": "b", "type": "collection@1", "props": { "query": { "source": "seasons" } } },
+        { "id": "c", "type": "collection@1", "props": { "query": { "source": "tags" } } }
+      ],
+      "expected": ["categories", "seasons", "tags", "media"]
+    },
+    {
+      "name": "a query of media reads the feed every snapshot needs",
+      "blocks": [
+        { "id": "b", "type": "collection@1", "props": { "query": { "source": "media" } } }
+      ],
+      "expected": ["media"]
+    },
+    {
+      "name": "pages and a source this build does not know are not synced",
+      "blocks": [
+        { "id": "a", "type": "collection@1", "props": { "query": { "source": "pages" } } },
+        { "id": "b", "type": "collection@1", "props": { "query": { "source": "future" } } }
+      ],
+      "expected": ["media"]
+    },
+    {
+      "name": "a custom collection brings collections, which holds its schema",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "collection@1",
+          "props": { "query": { "source": "custom", "collection": "food" } }
+        }
+      ],
+      "expected": ["collections", "media", "collection:food"]
+    },
+    {
+      "name": "a lineup of custom items",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "lineup@1",
+          "props": { "query": { "source": "custom", "collection": "food" } }
+        }
+      ],
+      "expected": ["collections", "media", "collection:food"]
+    },
+    {
+      "name": "a custom query without a key reads nothing",
+      "blocks": [
+        { "id": "a", "type": "collection@1", "props": { "query": { "source": "custom" } } },
+        {
+          "id": "b",
+          "type": "collection@1",
+          "props": { "query": { "source": "custom", "collection": " " } }
+        }
+      ],
+      "expected": ["media"]
+    },
+    {
+      "name": "a query of another edition needs the same feeds",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "news@1",
+          "props": { "query": { "source": "articles", "edition": "ed-2025" } }
+        }
+      ],
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "a link to an article opens its screen",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "button@1",
+          "props": { "link": { "kind": "entity", "entity": "article", "id": "article-1" } }
+        }
+      ],
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "a link to a session",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "button@1",
+          "props": { "link": { "kind": "entity", "entity": "session", "id": "session-1" } }
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a link to an activity",
+      "blocks": [
+        {
+          "id": "b",
+          "type": "button@1",
+          "props": { "link": { "kind": "entity", "entity": "activity", "id": "activity-1" } }
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a link to a participant",
+      "blocks": [
+        {
+          "id": "h",
+          "type": "hero@1",
+          "props": { "link": { "kind": "entity", "entity": "participant", "id": "participant-1" } }
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a link to a place",
+      "blocks": [
+        {
+          "id": "c",
+          "type": "cards@1",
+          "props": {
+            "items": [
+              { "id": "1" },
+              { "id": "2", "link": { "kind": "entity", "entity": "place", "id": "place-1" } }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "the links of a link list",
+      "blocks": [
+        {
+          "id": "l",
+          "type": "linkList@1",
+          "props": {
+            "items": [
+              { "id": "1", "link": { "kind": "url", "url": "https://example.org" } },
+              { "id": "2", "link": { "kind": "entity", "entity": "article", "id": "article-1" } },
+              { "id": "3", "link": { "kind": "form", "formId": "f1" } }
+            ]
+          }
+        }
+      ],
+      "expected": ["articles", "forms", "media"]
+    },
+    {
+      "name": "a tickets block's link and its ticket types' links",
+      "blocks": [
+        {
+          "id": "k",
+          "type": "tickets@1",
+          "props": {
+            "link": { "kind": "form", "formId": "f1" },
+            "items": [
+              { "id": "1" },
+              { "id": "2", "link": { "kind": "entity", "entity": "article", "id": "article-1" } }
+            ]
+          }
+        }
+      ],
+      "expected": ["articles", "forms", "media"]
+    },
+    {
+      "name": "the See all link of an activities block",
+      "blocks": [
+        {
+          "id": "a",
+          "type": "activities@1",
+          "props": {
+            "query": { "source": "pages" },
+            "link": { "kind": "entity", "entity": "article", "id": "article-1" }
+          }
+        }
+      ],
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "a tickets block in its sale style: the ticket types it lists",
+      "blocks": [{ "id": "t", "type": "tickets@1", "variant": "sale", "props": { "items": [] } }],
+      "expected": ["ticket-types", "media"]
+    },
+    {
+      "name": "an event that sells and shows sessions: ticket types, which a session's sheet names",
+      "ticketsUrl": "https://fest.example.org/tickets",
+      "blocks": [
+        { "id": "b", "type": "schedule@1", "props": { "query": { "source": "sessions" } } }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "ticket-types",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "an event that sells but shows no session needs no ticket types without a sale block",
+      "ticketsUrl": "https://fest.example.org/tickets",
+      "blocks": [{ "id": "f", "type": "faq@1", "props": { "query": { "source": "faqs" } } }],
+      "expected": ["tags", "faqs", "media"]
+    },
+    {
+      "name": "a tickets block in another style lists its own items and needs no feed",
+      "blocks": [
+        { "id": "t", "type": "tickets@1", "props": { "items": [] } },
+        { "id": "u", "type": "tickets@1", "variant": "button", "props": { "items": [] } }
+      ],
+      "expected": ["media"]
+    },
+    {
+      "name": "ticket types come after what the other first screens list",
+      "blocks": [
+        { "id": "t", "type": "tickets@1", "variant": "sale", "props": { "items": [] } },
+        { "id": "f", "type": "faq@1", "props": { "query": { "source": "faqs" } } },
+        { "id": "m", "type": "form@1", "props": { "formId": "f1" } }
+      ],
+      "expected": ["tags", "faqs", "ticket-types", "forms", "media"]
+    },
+    {
+      "name": "a form block",
+      "blocks": [{ "id": "f", "type": "form@1", "props": { "formId": "f1" } }],
+      "expected": ["forms", "media"]
+    },
+    {
+      "name": "a link to a form",
+      "blocks": [
+        { "id": "b", "type": "button@1", "props": { "link": { "kind": "form", "formId": "f1" } } }
+      ],
+      "expected": ["forms", "media"]
+    },
+    {
+      "name": "a form link that names no form, and links that open no item",
+      "blocks": [
+        { "id": "a", "type": "button@1", "props": { "link": { "kind": "form" } } },
+        {
+          "id": "b",
+          "type": "button@1",
+          "props": { "link": { "kind": "url", "url": "https://example.org" } }
+        },
+        {
+          "id": "c",
+          "type": "button@1",
+          "props": { "link": { "kind": "screen", "screenId": "s" } }
+        },
+        {
+          "id": "d",
+          "type": "button@1",
+          "props": { "link": { "kind": "entity", "entity": "future", "id": "x" } }
+        },
+        { "id": "e", "type": "button@1", "props": { "link": { "kind": "entity" } } }
+      ],
+      "expected": ["media"]
+    },
+    {
+      "name": "a map block: its features and places, and what a place's screen leads to",
+      "blocks": [{ "id": "m", "type": "map@1", "variant": "full", "props": {} }],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a map draws the custom collections its features stand for; the store's list names collections too, and other names are ignored",
+      "blocks": [{ "id": "m", "type": "map@1", "variant": "full", "props": {} }],
+      "mapTargets": [
+        "collection:trucks",
+        "collection:stalls",
+        "collections",
+        "partners",
+        "collection:"
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "collections",
+        "media",
+        "collection:stalls",
+        "collection:trucks"
+      ]
+    },
+    {
+      "name": "a places list shows its places on the map, with the map's targets",
+      "blocks": [{ "id": "b", "type": "places@1", "props": { "query": { "source": "places" } } }],
+      "mapTargets": ["collection:trucks"],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "collections",
+        "media",
+        "collection:trucks"
+      ]
+    },
+    {
+      "name": "without a map, the map's targets are not read",
+      "blocks": [
+        { "id": "t", "type": "richText@1", "props": { "body": "Hi" } },
+        { "id": "b", "type": "news@1", "props": { "query": { "source": "articles" } } }
+      ],
+      "mapTargets": ["collection:trucks"],
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "a collection a link opened an item of is needed whatever the snapshot shows; other names are ignored",
+      "blocks": [],
+      "linked": ["collection:stalls", "sessions", "collection:"],
+      "expected": ["collections", "media", "collection:stalls"]
+    },
+    {
+      "name": "linked, queried and map-target collections follow the known feeds, by key",
+      "blocks": [
+        { "id": "m", "type": "map@1", "variant": "full", "props": {} },
+        {
+          "id": "b",
+          "type": "collection@1",
+          "props": { "query": { "source": "custom", "collection": "menu" } }
+        }
+      ],
+      "mapTargets": ["collection:trucks"],
+      "linked": ["collection:stalls", "collection:menu"],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "collections",
+        "media",
+        "collection:menu",
+        "collection:stalls",
+        "collection:trucks"
+      ]
+    },
+    {
+      "name": "a promo block: promos, and what a promo's link opens",
+      "blocks": [
+        { "id": "t", "type": "richText@1", "props": { "body": "Hi" } },
+        { "id": "p", "type": "promo@1", "props": {} }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a promo block a kill switch turns off shows nothing",
+      "blocks": [
+        { "id": "t", "type": "richText@1", "props": { "body": "Hi" } },
+        { "id": "p", "type": "promo@1", "props": {} }
+      ],
+      "killSwitches": ["block:promo@1"],
+      "expected": ["media"]
+    },
+    {
+      "name": "another block's kill switch leaves the promo block on",
+      "blocks": [{ "id": "p", "type": "promo@1", "props": {} }],
+      "killSwitches": ["block:form@1", "promo@1"],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "with the promo block off, a list is still a slot",
+      "blocks": [
+        { "id": "p", "type": "promo@1", "props": {} },
+        { "id": "b", "type": "lineup@1", "props": { "query": { "source": "participants" } } }
+      ],
+      "killSwitches": ["block:promo@1"],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "tags",
+        "articles",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "media"
+      ]
+    },
+    {
+      "name": "a block this build cannot decode is skipped",
+      "blocks": [
+        { "id": "x", "type": "future@9", "props": { "query": { "source": "sessions" } } },
+        { "id": "b", "type": "news@1", "props": { "query": { "source": "articles" } } }
+      ],
+      "skipped": 1,
+      "expected": ["articles", "media"]
+    },
+    {
+      "name": "the order a round reads them in",
+      "blocks": [
+        {
+          "id": "z",
+          "type": "collection@1",
+          "props": { "query": { "source": "custom", "collection": "zoo" } }
+        },
+        { "id": "b", "type": "faq@1", "props": { "query": { "source": "faqs" } } },
+        { "id": "b", "type": "sponsors@1", "props": { "query": { "source": "partners" } } },
+        { "id": "s", "type": "collection@1", "props": { "query": { "source": "seasons" } } },
+        { "id": "m", "type": "map@1", "variant": "full", "props": {} },
+        {
+          "id": "a",
+          "type": "collection@1",
+          "props": { "query": { "source": "custom", "collection": "art" } }
+        },
+        { "id": "b", "type": "schedule@1", "props": { "query": { "source": "sessions" } } }
+      ],
+      "expected": [
+        "sessions",
+        "participants",
+        "activities",
+        "activity-types",
+        "places",
+        "categories",
+        "seasons",
+        "tags",
+        "partners",
+        "articles",
+        "faqs",
+        "forms",
+        "promos",
+        "maps",
+        "map-features",
+        "collections",
+        "media",
+        "collection:art",
+        "collection:zoo"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "a feed event reads that feed when the snapshot needs it",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": false, "feeds": ["participants"] },
+      "snapshotChanged": false,
+      "expected": ["participants"]
+    },
+    {
+      "name": "a feed event for a feed the snapshot does not need reads nothing",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": false, "feeds": ["partners"] },
+      "snapshotChanged": false,
+      "expected": []
+    },
+    {
+      "name": "layout with an unchanged snapshot reads no feed",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true, "feeds": [] },
+      "snapshotChanged": false,
+      "expected": []
+    },
+    {
+      "name": "layout with a new snapshot that needs a new feed reads every feed it needs",
+      "needed": ["sessions", "participants", "places", "partners", "media"],
+      "request": { "pointer": true, "feeds": [] },
+      "snapshotChanged": true,
+      "expected": ["sessions", "participants", "places", "partners", "media"]
+    },
+    {
+      "name": "resync reads every feed in the snapshot's order",
+      "needed": ["sessions", "tags", "media", "collection:food", "collections"],
+      "request": { "pointer": false, "feeds": null },
+      "snapshotChanged": false,
+      "expected": ["sessions", "tags", "media", "collection:food", "collections"]
+    },
+    {
+      "name": "merged feed events keep the snapshot's order",
+      "needed": ["sessions", "participants", "places", "media"],
+      "request": { "pointer": false, "feeds": ["media", "sessions"] },
+      "snapshotChanged": false,
+      "expected": ["sessions", "media"]
+    },
+    {
+      "name": "a linked collection the snapshot does not need is read with collections",
+      "needed": ["sessions", "media"],
+      "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls", "collection:"] },
+      "snapshotChanged": false,
+      "expected": ["collections", "collection:stalls"]
+    },
+    {
+      "name": "a linked collection the snapshot needs is read with the others",
+      "needed": ["sessions", "media", "collection:stalls", "collections"],
+      "request": { "pointer": true, "feeds": null, "linked": ["collection:stalls"] },
+      "snapshotChanged": false,
+      "expected": ["sessions", "media", "collection:stalls", "collections"]
+    },
+    {
+      "name": "a link alone to a collection the snapshot needs reads it with collections",
+      "needed": ["sessions", "media", "collection:stalls", "collections"],
+      "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] },
+      "snapshotChanged": false,
+      "expected": ["collections", "collection:stalls"]
+    },
+    {
+      "name": "a link alone to a collection the snapshot does not need reads collections even when the snapshot needs it",
+      "needed": ["sessions", "collections", "media"],
+      "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] },
+      "snapshotChanged": false,
+      "expected": ["collections", "collection:stalls"]
+    },
+    {
+      "name": "a full round and links read each feed once, the snapshot's first",
+      "needed": ["sessions", "collection:food", "collections", "media"],
+      "request": {
+        "pointer": true,
+        "feeds": null,
+        "linked": ["collection:food", "collection:stalls"]
+      },
+      "snapshotChanged": false,
+      "expected": ["sessions", "collection:food", "collections", "media", "collection:stalls"]
+    },
+    {
+      "name": "a link merged with a feed event for the same collection reads it once",
+      "needed": ["sessions", "collection:stalls", "collections"],
+      "request": {
+        "pointer": false,
+        "feeds": ["collection:stalls"],
+        "linked": ["collection:stalls"]
+      },
+      "snapshotChanged": false,
+      "expected": ["collection:stalls", "collections"]
+    },
+    {
+      "name": "a link merged with a feed event for collections reads collections once",
+      "needed": ["sessions", "collections"],
+      "request": { "pointer": false, "feeds": ["collections"], "linked": ["collection:stalls"] },
+      "snapshotChanged": false,
+      "expected": ["collections", "collection:stalls"]
+    },
+    {
+      "name": "two links merged read both after collections",
+      "needed": ["sessions", "collection:food"],
+      "request": {
+        "pointer": false,
+        "feeds": [],
+        "linked": ["collection:food", "collection:stalls"]
+      },
+      "snapshotChanged": false,
+      "expected": ["collections", "collection:food", "collection:stalls"]
+    },
+    {
+      "name": "a feed whose cursor is at the pointer's head is not read",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true },
+      "snapshotChanged": false,
+      "heads": { "sessions": "9012", "participants": "9020", "media": "9003" },
+      "since": { "sessions": "9012", "participants": "9015", "media": "9003" },
+      "expected": ["participants"]
+    },
+    {
+      "name": "a feed without a stored cursor, or without a head, is read",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true },
+      "snapshotChanged": false,
+      "heads": { "sessions": "9012", "media": "9003" },
+      "since": { "participants": "9020", "media": "9003" },
+      "expected": ["sessions", "participants"]
+    },
+    {
+      "name": "cursors compare by length, then bytewise",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true },
+      "snapshotChanged": false,
+      "heads": { "sessions": "99", "participants": "100", "media": "1000" },
+      "since": { "sessions": "100", "participants": "99", "media": "0999" },
+      "expected": ["participants", "media"]
+    },
+    {
+      "name": "a cursor of an older epoch is before the head, so the feed is read",
+      "needed": ["sessions"],
+      "request": { "pointer": true },
+      "snapshotChanged": false,
+      "heads": { "sessions": "2000000000000000000000000000000000000000" },
+      "since": { "sessions": "900000000000000000012" },
+      "expected": ["sessions"]
+    },
+    {
+      "name": "a new snapshot reads every feed but those already at their head",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true, "feeds": [] },
+      "snapshotChanged": true,
+      "heads": { "sessions": "12", "participants": "20", "media": "3" },
+      "since": { "media": "3" },
+      "expected": ["sessions", "participants"]
+    },
+    {
+      "name": "a feed event's feed at its head is not read either",
+      "needed": ["sessions", "participants", "media"],
+      "request": { "pointer": true, "feeds": ["sessions"] },
+      "snapshotChanged": false,
+      "heads": { "sessions": "12" },
+      "since": { "sessions": "12" },
+      "expected": []
+    }
+  ],
+  "editionPlans": [
+    {
+      "name": "a full round reads every feed that differs by edition, for each listed edition in order, then the custom collections the snapshot needs",
+      "needed": ["sessions", "collections", "collection:stands", "media", "tags"],
+      "editions": ["ed-2026", "ed-2025"],
+      "request": {
+        "pointer": true,
+        "feeds": null
+      },
+      "snapshotChanged": false,
+      "expected": [
+        {
+          "edition": "ed-2026",
+          "feed": "sessions",
+          "name": "sessions@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "participants",
+          "name": "participants@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "activities",
+          "name": "activities@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "places",
+          "name": "places@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "partners",
+          "name": "partners@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "promos",
+          "name": "promos@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "articles",
+          "name": "articles@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "faqs",
+          "name": "faqs@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "maps",
+          "name": "maps@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "map-features",
+          "name": "map-features@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "collection:stands",
+          "name": "collection:stands@ed-2026"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "sessions",
+          "name": "sessions@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "participants",
+          "name": "participants@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "activities",
+          "name": "activities@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "places",
+          "name": "places@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "partners",
+          "name": "partners@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "promos",
+          "name": "promos@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "articles",
+          "name": "articles@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "faqs",
+          "name": "faqs@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "maps",
+          "name": "maps@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "map-features",
+          "name": "map-features@ed-2025"
+        },
+        {
+          "edition": "ed-2025",
+          "feed": "collection:stands",
+          "name": "collection:stands@ed-2025"
+        }
+      ]
+    },
+    {
+      "name": "a resync reads them too",
+      "needed": ["sessions"],
+      "editions": ["ed-2026"],
+      "request": {
+        "pointer": false,
+        "feeds": null
+      },
+      "snapshotChanged": false,
+      "expected": [
+        {
+          "edition": "ed-2026",
+          "feed": "sessions",
+          "name": "sessions@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "participants",
+          "name": "participants@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "activities",
+          "name": "activities@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "places",
+          "name": "places@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "partners",
+          "name": "partners@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "promos",
+          "name": "promos@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "articles",
+          "name": "articles@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "faqs",
+          "name": "faqs@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "maps",
+          "name": "maps@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "map-features",
+          "name": "map-features@ed-2026"
+        }
+      ]
+    },
+    {
+      "name": "a feed event is about the snapshot's edition: none of them is read",
+      "needed": ["sessions", "participants"],
+      "editions": ["ed-2026"],
+      "request": {
+        "pointer": false,
+        "feeds": ["sessions"]
+      },
+      "snapshotChanged": false,
+      "expected": []
+    },
+    {
+      "name": "a pointer check that stored no snapshot reads none",
+      "needed": ["sessions"],
+      "editions": ["ed-2026"],
+      "request": {
+        "pointer": true,
+        "feeds": []
+      },
+      "snapshotChanged": false,
+      "expected": []
+    },
+    {
+      "name": "a new snapshot reads them, whatever asked for the round",
+      "needed": ["sessions"],
+      "editions": ["ed-2026"],
+      "request": {
+        "pointer": true,
+        "feeds": []
+      },
+      "snapshotChanged": true,
+      "expected": [
+        {
+          "edition": "ed-2026",
+          "feed": "sessions",
+          "name": "sessions@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "participants",
+          "name": "participants@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "activities",
+          "name": "activities@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "places",
+          "name": "places@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "partners",
+          "name": "partners@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "promos",
+          "name": "promos@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "articles",
+          "name": "articles@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "faqs",
+          "name": "faqs@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "maps",
+          "name": "maps@ed-2026"
+        },
+        {
+          "edition": "ed-2026",
+          "feed": "map-features",
+          "name": "map-features@ed-2026"
+        }
+      ]
+    },
+    {
+      "name": "a snapshot that lists no other edition reads none",
+      "needed": ["sessions", "collection:stands"],
+      "editions": [],
+      "request": {
+        "pointer": true,
+        "feeds": null
+      },
+      "snapshotChanged": true,
+      "expected": []
+    }
+  ],
+  "feedSteps": [
+    {
+      "name": "pages until one is done",
+      "steps": [
+        {
+          "last": null,
+          "editionCurrent": true,
+          "progress": { "pages": 0, "ignored": 0 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": false },
+          "editionCurrent": true,
+          "progress": { "pages": 1, "ignored": 0 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": true, "ignored": false },
+          "editionCurrent": true,
+          "progress": { "pages": 2, "ignored": 0 },
+          "step": "done"
+        }
+      ]
+    },
+    {
+      "name": "an ignored page is asked again from the cursor, three times in a row at most",
+      "steps": [
+        {
+          "last": null,
+          "editionCurrent": true,
+          "progress": { "pages": 0, "ignored": 0 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": true },
+          "editionCurrent": true,
+          "progress": { "pages": 1, "ignored": 1 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": true },
+          "editionCurrent": true,
+          "progress": { "pages": 2, "ignored": 2 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": true },
+          "editionCurrent": true,
+          "progress": { "pages": 3, "ignored": 3 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": true },
+          "editionCurrent": true,
+          "progress": { "pages": 4, "ignored": 4 },
+          "step": "pause"
+        }
+      ]
+    },
+    {
+      "name": "edition change mid-sync: a page ignored for another edition stops the feed",
+      "steps": [
+        {
+          "last": null,
+          "editionCurrent": true,
+          "progress": { "pages": 0, "ignored": 0 },
+          "step": "fetch"
+        },
+        {
+          "last": { "done": false, "ignored": true },
+          "editionCurrent": false,
+          "progress": { "pages": 1, "ignored": 1 },
+          "step": "editionMoved"
+        }
+      ]
+    },
+    {
+      "name": "nothing is asked for an edition the store no longer holds",
+      "steps": [
+        {
+          "last": null,
+          "editionCurrent": false,
+          "progress": { "pages": 0, "ignored": 0 },
+          "step": "editionMoved"
+        }
+      ]
+    },
+    {
+      "name": "200 pages, then the next round goes on",
+      "from": { "pages": 199, "ignored": 0 },
+      "steps": [
+        {
+          "last": { "done": false, "ignored": false },
+          "editionCurrent": true,
+          "progress": { "pages": 200, "ignored": 0 },
+          "step": "pause"
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "name": "requests made during a round are merged into the next one",
+      "steps": [
+        { "request": { "pointer": true, "feeds": null }, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        { "request": { "pointer": false, "feeds": ["sessions"] }, "starts": false },
+        { "request": { "pointer": false, "feeds": ["places"] }, "starts": false },
+        {
+          "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] },
+          "starts": false
+        },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "unchanged" } }]
+          },
+          "result": {
+            "succeeded": true,
+            "offline": false,
+            "answers": { "suspended": false }
+          }
+        },
+        {
+          "take": {
+            "pointer": false,
+            "feeds": ["places", "sessions"],
+            "linked": ["collection:stalls"]
+          }
+        },
+        {
+          "finish": { "pointer": { "type": "notAsked" }, "feeds": [] },
+          "result": { "succeeded": true, "answers": {} }
+        },
+        { "take": null },
+        { "request": { "pointer": false, "feeds": ["tags"] }, "starts": true }
+      ]
+    },
+    {
+      "name": "links made during a round are kept when merged with a full round and with each other",
+      "steps": [
+        {
+          "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] },
+          "starts": true
+        },
+        { "take": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] } },
+        {
+          "request": { "pointer": false, "feeds": [], "linked": ["collection:stalls"] },
+          "starts": false
+        },
+        { "request": { "pointer": true, "feeds": null }, "starts": false },
+        {
+          "request": { "pointer": false, "feeds": [], "linked": ["collection:food"] },
+          "starts": false
+        },
+        {
+          "finish": { "pointer": { "type": "notAsked" }, "feeds": [] },
+          "result": { "succeeded": true }
+        },
+        {
+          "take": {
+            "pointer": true,
+            "feeds": null,
+            "linked": ["collection:food", "collection:stalls"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a feed in another protocol: a pointer check follows, and only after a round that made none",
+      "steps": [
+        { "request": { "pointer": false, "feeds": ["sessions"] }, "starts": true },
+        { "take": { "pointer": false, "feeds": ["sessions"] } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "otherProtocol" } }]
+          },
+          "result": {
+            "failed": ["sessions"],
+            "succeeded": false,
+            "offline": false,
+            "followUp": { "pointer": true, "feeds": [] }
+          }
+        },
+        { "take": { "pointer": true, "feeds": [] } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "otherProtocol" } }]
+          },
+          "result": { "failed": ["sessions"], "succeeded": false }
+        },
+        { "take": null }
+      ]
+    },
+    {
+      "name": "edition change mid-sync: a full round follows, once",
+      "steps": [
+        { "request": { "pointer": false, "feeds": ["sessions"] }, "starts": true },
+        { "take": { "pointer": false, "feeds": ["sessions"] } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "editionMoved" } }]
+          },
+          "result": {
+            "editionMoved": true,
+            "succeeded": true,
+            "followUp": { "pointer": true, "feeds": null }
+          }
+        },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [
+              { "feed": "sessions", "outcome": { "type": "editionMoved" } },
+              { "feed": "places", "outcome": { "type": "changed" } }
+            ]
+          },
+          "result": {
+            "editionMoved": true,
+            "changed": ["places"],
+            "succeeded": true,
+            "followUp": null
+          }
+        },
+        { "take": null },
+        { "request": { "pointer": false, "feeds": ["sessions"] }, "starts": true },
+        { "take": { "pointer": false, "feeds": ["sessions"] } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "editionMoved" } }]
+          },
+          "result": { "followUp": { "pointer": true, "feeds": null } }
+        }
+      ]
+    },
+    {
+      "name": "a feed failing among several: the others are kept, the round did not succeed but reached the server",
+      "steps": [
+        { "request": { "pointer": true, "feeds": null }, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [
+              {
+                "feed": "sessions",
+                "outcome": { "type": "failed", "status": 500, "code": "internal" }
+              },
+              { "feed": "participants", "outcome": { "type": "changed" } },
+              { "feed": "places", "outcome": { "type": "unchanged" } },
+              { "feed": "media", "outcome": { "type": "failed" } }
+            ]
+          },
+          "result": {
+            "changed": ["participants"],
+            "failed": ["sessions", "media"],
+            "editionMoved": false,
+            "succeeded": false,
+            "offline": false,
+            "answers": { "suspended": false }
+          }
+        },
+        { "networkAvailable": true, "starts": false },
+        { "take": { "pointer": true, "feeds": null } }
+      ]
+    },
+    {
+      "name": "launch in a dead zone: offline, then a full round when the network comes back",
+      "steps": [
+        { "request": { "pointer": true, "feeds": null }, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": { "pointer": { "type": "failed" }, "feeds": [] },
+          "result": { "succeeded": false, "offline": true, "answers": {} },
+          "behind": true
+        },
+        { "take": null },
+        { "networkAvailable": true, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "unchanged" } }]
+          },
+          "result": { "succeeded": true, "offline": false },
+          "behind": false
+        },
+        { "take": null },
+        { "networkAvailable": false, "starts": false }
+      ]
+    },
+    {
+      "name": "every feed failing without an answer is offline",
+      "steps": [
+        { "request": { "pointer": false, "feeds": null }, "starts": true },
+        { "take": { "pointer": false, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [
+              { "feed": "sessions", "outcome": { "type": "failed" } },
+              { "feed": "media", "outcome": { "type": "failed", "status": 502 } }
+            ]
+          },
+          "result": {
+            "failed": ["sessions", "media"],
+            "succeeded": false,
+            "offline": true,
+            "answers": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "suspension from the pointer is not offline",
+      "steps": [
+        { "request": { "pointer": true, "feeds": null }, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "failed", "status": 503, "code": "organization_suspended" },
+            "feeds": []
+          },
+          "result": {
+            "succeeded": false,
+            "offline": false,
+            "answers": { "suspended": true }
+          }
+        },
+        { "request": { "pointer": true, "feeds": null }, "starts": false },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": false },
+            "feeds": [
+              {
+                "feed": "sessions",
+                "outcome": { "type": "failed", "status": 503, "code": "organization_suspended" }
+              }
+            ]
+          },
+          "result": {
+            "succeeded": false,
+            "offline": false,
+            "answers": { "suspended": true }
+          }
+        },
+        { "request": { "pointer": true, "feeds": null }, "starts": false },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": { "pointer": { "type": "checked", "snapshotChanged": false }, "feeds": [] },
+          "result": {
+            "succeeded": true,
+            "answers": { "suspended": false }
+          }
+        }
+      ]
+    },
+    {
+      "name": "suspension set by the feeds' answers and cleared by a pointer check without it",
+      "steps": [
+        { "request": { "pointer": true, "feeds": null }, "starts": true },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": true },
+            "feeds": [
+              {
+                "feed": "sessions",
+                "outcome": { "type": "failed", "status": 503, "code": "organization_suspended" }
+              },
+              {
+                "feed": "media",
+                "outcome": { "type": "failed", "status": 503, "code": "organization_suspended" }
+              }
+            ]
+          },
+          "result": {
+            "succeeded": false,
+            "offline": false,
+            "answers": { "suspended": true }
+          }
+        },
+        { "request": { "pointer": false, "feeds": ["sessions"] }, "starts": false },
+        { "take": { "pointer": false, "feeds": ["sessions"] } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "failed" } }]
+          },
+          "result": { "answers": {} }
+        },
+        { "request": { "pointer": true, "feeds": null }, "starts": false },
+        { "take": { "pointer": true, "feeds": null } },
+        {
+          "finish": {
+            "pointer": { "type": "checked", "snapshotChanged": true },
+            "feeds": [{ "feed": "sessions", "outcome": { "type": "changed" } }]
+          },
+          "result": {
+            "succeeded": true,
+            "answers": { "suspended": false }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a linked collection the server does not have is neither changed nor failed",
+      "steps": [
+        {
+          "request": { "pointer": false, "feeds": [], "linked": ["collection:gone"] },
+          "starts": true
+        },
+        { "take": { "pointer": false, "feeds": [], "linked": ["collection:gone"] } },
+        {
+          "finish": {
+            "pointer": { "type": "notAsked" },
+            "feeds": [
+              { "feed": "collections", "outcome": { "type": "unchanged" } },
+              {
+                "feed": "collection:gone",
+                "outcome": { "type": "failed", "status": 404, "code": "collection_not_found" }
+              }
+            ]
+          },
+          "result": { "failed": [], "succeeded": true, "offline": false }
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "name": "503 organization_suspended sets the suspension",
+      "refusal": { "status": 503, "code": "organization_suspended" },
+      "expected": { "suspended": true }
+    },
+    {
+      "name": "503 live_full changes nothing",
+      "refusal": { "status": 503, "code": "live_full" },
+      "expected": {}
+    },
+    { "name": "no answer changes nothing", "refusal": {}, "expected": {} }
+  ],
+  "gates": [
+    { "name": "open", "controls": { "build": 3 }, "expected": { "type": "open" } },
+    {
+      "name": "below the minimum build: forced update over everything",
+      "controls": {
+        "build": 3,
+        "snapshotMinSupportedBuild": 4,
+        "snapshotRecommendedBuild": 9,
+        "maintenance": "x",
+        "suspended": true
+      },
+      "expected": { "type": "forceUpdate" }
+    },
+    {
+      "name": "the server answers in a later protocol than the build speaks: forced update",
+      "controls": { "build": 3, "pointerProto": 2, "suspended": true },
+      "expected": { "type": "forceUpdate" }
+    },
+    {
+      "name": "a pointer in the build's protocol, or none yet, opens",
+      "controls": { "build": 3, "pointerProto": 1 },
+      "expected": { "type": "open" }
+    },
+    {
+      "name": "the pointer's minimum counts as much as the snapshot's",
+      "controls": { "build": 3, "pointerMinSupportedBuild": 4 },
+      "expected": { "type": "forceUpdate" }
+    },
+    {
+      "name": "suspended: the maintenance screen with the app's own text, before the update prompt",
+      "controls": {
+        "build": 3,
+        "snapshotRecommendedBuild": 4,
+        "maintenance": "x",
+        "suspended": true
+      },
+      "expected": { "type": "maintenance" }
+    },
+    {
+      "name": "the update prompt before maintenance",
+      "controls": { "build": 3, "snapshotRecommendedBuild": 4, "maintenance": "x" },
+      "expected": { "type": "recommendUpdate", "build": 4 }
+    },
+    {
+      "name": "a dismissed prompt leaves maintenance",
+      "controls": {
+        "build": 3,
+        "snapshotRecommendedBuild": 4,
+        "dismissedRecommendedBuild": 4,
+        "maintenance": "x"
+      },
+      "expected": { "type": "maintenance", "message": "x" }
+    },
+    {
+      "name": "a newer recommended build asks again",
+      "controls": {
+        "build": 3,
+        "pointerRecommendedBuild": 5,
+        "snapshotRecommendedBuild": 4,
+        "dismissedRecommendedBuild": 4
+      },
+      "expected": { "type": "recommendUpdate", "build": 5 }
+    },
+    {
+      "name": "a blank maintenance message is the app's own text",
+      "controls": { "build": 3, "maintenance": "  " },
+      "expected": { "type": "maintenance" }
+    },
+    {
+      "name": "a build at the minimum and the recommendation is open",
+      "controls": { "build": 4, "pointerMinSupportedBuild": 4, "pointerRecommendedBuild": 4 },
+      "expected": { "type": "open" }
+    }
+  ],
+  "liveAllowed": [
+    {
+      "name": "foreground with an edition",
+      "foreground": true,
+      "hasStream": true,
+      "answers": {},
+      "expected": true
+    },
+    {
+      "name": "background",
+      "foreground": false,
+      "hasStream": true,
+      "answers": {},
+      "expected": false
+    },
+    {
+      "name": "no edition yet",
+      "foreground": true,
+      "hasStream": false,
+      "answers": {},
+      "expected": false
+    },
+    {
+      "name": "suspended",
+      "foreground": true,
+      "hasStream": true,
+      "answers": { "suspended": true },
+      "expected": false
+    }
+  ],
+  "deviceRetries": [
+    {
+      "name": "first failure, no jitter",
+      "failures": 1,
+      "failure": { "type": "call" },
+      "random": 0.5,
+      "expected": 30000
+    },
+    {
+      "name": "jitter down to 0.8",
+      "failures": 1,
+      "failure": { "type": "call", "status": 500 },
+      "random": 0,
+      "expected": 24000
+    },
+    {
+      "name": "jitter up to 1.2",
+      "failures": 1,
+      "failure": { "type": "call" },
+      "random": 0.75,
+      "expected": 33000
+    },
+    {
+      "name": "doubling",
+      "failures": 4,
+      "failure": { "type": "call" },
+      "random": 0.5,
+      "expected": 240000
+    },
+    {
+      "name": "at most 30 minutes",
+      "failures": 30,
+      "failure": { "type": "call" },
+      "random": 0.5,
+      "expected": 1800000
+    },
+    {
+      "name": "never shorter than Retry-After",
+      "failures": 1,
+      "failure": { "type": "call", "status": 429, "code": "rate_limited", "retryAfter": 600 },
+      "random": 0,
+      "expected": 600000
+    },
+    {
+      "name": "a suspended organization is not retried",
+      "failures": 1,
+      "failure": { "type": "call", "status": 503, "code": "organization_suspended" },
+      "random": 0.5,
+      "expected": null
+    },
+    {
+      "name": "without an event id, the next run waits for one",
+      "failures": 3,
+      "failure": { "type": "noEvent" },
+      "random": 0.5,
+      "expected": null
+    }
+  ],
+  "apiAddresses": [
+    {
+      "name": "the event's domain, from the install's address",
+      "current": "https://api.example.net",
+      "offered": "https://festival.example/_/api",
+      "expected": "https://festival.example/_/api"
+    },
+    {
+      "name": "the same address stays",
+      "current": "https://festival.example/_/api",
+      "offered": "https://festival.example/_/api",
+      "expected": null
+    },
+    {
+      "name": "the same address in another spelling stays",
+      "current": "https://festival.example/_/api",
+      "offered": "HTTPS://Festival.EXAMPLE/_/api/",
+      "expected": null
+    },
+    {
+      "name": "a trailing slash and case are normalized",
+      "current": "https://api.example.net",
+      "offered": "HTTPS://New.Example.COM/",
+      "expected": "https://new.example.com"
+    },
+    {
+      "name": "a port is kept",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com:8443/odeon",
+      "expected": "https://new.example.com:8443/odeon"
+    },
+    {
+      "name": "plain http is refused from https",
+      "current": "https://api.example.net",
+      "offered": "http://new.example.com",
+      "expected": null
+    },
+    {
+      "name": "plain http is taken on a development install",
+      "current": "http://localhost:3000",
+      "offered": "http://10.0.2.2:3000",
+      "expected": "http://10.0.2.2:3000"
+    },
+    {
+      "name": "https is taken from http",
+      "current": "http://localhost:3000",
+      "offered": "https://new.example.com",
+      "expected": "https://new.example.com"
+    },
+    {
+      "name": "a user is refused",
+      "current": "https://api.example.net",
+      "offered": "https://me@new.example.com",
+      "expected": null
+    },
+    {
+      "name": "a query is refused",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com/?x=1",
+      "expected": null
+    },
+    {
+      "name": "a fragment is refused",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com/#x",
+      "expected": null
+    },
+    {
+      "name": "another scheme is refused",
+      "current": "https://api.example.net",
+      "offered": "ftp://new.example.com",
+      "expected": null
+    },
+    {
+      "name": "a relative address is refused",
+      "current": "https://api.example.net",
+      "offered": "/_/api",
+      "expected": null
+    },
+    {
+      "name": "an empty host is refused",
+      "current": "https://api.example.net",
+      "offered": "https:///v1",
+      "expected": null
+    },
+    {
+      "name": "a dot segment is refused",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com/a/../b",
+      "expected": null
+    },
+    {
+      "name": "a bad port is refused",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com:99999",
+      "expected": null
+    },
+    {
+      "name": "an IPv6 host",
+      "current": "https://api.example.net",
+      "offered": "https://[2001:DB8::1]:8443",
+      "expected": "https://[2001:db8::1]:8443"
+    },
+    {
+      "name": "whitespace inside is refused",
+      "current": "https://api.example.net",
+      "offered": "https://new.example.com/a b",
+      "expected": null
+    },
+    {
+      "name": "an empty offer is refused",
+      "current": "https://api.example.net",
+      "offered": "",
+      "expected": null
+    }
+  ],
+  "apiFallbacks": [
+    {
+      "name": "no answer from the domain: the built address",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": {},
+      "expected": "https://odeon.example"
+    },
+    {
+      "name": "a timeout or TLS failure has no status either",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example/",
+      "failure": {},
+      "expected": "https://odeon.example"
+    },
+    {
+      "name": "a 404 with the server's error code is an answer",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": { "status": 404, "code": "event_not_found" },
+      "expected": null
+    },
+    {
+      "name": "a 404 without a code is another web host's: the built address",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": { "status": 404 },
+      "expected": "https://odeon.example"
+    },
+    {
+      "name": "a 5xx without a code is the install's own proxy",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": { "status": 502 },
+      "expected": null
+    },
+    {
+      "name": "a 503 is an answer",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": { "status": 503, "code": "organization_suspended" },
+      "expected": null
+    },
+    {
+      "name": "a 308 is an answer",
+      "current": "https://festival.example/_/api",
+      "built": "https://odeon.example",
+      "failure": { "status": 308, "code": "event_moved" },
+      "expected": null
+    },
+    {
+      "name": "on the built address already: nothing else to try",
+      "current": "https://odeon.example",
+      "built": "https://odeon.example/",
+      "failure": {},
+      "expected": null
+    },
+    {
+      "name": "a built address that is not one",
+      "current": "https://festival.example/_/api",
+      "built": "not a url",
+      "failure": {},
+      "expected": null
+    }
+  ]
+}

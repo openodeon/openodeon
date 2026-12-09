@@ -1,0 +1,32 @@
+Additional permission for app store distribution
+
+Copyright (c) 2026 OPENODEON SAS
+
+The iOS and Android apps in apps/ios and apps/android, together with the
+openodeon libraries they include (the Rust core and its bindings), are
+licensed under the GNU Affero General Public License, version 3 (LICENSE),
+with the following additional permission under its section 7.
+
+If you convey the app, or a work based on it, in object code form through
+an app distribution service whose terms restrict how recipients may use,
+copy, modify or redistribute the software (such as Apple's App Store or
+Google Play), you are permitted to do so even though those terms impose
+restrictions that sections 6 and 10 of the license would otherwise forbid,
+and without providing the Installation Information that section 6 requires
+for a User Product, provided that:
+
+  a) the Corresponding Source of the version you convey is available to
+     every recipient, free of charge, under the terms of the GNU Affero
+     General Public License, version 3, with this permission, for as long
+     as you offer that version through the service, and
+
+  b) the app, or its listing in the service, states where that
+     Corresponding Source can be obtained.
+
+This permission covers only the restrictions that come from the terms of
+the distribution service. It does not let you impose any other further
+restriction on recipients, and it does not extend to other works.
+
+If you modify the app, you may extend this permission to your version, but
+you are not obliged to do so. If you do not, delete this permission from
+your version.

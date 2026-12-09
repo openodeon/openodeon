@@ -1,0 +1,122 @@
+{
+  "proto": 1,
+  "collection": "promos",
+  "cursor": "9450000000000000001902",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "cf9c18cf-4e50-48d0-b6eb-66807c192f0d",
+      "image": {
+        "id": "75e57d4c-0c9b-499e-af87-0f7b92adb899",
+        "url": "http://localhost:3000/v1/media-files/spXl2YBephR5rrDOKGk5XI2dPE0IIb7M/75e57d4c-0c9b-499e-af87-0f7b92adb899/ApavpV1xeRde3nVufaBr6_tFGo",
+        "width": 1200,
+        "height": 360,
+        "alt": "Cervezas Faro Rojo, festival partner"
+      },
+      "link": {
+        "kind": "form",
+        "formId": "8884ae27-c486-4538-b3d5-85c4124471e9"
+      },
+      "placements": [
+        {
+          "slot": "block",
+          "weight": 3
+        },
+        {
+          "slot": "lineup",
+          "weight": 2
+        },
+        {
+          "slot": "schedule",
+          "weight": 1
+        },
+        {
+          "slot": "search",
+          "weight": 1
+        },
+        {
+          "slot": "more",
+          "weight": 1
+        }
+      ],
+      "updatedAt": "2026-12-04T15:46:16.427661Z"
+    },
+    {
+      "id": "2303e745-4a66-4046-9f93-6101a5dd51fc",
+      "image": {
+        "id": "3719ca0a-0fea-4049-a57a-57eaa2f0de70",
+        "url": "http://localhost:3000/v1/media-files/spXl2YBephR5rrDOKGk5XI2dPE0IIb7M/3719ca0a-0fea-4049-a57a-57eaa2f0de70/Apavf6cx-5VnPEfnBiO4b-QuaY",
+        "width": 1200,
+        "height": 360,
+        "alt": "Caja Litoral, festival partner"
+      },
+      "link": {
+        "kind": "url",
+        "url": "https://cajalitoral.example"
+      },
+      "placements": [
+        {
+          "slot": "block",
+          "weight": 1
+        },
+        {
+          "slot": "places",
+          "weight": 1
+        },
+        {
+          "slot": "participant",
+          "weight": 1,
+          "targetIds": [
+            "84f5c6a2-026e-4333-9089-c0601aabdfa2"
+          ]
+        },
+        {
+          "slot": "favorites",
+          "weight": 1
+        },
+        {
+          "slot": "more",
+          "weight": 2
+        }
+      ],
+      "updatedAt": "2026-12-04T15:46:16.429558Z"
+    },
+    {
+      "id": "0493f678-2868-4a53-a3a1-ba91ab418c80",
+      "image": {
+        "id": "defe0fa3-7a4c-4380-a869-e8008581a319",
+        "url": "http://localhost:3000/v1/media-files/spXl2YBephR5rrDOKGk5XI2dPE0IIb7M/defe0fa3-7a4c-4380-a869-e8008581a319/Apavw3OB804YrJ40eNKILRe36W",
+        "width": 1200,
+        "height": 360,
+        "alt": "Garbí Solar, festival partner"
+      },
+      "link": {
+        "kind": "url",
+        "url": "https://garbisolar.example"
+      },
+      "placements": [
+        {
+          "slot": "block",
+          "weight": 1
+        },
+        {
+          "slot": "place",
+          "weight": 1,
+          "targetIds": [
+            "a272f2bc-d03d-4495-99c8-fdc862344dc1"
+          ]
+        },
+        {
+          "slot": "session",
+          "weight": 1
+        }
+      ],
+      "startsAt": "2026-12-18T23:00:00Z",
+      "endsAt": "2026-12-19T23:00:00Z",
+      "updatedAt": "2026-12-04T15:46:16.431131Z"
+    }
+  ],
+  "tombstones": []
+}

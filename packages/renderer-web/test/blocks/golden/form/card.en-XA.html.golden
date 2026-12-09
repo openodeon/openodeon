@@ -1,0 +1,112 @@
+<section data-block-id="fx-form-card" class="band form form-card form-dark" id="form-contact">
+<div class="wrap">
+<div class="form-box">
+<h2 class="block-heading">Contact us</h2>
+<p class="lede">We answer within two days.</p>
+<form class="form-fields" method="post" action="/_/forms/f0a00000-0000-4000-8000-000000000001" data-odeon-form="f0a00000-0000-4000-8000-000000000001" data-odeon-form-challenge="/_/forms/f0a00000-0000-4000-8000-000000000001/challenge" data-odeon-form-messages="{&quot;required&quot;:&quot;[Ţĥîš ƒîéļð îš ŕéǫûîŕéð. one two three]&quot;,&quot;email&quot;:&quot;[Éñţéŕ å ṽåļîð éɱåîļ åððŕéšš. one two three]&quot;,&quot;option&quot;:&quot;[Çĥööšé öñé öƒ ţĥé öþţîöñš. one two three]&quot;,&quot;too_long&quot;:&quot;[Ţĥîš ţéẋţ îš ţöö ļöñĝ. one two three]&quot;,&quot;consent&quot;:&quot;[Ýöûŕ åĝŕééɱéñţ îš ñééðéð ţö šéñð ţĥîš ƒöŕɱ. one two three four]&quot;,&quot;phone&quot;:&quot;[Éñţéŕ å ṽåļîð þĥöñé ñûɱƀéŕ. one two three]&quot;,&quot;number&quot;:&quot;[Éñţéŕ å ñûɱƀéŕ. one two]&quot;,&quot;range&quot;:&quot;[Ţĥîš ñûɱƀéŕ îš öûţšîðé ţĥé åļļöŵéð ŕåñĝé. one two three four]&quot;,&quot;date&quot;:&quot;[Éñţéŕ å ṽåļîð ðåţé. one two three]&quot;}">
+<noscript>
+<p class="form-noscript">[Šéñðîñĝ ţĥîš ƒöŕɱ ñééðš ĴåṽåŠçŕîþţ. one two three four]</p>
+</noscript>
+<p class="form-required-note">[Ƒîéļðš ɱåŕķéð * åŕé ŕéǫûîŕéð. one two three]</p>
+<div class="form-progress" data-odeon-form-progress="" hidden="">
+<p class="form-progress-text" id="form-contact-progress" tabindex="-1" data-odeon-form-progress-text="[Šţéþ {step} öƒ {total} one two]">
+</p>
+<div class="form-progress-bar" data-odeon-form-progress-bar="" aria-hidden="true">
+</div>
+</div>
+<div class="form-step" data-odeon-form-step="">
+<div class="form-field" data-odeon-field="name" data-odeon-field-type="text" data-odeon-required="">
+<label for="form-contact-name">Your name<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="text" maxlength="5000" placeholder="Ada Lovelace" autocomplete="name" id="form-contact-name" name="name" required=""/>
+</div>
+<div class="form-field" data-odeon-field="email" data-odeon-field-type="email" data-odeon-required="">
+<label for="form-contact-email">Email<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<input type="email" maxlength="254" autocomplete="email" id="form-contact-email" name="email" required=""/>
+</div>
+<div class="form-field" data-odeon-field="phone" data-odeon-field-type="phone">
+<label for="form-contact-phone">Phone</label>
+<p class="form-help" id="form-contact-phone-help">Only if you prefer a call.</p>
+<input type="tel" inputmode="tel" maxlength="30" autocomplete="tel" id="form-contact-phone" name="phone" aria-describedby="form-contact-phone-help"/>
+</div>
+</div>
+<div class="form-step" id="form-contact-question" role="group" aria-labelledby="form-contact-question-title" data-odeon-form-step="" data-odeon-field="question" data-odeon-field-type="step">
+<h3 class="form-step-title" id="form-contact-question-title" tabindex="-1" aria-describedby="form-contact-progress">Your question</h3>
+<fieldset class="form-field form-group" id="form-contact-topic" role="radiogroup" data-odeon-field="topic" data-odeon-field-type="select">
+<legend>Topic</legend>
+<div class="form-choices">
+<div class="form-choice">
+<input type="radio" id="form-contact-topic-0" name="topic" value="tickets"/>
+<label for="form-contact-topic-0">Tickets</label>
+</div>
+<div class="form-choice">
+<input type="radio" id="form-contact-topic-1" name="topic" value="press"/>
+<label for="form-contact-topic-1">Press</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="tickets" data-odeon-field-type="number" data-odeon-min="1" data-odeon-max="10" data-odeon-range-text="[Éñţéŕ å ñûɱƀéŕ ƀéţŵééñ 1 åñð 10. one two three]" data-odeon-show-if="topic" data-odeon-show-in="[&quot;tickets&quot;]">
+<label for="form-contact-tickets">How many tickets?</label>
+<input type="text" inputmode="decimal" maxlength="30" id="form-contact-tickets" name="tickets"/>
+</div>
+<fieldset class="form-field form-group" id="form-contact-days" data-odeon-field="days" data-odeon-field-type="multiselect">
+<legend>Days you are coming</legend>
+<div class="form-pills">
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-0" name="days" value="friday"/>
+<label for="form-contact-days-0">Friday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-1" name="days" value="saturday"/>
+<label for="form-contact-days-1">Saturday</label>
+</div>
+<div class="form-pill">
+<input type="checkbox" id="form-contact-days-2" name="days" value="sunday"/>
+<label for="form-contact-days-2">Sunday</label>
+</div>
+</div>
+</fieldset>
+<div class="form-field" data-odeon-field="arrival" data-odeon-field-type="date">
+<label for="form-contact-arrival">Arrival date</label>
+<input type="date" id="form-contact-arrival" name="arrival"/>
+</div>
+<div class="form-info" id="form-contact-answer_time" data-odeon-field="answer_time" data-odeon-field-type="info">
+<h4 class="form-info-title">When we answer</h4>
+<p class="form-info-text">We answer within two working days.</p>
+</div>
+<div class="form-field" data-odeon-field="message" data-odeon-field-type="textarea" data-odeon-required="">
+<label for="form-contact-message">Message<span class="form-required" aria-hidden="true"> *</span>
+</label>
+<textarea rows="5" maxlength="5000" id="form-contact-message" name="message" required="">
+</textarea>
+</div>
+<div class="form-field form-check" data-odeon-field="newsletter" data-odeon-field-type="checkbox">
+<input type="checkbox" value="yes" id="form-contact-newsletter" name="newsletter"/>
+<label for="form-contact-newsletter">Send me news</label>
+</div>
+</div>
+<div class="form-field form-check form-consent" data-odeon-field="_consent" data-odeon-field-type="consent">
+<input type="checkbox" id="form-contact-consent" name="_consent" value="yes" required=""/>
+<label for="form-contact-consent">
+<span>I accept the <a href="https://festival.example/privacy" rel="noopener">privacy notice</a>.</span>
+<span class="form-required" aria-hidden="true"> *</span>
+<span class="visually-hidden"> ([ŕéǫûîŕéð one two])</span>
+</label>
+</div>
+<div class="form-hp" aria-hidden="true">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off"/>
+</div>
+<input type="hidden" name="_next" value="/en-XA/"/>
+<input type="hidden" name="_pow" value=""/>
+<input type="hidden" name="_locale" value="en-XA"/>
+<input type="hidden" name="_source" value="web"/>
+<div class="form-actions">
+<button class="cta cta-secondary" type="button" data-odeon-form-back="" hidden="">[Ɓåçķ one]</button>
+<button class="cta" type="button" data-odeon-form-continue="" hidden="">[Çöñţîñûé one two]</button>
+<button class="cta" type="submit" data-odeon-busy-text="[Šéñðîñĝ… one two]">Send</button>
+</div>
+</form>
+</div>
+</div>
+</section>

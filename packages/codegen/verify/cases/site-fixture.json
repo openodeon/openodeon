@@ -1,0 +1,993 @@
+{
+  "proto": 1,
+  "schemaVersion": 1,
+  "locale": "fr",
+  "capsHash": "016f5728ef260b838c19768f03df82fa184b71ecaca14479099f821f259df95f",
+  "minSupportedBuild": 1,
+  "recommendedBuild": 1,
+  "event": {
+    "id": "e7e00000-0000-4000-8000-000000000001",
+    "perpetual": false,
+    "timeZone": "Europe/Paris",
+    "defaultLocale": "en",
+    "enabledLocales": ["en", "fr"],
+    "editionId": "ed000000-0000-4000-8000-000000002027",
+    "dayStartsAt": "06:00",
+    "startsOn": "2027-07-09",
+    "endsOn": "2027-07-11"
+  },
+  "screens": [],
+  "strings": {
+    "site.nav.menu": "Menu"
+  },
+  "site": {
+    "version": 3,
+    "title": "Festival démo",
+    "homePageId": "9a9e0000-0000-4000-8000-000000000001",
+    "logoId": "3ed1a000-0000-4000-8000-000000000002",
+    "seo": {
+      "description": "Trois jours de musique au bord du lac."
+    },
+    "headerButton": {
+      "kind": "url",
+      "url": "https://tickets.example/demo-2027",
+      "label": "Billets"
+    },
+    "design": {
+      "id": "default",
+      "settings": {
+        "wideHeader": true
+      }
+    },
+    "redirects": [
+      {
+        "from": "/infos",
+        "to": "/practical-info"
+      },
+      {
+        "from": "/blog/*",
+        "to": "https://blog.festival.example/*"
+      }
+    ],
+    "detailPages": {
+      "articles": "9a9e0000-0000-4000-8000-000000000001"
+    },
+    "measurement": true
+  },
+  "navigation": {
+    "header": [
+      {
+        "id": "info",
+        "link": {
+          "kind": "page",
+          "pageId": "9a9e0000-0000-4000-8000-000000000001"
+        },
+        "children": []
+      },
+      {
+        "id": "more",
+        "label": "Plus",
+        "children": [
+          {
+            "id": "legal",
+            "link": {
+              "kind": "page",
+              "pageId": "9a9e0000-0000-4000-8000-000000000002"
+            }
+          },
+          {
+            "id": "main-stage",
+            "link": {
+              "kind": "entity",
+              "entity": "place",
+              "id": "91ace000-0000-4000-8000-000000000003",
+              "label": "Grande scène"
+            }
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "text": "Fait avec *openodeon*.",
+      "links": [
+        {
+          "id": "legal",
+          "link": {
+            "kind": "page",
+            "pageId": "9a9e0000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "id": "mail",
+          "link": {
+            "kind": "email",
+            "email": "hello@festival.example"
+          }
+        }
+      ]
+    }
+  },
+  "theme": {
+    "colors": {
+      "background": "#0a0a0a",
+      "surface": "#171717",
+      "surfaceRaised": "#262626",
+      "text": "#fafafa",
+      "muted": "#a3a3a3",
+      "primary": "#ff3d8b",
+      "onPrimary": "#0a0a0a",
+      "accent": "#ffd23f",
+      "onAccent": "#0a0a0a"
+    },
+    "fonts": {
+      "display": "unbounded"
+    },
+    "radius": "large",
+    "motion": "subtle"
+  },
+  "pages": [
+    {
+      "id": "9a9e0000-0000-4000-8000-000000000001",
+      "slug": "infos-pratiques",
+      "slugs": {
+        "en": "practical-info",
+        "fr": "infos-pratiques"
+      },
+      "title": "Infos pratiques",
+      "seo": {
+        "description": "Getting there, opening hours, what to bring."
+      },
+      "blocks": [
+        {
+          "id": "fx-activities-default",
+          "type": "activities@1",
+          "props": {
+            "query": {
+              "source": "activities",
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-activities-filters",
+          "type": "activities@1",
+          "props": {
+            "heading": "Programme",
+            "query": {
+              "source": "activities",
+              "sort": "title"
+            },
+            "filterByTagKinds": [
+              {
+                "id": "genre",
+                "tagKind": "genre",
+                "label": "Genre"
+              }
+            ],
+            "filterByType": true,
+            "filterByPlace": true,
+            "filterByDay": true,
+            "search": true
+          }
+        },
+        {
+          "id": "fx-activities-list",
+          "type": "activities@1",
+          "variant": "list",
+          "props": {
+            "query": {
+              "source": "activities",
+              "sort": "title"
+            }
+          }
+        },
+        {
+          "id": "fx-activities-preview",
+          "type": "activities@1",
+          "props": {
+            "heading": "Spectacles",
+            "query": {
+              "source": "activities",
+              "sort": "position",
+              "limit": 4
+            },
+            "link": {
+              "kind": "page",
+              "pageId": "9a9e0000-0000-4000-8000-000000000001"
+            }
+          }
+        },
+        {
+          "id": "fx-button-primary",
+          "type": "button@1",
+          "props": {
+            "link": {
+              "kind": "url",
+              "url": "https://tickets.example/demo-2027",
+              "label": "Acheter un pass"
+            }
+          }
+        },
+        {
+          "id": "fx-button-secondary",
+          "type": "button@1",
+          "variant": "secondary",
+          "props": {
+            "link": {
+              "kind": "page",
+              "pageId": "9a9e0000-0000-4000-8000-000000000001"
+            }
+          }
+        },
+        {
+          "id": "fx-button-email",
+          "type": "button@1",
+          "props": {
+            "link": {
+              "kind": "email",
+              "email": "hello@festival.example",
+              "label": "Write to us"
+            }
+          }
+        },
+        {
+          "id": "fx-cards-grid",
+          "type": "cards@1",
+          "props": {
+            "heading": "Sur place",
+            "items": [
+              {
+                "id": "camping",
+                "imageId": "3ed1a000-0000-4000-8000-000000000001",
+                "heading": "Camping",
+                "body": "Ouvert dès *jeudi*.",
+                "link": {
+                  "kind": "page",
+                  "pageId": "9a9e0000-0000-4000-8000-000000000001",
+                  "label": "En savoir plus"
+                }
+              },
+              {
+                "id": "food",
+                "heading": "Food trucks"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-cards-list",
+          "type": "cards@1",
+          "variant": "list",
+          "props": {
+            "items": [
+              {
+                "id": "volunteer",
+                "heading": "Bénévolat",
+                "link": {
+                  "kind": "email",
+                  "email": "volunteers@festival.example"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-collection-default",
+          "type": "collection@1",
+          "props": {
+            "query": {
+              "source": "custom",
+              "collection": "food-trucks",
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-collection-vegetarian",
+          "type": "collection@1",
+          "variant": "list",
+          "props": {
+            "heading": "Cuisine végétarienne",
+            "query": {
+              "source": "custom",
+              "collection": "food-trucks",
+              "filter": {
+                "data": {
+                  "vegetarian": true
+                }
+              },
+              "sort": "position",
+              "limit": 12
+            }
+          }
+        },
+        {
+          "id": "fx-countdown-edition",
+          "type": "countdown@1",
+          "moments": ["before"],
+          "props": {
+            "heading": "Ça commence dans",
+            "text": "Ouverture des portes à midi.",
+            "to": "editionStart"
+          }
+        },
+        {
+          "id": "fx-countdown-custom",
+          "type": "countdown@1",
+          "variant": "inline",
+          "props": {
+            "heading": "Line-up announcement",
+            "to": "custom",
+            "at": "2027-03-01T17:00:00Z"
+          }
+        },
+        {
+          "id": "fx-embed-shop",
+          "type": "embed@1",
+          "props": {
+            "title": "Billetterie",
+            "url": "https://shop.example/embed/demo-2027",
+            "height": 640
+          }
+        },
+        {
+          "id": "fx-embed-bare",
+          "type": "embed@1",
+          "variant": "frame",
+          "props": {
+            "url": "https://maps.example/embed?site=demo"
+          }
+        },
+        {
+          "id": "fx-faq-default",
+          "type": "faq@1",
+          "props": {
+            "query": {
+              "source": "faqs",
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-faq-grouped",
+          "type": "faq@1",
+          "variant": "list",
+          "props": {
+            "heading": "Questions fréquentes",
+            "query": {
+              "source": "faqs",
+              "sort": "position"
+            },
+            "groupByTagKind": "faq-category"
+          }
+        },
+        {
+          "id": "fx-form-card",
+          "type": "form@1",
+          "props": {
+            "heading": "Nous écrire",
+            "intro": "Nous répondons sous deux jours.",
+            "formId": "f0a00000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "id": "fx-form-inline",
+          "type": "form@1",
+          "variant": "inline",
+          "props": {
+            "formId": "f0a00000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "id": "fx-hero-image",
+          "type": "hero@1",
+          "props": {
+            "eyebrow": "Du 9 au 11 juillet 2027",
+            "heading": "Festival démo",
+            "text": "Trois jours de musique au bord du lac.",
+            "imageId": "3ed1a000-0000-4000-8000-000000000001",
+            "shade": "medium",
+            "link": {
+              "kind": "url",
+              "url": "https://tickets.example/demo-2027",
+              "label": "Billetterie"
+            }
+          }
+        },
+        {
+          "id": "fx-hero-logo",
+          "type": "hero@1",
+          "props": {
+            "eyebrow": "Du 9 au 11 juillet 2027",
+            "heading": "Festival démo",
+            "logoId": "3ed1a000-0000-4000-8000-000000000003",
+            "imageId": "3ed1a000-0000-4000-8000-000000000001",
+            "shade": "medium"
+          }
+        },
+        {
+          "id": "fx-hero-poster",
+          "type": "hero@1",
+          "variant": "poster",
+          "moments": ["before"],
+          "props": {
+            "heading": "Line-up out now",
+            "imageId": "3ed1a000-0000-4000-8000-000000000002",
+            "link": {
+              "kind": "page",
+              "pageId": "9a9e0000-0000-4000-8000-000000000001"
+            }
+          }
+        },
+        {
+          "id": "fx-hero-video",
+          "type": "hero@1",
+          "variant": "video",
+          "moments": ["before"],
+          "props": {
+            "heading": "Rendez-vous au bord du lac",
+            "imageId": "3ed1a000-0000-4000-8000-000000000001",
+            "videoId": "3ed1a000-0000-4000-8000-000000000006",
+            "shade": "strong"
+          }
+        },
+        {
+          "id": "fx-hero-minimal",
+          "type": "hero@1",
+          "variant": "minimal",
+          "moments": ["after"],
+          "props": {
+            "heading": "Merci"
+          }
+        },
+        {
+          "id": "fx-image-single",
+          "type": "image@1",
+          "props": {
+            "items": [
+              {
+                "id": "a",
+                "imageId": "3ed1a000-0000-4000-8000-000000000001",
+                "caption": "La grande scène"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-image-grid",
+          "type": "image@1",
+          "variant": "grid",
+          "props": {
+            "heading": "L'an dernier",
+            "items": [
+              {
+                "id": "a",
+                "imageId": "3ed1a000-0000-4000-8000-000000000001"
+              },
+              {
+                "id": "b",
+                "imageId": "3ed1a000-0000-4000-8000-000000000002",
+                "caption": "Sunset set"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-image-carousel",
+          "type": "image@1",
+          "variant": "carousel",
+          "props": {
+            "items": []
+          }
+        },
+        {
+          "id": "fx-lineup-default",
+          "type": "lineup@1",
+          "props": {
+            "query": {
+              "source": "participants",
+              "sort": "rank"
+            }
+          }
+        },
+        {
+          "id": "fx-lineup-headliners",
+          "type": "lineup@1",
+          "variant": "list",
+          "props": {
+            "heading": "Têtes d'affiche",
+            "query": {
+              "source": "participants",
+              "filter": {
+                "rank": 1
+              },
+              "sort": "rank"
+            },
+            "showDays": true
+          }
+        },
+        {
+          "id": "fx-lineup-directory",
+          "type": "lineup@1",
+          "variant": "directory",
+          "props": {
+            "query": {
+              "source": "participants",
+              "sort": "title"
+            },
+            "groupByTagKind": "genre"
+          }
+        },
+        {
+          "id": "fx-lineup-filters",
+          "type": "lineup@1",
+          "variant": "directory",
+          "props": {
+            "heading": "Qui joue",
+            "query": {
+              "source": "participants",
+              "sort": "title"
+            },
+            "filterByTagKind": "genre",
+            "filterLabel": "Genre",
+            "filterByDay": true,
+            "search": true
+          }
+        },
+        {
+          "id": "fx-linklist-list",
+          "type": "linkList@1",
+          "props": {
+            "heading": "Pratique",
+            "items": [
+              {
+                "id": "a",
+                "link": {
+                  "kind": "page",
+                  "pageId": "9a9e0000-0000-4000-8000-000000000001"
+                }
+              },
+              {
+                "id": "b",
+                "link": {
+                  "kind": "entity",
+                  "entity": "place",
+                  "id": "91ace000-0000-4000-8000-000000000001",
+                  "label": "La grande scène"
+                }
+              },
+              {
+                "id": "c",
+                "link": {
+                  "kind": "phone",
+                  "phone": "+33 1 23 45 67 89"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-linklist-buttons",
+          "type": "linkList@1",
+          "variant": "buttons",
+          "props": {
+            "items": [
+              {
+                "id": "tickets",
+                "link": {
+                  "kind": "url",
+                  "url": "https://tickets.example/demo-2027",
+                  "label": "Billets"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "fx-map-default",
+          "type": "map@1",
+          "props": {}
+        },
+        {
+          "id": "fx-map-full",
+          "type": "map@1",
+          "variant": "full",
+          "props": {
+            "heading": "Plan du site",
+            "mapId": "3a900000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "id": "fx-news-default",
+          "type": "news@1",
+          "props": {
+            "query": {
+              "source": "articles",
+              "sort": "published",
+              "limit": 3
+            }
+          }
+        },
+        {
+          "id": "fx-news-all",
+          "type": "news@1",
+          "variant": "grid",
+          "props": {
+            "heading": "Actualités",
+            "query": {
+              "source": "articles",
+              "sort": "published"
+            },
+            "paginate": true
+          }
+        },
+        {
+          "id": "fx-places-default",
+          "type": "places@1",
+          "props": {
+            "query": {
+              "source": "places",
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-places-stages",
+          "type": "places@1",
+          "variant": "list",
+          "props": {
+            "heading": "Scènes",
+            "query": {
+              "source": "places",
+              "filter": {
+                "kind": "stage"
+              },
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-places-map",
+          "type": "places@1",
+          "variant": "map",
+          "props": {
+            "heading": "Plan du site",
+            "query": {
+              "source": "places",
+              "sort": "title"
+            },
+            "groupByKind": true
+          }
+        },
+        {
+          "id": "fx-promo-default",
+          "type": "promo@1",
+          "props": {}
+        },
+        {
+          "id": "fx-promo-chosen",
+          "type": "promo@1",
+          "props": {
+            "promoIds": ["9b0a0000-0000-4000-8000-000000000001"]
+          }
+        },
+        {
+          "id": "fx-richtext-prose",
+          "type": "richText@1",
+          "props": {
+            "heading": "Venir",
+            "body": "Prenez la **navette** depuis la gare. Voir [le plan](page:9a9e0000-0000-4000-8000-000000000001)."
+          }
+        },
+        {
+          "id": "fx-richtext-centered",
+          "type": "richText@1",
+          "variant": "centered",
+          "props": {
+            "body": "See you in July."
+          }
+        },
+        {
+          "id": "fx-schedule-by-day",
+          "type": "schedule@1",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "sort": "start"
+            },
+            "groupBy": "day"
+          }
+        },
+        {
+          "id": "fx-schedule-one-day-by-place",
+          "type": "schedule@1",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "filter": {
+                "day": "2027-07-10"
+              },
+              "sort": "start"
+            },
+            "groupBy": "place"
+          }
+        },
+        {
+          "id": "fx-schedule-up-next",
+          "type": "schedule@1",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "filter": {
+                "when": "next"
+              },
+              "sort": "start",
+              "limit": 3
+            }
+          }
+        },
+        {
+          "id": "fx-schedule-timetable",
+          "type": "schedule@1",
+          "variant": "timetable",
+          "moments": ["before", "during"],
+          "props": {
+            "heading": "Horaires",
+            "query": {
+              "source": "sessions",
+              "sort": "start"
+            },
+            "groupBy": "day"
+          }
+        },
+        {
+          "id": "fx-schedule-agenda",
+          "type": "schedule@1",
+          "variant": "agenda",
+          "props": {
+            "heading": "Programme",
+            "query": {
+              "source": "sessions",
+              "filter": {
+                "from": "2027-07-12"
+              },
+              "sort": "start"
+            },
+            "filterBySeason": true,
+            "pageSize": 6
+          }
+        },
+        {
+          "id": "fx-schedule-calendar",
+          "type": "schedule@1",
+          "variant": "calendar",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "sort": "start"
+            },
+            "filterByTagKind": "genre"
+          }
+        },
+        {
+          "id": "fx-schedule-archive",
+          "type": "schedule@1",
+          "variant": "agenda",
+          "props": {
+            "heading": "Spectacles passés",
+            "query": {
+              "source": "sessions",
+              "filter": {
+                "when": "past"
+              },
+              "sort": "startDesc"
+            }
+          }
+        },
+        {
+          "id": "fx-schedule-long-timetable",
+          "type": "schedule@1",
+          "variant": "timetable",
+          "props": {
+            "query": {
+              "source": "sessions",
+              "sort": "start"
+            }
+          }
+        },
+        {
+          "id": "fx-section-stack",
+          "type": "section@1",
+          "props": {
+            "background": "surface",
+            "anchor": "about"
+          },
+          "children": [
+            {
+              "id": "fx-section-stack-text",
+              "type": "richText@1",
+              "props": {
+                "heading": "À propos",
+                "body": "Trois jours au bord du lac."
+              }
+            }
+          ]
+        },
+        {
+          "id": "fx-section-columns",
+          "type": "section@1",
+          "variant": "columns",
+          "moments": ["before", "during"],
+          "props": {},
+          "children": [
+            {
+              "id": "fx-section-columns-text",
+              "type": "richText@1",
+              "props": {
+                "body": "Venez **tôt**."
+              }
+            },
+            {
+              "id": "fx-section-columns-image",
+              "type": "image@1",
+              "props": {
+                "items": [
+                  {
+                    "id": "i1",
+                    "imageId": "3ed1a000-0000-4000-8000-000000000001",
+                    "caption": "L'an dernier"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fx-section-empty",
+          "type": "section@1",
+          "props": {}
+        },
+        {
+          "id": "fx-sponsors-default",
+          "type": "sponsors@1",
+          "props": {
+            "query": {
+              "source": "partners",
+              "sort": "position"
+            }
+          }
+        },
+        {
+          "id": "fx-sponsors-tiers",
+          "type": "sponsors@1",
+          "props": {
+            "heading": "Nos partenaires",
+            "query": {
+              "source": "partners",
+              "sort": "position"
+            },
+            "tierKind": "partner-tier"
+          }
+        },
+        {
+          "id": "fx-sponsors-strip",
+          "type": "sponsors@1",
+          "variant": "strip",
+          "props": {
+            "query": {
+              "source": "partners",
+              "sort": "title",
+              "limit": 12
+            }
+          }
+        },
+        {
+          "id": "fx-tickets-cards",
+          "type": "tickets@1",
+          "props": {
+            "heading": "Billetterie",
+            "text": "Gratuit pour les moins de 12 ans.",
+            "items": [
+              {
+                "id": "pass",
+                "name": "Pass 3 jours",
+                "description": "Les trois jours, camping compris.",
+                "price": 129.5,
+                "priceNote": "hors frais",
+                "availability": "onSale",
+                "link": {
+                  "kind": "url",
+                  "url": "https://tickets.example/demo-2027/pass",
+                  "label": "Acheter"
+                },
+                "highlight": true
+              },
+              {
+                "id": "day",
+                "name": "Billet jour",
+                "price": 55.5,
+                "availability": "comingSoon"
+              },
+              {
+                "id": "vip",
+                "name": "VIP",
+                "availability": "soldOut"
+              }
+            ],
+            "currency": "EUR"
+          }
+        },
+        {
+          "id": "fx-tickets-button",
+          "type": "tickets@1",
+          "variant": "button",
+          "moments": ["before", "during"],
+          "props": {
+            "items": [],
+            "link": {
+              "kind": "url",
+              "url": "https://tickets.example/demo-2027",
+              "label": "Prenez vos billets"
+            }
+          }
+        },
+        {
+          "id": "fx-tickets-shop",
+          "type": "tickets@1",
+          "variant": "shop",
+          "props": {
+            "heading": "Billetterie",
+            "items": [],
+            "shop": "https://widget.weezevent.com/ticket/E123456"
+          }
+        },
+        {
+          "id": "fx-tickets-sale",
+          "type": "tickets@1",
+          "variant": "sale",
+          "props": {
+            "heading": "Pass",
+            "text": "Choose your passes, then pay on the next page.",
+            "items": []
+          }
+        },
+        {
+          "id": "fx-video-youtube",
+          "type": "video@1",
+          "props": {
+            "heading": "Le film",
+            "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          }
+        },
+        {
+          "id": "fx-video-vimeo",
+          "type": "video@1",
+          "variant": "embed",
+          "props": {
+            "url": "https://vimeo.com/76979871"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9a9e0000-0000-4000-8000-000000000002",
+      "slug": "legal",
+      "slugs": {
+        "en": "legal",
+        "fr": "legal"
+      },
+      "title": "Mentions légales",
+      "seo": {},
+      "noindex": true,
+      "blocks": [
+        {
+          "id": "legal-text",
+          "type": "richText@1",
+          "props": {
+            "body": "Édité par Festival démo."
+          }
+        }
+      ]
+    }
+  ]
+}

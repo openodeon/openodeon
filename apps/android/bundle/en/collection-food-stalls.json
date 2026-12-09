@@ -1,0 +1,144 @@
+{
+  "proto": 1,
+  "collection": "collection:food-stalls",
+  "cursor": "9500000000000000001986",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "0d70b095-5c13-4046-a785-799dd7cda8de",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Big-pot ital cooking: coconut and pumpkin stew, rice with pigeon peas, fried plantain.",
+        "name": "Olla Común",
+        "photo": "a4dc2ca3-5ca0-413f-9337-20bec8bff496",
+        "vegan": true,
+        "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+        "cuisines": [
+          "caribbean",
+          "vegan"
+        ],
+        "priceFrom": 7,
+        "glutenFree": true
+      },
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.551638Z"
+    },
+    {
+      "id": "90d1dd14-1165-4172-a56a-6737a80aff16",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Fisherman's rice, fideuà and vegetable rice, cooked to order in metre-wide pans.",
+        "name": "Arroces La Barca",
+        "photo": "b0829df9-bb5b-405b-a7d5-c69880ec1853",
+        "vegan": true,
+        "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+        "cuisines": [
+          "rice"
+        ],
+        "priceFrom": 9,
+        "glutenFree": true
+      },
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.554516Z"
+    },
+    {
+      "id": "2ec3deb9-5eaf-461b-94b8-692e77c26020",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Jerk chicken off a drum grill, with rice, slaw and the house sauce. It is hot.",
+        "name": "Jerk y Brasa",
+        "photo": "8acf8520-f3f9-44e6-a364-307d705692e1",
+        "vegan": false,
+        "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+        "cuisines": [
+          "caribbean",
+          "grill"
+        ],
+        "priceFrom": 8.5,
+        "glutenFree": true
+      },
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.556715Z"
+    },
+    {
+      "id": "04e184d8-4839-4ec4-866c-14ca63e141bd",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Senegalese cooking: peanut mafé, thieboudienne and bissap juice.",
+        "name": "Mafé Teranga",
+        "photo": "fd793b45-3b30-4e0c-b224-e3ae3ff40daf",
+        "vegan": true,
+        "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+        "cuisines": [
+          "african"
+        ],
+        "priceFrom": 8,
+        "glutenFree": false
+      },
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.55882Z"
+    },
+    {
+      "id": "32cc8577-cc7c-4d12-bd50-47c89b88ee31",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Stuffed arepas, patacones and corn empanadas.",
+        "name": "Arepas La Guajira",
+        "photo": "d2776e56-dffb-4976-ab16-e7a56748ca3d",
+        "vegan": true,
+        "placeId": "0bd6b352-3ad2-4312-8504-291e50e6ff68",
+        "cuisines": [
+          "latin"
+        ],
+        "priceFrom": 6,
+        "glutenFree": true
+      },
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.560819Z"
+    },
+    {
+      "id": "8deda219-654b-4412-8880-270c45257b12",
+      "collectionId": "753c10e2-2b3e-4916-83e2-aa970904691e",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "data": {
+        "menu": "Fresh tiger-nut horchata, slushes and fartons.",
+        "name": "Horchata y Fartons",
+        "photo": "7426bace-4fb7-42de-ba9a-422fa59ca13c",
+        "vegan": true,
+        "placeId": "2a8125b2-b264-4d97-9602-413106f6f020",
+        "cuisines": [
+          "sweets"
+        ],
+        "priceFrom": 3,
+        "glutenFree": false
+      },
+      "position": 5,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.562836Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "eaa06f16-9961-4e41-a02b-0eabfa373d93",
+      "deletedAt": "2026-12-04T15:46:16.564882Z"
+    }
+  ]
+}

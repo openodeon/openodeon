@@ -1,0 +1,22 @@
+<section data-block-id="fx-places-stages" class="band places places-list">
+<div class="wrap">
+<h2 class="block-heading">Stages</h2>
+<div class="places-group">
+<ul class="places-items">
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">M</span>
+<div class="places-body">
+<h3 class="places-name">Main stage</h3>
+<p class="places-excerpt">Open air, standing only.</p>
+</div>
+</li>
+<li class="places-item" data-card="">
+<span class="places-ph" aria-hidden="true">T</span>
+<div class="places-body">
+<h3 class="places-name">The Club</h3>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>

@@ -1,0 +1,127 @@
+<section data-block-id="fx-schedule-one-day-by-place" class="oa-schedule">
+<div class="oa-schedule-header">
+</div>
+<div class="oa-schedule-body">
+<div class="oa-schedule-groups">
+<div class="oa-schedule-group" data-group="91ace000-0000-4000-8000-000000000005">
+<div class="oa-schedule-group-head">
+<h3 class="oa-group-heading">Talks tent</h3>
+<span>2 Programmpunkte</span>
+</div>
+<div class="oa-card oa-schedule-card">
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000006">
+<div class="oa-schedule-row-time">
+<time class="oa-schedule-row-start" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">14:00</time>
+<span class="oa-schedule-row-end">15:30</span>
+</div>
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Exhibition match</p>
+<p class="oa-schedule-row-meta">
+<span class="oa-schedule-row-length">1 Std. 30 Min.</span>
+</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000007">
+<div class="oa-schedule-row-time">
+<time class="oa-schedule-row-start" datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">16:00</time>
+<span class="oa-schedule-row-end">17:00</span>
+</div>
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Sound engineering 101</p>
+<p class="oa-schedule-row-meta">
+<span class="oa-schedule-row-length">1 Std.</span>
+</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+<div class="oa-schedule-group" data-group="91ace000-0000-4000-8000-000000000003">
+<div class="oa-schedule-group-head">
+<h3 class="oa-group-heading">Main stage</h3>
+<span>2 Programmpunkte</span>
+</div>
+<div class="oa-card oa-schedule-card">
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000008">
+<div class="oa-schedule-row-time">
+<time class="oa-schedule-row-start" datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">23:30</time>
+<span class="oa-schedule-row-end">0:30</span>
+</div>
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Midnight Choir</p>
+<p class="oa-schedule-row-meta">
+<span class="oa-schedule-row-length">1 Std.</span>
+<span class="oa-schedule-row-dot">·</span>
+<span>2 Termine</span>
+</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000011">
+<div class="oa-schedule-row-time">
+<span class="oa-schedule-row-none">–</span>
+</div>
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Secret set</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+<p class="oa-schedule-zone">Zeiten in Mitteleuropäische Zeit</p>
+</div>
+</section>

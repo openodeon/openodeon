@@ -1,0 +1,53 @@
+node_modules/
+dist/
+.turbo/
+.cache/
+coverage/
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+# The release keyring `odeon init` pins into an install directory.
+deploy/compose/release-keys.json
+
+# Rust
+target/
+
+# iOS
+apps/ios/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Android
+apps/android/.gradle/
+apps/android/**/build/
+apps/android/app/build-go/
+apps/android/app/build-tenant/
+apps/android/local.properties
+
+# Playwright
+playwright-report/
+test-results/
+
+.claude/
+
+# napi CLI build staging (temporary)
+crates/.bindings-node.napi-stage-*/
+crates/.napi-rs-filesystem-reconciliation.*
+
+# The demo install's state: database passwords, uploaded files, the server log
+.demo/
+# The installs of `pnpm demo --scratch`, each removed when it stops
+.demo-scratch/
+# and the state of a demo run from a directory of its own
+.demo-*/
+# The demo server's own environment (packages/demo/README.md, "The server's environment")
+.env.demo
+
+# The app screen parity check's output (packages/renderer-web/test/app/parity.test.ts)
+.parity/
+
+# Local notes, never published
+*.local.md

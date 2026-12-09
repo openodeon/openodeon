@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-XA" data-motion="subtle" data-page="page" data-odeon-locale="en-XA">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Legal notice · Demo Festival</title>
+<meta name="description" content="Three days of music by the lake."/>
+<link rel="canonical" href="https://festival.example/en-XA/legal"/>
+<link rel="alternate" hreflang="en" href="https://festival.example/legal"/>
+<link rel="alternate" hreflang="fr" href="https://festival.example/fr/legal"/>
+<link rel="alternate" hreflang="x-default" href="https://festival.example/legal"/>
+<meta property="og:site_name" content="Demo Festival"/>
+<meta property="og:locale" content="en_XA"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://festival.example/en-XA/legal"/>
+<meta property="og:title" content="Legal notice · Demo Festival"/>
+<meta property="og:description" content="Three days of music by the lake."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Legal notice · Demo Festival"/>
+<meta name="twitter:description" content="Three days of music by the lake."/>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#0a0a0a"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/unbounded.woff2" crossorigin="anonymous"/>
+<link rel="preload" as="font" type="font/woff2" href="/_/assets/fonts/space-grotesk.woff2" crossorigin="anonymous"/>
+<style>
+</style>
+</head>
+<body>
+<a class="skip" href="#main">[Šķîþ ţö çöñţéñţ one two]</a>
+<script type="application/json" id="odeon-alternates">{"locale":"en-XA","alternates":[{"locale":"en","href":"/legal","text":"This page is available in English.","action":"View in English","dismiss":"Dismiss"},{"locale":"fr","href":"/fr/legal","text":"Cette page existe en Français.","action":"Voir en Français","dismiss":"Fermer"}]}</script>
+<div class="language-banner" data-odeon-language-banner="true" hidden="">
+<p data-odeon-language-text="true">
+</p>
+<a data-odeon-language-link="true" href="">
+</a>
+<button type="button" data-odeon-language-dismiss="true">
+</button>
+</div>
+<header class="bar bar-wide" data-odeon-region="header">
+<div class="bar-inner">
+<a class="brand" href="/en-XA/">
+<span>Demo Festival</span>
+</a>
+<a class="cta bar-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<button type="button" class="menu-toggle" data-odeon-menu="true" aria-expanded="false" aria-controls="site-nav">
+<span class="menu-icon" aria-hidden="true">
+</span>
+<span class="menu-label">Menu</span>
+</button>
+<nav class="menu" id="site-nav" aria-label="[Ṁåîñ ɱéñû one two]" data-odeon-nav="true">
+<ul>
+<li>
+<a href="/en-XA/">Practical information</a>
+</li>
+<li class="has-children">
+<button type="button" class="current" aria-expanded="false" aria-controls="nav-sub-1" data-odeon-submenu="true">More</button>
+<ul id="nav-sub-1">
+<li>
+<a href="/en-XA/legal" aria-current="page">Legal notice</a>
+</li>
+</ul>
+</li>
+</ul>
+<a class="cta menu-cta" href="https://tickets.example/demo-2027" rel="noopener">Tickets</a>
+<details class="languages" data-odeon-languages="true">
+<summary aria-label="[Ļåñĝûåĝé one two]: ">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18">
+</path>
+</svg>EN-XA</summary>
+<ul>
+<li>
+<a href="/legal" hreflang="en" lang="en" data-odeon-locale="en">English</a>
+</li>
+<li>
+<a href="/fr/legal" hreflang="fr" lang="fr" data-odeon-locale="fr">Français</a>
+</li>
+</ul>
+</details>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="band page-head">
+<div class="wrap">
+<h1 class="page-title">Legal notice</h1>
+</div>
+</div>
+<section data-block-id="legal-text" class="band richtext richtext-prose">
+<div class="wrap">
+<div class="md">
+<p>Published by Demo Festival.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="colophon" data-odeon-region="footer">
+<div class="colophon-inner">
+<p class="colophon-name">Demo Festival</p>
+<div class="md">
+<p>Made with <em>openodeon</em>.</p>
+</div>
+<nav aria-label="[Ƒööţéŕ ļîñķš one two]">
+<a href="/en-XA/legal">Legal notice</a>
+<a href="mailto:hello@festival.example">hello@festival.example</a>
+</nav>
+<p class="built-with" data-odeon-attribution="">
+<a href="https://openodeon.com" rel="noopener">[Ɓûîļţ ŵîţĥ öþéñöðéöñ one two three]</a>
+</p>
+</div>
+</footer>
+</body>
+</html>

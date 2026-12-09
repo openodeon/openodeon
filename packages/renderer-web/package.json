@@ -1,0 +1,56 @@
+{
+  "name": "@openodeon/renderer-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hono JSX renderer of an openodeon website: routing, layout, head, the built-in design and the block renderers. Pure: data, strings, URLs and the clock are inputs, so it runs in Node and in the browser.",
+  "license": "AGPL-3.0-only",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./app": {
+      "types": "./dist/app/index.d.ts",
+      "default": "./dist/app/index.js"
+    },
+    "./preview-messages": {
+      "types": "./dist/preview-messages.d.ts",
+      "default": "./dist/preview-messages.js"
+    },
+    "./client-assets": {
+      "types": "./dist/client-assets.d.ts",
+      "default": "./dist/client-assets.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build-client.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p . && tsc -p client"
+  },
+  "dependencies": {
+    "@openodeon/map-style": "workspace:*",
+    "@openodeon/schema": "workspace:*",
+    "hono": "catalog:",
+    "micromark": "catalog:"
+  },
+  "devDependencies": {
+    "@openodeon/core-node": "workspace:*",
+    "@openodeon/i18n": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "idiomorph": "catalog:",
+    "jsdom": "catalog:",
+    "lean-qr": "catalog:",
+    "maplibre-gl": "catalog:",
+    "pmtiles": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

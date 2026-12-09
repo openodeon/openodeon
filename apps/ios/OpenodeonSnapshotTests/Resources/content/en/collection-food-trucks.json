@@ -1,0 +1,27 @@
+{
+  "proto": 1,
+  "collection": "collection:food-trucks",
+  "cursor": "7700000000000000000061",
+  "upserts": [
+    {
+      "id": "c0111000-0000-4000-8000-000000000001",
+      "collectionId": "c0110000-0000-4000-8000-000000000001",
+      "editionId": "ed000000-0000-4000-8000-000000002027",
+      "data": {
+        "name": "La Crêpe Mobile",
+        "menu": "Sweet and savoury crêpes.",
+        "placeId": "91ace000-0000-4000-8000-000000000006",
+        "vegetarian": true,
+        "priceFrom": 4.5,
+        "cuisines": [
+          "crepes"
+        ]
+      },
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-11-14T11:24:51.969667Z"
+    }
+  ],
+  "tombstones": []
+}

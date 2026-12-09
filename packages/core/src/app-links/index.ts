@@ -1,0 +1,30 @@
+/** App links: an https address that opens an event's app. */
+export {
+  apiLinkAddress,
+  appLinkAddress,
+  eventApiAddress,
+  formLinkUrl,
+  formLinkUrlOf,
+  formPagesAddress,
+  intentUrl,
+  playStoreUrl,
+  type EventApiAddress,
+  type FormLinkOptions,
+  type AppLinkAddress,
+  type AppLinkOptions,
+} from "./address.ts";
+export {
+  CLAIM_ADDRESS_LIMIT,
+  CLAIM_ADDRESS_WINDOW_MS,
+  createAppLinkService,
+  deleteStaleAppLinkTaps,
+  TAP_ADDRESS_LIMIT,
+  TAP_ADDRESS_WINDOW_MS,
+  TAP_EVENT_LIMIT,
+  type AppleAppSiteAssociation,
+  type AppLinkEvent,
+  type AppLinkPage,
+  type AppLinkService,
+  type AppLinkServiceOptions,
+  type AssetLinkStatement,
+} from "./service.ts";

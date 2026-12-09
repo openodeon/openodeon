@@ -1,0 +1,196 @@
+{
+  "description": "Link logo vectors (crates/core/src/link_logo.rs, packages/schema/src/link-logo.ts). domains: a web address and the domain its logo is under, or null when it has none. urls: a logo.dev key (null: none), a link, whether the ground is dark, and the address of the logo, or null. dark: a background colour and whether a palette on it is dark (the apps' rule; the website has none).",
+  "domains": [
+    {
+      "url": "https://www.instagram.com/lesetoiles",
+      "expected": "instagram.com"
+    },
+    {
+      "url": "https://youtu.be/dQw4w9WgXcQ",
+      "expected": "youtube.com"
+    },
+    {
+      "url": "https://music.youtube.com/channel/x",
+      "expected": "music.youtube.com"
+    },
+    {
+      "url": "https://open.spotify.com/artist/1",
+      "expected": "spotify.com"
+    },
+    {
+      "url": "https://lesetoiles.bandcamp.com/album/nuit",
+      "expected": "bandcamp.com"
+    },
+    {
+      "url": "https://m.facebook.com/lesetoiles",
+      "expected": "facebook.com"
+    },
+    {
+      "url": "https://twitter.com/lesetoiles",
+      "expected": "x.com"
+    },
+    {
+      "url": "https://t.me/lesetoiles",
+      "expected": "telegram.org"
+    },
+    {
+      "url": "HTTPS://WWW.Brasserie.Example/menu?x=1",
+      "expected": "brasserie.example"
+    },
+    {
+      "url": "http://shop.brasserie.example",
+      "expected": "shop.brasserie.example"
+    },
+    {
+      "url": "https://notspotify.com/x",
+      "expected": "notspotify.com"
+    },
+    {
+      "url": "https://user@fr.wikipedia.org:8443/wiki/X#top",
+      "expected": "wikipedia.org"
+    },
+    {
+      "url": "https://brasserie.example?x=1",
+      "expected": "brasserie.example"
+    },
+    {
+      "url": "https://a-b.example/x",
+      "expected": "a-b.example"
+    },
+    {
+      "url": "mailto:hi@example.org",
+      "expected": null
+    },
+    {
+      "url": "tel:+33123456789",
+      "expected": null
+    },
+    {
+      "url": "https://localhost:3000/x",
+      "expected": null
+    },
+    {
+      "url": "https://192.168.1.10/x",
+      "expected": null
+    },
+    {
+      "url": "https://[::1]/x",
+      "expected": null
+    },
+    {
+      "url": "notspotify.community",
+      "expected": null
+    },
+    {
+      "url": "ftp://brasserie.example",
+      "expected": null
+    },
+    {
+      "url": "https://-a.example",
+      "expected": null
+    },
+    {
+      "url": "https://a-.example",
+      "expected": null
+    },
+    {
+      "url": "https://brasserie.e",
+      "expected": null
+    },
+    {
+      "url": "https://brasserie.9a",
+      "expected": null
+    },
+    {
+      "url": "https://",
+      "expected": null
+    },
+    {
+      "url": "",
+      "expected": null
+    }
+  ],
+  "urls": [
+    {
+      "token": "pk_test12345678",
+      "link": "https://youtu.be/x",
+      "dark": false,
+      "expected": "https://img.logo.dev/youtube.com?token=pk_test12345678&size=64&format=png&theme=light&fallback=404"
+    },
+    {
+      "token": "pk_test12345678",
+      "link": "https://brasserie.example",
+      "dark": true,
+      "expected": "https://img.logo.dev/brasserie.example?token=pk_test12345678&size=64&format=png&theme=dark&fallback=404"
+    },
+    {
+      "token": null,
+      "link": "https://youtu.be/x",
+      "dark": false,
+      "expected": null
+    },
+    {
+      "token": "",
+      "link": "https://youtu.be/x",
+      "dark": false,
+      "expected": null
+    },
+    {
+      "token": "pk_test12345678",
+      "link": "mailto:hi@example.org",
+      "dark": false,
+      "expected": null
+    }
+  ],
+  "dark": [
+    {
+      "background": "#ffffff",
+      "expected": false
+    },
+    {
+      "background": "#f4f4f5",
+      "expected": false
+    },
+    {
+      "background": "#09090b",
+      "expected": true
+    },
+    {
+      "background": "#1e1b4b",
+      "expected": true
+    },
+    {
+      "background": "#000000",
+      "expected": true
+    },
+    {
+      "background": "#808080",
+      "expected": false
+    },
+    {
+      "background": "#757575",
+      "expected": true,
+      "note": "Just under the threshold; #767676 is just over."
+    },
+    {
+      "background": "#767676",
+      "expected": false
+    },
+    {
+      "background": "#6b6b6b",
+      "expected": true
+    },
+    {
+      "background": "#4f46e5",
+      "expected": true
+    },
+    {
+      "background": "nope",
+      "expected": false
+    },
+    {
+      "background": "",
+      "expected": false
+    }
+  ]
+}

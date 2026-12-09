@@ -1,0 +1,60 @@
+{
+  "proto": 1,
+  "collection": "tags",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "7a900000-0000-4000-8000-000000000001",
+      "kind": "genre",
+      "name": "Electronic",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000002",
+      "kind": "genre",
+      "name": "French pop",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000003",
+      "kind": "faq-category",
+      "name": "Getting there",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000004",
+      "kind": "partner-tier",
+      "name": "Main partner",
+      "iconId": "3ed1a000-0000-4000-8000-000000000003",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "7a900000-0000-4000-8000-000000000005",
+      "kind": "place-type",
+      "name": "Food",
+      "position": 1,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    },
+    {
+      "id": "<tag>",
+      "kind": "spare",
+      "name": "Spare",
+      "position": 3,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

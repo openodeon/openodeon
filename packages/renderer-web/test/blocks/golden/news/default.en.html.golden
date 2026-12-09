@@ -1,0 +1,15 @@
+<section data-block-id="fx-news-default" class="band news news-list">
+<div class="wrap">
+<ul class="news-items">
+<li class="news-item" data-card="">
+<div class="news-body">
+<time class="news-date" datetime="2027-03-01T09:00:00Z">March 1, 2027</time>
+<h3 class="news-title">
+<a href="/practical-info/lineup-announced" data-card-link="">The 2027 lineup is out</a>
+</h3>
+<p class="news-excerpt">Three days, four stages.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>

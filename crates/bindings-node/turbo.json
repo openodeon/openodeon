@@ -1,0 +1,33 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The binding compiles the core's crates, which are not packages of the workspace: they are
+    // named here so that a change to them builds and tests the binding again.
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/crates/core/**",
+        "$TURBO_ROOT$/crates/sync/**",
+        "$TURBO_ROOT$/crates/store/**",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/rust-toolchain.toml"
+      ],
+      "outputs": ["*.node", "index.js", "index.d.ts"]
+    },
+    // The binding's tests load what its build writes.
+    "test": {
+      "dependsOn": ["build", "^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/crates/core/**",
+        "$TURBO_ROOT$/crates/sync/**",
+        "$TURBO_ROOT$/crates/store/**",
+        "$TURBO_ROOT$/Cargo.toml",
+        "$TURBO_ROOT$/Cargo.lock",
+        "$TURBO_ROOT$/rust-toolchain.toml"
+      ]
+    }
+  }
+}

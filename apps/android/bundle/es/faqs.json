@@ -1,0 +1,196 @@
+{
+  "proto": 1,
+  "collection": "faqs",
+  "cursor": "9460000000000000001934",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "ef0979c2-3c74-4646-880d-d563d2dc17e2",
+      "question": "¿Cómo llego al festival sin coche?",
+      "answer": "En tren hasta la estación de Cambrils y, desde allí, en la lanzadera gratuita, que sale cada 15 minutos de 10:00 a 4:30. A pie son unos 35 minutos por el paseo marítimo. También hay autobuses nocturnos a Salou, Reus y Tarragona desde la parada del recinto.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.437231Z"
+    },
+    {
+      "id": "9d7175d5-c3a5-4761-89ce-92d43bf38d09",
+      "question": "¿Hay aparcamiento?",
+      "answer": "Sí, pero pequeño y **solo con reserva previa**, que se hace al comprar el abono. Si vienes en coche sin reserva, déjalo en el aparcamiento disuasorio de la estación y sube en la lanzadera.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.43946Z"
+    },
+    {
+      "id": "0ba0c1e6-6ec9-41ef-832b-9024ec9141ad",
+      "question": "¿Puedo ir en bici?",
+      "answer": "Claro. El carril bici del paseo llega hasta el acceso principal, donde hay un aparcabicis vigilado y gratuito con 1.500 plazas. Trae tu candado.",
+      "tagIds": [
+        "014ac03d-7885-4bc6-bfaf-0b38f877b89c"
+      ],
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.441158Z"
+    },
+    {
+      "id": "718a8b04-38db-450c-aaf6-dd5e9b2d4a8d",
+      "question": "¿Qué incluye la acampada?",
+      "answer": "Parcela para tu tienda desde el día anterior al festival hasta el día siguiente, duchas, aseos, fuentes de agua potable y vigilancia las 24 horas. La acampada se compra aparte del abono y hay cuatro zonas: mira cuál te encaja en la sección de acampada.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.44271Z"
+    },
+    {
+      "id": "6ebad62d-9dd4-48b5-9e73-f1c0dc420ee9",
+      "question": "¿Puedo cocinar en el camping?",
+      "answer": "No se permite ningún tipo de fuego ni hornillo: estamos dentro de un pinar y en agosto. En la zona común hay microondas, hervidores y mesas, y la zona de comidas abre de 12:00 a 3:00.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.444421Z"
+    },
+    {
+      "id": "4848c8ba-1584-4fe8-bf50-59cbe1ab4222",
+      "question": "¿Hay una zona tranquila para dormir?",
+      "answer": "Sí: la zona Familiar es la más alejada de los escenarios y pide silencio a partir de medianoche. Aun así, es un festival: unos tapones no sobran.",
+      "tagIds": [
+        "18414b3a-5068-41fe-9fb5-fe6e13736fd6"
+      ],
+      "position": 5,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.446258Z"
+    },
+    {
+      "id": "bd025292-8883-44b4-adf0-ea42bd517db6",
+      "question": "¿Cómo se paga dentro del recinto?",
+      "answer": "Con la pulsera. Se recarga desde la app o en los puntos de recarga, con tarjeta o en efectivo, y sirve en todas las barras, puestos y tiendas. En el recinto no se acepta efectivo directamente.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 6,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.448012Z"
+    },
+    {
+      "id": "369cc008-eb69-4676-9ba1-eaf34544273b",
+      "question": "¿Me devuelven el saldo que no gaste?",
+      "answer": "Sí. Tienes 30 días desde el final del festival para pedir la devolución desde la app o la web. Se devuelve todo lo que supere 1 €, sin comisión.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 7,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.449677Z"
+    },
+    {
+      "id": "0256f262-1caf-4688-b192-b471be294a55",
+      "question": "¿Puedo entrar y salir del recinto?",
+      "answer": "Todas las veces que quieras, tanto por el acceso principal como por el de la playa. La pulsera se valida en cada entrada; no te la quites en toda la semana.",
+      "tagIds": [
+        "f5262cca-2959-4d56-a739-07689ff4849a"
+      ],
+      "position": 8,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.451378Z"
+    },
+    {
+      "id": "78d8b6d9-d4e0-47dc-8172-9f672957ead5",
+      "question": "¿Qué meto en la mochila?",
+      "answer": "Gorra, crema solar, una cantimplora vacía (hay fuentes gratuitas), algo de abrigo para la brisa de madrugada, tapones para los oídos y calzado cerrado para bailar. Para el camping, una linterna frontal y un candado.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 9,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.453121Z"
+    },
+    {
+      "id": "e4d25245-e4aa-4053-bc11-353e4bda921a",
+      "question": "¿Qué no puedo llevar?",
+      "answer": "Vidrio, latas, bebidas alcohólicas, sombrillas, sillas rígidas, drones y altavoces. La comida para consumo propio sí puede entrar, en recipientes que no sean de vidrio.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 10,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.454831Z"
+    },
+    {
+      "id": "51763328-ae5b-42d1-ad8e-83a593fb4c50",
+      "question": "¿Puedo bañarme en la playa durante el festival?",
+      "answer": "Sí. La playa es pública y hay socorristas de 10:00 a 20:00. De noche el acceso de la playa cierra y el baño no está permitido. No se puede nadar junto al espigón durante los conciertos.",
+      "tagIds": [
+        "9614f858-0c54-4adc-84a0-88d39a94c9f1"
+      ],
+      "position": 11,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.45644Z"
+    },
+    {
+      "id": "e0f235b6-e66a-4908-9c91-2c650b561812",
+      "question": "¿Pagan entrada los menores?",
+      "answer": "Hasta los 12 años entran gratis con una persona adulta con abono, pero necesitan su propia pulsera infantil, que se añade al hacer la compra. De 13 a 17 años hay abono joven a mitad de precio y deben venir acompañados.",
+      "tagIds": [
+        "9f6c3a25-24b6-4d10-9c3c-3c57d09ceeda"
+      ],
+      "position": 12,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.458108Z"
+    },
+    {
+      "id": "e9681401-fbbb-4b54-a250-41b4e8458dd2",
+      "question": "¿Es un festival para venir con peques?",
+      "answer": "De día, mucho: Mundo Peque tiene actividades de 10:00 a 19:00, sombra, cambiador y zona de lactancia. De noche el volumen es alto; en el punto de información prestamos protectores auditivos infantiles con una fianza de 5 €.",
+      "tagIds": [
+        "9f6c3a25-24b6-4d10-9c3c-3c57d09ceeda"
+      ],
+      "position": 13,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.459857Z"
+    },
+    {
+      "id": "bc149978-a332-41ec-97d0-2a824f925577",
+      "question": "¿El recinto es accesible en silla de ruedas?",
+      "answer": "Los caminos principales están pavimentados o cubiertos con pasarelas, y el Escenario Levante tiene plataforma elevada. El Pinar Dub tiene suelo de tierra compactada. Escríbenos antes de venir y alguien del equipo te recibirá en el acceso.",
+      "tagIds": [
+        "481ea0a4-05b9-4bdc-9f24-562c57e6f920"
+      ],
+      "position": 14,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.461591Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "e613115e-111b-49f4-99d7-6a168b4874e6",
+      "deletedAt": "2026-12-04T15:46:16.463257Z"
+    }
+  ]
+}

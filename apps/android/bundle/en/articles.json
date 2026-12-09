@@ -1,0 +1,112 @@
+{
+  "proto": 1,
+  "collection": "articles",
+  "cursor": "9470000000000000001952",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "6d767da3-8476-43df-9545-35c29b082226",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "full-lineup",
+      "title": "The full lineup is here",
+      "body": "Seven nights, five stages and more than seventy artists from twenty-five countries.\n\n**Los Trasnochadores**, **Harmattan Express**, **Lady Calima**, **Papa Zeke Montrose**, **La Chalupa Eléctrica**, **The Windward Assembly** and **Los Hijos del Faro** each top one of the nights, from the opening ska party to the traditional close with the band from Cádiz.\n\n## New this year\n\n- *El Espigón*, a stage at the end of the breakwater for one concert a day at sunset\n- A whole night of cumbia, from accordion to sonidero\n- The Pinar Dub grows: three sound systems a night, until four\n\nOne name is still to come. We will tell you who in a few weeks.",
+      "coverId": "e2cb18a6-6f48-410b-b27d-0f81f745c5a9",
+      "pinned": true,
+      "tagIds": [
+        "65cd7875-286b-47bc-bf99-52ead76fc2dd",
+        "c64bf163-0425-4a3e-b225-d1ed9554ba06",
+        "fb3112b4-d4f5-49b5-aedc-7cf2500f4567"
+      ],
+      "status": "published",
+      "publishedAt": "2026-10-20T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.473975Z"
+    },
+    {
+      "id": "dff7a975-71a5-4e35-8311-feb3a5eb399b",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "day-by-day",
+      "title": "The schedule, day by day",
+      "body": "Set times for all five stages and the whole daytime programme are out. Gates open at 16:00 on the first day and the last session ends at four in the morning after the seventh night.\n\nTimes can change, especially at El Espigón when the wind gets up: the app always has the latest version and tells you if something you saved has moved.",
+      "coverId": "bd480be7-5005-4223-9882-ac022bf4007b",
+      "status": "published",
+      "publishedAt": "2026-11-20T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.477113Z"
+    },
+    {
+      "id": "e62219a1-5c7e-4abb-b357-ef9f964a840c",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "getting-here-without-a-car",
+      "title": "Getting here without a car",
+      "body": "Last year, eight out of ten people reached the festival without a car. Here is how.\n\n**By train.** Cambrils station is ten minutes away by shuttle. Extra late-night trains run all week.\n\n**By coach.** Autocares Costa Ámbar runs direct coaches from Barcelona, Valencia, Zaragoza and Madrid on opening day, returning the day after the festival closes.\n\n**By bike.** The promenade cycle lane leads right to the gate. The bike park is free and supervised.\n\n**By air.** The nearest airport is Reus. From there a bus goes to Cambrils.",
+      "coverId": "6f774400-ce5a-42ff-8003-86e5b899f570",
+      "status": "published",
+      "publishedAt": "2026-11-04T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.479424Z"
+    },
+    {
+      "id": "a970c37e-f4d9-4044-b5b7-012a433bcb53",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "daytime-programme",
+      "title": "Things happen by day, too",
+      "body": "Twelve talks, thirteen workshops, open-air cinema, two exhibitions and yoga by the sea every morning. Everything is included in the pass, apart from three workshops with limited places that you book separately.\n\nThis year the Forum tent welcomes **Papa Zeke Montrose** to look back over fifty years of songs, and gives a morning to posidonia, the underwater forest on our doorstep. At Mundo Peque there are stories, circus and concerts at nap-time volume.",
+      "coverId": "bd82b6b6-0a9d-45d0-ad7a-864294ab0ed8",
+      "tagIds": [
+        "888cbade-0c4f-4536-a544-46e85844751c"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-12T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.481713Z"
+    },
+    {
+      "id": "11e838ce-45d2-433d-833a-be843bb45fce",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "el-espigon-stage",
+      "title": "A stage with water on three sides",
+      "body": "El Espigón is this year's new stage: a wooden platform at the end of the breakwater, with room for a small band and the audience sitting on the rocks and the sand. One concert a day, at 18:00, with no lights and no screens.\n\nIt runs on batteries charged during the day by the site's solar panels. If the wind goes above 40 km/h, the concert moves to the Garbí Stage.",
+      "coverId": "9ef4ba45-b710-4274-80c9-316c1e964280",
+      "status": "published",
+      "publishedAt": "2026-11-16T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.484068Z"
+    },
+    {
+      "id": "fff24b3c-cc7c-463e-8f29-b0219f7c5323",
+      "editionId": "0f0a3810-4cea-4e61-bf5e-1ae29f999c9d",
+      "slug": "cups-that-come-back",
+      "title": "Cups that come back, water from the tap",
+      "body": "At the last edition 410,000 cups were washed and reused, and not one plastic bottle was sold. This year we are adding twelve chilled water points around the site and the campsite, and a cup return at every bar.\n\nThe cup carries a €1 deposit that you get back when you return it, or can donate to the clean-up of the posidonia meadow.",
+      "coverId": "065965bd-7500-4e9b-a9f6-ef260c082306",
+      "status": "published",
+      "publishedAt": "2026-11-25T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.486232Z"
+    },
+    {
+      "id": "20a38d34-10d1-4885-b195-2003425d9161",
+      "slug": "volunteers-wanted",
+      "title": "600 volunteers wanted",
+      "body": "Bars, gates, information, Mundo Peque and the build. Four six-hour shifts across the week earn you a full pass, camping, a meal per shift and the crew T-shirt.\n\nIf it is your first time, we pair you with someone who has done it before. Sign-up opens every spring.",
+      "coverId": "09fbd7ea-3b1f-48c9-a6cb-766e5e09fdb0",
+      "status": "published",
+      "publishedAt": "2026-09-25T15:46:13.943Z",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.488291Z"
+    }
+  ],
+  "tombstones": [
+    {
+      "id": "699eb0fe-5273-425f-8877-cc7cfc6d026a",
+      "deletedAt": "2026-12-04T15:46:16.490466Z"
+    },
+    {
+      "id": "d2dd9a24-7468-456c-91a0-9896883b6d65",
+      "deletedAt": "2026-12-04T15:46:16.492518Z"
+    }
+  ]
+}

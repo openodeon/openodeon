@@ -1,0 +1,4 @@
+{
+  "$comment": "MCP tools that stay listed with a warning until the next major. Tool name to the message agents read, e.g. \"Use sessions_bulk_upsert instead.\" Read by `pnpm codegen`.",
+  "tools": {}
+}

@@ -1,0 +1,66 @@
+{
+  "tools": [
+    {
+      "name": "sessions_create",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "editionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["talk", "performance"]
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "position": {
+            "type": "number"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Link"
+            }
+          }
+        },
+        "required": ["editionId", "kind"],
+        "$defs": {
+          "Link": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": ["url"]
+          }
+        }
+      }
+    },
+    {
+      "name": "sessions_list",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 500
+          }
+        },
+        "required": ["cursor"]
+      }
+    }
+  ]
+}

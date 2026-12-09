@@ -1,0 +1,29 @@
+{
+  "name": "@openodeon/core-wasm",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WebAssembly binding (wasm-bindgen) of the openodeon Rust core, for Node and the browser.",
+  "license": "AGPL-3.0-only",
+  "files": [
+    "node.js",
+    "pkg/core.js",
+    "pkg/core.d.ts",
+    "pkg/core_bg.wasm",
+    "pkg/core_bg.wasm.d.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./pkg/core.d.ts",
+      "node": "./node.js",
+      "default": "./pkg/core.js"
+    }
+  },
+  "scripts": {
+    "build": "wasm-pack build --target web --profile wasm-release --out-dir pkg --out-name core --no-pack",
+    "test": "pnpm run build && node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

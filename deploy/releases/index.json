@@ -1,0 +1,11 @@
+{
+  "indexVersion": 1,
+  "generatedBy": "scripts/release/index.ts",
+  "latest": {
+    "stable": null,
+    "beta": null,
+    "edge": null
+  },
+  "releases": [],
+  "edges": []
+}

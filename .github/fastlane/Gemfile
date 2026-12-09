@@ -1,0 +1,6 @@
+# fastlane for .github/workflows/openodeon-go.yml, locked so the job that holds signing secrets
+# installs the same gems on every run. Not in apps/build-agent: fastlane warns about a Gemfile
+# beside its Fastfile when it is started without Bundler, as the build agent starts it.
+source "https://rubygems.org"
+
+gem "fastlane", "~> 2.226"

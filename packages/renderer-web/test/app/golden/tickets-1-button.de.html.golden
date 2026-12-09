@@ -1,0 +1,11 @@
+<div data-block-id="fx-tickets-button" class="oa-tickets">
+<div class="oa-tickets-action">
+<a class="oa-action" href="https://tickets.example/demo-2027">
+<span>Get your tickets</span>
+<svg class="oa-icon oa-action-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 7h10v10M7 17 17 7">
+</path>
+</svg>
+</a>
+</div>
+</div>

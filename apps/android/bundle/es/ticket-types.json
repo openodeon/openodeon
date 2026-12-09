@@ -1,0 +1,92 @@
+{
+  "proto": 1,
+  "collection": "ticket-types",
+  "cursor": "9610000000000000002102",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "1d451b6d-fcb6-480c-860f-82585ed151a0",
+      "name": "Abono completo",
+      "description": "Todos los días del festival, camping no incluido.",
+      "kind": "admission",
+      "scope": "edition",
+      "price": 12000,
+      "taxRate": 10,
+      "saleUntil": "2026-12-25T05:00:00Z",
+      "maxPerOrder": 8,
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.797247Z"
+    },
+    {
+      "id": "c46c1ae5-e016-43a0-9da2-5f75b45fa036",
+      "name": "Entrada de día 1",
+      "kind": "admission",
+      "scope": "days",
+      "days": [
+        "2026-12-18"
+      ],
+      "price": 4500,
+      "taxRate": 10,
+      "saleUntil": "2026-12-19T05:00:00Z",
+      "maxPerOrder": 8,
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.801286Z"
+    },
+    {
+      "id": "c48c2e21-93c5-456e-bd73-f6ef222c2596",
+      "name": "Entrada de día 2",
+      "kind": "admission",
+      "scope": "days",
+      "days": [
+        "2026-12-19"
+      ],
+      "price": 4500,
+      "taxRate": 10,
+      "saleUntil": "2026-12-20T05:00:00Z",
+      "maxPerOrder": 8,
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.804446Z"
+    },
+    {
+      "id": "383270df-f0ab-4bc1-a1db-b28761def623",
+      "name": "Entrada de día 3",
+      "kind": "admission",
+      "scope": "days",
+      "days": [
+        "2026-12-20"
+      ],
+      "price": 4500,
+      "taxRate": 10,
+      "saleUntil": "2026-12-21T05:00:00Z",
+      "maxPerOrder": 8,
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.807531Z"
+    },
+    {
+      "id": "06b6b0f4-4a85-4ad4-977a-47dfecd8add4",
+      "name": "Abono infantil (menores de 13)",
+      "description": "Gratis, con el abono de un adulto. Un nombre en cada entrada.",
+      "kind": "admission",
+      "scope": "edition",
+      "price": 0,
+      "saleUntil": "2026-12-25T05:00:00Z",
+      "maxPerOrder": 4,
+      "personalized": true,
+      "position": 10,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:16.810163Z"
+    }
+  ],
+  "tombstones": []
+}

@@ -1,0 +1,33 @@
+{
+  "proto": 1,
+  "collection": "participants",
+  "cursor": "7",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "9a470000-0000-4000-8000-000000000001",
+      "kind": "group",
+      "name": "Les Étoiles",
+      "bio": "Quatuor lyonnais.",
+      "tagIds": ["7a900000-0000-4000-8000-000000000002"],
+      "position": 1,
+      "rank": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T09:00:00Z"
+    },
+    {
+      "id": "9a470000-0000-4000-8000-000000000002",
+      "kind": "duo",
+      "name": "Camille Roy",
+      "memberOfId": "9a470000-0000-4000-8000-000000000001",
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2027-07-01T09:00:00Z"
+    }
+  ],
+  "tombstones": []
+}

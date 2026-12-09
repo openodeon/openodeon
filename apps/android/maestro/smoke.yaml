@@ -1,0 +1,54 @@
+# Smoke flow on the bundled content (chanclachella, scripts/bundle-content.sh): a fresh install
+# opens offline from the bundle, every tab shows, a participant opens, a session becomes a
+# favorite (the notification pre-prompt appears once and is put off) and shows in My schedule, and
+# search finds an artist.
+#
+#   scripts/test.sh --maestro      (takes the device offline around the flow; English device language)
+appId: com.openodeon.app
+---
+- launchApp:
+    clearState: true
+    # Maestro grants every permission by default; the flow meets the notification pre-prompt.
+    permissions:
+      notifications: unset
+- assertVisible: "Chanclachella"
+- tapOn: "Schedule"
+- assertVisible: "Offline: showing what is saved on this device"
+- assertVisible: "Gates open"
+- tapOn: "Lineup"
+- assertVisible: "Los Trasnochadores"
+- tapOn: "Los Trasnochadores"
+- assertVisible: "About"
+- scrollUntilVisible:
+    element: "Performances"
+    direction: DOWN
+- back
+- tapOn: "Map"
+- assertVisible: "Search the map"
+- tapOn: "More"
+- assertVisible: "News"
+- assertVisible: "Settings"
+# The timetable, moved on to the first set, opens a session, which becomes a favorite.
+- tapOn: "Schedule"
+- swipe:
+    start: 85%, 60%
+    end: 25%, 60%
+- tapOn: "Vermut Rocksteady Club"
+- tapOn: "Add to favorites"
+- assertVisible: "Never miss a set"
+- tapOn: "Not now"
+- assertVisible: "Remove from favorites"
+- back
+# A screen that is one schedule has its own heart filter: My schedule is under More.
+- tapOn: "More"
+- tapOn: "My schedule"
+- assertVisible: "Vermut Rocksteady Club"
+- back
+- tapOn: "Search"
+- inputText: "trasnochadores"
+- assertVisible: "People"
+# The first match is the search field's own text; the person's row comes after it.
+- tapOn:
+    text: "Los Trasnochadores"
+    index: 1
+- assertVisible: "About"

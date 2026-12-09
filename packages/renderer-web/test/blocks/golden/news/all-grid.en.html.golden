@@ -1,0 +1,20 @@
+<section data-block-id="fx-news-all" class="band news news-grid">
+<div class="wrap">
+<h2 class="block-heading">News</h2>
+<ul class="news-items">
+<li class="news-item" data-card="">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h240-cover.avif 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.avif 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h480-cover.avif 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h640-cover.avif 960w" sizes="(min-width: 720px) 33vw, 100vw"/>
+<img class="news-cover" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w360-h240-cover.webp 360w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w480-h320-cover.webp 480w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w720-h480-cover.webp 720w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w960-h640-cover.webp 960w" sizes="(min-width: 720px) 33vw, 100vw" width="480" height="320" alt="" loading="lazy" decoding="async"/>
+</picture>
+<div class="news-body">
+<time class="news-date" datetime="2027-03-01T09:00:00Z">March 1, 2027</time>
+<h3 class="news-title">
+<a href="/practical-info/lineup-announced" data-card-link="">The 2027 lineup is out</a>
+</h3>
+<p class="news-excerpt">Three days, four stages.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>

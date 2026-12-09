@@ -1,0 +1,308 @@
+{
+  "description": "Locale vectors. chain: localeChain(requested, defaultLocale). pick: pick(map, chain), null when nothing matches. flatten: flatten(items, fields, localeChain(requested, defaultLocale)); a field with no match is removed, and a value is a non-empty string or a non-empty list, taken whole.",
+  "chain": [
+    {
+      "name": "language only",
+      "requested": "fr",
+      "defaultLocale": "en",
+      "expected": ["fr", "en"]
+    },
+    {
+      "name": "region falls back to language, then default",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "expected": ["fr-CA", "fr", "en"]
+    },
+    {
+      "name": "script and region",
+      "requested": "zh-Hant-TW",
+      "defaultLocale": "en",
+      "expected": ["zh-Hant-TW", "zh-Hant", "zh", "en"]
+    },
+    {
+      "name": "prefix equal to default ends the chain",
+      "requested": "fr-CA",
+      "defaultLocale": "fr",
+      "expected": ["fr-CA", "fr"]
+    },
+    {
+      "name": "requested is the default",
+      "requested": "pt-BR",
+      "defaultLocale": "pt-BR",
+      "expected": ["pt-BR"]
+    },
+    {
+      "name": "default deeper than requested",
+      "requested": "zh-Hant-TW",
+      "defaultLocale": "zh-Hant",
+      "expected": ["zh-Hant-TW", "zh-Hant"]
+    },
+    {
+      "name": "default unrelated with region",
+      "requested": "pt-BR",
+      "defaultLocale": "en-GB",
+      "expected": ["pt-BR", "pt", "en-GB"]
+    },
+    {
+      "name": "singleton subtags are dropped with what follows",
+      "requested": "de-DE-u-co-phonebk",
+      "defaultLocale": "en",
+      "expected": ["de-DE-u-co-phonebk", "de-DE-u-co", "de-DE", "de", "en"]
+    },
+    {
+      "name": "private use",
+      "requested": "en-x-pseudo",
+      "defaultLocale": "fr",
+      "expected": ["en-x-pseudo", "en", "fr"]
+    },
+    {
+      "name": "empty request gives the default",
+      "requested": "",
+      "defaultLocale": "fr",
+      "expected": ["fr"]
+    },
+    {
+      "name": "case is kept as given",
+      "requested": "FR-ca",
+      "defaultLocale": "fr",
+      "expected": ["FR-ca", "FR", "fr"]
+    }
+  ],
+  "pick": [
+    {
+      "name": "exact match",
+      "map": {
+        "fr": "Bonjour",
+        "en": "Hello"
+      },
+      "chain": ["fr", "en"],
+      "expected": "Bonjour"
+    },
+    {
+      "name": "prefix match",
+      "map": {
+        "fr": "Bonjour",
+        "en": "Hello"
+      },
+      "chain": ["fr-CA", "fr", "en"],
+      "expected": "Bonjour"
+    },
+    {
+      "name": "falls back to default",
+      "map": {
+        "en": "Hello"
+      },
+      "chain": ["de-AT", "de", "en"],
+      "expected": "Hello"
+    },
+    {
+      "name": "empty string is skipped",
+      "map": {
+        "fr": "",
+        "en": "Hello"
+      },
+      "chain": ["fr", "en"],
+      "expected": "Hello"
+    },
+    {
+      "name": "non-string values are skipped",
+      "map": {
+        "fr": null,
+        "de": 3,
+        "en": "Hello"
+      },
+      "chain": ["fr", "de", "en"],
+      "expected": "Hello"
+    },
+    {
+      "name": "keys outside the chain are not used",
+      "map": {
+        "es": "Hola"
+      },
+      "chain": ["fr", "en"],
+      "expected": null
+    },
+    {
+      "name": "empty map",
+      "map": {},
+      "chain": ["fr", "en"],
+      "expected": null
+    }
+  ],
+  "flatten": [
+    {
+      "name": "French, Canada",
+      "requested": "fr-CA",
+      "defaultLocale": "en",
+      "fields": ["title", "description"],
+      "items": [
+        {
+          "id": "s1",
+          "title": {
+            "en": "Opening",
+            "fr": "Ouverture"
+          },
+          "description": {
+            "en": "Doors open.",
+            "fr": ""
+          },
+          "kind": "slot",
+          "notes": {
+            "fr": "interne"
+          }
+        },
+        {
+          "id": "s2",
+          "title": {
+            "en": "Closing"
+          },
+          "description": {
+            "de": "Ende."
+          },
+          "kind": "slot"
+        },
+        {
+          "id": "s3",
+          "title": "Already flat",
+          "kind": "slot"
+        }
+      ],
+      "expected": [
+        {
+          "id": "s1",
+          "title": "Ouverture",
+          "description": "Doors open.",
+          "kind": "slot",
+          "notes": {
+            "fr": "interne"
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Closing",
+          "kind": "slot"
+        },
+        {
+          "id": "s3",
+          "title": "Already flat",
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "German",
+      "requested": "de",
+      "defaultLocale": "en",
+      "fields": ["title", "description"],
+      "items": [
+        {
+          "id": "s1",
+          "title": {
+            "en": "Opening",
+            "fr": "Ouverture"
+          },
+          "description": {
+            "en": "Doors open.",
+            "fr": ""
+          },
+          "kind": "slot",
+          "notes": {
+            "fr": "interne"
+          }
+        },
+        {
+          "id": "s2",
+          "title": {
+            "en": "Closing"
+          },
+          "description": {
+            "de": "Ende."
+          },
+          "kind": "slot"
+        },
+        {
+          "id": "s3",
+          "title": "Already flat",
+          "kind": "slot"
+        }
+      ],
+      "expected": [
+        {
+          "id": "s1",
+          "title": "Opening",
+          "description": "Doors open.",
+          "kind": "slot",
+          "notes": {
+            "fr": "interne"
+          }
+        },
+        {
+          "id": "s2",
+          "title": "Closing",
+          "description": "Ende.",
+          "kind": "slot"
+        },
+        {
+          "id": "s3",
+          "title": "Already flat",
+          "kind": "slot"
+        }
+      ]
+    },
+    {
+      "name": "lists are picked whole",
+      "requested": "en",
+      "defaultLocale": "es",
+      "fields": ["name", "links", "details"],
+      "items": [
+        {
+          "id": "p1",
+          "name": { "es": "Dubioza Kolektiv" },
+          "links": {
+            "es": [{ "kind": "music", "url": "https://music.example/dubioza", "label": "Spotify" }]
+          },
+          "details": {
+            "en": [{ "label": "From", "value": "Bosnia and Herzegovina" }],
+            "es": [
+              { "label": "Origen", "value": "Bosnia y Herzegovina" },
+              { "label": "Desde", "value": "2003" }
+            ]
+          },
+          "tagIds": ["t1"]
+        },
+        {
+          "id": "p2",
+          "name": { "es": "Sin enlaces" },
+          "links": { "en": [], "es": [{ "kind": "website", "url": "https://example.org" }] },
+          "details": { "en": [], "fr": [{ "label": "Origine", "value": "Lyon" }] }
+        },
+        {
+          "id": "p3",
+          "name": "Already flat",
+          "links": [{ "kind": "website", "url": "https://example.org" }]
+        }
+      ],
+      "expected": [
+        {
+          "id": "p1",
+          "name": "Dubioza Kolektiv",
+          "links": [
+            { "kind": "music", "url": "https://music.example/dubioza", "label": "Spotify" }
+          ],
+          "details": [{ "label": "From", "value": "Bosnia and Herzegovina" }],
+          "tagIds": ["t1"]
+        },
+        {
+          "id": "p2",
+          "name": "Sin enlaces",
+          "links": [{ "kind": "website", "url": "https://example.org" }]
+        },
+        {
+          "id": "p3",
+          "name": "Already flat",
+          "links": [{ "kind": "website", "url": "https://example.org" }]
+        }
+      ]
+    }
+  ]
+}

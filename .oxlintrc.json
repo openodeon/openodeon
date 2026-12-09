@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-console": "warn",
+    // The two rules of the plugin's correctness set that report no defect here. An effect that
+    // resets state when an input changes costs a render and is otherwise right; and no build runs
+    // the React Compiler, whose bail-outs the second one reports.
+    "react/set-state-in-effect": "off",
+    "react/preserve-manual-memoization": "off"
+  },
+  "overrides": [
+    {
+      "files": ["apps/admin/**", "packages/ui/**"],
+      "rules": { "react/rules-of-hooks": "error" }
+    },
+    {
+      // Hono JSX rendered to a string once: there is no reconciliation for a key to serve and no
+      // second render for a mutation to disturb.
+      "files": ["packages/renderer-web/**"],
+      "rules": { "react/jsx-key": "off", "react/immutability": "off" }
+    }
+  ],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/generated/**",
+    "**/.cache/**",
+    "**/.turbo/**",
+    "target/**",
+    "apps/ios/**",
+    "apps/android/**"
+  ]
+}

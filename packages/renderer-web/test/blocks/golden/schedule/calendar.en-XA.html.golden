@@ -1,0 +1,315 @@
+<section data-block-id="fx-schedule-calendar" class="band schedule schedule-calendar">
+<div class="wrap">
+<div class="filters" data-odeon-filters="">
+<div class="chips filter-chips" role="group" aria-label="Genre" data-odeon-filter="tag">
+<a href="/en-XA/?tag=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">Electronic</a>
+<a href="/en-XA/?tag=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">French pop</a>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="[# ŕéšûļţš one two]" data-one="[# ŕéšûļţ one two]">[27 ŕéšûļţš one two]</span>
+<a href="/en-XA/" data-odeon-filter-clear-all="">[Çļéåŕ åļļ one two]</a>
+</p>
+</div>
+</div>
+<div class="calendar">
+<div class="calendar-bar">
+<h2 class="calendar-month" id="calendar-fx-schedule-calendar" data-month="2027-07">July</h2>
+<nav class="calendar-nav" aria-label="[Ṁöñţĥš one]">
+<a class="calendar-step" href="/en-XA/?month=2027-06" rel="prev" aria-label="[Þŕéṽîöûš ɱöñţĥ: June one two]">
+<span aria-hidden="true">‹</span>
+</a>
+<a class="calendar-today" href="/en-XA/">[Ţöðåý one]</a>
+<a class="calendar-step" href="/en-XA/?month=2027-08" rel="next" aria-label="[Ñéẋţ ɱöñţĥ: August one two]">
+<span aria-hidden="true">›</span>
+</a>
+</nav>
+</div>
+<table class="calendar-grid" aria-labelledby="calendar-fx-schedule-calendar">
+<thead>
+<tr>
+<th scope="col" abbr="Monday">Mon</th>
+<th scope="col" abbr="Tuesday">Tue</th>
+<th scope="col" abbr="Wednesday">Wed</th>
+<th scope="col" abbr="Thursday">Thu</th>
+<th scope="col" abbr="Friday">Fri</th>
+<th scope="col" abbr="Saturday">Sat</th>
+<th scope="col" abbr="Sunday">Sun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="calendar-out">
+</td>
+<td class="calendar-out">
+</td>
+<td class="calendar-out">
+</td>
+<td data-day="2027-07-01">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-01" rel="nofollow" aria-label="[Thursday, July 1: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">1</span>
+</a>
+</td>
+<td data-day="2027-07-02">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-02" rel="nofollow" aria-label="[Friday, July 2: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">2</span>
+</a>
+</td>
+<td data-day="2027-07-03">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-03" rel="nofollow" aria-label="[Saturday, July 3: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">3</span>
+</a>
+</td>
+<td data-day="2027-07-04">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-04" rel="nofollow" aria-label="[Sunday, July 4: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">4</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-05">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-05" rel="nofollow" aria-label="[Monday, July 5: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">5</span>
+</a>
+</td>
+<td data-day="2027-07-06">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-06" rel="nofollow" aria-label="[Tuesday, July 6: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">6</span>
+</a>
+</td>
+<td data-day="2027-07-07">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-07" rel="nofollow" aria-label="[Wednesday, July 7: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">7</span>
+</a>
+</td>
+<td data-day="2027-07-08">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-08" rel="nofollow" aria-label="[Thursday, July 8: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">8</span>
+</a>
+</td>
+<td class="calendar-on" data-day="2027-07-09">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-09" rel="nofollow" aria-label="[Friday, July 9: 5 šéššîöñš one two]">
+<span class="calendar-num" aria-hidden="true">9</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:var(--accent-icon)">Doors open</span>
+<span class="calendar-title" style="--category:var(--accent-icon)">Making of the festival</span>
+<span class="calendar-more">[+3 ɱöŕé one]</span>
+</span>
+</a>
+</td>
+<td class="calendar-on calendar-is-today" data-day="2027-07-10">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-10" rel="nofollow" aria-label="[Saturday, July 10: 4 šéššîöñš one two]" aria-current="true">
+<span class="calendar-num" aria-hidden="true">10</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:var(--accent-icon)">Exhibition match</span>
+<span class="calendar-title" style="--category:var(--accent-icon)">Sound engineering 101</span>
+<span class="calendar-more">[+2 ɱöŕé one]</span>
+</span>
+</a>
+</td>
+<td class="calendar-on" data-day="2027-07-11">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-11" rel="nofollow" aria-label="[Sunday, July 11: 3 šéššîöñš one two]">
+<span class="calendar-num" aria-hidden="true">11</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:#d33f49">Les Étoiles</span>
+<span class="calendar-title" style="--category:#d33f49">Midnight Choir</span>
+<span class="calendar-more">[+1 ɱöŕé one]</span>
+</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-12">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-12" rel="nofollow" aria-label="[Monday, July 12: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">12</span>
+</a>
+</td>
+<td data-day="2027-07-13">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-13" rel="nofollow" aria-label="[Tuesday, July 13: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">13</span>
+</a>
+</td>
+<td data-day="2027-07-14">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-14" rel="nofollow" aria-label="[Wednesday, July 14: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">14</span>
+</a>
+</td>
+<td data-day="2027-07-15">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-15" rel="nofollow" aria-label="[Thursday, July 15: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">15</span>
+</a>
+</td>
+<td class="calendar-on" data-day="2027-07-16">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-16" rel="nofollow" aria-label="[Friday, July 16: 2 šéššîöñš one two]">
+<span class="calendar-num" aria-hidden="true">16</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:#d33f49">
+</span>
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:#d33f49">Summer opera</span>
+<span class="calendar-title" style="--category:var(--accent-icon)">Meet the singers</span>
+</span>
+</a>
+</td>
+<td data-day="2027-07-17">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-17" rel="nofollow" aria-label="[Saturday, July 17: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">17</span>
+</a>
+</td>
+<td data-day="2027-07-18">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-18" rel="nofollow" aria-label="[Sunday, July 18: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">18</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-19">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-19" rel="nofollow" aria-label="[Monday, July 19: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">19</span>
+</a>
+</td>
+<td data-day="2027-07-20">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-20" rel="nofollow" aria-label="[Tuesday, July 20: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">20</span>
+</a>
+</td>
+<td data-day="2027-07-21">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-21" rel="nofollow" aria-label="[Wednesday, July 21: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">21</span>
+</a>
+</td>
+<td data-day="2027-07-22">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-22" rel="nofollow" aria-label="[Thursday, July 22: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">22</span>
+</a>
+</td>
+<td class="calendar-on" data-day="2027-07-23">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-23" rel="nofollow" aria-label="[Friday, July 23: 1 šéššîöñ one two]">
+<span class="calendar-num" aria-hidden="true">23</span>
+<span class="calendar-marks" aria-hidden="true">
+<span class="calendar-dot" style="--category:var(--accent-icon)">
+</span>
+</span>
+<span class="calendar-titles" aria-hidden="true">
+<span class="calendar-title" style="--category:var(--accent-icon)">Open-air cinema</span>
+</span>
+</a>
+</td>
+<td data-day="2027-07-24">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-24" rel="nofollow" aria-label="[Saturday, July 24: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">24</span>
+</a>
+</td>
+<td data-day="2027-07-25">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-25" rel="nofollow" aria-label="[Sunday, July 25: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">25</span>
+</a>
+</td>
+</tr>
+<tr>
+<td data-day="2027-07-26">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-26" rel="nofollow" aria-label="[Monday, July 26: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">26</span>
+</a>
+</td>
+<td data-day="2027-07-27">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-27" rel="nofollow" aria-label="[Tuesday, July 27: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">27</span>
+</a>
+</td>
+<td data-day="2027-07-28">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-28" rel="nofollow" aria-label="[Wednesday, July 28: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">28</span>
+</a>
+</td>
+<td data-day="2027-07-29">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-29" rel="nofollow" aria-label="[Thursday, July 29: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">29</span>
+</a>
+</td>
+<td data-day="2027-07-30">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-30" rel="nofollow" aria-label="[Friday, July 30: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">30</span>
+</a>
+</td>
+<td data-day="2027-07-31">
+<a href="/en-XA/?month=2027-07&amp;day=2027-07-31" rel="nofollow" aria-label="[Saturday, July 31: ñöţĥîñĝ öñ one two]">
+<span class="calendar-num" aria-hidden="true">31</span>
+</a>
+</td>
+<td class="calendar-out">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="calendar-day" data-day="2027-07-10">
+<h3 class="calendar-day-name">Saturday, July 10</h3>
+<ol class="agenda-sessions">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000006">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
+</p>
+<p class="agenda-title">Exhibition match</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000007">
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T14:00:00Z" data-odeon-time-end="2027-07-10T15:00:00Z">4:00 – 5:00 PM</time>
+</p>
+<p class="agenda-title">Sound engineering 101</p>
+<p class="agenda-place">Talks tent</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000008" style="--category:#d33f49">
+<span class="agenda-thumb">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="4rem"/>
+<img src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="4rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+</span>
+<div class="agenda-text">
+<p class="agenda-when">
+<time datetime="2027-07-10T21:30:00Z" data-odeon-time-end="2027-07-10T22:30:00Z">11:30 PM – 12:30 AM</time>
+</p>
+<p class="agenda-title">Midnight Choir</p>
+<p class="agenda-place">Main stage · [2 ţîɱéš one]</p>
+</div>
+</li>
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000011" style="--category:#d33f49">
+<div class="agenda-text">
+<p class="agenda-when">
+<span>[Ţîɱé ţö ƀé åññöûñçéð one two three]</span>
+</p>
+<p class="agenda-title">Secret set</p>
+<p class="agenda-place">Main stage</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</section>

@@ -1,0 +1,11 @@
+<div data-block-id="fx-form-card" class="oa-form">
+<div class="oa-card oa-form-card">
+<div class="oa-form-column">
+<h2 class="oa-heading">Contact us</h2>
+<p class="oa-form-intro">We answer within two days.</p>
+<span class="oa-action" role="button">
+<span>Send</span>
+</span>
+</div>
+</div>
+</div>

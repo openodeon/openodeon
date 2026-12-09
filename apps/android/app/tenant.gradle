@@ -1,0 +1,328 @@
+// The tenant seam: builds this app for one tenant without editing tracked files.
+//
+//   ./gradlew :app:assembleDebug -Ptenant=<dir>     the app of the tenant in <dir>
+//   ./gradlew :app:assembleDebug                    today's app: com.openodeon.app with ../bundle
+//
+// A tenant directory (written by the build agent, apps/build-agent/src/tenant.ts; the iOS app reads
+// the same one, apps/ios/scripts/apply-tenant.sh):
+//   tenant.json   { appId, displayName: { locale: name }, defaultLocale, version, buildNumber,
+//                   urlScheme, splashColor, linkHosts, linkPath, shellVersion }
+//   icon.png      optional, square: the launcher icon, made an adaptive icon by tenant/LauncherIcon.java
+//                 (opaque edge to edge: it fills the mask; else in the safe zone on splashColor or its
+//                 edge colour)
+//   splash.png    optional: the launch image, shipped as drawable/odeon_splash; the window, the
+//                 system's splash screen and then the shell draw it inside a centred square of
+//                 136 dp, on the launch background (splashColor, else the background of the
+//                 bundled app's theme, else white)
+//   bundle/       the bundled content (scripts/bundle-content.sh's format), packaged as assets
+//   google-services.json  optional: the customer's Firebase app; with it settings.gradle.kts
+//                 includes :push-fcm and this script writes the SDK's start values as resources
+//                 (no google-services plugin). Without it the build has no Firebase code.
+//
+// urlScheme becomes the deep link scheme: an intent filter on MainActivity and
+// BuildConfig.URL_SCHEME, which the app parses (`<scheme>://session/<id>`, navigation/AppLink.kt).
+//
+// linkHosts (hostnames, the canonical one first; empty or absent: none) and linkPath (`/app`, or
+// `/app/<eventId>`; an absolute path without a trailing slash) are the app links: per host
+// an autoVerify intent filter on MainActivity for `https://<host><linkPath>` and everything under
+// `<linkPath>/`, BuildConfig.LINK_HOSTS and LINK_PATH, and the Play Install Referrer library with
+// the class that uses it (src/referrer), which reads the link an install from Play was made from.
+// Without link hosts the build has none of them.
+//
+// Applied last by app/build.gradle.kts. Groovy, so it reaches the Android extensions without the
+// plugin's classes on its classpath. Without -Ptenant it changes nothing.
+import groovy.json.JsonSlurper
+
+import javax.imageio.ImageIO
+import javax.tools.ToolProvider
+import java.awt.Image
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+
+def tenantPath = providers.gradleProperty('tenant').getOrNull()
+if (tenantPath == null || tenantPath.isEmpty()) return
+
+def tenantDir = file(tenantPath)
+def json = new JsonSlurper().parse(new File(tenantDir, 'tenant.json'))
+def appId = json.appId as String
+if (!(appId ==~ /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/)) {
+    throw new GradleException("tenant.json: appId ${appId} is not an application id")
+}
+if (!new File(tenantDir, 'bundle/manifest.json').isFile()) {
+    throw new GradleException("tenant: ${tenantDir}/bundle/manifest.json is missing")
+}
+
+def shell = json.shellVersion as String
+if (shell != null && !(shell ==~ /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/)) {
+    throw new GradleException("tenant.json: shellVersion ${shell} is not a version")
+}
+
+def scheme = json.urlScheme as String
+if (scheme != null && !(scheme ==~ /^[a-z][a-z0-9+.-]*$/)) {
+    throw new GradleException("tenant.json: urlScheme ${scheme} is not a URL scheme")
+}
+
+def linkHosts = ((json.linkHosts ?: []) as List).collect { it as String }
+def linkPath = json.linkPath as String
+if (!linkHosts.isEmpty()) {
+    linkHosts.each { host ->
+        if (!(host ==~ /^(?=.{1,253}$)[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/)) {
+            throw new GradleException("tenant.json: linkHosts ${host} is not a hostname")
+        }
+    }
+    // Android matches hosts case-sensitively: lower case, as intents carry them.
+    linkHosts = linkHosts.collect { it.toLowerCase(Locale.ROOT) }.unique()
+    if (linkPath == null || !(linkPath ==~ /^(\/[A-Za-z0-9._~-]+)+$/)) {
+        throw new GradleException("tenant.json: linkPath ${linkPath} is not an absolute path without a trailing slash")
+    }
+}
+
+// FCM (the optional :push-fcm module, included by settings.gradle.kts): the values the Firebase
+// SDK reads at start, taken from the client of google-services.json whose package is the app id.
+def firebase = [:]
+def googleServices = new File(tenantDir, 'google-services.json')
+if (googleServices.isFile()) {
+    def gs = new JsonSlurper().parse(googleServices)
+    def client = gs.client.find { it.client_info?.android_client_info?.package_name == appId }
+    if (client == null) throw new GradleException("google-services.json: no client for ${appId}")
+    def key = client.api_key?.getAt(0)?.current_key as String
+    firebase = [
+        google_app_id: client.client_info.mobilesdk_app_id as String,
+        gcm_defaultSenderId: gs.project_info.project_number as String,
+        project_id: gs.project_info.project_id as String,
+        google_api_key: key,
+        google_crash_reporting_api_key: key,
+        google_storage_bucket: gs.project_info.storage_bucket as String,
+    ].findAll { it.value != null }
+}
+
+android {
+    defaultConfig {
+        applicationId appId
+        versionName json.version as String
+        versionCode json.buildNumber as Integer
+        if (shell) buildConfigField 'String', 'SHELL_VERSION', "\"${shell}\""
+        if (scheme) buildConfigField 'String', 'URL_SCHEME', "\"${scheme}\""
+        if (!linkHosts.isEmpty()) {
+            buildConfigField 'String[]', 'LINK_HOSTS', '{' + linkHosts.collect { "\"${it}\"" }.join(', ') + '}'
+            buildConfigField 'String', 'LINK_PATH', "\"${linkPath}\""
+        }
+    }
+}
+
+// The tenant's content in place of ../bundle.
+tasks.named('bundleAssets') { source.set(new File(tenantDir, 'bundle')) }
+
+// A value as the text of a <string> resource: XML entities, then Android's escapes (backslash,
+// quotes, and a leading @ or ? that would read as a resource reference).
+def esc = { String s ->
+    def e = s.replace('\\', '\\\\').replace('&', '&amp;').replace('<', '&lt;')
+        .replace("'", "\\'").replace('"', '\\"')
+    e.startsWith('@') || e.startsWith('?') ? '\\' + e : e
+}
+
+/** The adaptive launcher icon, the splash, and the name under the icon per locale. */
+abstract class TenantResourcesTask extends DefaultTask {
+    @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getTenant()
+
+    /** tenant/LauncherIcon.java, compiled here to make the icon. */
+    @InputFile @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getIconMaker()
+
+    /** tenant.json's splashColor; empty without one. */
+    @Input
+    abstract Property<String> getSplashColor()
+
+    /** The launch screen's background, `#RRGGBB`; empty without one. */
+    @Input
+    abstract Property<String> getLaunchBackground()
+
+    @Internal
+    abstract DirectoryProperty getClassesDir()
+
+    @Input
+    abstract MapProperty<String, String> getNames()
+
+    /** The Firebase SDK's start values (google-services.json); empty without FCM. */
+    @Input
+    abstract MapProperty<String, String> getFirebase()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void write() {
+        def out = outputDir.get().asFile
+        out.deleteDir()
+        def dir = tenant.get().asFile
+        names.get().each { locale, value ->
+            // values-<lang>-r<REGION> as Android names locale qualifiers; the default locale also
+            // goes to values/.
+            def tag = locale == '' ? 'values' : 'values-' + locale.replaceFirst(/-([A-Z]{2})$/, '-r$1')
+            def f = new File(out, "${tag}/odeon_tenant.xml")
+            f.parentFile.mkdirs()
+            f.text = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n" +
+                "    <string name=\"odeon_app_name\">${value}</string>\n</resources>\n"
+        }
+        if (!firebase.get().isEmpty()) {
+            def f = new File(out, 'values/odeon_firebase.xml')
+            f.parentFile.mkdirs()
+            f.text = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n" +
+                firebase.get().collect { k, v -> "    <string name=\"${k}\" translatable=\"false\">${v}</string>\n" }.join('') +
+                "</resources>\n"
+        }
+        def icon = new File(dir, 'icon.png')
+        if (icon.isFile()) {
+            def classes = classesDir.get().asFile
+            classes.deleteDir()
+            classes.mkdirs()
+            def javac = ToolProvider.getSystemJavaCompiler()
+            if (javac == null) throw new GradleException('tenant icon: Gradle runs on a JRE without a Java compiler')
+            if (javac.run(null, null, null, '-d', classes.path, iconMaker.get().asFile.path) != 0) {
+                throw new GradleException('tenant icon: tenant/LauncherIcon.java does not compile')
+            }
+            def loader = new URLClassLoader([classes.toURI().toURL()] as URL[], getClass().classLoader)
+            try {
+                loader.loadClass('LauncherIcon').getMethod('write', File, String, File).invoke(null, icon, splashColor.get(), out)
+            } finally {
+                loader.close()
+            }
+        }
+        def splash = new File(dir, 'splash.png')
+        if (splash.isFile()) {
+            def f = new File(out, 'drawable-nodpi/odeon_splash.png')
+            f.parentFile.mkdirs()
+            f.bytes = splash.bytes
+        }
+        // The launch screen before the first frame, as the shell draws it afterwards
+        // (ui/LaunchScreen.kt): the launch image inside a centred square of 136 dp on the launch
+        // background. `odeon_launch_icon` is the image fitted into that square of a canvas of
+        // 288 dp, the size of the system's splash icon, whose circle of 192 dp leaves it whole.
+        // The window's background shows it before Android 12, the system's splash screen from 12.
+        def launch = launchBackground.get()
+        if (!launch.isEmpty() || splash.isFile()) {
+            def write = { String path, String text ->
+                def f = new File(out, path)
+                f.parentFile.mkdirs()
+                f.text = text
+            }
+            def header = '<?xml version="1.0" encoding="utf-8"?>\n'
+            if (splash.isFile()) {
+                def src = ImageIO.read(splash)
+                if (src == null) throw new GradleException('tenant: splash.png is not an image')
+                int canvas = 1152
+                int box = Math.round(canvas * 136 / 288f)
+                double scale = Math.min(box / (double) src.width, box / (double) src.height)
+                int w = Math.max(1, (int) Math.round(src.width * scale))
+                int h = Math.max(1, (int) Math.round(src.height * scale))
+                def img = new BufferedImage(canvas, canvas, BufferedImage.TYPE_INT_ARGB)
+                def g = img.createGraphics()
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+                g.drawImage(src.getScaledInstance(w, h, Image.SCALE_SMOOTH), (int) ((canvas - w) / 2), (int) ((canvas - h) / 2), null)
+                g.dispose()
+                def f = new File(out, 'drawable-nodpi/odeon_launch_icon.png')
+                f.parentFile.mkdirs()
+                ImageIO.write(img, 'png', f)
+            }
+            def image = splash.isFile() ? '    <item android:width="288dp" android:height="288dp" android:gravity="center" android:drawable="@drawable/odeon_launch_icon" />\n' : ''
+            write('values/odeon_launch.xml', header + "<resources>\n" +
+                "    <color name=\"odeon_launch_background\">${launch ?: '#FFFFFF'}</color>\n</resources>\n")
+            write('drawable/odeon_launch_window.xml', header +
+                '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n' +
+                '    <item android:drawable="@color/odeon_launch_background" />\n' + image + '</layer-list>\n')
+            def style = { String more -> header + "<resources>\n" +
+                "    <style name=\"Theme.Openodeon.Launch\" parent=\"Theme.Openodeon\">\n" +
+                "        <item name=\"android:windowBackground\">@drawable/odeon_launch_window</item>${more}\n" +
+                "    </style>\n</resources>\n" }
+            write('values/odeon_launch_theme.xml', style(''))
+            write('values-v31/odeon_launch_theme.xml', style(
+                '\n        <item name="android:windowSplashScreenBackground">@color/odeon_launch_background</item>' +
+                (splash.isFile() ? '\n        <item name="android:windowSplashScreenAnimatedIcon">@drawable/odeon_launch_icon</item>' : '')))
+        }
+    }
+}
+
+def names = [:]
+(json.displayName as Map).each { locale, value -> names[locale as String] = esc(value as String) }
+names[''] = names[json.defaultLocale as String]
+
+// The launch background: the tenant's, else the background of the bundled app's theme.
+def launchColor = (json.splashColor ?: '') as String
+if (launchColor.isEmpty()) {
+    def bundled = new File(tenantDir, "bundle/${json.defaultLocale}/snapshot.json")
+    if (bundled.isFile()) launchColor = (new JsonSlurper().parse(bundled)?.app?.theme?.colors?.background ?: '') as String
+}
+if (!(launchColor ==~ /^#[0-9A-Fa-f]{6}$/)) launchColor = ''
+
+def tenantResources = tasks.register('tenantResources', TenantResourcesTask) {
+    tenant.set(tenantDir)
+    iconMaker.set(file('tenant/LauncherIcon.java'))
+    splashColor.set((json.splashColor ?: '') as String)
+    launchBackground.set(launchColor)
+    classesDir.set(layout.buildDirectory.dir('tmp/tenantIcon'))
+    it.names.set(names)
+    it.firebase.set(firebase.collectEntries { k, v -> [k, esc(v as String)] })
+    outputDir.set(layout.buildDirectory.dir('generated/tenant/res'))
+}
+
+// The label, icon, URL scheme and app link hosts over the main manifest's; with FCM, the icon of the
+// notifications it shows itself.
+def overlay = layout.buildDirectory.file('generated/tenant/AndroidManifest.xml').get().asFile
+overlay.parentFile.mkdirs()
+def schemeFilter = scheme ? """
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${scheme}" />
+            </intent-filter>""" : ''
+// `path` and a `pathPrefix` ending in `/`: `/app` and `/app/…`, never `/apple`.
+def linkFilters = linkHosts.collect { host -> """
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="${host}" />
+                <data android:path="${linkPath}" />
+                <data android:pathPrefix="${linkPath}/" />
+            </intent-filter>""" }.join('')
+def activity = (schemeFilter || linkFilters) ? """
+        <activity android:name=".MainActivity">${schemeFilter}${linkFilters}
+        </activity>""" : ''
+def fcmIcon = firebase ? """
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />""" : ''
+def iconAttr = new File(tenantDir, 'icon.png').isFile() ? '\n        android:icon="@mipmap/odeon_launcher"' : ''
+def hasLaunch = launchColor || new File(tenantDir, 'splash.png').isFile()
+def themeAttr = hasLaunch ? '\n        android:theme="@style/Theme.Openodeon.Launch"' : ''
+overlay.text = """<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:label="@string/odeon_app_name"${iconAttr}${themeAttr}
+        tools:replace="android:label${hasLaunch ? ',android:theme' : ''}">${activity}${fcmIcon}
+    </application>
+</manifest>
+"""
+
+// The install referrer, only with link hosts: main code finds PlayInstallReferrer by name
+// (navigation/InstallLink.kt).
+if (!linkHosts.isEmpty()) {
+    def libs = extensions.getByType(VersionCatalogsExtension).named('libs')
+    dependencies {
+        implementation libs.findLibrary('installreferrer').get()
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(tenantResources) { it.outputDir }
+        variant.sources.manifests.addStaticManifestFile(overlay.path)
+        if (!linkHosts.isEmpty()) variant.sources.kotlin?.addStaticSourceDirectory(file('src/referrer/kotlin').path)
+    }
+}
+logger.lifecycle("tenant: ${appId} ${json.version} (${json.buildNumber}) from ${tenantDir}")

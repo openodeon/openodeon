@@ -1,0 +1,227 @@
+<section data-block-id="fx-schedule-timetable" class="oa-schedule">
+<h2 class="oa-heading">Timetable</h2>
+<div class="oa-schedule-header">
+<div class="oa-schedule-header-row">
+<nav class="oa-schedule-days" aria-label="Tage">
+<a href="/screens/golden?day=2027-07-09" data-day="2027-07-09" aria-label="Freitag, 9. Juli" aria-current="true">
+<span class="oa-schedule-day">
+<span class="oa-schedule-day-weekday">Fr</span>
+<span class="oa-schedule-day-date">9. Juli</span>
+<i>
+</i>
+</span>
+<span class="oa-schedule-count oa-schedule-count-small" aria-hidden="true">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+<b>1</b>
+</span>
+</a>
+<a href="/screens/golden?day=2027-07-10" data-day="2027-07-10" aria-label="Samstag, 10. Juli">
+<span class="oa-schedule-day">
+<span class="oa-schedule-day-weekday">Sa</span>
+<span class="oa-schedule-day-date">10. Juli</span>
+<i>
+</i>
+</span>
+</a>
+<a href="/screens/golden?day=2027-07-11" data-day="2027-07-11" aria-label="Sonntag, 11. Juli">
+<span class="oa-schedule-day">
+<span class="oa-schedule-day-weekday">So</span>
+<span class="oa-schedule-day-date">11. Juli</span>
+<i>
+</i>
+</span>
+</a>
+</nav>
+<div class="oa-schedule-controls">
+<a class="oa-schedule-control" href="/screens/golden?favorites=1" role="button" aria-label="Meine Favoriten" aria-pressed="false">
+<span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</a>
+<a class="oa-schedule-control" href="/screens/golden?view=list" role="button" aria-label="Listenansicht">
+<span>
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13">
+</path>
+</svg>
+</span>
+</a>
+</div>
+</div>
+</div>
+<div class="oa-schedule-body">
+<div class="oa-schedule-grid" style="block-size:494px">
+<div class="oa-schedule-scroll" role="region" aria-label="Freitag, 9. Juli" tabindex="0">
+<div class="oa-schedule-canvas" style="inline-size:calc(var(--inset)*2 + 2668px);block-size:494px">
+<div aria-hidden="true">
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 14px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 134px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 254px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 374px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 494px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 614px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 734px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 854px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 974px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1094px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1214px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1334px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1454px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1574px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1694px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 1814px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 1934px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2054px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2174px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2294px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2414px)">
+</i>
+<i class="oa-schedule-line oa-schedule-line-half" style="inset-inline-start:calc(var(--inset) + 2534px)">
+</i>
+<i class="oa-schedule-line" style="inset-inline-start:calc(var(--inset) + 2654px)">
+</i>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + -26px)">16 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 214px)">17 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 454px)">18 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 694px)">19 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 934px)">20 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1174px)">21 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1414px)">22 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1654px)">23 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 1894px)">00 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2134px)">01 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2374px)">02 Uhr</span>
+<span class="oa-schedule-hour" style="inset-inline-start:calc(var(--inset) + 2614px)">03 Uhr</span>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000001" style="inset-inline-start:calc(var(--inset) + 14px);inset-block-start:68px;inline-size:116px;block-size:52px">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Doors open</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">16:00–16:30 Uhr</time>
+</div>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000002" style="inset-inline-start:calc(var(--inset) + 254px);inset-block-start:170px;inline-size:236px;block-size:52px">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Making of the festival</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">17:00–18:00 Uhr</time>
+</div>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000003" style="inset-inline-start:calc(var(--inset) + 1214px);inset-block-start:272px;inline-size:356px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Les Étoiles</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">21:00–22:30 Uhr</time>
+</div>
+</div>
+<div class="oa-schedule-slot oa-schedule-slot-favorite" data-session-id="5e550000-0000-4000-8000-000000000004" style="inset-inline-start:calc(var(--inset) + 1694px);inset-block-start:374px;inline-size:476px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Night Shift</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">23:00 – 1:00</time>
+</div>
+<span class="oa-schedule-slot-heart" aria-hidden="true">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<div class="oa-schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000005" style="inset-inline-start:calc(var(--inset) + 2054px);inset-block-start:436px;inline-size:476px;block-size:52px;--category:#d33f49">
+<div class="oa-schedule-slot-text">
+<span class="oa-schedule-slot-title">Aurore</span>
+<time class="oa-schedule-slot-time" datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">00:30–02:30 Uhr</time>
+</div>
+</div>
+</div>
+</div>
+<div class="oa-schedule-lanes">
+<div class="oa-schedule-lane" style="inset-block-start:34px">
+<div class="oa-schedule-lane-name">
+<h4>Main gate</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:136px">
+<div class="oa-schedule-lane-name">
+<h4>Talks tent</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:238px">
+<div class="oa-schedule-lane-name">
+<h4>Main stage</h4>
+</div>
+<i>
+</i>
+</div>
+<div class="oa-schedule-lane" style="inset-block-start:340px">
+<div class="oa-schedule-lane-name">
+<h4>The Club</h4>
+<span class="oa-schedule-count" aria-hidden="true">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+<b>1</b>
+</span>
+</div>
+<i>
+</i>
+</div>
+</div>
+</div>
+<p class="oa-schedule-tba">Uhrzeit folgt</p>
+<div class="oa-card oa-schedule-card">
+<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000012">
+<div class="oa-schedule-row-time">
+<span class="oa-schedule-row-none">–</span>
+</div>
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-schedule-row-title">Silent disco</p>
+<p class="oa-schedule-row-meta">
+<span class="oa-schedule-row-place">The Club</span>
+</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">Läuft gerade</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Zu Favoriten hinzufügen">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+<p class="oa-schedule-zone">Zeiten in Mitteleuropäische Zeit</p>
+</div>
+</section>

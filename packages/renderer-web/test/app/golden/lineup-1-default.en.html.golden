@@ -1,0 +1,122 @@
+<section data-block-id="fx-lineup-default" class="oa-lineup">
+<div class="oa-lineup-groups">
+<div class="oa-lineup-group">
+<div class="oa-promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<span class="oa-promo-frame" style="aspect-ratio:240/80">
+<span class="oa-art" style="--art-x:-2px;--art-y:36px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-2t9cwy" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.643">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.849">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-2t9cwy)">
+</rect>
+</svg>
+</span>
+</span>
+</div>
+<ul class="oa-lineup-grid">
+<li class="oa-lineup-card oa-lineup-card-large">
+<span class="oa-lineup-picture">
+<span class="oa-media oa-lineup-image">
+<span class="oa-art" style="--art-x:1px;--art-y:-22px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-7w0bf1" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.625">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.87">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-7w0bf1)">
+</rect>
+</svg>
+</span>
+<span class="oa-lineup-initials">LÉ</span>
+</span>
+<span class="oa-lineup-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-lineup-texts">
+<span class="oa-lineup-name">Les Étoiles</span>
+</span>
+</li>
+<li class="oa-lineup-card">
+<span class="oa-lineup-picture">
+<span class="oa-media oa-lineup-image">
+<span class="oa-art" style="--art-x:3px;--art-y:-24px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-7c1413" x1="0.001" y1="0" x2="0.999" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.718">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.759">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-7c1413)">
+</rect>
+</svg>
+</span>
+<span class="oa-lineup-initials">A</span>
+</span>
+<span class="oa-lineup-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-lineup-texts">
+<span class="oa-lineup-name">Aurore</span>
+</span>
+</li>
+<li class="oa-lineup-card">
+<span class="oa-lineup-picture">
+<span class="oa-media oa-lineup-image">
+<span class="oa-art" style="--art-x:-54px;--art-y:-28px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-6i2ay6" x1="0.997" y1="0" x2="0.003" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.735">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.738">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-6i2ay6)">
+</rect>
+</svg>
+</span>
+<span class="oa-lineup-initials">LM</span>
+</span>
+<span class="oa-lineup-heart">
+<span class="oa-heart oa-heart-on-image" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="oa-lineup-texts">
+<span class="oa-lineup-name">Léa Martin</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+</section>

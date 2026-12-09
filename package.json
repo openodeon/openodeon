@@ -1,0 +1,53 @@
+{
+  "name": "openodeon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern . && sherif",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "knip": "knip",
+    "regen": "sh scripts/regen.sh",
+    "codegen": "pnpm --filter @openodeon/codegen generate",
+    "codegen:check": "pnpm --filter @openodeon/codegen check",
+    "openapi": "pnpm --filter @openodeon/server openapi",
+    "openapi:check": "pnpm --filter @openodeon/server openapi:check",
+    "sdk:generate": "pnpm --filter @openodeon/sdk generate",
+    "sdk:check": "pnpm --filter @openodeon/sdk check",
+    "openapi:breaking": "node scripts/api/breaking.ts",
+    "mcp:breaking": "node scripts/mcp/breaking.ts",
+    "contract:breaking": "node scripts/contract/breaking.ts",
+    "i18n:check": "node packages/i18n/tools/cli.ts check",
+    "rust:check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo deny check",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "changeset": "changeset",
+    "release:cut": "sh scripts/release/cut.sh",
+    "release:index": "node scripts/release/index.ts",
+    "release:upgrade-dumps": "sh scripts/release/upgrade-dumps.sh",
+    "wasm:size": "sh scripts/release/wasm-size.sh",
+    "client:size": "node packages/renderer-web/scripts/client-size.ts",
+    "admin:size": "node apps/admin/scripts/size.ts",
+    "admin:shot": "pnpm -s --filter @openodeon/admin shot",
+    "demo": "node --env-file-if-exists=.env.demo packages/demo/src/main.ts",
+    "demo:api": "node --env-file-if-exists=.env.demo packages/demo/src/call.ts",
+    "go:android": "sh apps/android/scripts/install-go.sh",
+    "go:ios": "sh apps/ios/scripts/install-go.sh"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "knip": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "sherif": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

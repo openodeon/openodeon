@@ -1,0 +1,26 @@
+[package]
+name = "openodeon-store"
+version = "0.0.0"
+description = "openodeon offline store for the native apps (SQLite with FTS5 over the core and sync crates), and openodeon Scan's check-in engine."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+# The check-in engine's scan nonces.
+getrandom.workspace = true
+jiff.workspace = true
+openodeon-core.workspace = true
+openodeon-sync.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+# Exact float parsing: items are stored as JSON text and parsed again on load, and must come
+# back equal to what was merged.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile = "3.27.0"

@@ -1,0 +1,25 @@
+<div data-block-id="fx-hero-video" class="oa-hero">
+<div class="oa-hero-box">
+<span class="oa-media oa-hero-media">
+<span class="oa-art" style="--art-x:40px;--art-y:18px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1k860cs" x1="0.413" y1="0" x2="0.587" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.653">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.837">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1k860cs)">
+</rect>
+</svg>
+</span>
+</span>
+<div class="oa-hero-over" style="--hero-scrim:linear-gradient(to bottom,rgb(0 0 0/0) 0px,rgb(0 0 0/0.125) 35px,rgb(0 0 0/0.4) 70px,rgb(0 0 0/0.675) 105px,rgb(0 0 0/0.8) 140px,rgb(0 0 0/0.9) 100%)">
+<div class="oa-hero-texts">
+<h1 class="oa-hero-heading">See you by the lake</h1>
+</div>
+</div>
+</div>
+</div>

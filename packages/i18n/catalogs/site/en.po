@@ -1,0 +1,1682 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.activity.length"
+msgstr "Length"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.activity.minutes"
+msgstr "{minutes} min"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.app"
+msgstr "The event's app"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.appStore"
+msgstr "Get it on the App Store"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.googlePlay"
+msgstr "Get it on Google Play"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.missing"
+msgstr "The app is not on this phone."
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.notListed"
+msgstr "The app is not in this phone's store yet."
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.open"
+msgstr "Open in the app"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.qr"
+msgstr "QR code of this link"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.safari"
+msgstr "Open in Safari"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.scan"
+msgstr "Scan this code with your phone's camera to open the app."
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.website"
+msgstr "Continue on the website"
+
+#: apps/server/src/app-link-page.ts
+msgid "site.appLink.webview"
+msgstr "Nothing happens? Open this app's menu and choose to open the page in your browser."
+
+#: apps/server/src/tickets-mail.ts
+#: packages/renderer-web/src/messages.ts
+msgid "site.attribution"
+msgstr "Built with openodeon"
+
+#: packages/renderer-web/src/blocks/activities.tsx
+msgid "site.block.activities.nextAt"
+msgstr "Next: {day}, {time}"
+
+#: packages/renderer-web/src/blocks/activities.tsx
+msgid "site.block.activities.nextOn"
+msgstr "Next: {day}"
+
+#: packages/renderer-web/src/blocks/activities.tsx
+msgid "site.block.activities.search"
+msgstr "Search"
+
+#: packages/renderer-web/src/blocks/activities.tsx
+msgid "site.block.activities.seeAll"
+msgstr "See all"
+
+#: packages/renderer-web/src/collections.tsx
+msgid "site.block.collection.credit"
+msgstr "{role}: {names}"
+
+#: packages/renderer-web/src/collections.tsx
+msgid "site.block.collection.no"
+msgstr "No"
+
+#: packages/renderer-web/src/collections.tsx
+msgid "site.block.collection.yes"
+msgstr "Yes"
+
+#: packages/renderer-web/src/blocks/countdown.tsx
+msgid "site.block.countdown.days"
+msgstr "{count, plural, one {day} other {days}}"
+
+#: packages/renderer-web/src/blocks/countdown.tsx
+msgid "site.block.countdown.hours"
+msgstr "{count, plural, one {hour} other {hours}}"
+
+#: packages/renderer-web/src/blocks/countdown.tsx
+msgid "site.block.countdown.minutes"
+msgstr "{count, plural, one {minute} other {minutes}}"
+
+#: packages/renderer-web/src/blocks/embed.tsx
+msgid "site.block.embed.title"
+msgstr "Embedded content"
+
+#: packages/renderer-web/src/blocks/faq.tsx
+msgid "site.block.faq.other"
+msgstr "Other"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.back"
+msgstr "Back"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.choose"
+msgstr "Choose…"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.continue"
+msgstr "Continue"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.closed"
+msgstr "This form is closed."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.fields"
+msgstr "Please correct the following:"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.generic"
+msgstr "The form could not be sent. Please check your answers and try again."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.rate"
+msgstr "Too many submissions. Please wait a few minutes and try again."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.server"
+msgstr "Something went wrong on our side. Please try again later."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.error.verify"
+msgstr "We could not verify your submission. Please send the form again."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.consent"
+msgstr "Your agreement is needed to send this form."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.date"
+msgstr "Enter a valid date."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.duplicate"
+msgstr "This email address has already been used for this form."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.email"
+msgstr "Enter a valid email address."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.number"
+msgstr "Enter a number."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.option"
+msgstr "Choose one of the options."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.phone"
+msgstr "Enter a valid phone number."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.range"
+msgstr "This number is outside the allowed range."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.rangeBetween"
+msgstr "Enter a number between {min} and {max}."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.rangeMax"
+msgstr "Enter a number of {max} or less."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.rangeMin"
+msgstr "Enter a number of {min} or more."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.required"
+msgstr "This field is required."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.field.tooLong"
+msgstr "This text is too long."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.forwarding"
+msgstr "You are being taken to the next page."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.noscript"
+msgstr "Sending this form needs JavaScript."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.required"
+msgstr "required"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.requiredNote"
+msgstr "Fields marked * are required."
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.send"
+msgstr "Send"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.sending"
+msgstr "Sending…"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.step"
+msgstr "Step {step} of {total}"
+
+#: packages/renderer-web/src/blocks/form.tsx
+msgid "site.block.form.success"
+msgstr "Thank you. Your message has been sent."
+
+#: packages/renderer-web/src/blocks/hero.tsx
+msgid "site.block.hero.pause"
+msgstr "Pause the video"
+
+#: packages/renderer-web/src/blocks/hero.tsx
+msgid "site.block.hero.play"
+msgstr "Play the video"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.close"
+msgstr "Close"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.label"
+msgstr "Images"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.next"
+msgstr "Next image"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.open"
+msgstr "View full screen"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.position"
+msgstr "{index} of {count}"
+
+#: packages/renderer-web/src/blocks/image.tsx
+msgid "site.block.image.previous"
+msgstr "Previous image"
+
+#: packages/renderer-web/src/blocks/lineup.tsx
+msgid "site.block.lineup.other"
+msgstr "Other"
+
+#: packages/renderer-web/src/blocks/lineup.tsx
+msgid "site.block.lineup.search"
+msgstr "Search the lineup"
+
+#: packages/renderer-web/src/blocks/map.tsx
+msgid "site.block.map.list"
+msgstr "Everything on the map"
+
+#: packages/renderer-web/src/blocks/news.tsx
+msgid "site.block.news.pages"
+msgstr "News pages"
+
+#: packages/renderer-web/src/blocks/places.tsx
+msgid "site.block.places.kind.pitch"
+msgstr "Pitches"
+
+#: packages/renderer-web/src/blocks/places.tsx
+msgid "site.block.places.kind.poi"
+msgstr "Points of interest"
+
+#: packages/renderer-web/src/blocks/places.tsx
+msgid "site.block.places.kind.room"
+msgstr "Rooms"
+
+#: packages/renderer-web/src/blocks/places.tsx
+msgid "site.block.places.kind.stage"
+msgstr "Stages"
+
+#: packages/renderer-web/src/blocks/places.tsx
+msgid "site.block.places.kind.venue"
+msgstr "Venues"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.allSeasons"
+msgstr "All seasons"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.dayCount"
+msgstr "{date}: {count, plural, =0 {nothing on} one {# session} other {# sessions}}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.days"
+msgstr "Days"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.doors"
+msgstr "Doors {time}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.months"
+msgstr "Months"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.more"
+msgstr "+{count} more"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.nextDay"
+msgstr "Next day: {date}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.nextMonth"
+msgstr "Next month: {month}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.nothingOn"
+msgstr "Nothing on this day."
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.pages"
+msgstr "Programme pages"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.pickDay"
+msgstr "Pick a day"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.previousDay"
+msgstr "Previous day: {date}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.previousMonth"
+msgstr "Previous month: {month}"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.seasons"
+msgstr "Seasons"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.block.schedule.timeTba"
+msgstr "Time to be announced"
+
+#: packages/renderer-web/src/blocks/schedule-dates.tsx
+msgid "site.block.schedule.today"
+msgstr "Today"
+
+#: packages/renderer-web/src/blocks/sponsors.tsx
+msgid "site.block.sponsors.other"
+msgstr "Other partners"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.buy"
+msgstr "Buy tickets"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.clear"
+msgstr "Clear"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.clearLabel"
+msgstr "Clear the quantities"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.cleared"
+msgstr "Quantities cleared."
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.comingSoon"
+msgstr "Coming soon"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.continue"
+msgstr "Continue to checkout"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.days"
+msgstr "Valid on {days}"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.free"
+msgstr "Free"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.less"
+msgstr "One fewer: {name}"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.more"
+msgstr "One more: {name}"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.onSale"
+msgstr "On sale"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.quantity"
+msgstr "Quantity"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.saleFrom"
+msgstr "On sale from {date}"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.shopOpen"
+msgstr "Open the ticket shop in a new tab"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.shopTitle"
+msgstr "Ticket shop ({provider})"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.soldOut"
+msgstr "Sold out"
+
+#: packages/renderer-web/src/blocks/tickets.tsx
+msgid "site.block.tickets.total"
+msgstr "Total {amount}"
+
+#: packages/renderer-web/src/blocks/video.tsx
+msgid "site.block.video.watch"
+msgstr "Watch the video"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.accept"
+msgstr "Accept"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.analytics"
+msgstr "Audience measurement"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.analytics.hint"
+msgstr "Counts visits and shows how the site is used."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.choose"
+msgstr "Choose"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.marketing"
+msgstr "Advertising"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.marketing.hint"
+msgstr "Lets advertising platforms measure campaigns and recognize you elsewhere."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.open"
+msgstr "Privacy choices"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.refuse"
+msgstr "Refuse"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.save"
+msgstr "Save my choice"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.text.analytics"
+msgstr "With your agreement, we measure how this site is used, with cookies."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.text.both"
+msgstr "With your agreement, we use cookies to measure how this site is used and to measure our advertising."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.text.marketing"
+msgstr "With your agreement, we use cookies to measure our advertising and show it to the right people."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.consent.title"
+msgstr "Your privacy"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.activities"
+msgstr "Activities"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.floorPlan"
+msgstr "Floor plan"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.inside"
+msgstr "Inside {name}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.links"
+msgstr "Links"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.map"
+msgstr "Open in maps"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.memberOf"
+msgstr "Part of {name}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.members"
+msgstr "Members"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.detail.schedule"
+msgstr "On the schedule"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.error.notFound.body"
+msgstr "There is no page at this address."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.error.notFound.home"
+msgstr "Back to the home page"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.error.notFound.title"
+msgstr "Page not found"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.clear"
+msgstr "Clear"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.clearAll"
+msgstr "Clear all"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.day"
+msgstr "Day"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.empty"
+msgstr "Nothing matches these filters."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.place"
+msgstr "Place"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.results"
+msgstr "{count, plural, one {# result} other {# results}}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.search"
+msgstr "Search"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.selected"
+msgstr "{count, plural, one {# selected} other {# selected}}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.show"
+msgstr "{count, plural, one {Show # result} other {Show # results}}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.filter.type"
+msgstr "Type"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.frame.placeholder"
+msgstr "Content from {host}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.language.banner.dismiss"
+msgstr "Dismiss"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.language.banner.switch"
+msgstr "View in {language}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.language.banner.text"
+msgstr "This page is available in {language}."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.music"
+msgstr "Music"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.other"
+msgstr "Link"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.social"
+msgstr "Social media"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.tickets"
+msgstr "Tickets"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.video"
+msgstr "Video"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.link.website"
+msgstr "Website"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.credits"
+msgstr "Show the map's credits"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.gestures.cmd"
+msgstr "Hold ⌘ and scroll to zoom the map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.gestures.ctrl"
+msgstr "Hold Ctrl and scroll to zoom the map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.gestures.touch"
+msgstr "Use two fingers to move the map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.label"
+msgstr "Map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.locate"
+msgstr "Show my position"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.locateFailed"
+msgstr "Your position is not available"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.locateOutside"
+msgstr "You are not on this map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.north"
+msgstr "Turn the map to face north"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.popupClose"
+msgstr "Close"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.show"
+msgstr "Show on map"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.zoomIn"
+msgstr "Zoom in"
+
+#: packages/renderer-web/src/map.tsx
+msgid "site.map.zoomOut"
+msgstr "Zoom out"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.nav.footer"
+msgstr "Footer links"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.nav.languages"
+msgstr "Language"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.nav.main"
+msgstr "Main menu"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.nav.menu"
+msgstr "Menu"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.nav.skip"
+msgstr "Skip to content"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.pager.next"
+msgstr "Next"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.pager.previous"
+msgstr "Previous"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.pager.status"
+msgstr "Page {page} of {pages}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.preview.note"
+msgstr "Preview: this is the draft of the site, not what visitors see."
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.quick.close"
+msgstr "Close"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.quick.label"
+msgstr "Preview"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.quick.open"
+msgstr "Open the full page"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.schedule.noPlace"
+msgstr "Place to be announced"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.age"
+msgstr "Age"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.cancelled"
+msgstr "Cancelled"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.fewLeft"
+msgstr "Few tickets left"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.free"
+msgstr "Free"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.minimumAge"
+msgstr "{age}+"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.postponed"
+msgstr "Postponed"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.presentedWith"
+msgstr "Presented with"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.soldOut"
+msgstr "Sold out"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.tickets"
+msgstr "Tickets"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.times"
+msgstr "{count, plural, one {# time} other {# times}}"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.with"
+msgstr "With"
+
+#: packages/renderer-web/src/messages.ts
+msgid "site.session.withNames"
+msgstr "with {names}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.acceptRequired"
+msgstr "Accept the terms of sale to continue."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.acceptTerms"
+msgstr "I accept the terms of sale"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.alreadyPaid"
+msgstr "This order is already paid."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.attemptsExhausted"
+msgstr "Payment was started too many times for this order. Choose your tickets again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.backToTickets"
+msgstr "Go to the ticket page"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.basketBanner"
+msgstr "{count, plural, one {# ticket in your basket} other {# tickets in your basket}}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.basketEmptied"
+msgstr "Your basket is empty."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.belowMinimum"
+msgstr "The total is under the smallest amount that can be paid by card."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.belowMinimumCode"
+msgstr "With this code the total is under the smallest amount that can be paid by card. Add tickets or remove the code."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.busy"
+msgstr "Many people are buying right now. Trying again…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.calendar"
+msgstr "Add to calendar"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.cancel"
+msgstr "Cancel"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.change"
+msgstr "Change tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.checkFields"
+msgstr "Please correct the fields marked below."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.checkout.title"
+msgstr "Tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.chooseOne"
+msgstr "Choose at least one ticket."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.closed"
+msgstr "Tickets are not on sale here right now."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.applied"
+msgstr "Code {code} applied."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.apply"
+msgstr "Apply"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.checking"
+msgstr "Checking…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.help"
+msgstr "A code can lower prices or show tickets that are not listed."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.invalid"
+msgstr "This code is not valid."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.label"
+msgstr "Promo or access code"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.limit"
+msgstr "{type}: your code covers no more than {available} in this order."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.line"
+msgstr "{type} can only be bought with a code."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.lost"
+msgstr "Your code no longer applies and was removed. Tickets that needed it were taken out of your choice."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.maxPerOrder"
+msgstr "Tickets per order with this code: {count}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.none"
+msgstr "Gives access to tickets reserved for code holders"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.orderRemoved"
+msgstr "The code was removed from your order."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.orderUpdated"
+msgstr "Your order was updated with code {code}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.percent"
+msgstr "{value} % off"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.rate"
+msgstr "Too many codes were tried from your network. Please try again in {minutes} minutes."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.remove"
+msgstr "Remove code"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.removed"
+msgstr "Code removed."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.set"
+msgstr "{amount} per ticket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.subtract"
+msgstr "{amount} off each ticket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.title"
+msgstr "Have a code?"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.unlocked"
+msgstr "With your code"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.updating"
+msgstr "Updating your order…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.code.validUntil"
+msgstr "Valid until {date}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.confirming"
+msgstr "Confirming your payment…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.continue"
+msgstr "Continue"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.copied"
+msgstr "Link copied."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.details.title"
+msgstr "Your details"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.discount"
+msgstr "Discount with code {code}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.editHolder"
+msgstr "Change the name"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.email"
+msgstr "Email"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.emailHelp"
+msgstr "Your tickets and receipt are sent here."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.empty"
+msgstr "Your basket is empty. Choose a quantity above, or pick a session in the programme."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.emptyBasket"
+msgstr "Empty basket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.expired"
+msgstr "Your hold has expired and its tickets went back on sale. Your choice is still here: continue to hold them again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.failed"
+msgstr "Something went wrong. Please try again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.find.intro"
+msgstr "Enter the email address you ordered with, and we will send you the links to your orders."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.find.rate"
+msgstr "Too many requests for this address. Please try again in an hour."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.find.send"
+msgstr "Send the links"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.find.sent"
+msgstr "If this address has orders for this event, an email with their links is on its way."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.find.title"
+msgstr "Find my orders"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.free"
+msgstr "Free"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.getFree"
+msgstr "Get my tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.heldAnnounce"
+msgstr "{minutes} minutes left to complete your order."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.heldBanner"
+msgstr "Tickets held for {time}: complete your order"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.heldFor"
+msgstr "Your tickets are held for you for {time}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.holdLost"
+msgstr "This order can no longer be paid: its hold has ended. Choose your tickets again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.holder"
+msgstr "Ticket {n}: holder's name"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.holderName"
+msgstr "Name of the holder"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.holders"
+msgstr "Names on the tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.holding"
+msgstr "Holding your tickets…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.invalidEmail"
+msgstr "Enter a valid email address."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.less"
+msgstr "One fewer: {type}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.line"
+msgstr "{quantity} × {type}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineCancelled"
+msgstr "{type}: this session was cancelled."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineEnded"
+msgstr "Sales of {type} have ended."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineMax"
+msgstr "{type}: at most {count} per order."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineMin"
+msgstr "{type}: at least {count} per order."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineNotOnSale"
+msgstr "{type} is not on sale yet."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.lineUnavailable"
+msgstr "{type} cannot be bought here."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.loading"
+msgstr "Loading…"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.deviceCode.ignore"
+msgstr "If you did not ask for this code, you can ignore this email. Do not share it with anyone: it opens your tickets."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.deviceCode.intro"
+msgstr "Enter this code in the {event} app to see the tickets of this address on your phone:"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.deviceCode.subject"
+msgstr "{code} is your code for {event}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.deviceCode.validity"
+msgstr "It is valid for ten minutes."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.holder"
+msgstr "Holder: {name}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.intro"
+msgstr "Thank you, {name}. Your order {code} is confirmed."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.lookup.ignore"
+msgstr "If you did not ask for this mail, you can ignore it."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.lookup.intro"
+msgstr "These are the orders of this address for {event}:"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.lookup.order"
+msgstr "Order {code}: {url}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.lookup.subject"
+msgstr "Your orders for {event}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.order"
+msgstr "Your order, its receipt and every ticket: {url}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.receipt"
+msgstr "Receipt {number}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.cancelled"
+msgstr "Your order {code} was cancelled before your payment arrived, so we refunded {amount}."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.duplicate"
+msgstr "Your order {code} was paid twice, so we refunded the second payment of {amount}."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.issued"
+msgstr "Issued {date}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.late"
+msgstr "The tickets of your order {code} were no longer available when your payment arrived, so we refunded {amount}. It can take a few days to show on your statement."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.of"
+msgstr "It refunds receipt {number}."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.receipt"
+msgstr "Refund receipt {number}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.staff"
+msgstr "We refunded {amount} of your order {code}. It can take a few days to show on your statement."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.subject"
+msgstr "Your payment for {event} is refunded"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.tax"
+msgstr "Tax refunded at {rate} %: {amount}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.refund.total"
+msgstr "Refunded: {amount}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.share"
+msgstr "Share this ticket: {url}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.subject"
+msgstr "Your tickets: {event}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.tax"
+msgstr "Including {rate} % tax: {amount}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.test"
+msgstr "Test order: these tickets admit no one."
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.ticket"
+msgstr "Ticket {n}: {name}"
+
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.total"
+msgstr "Total: {amount}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.missing"
+msgstr "Sold out, and left out of your order: {lines}. The rest is held for you."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.more"
+msgstr "One more: {type}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.name"
+msgstr "Full name"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.noWithdrawal"
+msgstr "Tickets for an event on a set date carry no 14-day right of withdrawal."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.noscript"
+msgstr "Buying tickets needs JavaScript. Turn it on in your browser, or use another browser, to choose and pay for your tickets."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.notFound"
+msgstr "We could not find this order. The link may be incomplete or no longer valid."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.offline"
+msgstr "Your device could not reach us. Check your connection and try again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.order.title"
+msgstr "Your order"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.orderCode"
+msgstr "Order {code}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.paidIntro"
+msgstr "Thank you. Your tickets are below and were sent to {email}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.book"
+msgstr "Book"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.bookSession"
+msgstr "Book {session}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.booked"
+msgstr "Booked: {session}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.bookedWith"
+msgstr "Booked with this pass"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.booking"
+msgstr "Booking…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.bookingCancelled"
+msgstr "Booking cancelled: {session}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.bookings"
+msgstr "Your bookings"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.cancelBooking"
+msgstr "Cancel this booking"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.cancelBookingOf"
+msgstr "Cancel the booking of {session}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.closesAt"
+msgstr "Booking closes {date}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.error.already"
+msgstr "You already booked this session."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.error.checkedIn"
+msgstr "This booking was used at the door and cannot be cancelled."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.error.pass"
+msgstr "This pass cannot book sessions any more. Contact the organizer about it."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.error.rate"
+msgstr "Too many bookings in a short time. Please try again in {minutes} minutes."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.error.unavailable"
+msgstr "Booking is not available right now."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.manage"
+msgstr "Book sessions with this pass"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.noBookings"
+msgstr "No session booked yet."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.noOverlap"
+msgstr "Two bookings cannot overlap."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.noSessions"
+msgstr "There are no sessions to book right now."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.sessions"
+msgstr "Sessions you can book"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.booked"
+msgstr "Booked"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.cancelled"
+msgstr "This session was cancelled."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.closed"
+msgstr "Booking has closed."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.noUses"
+msgstr "No bookings left on this pass."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.notOpen"
+msgstr "Booking opens {date}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.overlaps"
+msgstr "Overlaps {session}, which you booked."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.state.soldOut"
+msgstr "Sold out"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.unlimited"
+msgstr "Books as many sessions as you like."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pass.usesLeft"
+msgstr "Bookings left: {left} of {max}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.passes"
+msgstr "Passes and day tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pay"
+msgstr "Pay"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.paying"
+msgstr "Please wait…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.paymentRefusedTest"
+msgstr "Test mode: the payment provider would not start this payment. It said: {message}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.paymentUnavailable"
+msgstr "Payment is not available right now. Your tickets stay held: try again in a moment."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.pick.title"
+msgstr "Choose your tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.price.was"
+msgstr "Regular price:"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.price.withCode"
+msgstr "with code {code}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.print"
+msgstr "Print"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.qrLabel"
+msgstr "QR code of ticket {type}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.quantity"
+msgstr "Quantity"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.rateLimited"
+msgstr "Too many orders from your network. Please try again in {minutes} minutes."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receipt"
+msgstr "Receipt"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptDate"
+msgstr "Issued {date}"
+
+#: apps/server/src/tickets-mail.ts
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptDiscount"
+msgstr "Includes a discount of {amount} with code {code}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptNumber"
+msgstr "Receipt number {number}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptSeller"
+msgstr "Sold by"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptTax"
+msgstr "Tax at {rate} %: {tax} of {gross}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.receiptTaxId"
+msgstr "Tax number {id}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.refundOf"
+msgstr "Refunds receipt number {number}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.refundReceipt"
+msgstr "Refund receipt"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.refundTax"
+msgstr "Tax refunded at {rate} %: {tax} of {gross}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.refundTotal"
+msgstr "Refunded"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.release"
+msgstr "Cancel order"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releaseAsk"
+msgstr "Cancel this order? Its tickets go back on sale and your basket is emptied. Nothing was charged."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releaseConfirm"
+msgstr "Yes, release my tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releaseKeep"
+msgstr "Keep my tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releaseStarted"
+msgstr "A payment was started for this order, so its tickets go back on sale when that payment page expires, within 30 minutes. Nothing was charged."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.released"
+msgstr "Your order was cancelled and its tickets went back on sale. Nothing was charged."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releasedApp"
+msgstr "You can close this page to go back to the app."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.releasing"
+msgstr "Releasing…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.remove"
+msgstr "Remove"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.removeSession"
+msgstr "Remove {session}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.required"
+msgstr "This field is required."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.reserving"
+msgstr "Reserving your tickets…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.reservingNote"
+msgstr "This takes a few seconds. Your tickets are held for 10 minutes once reserved."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.returningToApp"
+msgstr "Returning to the app…"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.salesClosed"
+msgstr "Ticket sales are closed."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.save"
+msgstr "Save"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.saveToApp"
+msgstr "Save to the app"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.saveToAppNote"
+msgstr "Keeps your tickets in the event's app, where they show without a connection."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.saved"
+msgstr "Saved."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.seeOrder"
+msgstr "See your tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.sessionGone"
+msgstr "A session in your basket is no longer on sale and was taken out of it."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.sessions"
+msgstr "Sessions"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.share"
+msgstr "Share this ticket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.shareLink"
+msgstr "Link to this ticket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.shareText"
+msgstr "Your ticket: {type}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.soldOutLines"
+msgstr "Sold out: {lines}."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.cancelled"
+msgstr "This order was cancelled. Its tickets are no longer valid."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.comingSoon"
+msgstr "Not on sale yet"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.ended"
+msgstr "Sales have ended"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.expired"
+msgstr "This order expired before it was paid. Nothing was charged, and its tickets went back on sale."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.fewLeft"
+msgstr "Only a few left"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.held"
+msgstr "This order is not paid yet. Nothing was charged. You can complete it on the ticket page while it is held."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.inCheckout"
+msgstr "All remaining tickets are in checkouts, try again in a few minutes"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.pending"
+msgstr "Your payment is being confirmed by your bank. Your tickets will be sent by email once it is."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.state.soldOut"
+msgstr "Sold out"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.step.details"
+msgstr "Your details"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.step.payment"
+msgstr "Payment"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.step.tickets"
+msgstr "Tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.steps"
+msgstr "Steps of your order"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.stockShort"
+msgstr "Not as many left as you asked for:"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.stockShortConfirm"
+msgstr "Hold what is left"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.stockShortKeep"
+msgstr "Change my choice"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.stockShortLine"
+msgstr "{type}: {available} left"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.taxIncluded"
+msgstr "Including {tax} tax"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.taxNote"
+msgstr "Prices include tax."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.terms"
+msgstr "Terms of sale"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.testMode"
+msgstr "Test mode: this order is paid with test cards and its tickets do not get anyone in."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.testTicket"
+msgstr "Test ticket: not valid for entry"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.testUnavailable"
+msgstr "Test orders are not available here."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.ticket.title"
+msgstr "Your ticket"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.ticketBlocked"
+msgstr "This ticket is blocked. Contact the organizer about it."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.ticketCancelled"
+msgstr "This ticket was cancelled."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.ticketHolder"
+msgstr "Holder: {name}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.ticketOf"
+msgstr "Ticket {n} of {count}"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.tickets"
+msgstr "Tickets"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.tooManyHeld"
+msgstr "Your network already holds many unpaid tickets. Pay for them or wait for them to be released, then try again."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.total"
+msgstr "Total"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.undo"
+msgstr "Undo"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.validOn"
+msgstr "Valid on {days}"
+
+#: apps/site/src/unavailable.ts
+msgid "site.unavailable.body"
+msgstr "This website is not available at the moment. Please come back later."
+
+#: apps/site/src/unavailable.ts
+msgid "site.unavailable.title"
+msgstr "Temporarily unavailable"

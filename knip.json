@@ -1,0 +1,49 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "ignore": ["packages/i18n/test/__fixtures__/**", "crates/bindings-node/index.js"],
+  "ignoreBinaries": ["wasm-pack", "cosign"],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/ci/*.ts",
+        "scripts/release/*.ts",
+        "scripts/api/*.ts",
+        "scripts/mcp/*.ts",
+        "scripts/contract/*.ts",
+        "scripts/licenses/*.ts",
+        "scripts/license/*.ts"
+      ]
+    },
+    "apps/admin": {
+      "entry": ["e2e/dev-stack.ts", "e2e/allow-local-fetch.ts", "public/theme-init.js"]
+    },
+    "apps/server": {
+      "entry": ["src/operator-cli.ts"]
+    },
+    "apps/build-agent": {
+      "entry": ["scripts/e2e.ts"]
+    },
+    "packages/map-style": {
+      "entry": ["scripts/build-*.ts"],
+      "ignoreDependencies": ["lucide-react"]
+    },
+    "packages/renderer-web": {
+      "entry": [
+        "src/index.ts",
+        "src/app/index.ts",
+        "src/blocks/helpers.tsx",
+        "src/preview-messages.ts",
+        "src/client-assets.ts",
+        "client/index.ts",
+        "client/preview-entry.ts",
+        "client/trackers-entry.ts",
+        "client/insights-entry.ts",
+        "client/map/index.ts",
+        "client/tickets/entry.ts",
+        "client/tickets/checkout-entry.ts",
+        "scripts/*.ts"
+      ]
+    }
+  }
+}

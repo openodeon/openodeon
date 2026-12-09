@@ -1,0 +1,127 @@
+<section data-block-id="fx-lineup-filters" class="band lineup lineup-directory" data-odeon-filtered="">
+<div class="wrap">
+<h2 class="block-heading">Who plays</h2>
+<div class="filters" data-odeon-filters="">
+<div class="filter-search" role="search" data-odeon-filter-search="" hidden="">
+<label class="visually-hidden" for="lineup-search-fx-lineup-filters">Im Line-up suchen</label>
+<input type="search" id="lineup-search-fx-lineup-filters" placeholder="Im Line-up suchen" autocomplete="off" spellcheck="false"/>
+</div>
+<div class="filter-bar">
+<details class="filter" data-odeon-filter="tag" data-odeon-filter-name="Genre">
+<summary class="filter-control" aria-label="Genre" data-other="Genre, # ausgewählt" data-one="Genre, # ausgewählt">
+<span data-odeon-filter-label="">Genre</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Genre">
+<div class="filter-head">
+<p class="filter-title">Genre</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?tag=7a900000-0000-4000-8000-000000000001" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000001">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Electronic</span>
+<span class="filter-count" data-odeon-filter-count="">1</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?tag=7a900000-0000-4000-8000-000000000002" role="checkbox" aria-checked="false" data-odeon-filter-value="7a900000-0000-4000-8000-000000000002">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">French pop</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">3 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+<details class="filter" data-odeon-filter="day" data-odeon-filter-name="Tag">
+<summary class="filter-control" aria-label="Tag" data-other="Tag, # ausgewählt" data-one="Tag, # ausgewählt">
+<span data-odeon-filter-label="">Tag</span>
+<span class="filter-badge" data-odeon-filter-badge="" hidden="">0</span>
+<svg class="filter-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+<path d="M2.5 4.5 6 8l3.5-3.5">
+</path>
+</svg>
+</summary>
+<div class="filter-panel" role="group" aria-label="Tag">
+<div class="filter-head">
+<p class="filter-title">Tag</p>
+<a class="filter-clear" aria-disabled="true" data-odeon-filter-clear="">Zurücksetzen</a>
+</div>
+<ul class="filter-options">
+<li>
+<a class="filter-option" href="/de/?day=2027-07-09" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-09">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Freitag, 9. Juli</span>
+<span class="filter-count" data-odeon-filter-count="">3</span>
+</a>
+</li>
+<li>
+<a class="filter-option" href="/de/?day=2027-07-11" role="checkbox" aria-checked="false" data-odeon-filter-value="2027-07-11">
+<span class="filter-check" aria-hidden="true">
+</span>
+<span class="filter-option-label" data-odeon-filter-text="">Sonntag, 11. Juli</span>
+<span class="filter-count" data-odeon-filter-count="">2</span>
+</a>
+</li>
+</ul>
+<div class="filter-foot" data-odeon-filter-foot="" hidden="">
+<button type="button" class="cta filter-show" data-odeon-filter-show="" data-other="# Ergebnisse anzeigen" data-one="# Ergebnis anzeigen">3 Ergebnisse anzeigen</button>
+</div>
+</div>
+</details>
+</div>
+<div class="filter-status" role="status" data-odeon-filter-status="">
+<p hidden="">
+<span data-odeon-filter-results="" data-other="# Ergebnisse" data-one="# Ergebnis">3 Ergebnisse</span>
+<a href="/de/" data-odeon-filter-clear-all="">Alle zurücksetzen</a>
+</p>
+</div>
+</div>
+<div class="lineup-set" data-odeon-filter-group="">
+<div class="promo" data-odeon-promo="9b0a0000-0000-4000-8000-000000000001" data-odeon-promo-slot="lineup">
+<a href="https://brasserie.example/festival" rel="sponsored noopener" target="_blank">
+<img class="promo-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000003/sig3" width="240" height="80" alt="Brasserie du Coin logo" loading="lazy" decoding="async"/>
+</a>
+</div>
+<ul class="lineup-index">
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-tags="7a900000-0000-4000-8000-000000000001 7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-09 2027-07-11" data-odeon-name="Aurore">
+<span class="lineup-ph" aria-hidden="true">A</span>
+<span class="lineup-text">
+<span class="lineup-name">Aurore</span>
+</span>
+</li>
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-tags="7a900000-0000-4000-8000-000000000002" data-odeon-days="2027-07-09 2027-07-11" data-odeon-name="Les Étoiles">
+<picture>
+<source type="image/avif" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.avif 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.avif 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.avif 288w" sizes="3rem"/>
+<img class="lineup-image" src="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp" srcset="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w96-h96-cover.webp 96w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w192-h192-cover.webp 192w, /_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000001/sig1/w288-h288-cover.webp 288w" sizes="3rem" width="96" height="96" alt="" loading="lazy" decoding="async"/>
+</picture>
+<span class="lineup-text">
+<span class="lineup-name">Les Étoiles</span>
+</span>
+</li>
+<li class="lineup-row" data-card="" data-odeon-item="" data-odeon-days="2027-07-09" data-odeon-name="Léa Martin">
+<span class="lineup-ph" aria-hidden="true">L</span>
+<span class="lineup-text">
+<span class="lineup-name">Léa Martin</span>
+</span>
+</li>
+</ul>
+</div>
+<div class="filter-empty" role="status" data-odeon-filter-empty="" hidden="">
+<p>Nichts passt zu diesen Filtern.</p>
+<a class="cta cta-secondary" href="/de/" data-odeon-filter-clear-all="">Alle zurücksetzen</a>
+</div>
+</div>
+</section>

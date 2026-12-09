@@ -1,0 +1,31 @@
+<div data-block-id="fx-news-all" class="oa-news">
+<h2 class="oa-heading">News</h2>
+<div class="oa-news-grid">
+<div class="oa-card oa-news-card">
+<span class="oa-media oa-news-cover">
+<span class="oa-art" style="--art-x:-14px;--art-y:30px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-18cbnba" x1="0.847" y1="0" x2="0.153" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.753">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.717">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-18cbnba)">
+</rect>
+</svg>
+</span>
+</span>
+<div class="oa-news-texts oa-news-card-texts">
+<span class="oa-news-meta">
+<span class="oa-badge">Angeheftet</span>
+<time class="oa-news-date" datetime="2027-03-01T09:00:00Z">1. März 2027</time>
+</span>
+<h3 class="oa-news-card-title">The 2027 lineup is out</h3>
+<p class="oa-news-excerpt oa-news-excerpt-3">Three days, four stages.</p>
+</div>
+</div>
+</div>
+</div>

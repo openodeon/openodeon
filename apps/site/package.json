@@ -1,0 +1,34 @@
+{
+  "name": "@openodeon/site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The public website of every event of an install: finds the event from the host, renders its published site from the server's snapshots and feeds.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@openodeon/core-node": "workspace:*",
+    "@openodeon/i18n": "workspace:*",
+    "@openodeon/map-style": "workspace:*",
+    "@openodeon/renderer-web": "workspace:*",
+    "@openodeon/schema": "workspace:*",
+    "hono": "catalog:"
+  },
+  "devDependencies": {
+    "@openodeon/core": "workspace:*",
+    "@openodeon/document": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,327 @@
+/**
+ * The agent against a fake server and a fake fastlane: a dry run reaches `built` with its artifact,
+ * a real build gets credentials into 0600 files that are gone afterwards, secrets never reach the
+ * log, a bad manifest fails with its code, and a cancelled build stops its lane.
+ */
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { contentName, type BuildManifest } from "@openodeon/schema";
+import { describe, expect, it } from "vitest";
+import { runJob, type AgentOptions } from "../src/agent.ts";
+import {
+  ApiError,
+  checkServerUrl,
+  type AgentApi,
+  type Claim,
+  type Credential,
+} from "../src/api.ts";
+import type { Runner } from "../src/exec.ts";
+import { LogStream } from "../src/logs.ts";
+
+const sha = (b: string | Uint8Array) => createHash("sha256").update(b).digest("hex");
+const FILES: Record<string, string> = {
+  "manifest.json": JSON.stringify({
+    apiUrl: "https://api.test",
+    event: "22222222-2222-4222-8222-222222222222",
+    defaultLocale: "en",
+    locales: ["en"],
+    source: { release: "0.1.0", url: "https://github.com/openodeon/openodeon/tree/v0.1.0" },
+  }),
+  "en/snapshot.json": "{}",
+  "en/sessions.json": '{"upserts":[]}',
+};
+const ICON = "\x89PNG fake";
+const byHash = new Map<string, Uint8Array>([
+  ...Object.values(FILES).map((v) => [sha(v), Buffer.from(v)] as const),
+  [sha(ICON), Buffer.from(ICON)],
+]);
+const P8 =
+  "-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg\n-----END PRIVATE KEY-----";
+
+function manifest(over: Partial<BuildManifest> = {}): BuildManifest {
+  return {
+    manifestVersion: 1,
+    buildId: "11111111-1111-4111-8111-111111111111",
+    orgId: "org",
+    eventId: "22222222-2222-4222-8222-222222222222",
+    platform: "ios",
+    shellVersion: "0.1.0",
+    version: "1.2.0",
+    buildNumber: 7,
+    target: "internal",
+    dryRun: true,
+    ring: "general",
+    identity: {
+      appId: "org.example.fest",
+      displayName: { en: "Fest" },
+      defaultLocale: "en",
+      urlScheme: "fest",
+      splashColor: null,
+    },
+    api: { baseUrl: "https://api.test", event: "22222222-2222-4222-8222-222222222222" },
+    linkHosts: ["www.fest.example", "fest.sites.test"],
+    linkPath: "/app",
+    assets: [{ role: "icon", sha256: sha(ICON), size: ICON.length, contentType: "image/png" }],
+    content: {
+      defaultLocale: "en",
+      locales: ["en"],
+      appVersion: 1,
+      snapshots: { en: sha("{}") },
+      files: Object.entries(FILES).map(([path, v]) => ({
+        path,
+        sha256: sha(v),
+        size: v.length,
+        contentType: "application/json",
+      })),
+    },
+    releaseNotes: { en: "New" },
+    credentials: [],
+    store: { ios: { teamId: "ABCDE12345", ascAppId: null } },
+    source: { release: "0.1.0", url: "https://github.com/openodeon/openodeon/tree/v0.1.0" },
+    toolchain: { node: "24", xcode: "27", fastlane: "2" },
+    createdAt: "2026-11-14T10:00:00Z",
+    ...over,
+  };
+}
+
+function claim(m: BuildManifest): Claim {
+  return {
+    buildId: m.buildId,
+    platform: m.platform,
+    manifestSha256: contentName(m),
+    manifest: m,
+    jobToken: "odeon_bj_x",
+    leaseSeconds: 600,
+    attempt: 1,
+  };
+}
+
+function fakeApi(over: Partial<AgentApi> = {}) {
+  const calls: string[] = [];
+  const lines: string[] = [];
+  const api: AgentApi = {
+    claim: async () => null,
+    file: async (_j, h) => byHash.get(h)!,
+    credentials: async () => {
+      calls.push("credentials");
+      return [{ kind: "asc_api_key", values: { keyId: "KEY1234567", issuerId: "i", p8: P8 } }];
+    },
+    logs: async (_j, _from, l) => void lines.push(...l),
+    heartbeat: async () => {},
+    status: async (_j, s, e) => void calls.push(e ? `${s}:${e}` : s),
+    artifacts: async (_j, a) => void calls.push(`artifacts:${a.map((x) => x.kind).join(",")}`),
+    ...over,
+  };
+  return { api, calls, lines };
+}
+
+function options(): AgentOptions {
+  return {
+    platforms: ["ios"],
+    dryRun: false,
+    repoRoot: "/repo",
+    agentDir: "/agent",
+    workRoot: mkdtempSync(join(tmpdir(), "odeon-agent-")),
+    fastlane: "fastlane",
+    keep: false,
+    skipToolchainCheck: true,
+    logFlushMs: 0,
+  };
+}
+
+/** A fastlane that writes an artifact and records what it saw. */
+function fakeFastlane(seen: {
+  env?: Record<string, string | undefined>;
+  lanes: string[];
+  tenant?: Record<string, unknown>;
+}): Runner {
+  return async (cmd, args, opts) => {
+    if (cmd !== "fastlane") return 0;
+    seen.lanes.push(args.join(" "));
+    seen.env = opts?.env;
+    const work = opts!.env!.ODEON_WORKDIR!;
+    const tenant = JSON.parse(
+      readFileSync(join(opts!.env!.ODEON_TENANT_DIR!, "tenant.json"), "utf8"),
+    );
+    seen.tenant = tenant;
+    opts?.onLine?.(`building ${tenant.appId} with ${opts.env?.ASC_KEY_CONTENT ?? "no key"}`);
+    const ipa = join(work, "app.ipa");
+    writeFileSync(ipa, "ipa");
+    writeFileSync(opts!.env!.ODEON_RESULT_PATH!, JSON.stringify({ ipa }));
+    return 0;
+  };
+}
+
+describe("a job", () => {
+  it("as a dry run writes the tenant, runs dry_run and ends built with its artifact", async () => {
+    const { api, calls } = fakeApi();
+    const seen = { lanes: [] as string[] } as {
+      env?: Record<string, string | undefined>;
+      lanes: string[];
+      tenant?: Record<string, unknown>;
+    };
+    const opts = options();
+    expect(
+      await runJob(claim(manifest()), opts, {
+        api,
+        runner: fakeFastlane(seen),
+        echo: () => {},
+        env: {},
+      }),
+    ).toBe("built");
+    expect(seen.lanes).toEqual(["ios dry_run"]);
+    expect(seen.tenant).toEqual({
+      appId: "org.example.fest",
+      displayName: { en: "Fest" },
+      defaultLocale: "en",
+      version: "1.2.0",
+      buildNumber: 7,
+      urlScheme: "fest",
+      splashColor: null,
+      linkHosts: ["www.fest.example", "fest.sites.test"],
+      linkPath: "/app",
+      appStoreId: null,
+      shellVersion: manifest().shellVersion,
+    });
+    expect(seen.env?.ASC_KEY_CONTENT).toBeUndefined();
+    expect(calls).toEqual(["building", "artifacts:ipa", "built"]);
+    expect(existsSync(join(opts.workRoot, manifest().buildId))).toBe(false);
+  });
+
+  it("as a real build gets credentials, masks them and leaves no secret file", async () => {
+    const { api, calls, lines } = fakeApi();
+    const seen = { lanes: [] as string[] } as {
+      env?: Record<string, string | undefined>;
+      lanes: string[];
+    };
+    const m = manifest({
+      dryRun: false,
+      credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T10:00:00Z" }],
+    });
+    const opts = options();
+    expect(
+      await runJob(claim(m), opts, { api, runner: fakeFastlane(seen), echo: () => {}, env: {} }),
+    ).toBe("uploaded");
+    expect(seen.lanes).toEqual(["ios build", "ios upload"]);
+    expect(seen.env?.ASC_KEY_CONTENT).toBe(P8);
+    expect(calls).toEqual(["building", "credentials", "artifacts:ipa", "uploaded"]);
+    const log = lines.join("\n");
+    expect(log).toContain("***");
+    expect(log).not.toContain("MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg");
+    expect(log).not.toContain(seen.env!.ODEON_KEYCHAIN_PASSWORD!);
+  });
+
+  it("keeps an Android keystore in a 0600 file during the build only", async () => {
+    const keystore = Buffer.from("keystore-bytes").toString("base64");
+    let mode = 0;
+    let path = "";
+    const { api } = fakeApi({
+      credentials: async (): Promise<Credential[]> => [
+        {
+          kind: "android_upload_key",
+          values: { keystore, storePassword: "sp-123456", keyAlias: "k", keyPassword: "kp-123456" },
+        },
+        { kind: "play_service_account", values: { serviceAccount: '{"private_key":"x"}' } },
+      ],
+    });
+    let firebase: unknown;
+    const runner: Runner = async (_c, _a, opts) => {
+      path = opts!.env!.ODEON_KEYSTORE_PATH!;
+      mode = statSync(path).mode & 0o777;
+      // The app's Firebase client, as tenant.gradle reads it.
+      firebase = JSON.parse(
+        readFileSync(join(opts!.env!.ODEON_TENANT_DIR!, "google-services.json"), "utf8"),
+      );
+      writeFileSync(opts!.env!.ODEON_RESULT_PATH!, "{}");
+      return 0;
+    };
+    const m = manifest({
+      platform: "android",
+      dryRun: false,
+      identity: { ...manifest().identity, appId: "org.example.fest" },
+      store: {
+        android: {
+          packageName: "org.example.fest",
+          track: "internal",
+          firebase: {
+            appId: "1:1234567890:android:0a1b2c3d4e5f",
+            apiKey: "AIzaSyD-example_key-0123456789abcdefghi",
+            projectId: "fest-example",
+            projectNumber: "1234567890",
+          },
+        },
+      },
+    });
+    expect(await runJob(claim(m), options(), { api, runner, echo: () => {}, env: {} })).toBe(
+      "uploaded",
+    );
+    expect(mode).toBe(0o600);
+    expect(existsSync(path)).toBe(false);
+    expect(firebase).toEqual({
+      project_info: { project_number: "1234567890", project_id: "fest-example" },
+      client: [
+        {
+          client_info: {
+            mobilesdk_app_id: "1:1234567890:android:0a1b2c3d4e5f",
+            android_client_info: { package_name: "org.example.fest" },
+          },
+          api_key: [{ current_key: "AIzaSyD-example_key-0123456789abcdefghi" }],
+        },
+      ],
+    });
+  });
+
+  it("fails with a code on a manifest that does not match its name", async () => {
+    const { api, calls } = fakeApi();
+    const c = { ...claim(manifest()), manifestSha256: "0".repeat(64) };
+    expect(
+      await runJob(c, options(), { api, runner: async () => 0, echo: () => {}, env: {} }),
+    ).toBe("failed");
+    expect(calls).toEqual(["failed:manifest_mismatch"]);
+  });
+
+  it("fails on a file whose bytes are not the manifest's", async () => {
+    const { api, calls } = fakeApi({ file: async () => Buffer.from("tampered") });
+    expect(
+      await runJob(claim(manifest()), options(), {
+        api,
+        runner: async () => 0,
+        echo: () => {},
+        env: {},
+      }),
+    ).toBe("failed");
+    expect(calls.at(-1)).toBe("failed:agent_error");
+  });
+
+  it("stops its lane when the build is cancelled", async () => {
+    const { api, calls } = fakeApi({
+      heartbeat: async () => {
+        throw new ApiError(409, "build_cancelled");
+      },
+    });
+    const c = { ...claim(manifest()), leaseSeconds: 0 };
+    const runner: Runner = (_c, _a, opts) =>
+      new Promise((resolve) => opts?.signal?.addEventListener("abort", () => resolve(143)));
+    expect(await runJob(c, options(), { api, runner, echo: () => {}, env: {} })).toBe("cancelled");
+    expect(calls).toEqual(["building"]);
+  }, 15_000);
+});
+
+describe("logs and the server address", () => {
+  it("masks secrets and each long line of a PEM key", async () => {
+    const sent: string[] = [];
+    const s = new LogStream(async (_f, l) => void sent.push(...l), { flushMs: 0 });
+    s.addSecret(P8);
+    s.log("key MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg end");
+    await s.close();
+    expect(sent).toEqual(["key *** end"]);
+  });
+
+  it("refuses plain http to another machine", () => {
+    expect(() => checkServerUrl("http://builds.example", false)).toThrow();
+    expect(checkServerUrl("http://localhost:3000", false).port).toBe("3000");
+    expect(checkServerUrl("https://builds.example", false).protocol).toBe("https:");
+  });
+});

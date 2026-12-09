@@ -1,0 +1,4565 @@
+{
+  "description": "DataQuery vectors. Each group resolves its cases against its items with context { now: case.now, timeZone: group.timeZone, dayStartsAt: case.dayStartsAt ?? group.dayStartsAt, seasons: group.seasons } (dayStartsAt left out when neither sets it, seasons when the group does not). A case with expectedError instead of expectedIds must fail with an invalid-context error. `collection` is the feed that serves the group's items (default `sessions`): a Collection handle holding them gives, for every case, what the stateless resolver gives over the same items in ascending id order. Every case's source is that feed's, or none at all. Cases that name a source, filter or sort openodeon does not have check that it is unknown or ignored.",
+  "groups": [
+    {
+      "name": "festival",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "s_fri_1",
+          "title": "Juno & The Tides",
+          "startsAt": "2027-07-09T14:00:00Z",
+          "endsAt": "2027-07-09T15:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_2",
+          "title": "The Marlow Brothers",
+          "startsAt": "2027-07-09T16:30:00Z",
+          "endsAt": "2027-07-09T17:45:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "participants": [
+            {
+              "participantId": "pa_1",
+              "billing": "headliner"
+            }
+          ]
+        },
+        {
+          "id": "s_fri_3",
+          "title": "Saffron",
+          "startsAt": "2027-07-09T20:00:00Z",
+          "endsAt": "2027-07-09T22:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "participants": [
+            {
+              "participantId": "pa_2",
+              "billing": "headliner"
+            }
+          ]
+        },
+        {
+          "id": "s_fri_4",
+          "title": "Aurora Vale",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "activityIds": ["ac_choir", "ac_short"]
+        },
+        {
+          "id": "s_sat_1",
+          "title": "Lumen Choir",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "endsAt": "2027-07-10T13:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "activityIds": ["ac_choir"]
+        },
+        {
+          "id": "s_sat_2",
+          "title": "Ironbark",
+          "startsAt": "2027-07-10T17:00:00Z",
+          "endsAt": "2027-07-10T18:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "participants": [
+            {
+              "participantId": "pa_1",
+              "billing": "headliner"
+            },
+            {
+              "participantId": "pa_2",
+              "billing": "support"
+            }
+          ]
+        },
+        {
+          "id": "s_sat_3",
+          "title": "Nightcall",
+          "startsAt": "2027-07-10T19:00:00Z",
+          "endsAt": "2027-07-10T20:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1,
+          "participants": [
+            {
+              "participantId": "pa_2",
+              "billing": "headliner"
+            },
+            {
+              "participantId": "pa_1",
+              "billing": "headliner"
+            }
+          ]
+        },
+        {
+          "id": "s_sat_4",
+          "title": "Kinetic Bloom",
+          "startsAt": "2027-07-10T21:00:00Z",
+          "endsAt": "2027-07-10T23:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_5",
+          "title": "after hours",
+          "startsAt": "2027-07-10T22:30:00Z",
+          "endsAt": "2027-07-11T00:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_1",
+          "title": "Morning yoga",
+          "startsAt": "2027-07-11T08:00:00Z",
+          "endsAt": "2027-07-11T09:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_wellness",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_2",
+          "title": "Closing show",
+          "startsAt": "2027-07-11T20:00:00Z",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_bad",
+          "title": "Broken times",
+          "startsAt": "not a time",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_none",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "now during first act",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["s_fri_1"]
+        },
+        {
+          "name": "now as epoch milliseconds",
+          "now": 1815143400000,
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["s_fri_1"]
+        },
+        {
+          "name": "next 2 sorted by start",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "next"
+            },
+            "sort": "start",
+            "limit": 2
+          },
+          "expectedIds": ["s_fri_2", "s_fri_4"]
+        },
+        {
+          "name": "upcoming includes in progress, bad times dropped",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "s_fri_1",
+            "s_fri_2",
+            "s_fri_4",
+            "s_fri_3",
+            "s_sat_1",
+            "s_sat_2",
+            "s_sat_3",
+            "s_sat_4",
+            "s_sat_5",
+            "s_sun_1",
+            "s_sun_2"
+          ]
+        },
+        {
+          "name": "today at 01:30 Saturday in Paris (23:30 Friday UTC)",
+          "now": "2027-07-09T23:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            }
+          },
+          "expectedIds": ["s_sat_1", "s_sat_2", "s_sat_3", "s_sat_4"]
+        },
+        {
+          "name": "today at 00:45 Sunday in Paris includes the 00:30 set",
+          "now": "2027-07-10T22:45:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_5", "s_sun_1", "s_sun_2"]
+        },
+        {
+          "name": "now across midnight",
+          "now": "2027-07-10T21:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_4"]
+        },
+        {
+          "name": "now across midnight after the UTC date changes",
+          "now": "2027-07-11T00:15:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["s_sat_5"]
+        },
+        {
+          "name": "end is exclusive",
+          "now": "2027-07-09T15:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "start is inclusive",
+          "now": "2027-07-09T16:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["s_fri_2"]
+        },
+        {
+          "name": "after the event",
+          "now": "2027-08-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "place filter",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "placeId": "pl_main"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_fri_2", "s_fri_4", "s_sat_2", "s_sun_2"]
+        },
+        {
+          "name": "participant filter",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "participantId": "pa_1"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_fri_2", "s_sat_2", "s_sat_3"]
+        },
+        {
+          "name": "participant + place",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "participantId": "pa_1",
+              "placeId": "pl_main"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_fri_2", "s_sat_2"]
+        },
+        {
+          "name": "participant nobody plays",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "participantId": "pa_9"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "activity filter",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "activityId": "ac_choir"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_fri_4", "s_sat_1"]
+        },
+        {
+          "name": "activity filter, a later activity of the session",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "activityId": "ac_short"
+            }
+          },
+          "expectedIds": ["s_fri_4"]
+        },
+        {
+          "name": "activity nobody presents",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "activityId": "ac_none"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "a support act is a participant of the session",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "participantId": "pa_2",
+              "placeId": "pl_main"
+            }
+          },
+          "expectedIds": ["s_sat_2"]
+        },
+        {
+          "name": "activityTypeId is not a session filter",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "activityTypeId": "at_film",
+              "activityId": "ac_short"
+            }
+          },
+          "expectedIds": ["s_fri_4"]
+        },
+        {
+          "name": "place + day + next",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "placeId": "pl_tent",
+              "day": "2027-07-10",
+              "when": "next"
+            }
+          },
+          "expectedIds": ["s_sat_3", "s_sat_4"]
+        },
+        {
+          "name": "day is the Paris date: 00:30 Sunday set is not on Saturday",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_1", "s_sat_2", "s_sat_3", "s_sat_4"]
+        },
+        {
+          "name": "day is the Paris date: 00:30 Sunday set is on Sunday",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-11"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_5", "s_sun_1", "s_sun_2"]
+        },
+        {
+          "name": "category filter",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "categoryId": "tr_wellness"
+            }
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "sort by title ignores case",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-11"
+            },
+            "sort": "title"
+          },
+          "expectedIds": ["s_sat_5", "s_sun_2", "s_sun_1"]
+        },
+        {
+          "name": "unparseable start sorts last",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "placeId": "pl_none"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_bad"]
+        },
+        {
+          "name": "no filter keeps stored order",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedIds": [
+            "s_fri_1",
+            "s_fri_2",
+            "s_fri_3",
+            "s_fri_4",
+            "s_sat_1",
+            "s_sat_2",
+            "s_sat_3",
+            "s_sat_4",
+            "s_sat_5",
+            "s_sun_1",
+            "s_sun_2",
+            "s_bad"
+          ]
+        },
+        {
+          "name": "limit 0",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "limit": 0
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "limit above 500 is ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "categoryId": "tr_wellness"
+            },
+            "limit": 501
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "unknown source is empty",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "people",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "missing source is empty",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "unknown filter key ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "role": "artist",
+              "categoryId": "tr_wellness"
+            }
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "unknown when value ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "tomorrow",
+              "categoryId": "tr_wellness"
+            }
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "invalid day ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-02-30",
+              "categoryId": "tr_wellness"
+            }
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "wrong-type filter values ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "placeId": 7,
+              "categoryId": "tr_wellness"
+            }
+          },
+          "expectedIds": ["s_sun_1"]
+        },
+        {
+          "name": "unknown sort ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "placeId": "pl_main"
+            },
+            "sort": "name"
+          },
+          "expectedIds": ["s_fri_2", "s_fri_4", "s_sat_2", "s_sun_2"]
+        },
+        {
+          "name": "sort by start, untimed and unparseable last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "start"
+          },
+          "expectedIds": [
+            "s_fri_1",
+            "s_fri_2",
+            "s_fri_4",
+            "s_fri_3",
+            "s_sat_1",
+            "s_sat_2",
+            "s_sat_3",
+            "s_sat_4",
+            "s_sat_5",
+            "s_sun_1",
+            "s_sun_2",
+            "s_bad"
+          ]
+        },
+        {
+          "name": "sort by start, limit 2",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "start",
+            "limit": 2
+          },
+          "expectedIds": ["s_fri_1", "s_fri_2"]
+        },
+        {
+          "name": "sort by title, every session",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "title"
+          },
+          "expectedIds": [
+            "s_sat_5",
+            "s_fri_4",
+            "s_bad",
+            "s_sun_2",
+            "s_sat_2",
+            "s_fri_1",
+            "s_sat_4",
+            "s_sat_1",
+            "s_sun_1",
+            "s_sat_3",
+            "s_fri_3",
+            "s_fri_2"
+          ]
+        },
+        {
+          "name": "sort name is not a sort here",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "name",
+            "limit": 3
+          },
+          "expectedIds": ["s_fri_1", "s_fri_2", "s_fri_3"]
+        },
+        {
+          "name": "day with nothing on it",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-01-01"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "day without sort keeps stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            }
+          },
+          "expectedIds": ["s_sat_1", "s_sat_2", "s_sat_3", "s_sat_4"]
+        },
+        {
+          "name": "day 2027-07-09 sorted by start",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-09"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_fri_1", "s_fri_2", "s_fri_4", "s_fri_3"]
+        },
+        {
+          "name": "day then limit 1: the 00:30 set is Sunday's first",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-11"
+            },
+            "limit": 1
+          },
+          "expectedIds": ["s_sat_5"]
+        },
+        {
+          "name": "role is not a session filter",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "role": "artist"
+            }
+          },
+          "expectedIds": [
+            "s_fri_1",
+            "s_fri_2",
+            "s_fri_3",
+            "s_fri_4",
+            "s_sat_1",
+            "s_sat_2",
+            "s_sat_3",
+            "s_sat_4",
+            "s_sat_5",
+            "s_sun_1",
+            "s_sun_2",
+            "s_bad"
+          ]
+        },
+        {
+          "name": "unknown category id matches nothing",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "categoryId": "t_none"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "tagId: sessions without tagIds never match",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "tagId": "tg_rock"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "participant filters and sorts mean nothing for sessions",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "rank": 1,
+              "kind": "workshop",
+              "data": {
+                "x": 1
+              }
+            },
+            "sort": "rank",
+            "limit": 2
+          },
+          "expectedIds": ["s_fri_1", "s_fri_2"]
+        },
+        {
+          "name": "start sort with dayStartsAt 06:00: the 00:30 set closes Saturday",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_1", "s_sat_2", "s_sat_3", "s_sat_4", "s_sat_5"],
+          "dayStartsAt": "06:00"
+        }
+      ]
+    },
+    {
+      "name": "cancelled sessions",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "c_now",
+          "title": "c_now",
+          "startsAt": "2027-07-09T14:00:00Z",
+          "endsAt": "2027-07-09T15:00:00Z",
+          "schemaVersion": 1,
+          "cancelledAt": "2027-07-09T10:00:00Z"
+        },
+        {
+          "id": "c_now_ok",
+          "title": "c_now_ok",
+          "startsAt": "2027-07-09T14:15:00Z",
+          "endsAt": "2027-07-09T15:15:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "c_next",
+          "title": "c_next",
+          "startsAt": "2027-07-09T16:00:00Z",
+          "endsAt": "2027-07-09T17:00:00Z",
+          "schemaVersion": 1,
+          "cancelledAt": "2027-07-09T10:00:00Z"
+        },
+        {
+          "id": "c_next_ok",
+          "title": "c_next_ok",
+          "startsAt": "2027-07-09T18:00:00Z",
+          "endsAt": "2027-07-09T19:00:00Z",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "now skips a cancelled session",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["c_now_ok"]
+        },
+        {
+          "name": "next skips a cancelled session",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "next"
+            },
+            "sort": "start",
+            "limit": 1
+          },
+          "expectedIds": ["c_next_ok"]
+        },
+        {
+          "name": "upcoming keeps cancelled sessions",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["c_now", "c_now_ok", "c_next", "c_next_ok"]
+        },
+        {
+          "name": "today keeps cancelled sessions",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["c_now", "c_now_ok", "c_next", "c_next_ok"]
+        }
+      ]
+    },
+    {
+      "name": "festival in New York time",
+      "timeZone": "America/New_York",
+      "items": [
+        {
+          "id": "s_fri_1",
+          "title": "Juno & The Tides",
+          "startsAt": "2027-07-09T14:00:00Z",
+          "endsAt": "2027-07-09T15:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_2",
+          "title": "The Marlow Brothers",
+          "startsAt": "2027-07-09T16:30:00Z",
+          "endsAt": "2027-07-09T17:45:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_3",
+          "title": "Saffron",
+          "startsAt": "2027-07-09T20:00:00Z",
+          "endsAt": "2027-07-09T22:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_4",
+          "title": "Aurora Vale",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_1",
+          "title": "Lumen Choir",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "endsAt": "2027-07-10T13:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_2",
+          "title": "Ironbark",
+          "startsAt": "2027-07-10T17:00:00Z",
+          "endsAt": "2027-07-10T18:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_3",
+          "title": "Nightcall",
+          "startsAt": "2027-07-10T19:00:00Z",
+          "endsAt": "2027-07-10T20:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_4",
+          "title": "Kinetic Bloom",
+          "startsAt": "2027-07-10T21:00:00Z",
+          "endsAt": "2027-07-10T23:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_5",
+          "title": "after hours",
+          "startsAt": "2027-07-10T22:30:00Z",
+          "endsAt": "2027-07-11T00:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_1",
+          "title": "Morning yoga",
+          "startsAt": "2027-07-11T08:00:00Z",
+          "endsAt": "2027-07-11T09:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_wellness",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_2",
+          "title": "Closing show",
+          "startsAt": "2027-07-11T20:00:00Z",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_bad",
+          "title": "Broken times",
+          "startsAt": "not a time",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_none",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "today in New York at 20:30 Saturday local (00:30 Sunday UTC)",
+          "now": "2027-07-11T00:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["s_sat_1", "s_sat_2", "s_sat_3", "s_sat_4", "s_sat_5"]
+        }
+      ]
+    },
+    {
+      "name": "DST transitions",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "d_1",
+          "title": "Late set",
+          "startsAt": "2027-10-30T22:30:00Z",
+          "endsAt": "2027-10-31T00:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "d_2",
+          "title": "First 02:30",
+          "startsAt": "2027-10-31T00:30:00Z",
+          "endsAt": "2027-10-31T01:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "d_3",
+          "title": "Second 02:30",
+          "startsAt": "2027-10-31T01:30:00Z",
+          "endsAt": "2027-10-31T02:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "d_4",
+          "title": "Sunday close",
+          "startsAt": "2027-10-31T22:30:00Z",
+          "endsAt": "2027-10-31T23:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "d_5",
+          "title": "Monday early",
+          "startsAt": "2027-10-31T23:30:00Z",
+          "endsAt": "2027-11-01T00:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_1",
+          "title": "Before spring forward",
+          "startsAt": "2027-03-27T23:30:00Z",
+          "endsAt": "2027-03-28T00:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_2",
+          "title": "Monday early in summer time",
+          "startsAt": "2027-03-28T22:30:00Z",
+          "endsAt": "2027-03-28T23:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_3",
+          "title": "Sunday late in summer time",
+          "startsAt": "2027-03-28T21:30:00Z",
+          "endsAt": "2027-03-28T22:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "autumn: day 2027-10-31 includes 00:30 CEST and both 02:30s",
+          "now": "2027-10-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-10-31"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["d_1", "d_2", "d_3", "d_4"]
+        },
+        {
+          "name": "autumn: day 2027-10-30 has nothing local",
+          "now": "2027-10-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-10-30"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "autumn: 23:30 CET Sunday is not Monday",
+          "now": "2027-10-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-11-01"
+            }
+          },
+          "expectedIds": ["d_5"]
+        },
+        {
+          "name": "autumn: today at 23:45 CET Sunday",
+          "now": "2027-10-31T22:45:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["d_1", "d_2", "d_3", "d_4"]
+        },
+        {
+          "name": "autumn: today at 00:05 CET Monday",
+          "now": "2027-10-31T23:05:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            }
+          },
+          "expectedIds": ["d_5"]
+        },
+        {
+          "name": "autumn: now during the second 02:30",
+          "now": "2027-10-31T01:45:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": ["d_3"]
+        },
+        {
+          "name": "spring: day 2027-03-28",
+          "now": "2027-03-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-03-28"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["p_1", "p_3"]
+        },
+        {
+          "name": "spring: 00:30 CEST is Monday",
+          "now": "2027-03-01T00:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-03-29"
+            }
+          },
+          "expectedIds": ["p_2"]
+        },
+        {
+          "name": "spring: today at 23:00 CEST Sunday",
+          "now": "2027-03-28T21:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["p_1", "p_3"]
+        }
+      ]
+    },
+    {
+      "name": "day boundary and untimed sessions",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "items": [
+        {
+          "id": "db_fri_eve",
+          "title": "Evening",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_late",
+          "title": "Late set",
+          "startsAt": "2027-07-10T00:00:00Z",
+          "endsAt": "2027-07-10T02:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_559",
+          "title": "Last call",
+          "startsAt": "2027-07-10T03:59:00Z",
+          "endsAt": "2027-07-10T04:30:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_tba",
+          "title": "sunrise",
+          "day": "2027-07-10",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_noon",
+          "title": "Sunrise",
+          "startsAt": "2027-07-10T10:00:00Z",
+          "endsAt": "2027-07-10T11:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_600",
+          "title": "Sunrise",
+          "startsAt": "2027-07-10T04:00:00Z",
+          "endsAt": "2027-07-10T05:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_b",
+          "title": "TBA two",
+          "day": "2027-07-09",
+          "position": 2,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_a",
+          "title": "TBA one",
+          "day": "2027-07-09",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_c",
+          "title": "TBA three",
+          "day": "2027-07-09",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_open_end",
+          "title": "Open end",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_nowhere_b",
+          "title": "Someday",
+          "position": 3,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_nowhere_a",
+          "title": "Maybe",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_bad_day",
+          "title": "Bad day",
+          "day": "2027-02-30",
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "day: Friday runs until 05:59 Saturday, untimed after timed by position then id",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-09"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_eve",
+            "db_fri_late",
+            "db_fri_559",
+            "db_fri_tba_a",
+            "db_fri_tba_c",
+            "db_fri_tba_b"
+          ]
+        },
+        {
+          "name": "day: Saturday starts at 06:00 sharp",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["db_sat_600", "db_sat_noon", "db_open_end", "db_sat_tba"]
+        },
+        {
+          "name": "day without sort keeps stored order, untimed included",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-09"
+            }
+          },
+          "expectedIds": [
+            "db_fri_eve",
+            "db_fri_late",
+            "db_fri_559",
+            "db_fri_tba_b",
+            "db_fri_tba_a",
+            "db_fri_tba_c"
+          ]
+        },
+        {
+          "name": "today at 05:30 Saturday is still Friday",
+          "now": "2027-07-10T03:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_eve",
+            "db_fri_late",
+            "db_fri_559",
+            "db_fri_tba_a",
+            "db_fri_tba_c",
+            "db_fri_tba_b"
+          ]
+        },
+        {
+          "name": "today at 06:00 Saturday is Saturday",
+          "now": "2027-07-10T04:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["db_sat_600", "db_sat_noon", "db_open_end", "db_sat_tba"]
+        },
+        {
+          "name": "start sort: days in order, untimed at the end of their day, no-day last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_eve",
+            "db_fri_late",
+            "db_fri_559",
+            "db_fri_tba_a",
+            "db_fri_tba_c",
+            "db_fri_tba_b",
+            "db_sat_600",
+            "db_sat_noon",
+            "db_open_end",
+            "db_sat_tba",
+            "db_bad_day",
+            "db_nowhere_b",
+            "db_nowhere_a"
+          ]
+        },
+        {
+          "name": "start sort with the boundary at midnight",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_eve",
+            "db_fri_tba_a",
+            "db_fri_tba_c",
+            "db_fri_tba_b",
+            "db_fri_late",
+            "db_fri_559",
+            "db_sat_600",
+            "db_sat_noon",
+            "db_open_end",
+            "db_sat_tba",
+            "db_bad_day",
+            "db_nowhere_b",
+            "db_nowhere_a"
+          ],
+          "dayStartsAt": "00:00"
+        },
+        {
+          "name": "dayStartsAt 00:00 is a midnight boundary",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_late",
+            "db_fri_559",
+            "db_sat_600",
+            "db_sat_noon",
+            "db_open_end",
+            "db_sat_tba"
+          ],
+          "dayStartsAt": "00:00"
+        },
+        {
+          "name": "upcoming: untimed never, open end by its start",
+          "now": "2027-07-10T03:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["db_fri_559", "db_sat_600", "db_sat_noon", "db_open_end"]
+        },
+        {
+          "name": "upcoming: an open end that has started is not upcoming",
+          "now": "2027-07-10T12:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "now needs both times",
+          "now": "2027-07-10T04:15:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["db_fri_559", "db_sat_600"]
+        },
+        {
+          "name": "next needs a start",
+          "now": "2027-07-10T04:15:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "next"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["db_sat_noon", "db_open_end"]
+        },
+        {
+          "name": "title sort: ties by start, untimed last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "title"
+          },
+          "expectedIds": ["db_open_end", "db_sat_600", "db_sat_noon", "db_sat_tba"]
+        },
+        {
+          "name": "position sort applies to sessions",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "position",
+            "limit": 5
+          },
+          "expectedIds": [
+            "db_bad_day",
+            "db_sat_tba",
+            "db_fri_tba_a",
+            "db_fri_tba_c",
+            "db_fri_tba_b"
+          ]
+        },
+        {
+          "name": "dayStartsAt must be HH:MM",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true,
+          "dayStartsAt": "6:00"
+        },
+        {
+          "name": "dayStartsAt 24:00 is not a time",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true,
+          "dayStartsAt": "24:00"
+        },
+        {
+          "name": "dayStartsAt as minutes is not a time",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true,
+          "dayStartsAt": 360
+        }
+      ]
+    },
+    {
+      "name": "day boundary absent",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "db_fri_eve",
+          "title": "Evening",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_late",
+          "title": "Late set",
+          "startsAt": "2027-07-10T00:00:00Z",
+          "endsAt": "2027-07-10T02:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_559",
+          "title": "Last call",
+          "startsAt": "2027-07-10T03:59:00Z",
+          "endsAt": "2027-07-10T04:30:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_tba",
+          "title": "sunrise",
+          "day": "2027-07-10",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_noon",
+          "title": "Sunrise",
+          "startsAt": "2027-07-10T10:00:00Z",
+          "endsAt": "2027-07-10T11:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_sat_600",
+          "title": "Sunrise",
+          "startsAt": "2027-07-10T04:00:00Z",
+          "endsAt": "2027-07-10T05:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_b",
+          "title": "TBA two",
+          "day": "2027-07-09",
+          "position": 2,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_a",
+          "title": "TBA one",
+          "day": "2027-07-09",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_fri_tba_c",
+          "title": "TBA three",
+          "day": "2027-07-09",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_open_end",
+          "title": "Open end",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_nowhere_b",
+          "title": "Someday",
+          "position": 3,
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_nowhere_a",
+          "title": "Maybe",
+          "schemaVersion": 1
+        },
+        {
+          "id": "db_bad_day",
+          "title": "Bad day",
+          "day": "2027-02-30",
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "without dayStartsAt the day starts at midnight",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-07-10"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_late",
+            "db_fri_559",
+            "db_sat_600",
+            "db_sat_noon",
+            "db_open_end",
+            "db_sat_tba"
+          ]
+        },
+        {
+          "name": "without dayStartsAt, today at 05:30 Saturday is Saturday",
+          "now": "2027-07-10T03:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "db_fri_late",
+            "db_fri_559",
+            "db_sat_600",
+            "db_sat_noon",
+            "db_open_end",
+            "db_sat_tba"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "day boundary across DST",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "sp_0130",
+          "title": "01:30 winter time",
+          "startsAt": "2027-03-28T00:30:00Z",
+          "endsAt": "2027-03-28T00:45:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "sp_0159",
+          "title": "01:59 winter time",
+          "startsAt": "2027-03-28T00:59:00Z",
+          "endsAt": "2027-03-28T01:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "sp_0300",
+          "title": "03:00 summer time",
+          "startsAt": "2027-03-28T01:00:00Z",
+          "endsAt": "2027-03-28T01:15:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "sp_0330",
+          "title": "03:30 summer time",
+          "startsAt": "2027-03-28T01:30:00Z",
+          "endsAt": "2027-03-28T01:45:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "au_0215a",
+          "title": "First 02:15",
+          "startsAt": "2027-10-31T00:15:00Z",
+          "endsAt": "2027-10-31T00:20:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "au_0245a",
+          "title": "First 02:45",
+          "startsAt": "2027-10-31T00:45:00Z",
+          "endsAt": "2027-10-31T00:50:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "au_0215b",
+          "title": "Second 02:15",
+          "startsAt": "2027-10-31T01:15:00Z",
+          "endsAt": "2027-10-31T01:20:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "au_0245b",
+          "title": "Second 02:45",
+          "startsAt": "2027-10-31T01:45:00Z",
+          "endsAt": "2027-10-31T01:50:00Z",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "spring, boundary 03:00: compared on the wall clock, 03:30 summer time is the new day",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-03-28"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["sp_0300", "sp_0330"],
+          "dayStartsAt": "03:00"
+        },
+        {
+          "name": "spring, boundary 03:00: 01:59 winter time is the day before",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-03-27"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["sp_0130", "sp_0159"],
+          "dayStartsAt": "03:00"
+        },
+        {
+          "name": "spring, boundary 02:30 inside the skipped hour: the day starts when the clocks jump",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-03-28"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["sp_0300", "sp_0330"],
+          "dayStartsAt": "02:30"
+        },
+        {
+          "name": "spring, today at 01:59 winter time with boundary 03:00",
+          "now": "2027-03-28T00:59:30Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["sp_0130", "sp_0159"],
+          "dayStartsAt": "03:00"
+        },
+        {
+          "name": "autumn, boundary 02:30 inside the repeated hour: the day starts at the first 02:30 and does not go back",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-10-31"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["au_0245a", "au_0215b", "au_0245b"],
+          "dayStartsAt": "02:30"
+        },
+        {
+          "name": "autumn, boundary 02:30: only the first 02:15 is the day before",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "day": "2027-10-30"
+            }
+          },
+          "expectedIds": ["au_0215a"],
+          "dayStartsAt": "02:30"
+        },
+        {
+          "name": "autumn, today during the second 02:20",
+          "now": "2027-10-31T01:20:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "today"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["au_0245a", "au_0215b", "au_0245b"],
+          "dayStartsAt": "02:30"
+        }
+      ]
+    },
+    {
+      "name": "venue season",
+      "timeZone": "Europe/Paris",
+      "dayStartsAt": "06:00",
+      "seasons": {
+        "se_2025": {
+          "startsOn": "2025-09-01",
+          "endsOn": "2026-06-30"
+        },
+        "se_2026": {
+          "startsOn": "2026-09-01",
+          "endsOn": "2027-06-30"
+        }
+      },
+      "items": [
+        {
+          "id": "v_may",
+          "title": "Gamma",
+          "startsAt": "2026-05-20T18:00:00Z",
+          "endsAt": "2026-05-20T20:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_may_twin",
+          "title": "Alpha",
+          "startsAt": "2026-05-20T18:00:00Z",
+          "endsAt": "2026-05-20T20:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_aug_night",
+          "title": "Night owls",
+          "startsAt": "2026-09-01T02:00:00Z",
+          "endsAt": "2026-09-01T03:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_sep_first",
+          "title": "Season opener",
+          "startsAt": "2026-09-01T04:30:00Z",
+          "endsAt": "2026-09-01T06:30:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_dst_night",
+          "title": "Clocks back",
+          "startsAt": "2026-10-25T04:30:00Z",
+          "endsAt": "2026-10-25T05:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_dst_morning",
+          "title": "Sunday brunch",
+          "startsAt": "2026-10-25T05:30:00Z",
+          "endsAt": "2026-10-25T07:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_mon",
+          "title": "Monday jazz",
+          "startsAt": "2026-10-26T19:00:00Z",
+          "endsAt": "2026-10-26T21:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_tue",
+          "title": "Tuesday quartet",
+          "startsAt": "2026-10-27T19:00:00Z",
+          "endsAt": "2026-10-27T21:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_day_only",
+          "title": "Open rehearsal",
+          "day": "2026-10-27",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_now",
+          "title": "Lunch concert",
+          "startsAt": "2026-10-29T10:00:00Z",
+          "endsAt": "2026-10-29T12:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_postponed",
+          "title": "Postponed recital",
+          "startsAt": "2026-10-29T19:00:00Z",
+          "endsAt": "2026-10-29T21:00:00Z",
+          "postponedAt": "2026-10-01T09:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_cancelled",
+          "title": "Cancelled duo",
+          "startsAt": "2026-10-30T19:00:00Z",
+          "endsAt": "2026-10-30T21:00:00Z",
+          "cancelledAt": "2026-10-02T09:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_open_end",
+          "title": "Late show",
+          "startsAt": "2026-10-31T17:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_sun_late",
+          "title": "Halloween party",
+          "startsAt": "2026-11-01T00:00:00Z",
+          "endsAt": "2026-11-01T04:30:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_sun_evening",
+          "title": "Sunday organ",
+          "startsAt": "2026-11-01T19:00:00Z",
+          "endsAt": "2026-11-01T21:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_sun_after_midnight",
+          "title": "After hours",
+          "startsAt": "2026-11-02T01:00:00Z",
+          "endsAt": "2026-11-02T02:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_next_mon",
+          "title": "Next Monday",
+          "startsAt": "2026-11-02T19:00:00Z",
+          "endsAt": "2026-11-02T21:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_jan",
+          "title": "New year gala",
+          "startsAt": "2027-01-15T19:00:00Z",
+          "endsAt": "2027-01-15T22:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_unscheduled",
+          "title": "To be announced",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "this week (Thursday): upcoming sessions from Monday to Sunday, cancelled and postponed kept, a day only left out",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisWeek"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "v_now",
+            "v_postponed",
+            "v_cancelled",
+            "v_open_end",
+            "v_sun_late",
+            "v_sun_evening",
+            "v_sun_after_midnight"
+          ]
+        },
+        {
+          "name": "this week at midnight into Monday is still Sunday's week",
+          "now": "2026-11-01T23:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisWeek"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_sun_after_midnight"]
+        },
+        {
+          "name": "this week from Monday's day start is the next week",
+          "now": "2026-11-02T05:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisWeek"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_next_mon"]
+        },
+        {
+          "name": "this month: October, the set at 01:00 on 1 November included",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisMonth"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_now", "v_postponed", "v_cancelled", "v_open_end", "v_sun_late"]
+        },
+        {
+          "name": "this month before the day starts on 1 November is still October",
+          "now": "2026-11-01T04:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisMonth"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_sun_late"]
+        },
+        {
+          "name": "this month from the day start on 1 November is November",
+          "now": "2026-11-01T05:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "thisMonth"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_sun_evening", "v_sun_after_midnight", "v_next_mon"]
+        },
+        {
+          "name": "past, newest first: equal starts by title, untimed and in-progress sessions left out",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "past"
+            },
+            "sort": "startDesc"
+          },
+          "expectedIds": [
+            "v_tue",
+            "v_mon",
+            "v_dst_morning",
+            "v_dst_night",
+            "v_sep_first",
+            "v_aug_night",
+            "v_may_twin",
+            "v_may"
+          ]
+        },
+        {
+          "name": "past keeps cancelled and postponed sessions and one without an end once started",
+          "now": "2026-11-01T12:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "past",
+              "from": "2026-10-29"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_now", "v_postponed", "v_cancelled", "v_open_end", "v_sun_late"]
+        },
+        {
+          "name": "next skips postponed and cancelled sessions",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "next"
+            },
+            "sort": "start",
+            "limit": 3
+          },
+          "expectedIds": ["v_open_end", "v_sun_late", "v_sun_evening"]
+        },
+        {
+          "name": "now skips a postponed session",
+          "now": "2026-10-29T19:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "now"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "upcoming keeps a postponed session",
+          "now": "2026-10-29T19:30:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "when": "upcoming",
+              "to": "2026-10-30"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_postponed", "v_cancelled"]
+        },
+        {
+          "name": "from alone",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "from": "2026-10-31"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "v_open_end",
+            "v_sun_late",
+            "v_sun_evening",
+            "v_sun_after_midnight",
+            "v_next_mon",
+            "v_jan"
+          ]
+        },
+        {
+          "name": "to alone",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "to": "2026-08-31"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_may_twin", "v_may", "v_aug_night"]
+        },
+        {
+          "name": "from and to hold a session with a day only",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "from": "2026-10-26",
+              "to": "2026-10-27"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_mon", "v_tue", "v_day_only"]
+        },
+        {
+          "name": "from after to matches nothing",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "from": "2026-11-01",
+              "to": "2026-10-01"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "a set at 04:00 on 1 September belongs to 31 August",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "from": "2026-09-01",
+              "to": "2026-09-01"
+            }
+          },
+          "expectedIds": ["v_sep_first"]
+        },
+        {
+          "name": "from and to of a bad shape are ignored",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "from": "2026-9-1",
+              "to": 20261231,
+              "when": "past"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "v_may_twin",
+            "v_may",
+            "v_aug_night",
+            "v_sep_first",
+            "v_dst_night",
+            "v_dst_morning",
+            "v_mon",
+            "v_tue"
+          ]
+        },
+        {
+          "name": "a season: its days from first to last",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_2026"
+            },
+            "sort": "start"
+          },
+          "expectedIds": [
+            "v_sep_first",
+            "v_dst_night",
+            "v_dst_morning",
+            "v_mon",
+            "v_tue",
+            "v_day_only",
+            "v_now",
+            "v_postponed",
+            "v_cancelled",
+            "v_open_end",
+            "v_sun_late",
+            "v_sun_evening",
+            "v_sun_after_midnight",
+            "v_next_mon",
+            "v_jan"
+          ]
+        },
+        {
+          "name": "the season before",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_2025"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_may_twin", "v_may"]
+        },
+        {
+          "name": "a season the context does not hold matches nothing",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_gone"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "a season with to",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_2026",
+              "to": "2026-10-25"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["v_sep_first", "v_dst_night", "v_dst_morning"]
+        },
+        {
+          "name": "a season with upcoming",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_2026",
+              "when": "upcoming"
+            },
+            "sort": "start",
+            "limit": 2
+          },
+          "expectedIds": ["v_now", "v_postponed"]
+        },
+        {
+          "name": "startDesc: days and times reversed, untimed after the timed ones of their day, no day last",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "sort": "startDesc"
+          },
+          "expectedIds": [
+            "v_jan",
+            "v_next_mon",
+            "v_sun_after_midnight",
+            "v_sun_evening",
+            "v_sun_late",
+            "v_open_end",
+            "v_cancelled",
+            "v_postponed",
+            "v_now",
+            "v_tue",
+            "v_day_only",
+            "v_mon",
+            "v_dst_morning",
+            "v_dst_night",
+            "v_sep_first",
+            "v_aug_night",
+            "v_may_twin",
+            "v_may",
+            "v_unscheduled"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "participants",
+      "timeZone": "Europe/Paris",
+      "collection": "participants",
+      "items": [
+        {
+          "id": "pa_1",
+          "kind": "group",
+          "name": "Aurora Vale",
+          "position": 3,
+          "rank": 1,
+          "tagIds": ["tg_indie", "tg_fri"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_2",
+          "kind": "group",
+          "name": "Kinetic Bloom",
+          "position": 1,
+          "rank": 1,
+          "tagIds": ["tg_electro"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_3",
+          "kind": "group",
+          "name": "The Marlow Brothers",
+          "sortName": "Marlow Brothers",
+          "position": 2,
+          "rank": 2,
+          "tagIds": ["tg_rock"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_4",
+          "kind": "person",
+          "name": "Saffron",
+          "position": 0,
+          "rank": 2,
+          "tagIds": ["tg_electro", "tg_fri"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_5",
+          "kind": "person",
+          "name": "juno",
+          "position": 5,
+          "tagIds": [],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_6",
+          "kind": "person",
+          "name": "Émile",
+          "position": 4,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pa_7",
+          "kind": "person",
+          "name": "Zed",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants"
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "position, absent last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "position"
+          },
+          "expectedIds": ["pa_4", "pa_2", "pa_3", "pa_1", "pa_6", "pa_5", "pa_7"]
+        },
+        {
+          "name": "rank, then position, absent last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "rank"
+          },
+          "expectedIds": ["pa_2", "pa_1", "pa_4", "pa_3", "pa_6", "pa_5", "pa_7"]
+        },
+        {
+          "name": "headliners only",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "rank": 1
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["pa_2", "pa_1"]
+        },
+        {
+          "name": "tag, by rank",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_electro"
+            },
+            "sort": "rank"
+          },
+          "expectedIds": ["pa_2", "pa_4"]
+        },
+        {
+          "name": "tag, by position, limit 1",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_fri"
+            },
+            "sort": "position",
+            "limit": 1
+          },
+          "expectedIds": ["pa_4"]
+        },
+        {
+          "name": "title sorts by sortName, else name, by code point",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "title"
+          },
+          "expectedIds": ["pa_1", "pa_5", "pa_2", "pa_3", "pa_4", "pa_7", "pa_6"]
+        },
+        {
+          "name": "session filters are ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "when": "now",
+              "day": "2027-07-09",
+              "placeId": "pl_main",
+              "participantId": "pa_1"
+            }
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "kind is not a participant filter",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "kind": "person"
+            }
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "rank below 1 is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "rank": 0
+            }
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "rank as a string is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "rank": "1"
+            }
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "start and published sorts are ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "start"
+          },
+          "expectedIds": ["pa_1", "pa_2", "pa_3", "pa_4", "pa_5", "pa_6", "pa_7"]
+        },
+        {
+          "name": "published sort is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "published",
+            "limit": 2
+          },
+          "expectedIds": ["pa_1", "pa_2"]
+        }
+      ]
+    },
+    {
+      "name": "activities",
+      "timeZone": "Europe/Paris",
+      "collection": "activities",
+      "items": [
+        {
+          "id": "ac_1",
+          "title": "Cléo from 5 to 7",
+          "activityTypeId": "at_film",
+          "position": 2,
+          "tagIds": ["tg_drama", "tg_competition"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "ac_2",
+          "title": "the gleaners",
+          "activityTypeId": "at_film",
+          "position": 1,
+          "tagIds": ["tg_doc"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "ac_3",
+          "title": "Meet the director",
+          "activityTypeId": "at_talk",
+          "position": 3,
+          "tagIds": ["tg_competition"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "ac_4",
+          "title": "Opening night",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "ac_5",
+          "title": "Ébauche",
+          "activityTypeId": "at_film",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities"
+          },
+          "expectedIds": ["ac_1", "ac_2", "ac_3", "ac_4", "ac_5"]
+        },
+        {
+          "name": "by type",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "activityTypeId": "at_film"
+            }
+          },
+          "expectedIds": ["ac_1", "ac_2", "ac_5"]
+        },
+        {
+          "name": "an activity without a type matches no type",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "activityTypeId": "at_none"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "by tag",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "tagId": "tg_competition"
+            }
+          },
+          "expectedIds": ["ac_1", "ac_3"]
+        },
+        {
+          "name": "type and tag together",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "activityTypeId": "at_film",
+              "tagId": "tg_competition"
+            }
+          },
+          "expectedIds": ["ac_1"]
+        },
+        {
+          "name": "position, absent last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "sort": "position"
+          },
+          "expectedIds": ["ac_4", "ac_2", "ac_1", "ac_3", "ac_5"]
+        },
+        {
+          "name": "title, lowercased, by code point",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "sort": "title"
+          },
+          "expectedIds": ["ac_1", "ac_3", "ac_4", "ac_2", "ac_5"]
+        },
+        {
+          "name": "by type, by title, limit 2",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "activityTypeId": "at_film"
+            },
+            "sort": "title",
+            "limit": 2
+          },
+          "expectedIds": ["ac_1", "ac_2"]
+        },
+        {
+          "name": "session filters and sorts are ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "activities",
+            "filter": {
+              "when": "now",
+              "day": "2027-07-09",
+              "activityId": "ac_1",
+              "participantId": "pa_1"
+            },
+            "sort": "start"
+          },
+          "expectedIds": ["ac_1", "ac_2", "ac_3", "ac_4", "ac_5"]
+        }
+      ]
+    },
+    {
+      "name": "places",
+      "timeZone": "Europe/Paris",
+      "collection": "places",
+      "items": [
+        {
+          "id": "pl_main",
+          "kind": "stage",
+          "name": "Main Stage",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_forest",
+          "kind": "stage",
+          "name": "Forest Stage",
+          "position": 0,
+          "tagIds": ["tg_shade"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_site",
+          "kind": "venue",
+          "name": "Festival site",
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_food",
+          "kind": "poi",
+          "name": "Food court",
+          "position": 2,
+          "tagIds": ["tg_food", "tg_shade"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_wc",
+          "kind": "poi",
+          "name": "Toilets",
+          "position": 3,
+          "tagIds": ["tg_access"],
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stages by position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "filter": {
+              "kind": "stage"
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["pl_forest", "pl_main"]
+        },
+        {
+          "name": "kind and tag",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "filter": {
+              "kind": "poi",
+              "tagId": "tg_shade"
+            }
+          },
+          "expectedIds": ["pl_food"]
+        },
+        {
+          "name": "position, absent last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "sort": "position"
+          },
+          "expectedIds": ["pl_forest", "pl_main", "pl_food", "pl_wc", "pl_site"]
+        },
+        {
+          "name": "title sorts by name",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "sort": "title"
+          },
+          "expectedIds": ["pl_site", "pl_food", "pl_forest", "pl_main", "pl_wc"]
+        },
+        {
+          "name": "unknown kind matches nothing",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "filter": {
+              "kind": "parking"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "kind of the wrong type is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "filter": {
+              "kind": 7
+            }
+          },
+          "expectedIds": ["pl_main", "pl_forest", "pl_site", "pl_food", "pl_wc"]
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "timeZone": "Europe/Paris",
+      "collection": "categories",
+      "items": [
+        {
+          "id": "tr_music",
+          "name": "Music",
+          "color": "#FF3366",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "tr_talks",
+          "name": "talks",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "tr_well",
+          "name": "Wellness",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "categories",
+            "sort": "position"
+          },
+          "expectedIds": ["tr_talks", "tr_music", "tr_well"]
+        },
+        {
+          "name": "title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "categories",
+            "sort": "title"
+          },
+          "expectedIds": ["tr_music", "tr_talks", "tr_well"]
+        },
+        {
+          "name": "tagId is not a category filter",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "categories",
+            "filter": {
+              "tagId": "tg_x"
+            }
+          },
+          "expectedIds": ["tr_music", "tr_talks", "tr_well"]
+        }
+      ]
+    },
+    {
+      "name": "seasons",
+      "timeZone": "Europe/Paris",
+      "collection": "seasons",
+      "items": [
+        {
+          "id": "se_b",
+          "name": "2026/27",
+          "startsOn": "2026-09-01",
+          "endsOn": "2027-06-30",
+          "schemaVersion": 1
+        },
+        {
+          "id": "se_a",
+          "name": "2025/26",
+          "startsOn": "2025-09-01",
+          "endsOn": "2026-06-30",
+          "schemaVersion": 1
+        },
+        {
+          "id": "se_c",
+          "name": "Summer 2026",
+          "startsOn": "2026-07-01",
+          "endsOn": "2026-08-31",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "by first day",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "seasons",
+            "sort": "start"
+          },
+          "expectedIds": ["se_a", "se_c", "se_b"]
+        },
+        {
+          "name": "by first day, newest first",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "seasons",
+            "sort": "startDesc"
+          },
+          "expectedIds": ["se_b", "se_c", "se_a"]
+        },
+        {
+          "name": "by name",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "seasons",
+            "sort": "title"
+          },
+          "expectedIds": ["se_a", "se_b", "se_c"]
+        },
+        {
+          "name": "no position: stored order",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "seasons",
+            "sort": "position"
+          },
+          "expectedIds": ["se_b", "se_a", "se_c"]
+        },
+        {
+          "name": "session filters ignored",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "seasons",
+            "filter": {
+              "seasonId": "se_a",
+              "from": "2027-01-01",
+              "when": "past"
+            },
+            "limit": 2
+          },
+          "expectedIds": ["se_b", "se_a"]
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "timeZone": "Europe/Paris",
+      "collection": "tags",
+      "items": [
+        {
+          "id": "tg_rock",
+          "kind": "genre",
+          "name": "Rock",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "tg_indie",
+          "kind": "genre",
+          "name": "Indie",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "tg_tickets",
+          "kind": "faq-category",
+          "name": "Tickets",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "tg_gold",
+          "kind": "partner-tier",
+          "name": "Gold",
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "one group by position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "tags",
+            "filter": {
+              "kind": "genre"
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["tg_indie", "tg_rock"]
+        },
+        {
+          "name": "faq categories",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "tags",
+            "filter": {
+              "kind": "faq-category"
+            }
+          },
+          "expectedIds": ["tg_tickets"]
+        },
+        {
+          "name": "position ties by id",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "tags",
+            "sort": "position"
+          },
+          "expectedIds": ["tg_gold", "tg_indie", "tg_tickets", "tg_rock"]
+        },
+        {
+          "name": "title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "tags",
+            "sort": "title"
+          },
+          "expectedIds": ["tg_gold", "tg_indie", "tg_rock", "tg_tickets"]
+        }
+      ]
+    },
+    {
+      "name": "partners",
+      "timeZone": "Europe/Paris",
+      "collection": "partners",
+      "items": [
+        {
+          "id": "pt_river",
+          "name": "River Cola",
+          "position": 1,
+          "tagIds": ["tg_gold"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pt_volt",
+          "name": "Volt Mobility",
+          "position": 0,
+          "tagIds": ["tg_silver"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "pt_acme",
+          "name": "acme",
+          "position": 2,
+          "tagIds": ["tg_gold"],
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "one tier by position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "filter": {
+              "tagId": "tg_gold"
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["pt_river", "pt_acme"]
+        },
+        {
+          "name": "position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "sort": "position"
+          },
+          "expectedIds": ["pt_volt", "pt_river", "pt_acme"]
+        },
+        {
+          "name": "title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "sort": "title"
+          },
+          "expectedIds": ["pt_acme", "pt_river", "pt_volt"]
+        }
+      ]
+    },
+    {
+      "name": "articles",
+      "timeZone": "Europe/Paris",
+      "collection": "articles",
+      "items": [
+        {
+          "id": "ar_lineup",
+          "slug": "ar-lineup",
+          "title": "Final lineup announced",
+          "publishedAt": "2027-05-02T08:00:00Z",
+          "tagIds": ["tg_news"],
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "ar_shuttle",
+          "slug": "ar-shuttle",
+          "title": "Free shuttle from the station",
+          "publishedAt": "2027-06-15T07:00:00Z",
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "ar_pinned",
+          "slug": "ar-pinned",
+          "title": "Know before you go",
+          "pinned": true,
+          "publishedAt": "2027-04-01T08:00:00Z",
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "ar_undated",
+          "slug": "ar-undated",
+          "title": "About us",
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "ar_pinned2",
+          "slug": "ar-pinned2",
+          "title": "Tickets on sale",
+          "pinned": true,
+          "publishedAt": "2027-03-01T08:00:00Z",
+          "tagIds": ["tg_news"],
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "ar_tie",
+          "slug": "ar-tie",
+          "title": "Weather",
+          "publishedAt": "2027-06-15T07:00:00Z",
+          "pinned": false,
+          "status": "published",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "published: pinned first, newest first, undated last, ties by id",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "published"
+          },
+          "expectedIds": [
+            "ar_pinned",
+            "ar_pinned2",
+            "ar_shuttle",
+            "ar_tie",
+            "ar_lineup",
+            "ar_undated"
+          ]
+        },
+        {
+          "name": "published, limit 3",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "published",
+            "limit": 3
+          },
+          "expectedIds": ["ar_pinned", "ar_pinned2", "ar_shuttle"]
+        },
+        {
+          "name": "tag, published",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "filter": {
+              "tagId": "tg_news"
+            },
+            "sort": "published"
+          },
+          "expectedIds": ["ar_pinned2", "ar_lineup"]
+        },
+        {
+          "name": "title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "title"
+          },
+          "expectedIds": [
+            "ar_undated",
+            "ar_lineup",
+            "ar_shuttle",
+            "ar_pinned",
+            "ar_pinned2",
+            "ar_tie"
+          ]
+        },
+        {
+          "name": "articles have no position: stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "position"
+          },
+          "expectedIds": [
+            "ar_lineup",
+            "ar_shuttle",
+            "ar_pinned",
+            "ar_undated",
+            "ar_pinned2",
+            "ar_tie"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "faqs",
+      "timeZone": "Europe/Paris",
+      "collection": "faqs",
+      "items": [
+        {
+          "id": "fq_bags",
+          "question": "What can I bring?",
+          "answer": "Small bags.",
+          "position": 2,
+          "tagIds": ["tg_site"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "fq_cash",
+          "question": "Can I pay with cash?",
+          "answer": "No.",
+          "position": 0,
+          "tagIds": ["tg_pay"],
+          "schemaVersion": 1
+        },
+        {
+          "id": "fq_reentry",
+          "question": "Can I leave and come back?",
+          "answer": "Yes.",
+          "position": 1,
+          "tagIds": ["tg_site"],
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "sort": "position"
+          },
+          "expectedIds": ["fq_cash", "fq_reentry", "fq_bags"]
+        },
+        {
+          "name": "one category by position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "filter": {
+              "tagId": "tg_site"
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["fq_reentry", "fq_bags"]
+        },
+        {
+          "name": "title sorts by question",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "sort": "title"
+          },
+          "expectedIds": ["fq_reentry", "fq_cash", "fq_bags"]
+        }
+      ]
+    },
+    {
+      "name": "pages",
+      "timeZone": "Europe/Paris",
+      "collection": "pages",
+      "items": [
+        {
+          "id": "pg_about",
+          "slug": "about",
+          "title": "About",
+          "position": 1,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pg_home",
+          "slug": "home",
+          "title": "Home",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pg_info",
+          "slug": "info",
+          "title": "Practical info",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "position",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "pages",
+            "sort": "position"
+          },
+          "expectedIds": ["pg_home", "pg_about", "pg_info"]
+        },
+        {
+          "name": "title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "pages",
+            "sort": "title"
+          },
+          "expectedIds": ["pg_about", "pg_home", "pg_info"]
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "timeZone": "Europe/Paris",
+      "collection": "media",
+      "items": [
+        {
+          "id": "md_2",
+          "fileId": "f2",
+          "contentType": "image/png",
+          "size": 10,
+          "alt": "Zebra",
+          "schemaVersion": 1
+        },
+        {
+          "id": "md_1",
+          "fileId": "f1",
+          "contentType": "image/jpeg",
+          "size": 20,
+          "alt": "Apple",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "media"
+          },
+          "expectedIds": ["md_2", "md_1"]
+        },
+        {
+          "name": "media has no title or position sort",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "media",
+            "sort": "title"
+          },
+          "expectedIds": ["md_2", "md_1"]
+        },
+        {
+          "name": "position is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "media",
+            "sort": "position"
+          },
+          "expectedIds": ["md_2", "md_1"]
+        },
+        {
+          "name": "limit",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "media",
+            "limit": 1
+          },
+          "expectedIds": ["md_2"]
+        }
+      ]
+    },
+    {
+      "name": "custom collection",
+      "timeZone": "Europe/Paris",
+      "collection": "collection:stands",
+      "items": [
+        {
+          "id": "st_a",
+          "collectionId": "c_stands",
+          "data": {
+            "name": "Crêpes",
+            "hall": "A",
+            "size": 2,
+            "vegan": true,
+            "days": ["fri", "sat"]
+          },
+          "position": 2,
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "st_b",
+          "collectionId": "c_stands",
+          "data": {
+            "name": "Burgers",
+            "hall": "B",
+            "size": 1.0,
+            "vegan": false,
+            "days": ["sat"]
+          },
+          "position": 0,
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "st_c",
+          "collectionId": "c_stands",
+          "data": {
+            "name": "Tacos",
+            "hall": "A",
+            "size": 1,
+            "days": []
+          },
+          "position": 1,
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "st_d",
+          "collectionId": "c_stands",
+          "data": {
+            "name": "Coffee"
+          },
+          "status": "published",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands"
+          },
+          "expectedIds": ["st_a", "st_b", "st_c", "st_d"]
+        },
+        {
+          "name": "position, absent last",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "sort": "position"
+          },
+          "expectedIds": ["st_b", "st_c", "st_a", "st_d"]
+        },
+        {
+          "name": "one property",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "hall": "A"
+              }
+            }
+          },
+          "expectedIds": ["st_a", "st_c"]
+        },
+        {
+          "name": "every property must match",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "hall": "A",
+                "vegan": true
+              }
+            }
+          },
+          "expectedIds": ["st_a"]
+        },
+        {
+          "name": "numbers compare by value",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "size": 1
+              }
+            },
+            "sort": "position"
+          },
+          "expectedIds": ["st_b", "st_c"]
+        },
+        {
+          "name": "an array property matches when it holds the value",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "days": "sat"
+              }
+            }
+          },
+          "expectedIds": ["st_a", "st_b"]
+        },
+        {
+          "name": "a missing property never matches",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "floor": 1
+              }
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "strings are case-sensitive",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "hall": "a"
+              }
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "object and null values are ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": {
+                "hall": {
+                  "in": ["A"]
+                },
+                "size": null
+              }
+            }
+          },
+          "expectedIds": ["st_a", "st_b", "st_c", "st_d"]
+        },
+        {
+          "name": "data that is not an object is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "data": "hall=A"
+            }
+          },
+          "expectedIds": ["st_a", "st_b", "st_c", "st_d"]
+        },
+        {
+          "name": "custom items have no title sort",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "sort": "title"
+          },
+          "expectedIds": ["st_a", "st_b", "st_c", "st_d"]
+        },
+        {
+          "name": "tagId is not a custom filter",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "stands",
+            "filter": {
+              "tagId": "tg_x"
+            }
+          },
+          "expectedIds": ["st_a", "st_b", "st_c", "st_d"]
+        },
+        {
+          "name": "custom without a collection is no source",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom"
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "a collection key that is not a slug is no source",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "custom",
+            "collection": "Stands!"
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "the feed name is not a source",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "collection:stands"
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "collection means nothing for other sources",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "people",
+            "collection": "stands"
+          },
+          "expectedIds": []
+        }
+      ]
+    },
+    {
+      "name": "festival lineup (people as participants, role and category as tags)",
+      "timeZone": "Europe/Paris",
+      "collection": "participants",
+      "items": [
+        {
+          "id": "p_aurora",
+          "kind": "group",
+          "name": "Aurora Vale",
+          "tagIds": ["tg_artist", "tg_indie"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_kinetic",
+          "kind": "group",
+          "name": "Kinetic Bloom",
+          "tagIds": ["tg_artist", "tg_electronic"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_marlow",
+          "kind": "group",
+          "name": "The Marlow Brothers",
+          "tagIds": ["tg_artist", "tg_rock"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_saffron",
+          "kind": "group",
+          "name": "Saffron",
+          "tagIds": ["tg_artist", "tg_electronic"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_juno",
+          "kind": "group",
+          "name": "Juno & The Tides",
+          "tagIds": ["tg_artist", "tg_indie"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_nightcall",
+          "kind": "group",
+          "name": "Nightcall",
+          "tagIds": ["tg_artist", "tg_electronic"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_ironbark",
+          "kind": "group",
+          "name": "Ironbark",
+          "tagIds": ["tg_artist", "tg_rock"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_lumen",
+          "kind": "group",
+          "name": "Lumen Choir",
+          "tagIds": ["tg_artist", "tg_indie"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_zoe",
+          "kind": "person",
+          "name": "Zoë Hartmann",
+          "tagIds": ["tg_host"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_x1",
+          "kind": "person",
+          "name": "zed",
+          "tagIds": ["tg_artist", "tg_indie"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_x2",
+          "kind": "person",
+          "name": "Émile",
+          "tagIds": ["tg_artist"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "p_x3",
+          "kind": "person",
+          "name": "aurora vale",
+          "tagIds": ["tg_speaker"],
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants"
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_kinetic",
+            "p_marlow",
+            "p_saffron",
+            "p_juno",
+            "p_nightcall",
+            "p_ironbark",
+            "p_lumen",
+            "p_zoe",
+            "p_x1",
+            "p_x2",
+            "p_x3"
+          ]
+        },
+        {
+          "name": "sort name becomes title; case and accents by code point",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "title"
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_x3",
+            "p_ironbark",
+            "p_juno",
+            "p_kinetic",
+            "p_lumen",
+            "p_nightcall",
+            "p_saffron",
+            "p_marlow",
+            "p_x1",
+            "p_zoe",
+            "p_x2"
+          ]
+        },
+        {
+          "name": "role artist becomes a tag",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_artist"
+            },
+            "sort": "title"
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_ironbark",
+            "p_juno",
+            "p_kinetic",
+            "p_lumen",
+            "p_nightcall",
+            "p_saffron",
+            "p_marlow",
+            "p_x1",
+            "p_x2"
+          ]
+        },
+        {
+          "name": "role artist, limit 3",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_artist"
+            },
+            "sort": "title",
+            "limit": 3
+          },
+          "expectedIds": ["p_aurora", "p_ironbark", "p_juno"]
+        },
+        {
+          "name": "role host",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_host"
+            }
+          },
+          "expectedIds": ["p_zoe"]
+        },
+        {
+          "name": "category rock",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_rock"
+            }
+          },
+          "expectedIds": ["p_marlow", "p_ironbark"]
+        },
+        {
+          "name": "category that does not exist",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_does-not-exist"
+            }
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "artist and electronic, limit 2 (one tag filter: electronic)",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "tagId": "tg_electronic"
+            },
+            "limit": 2
+          },
+          "expectedIds": ["p_kinetic", "p_saffron"]
+        },
+        {
+          "name": "day is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "day": "2027-07-10"
+            }
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_kinetic",
+            "p_marlow",
+            "p_saffron",
+            "p_juno",
+            "p_nightcall",
+            "p_ironbark",
+            "p_lumen",
+            "p_zoe",
+            "p_x1",
+            "p_x2",
+            "p_x3"
+          ]
+        },
+        {
+          "name": "when is ignored",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "when": "now"
+            },
+            "limit": 3
+          },
+          "expectedIds": ["p_aurora", "p_kinetic", "p_marlow"]
+        },
+        {
+          "name": "sort start is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "start"
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_kinetic",
+            "p_marlow",
+            "p_saffron",
+            "p_juno",
+            "p_nightcall",
+            "p_ironbark",
+            "p_lumen",
+            "p_zoe",
+            "p_x1",
+            "p_x2",
+            "p_x3"
+          ]
+        },
+        {
+          "name": "limit 0",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "limit": 0
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "role filter is no filter here",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "filter": {
+              "role": "host"
+            }
+          },
+          "expectedIds": [
+            "p_aurora",
+            "p_kinetic",
+            "p_marlow",
+            "p_saffron",
+            "p_juno",
+            "p_nightcall",
+            "p_ironbark",
+            "p_lumen",
+            "p_zoe",
+            "p_x1",
+            "p_x2",
+            "p_x3"
+          ]
+        },
+        {
+          "name": "sort name is no sort here",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "participants",
+            "sort": "name",
+            "limit": 3
+          },
+          "expectedIds": ["p_aurora", "p_kinetic", "p_marlow"]
+        },
+        {
+          "name": "source people is unknown",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "people"
+          },
+          "expectedIds": []
+        }
+      ]
+    },
+    {
+      "name": "festival faq",
+      "timeZone": "Europe/Paris",
+      "collection": "faqs",
+      "items": [
+        {
+          "id": "f_tickets",
+          "question": "Where do I get my wristband?",
+          "answer": "At the box office.",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "f_cashless",
+          "question": "Can I pay with cash?",
+          "answer": "No, the site is cashless.",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "f_reentry",
+          "question": "Can I leave and come back?",
+          "answer": "Yes, until 22:00.",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "f_bags",
+          "question": "What can I bring?",
+          "answer": "Small bags (A4).",
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "f_access",
+          "question": "Is the site accessible?",
+          "answer": "Yes.",
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs"
+          },
+          "expectedIds": ["f_tickets", "f_cashless", "f_reentry", "f_bags", "f_access"]
+        },
+        {
+          "name": "limit 0",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "limit": 0
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "limit 2",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "limit": 2
+          },
+          "expectedIds": ["f_tickets", "f_cashless"]
+        },
+        {
+          "name": "limit 3",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "limit": 3
+          },
+          "expectedIds": ["f_tickets", "f_cashless", "f_reentry"]
+        },
+        {
+          "name": "sort name becomes title, by question",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faqs",
+            "sort": "title"
+          },
+          "expectedIds": ["f_reentry", "f_cashless", "f_access", "f_bags", "f_tickets"]
+        },
+        {
+          "name": "source faq is unknown",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "faq"
+          },
+          "expectedIds": []
+        }
+      ]
+    },
+    {
+      "name": "festival places",
+      "timeZone": "Europe/Paris",
+      "collection": "places",
+      "items": [
+        {
+          "id": "pl_main",
+          "kind": "stage",
+          "name": "Main Stage",
+          "latitude": 52.4862,
+          "longitude": 13.4725,
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_forest",
+          "kind": "stage",
+          "name": "Forest Stage",
+          "latitude": 52.4878,
+          "longitude": 13.4691,
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_tent",
+          "kind": "stage",
+          "name": "Big Top",
+          "latitude": 52.4851,
+          "longitude": 13.4702,
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "pl_entrance",
+          "kind": "poi",
+          "name": "Main Entrance",
+          "latitude": 52.4843,
+          "longitude": 13.475,
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "sort name becomes title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "sort": "title"
+          },
+          "expectedIds": ["pl_tent", "pl_forest", "pl_entrance", "pl_main"]
+        },
+        {
+          "name": "sort start is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "sort": "start"
+          },
+          "expectedIds": ["pl_main", "pl_forest", "pl_tent", "pl_entrance"]
+        },
+        {
+          "name": "category is ignored",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "places",
+            "filter": {
+              "category": "x"
+            }
+          },
+          "expectedIds": ["pl_main", "pl_forest", "pl_tent", "pl_entrance"]
+        }
+      ]
+    },
+    {
+      "name": "festival sponsors (as partners, tier as a tag)",
+      "timeZone": "Europe/Paris",
+      "collection": "partners",
+      "items": [
+        {
+          "id": "sp_river",
+          "name": "River Cola",
+          "tagIds": ["tg_gold"],
+          "position": 0,
+          "schemaVersion": 1
+        },
+        {
+          "id": "sp_volt",
+          "name": "Volt Mobility",
+          "tagIds": ["tg_silver"],
+          "position": 0,
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners"
+          },
+          "expectedIds": ["sp_river", "sp_volt"]
+        },
+        {
+          "name": "limit 0",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "limit": 0
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "sort name becomes title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "sort": "title"
+          },
+          "expectedIds": ["sp_river", "sp_volt"]
+        },
+        {
+          "name": "one tier",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "partners",
+            "filter": {
+              "tagId": "tg_silver"
+            }
+          },
+          "expectedIds": ["sp_volt"]
+        }
+      ]
+    },
+    {
+      "name": "festival news (as articles)",
+      "timeZone": "Europe/Paris",
+      "collection": "articles",
+      "items": [
+        {
+          "id": "n_lineup",
+          "slug": "n-lineup",
+          "title": "Final lineup announced",
+          "publishedAt": "2027-05-02T08:00:00Z",
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "n_shuttle",
+          "slug": "n-shuttle",
+          "title": "Free shuttle from the station",
+          "publishedAt": "2027-06-15T07:00:00Z",
+          "status": "published",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "stored order",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles"
+          },
+          "expectedIds": ["n_lineup", "n_shuttle"]
+        },
+        {
+          "name": "limit 0",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "limit": 0
+          },
+          "expectedIds": []
+        },
+        {
+          "name": "sort start becomes published: newest first",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "published"
+          },
+          "expectedIds": ["n_shuttle", "n_lineup"]
+        },
+        {
+          "name": "sort name becomes title",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "title"
+          },
+          "expectedIds": ["n_lineup", "n_shuttle"]
+        },
+        {
+          "name": "news day filter is no filter here",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "filter": {
+              "day": "2027-05-02"
+            }
+          },
+          "expectedIds": ["n_lineup", "n_shuttle"]
+        }
+      ]
+    },
+    {
+      "name": "festival news block, pinned article (pinnedId becomes Article.pinned)",
+      "timeZone": "Europe/Paris",
+      "collection": "articles",
+      "items": [
+        {
+          "id": "n_lineup",
+          "slug": "n-lineup",
+          "title": "Final lineup announced",
+          "publishedAt": "2027-05-02T08:00:00Z",
+          "pinned": true,
+          "status": "published",
+          "schemaVersion": 1
+        },
+        {
+          "id": "n_shuttle",
+          "slug": "n-shuttle",
+          "title": "Free shuttle from the station",
+          "publishedAt": "2027-06-15T07:00:00Z",
+          "status": "published",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "pinned first",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "published"
+          },
+          "expectedIds": ["n_lineup", "n_shuttle"]
+        },
+        {
+          "name": "pinned then limit 1",
+          "now": "2027-07-09T12:00:00Z",
+          "query": {
+            "source": "articles",
+            "sort": "published",
+            "limit": 1
+          },
+          "expectedIds": ["n_lineup"]
+        }
+      ]
+    },
+    {
+      "name": "invalid context",
+      "timeZone": "Mars/Olympus_Mons",
+      "items": [
+        {
+          "id": "s_fri_1",
+          "title": "Juno & The Tides",
+          "startsAt": "2027-07-09T14:00:00Z",
+          "endsAt": "2027-07-09T15:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_2",
+          "title": "The Marlow Brothers",
+          "startsAt": "2027-07-09T16:30:00Z",
+          "endsAt": "2027-07-09T17:45:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_3",
+          "title": "Saffron",
+          "startsAt": "2027-07-09T20:00:00Z",
+          "endsAt": "2027-07-09T22:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_4",
+          "title": "Aurora Vale",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_1",
+          "title": "Lumen Choir",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "endsAt": "2027-07-10T13:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_2",
+          "title": "Ironbark",
+          "startsAt": "2027-07-10T17:00:00Z",
+          "endsAt": "2027-07-10T18:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_3",
+          "title": "Nightcall",
+          "startsAt": "2027-07-10T19:00:00Z",
+          "endsAt": "2027-07-10T20:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_4",
+          "title": "Kinetic Bloom",
+          "startsAt": "2027-07-10T21:00:00Z",
+          "endsAt": "2027-07-10T23:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_5",
+          "title": "after hours",
+          "startsAt": "2027-07-10T22:30:00Z",
+          "endsAt": "2027-07-11T00:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_1",
+          "title": "Morning yoga",
+          "startsAt": "2027-07-11T08:00:00Z",
+          "endsAt": "2027-07-11T09:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_wellness",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_2",
+          "title": "Closing show",
+          "startsAt": "2027-07-11T20:00:00Z",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_bad",
+          "title": "Broken times",
+          "startsAt": "not a time",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_none",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "unknown time zone",
+          "now": "2027-07-09T14:30:00Z",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true
+        }
+      ]
+    },
+    {
+      "name": "invalid now",
+      "timeZone": "Europe/Paris",
+      "items": [
+        {
+          "id": "s_fri_1",
+          "title": "Juno & The Tides",
+          "startsAt": "2027-07-09T14:00:00Z",
+          "endsAt": "2027-07-09T15:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_2",
+          "title": "The Marlow Brothers",
+          "startsAt": "2027-07-09T16:30:00Z",
+          "endsAt": "2027-07-09T17:45:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_3",
+          "title": "Saffron",
+          "startsAt": "2027-07-09T20:00:00Z",
+          "endsAt": "2027-07-09T22:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_fri_4",
+          "title": "Aurora Vale",
+          "startsAt": "2027-07-09T19:00:00Z",
+          "endsAt": "2027-07-09T20:30:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_1",
+          "title": "Lumen Choir",
+          "startsAt": "2027-07-10T12:00:00Z",
+          "endsAt": "2027-07-10T13:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_2",
+          "title": "Ironbark",
+          "startsAt": "2027-07-10T17:00:00Z",
+          "endsAt": "2027-07-10T18:15:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_3",
+          "title": "Nightcall",
+          "startsAt": "2027-07-10T19:00:00Z",
+          "endsAt": "2027-07-10T20:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_4",
+          "title": "Kinetic Bloom",
+          "startsAt": "2027-07-10T21:00:00Z",
+          "endsAt": "2027-07-10T23:00:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sat_5",
+          "title": "after hours",
+          "startsAt": "2027-07-10T22:30:00Z",
+          "endsAt": "2027-07-11T00:30:00Z",
+          "placeId": "pl_tent",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_1",
+          "title": "Morning yoga",
+          "startsAt": "2027-07-11T08:00:00Z",
+          "endsAt": "2027-07-11T09:00:00Z",
+          "placeId": "pl_forest",
+          "categoryId": "tr_wellness",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_sun_2",
+          "title": "Closing show",
+          "startsAt": "2027-07-11T20:00:00Z",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_main",
+          "categoryId": "tr_music",
+          "schemaVersion": 1
+        },
+        {
+          "id": "s_bad",
+          "title": "Broken times",
+          "startsAt": "not a time",
+          "endsAt": "2027-07-11T22:00:00Z",
+          "placeId": "pl_none",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "now without offset",
+          "now": "2027-07-09T14:30:00",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true
+        },
+        {
+          "name": "now not a time",
+          "now": "soon",
+          "query": {
+            "source": "sessions"
+          },
+          "expectedError": true
+        }
+      ]
+    },
+    {
+      "name": "invalid seasons",
+      "timeZone": "Europe/Paris",
+      "seasons": {
+        "se_x": {
+          "startsOn": "2026-09-01"
+        }
+      },
+      "items": [
+        {
+          "id": "v_may",
+          "title": "Gamma",
+          "startsAt": "2026-05-20T18:00:00Z",
+          "endsAt": "2026-05-20T20:00:00Z",
+          "schemaVersion": 1
+        },
+        {
+          "id": "v_may_twin",
+          "title": "Alpha",
+          "startsAt": "2026-05-20T18:00:00Z",
+          "endsAt": "2026-05-20T20:00:00Z",
+          "schemaVersion": 1
+        }
+      ],
+      "cases": [
+        {
+          "name": "a season without its last day",
+          "now": "2026-10-29T11:00:00Z",
+          "query": {
+            "source": "sessions",
+            "filter": {
+              "seasonId": "se_x"
+            }
+          },
+          "expectedError": true
+        }
+      ]
+    }
+  ]
+}

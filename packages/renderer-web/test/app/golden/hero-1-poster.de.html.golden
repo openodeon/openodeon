@@ -1,0 +1,21 @@
+<div data-block-id="fx-hero-poster" class="oa-hero oa-hero-plain oa-hero-poster" style="--poster-ratio:0.8">
+<span class="oa-media oa-hero-poster-image">
+<span class="oa-art" style="--art-x:-16px;--art-y:17px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-1kd12t8" x1="0.86" y1="0" x2="0.14" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.77">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.696">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-1kd12t8)">
+</rect>
+</svg>
+</span>
+</span>
+<div class="oa-hero-texts">
+<h1 class="oa-hero-heading">Line-up out now</h1>
+</div>
+</div>

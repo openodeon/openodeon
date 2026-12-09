@@ -1,0 +1,977 @@
+{
+  "proto": 1,
+  "collection": "map-features",
+  "cursor": "9520000000000000002074",
+  "epoch": 0,
+  "full": true,
+  "more": false,
+  "upserts": [
+    {
+      "id": "2e31adc7-8634-4b3e-9531-ccb4119360bf",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1.034119,
+            41.05815
+          ],
+          [
+            1.034834,
+            41.058096
+          ],
+          [
+            1.035548,
+            41.058132
+          ],
+          [
+            1.036263,
+            41.05815
+          ],
+          [
+            1.036978,
+            41.058114
+          ],
+          [
+            1.037692,
+            41.058186
+          ],
+          [
+            1.038478,
+            41.05824
+          ]
+        ]
+      },
+      "name": "Paseo marítimo",
+      "color": "#c98a3b",
+      "minZoom": 15,
+      "position": 0,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "8508ddbc-8235-4e89-bc71-4eab6aadad97",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.034333,
+              41.058994
+            ],
+            [
+              1.035191,
+              41.059012
+            ],
+            [
+              1.035405,
+              41.058797
+            ],
+            [
+              1.035382,
+              41.058347
+            ],
+            [
+              1.034953,
+              41.05824
+            ],
+            [
+              1.034333,
+              41.058276
+            ],
+            [
+              1.034333,
+              41.058994
+            ]
+          ]
+        ]
+      },
+      "name": "Pinar",
+      "color": "#6a994e",
+      "opacity": 0.25,
+      "position": 1,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "7e630b28-32a8-45bc-9e7c-5d73651bdbcc",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.034333,
+              41.060396
+            ],
+            [
+              1.035608,
+              41.060396
+            ],
+            [
+              1.035608,
+              41.060099
+            ],
+            [
+              1.034333,
+              41.060099
+            ],
+            [
+              1.034333,
+              41.060396
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "0b608523-ac65-43df-808c-4b5f2926bcbe"
+      },
+      "icon": "camping",
+      "color": "#6a994e",
+      "opacity": 0.35,
+      "position": 2,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "96273c6a-f673-47d9-9787-1003337e4ec0",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.036859,
+              41.060378
+            ],
+            [
+              1.038169,
+              41.060378
+            ],
+            [
+              1.038169,
+              41.060144
+            ],
+            [
+              1.036859,
+              41.060144
+            ],
+            [
+              1.036859,
+              41.060378
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "24465020-d7d8-4540-9abb-5a5687d2b508"
+      },
+      "icon": "parking",
+      "color": "#8a8f98",
+      "opacity": 0.3,
+      "position": 3,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "49121e8d-cc38-487a-813f-b51043d7e49b",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.03668,
+              41.059443
+            ],
+            [
+              1.037323,
+              41.059443
+            ],
+            [
+              1.037323,
+              41.059246
+            ],
+            [
+              1.03668,
+              41.059246
+            ],
+            [
+              1.03668,
+              41.059443
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "5821e069-1ebd-4b0d-b522-6c63f15467f4"
+      },
+      "icon": "stage",
+      "color": "#b3401b",
+      "opacity": 0.8,
+      "height": 12,
+      "size": "l",
+      "position": 4,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "9b3cc21c-3124-48b3-9328-00442e9f65df",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.037788,
+              41.058599
+            ],
+            [
+              1.038288,
+              41.058599
+            ],
+            [
+              1.038288,
+              41.058347
+            ],
+            [
+              1.037788,
+              41.058347
+            ],
+            [
+              1.037788,
+              41.058599
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "e337d389-3215-4c78-8a2e-fca5ff8223c4"
+      },
+      "icon": "stage",
+      "color": "#7a1f3d",
+      "height": 7,
+      "position": 5,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "f319d84f-77bc-4998-9da1-5df69c914256",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.034738,
+              41.059623
+            ],
+            [
+              1.035286,
+              41.059623
+            ],
+            [
+              1.035286,
+              41.059372
+            ],
+            [
+              1.034738,
+              41.059372
+            ],
+            [
+              1.034738,
+              41.059623
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "65035a17-700b-4b31-9a0c-84f463c42f8b"
+      },
+      "icon": "room",
+      "color": "#1f4e79",
+      "position": 6,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "55c55514-c247-4d04-95a8-bc0a1c1a64a0",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.035477,
+              41.058797
+            ],
+            [
+              1.035929,
+              41.058797
+            ],
+            [
+              1.035929,
+              41.058347
+            ],
+            [
+              1.035477,
+              41.058347
+            ],
+            [
+              1.035477,
+              41.058797
+            ]
+          ]
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "0bd6b352-3ad2-4312-8504-291e50e6ff68"
+      },
+      "icon": "food",
+      "color": "#e2a012",
+      "position": 7,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "92f4d352-abaf-4964-96f1-151b2d79be69",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.034834,
+          41.058617
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "9d8d18bd-0ef7-4078-a6be-03f87133e28f"
+      },
+      "icon": "stage",
+      "position": 8,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "79d9caba-5bb3-4a60-b8ab-b123361e1381",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.038026,
+          41.05912
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "ce3e07b8-4935-4427-9719-9caa97c92067"
+      },
+      "icon": "stage",
+      "position": 9,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "f94b74ab-00c8-416f-8f10-9f1de0ae96da",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.037502,
+          41.057404
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "7790e1a3-f924-4390-8315-8fd0e8ff1603"
+      },
+      "icon": "stage",
+      "position": 10,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "5a45c6bf-2c79-46f3-98c3-766cb23c057d",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035429,
+          41.059138
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "98f1383b-1e5e-48cd-94ed-b0f79074efa6"
+      },
+      "icon": "room",
+      "position": 11,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "35406b36-2014-425d-8ab0-edd1713c1aa4",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.034655,
+          41.059138
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "854940ec-323f-4bac-8814-efe123d2aa09"
+      },
+      "icon": "room",
+      "position": 12,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "1cce6478-6b0d-4b62-b0da-54ab3563e16b",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.034774,
+          41.059839
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "0f17f99e-15ae-417b-b8bf-d77add795442"
+      },
+      "icon": "room",
+      "position": 13,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "6d49309a-7feb-4d42-a797-b57fc5aaf278",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036025,
+          41.06
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "c6e63c3f-ec95-4acc-8272-f25b2ec33805"
+      },
+      "icon": "entrance",
+      "size": "l",
+      "position": 14,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "a011fc1b-4cd2-4d51-accf-a7118ccc2aea",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.038335,
+          41.058222
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "173f87ef-9702-4581-be9b-583ffa7eaee2"
+      },
+      "icon": "entrance",
+      "position": 15,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "f2790ece-3778-4e93-b585-20478a30fbcc",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036025,
+          41.060144
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "07dc1a65-e5b5-49a9-b8e4-c1edb80f0406"
+      },
+      "icon": "tickets",
+      "position": 16,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "656780d1-1b5a-4ba0-a7de-e1ade809acab",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035548,
+          41.059749
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "4fb4d861-502c-494e-84ce-579f37c16d7e"
+      },
+      "icon": "booth",
+      "position": 17,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "57800342-d05e-4fdd-9df3-aaf605147b77",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.037037,
+          41.058312
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "2a8125b2-b264-4d97-9602-413106f6f020"
+      },
+      "icon": "bar",
+      "position": 18,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "91afd564-0645-47f2-b28a-037b318bf46d",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036215,
+          41.059857
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "564dc331-781e-4c4d-ae7c-9ff34386f793"
+      },
+      "icon": "info",
+      "position": 19,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "9c2f1390-6002-43f2-ade6-d2f60b219e7b",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035763,
+          41.059569
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "ae729231-c2e9-4264-b049-cd0124a83d82"
+      },
+      "icon": "firstAid",
+      "position": 20,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "26862108-c95e-4dce-ae0e-e24f731a7667",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035763,
+          41.059407
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "0358a13e-5018-4af8-b851-559bd5a35262"
+      },
+      "icon": "info",
+      "position": 21,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "fcc0bb80-5a6d-4f72-b03e-344bbfa063e2",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036215,
+          41.059533
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "70e22f12-6093-456b-895f-ed9005ad375e"
+      },
+      "icon": "lockers",
+      "position": 22,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "4049d7f0-167d-4245-b001-932223c9ccd3",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036215,
+          41.059695
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "84fa7408-f2cd-4e29-80ba-33f7a0bfe599"
+      },
+      "icon": "atm",
+      "position": 23,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "b26fce9d-ca5d-4929-aab3-d73b6302dbe4",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036215,
+          41.059372
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "76e552e9-a42d-490e-b5a2-0061b45a4421"
+      },
+      "icon": "merch",
+      "position": 24,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "514f731c-07d6-41bd-a057-ed501f77d252",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.037573,
+          41.058931
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "4e023296-434d-422f-a926-c90fa714b760"
+      },
+      "icon": "accessibility",
+      "position": 25,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "7c90d29d-1595-44ff-8937-79c7eb2318e8",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036144,
+          41.059156
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "413d49bc-3afb-4cd1-a6ec-e973318ce6c7"
+      },
+      "icon": "water",
+      "position": 26,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "ff21be98-0719-40cf-8292-de7eb070b913",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035072,
+          41.059246
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "67c0c38a-f130-4a5b-981e-492d2aca966f"
+      },
+      "icon": "water",
+      "position": 27,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "2b5fd47d-038b-49f3-9fd5-f058057adafc",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035667,
+          41.060252
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "342fa7db-43bf-447f-b5bd-2180e531c3e7"
+      },
+      "icon": "water",
+      "position": 28,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "7cd24e36-86bf-41ca-9c89-adc146a76a4e",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.034476,
+          41.060252
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "af80ff1b-6dec-422c-bcf5-8a6e5813b9bd"
+      },
+      "icon": "water",
+      "position": 29,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "73c93684-30e0-4345-9544-3ae731c99fbd",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036561,
+          41.059875
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "d2887130-71f1-407c-8a02-a4ce3a818a84"
+      },
+      "icon": "toilets",
+      "position": 30,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "1a5a0699-e431-4bf1-bac8-2fa3315d52e1",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.037716,
+          41.058761
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "f98300aa-0b17-431b-b848-e305946d0071"
+      },
+      "icon": "toilets",
+      "position": 31,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "fd5dc292-ed20-4929-b80d-10f9a20a5764",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.034429,
+          41.059372
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "6e4aa9d8-834b-455e-a13b-1fda0e433025"
+      },
+      "icon": "toilets",
+      "position": 32,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "e98720f8-5fe0-4f01-8cb1-a19b6e8290cf",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035787,
+          41.060485
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "31fb1c97-e59e-4836-9aa8-a5ef55cfce09"
+      },
+      "icon": "transport",
+      "position": 33,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "9079ab1f-5cf4-4fc4-8e4d-a67a21d9e375",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036561,
+          41.060485
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "922b4666-c598-4367-b681-497fd3431b61"
+      },
+      "icon": "transport",
+      "position": 34,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "814e4955-09b3-4677-b750-c3eab3dca1c1",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.036382,
+          41.060108
+        ]
+      },
+      "target": {
+        "entity": "place",
+        "id": "d8681585-b2ac-40eb-8c0f-edf6271a2000"
+      },
+      "icon": "parking",
+      "position": 35,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "35ec0d32-7037-4144-8076-8d6fd6cf435a",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.03556,
+          41.058285
+        ]
+      },
+      "target": {
+        "entity": "collection:food-stalls",
+        "id": "2ec3deb9-5eaf-461b-94b8-692e77c26020"
+      },
+      "icon": "food",
+      "size": "s",
+      "position": 36,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "a627a120-4bda-433a-bdad-59a7b3947ca6",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035703,
+          41.058285
+        ]
+      },
+      "target": {
+        "entity": "collection:food-stalls",
+        "id": "32cc8577-cc7c-4d12-bd50-47c89b88ee31"
+      },
+      "icon": "food",
+      "size": "s",
+      "position": 37,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    },
+    {
+      "id": "210df688-1164-4efd-9a9b-e8418ebe5907",
+      "mapId": "35473b48-207e-405d-9eb1-8482b0b0baf8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.035846,
+          41.058285
+        ]
+      },
+      "target": {
+        "entity": "collection:food-stalls",
+        "id": "04e184d8-4839-4ec4-866c-14ca63e141bd"
+      },
+      "icon": "food",
+      "size": "s",
+      "position": 38,
+      "status": "published",
+      "schemaVersion": 1,
+      "updatedAt": "2026-12-04T15:46:19.801985Z"
+    }
+  ],
+  "tombstones": []
+}

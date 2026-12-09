@@ -1,0 +1,368 @@
+<section data-block-id="fx-schedule-calendar" class="oa-schedule">
+<div class="oa-schedule-header">
+<div class="oa-filters" role="group" aria-label="Genre">
+<button type="button" class="oa-filter-chip" aria-pressed="false">Electronic</button>
+<button type="button" class="oa-filter-chip" aria-pressed="false">French pop</button>
+</div>
+</div>
+<div class="oa-schedule-body">
+<div class="oa-calendar" data-month="2027-07">
+<div class="oa-calendar-head">
+<h3 class="oa-group-heading oa-calendar-month">July</h3>
+<a class="oa-calendar-today" href="/screens/golden" role="button">Today</a>
+<a class="oa-schedule-control" href="/screens/golden?month=2027-06" role="button" aria-label="Previous month">
+<span>
+<svg class="oa-icon oa-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m15 18-6-6 6-6">
+</path>
+</svg>
+</span>
+</a>
+<a class="oa-schedule-control" href="/screens/golden?month=2027-08" role="button" aria-label="Next month">
+<span>
+<svg class="oa-icon oa-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 18 6-6-6-6">
+</path>
+</svg>
+</span>
+</a>
+</div>
+<div class="oa-month">
+<div class="oa-month-weekdays" aria-hidden="true">
+<span>S</span>
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+</div>
+<div class="oa-month-days">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-01" aria-label="Thursday, July 1, Nothing on this day">
+<b>1</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day oa-month-today" href="/screens/golden?month=2027-07&amp;day=2027-07-02" aria-label="Friday, July 2, Nothing on this day">
+<b>2</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-03" aria-label="Saturday, July 3, Nothing on this day">
+<b>3</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-04" aria-label="Sunday, July 4, Nothing on this day">
+<b>4</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-05" aria-label="Monday, July 5, Nothing on this day">
+<b>5</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-06" aria-label="Tuesday, July 6, Nothing on this day">
+<b>6</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-07" aria-label="Wednesday, July 7, Nothing on this day">
+<b>7</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-08" aria-label="Thursday, July 8, Nothing on this day">
+<b>8</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?month=2027-07&amp;day=2027-07-09" aria-label="Friday, July 9, 5 sessions" aria-current="true">
+<b>9</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?month=2027-07&amp;day=2027-07-10" aria-label="Saturday, July 10, 4 sessions">
+<b>10</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+<i style="background:#d33f49">
+</i>
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?month=2027-07&amp;day=2027-07-11" aria-label="Sunday, July 11, 3 sessions">
+<b>11</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-12" aria-label="Monday, July 12, Nothing on this day">
+<b>12</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-13" aria-label="Tuesday, July 13, Nothing on this day">
+<b>13</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-14" aria-label="Wednesday, July 14, Nothing on this day">
+<b>14</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-15" aria-label="Thursday, July 15, Nothing on this day">
+<b>15</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?month=2027-07&amp;day=2027-07-16" aria-label="Friday, July 16, 2 sessions">
+<b>16</b>
+<span class="oa-month-dots">
+<i style="background:#d33f49">
+</i>
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-17" aria-label="Saturday, July 17, Nothing on this day">
+<b>17</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-18" aria-label="Sunday, July 18, Nothing on this day">
+<b>18</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-19" aria-label="Monday, July 19, Nothing on this day">
+<b>19</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-20" aria-label="Tuesday, July 20, Nothing on this day">
+<b>20</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-21" aria-label="Wednesday, July 21, Nothing on this day">
+<b>21</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-22" aria-label="Thursday, July 22, Nothing on this day">
+<b>22</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day oa-month-on" href="/screens/golden?month=2027-07&amp;day=2027-07-23" aria-label="Friday, July 23, 1 session">
+<b>23</b>
+<span class="oa-month-dots">
+<i style="background:var(--primary-icon)">
+</i>
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-24" aria-label="Saturday, July 24, Nothing on this day">
+<b>24</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-25" aria-label="Sunday, July 25, Nothing on this day">
+<b>25</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-26" aria-label="Monday, July 26, Nothing on this day">
+<b>26</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-27" aria-label="Tuesday, July 27, Nothing on this day">
+<b>27</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-28" aria-label="Wednesday, July 28, Nothing on this day">
+<b>28</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-29" aria-label="Thursday, July 29, Nothing on this day">
+<b>29</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-30" aria-label="Friday, July 30, Nothing on this day">
+<b>30</b>
+<span class="oa-month-dots">
+</span>
+</a>
+<a class="oa-month-day" href="/screens/golden?month=2027-07&amp;day=2027-07-31" aria-label="Saturday, July 31, Nothing on this day">
+<b>31</b>
+<span class="oa-month-dots">
+</span>
+</a>
+</div>
+</div>
+<div class="oa-schedule-group">
+<div class="oa-schedule-group-head">
+<h3 class="oa-group-heading">Friday, July 9</h3>
+</div>
+<div class="oa-card oa-schedule-card">
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">4:00 – 4:30 PM</time>
+</p>
+<p class="oa-schedule-row-title">Doors open</p>
+<p class="oa-schedule-row-meta">Main gate</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000002">
+<i class="oa-schedule-row-category">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-07-09T15:00:00Z" data-odeon-time-end="2027-07-09T16:00:00Z">5:00 – 6:00 PM</time>
+</p>
+<p class="oa-schedule-row-title">Making of the festival</p>
+<p class="oa-schedule-row-meta">Talks tent</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000003">
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-07-09T19:00:00Z" data-odeon-time-end="2027-07-09T20:30:00Z">9:00 – 10:30 PM</time>
+</p>
+<p class="oa-schedule-row-title">Les Étoiles</p>
+<p class="oa-schedule-row-meta">Main stage</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-media oa-agenda-thumb">
+<span class="oa-art" style="--art-x:8px;--art-y:46px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-sh4w98" x1="0.005" y1="0" x2="0.995" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.705">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.774">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-sh4w98)">
+</rect>
+</svg>
+</span>
+</span>
+<span class="oa-heart" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004">
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">11:00 PM – 1:00 AM</time>
+</p>
+<p class="oa-schedule-row-title">Night Shift</p>
+<p class="oa-schedule-row-meta">The Club</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart oa-heart-on" role="img" aria-label="Remove from favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+<i class="oa-schedule-divider">
+</i>
+<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000005">
+<i class="oa-schedule-row-category" style="background:#d33f49">
+</i>
+<div class="oa-schedule-row-texts">
+<p class="oa-agenda-when">
+<time class="oa-agenda-time" datetime="2027-07-09T22:30:00Z" data-odeon-time-end="2027-07-10T00:30:00Z">12:30 – 2:30 AM</time>
+</p>
+<p class="oa-schedule-row-title">Aurore</p>
+<p class="oa-schedule-row-meta">The Club</p>
+<span class="oa-schedule-row-live">
+<span class="oa-badge oa-badge-filled">On now</span>
+</span>
+</div>
+<span class="oa-schedule-row-space">
+</span>
+<span class="oa-heart" role="img" aria-label="Add to favorites">
+<svg class="oa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z">
+</path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+<p class="oa-schedule-zone">Times in Central European Time</p>
+</div>
+</section>

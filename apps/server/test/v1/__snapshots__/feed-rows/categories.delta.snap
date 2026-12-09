@@ -1,0 +1,18 @@
+{
+  "proto": 1,
+  "collection": "categories",
+  "cursor": "<cursor>",
+  "epoch": 0,
+  "full": false,
+  "more": false,
+  "upserts": [
+    {
+      "id": "7aac0000-0000-4000-8000-000000000002",
+      "name": "Renommée",
+      "position": 2,
+      "schemaVersion": 1,
+      "updatedAt": "<time>"
+    }
+  ],
+  "tombstones": []
+}

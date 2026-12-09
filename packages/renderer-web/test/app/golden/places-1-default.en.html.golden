@@ -1,0 +1,174 @@
+<section data-block-id="fx-places-default" class="oa-places">
+<div class="oa-places-groups">
+<div class="oa-places-group">
+<ul class="oa-places-grid">
+<li>
+<div class="oa-card oa-places-card">
+<span class="oa-media oa-places-image">
+<span class="oa-art" style="--art-x:-35px;--art-y:69px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-mscjld" x1="0.456" y1="0" x2="0.544" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.718">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.759">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-mscjld)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="5.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 8.5v10">
+</path>
+<path d="M8.5 15.6C5.8 16.1 4 17.1 4 18.3c0 1.7 3.6 3 8 3s8-1.3 8-3c0-1.2-1.8-2.2-4.5-2.7">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-card-texts">
+<span class="oa-places-card-name">Festival grounds</span>
+</span>
+</div>
+</li>
+<li>
+<div class="oa-card oa-places-card">
+<span class="oa-media oa-places-image">
+<span class="oa-art" style="--art-x:28px;--art-y:65px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-lydqig" x1="0.517" y1="0" x2="0.483" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.735">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.738">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-lydqig)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="5.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 8.5v10">
+</path>
+<path d="M8.5 15.6C5.8 16.1 4 17.1 4 18.3c0 1.7 3.6 3 8 3s8-1.3 8-3c0-1.2-1.8-2.2-4.5-2.7">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-card-texts">
+<span class="oa-places-card-name">Main gate</span>
+</span>
+</div>
+</li>
+<li>
+<div class="oa-card oa-places-card">
+<span class="oa-media oa-places-image">
+<span class="oa-art" style="--art-x:-33px;--art-y:66px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-m8dc7f" x1="0.474" y1="0" x2="0.526" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.813">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.645">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-m8dc7f)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="5.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 8.5v10">
+</path>
+<path d="M8.5 15.6C5.8 16.1 4 17.1 4 18.3c0 1.7 3.6 3 8 3s8-1.3 8-3c0-1.2-1.8-2.2-4.5-2.7">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-card-texts">
+<span class="oa-places-card-name">Main stage</span>
+<span class="oa-places-card-excerpt">Open air, standing only.</span>
+</span>
+</div>
+</li>
+<li>
+<div class="oa-card oa-places-card">
+<span class="oa-media oa-places-image">
+<span class="oa-art" style="--art-x:22px;--art-y:-28px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-nmbcoa" x1="0.57" y1="0" x2="0.43" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.703">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.777">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-nmbcoa)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="5.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 8.5v10">
+</path>
+<path d="M8.5 15.6C5.8 16.1 4 17.1 4 18.3c0 1.7 3.6 3 8 3s8-1.3 8-3c0-1.2-1.8-2.2-4.5-2.7">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-card-texts">
+<span class="oa-places-card-name">The Club</span>
+</span>
+</div>
+</li>
+<li>
+<div class="oa-card oa-places-card">
+<span class="oa-media oa-places-image">
+<span class="oa-art" style="--art-x:-39px;--art-y:-27px" aria-hidden="true">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none">
+<defs>
+<linearGradient id="oa-art-nwayd9" x1="0.422" y1="0" x2="0.578" y2="1">
+<stop stop-color="var(--primary)" stop-opacity="0.78">
+</stop>
+<stop offset="1" stop-color="var(--accent)" stop-opacity="0.684">
+</stop>
+</linearGradient>
+</defs>
+<rect width="1" height="1" fill="url(#oa-art-nwayd9)">
+</rect>
+</svg>
+</span>
+<span class="oa-places-glyph">
+<svg class="oa-icon oa-places-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="5.5" r="3" fill="currentColor">
+</circle>
+<path d="M12 8.5v10">
+</path>
+<path d="M8.5 15.6C5.8 16.1 4 17.1 4 18.3c0 1.7 3.6 3 8 3s8-1.3 8-3c0-1.2-1.8-2.2-4.5-2.7">
+</path>
+</svg>
+</span>
+</span>
+<span class="oa-places-card-texts">
+<span class="oa-places-card-name">Talks tent</span>
+</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>

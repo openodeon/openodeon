@@ -1,0 +1,4 @@
+{
+  "$comment": "Deliberate breaking changes to /v1, allowed only between 0.x minors. `pnpm openapi:breaking` prints a ready entry for each unrecorded break.",
+  "breaks": []
+}

@@ -1,0 +1,1262 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: nl\n"
+
+msgid "site.activity.length"
+msgstr "Duur"
+
+msgid "site.activity.minutes"
+msgstr "{minutes} min"
+
+msgid "site.appLink.app"
+msgstr "De app van het evenement"
+
+msgid "site.appLink.appStore"
+msgstr "Download in de App Store"
+
+msgid "site.appLink.googlePlay"
+msgstr "Ontdek het op Google Play"
+
+msgid "site.appLink.missing"
+msgstr "De app staat niet op deze telefoon."
+
+msgid "site.appLink.notListed"
+msgstr "De app staat nog niet in de winkel van deze telefoon."
+
+msgid "site.appLink.open"
+msgstr "Openen in de app"
+
+msgid "site.appLink.qr"
+msgstr "QR-code van deze link"
+
+msgid "site.appLink.safari"
+msgstr "Openen in Safari"
+
+msgid "site.appLink.scan"
+msgstr "Scan deze code met de camera van je telefoon om de app te openen."
+
+msgid "site.appLink.website"
+msgstr "Verder op de website"
+
+msgid "site.appLink.webview"
+msgstr "Gebeurt er niets? Open het menu van deze app en kies ervoor de pagina in je browser te openen."
+
+msgid "site.attribution"
+msgstr "Gemaakt met openodeon"
+
+msgid "site.block.activities.nextAt"
+msgstr "Volgende keer: {day}, {time}"
+
+msgid "site.block.activities.nextOn"
+msgstr "Volgende keer: {day}"
+
+msgid "site.block.activities.search"
+msgstr "Zoeken"
+
+msgid "site.block.activities.seeAll"
+msgstr "Alles bekijken"
+
+msgid "site.block.collection.credit"
+msgstr "{role}: {names}"
+
+msgid "site.block.collection.no"
+msgstr "Nee"
+
+msgid "site.block.collection.yes"
+msgstr "Ja"
+
+msgid "site.block.countdown.days"
+msgstr "{count, plural, one {dag} other {dagen}}"
+
+msgid "site.block.countdown.hours"
+msgstr "{count, plural, one {uur} other {uur}}"
+
+msgid "site.block.countdown.minutes"
+msgstr "{count, plural, one {minuut} other {minuten}}"
+
+msgid "site.block.embed.title"
+msgstr "Ingesloten inhoud"
+
+msgid "site.block.faq.other"
+msgstr "Overig"
+
+msgid "site.block.form.back"
+msgstr "Terug"
+
+msgid "site.block.form.choose"
+msgstr "Kies…"
+
+msgid "site.block.form.continue"
+msgstr "Verder"
+
+msgid "site.block.form.error.closed"
+msgstr "Dit formulier is gesloten."
+
+msgid "site.block.form.error.fields"
+msgstr "Corrigeer het volgende:"
+
+msgid "site.block.form.error.generic"
+msgstr "Het formulier kon niet worden verzonden. Controleer je antwoorden en probeer het opnieuw."
+
+msgid "site.block.form.error.rate"
+msgstr "Te veel inzendingen. Wacht een paar minuten en probeer het opnieuw."
+
+msgid "site.block.form.error.server"
+msgstr "Er ging iets mis aan onze kant. Probeer het later opnieuw."
+
+msgid "site.block.form.error.verify"
+msgstr "We konden je inzending niet verifiëren. Verzend het formulier opnieuw."
+
+msgid "site.block.form.field.consent"
+msgstr "Je toestemming is nodig om dit formulier te verzenden."
+
+msgid "site.block.form.field.date"
+msgstr "Voer een geldige datum in."
+
+msgid "site.block.form.field.duplicate"
+msgstr "Dit e-mailadres is al gebruikt voor dit formulier."
+
+msgid "site.block.form.field.email"
+msgstr "Vul een geldig e-mailadres in."
+
+msgid "site.block.form.field.number"
+msgstr "Voer een getal in."
+
+msgid "site.block.form.field.option"
+msgstr "Kies een van de opties."
+
+msgid "site.block.form.field.phone"
+msgstr "Voer een geldig telefoonnummer in."
+
+msgid "site.block.form.field.range"
+msgstr "Dit getal valt buiten het toegestane bereik."
+
+msgid "site.block.form.field.rangeBetween"
+msgstr "Voer een getal tussen {min} en {max} in."
+
+msgid "site.block.form.field.rangeMax"
+msgstr "Voer een getal van {max} of lager in."
+
+msgid "site.block.form.field.rangeMin"
+msgstr "Voer een getal van {min} of hoger in."
+
+msgid "site.block.form.field.required"
+msgstr "Dit veld is verplicht."
+
+msgid "site.block.form.field.tooLong"
+msgstr "Deze tekst is te lang."
+
+msgid "site.block.form.forwarding"
+msgstr "Je wordt doorgestuurd naar de volgende pagina."
+
+msgid "site.block.form.noscript"
+msgstr "Voor het verzenden van dit formulier is JavaScript nodig."
+
+msgid "site.block.form.required"
+msgstr "verplicht"
+
+msgid "site.block.form.requiredNote"
+msgstr "Velden met een * zijn verplicht."
+
+msgid "site.block.form.send"
+msgstr "Verzenden"
+
+msgid "site.block.form.sending"
+msgstr "Bezig met verzenden…"
+
+msgid "site.block.form.step"
+msgstr "Stap {step} van {total}"
+
+msgid "site.block.form.success"
+msgstr "Bedankt. Je bericht is verzonden."
+
+msgid "site.block.hero.pause"
+msgstr "Video pauzeren"
+
+msgid "site.block.hero.play"
+msgstr "Video afspelen"
+
+msgid "site.block.image.close"
+msgstr "Sluiten"
+
+msgid "site.block.image.label"
+msgstr "Afbeeldingen"
+
+msgid "site.block.image.next"
+msgstr "Volgende afbeelding"
+
+msgid "site.block.image.open"
+msgstr "Schermvullend bekijken"
+
+msgid "site.block.image.position"
+msgstr "{index} van {count}"
+
+msgid "site.block.image.previous"
+msgstr "Vorige afbeelding"
+
+msgid "site.block.lineup.other"
+msgstr "Overig"
+
+msgid "site.block.lineup.search"
+msgstr "Zoeken in de line-up"
+
+msgid "site.block.map.list"
+msgstr "Alles op de kaart"
+
+msgid "site.block.news.pages"
+msgstr "Nieuwspagina's"
+
+msgid "site.block.places.kind.pitch"
+msgstr "Standplaatsen"
+
+msgid "site.block.places.kind.poi"
+msgstr "Bezienswaardigheden"
+
+msgid "site.block.places.kind.room"
+msgstr "Zalen"
+
+msgid "site.block.places.kind.stage"
+msgstr "Podia"
+
+msgid "site.block.places.kind.venue"
+msgstr "Locaties"
+
+msgid "site.block.schedule.allSeasons"
+msgstr "Alle seizoenen"
+
+msgid "site.block.schedule.dayCount"
+msgstr "{date}: {count, plural, =0 {niets} one {# sessie} other {# sessies}}"
+
+msgid "site.block.schedule.days"
+msgstr "Dagen"
+
+msgid "site.block.schedule.doors"
+msgstr "Deuren {time}"
+
+msgid "site.block.schedule.months"
+msgstr "Maanden"
+
+msgid "site.block.schedule.more"
+msgstr "+{count} meer"
+
+msgid "site.block.schedule.nextDay"
+msgstr "Volgende dag: {date}"
+
+msgid "site.block.schedule.nextMonth"
+msgstr "Volgende maand: {month}"
+
+msgid "site.block.schedule.nothingOn"
+msgstr "Niets op deze dag."
+
+msgid "site.block.schedule.pages"
+msgstr "Programmapagina's"
+
+msgid "site.block.schedule.pickDay"
+msgstr "Kies een dag"
+
+msgid "site.block.schedule.previousDay"
+msgstr "Vorige dag: {date}"
+
+msgid "site.block.schedule.previousMonth"
+msgstr "Vorige maand: {month}"
+
+msgid "site.block.schedule.seasons"
+msgstr "Seizoenen"
+
+msgid "site.block.schedule.timeTba"
+msgstr "Tijd wordt nog bekendgemaakt"
+
+msgid "site.block.schedule.today"
+msgstr "Vandaag"
+
+msgid "site.block.sponsors.other"
+msgstr "Overige partners"
+
+msgid "site.block.tickets.buy"
+msgstr "Tickets kopen"
+
+msgid "site.block.tickets.clear"
+msgstr "Wissen"
+
+msgid "site.block.tickets.clearLabel"
+msgstr "Aantallen wissen"
+
+msgid "site.block.tickets.cleared"
+msgstr "Aantallen gewist."
+
+msgid "site.block.tickets.comingSoon"
+msgstr "Binnenkort"
+
+msgid "site.block.tickets.continue"
+msgstr "Verder naar afrekenen"
+
+msgid "site.block.tickets.days"
+msgstr "Geldig op {days}"
+
+msgid "site.block.tickets.free"
+msgstr "Gratis"
+
+msgid "site.block.tickets.less"
+msgstr "Eén minder: {name}"
+
+msgid "site.block.tickets.more"
+msgstr "Eén meer: {name}"
+
+msgid "site.block.tickets.onSale"
+msgstr "In de verkoop"
+
+msgid "site.block.tickets.quantity"
+msgstr "Aantal"
+
+msgid "site.block.tickets.saleFrom"
+msgstr "Te koop vanaf {date}"
+
+msgid "site.block.tickets.shopOpen"
+msgstr "Ticketshop openen in een nieuw tabblad"
+
+msgid "site.block.tickets.shopTitle"
+msgstr "Ticketshop ({provider})"
+
+msgid "site.block.tickets.soldOut"
+msgstr "Uitverkocht"
+
+msgid "site.block.tickets.total"
+msgstr "Totaal {amount}"
+
+msgid "site.block.video.watch"
+msgstr "Bekijk de video"
+
+msgid "site.consent.accept"
+msgstr "Accepteren"
+
+msgid "site.consent.analytics"
+msgstr "Bezoekersstatistieken"
+
+msgid "site.consent.analytics.hint"
+msgstr "Telt bezoeken en laat zien hoe de site wordt gebruikt."
+
+msgid "site.consent.choose"
+msgstr "Kiezen"
+
+msgid "site.consent.marketing"
+msgstr "Advertenties"
+
+msgid "site.consent.marketing.hint"
+msgstr "Laat advertentieplatforms campagnes meten en je elders herkennen."
+
+msgid "site.consent.open"
+msgstr "Privacykeuzes"
+
+msgid "site.consent.refuse"
+msgstr "Weigeren"
+
+msgid "site.consent.save"
+msgstr "Mijn keuze opslaan"
+
+msgid "site.consent.text.analytics"
+msgstr "Met jouw toestemming meten we met cookies hoe deze site wordt gebruikt."
+
+msgid "site.consent.text.both"
+msgstr "Met jouw toestemming gebruiken we cookies om het gebruik van deze site en onze advertenties te meten."
+
+msgid "site.consent.text.marketing"
+msgstr "Met jouw toestemming gebruiken we cookies om onze advertenties te meten en ze aan de juiste mensen te tonen."
+
+msgid "site.consent.title"
+msgstr "Je privacy"
+
+msgid "site.detail.activities"
+msgstr "Activiteiten"
+
+msgid "site.detail.floorPlan"
+msgstr "Plattegrond"
+
+msgid "site.detail.inside"
+msgstr "In {name}"
+
+msgid "site.detail.links"
+msgstr "Links"
+
+msgid "site.detail.map"
+msgstr "Openen in kaarten"
+
+msgid "site.detail.memberOf"
+msgstr "Onderdeel van {name}"
+
+msgid "site.detail.members"
+msgstr "Leden"
+
+msgid "site.detail.schedule"
+msgstr "In het programma"
+
+msgid "site.error.notFound.body"
+msgstr "Er is geen pagina op dit adres."
+
+msgid "site.error.notFound.home"
+msgstr "Terug naar de startpagina"
+
+msgid "site.error.notFound.title"
+msgstr "Pagina niet gevonden"
+
+msgid "site.filter.clear"
+msgstr "Wissen"
+
+msgid "site.filter.clearAll"
+msgstr "Alles wissen"
+
+msgid "site.filter.day"
+msgstr "Dag"
+
+msgid "site.filter.empty"
+msgstr "Niets komt overeen met deze filters."
+
+msgid "site.filter.place"
+msgstr "Locatie"
+
+msgid "site.filter.results"
+msgstr "{count, plural, one {# resultaat} other {# resultaten}}"
+
+msgid "site.filter.search"
+msgstr "Zoeken"
+
+msgid "site.filter.selected"
+msgstr "{count, plural, one {# geselecteerd} other {# geselecteerd}}"
+
+msgid "site.filter.show"
+msgstr "{count, plural, one {# resultaat tonen} other {# resultaten tonen}}"
+
+msgid "site.filter.type"
+msgstr "Type"
+
+msgid "site.frame.placeholder"
+msgstr "Inhoud van {host}"
+
+msgid "site.language.banner.dismiss"
+msgstr "Sluiten"
+
+msgid "site.language.banner.switch"
+msgstr "Bekijken in het {language}"
+
+msgid "site.language.banner.text"
+msgstr "Deze pagina is beschikbaar in het {language}."
+
+msgid "site.link.music"
+msgstr "Muziek"
+
+msgid "site.link.other"
+msgstr "Link"
+
+msgid "site.link.social"
+msgstr "Sociale media"
+
+msgid "site.link.tickets"
+msgstr "Tickets"
+
+msgid "site.link.video"
+msgstr "Video"
+
+msgid "site.link.website"
+msgstr "Website"
+
+msgid "site.map.credits"
+msgstr "Bronvermelding van de kaart tonen"
+
+msgid "site.map.gestures.cmd"
+msgstr "Houd ⌘ ingedrukt en scrol om in te zoomen op de kaart"
+
+msgid "site.map.gestures.ctrl"
+msgstr "Houd Ctrl ingedrukt en scrol om in te zoomen op de kaart"
+
+msgid "site.map.gestures.touch"
+msgstr "Gebruik twee vingers om de kaart te verplaatsen"
+
+msgid "site.map.label"
+msgstr "Kaart"
+
+msgid "site.map.locate"
+msgstr "Mijn locatie tonen"
+
+msgid "site.map.locateFailed"
+msgstr "Je locatie is niet beschikbaar"
+
+msgid "site.map.locateOutside"
+msgstr "Je bent niet op deze kaart"
+
+msgid "site.map.north"
+msgstr "Kaart naar het noorden draaien"
+
+msgid "site.map.popupClose"
+msgstr "Sluiten"
+
+msgid "site.map.show"
+msgstr "Op de kaart tonen"
+
+msgid "site.map.zoomIn"
+msgstr "Inzoomen"
+
+msgid "site.map.zoomOut"
+msgstr "Uitzoomen"
+
+msgid "site.nav.footer"
+msgstr "Links in de voettekst"
+
+msgid "site.nav.languages"
+msgstr "Taal"
+
+msgid "site.nav.main"
+msgstr "Hoofdmenu"
+
+msgid "site.nav.menu"
+msgstr "Menu"
+
+msgid "site.nav.skip"
+msgstr "Naar de inhoud"
+
+msgid "site.pager.next"
+msgstr "Volgende"
+
+msgid "site.pager.previous"
+msgstr "Vorige"
+
+msgid "site.pager.status"
+msgstr "Pagina {page} van {pages}"
+
+msgid "site.preview.note"
+msgstr "Voorbeeld: dit is het concept van de site, niet wat bezoekers zien."
+
+msgid "site.quick.close"
+msgstr "Sluiten"
+
+msgid "site.quick.label"
+msgstr "Voorbeeld"
+
+msgid "site.quick.open"
+msgstr "Volledige pagina openen"
+
+msgid "site.schedule.noPlace"
+msgstr "Locatie volgt nog"
+
+msgid "site.session.age"
+msgstr "Leeftijd"
+
+msgid "site.session.cancelled"
+msgstr "Geannuleerd"
+
+msgid "site.session.fewLeft"
+msgstr "Nog maar enkele tickets"
+
+msgid "site.session.free"
+msgstr "Gratis"
+
+msgid "site.session.minimumAge"
+msgstr "{age}+"
+
+msgid "site.session.postponed"
+msgstr "Uitgesteld"
+
+msgid "site.session.presentedWith"
+msgstr "Samen met"
+
+msgid "site.session.soldOut"
+msgstr "Uitverkocht"
+
+msgid "site.session.tickets"
+msgstr "Tickets"
+
+msgid "site.session.times"
+msgstr "{count, plural, one {# keer} other {# keer}}"
+
+msgid "site.session.with"
+msgstr "Met"
+
+msgid "site.session.withNames"
+msgstr "met {names}"
+
+msgid "site.tickets.acceptRequired"
+msgstr "Accepteer de verkoopvoorwaarden om verder te gaan."
+
+msgid "site.tickets.acceptTerms"
+msgstr "Ik accepteer de verkoopvoorwaarden"
+
+msgid "site.tickets.alreadyPaid"
+msgstr "Deze bestelling is al betaald."
+
+msgid "site.tickets.attemptsExhausted"
+msgstr "De betaling van deze bestelling is te vaak gestart. Kies je tickets opnieuw."
+
+msgid "site.tickets.backToTickets"
+msgstr "Naar de ticketpagina"
+
+msgid "site.tickets.basketBanner"
+msgstr "{count, plural, one {# ticket in je winkelmand} other {# tickets in je winkelmand}}"
+
+msgid "site.tickets.basketEmptied"
+msgstr "Je winkelmand is leeg."
+
+msgid "site.tickets.belowMinimum"
+msgstr "Het totaal ligt onder het kleinste bedrag dat met een kaart betaald kan worden."
+
+msgid "site.tickets.belowMinimumCode"
+msgstr "Met deze code ligt het totaal onder het kleinste bedrag dat met een kaart kan worden betaald. Voeg tickets toe of verwijder de code."
+
+msgid "site.tickets.busy"
+msgstr "Er kopen nu veel mensen. We proberen het opnieuw…"
+
+msgid "site.tickets.calendar"
+msgstr "Aan agenda toevoegen"
+
+msgid "site.tickets.cancel"
+msgstr "Annuleren"
+
+msgid "site.tickets.change"
+msgstr "Tickets wijzigen"
+
+msgid "site.tickets.checkFields"
+msgstr "Verbeter de velden die hieronder zijn aangegeven."
+
+msgid "site.tickets.checkout.title"
+msgstr "Tickets"
+
+msgid "site.tickets.chooseOne"
+msgstr "Kies minstens één ticket."
+
+msgid "site.tickets.closed"
+msgstr "Er zijn hier nu geen tickets te koop."
+
+msgid "site.tickets.code.applied"
+msgstr "Code {code} toegepast."
+
+msgid "site.tickets.code.apply"
+msgstr "Toepassen"
+
+msgid "site.tickets.code.checking"
+msgstr "Bezig met controleren…"
+
+msgid "site.tickets.code.help"
+msgstr "Een code kan prijzen verlagen of tickets tonen die niet in de lijst staan."
+
+msgid "site.tickets.code.invalid"
+msgstr "Deze code is niet geldig."
+
+msgid "site.tickets.code.label"
+msgstr "Actie- of toegangscode"
+
+msgid "site.tickets.code.limit"
+msgstr "{type}: je code geldt voor hoogstens {available} daarvan in deze bestelling."
+
+msgid "site.tickets.code.line"
+msgstr "{type} kan alleen met een code worden gekocht."
+
+msgid "site.tickets.code.lost"
+msgstr "Je code geldt niet meer en is verwijderd. Tickets die hem nodig hadden, zijn uit je keuze gehaald."
+
+msgid "site.tickets.code.maxPerOrder"
+msgstr "Tickets per bestelling met deze code: {count}."
+
+msgid "site.tickets.code.none"
+msgstr "Geeft toegang tot tickets die voor codehouders zijn gereserveerd"
+
+msgid "site.tickets.code.orderRemoved"
+msgstr "De code is uit je bestelling verwijderd."
+
+msgid "site.tickets.code.orderUpdated"
+msgstr "Je bestelling is bijgewerkt met code {code}."
+
+msgid "site.tickets.code.percent"
+msgstr "{value} % korting"
+
+msgid "site.tickets.code.rate"
+msgstr "Er zijn te veel codes geprobeerd vanaf je netwerk. Probeer het over {minutes} minuten opnieuw."
+
+msgid "site.tickets.code.remove"
+msgstr "Code verwijderen"
+
+msgid "site.tickets.code.removed"
+msgstr "Code verwijderd."
+
+msgid "site.tickets.code.set"
+msgstr "{amount} per ticket"
+
+msgid "site.tickets.code.subtract"
+msgstr "{amount} korting per ticket"
+
+msgid "site.tickets.code.title"
+msgstr "Heb je een code?"
+
+msgid "site.tickets.code.unlocked"
+msgstr "Met je code"
+
+msgid "site.tickets.code.updating"
+msgstr "Je bestelling wordt bijgewerkt…"
+
+msgid "site.tickets.code.validUntil"
+msgstr "Geldig tot {date}."
+
+msgid "site.tickets.confirming"
+msgstr "Je betaling wordt bevestigd…"
+
+msgid "site.tickets.continue"
+msgstr "Verder"
+
+msgid "site.tickets.copied"
+msgstr "Link gekopieerd."
+
+msgid "site.tickets.details.title"
+msgstr "Je gegevens"
+
+msgid "site.tickets.discount"
+msgstr "Korting met code {code}"
+
+msgid "site.tickets.editHolder"
+msgstr "Naam wijzigen"
+
+msgid "site.tickets.email"
+msgstr "E-mail"
+
+msgid "site.tickets.emailHelp"
+msgstr "Je tickets en je bon worden hierheen gestuurd."
+
+msgid "site.tickets.empty"
+msgstr "Je winkelmand is leeg. Kies hierboven een aantal, of een voorstelling in het programma."
+
+msgid "site.tickets.emptyBasket"
+msgstr "Winkelmand legen"
+
+msgid "site.tickets.expired"
+msgstr "Je reservering is verlopen en de tickets zijn weer te koop. Je keuze staat er nog: ga verder om ze opnieuw te reserveren."
+
+msgid "site.tickets.failed"
+msgstr "Er ging iets mis. Probeer het opnieuw."
+
+msgid "site.tickets.find.intro"
+msgstr "Vul het e-mailadres van je bestelling in, dan sturen we je de links naar je bestellingen."
+
+msgid "site.tickets.find.rate"
+msgstr "Te veel aanvragen voor dit adres. Probeer het over een uur opnieuw."
+
+msgid "site.tickets.find.send"
+msgstr "Links versturen"
+
+msgid "site.tickets.find.sent"
+msgstr "Als dit adres bestellingen heeft voor dit evenement, is er een e-mail met de links onderweg."
+
+msgid "site.tickets.find.title"
+msgstr "Mijn bestellingen vinden"
+
+msgid "site.tickets.free"
+msgstr "Gratis"
+
+msgid "site.tickets.getFree"
+msgstr "Mijn tickets ontvangen"
+
+msgid "site.tickets.heldAnnounce"
+msgstr "Nog {minutes} minuten om je bestelling af te ronden."
+
+msgid "site.tickets.heldBanner"
+msgstr "Tickets gereserveerd voor {time}: rond je bestelling af"
+
+msgid "site.tickets.heldFor"
+msgstr "Je tickets zijn {time} voor je gereserveerd."
+
+msgid "site.tickets.holdLost"
+msgstr "Deze bestelling kan niet meer betaald worden: de reservering is verlopen. Kies je tickets opnieuw."
+
+msgid "site.tickets.holder"
+msgstr "Ticket {n}: naam van de houder"
+
+msgid "site.tickets.holderName"
+msgstr "Naam van de houder"
+
+msgid "site.tickets.holders"
+msgstr "Namen op de tickets"
+
+msgid "site.tickets.holding"
+msgstr "Je tickets worden gereserveerd…"
+
+msgid "site.tickets.invalidEmail"
+msgstr "Vul een geldig e-mailadres in."
+
+msgid "site.tickets.less"
+msgstr "Eén minder: {type}"
+
+msgid "site.tickets.line"
+msgstr "{quantity} × {type}"
+
+msgid "site.tickets.lineCancelled"
+msgstr "{type}: deze voorstelling is geannuleerd."
+
+msgid "site.tickets.lineEnded"
+msgstr "De verkoop van {type} is afgelopen."
+
+msgid "site.tickets.lineMax"
+msgstr "{type}: hoogstens {count} per bestelling."
+
+msgid "site.tickets.lineMin"
+msgstr "{type}: minstens {count} per bestelling."
+
+msgid "site.tickets.lineNotOnSale"
+msgstr "{type} is nog niet te koop."
+
+msgid "site.tickets.lineUnavailable"
+msgstr "{type} kan hier niet gekocht worden."
+
+msgid "site.tickets.loading"
+msgstr "Laden…"
+
+msgid "site.tickets.mail.deviceCode.ignore"
+msgstr "Heb je deze code niet aangevraagd, dan kun je deze e-mail negeren. Deel hem met niemand: hij opent je tickets."
+
+msgid "site.tickets.mail.deviceCode.intro"
+msgstr "Voer deze code in de app van {event} in om de tickets van dit adres op je telefoon te zien:"
+
+msgid "site.tickets.mail.deviceCode.subject"
+msgstr "{code} is je code voor {event}"
+
+msgid "site.tickets.mail.deviceCode.validity"
+msgstr "Hij is tien minuten geldig."
+
+msgid "site.tickets.mail.holder"
+msgstr "Houder: {name}"
+
+msgid "site.tickets.mail.intro"
+msgstr "Bedankt, {name}. Je bestelling {code} is bevestigd."
+
+msgid "site.tickets.mail.lookup.ignore"
+msgstr "Als je deze e-mail niet hebt aangevraagd, kun je hem negeren."
+
+msgid "site.tickets.mail.lookup.intro"
+msgstr "Dit zijn de bestellingen van dit adres voor {event}:"
+
+msgid "site.tickets.mail.lookup.order"
+msgstr "Bestelling {code}: {url}"
+
+msgid "site.tickets.mail.lookup.subject"
+msgstr "Je bestellingen voor {event}"
+
+msgid "site.tickets.mail.order"
+msgstr "Je bestelling, het betalingsbewijs en alle tickets: {url}"
+
+msgid "site.tickets.mail.receipt"
+msgstr "Betalingsbewijs {number}"
+
+msgid "site.tickets.mail.refund.cancelled"
+msgstr "Je bestelling {code} is geannuleerd voordat je betaling binnenkwam, dus hebben we {amount} terugbetaald."
+
+msgid "site.tickets.mail.refund.duplicate"
+msgstr "Je bestelling {code} is twee keer betaald, dus hebben we de tweede betaling van {amount} terugbetaald."
+
+msgid "site.tickets.mail.refund.issued"
+msgstr "Uitgegeven op {date}"
+
+msgid "site.tickets.mail.refund.late"
+msgstr "De tickets van je bestelling {code} waren niet meer beschikbaar toen je betaling binnenkwam, dus hebben we {amount} terugbetaald. Het kan een paar dagen duren voor dit op je afschrift staat."
+
+msgid "site.tickets.mail.refund.of"
+msgstr "Het betaalt betalingsbewijs {number} terug."
+
+msgid "site.tickets.mail.refund.receipt"
+msgstr "Terugbetalingsbewijs {number}"
+
+msgid "site.tickets.mail.refund.staff"
+msgstr "We hebben {amount} van je bestelling {code} terugbetaald. Het kan enkele dagen duren voordat het op je afschrift staat."
+
+msgid "site.tickets.mail.refund.subject"
+msgstr "Je betaling voor {event} is terugbetaald"
+
+msgid "site.tickets.mail.refund.tax"
+msgstr "Terugbetaalde belasting tegen {rate} %: {amount}"
+
+msgid "site.tickets.mail.refund.total"
+msgstr "Terugbetaald: {amount}"
+
+msgid "site.tickets.mail.share"
+msgstr "Dit ticket delen: {url}"
+
+msgid "site.tickets.mail.subject"
+msgstr "Je tickets: {event}"
+
+msgid "site.tickets.mail.tax"
+msgstr "Inclusief {rate} % belasting: {amount}"
+
+msgid "site.tickets.mail.test"
+msgstr "Testbestelling: deze tickets geven geen toegang."
+
+msgid "site.tickets.mail.ticket"
+msgstr "Ticket {n}: {name}"
+
+msgid "site.tickets.mail.total"
+msgstr "Totaal: {amount}"
+
+msgid "site.tickets.missing"
+msgstr "Uitverkocht, en niet in je bestelling: {lines}. De rest is voor je gereserveerd."
+
+msgid "site.tickets.more"
+msgstr "Eén meer: {type}"
+
+msgid "site.tickets.name"
+msgstr "Volledige naam"
+
+msgid "site.tickets.noWithdrawal"
+msgstr "Voor tickets voor een evenement op een vaste datum geldt geen herroepingsrecht van 14 dagen."
+
+msgid "site.tickets.noscript"
+msgstr "Voor het kopen van tickets is JavaScript nodig. Zet het aan in je browser, of gebruik een andere browser, om je tickets te kiezen en te betalen."
+
+msgid "site.tickets.notFound"
+msgstr "We konden deze bestelling niet vinden. De link is misschien onvolledig of niet meer geldig."
+
+msgid "site.tickets.offline"
+msgstr "Je apparaat kon ons niet bereiken. Controleer je verbinding en probeer het opnieuw."
+
+msgid "site.tickets.order.title"
+msgstr "Je bestelling"
+
+msgid "site.tickets.orderCode"
+msgstr "Bestelling {code}"
+
+msgid "site.tickets.paidIntro"
+msgstr "Bedankt. Je tickets staan hieronder en zijn naar {email} gestuurd."
+
+msgid "site.tickets.pass.book"
+msgstr "Boeken"
+
+msgid "site.tickets.pass.bookSession"
+msgstr "{session} boeken"
+
+msgid "site.tickets.pass.booked"
+msgstr "Geboekt: {session}."
+
+msgid "site.tickets.pass.bookedWith"
+msgstr "Geboekt met deze pas"
+
+msgid "site.tickets.pass.booking"
+msgstr "Bezig met boeken…"
+
+msgid "site.tickets.pass.bookingCancelled"
+msgstr "Boeking geannuleerd: {session}."
+
+msgid "site.tickets.pass.bookings"
+msgstr "Je boekingen"
+
+msgid "site.tickets.pass.cancelBooking"
+msgstr "Deze boeking annuleren"
+
+msgid "site.tickets.pass.cancelBookingOf"
+msgstr "De boeking van {session} annuleren"
+
+msgid "site.tickets.pass.closesAt"
+msgstr "Boeken sluit {date}."
+
+msgid "site.tickets.pass.error.already"
+msgstr "Je hebt deze voorstelling al geboekt."
+
+msgid "site.tickets.pass.error.checkedIn"
+msgstr "Deze boeking is bij de ingang gebruikt en kan niet worden geannuleerd."
+
+msgid "site.tickets.pass.error.pass"
+msgstr "Met deze pas kun je niet meer boeken. Neem contact op met de organisator."
+
+msgid "site.tickets.pass.error.rate"
+msgstr "Te veel boekingen in korte tijd. Probeer het over {minutes} minuten opnieuw."
+
+msgid "site.tickets.pass.error.unavailable"
+msgstr "Boeken is nu niet mogelijk."
+
+msgid "site.tickets.pass.manage"
+msgstr "Voorstellingen boeken met deze pas"
+
+msgid "site.tickets.pass.noBookings"
+msgstr "Nog geen voorstelling geboekt."
+
+msgid "site.tickets.pass.noOverlap"
+msgstr "Twee boekingen mogen niet overlappen."
+
+msgid "site.tickets.pass.noSessions"
+msgstr "Er zijn nu geen voorstellingen om te boeken."
+
+msgid "site.tickets.pass.sessions"
+msgstr "Voorstellingen die je kunt boeken"
+
+msgid "site.tickets.pass.state.booked"
+msgstr "Geboekt"
+
+msgid "site.tickets.pass.state.cancelled"
+msgstr "Deze voorstelling is geannuleerd."
+
+msgid "site.tickets.pass.state.closed"
+msgstr "Boeken is gesloten."
+
+msgid "site.tickets.pass.state.noUses"
+msgstr "Geen boekingen meer over op deze pas."
+
+msgid "site.tickets.pass.state.notOpen"
+msgstr "Boeken opent {date}."
+
+msgid "site.tickets.pass.state.overlaps"
+msgstr "Overlapt met {session}, dat je geboekt hebt."
+
+msgid "site.tickets.pass.state.soldOut"
+msgstr "Uitverkocht"
+
+msgid "site.tickets.pass.unlimited"
+msgstr "Boekt zoveel voorstellingen als je wilt."
+
+msgid "site.tickets.pass.usesLeft"
+msgstr "Boekingen over: {left} van {max}"
+
+msgid "site.tickets.passes"
+msgstr "Passe-partouts en dagtickets"
+
+msgid "site.tickets.pay"
+msgstr "Betalen"
+
+msgid "site.tickets.paying"
+msgstr "Even geduld…"
+
+msgid "site.tickets.paymentRefusedTest"
+msgstr "Testmodus: de betaalprovider heeft deze betaling niet gestart. Het antwoord: {message}"
+
+msgid "site.tickets.paymentUnavailable"
+msgstr "Betalen kan nu niet. Je tickets blijven gereserveerd: probeer het zo opnieuw."
+
+msgid "site.tickets.pick.title"
+msgstr "Kies je tickets"
+
+msgid "site.tickets.price.was"
+msgstr "Normale prijs:"
+
+msgid "site.tickets.price.withCode"
+msgstr "met code {code}"
+
+msgid "site.tickets.print"
+msgstr "Afdrukken"
+
+msgid "site.tickets.qrLabel"
+msgstr "QR-code van ticket {type}"
+
+msgid "site.tickets.quantity"
+msgstr "Aantal"
+
+msgid "site.tickets.rateLimited"
+msgstr "Te veel bestellingen vanaf je netwerk. Probeer het over {minutes} minuten opnieuw."
+
+msgid "site.tickets.receipt"
+msgstr "Bon"
+
+msgid "site.tickets.receiptDate"
+msgstr "Uitgegeven op {date}"
+
+msgid "site.tickets.receiptDiscount"
+msgstr "Inclusief {amount} korting met code {code}."
+
+msgid "site.tickets.receiptNumber"
+msgstr "Bonnummer {number}"
+
+msgid "site.tickets.receiptSeller"
+msgstr "Verkocht door"
+
+msgid "site.tickets.receiptTax"
+msgstr "Btw {rate} %: {tax} van {gross}"
+
+msgid "site.tickets.receiptTaxId"
+msgstr "Btw-nummer {id}"
+
+msgid "site.tickets.refundOf"
+msgstr "Betaalt bonnummer {number} terug"
+
+msgid "site.tickets.refundReceipt"
+msgstr "Terugbetalingsbon"
+
+msgid "site.tickets.refundTax"
+msgstr "Terugbetaalde btw {rate} %: {tax} van {gross}"
+
+msgid "site.tickets.refundTotal"
+msgstr "Terugbetaald"
+
+msgid "site.tickets.release"
+msgstr "Bestelling annuleren"
+
+msgid "site.tickets.releaseAsk"
+msgstr "Deze bestelling annuleren? De tickets gaan weer in de verkoop en je winkelmand wordt geleegd. Er is niets afgeschreven."
+
+msgid "site.tickets.releaseConfirm"
+msgstr "Ja, mijn tickets vrijgeven"
+
+msgid "site.tickets.releaseKeep"
+msgstr "Tickets houden"
+
+msgid "site.tickets.releaseStarted"
+msgstr "Voor deze bestelling is een betaling gestart. De tickets gaan weer in de verkoop zodra die betaalpagina verloopt, binnen 30 minuten. Er is niets afgeschreven."
+
+msgid "site.tickets.released"
+msgstr "Je bestelling is geannuleerd en de tickets zijn weer te koop. Er is niets afgeschreven."
+
+msgid "site.tickets.releasedApp"
+msgstr "Sluit deze pagina om terug te gaan naar de app."
+
+msgid "site.tickets.releasing"
+msgstr "Bezig met vrijgeven…"
+
+msgid "site.tickets.remove"
+msgstr "Verwijderen"
+
+msgid "site.tickets.removeSession"
+msgstr "{session} verwijderen"
+
+msgid "site.tickets.required"
+msgstr "Dit veld is verplicht."
+
+msgid "site.tickets.reserving"
+msgstr "Je tickets worden gereserveerd…"
+
+msgid "site.tickets.reservingNote"
+msgstr "Dit duurt een paar seconden. Eenmaal gereserveerd worden je tickets 10 minuten voor je vastgehouden."
+
+msgid "site.tickets.returningToApp"
+msgstr "Terug naar de app…"
+
+msgid "site.tickets.salesClosed"
+msgstr "De ticketverkoop is gesloten."
+
+msgid "site.tickets.save"
+msgstr "Opslaan"
+
+msgid "site.tickets.saveToApp"
+msgstr "Bewaren in de app"
+
+msgid "site.tickets.saveToAppNote"
+msgstr "Bewaart je tickets in de app van het evenement, waar ze ook zonder verbinding te zien zijn."
+
+msgid "site.tickets.saved"
+msgstr "Opgeslagen."
+
+msgid "site.tickets.seeOrder"
+msgstr "Naar je tickets"
+
+msgid "site.tickets.sessionGone"
+msgstr "Een voorstelling in je winkelmand is niet meer te koop en is eruit gehaald."
+
+msgid "site.tickets.sessions"
+msgstr "Voorstellingen"
+
+msgid "site.tickets.share"
+msgstr "Dit ticket delen"
+
+msgid "site.tickets.shareLink"
+msgstr "Link naar dit ticket"
+
+msgid "site.tickets.shareText"
+msgstr "Je ticket: {type}"
+
+msgid "site.tickets.soldOutLines"
+msgstr "Uitverkocht: {lines}."
+
+msgid "site.tickets.state.cancelled"
+msgstr "Deze bestelling is geannuleerd. De tickets zijn niet meer geldig."
+
+msgid "site.tickets.state.comingSoon"
+msgstr "Nog niet te koop"
+
+msgid "site.tickets.state.ended"
+msgstr "Verkoop afgelopen"
+
+msgid "site.tickets.state.expired"
+msgstr "Deze bestelling is verlopen voordat ze betaald werd. Er is niets afgeschreven en de tickets zijn weer te koop."
+
+msgid "site.tickets.state.fewLeft"
+msgstr "Nog maar een paar"
+
+msgid "site.tickets.state.held"
+msgstr "Deze bestelling is nog niet betaald. Er is niets afgeschreven. Je kunt ze afronden op de ticketpagina zolang ze gereserveerd is."
+
+msgid "site.tickets.state.inCheckout"
+msgstr "Alle resterende tickets worden nu afgerekend, probeer het over een paar minuten opnieuw"
+
+msgid "site.tickets.state.pending"
+msgstr "Je bank bevestigt je betaling. Je tickets komen per e-mail zodra dat gebeurd is."
+
+msgid "site.tickets.state.soldOut"
+msgstr "Uitverkocht"
+
+msgid "site.tickets.step.details"
+msgstr "Je gegevens"
+
+msgid "site.tickets.step.payment"
+msgstr "Betaling"
+
+msgid "site.tickets.step.tickets"
+msgstr "Tickets"
+
+msgid "site.tickets.steps"
+msgstr "Stappen van je bestelling"
+
+msgid "site.tickets.stockShort"
+msgstr "Er zijn er minder over dan je vroeg:"
+
+msgid "site.tickets.stockShortConfirm"
+msgstr "Reserveer wat er over is"
+
+msgid "site.tickets.stockShortKeep"
+msgstr "Mijn keuze wijzigen"
+
+msgid "site.tickets.stockShortLine"
+msgstr "{type}: nog {available}"
+
+msgid "site.tickets.taxIncluded"
+msgstr "Inclusief {tax} btw"
+
+msgid "site.tickets.taxNote"
+msgstr "Prijzen inclusief belasting."
+
+msgid "site.tickets.terms"
+msgstr "Verkoopvoorwaarden"
+
+msgid "site.tickets.testMode"
+msgstr "Testmodus: deze bestelling wordt met testkaarten betaald en de tickets geven geen toegang."
+
+msgid "site.tickets.testTicket"
+msgstr "Testticket: geen toegang"
+
+msgid "site.tickets.testUnavailable"
+msgstr "Testbestellingen zijn hier niet beschikbaar."
+
+msgid "site.tickets.ticket.title"
+msgstr "Je ticket"
+
+msgid "site.tickets.ticketBlocked"
+msgstr "Dit ticket is geblokkeerd. Neem contact op met de organisator."
+
+msgid "site.tickets.ticketCancelled"
+msgstr "Dit ticket is geannuleerd."
+
+msgid "site.tickets.ticketHolder"
+msgstr "Houder: {name}"
+
+msgid "site.tickets.ticketOf"
+msgstr "Ticket {n} van {count}"
+
+msgid "site.tickets.tickets"
+msgstr "Tickets"
+
+msgid "site.tickets.tooManyHeld"
+msgstr "Je netwerk heeft al veel onbetaalde tickets gereserveerd. Betaal ze of wacht tot ze vrijkomen, en probeer het dan opnieuw."
+
+msgid "site.tickets.total"
+msgstr "Totaal"
+
+msgid "site.tickets.undo"
+msgstr "Ongedaan maken"
+
+msgid "site.tickets.validOn"
+msgstr "Geldig op {days}"
+
+msgid "site.unavailable.body"
+msgstr "Deze website is op dit moment niet beschikbaar. Kom later terug."
+
+msgid "site.unavailable.title"
+msgstr "Tijdelijk niet beschikbaar"

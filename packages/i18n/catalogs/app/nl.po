@@ -1,0 +1,1421 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 20:29+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: nl\n"
+
+msgid "app.activities.days"
+msgstr "{first} – {last}"
+
+msgid "app.activities.now"
+msgstr "Nu"
+
+msgid "app.activities.other"
+msgstr "Overig"
+
+msgid "app.activities.search"
+msgstr "Zoeken op titel"
+
+msgid "app.activities.seeAll"
+msgstr "Alles"
+
+msgid "app.activity.plural"
+msgstr "Activiteiten"
+
+msgid "app.activity.sessions"
+msgstr "Tijden"
+
+msgid "app.back"
+msgstr "Terug"
+
+msgid "app.bar.day"
+msgstr "Dag {day} van {days}"
+
+msgid "app.bar.offline"
+msgstr "Offline"
+
+msgid "app.countdown.days"
+msgstr "{count, plural, one {# dag} other {# dagen}}"
+
+msgid "app.countdown.hours"
+msgstr "{count, plural, one {# uur} other {# uur}}"
+
+msgid "app.countdown.minutes"
+msgstr "{count, plural, one {# minuut} other {# minuten}}"
+
+msgid "app.countdown.seconds"
+msgstr "{count, plural, one {# seconde} other {# seconden}}"
+
+msgid "app.default.comingUp"
+msgstr "Binnenkort"
+
+msgid "app.default.latestNews"
+msgstr "Laatste nieuws"
+
+msgid "app.default.partners"
+msgstr "Partners"
+
+msgid "app.default.startsIn"
+msgstr "Begint over"
+
+msgid "app.default.upNext"
+msgstr "Hierna"
+
+msgid "app.detail.links"
+msgstr "Links"
+
+msgid "app.error.generic"
+msgstr "Er ging iets mis. Controleer je verbinding en probeer het opnieuw."
+
+msgid "app.favorite.add"
+msgstr "Toevoegen aan favorieten"
+
+msgid "app.favorite.remove"
+msgstr "Verwijderen uit favorieten"
+
+msgid "app.favorites.empty"
+msgstr "Nog geen favorieten"
+
+msgid "app.favorites.empty.hint"
+msgstr "Tik op het hartje bij een programmaonderdeel of artiest om het hier te bewaren."
+
+msgid "app.favorites.people"
+msgstr "Personen"
+
+msgid "app.favorites.title"
+msgstr "Mijn programma"
+
+msgid "app.filter.all"
+msgstr "Alles"
+
+msgid "app.filter.clear"
+msgstr "Wissen"
+
+msgid "app.filter.clearAll"
+msgstr "Alles wissen"
+
+msgid "app.filter.day"
+msgstr "Dag"
+
+msgid "app.filter.empty"
+msgstr "Niets komt overeen met deze filters."
+
+msgid "app.filter.noMatch"
+msgstr "Niets komt overeen met dit filter."
+
+msgid "app.filter.place"
+msgstr "Locatie"
+
+msgid "app.filter.results"
+msgstr "{count, plural, one {# resultaat} other {# resultaten}}"
+
+msgid "app.filter.search"
+msgstr "Zoeken"
+
+msgid "app.filter.selected"
+msgstr "{count, plural, one {# geselecteerd} other {# geselecteerd}}"
+
+msgid "app.filter.show"
+msgstr "{count, plural, one {# resultaat tonen} other {# resultaten tonen}}"
+
+msgid "app.filter.tags"
+msgstr "Filteren"
+
+msgid "app.filter.type"
+msgstr "Type"
+
+msgid "app.form.close"
+msgstr "Sluiten"
+
+msgid "app.form.discard"
+msgstr "Weggooien"
+
+msgid "app.form.discardBody"
+msgstr "Wat je in dit formulier hebt ingevuld, gaat verloren."
+
+msgid "app.form.discardTitle"
+msgstr "Antwoorden weggooien?"
+
+msgid "app.form.keep"
+msgstr "Verder invullen"
+
+msgid "app.form.open"
+msgstr "Formulier openen"
+
+msgid "app.go.banner"
+msgstr "Voorbeeld van het concept"
+
+msgid "app.go.cameraUsage"
+msgstr "openodeon Go gebruikt de camera om de QR-code van een voorbeeldlink te scannen."
+
+msgid "app.go.cancel"
+msgstr "Annuleren"
+
+msgid "app.go.clipboard.empty"
+msgstr "Er staat geen voorbeeldlink op het klembord."
+
+msgid "app.go.close"
+msgstr "Voorbeeld sluiten"
+
+msgid "app.go.error.expired.body"
+msgstr "Vraag een nieuwe aan. Die wordt gemaakt in de app-editor van openodeon."
+
+msgid "app.go.error.expired.title"
+msgstr "Deze voorbeeldlink is verlopen"
+
+msgid "app.go.error.invalid.body"
+msgstr "Scan de QR-code opnieuw of vraag de link nog eens aan."
+
+msgid "app.go.error.invalid.title"
+msgstr "Dit is geen voorbeeldlink"
+
+msgid "app.go.error.offline.body"
+msgstr "Controleer je verbinding en probeer het opnieuw."
+
+msgid "app.go.error.offline.title"
+msgstr "De server is niet bereikbaar"
+
+msgid "app.go.error.unsupported.body"
+msgstr "Dit voorbeeld heeft een nieuwere versie van openodeon Go nodig."
+
+msgid "app.go.error.unsupported.title"
+msgstr "Werk openodeon Go bij"
+
+msgid "app.go.host"
+msgstr "Van {host}"
+
+msgid "app.go.intro"
+msgstr "Bekijk de app van een evenement op je telefoon terwijl die wordt gebouwd. Scan de QR-code die openodeon toont, of open een voorbeeldlink."
+
+msgid "app.go.launch"
+msgstr "Opstartscherm"
+
+msgid "app.go.menu.button"
+msgstr "Zwevende knop"
+
+msgid "app.go.menu.launch"
+msgstr "Opstartscherm tonen"
+
+msgid "app.go.menu.open"
+msgstr "Voorbeeldmenu openen"
+
+msgid "app.go.menu.reload"
+msgstr "Concept opnieuw laden"
+
+msgid "app.go.menu.shake"
+msgstr "Is de knop verborgen, schud dan het apparaat om dit menu te openen."
+
+msgid "app.go.opening"
+msgstr "Voorbeeld openen…"
+
+msgid "app.go.paste"
+msgstr "Link plakken"
+
+msgid "app.go.scan"
+msgstr "QR-code scannen"
+
+msgid "app.go.scan.denied"
+msgstr "openodeon Go heeft de camera nodig om een QR-code te scannen. Sta dit toe in Instellingen of plak de link."
+
+msgid "app.go.scan.hint"
+msgstr "Richt de camera op de QR-code die openodeon toont."
+
+msgid "app.go.scan.settings"
+msgstr "Instellingen openen"
+
+msgid "app.go.scan.unavailable"
+msgstr "Dit apparaat kan geen QR-code scannen. Plak de link."
+
+msgid "app.go.updated"
+msgstr "Concept bijgewerkt"
+
+msgid "app.image.close"
+msgstr "Sluiten"
+
+msgid "app.image.open"
+msgstr "Schermvullend bekijken"
+
+msgid "app.image.position"
+msgstr "{index} van {count}"
+
+msgid "app.lineup.other"
+msgstr "Overig"
+
+msgid "app.lineup.search"
+msgstr "Zoeken op naam"
+
+msgid "app.loading"
+msgstr "Laden…"
+
+msgid "app.maintenance.default"
+msgstr "We voeren onderhoud uit. Kom over een paar minuten terug."
+
+msgid "app.maintenance.title"
+msgstr "Zo terug"
+
+msgid "app.map.all"
+msgstr "Alles"
+
+msgid "app.map.close"
+msgstr "Sluiten"
+
+msgid "app.map.details"
+msgstr "Details bekijken"
+
+msgid "app.map.directions"
+msgstr "Route"
+
+msgid "app.map.empty"
+msgstr "Nog geen kaart"
+
+msgid "app.map.locate"
+msgstr "Mijn positie tonen"
+
+msgid "app.map.locationDenied"
+msgstr "Locatie staat uit voor deze app"
+
+msgid "app.map.locationUsage"
+msgstr "Je positie wordt op de kaart van het evenement getoond wanneer je erom vraagt."
+
+msgid "app.map.next"
+msgstr "Hierna"
+
+msgid "app.map.north"
+msgstr "Naar het noorden draaien"
+
+msgid "app.map.now"
+msgstr "Nu"
+
+msgid "app.map.openSettings"
+msgstr "Instellingen openen"
+
+msgid "app.map.outside"
+msgstr "Je bent buiten deze kaart"
+
+msgid "app.map.search"
+msgstr "Zoeken op de kaart"
+
+msgid "app.map.seeOnMap"
+msgstr "Op de kaart bekijken"
+
+msgid "app.map.share"
+msgstr "Delen"
+
+msgid "app.measurement.ask.body"
+msgstr "De app zou tellen welke schermen en pagina's je opent en het evenement alleen totalen sturen. Niets maakt jou of deze telefoon herkenbaar, en je kunt dit wijzigen in de instellingen."
+
+msgid "app.measurement.ask.no"
+msgstr "Nee, bedankt"
+
+msgid "app.measurement.ask.title"
+msgstr "Het evenement helpen met anonieme statistieken?"
+
+msgid "app.measurement.ask.yes"
+msgstr "Toestaan"
+
+msgid "app.measurement.switch"
+msgstr "Mijn gebruik meetellen in de statistieken van het evenement"
+
+msgid "app.news.more"
+msgstr "Meer tonen"
+
+msgid "app.news.pinned"
+msgstr "Vastgezet"
+
+msgid "app.noContent"
+msgstr "Nog niets te zien"
+
+msgid "app.noContentHint"
+msgstr "Maak verbinding met internet om het evenement te laden."
+
+msgid "app.not.found"
+msgstr "Deze pagina is niet meer beschikbaar."
+
+msgid "app.offline"
+msgstr "Offline: opgeslagen inhoud op dit apparaat"
+
+msgid "app.person.about"
+msgstr "Over"
+
+msgid "app.person.sessions"
+msgstr "Optredens"
+
+msgid "app.place.sessions"
+msgstr "Programma hier"
+
+msgid "app.places.kind.pitch"
+msgstr "Velden"
+
+msgid "app.places.kind.poi"
+msgstr "Bezienswaardigheden"
+
+msgid "app.places.kind.room"
+msgstr "Zalen"
+
+msgid "app.places.kind.stage"
+msgstr "Podia"
+
+msgid "app.places.kind.venue"
+msgstr "Locaties"
+
+msgid "app.privacy.delete.cancel"
+msgstr "Annuleren"
+
+msgid "app.privacy.delete.confirm"
+msgstr "Wissen"
+
+msgid "app.privacy.delete.done"
+msgstr "Je gegevens zijn van de server van het evenement gewist. Deze telefoon synchroniseert er niet meer mee."
+
+msgid "app.privacy.delete.failed"
+msgstr "De server van het evenement is niet bereikbaar. Probeer het later opnieuw."
+
+msgid "app.privacy.delete.message"
+msgstr "Hiermee worden de registratie van deze telefoon, de favorieten, de meldingsinstellingen, het e-mailadres dat je hebt bevestigd en het overzicht van je tickets van de server van het evenement verwijderd. Je favorieten en tickets blijven op deze telefoon."
+
+msgid "app.privacy.delete.title"
+msgstr "Mijn gegevens op de server van het evenement wissen"
+
+msgid "app.privacy.hint"
+msgstr "De server van het evenement bewaart je favorieten en meldingsinstellingen om je meldingen te kunnen sturen. Geen account, geen naam."
+
+msgid "app.privacy.measurement"
+msgstr "De app telt welke schermen en pagina's worden geopend en stuurt het evenement alleen totalen, zonder iets dat jou of deze telefoon herkenbaar maakt."
+
+msgid "app.privacy.resume"
+msgstr "Weer synchroniseren met de server van het evenement"
+
+msgid "app.privacy.title"
+msgstr "Privacy"
+
+msgid "app.push.channel.description"
+msgstr "Nieuws en updates van de organisatoren"
+
+msgid "app.push.channel.name"
+msgstr "Aankondigingen"
+
+msgid "app.push.denied.hint"
+msgstr "Meldingen staan voor deze app uit in de systeeminstellingen, dus nieuws en herinneringen kunnen niet verschijnen."
+
+msgid "app.push.openSettings"
+msgstr "Systeeminstellingen openen"
+
+msgid "app.push.prompt.allow"
+msgstr "Meldingen toestaan"
+
+msgid "app.push.prompt.body"
+msgstr "Sta meldingen toe voor een herinnering vóór de sessies die je bewaarde en nieuws van de organisatie."
+
+msgid "app.push.prompt.later"
+msgstr "Niet nu"
+
+msgid "app.push.prompt.title"
+msgstr "Mis niets"
+
+msgid "app.push.status.off"
+msgstr "Uit"
+
+msgid "app.push.status.on"
+msgstr "Aan"
+
+msgid "app.push.title"
+msgstr "Meldingen"
+
+msgid "app.push.turnOn"
+msgstr "Inschakelen"
+
+msgid "app.reminders.body"
+msgstr "Begint om {time}"
+
+msgid "app.reminders.body.place"
+msgstr "Begint om {time} · {place}"
+
+msgid "app.reminders.channel.description"
+msgstr "Voordat de programmaonderdelen die je bewaarde beginnen"
+
+msgid "app.reminders.channel.name"
+msgstr "Herinneringen"
+
+msgid "app.reminders.hint"
+msgstr "Een melding voordat elke bewaarde sessie begint."
+
+msgid "app.reminders.leadTime"
+msgstr "Herinneringen"
+
+msgid "app.reminders.minutesBefore"
+msgstr "{count, plural, one {# minuut van tevoren} other {# minuten van tevoren}}"
+
+msgid "app.reminders.off"
+msgstr "Uit"
+
+msgid "app.reminders.prompt.body"
+msgstr "Sta meldingen toe om een herinnering te krijgen voor de programmaonderdelen die je bewaarde."
+
+msgid "app.retry"
+msgstr "Opnieuw proberen"
+
+msgid "app.sale.clear"
+msgstr "Wissen"
+
+msgid "app.sale.cleared"
+msgstr "Selectie gewist"
+
+msgid "app.sale.close"
+msgstr "Sluiten"
+
+msgid "app.sale.code"
+msgstr "Codes vul je in bij het afrekenen."
+
+msgid "app.sale.continue"
+msgstr "Doorgaan"
+
+msgid "app.sale.count"
+msgstr "{count, plural, one {# ticket} other {# tickets}}"
+
+msgid "app.sale.ended"
+msgstr "Niet meer te koop"
+
+msgid "app.sale.hint"
+msgstr "Tik op een ticket om het te kiezen."
+
+msgid "app.sale.less"
+msgstr "Eén minder: {name}"
+
+msgid "app.sale.max"
+msgstr "Maximaal {count} per bestelling"
+
+msgid "app.sale.min"
+msgstr "Minimaal {count} per bestelling"
+
+msgid "app.sale.more"
+msgstr "Eén meer: {name}"
+
+msgid "app.sale.offline"
+msgstr "Je bent offline. Je kunt nu al kiezen; Doorgaan heeft een verbinding nodig."
+
+msgid "app.sale.owned"
+msgstr "{count, plural, one {Je hebt # ticket} other {Je hebt # tickets}}"
+
+msgid "app.sale.owned.view"
+msgstr "Bekijken"
+
+msgid "app.sale.session.failed"
+msgstr "De tickets van deze voorstelling konden niet worden geladen."
+
+msgid "app.sale.session.offline"
+msgstr "Je bent offline: de tickets van deze voorstelling verschijnen zodra je verbinding hebt."
+
+msgid "app.sale.total"
+msgstr "Totaal {amount}"
+
+msgid "app.sale.undo"
+msgstr "Ongedaan maken"
+
+msgid "app.scan.advice.notYetValid"
+msgstr "Te vroeg voor dit ticket."
+
+msgid "app.scan.advice.refused"
+msgstr "Niet binnenlaten."
+
+msgid "app.scan.advice.test"
+msgstr "Gemaakt voor een test: geeft geen toegang."
+
+msgid "app.scan.advice.wrongList"
+msgstr "Dit ticket is niet voor deze ingang."
+
+msgid "app.scan.back"
+msgstr "Terug"
+
+msgid "app.scan.camera.allow"
+msgstr "Camera toestaan"
+
+msgid "app.scan.camera.denied"
+msgstr "De camera staat uit voor openodeon Scan. Zet hem aan in Instellingen."
+
+msgid "app.scan.camera.settings"
+msgstr "Instellingen openen"
+
+msgid "app.scan.camera.unavailable"
+msgstr "Geen camera. Plak de code, of gebruik een telefoon met camera."
+
+msgid "app.scan.camera.why"
+msgstr "openodeon Scan gebruikt de camera om de koppelcode en de QR-codes van tickets te lezen."
+
+msgid "app.scan.cancel"
+msgstr "Annuleren"
+
+msgid "app.scan.checkin"
+msgstr "Inchecken"
+
+msgid "app.scan.checkin.needsConnection"
+msgstr "Inchecken op naam vraagt een verbinding."
+
+msgid "app.scan.counts.admitted"
+msgstr "{admitted} binnen"
+
+msgid "app.scan.counts.none"
+msgstr "Tellen…"
+
+msgid "app.scan.counts.of"
+msgstr "{admitted} van {expected} binnen"
+
+msgid "app.scan.device.edition"
+msgstr "Editie"
+
+msgid "app.scan.device.expires"
+msgstr "Wist zichzelf"
+
+msgid "app.scan.device.gate"
+msgstr "Ingang"
+
+msgid "app.scan.device.lastSync"
+msgstr "Laatste synchronisatie"
+
+msgid "app.scan.device.name"
+msgstr "Naam"
+
+msgid "app.scan.device.never"
+msgstr "Nooit"
+
+msgid "app.scan.device.profile"
+msgstr "Profiel"
+
+msgid "app.scan.device.profile.gate"
+msgstr "Ingang, zonder kopersgegevens"
+
+msgid "app.scan.device.profile.names"
+msgstr "Namen en zoeken"
+
+msgid "app.scan.device.queued"
+msgstr "Wacht op upload"
+
+msgid "app.scan.device.title"
+msgstr "Deze scanner"
+
+msgid "app.scan.device.version"
+msgstr "Versie"
+
+msgid "app.scan.done"
+msgstr "Klaar"
+
+msgid "app.scan.failed"
+msgstr "Er ging iets mis. Scan opnieuw."
+
+msgid "app.scan.link.paired.body"
+msgstr "Om de uitnodigingslink te gebruiken, kies je Ontkoppelen en wissen onder Deze scanner en open je de link opnieuw."
+
+msgid "app.scan.link.paired.title"
+msgstr "Deze scanner is al gekoppeld"
+
+msgid "app.scan.list.cancelled"
+msgstr "Sessie geannuleerd"
+
+msgid "app.scan.list.closed"
+msgstr "Gesloten"
+
+msgid "app.scan.list.edition"
+msgstr "Hele editie"
+
+msgid "app.scan.list.fast"
+msgstr "Snelle modus"
+
+msgid "app.scan.list.notYet"
+msgstr "Nog niet open"
+
+msgid "app.scan.list.open"
+msgstr "Nu open"
+
+msgid "app.scan.list.session"
+msgstr "Sessie"
+
+msgid "app.scan.lists.empty"
+msgstr "Nog geen lijst. Synchroniseer, of vraag de organisatie deze scanner een lijst te geven."
+
+msgid "app.scan.lists.syncing"
+msgstr "Synchroniseren…"
+
+msgid "app.scan.lists.title"
+msgstr "Incheklijsten"
+
+msgid "app.scan.offline"
+msgstr "Offline"
+
+msgid "app.scan.openFailed"
+msgstr "De incheckgegevens konden niet worden geopend"
+
+msgid "app.scan.outcome.alreadyUsed"
+msgstr "Al gebruikt"
+
+msgid "app.scan.outcome.blocked"
+msgstr "Geblokkeerd"
+
+msgid "app.scan.outcome.cancelled"
+msgstr "Geannuleerd"
+
+msgid "app.scan.outcome.expired"
+msgstr "Verlopen"
+
+msgid "app.scan.outcome.notYetValid"
+msgstr "Nog niet geldig"
+
+msgid "app.scan.outcome.ok"
+msgstr "Geldig"
+
+msgid "app.scan.outcome.revoked"
+msgstr "Ingetrokken"
+
+msgid "app.scan.outcome.test"
+msgstr "Testticket"
+
+msgid "app.scan.outcome.unknown"
+msgstr "Onbekend ticket"
+
+msgid "app.scan.outcome.wrongList"
+msgstr "Verkeerde ingang"
+
+msgid "app.scan.pair.camera"
+msgstr "Camera voor de koppelcode"
+
+msgid "app.scan.pair.clipboard"
+msgstr "Plakken"
+
+msgid "app.scan.pair.failed"
+msgstr "Koppelen mislukt. Probeer het opnieuw met een nieuwe code."
+
+msgid "app.scan.pair.intro"
+msgstr "Open in de admin Inchecken, dan Apparaten, en toon een koppelcode. Scan die hier. Heb je een uitnodigingslink gekregen, open die dan op deze telefoon."
+
+msgid "app.scan.pair.invalid"
+msgstr "Deze code of link is al gebruikt of verlopen. Vraag een nieuwe aan via de admin."
+
+msgid "app.scan.pair.notACode"
+msgstr "Dit is geen koppelcode of uitnodigingslink van openodeon Scan."
+
+msgid "app.scan.pair.pairing"
+msgstr "Koppelen…"
+
+msgid "app.scan.pair.paste"
+msgstr "Of plak de tekst van de code of de uitnodigingslink"
+
+msgid "app.scan.pair.placeholder"
+msgstr "Koppelcode of link"
+
+msgid "app.scan.pair.submit"
+msgstr "Koppelen"
+
+msgid "app.scan.pair.title"
+msgstr "Deze scanner koppelen"
+
+msgid "app.scan.pair.unreachable"
+msgstr "De server antwoordde niet. Controleer de verbinding en probeer het opnieuw."
+
+msgid "app.scan.result.check"
+msgstr "Controleer: {text}"
+
+msgid "app.scan.result.checkTitle"
+msgstr "Controleer voor het binnenlaten"
+
+msgid "app.scan.result.checked"
+msgstr "Gecontroleerd"
+
+msgid "app.scan.result.count"
+msgstr "{count, plural, one {Eén keer gescand} other {# keer gescand}}"
+
+msgid "app.scan.result.firstScan"
+msgstr "Eerst gescand om {time} door {device}"
+
+msgid "app.scan.result.next"
+msgstr "Volgende"
+
+msgid "app.scan.result.onDevice"
+msgstr "Beslist op deze telefoon"
+
+msgid "app.scan.result.order"
+msgstr "Bestelling {code}"
+
+msgid "app.scan.result.queued"
+msgstr "Beslist op deze telefoon, upload bij de volgende synchronisatie"
+
+msgid "app.scan.scanner.hint"
+msgstr "Camera: richt op de QR-code van een ticket"
+
+msgid "app.scan.search.fromDevice"
+msgstr "Uit de laatste synchronisatie van deze telefoon"
+
+msgid "app.scan.search.fromServer"
+msgstr "Van de server, zojuist"
+
+msgid "app.scan.search.in"
+msgstr "Binnen om {time} door {device}"
+
+msgid "app.scan.search.none"
+msgstr "Geen ticket gevonden."
+
+msgid "app.scan.search.notScanned"
+msgstr "Niet gescand op deze lijst"
+
+msgid "app.scan.search.open"
+msgstr "Zoeken"
+
+msgid "app.scan.search.placeholder"
+msgstr "Naam of bestelcode"
+
+msgid "app.scan.search.title"
+msgstr "Tickets zoeken"
+
+msgid "app.scan.status.justNow"
+msgstr "zojuist"
+
+msgid "app.scan.status.offline"
+msgstr "Offline, gesynchroniseerd {ago}"
+
+msgid "app.scan.status.offlineNever"
+msgstr "Offline, nooit gesynchroniseerd"
+
+msgid "app.scan.status.online"
+msgstr "Online"
+
+msgid "app.scan.status.queued"
+msgstr "{count, plural, one {# scan wacht op upload} other {# scans wachten op upload}}"
+
+msgid "app.scan.suspended"
+msgstr "Deze organisatie is geschorst. Neem contact op met de beheerder van het platform."
+
+msgid "app.scan.sync"
+msgstr "Nu synchroniseren"
+
+msgid "app.scan.sync.failed"
+msgstr "Synchroniseren mislukt. Er volgt een nieuwe poging."
+
+msgid "app.scan.sync.unreachable"
+msgstr "De server antwoordde niet: scans worden op deze telefoon beslist."
+
+msgid "app.scan.title"
+msgstr "openodeon Scan"
+
+msgid "app.scan.torch"
+msgstr "Lamp"
+
+msgid "app.scan.undo"
+msgstr "Laatste ongedaan"
+
+msgid "app.scan.undo.alreadyUndone"
+msgstr "Al ongedaan gemaakt"
+
+msgid "app.scan.undo.notFound"
+msgstr "Deze scan is niet van deze telefoon"
+
+msgid "app.scan.undo.nothing"
+msgstr "Geen scan van de laatste 15 minuten om ongedaan te maken"
+
+msgid "app.scan.undo.one"
+msgstr "Ongedaan maken"
+
+msgid "app.scan.undo.queued"
+msgstr "Hier ongedaan gemaakt; de server hoort het bij de volgende synchronisatie"
+
+msgid "app.scan.undo.recent"
+msgstr "Recente scans"
+
+msgid "app.scan.undo.tooLate"
+msgstr "Meer dan 15 minuten geleden: de organisatie kan het in de admin ongedaan maken"
+
+msgid "app.scan.undo.undone"
+msgstr "Scan ongedaan gemaakt"
+
+msgid "app.scan.unpair"
+msgstr "Ontkoppelen en wissen"
+
+msgid "app.scan.unpair.confirm"
+msgstr "Deze scanner wissen"
+
+msgid "app.scan.unpair.lost"
+msgstr "{count, plural, one {# nog niet geüploade scan gaat verloren.} other {# nog niet geüploade scans gaan verloren.}}"
+
+msgid "app.scan.unpair.warning"
+msgstr "Dit wist de koppeling, de tickets en de scans van deze telefoon. Opnieuw koppelen vraagt een nieuwe code uit de admin."
+
+msgid "app.scan.unpaired.expired"
+msgstr "De koppeling van deze scanner eindigde een week na de editie. Alles wat erop stond is gewist."
+
+msgid "app.scan.unpaired.localExpiry"
+msgstr "De koppeling van deze scanner is verlopen. Alles wat erop stond is gewist."
+
+msgid "app.scan.unpaired.revoked"
+msgstr "Deze scanner is ingetrokken in de admin. Alles wat erop stond is gewist."
+
+msgid "app.scan.unpaired.unauthorized"
+msgstr "De server kent deze scanner niet meer. Alles wat erop stond is gewist."
+
+msgid "app.scan.unpaired.wiped"
+msgstr "Ontkoppeld. Alles wat op deze scanner stond is gewist."
+
+msgid "app.schedule.allSeasons"
+msgstr "Alle seizoenen"
+
+msgid "app.schedule.days"
+msgstr "Dagen"
+
+msgid "app.schedule.doors"
+msgstr "Deuren {time}"
+
+msgid "app.schedule.empty"
+msgstr "Nog geen sessies"
+
+msgid "app.schedule.favorites.count"
+msgstr "{count, plural, one {# favoriet} other {# favorieten}}"
+
+msgid "app.schedule.favorites.empty"
+msgstr "Geen van je favorieten hier"
+
+msgid "app.schedule.favorites.hint"
+msgstr "Tik op het hartje bij een programmaonderdeel om het aan je programma toe te voegen."
+
+msgid "app.schedule.favorites.only"
+msgstr "Mijn favorieten"
+
+msgid "app.schedule.favorites.showAll"
+msgstr "Alle programmaonderdelen tonen"
+
+msgid "app.schedule.live"
+msgstr "Nu bezig"
+
+msgid "app.schedule.nextDay"
+msgstr "Volgende dag"
+
+msgid "app.schedule.nextMonth"
+msgstr "Volgende maand"
+
+msgid "app.schedule.noPlace"
+msgstr "Andere plekken"
+
+msgid "app.schedule.nothingOn"
+msgstr "Niets op deze dag"
+
+msgid "app.schedule.now"
+msgstr "Nu"
+
+msgid "app.schedule.pickDay"
+msgstr "Kies een dag"
+
+msgid "app.schedule.previousDay"
+msgstr "Vorige dag"
+
+msgid "app.schedule.previousMonth"
+msgstr "Vorige maand"
+
+msgid "app.schedule.seasons"
+msgstr "Seizoenen"
+
+msgid "app.schedule.sessions"
+msgstr "{count, plural, one {# sessie} other {# sessies}}"
+
+msgid "app.schedule.timeTba"
+msgstr "Tijd volgt"
+
+msgid "app.schedule.timezone"
+msgstr "Tijden in {timeZone}"
+
+msgid "app.schedule.title"
+msgstr "Programma"
+
+msgid "app.schedule.today"
+msgstr "Vandaag"
+
+msgid "app.schedule.view.grid"
+msgstr "Tijdschemaweergave"
+
+msgid "app.schedule.view.list"
+msgstr "Lijstweergave"
+
+msgid "app.screen.empty"
+msgstr "Hier is nu niets"
+
+msgid "app.screen.emptyHint"
+msgstr "Kom later terug: deze pagina verandert naarmate het evenement dichterbij komt."
+
+msgid "app.screen.home.title"
+msgstr "Home"
+
+msgid "app.screen.info.title"
+msgstr "Info"
+
+msgid "app.screen.lineup.title"
+msgstr "Line-up"
+
+msgid "app.screen.map.title"
+msgstr "Kaart"
+
+msgid "app.screen.news.title"
+msgstr "Nieuws"
+
+msgid "app.search"
+msgstr "Zoeken"
+
+msgid "app.search.clear"
+msgstr "Zoekopdracht wissen"
+
+msgid "app.search.kind.faq"
+msgstr "Vragen"
+
+msgid "app.search.kind.news"
+msgstr "Nieuws"
+
+msgid "app.search.kind.people"
+msgstr "Personen"
+
+msgid "app.search.kind.places"
+msgstr "Plekken"
+
+msgid "app.search.kind.sessions"
+msgstr "Programma"
+
+msgid "app.search.kind.sponsors"
+msgstr "Partners"
+
+msgid "app.search.no.results"
+msgstr "Geen resultaten"
+
+msgid "app.search.no.results.hint"
+msgstr "Niets komt overeen met ‘{query}’. Probeer een ander woord."
+
+msgid "app.search.placeholder"
+msgstr "Zoeken in het evenement"
+
+msgid "app.search.start"
+msgstr "Waar ben je naar op zoek?"
+
+msgid "app.search.start.hint"
+msgstr "Vind artiesten, programmaonderdelen, plekken, nieuws en antwoorden."
+
+msgid "app.session.add.calendar"
+msgstr "Toevoegen aan agenda"
+
+msgid "app.session.cancelled"
+msgstr "Geannuleerd"
+
+msgid "app.session.comingSoon"
+msgstr "Tickets binnenkort te koop"
+
+msgid "app.session.directions"
+msgstr "Route"
+
+msgid "app.session.doors"
+msgstr "Deuren {time}"
+
+msgid "app.session.fewLeft"
+msgstr "Nog maar enkele tickets"
+
+msgid "app.session.minimumAge"
+msgstr "{age}+"
+
+msgid "app.session.onSale"
+msgstr "In verkoop vanaf {date}"
+
+msgid "app.session.otherTimes"
+msgstr "Andere tijden"
+
+msgid "app.session.postponed"
+msgstr "Uitgesteld"
+
+msgid "app.session.presentedWith"
+msgstr "Samen met {titles}"
+
+msgid "app.session.support"
+msgstr "Voorprogramma"
+
+msgid "app.session.times"
+msgstr "{count, plural, one {# keer} other {# keer}}"
+
+msgid "app.session.with"
+msgstr "Met"
+
+msgid "app.session.withNames"
+msgstr "met {names}"
+
+msgid "app.settings"
+msgstr "Instellingen"
+
+msgid "app.settings.about"
+msgstr "Over"
+
+msgid "app.settings.appVersion"
+msgstr "Versie van de app-inhoud"
+
+msgid "app.settings.language"
+msgstr "Taal"
+
+msgid "app.settings.languageDevice"
+msgstr "Taal van het apparaat"
+
+msgid "app.settings.sourceCode"
+msgstr "Broncode"
+
+msgid "app.settings.sourceCode.detail"
+msgstr "openodeon {version}, vrije software onder de GNU AGPL"
+
+msgid "app.settings.timeFormat"
+msgstr "Tijdnotatie"
+
+msgid "app.settings.timeFormat.auto"
+msgstr "Automatisch"
+
+msgid "app.settings.timeFormat.h12"
+msgstr "12-uurs"
+
+msgid "app.settings.timeFormat.h24"
+msgstr "24-uurs"
+
+msgid "app.settings.version"
+msgstr "Versie"
+
+msgid "app.share"
+msgstr "Delen"
+
+msgid "app.sponsor.website"
+msgstr "Website bezoeken"
+
+msgid "app.sponsors.other"
+msgstr "Meer partners"
+
+msgid "app.state.collapsed"
+msgstr "Ingeklapt"
+
+msgid "app.state.expanded"
+msgstr "Uitgeklapt"
+
+msgid "app.tab.more"
+msgstr "Meer"
+
+msgid "app.tickets.allDay"
+msgstr "de hele dag geldig"
+
+msgid "app.tickets.book"
+msgstr "Boeken met mijn pass"
+
+msgid "app.tickets.book.bookable"
+msgstr "Te boeken"
+
+msgid "app.tickets.book.cancel"
+msgstr "Boeking annuleren"
+
+msgid "app.tickets.book.checkedIn"
+msgstr "Deze boeking is al bij de ingang gebruikt."
+
+msgid "app.tickets.book.closed"
+msgstr "Boeken is gesloten"
+
+msgid "app.tickets.book.failed"
+msgstr "Dat lukte niet. Probeer het opnieuw."
+
+msgid "app.tickets.book.noUsesLeft"
+msgstr "Geen boekingen meer op deze pass"
+
+msgid "app.tickets.book.notOpen"
+msgstr "Boeken kan vanaf {date}"
+
+msgid "app.tickets.book.offline"
+msgstr "Voor boeken is een verbinding nodig."
+
+msgid "app.tickets.book.overlaps"
+msgstr "Overlapt met je boeking van {title} om {time}"
+
+msgid "app.tickets.book.overlapsOther"
+msgstr "Overlapt met een van je boekingen"
+
+msgid "app.tickets.book.pick"
+msgstr "Met welke pass boeken?"
+
+msgid "app.tickets.bookedWith"
+msgstr "Geboekt met {pass}"
+
+msgid "app.tickets.buy"
+msgstr "Tickets kopen"
+
+msgid "app.tickets.claim.anonymized"
+msgstr "De gegevens van deze bestelling zijn gewist: de tickets kunnen niet meer worden bewaard."
+
+msgid "app.tickets.claim.dismiss"
+msgstr "Sluiten"
+
+msgid "app.tickets.claim.done"
+msgstr "{count, plural, one {# ticket bewaard op deze telefoon} other {# tickets bewaard op deze telefoon}}"
+
+msgid "app.tickets.claim.invalid"
+msgstr "Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de bestelpagina."
+
+msgid "app.tickets.claim.notFound"
+msgstr "Deze link opent geen ticket van dit evenement. Misschien is hij vervangen door een nieuwere link."
+
+msgid "app.tickets.claim.paused"
+msgstr "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."
+
+msgid "app.tickets.claim.unavailable"
+msgstr "De server van het evenement kan nu geen tickets bewaren. De link wordt bewaard en later opnieuw geprobeerd."
+
+msgid "app.tickets.claim.unpaid"
+msgstr "Bestelling bewaard. De tickets verschijnen hier zodra ze betaald is."
+
+msgid "app.tickets.claim.waiting"
+msgstr "Geen verbinding: de link wordt bewaard en de tickets worden toegevoegd zodra de telefoon online is."
+
+msgid "app.tickets.claim.working"
+msgstr "Je tickets worden bewaard…"
+
+msgid "app.tickets.comingSoon"
+msgstr "Binnenkort"
+
+msgid "app.tickets.editName"
+msgstr "Naam wijzigen op de ticketpagina"
+
+msgid "app.tickets.email.cancel"
+msgstr "Annuleren"
+
+msgid "app.tickets.email.change"
+msgstr "Wijzigen"
+
+msgid "app.tickets.email.code.field"
+msgstr "Code van 6 cijfers"
+
+msgid "app.tickets.email.code.sent"
+msgstr "We hebben een code van 6 cijfers naar {email} gestuurd. Hij is 10 minuten geldig."
+
+msgid "app.tickets.email.code.title"
+msgstr "Voer de code in"
+
+msgid "app.tickets.email.confirm"
+msgstr "Mijn e-mail bevestigen"
+
+msgid "app.tickets.email.error.code"
+msgstr "Die code klopt niet. Controleer hem of vraag een nieuwe aan."
+
+msgid "app.tickets.email.error.invalid"
+msgstr "Dat lijkt geen e-mailadres."
+
+msgid "app.tickets.email.error.mail"
+msgstr "De code kon niet worden verstuurd. Probeer het zo meteen opnieuw."
+
+msgid "app.tickets.email.error.offline"
+msgstr "Geen verbinding. Probeer het opnieuw zodra je online bent."
+
+msgid "app.tickets.email.error.rateLimited"
+msgstr "{count, plural, one {Te veel pogingen. Probeer het over # minuut opnieuw.} other {Te veel pogingen. Probeer het over # minuten opnieuw.}}"
+
+msgid "app.tickets.email.error.unavailable"
+msgstr "Tickets vinden via e-mail is niet beschikbaar voor dit evenement."
+
+msgid "app.tickets.email.field"
+msgstr "E-mailadres"
+
+msgid "app.tickets.email.found"
+msgstr "{count, plural, one {# ticket gevonden voor dit adres} other {# tickets gevonden voor dit adres}}"
+
+msgid "app.tickets.email.header"
+msgstr "Tickets via e-mail"
+
+msgid "app.tickets.email.intro"
+msgstr "We sturen er een code van 6 cijfers naartoe. Daarna verschijnt hier elk ticket dat met dit adres is gekocht, op het web of op een andere telefoon."
+
+msgid "app.tickets.email.lapsed"
+msgstr "Bevestig je e-mail opnieuw om deze tickets actueel te houden"
+
+msgid "app.tickets.email.lead"
+msgstr "Gekocht op het web of op een andere telefoon? Vind je tickets via e-mail."
+
+msgid "app.tickets.email.lead.title"
+msgstr "Met welk adres heb je gekocht?"
+
+msgid "app.tickets.email.linked.hint"
+msgstr "Tickets die met dit adres zijn gekocht, verschijnen hier, waar je ze ook koopt."
+
+msgid "app.tickets.email.none"
+msgstr "Nog geen tickets voor dit adres. Tickets die je ermee koopt, verschijnen hier."
+
+msgid "app.tickets.email.open"
+msgstr "Mijn tickets vinden via e-mail"
+
+msgid "app.tickets.email.otherAddress"
+msgstr "Ander adres gebruiken"
+
+msgid "app.tickets.email.remove"
+msgstr "Van deze telefoon verwijderen"
+
+msgid "app.tickets.email.remove.body"
+msgstr "Tickets die met dit adres zijn gevonden, verdwijnen van deze telefoon. Tickets uit een link of in de app gekocht blijven."
+
+msgid "app.tickets.email.remove.confirm"
+msgstr "Verwijderen"
+
+msgid "app.tickets.email.remove.failed"
+msgstr "Het adres kon niet worden verwijderd. Probeer het opnieuw zodra je online bent."
+
+msgid "app.tickets.email.remove.title"
+msgstr "Het adres van deze telefoon verwijderen?"
+
+msgid "app.tickets.email.resend"
+msgstr "Nieuwe code versturen"
+
+msgid "app.tickets.email.resendIn"
+msgstr "Nieuwe code over {time}"
+
+msgid "app.tickets.email.send"
+msgstr "Code versturen"
+
+msgid "app.tickets.email.ticketNote"
+msgstr "Gevonden via je e-mailadres. Het verdwijnt van deze telefoon als je het adres verwijdert in Mijn tickets."
+
+msgid "app.tickets.email.title"
+msgstr "Mijn tickets vinden"
+
+msgid "app.tickets.email.verify"
+msgstr "Bevestigen"
+
+msgid "app.tickets.empty"
+msgstr "Nog geen tickets op deze telefoon"
+
+msgid "app.tickets.empty.hint"
+msgstr "Tik na het betalen op ‘Bewaren in de app’ op de bestelpagina. De link in je bestelmail voegt tickets ook toe."
+
+msgid "app.tickets.free"
+msgstr "Gratis"
+
+msgid "app.tickets.gone"
+msgstr "Dit ticket staat niet meer op deze telefoon"
+
+msgid "app.tickets.holder"
+msgstr "Houder"
+
+msgid "app.tickets.inCheckout"
+msgstr "Alle resterende tickets zitten in een betaling. Probeer het over een paar minuten opnieuw."
+
+msgid "app.tickets.inCheckoutShort"
+msgstr "In betaling"
+
+msgid "app.tickets.lastChecked"
+msgstr "Beschikbaarheid op {time}"
+
+msgid "app.tickets.offline"
+msgstr "Offline: de tickets die op deze telefoon bewaard zijn."
+
+msgid "app.tickets.order"
+msgstr "Bestelling"
+
+msgid "app.tickets.pass.booked"
+msgstr "{count, plural, one {# voorstelling geboekt} other {# voorstellingen geboekt}}"
+
+msgid "app.tickets.pass.bookings"
+msgstr "Boekingen"
+
+msgid "app.tickets.pass.left"
+msgstr "{count, plural, one {# boeking over} other {# boekingen over}}"
+
+msgid "app.tickets.passes"
+msgstr "Passen en dagtickets"
+
+msgid "app.tickets.past"
+msgstr "Voorbij en geannuleerd"
+
+msgid "app.tickets.qr.blocked"
+msgstr "Dit ticket is geblokkeerd. Neem contact op met de organisator."
+
+msgid "app.tickets.qr.cancelled"
+msgstr "Dit ticket is geannuleerd. Je komt er niet mee binnen."
+
+msgid "app.tickets.qr.description"
+msgstr "Ticketcode om bij de ingang te tonen"
+
+msgid "app.tickets.qr.unpaid"
+msgstr "De code verschijnt zodra de bestelling betaald is."
+
+msgid "app.tickets.remove"
+msgstr "Van deze telefoon verwijderen"
+
+msgid "app.tickets.remove.body"
+msgstr "Het ticket blijft geldig. De link voegt het weer toe."
+
+msgid "app.tickets.remove.confirm"
+msgstr "Verwijderen"
+
+msgid "app.tickets.remove.failed"
+msgstr "Niet verwijderd. Daarvoor is een verbinding nodig; probeer het opnieuw."
+
+msgid "app.tickets.remove.keep"
+msgstr "Behouden"
+
+msgid "app.tickets.remove.title"
+msgstr "Dit ticket van deze telefoon verwijderen?"
+
+msgid "app.tickets.sessionCancelled"
+msgstr "Deze voorstelling is geannuleerd."
+
+msgid "app.tickets.share"
+msgstr "Ticket delen"
+
+msgid "app.tickets.shop"
+msgstr "Ticketshop openen"
+
+msgid "app.tickets.show"
+msgstr "Ticket tonen"
+
+msgid "app.tickets.soldOut"
+msgstr "Uitverkocht"
+
+msgid "app.tickets.state.blocked"
+msgstr "Geblokkeerd"
+
+msgid "app.tickets.state.cancelled"
+msgstr "Geannuleerd"
+
+msgid "app.tickets.state.over"
+msgstr "Voorbij"
+
+msgid "app.tickets.state.sessionCancelled"
+msgstr "Voorstelling geannuleerd"
+
+msgid "app.tickets.state.unpaid"
+msgstr "Nog niet betaald"
+
+msgid "app.tickets.test"
+msgstr "Testticket"
+
+msgid "app.tickets.testMode"
+msgstr "Testmodus: betaal met een testkaart zoals 4242 4242 4242 4242. Er wordt niets afgeschreven en de tickets zijn testtickets."
+
+msgid "app.tickets.title"
+msgstr "Mijn tickets"
+
+msgid "app.tickets.today"
+msgstr "Vandaag"
+
+msgid "app.tickets.upcoming"
+msgstr "Binnenkort"
+
+msgid "app.tickets.yours"
+msgstr "Jouw tickets"
+
+msgid "app.update.available.body"
+msgstr "Er is een nieuwe versie van de app met de nieuwste verbeteringen."
+
+msgid "app.update.available.title"
+msgstr "Update beschikbaar"
+
+msgid "app.update.button"
+msgstr "Bijwerken"
+
+msgid "app.update.later"
+msgstr "Later"
+
+msgid "app.update.required.body"
+msgstr "Deze versie van de app wordt niet meer ondersteund. Werk hem bij om hem te blijven gebruiken."
+
+msgid "app.update.title"
+msgstr "Update vereist"
+
+msgid "app.video.play"
+msgstr "Video afspelen"
+
+msgid "app.video.watch"
+msgstr "Bekijk de video"
