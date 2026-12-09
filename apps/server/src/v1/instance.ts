@@ -161,7 +161,11 @@ export const organizationDomainsSchema = listSchema(
 
 export const instanceInfoSchema = z
   .object({
-    release: z.string().describe("The server's release; `dev` for a development build."),
+    release: z
+      .string()
+      .describe(
+        "The server's release; the first 12 characters of its commit for a build of a commit that is not a release; `dev` for a development build.",
+      ),
     migrationHead: z.int().describe("The newest database migration applied."),
     organizations: z.int(),
     live: z
@@ -315,8 +319,11 @@ export function instanceRoutes(app: OpenAPIHono<V1Env>, deps: InstanceDeps) {
       return c.json(
         {
           // Without ODEON_RELEASE the server names its builds by the repository's version
-          // (`0.0.0`), which is not a release an operator can compare.
-          release: process.env.ODEON_RELEASE ? (release ?? "dev") : "dev",
+          // (`0.0.0`), which is not a release an operator can compare: an image of a commit
+          // names the commit (ODEON_COMMIT, apps/server/Dockerfile).
+          release: process.env.ODEON_RELEASE
+            ? (release ?? "dev")
+            : (process.env.ODEON_COMMIT?.slice(0, 12) ?? "dev"),
           migrationHead: head?.v ?? 0,
           organizations: await orgs().count(),
           live: { streams: live?.stats().subscribers ?? 0, cap: live?.capacity ?? 0 },

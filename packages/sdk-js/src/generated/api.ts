@@ -24969,7 +24969,7 @@ export type BuildRolloutInput = {
 
 export type InstanceInfo = {
   /**
-   * The server's release; `dev` for a development build.
+   * The server's release; the first 12 characters of its commit for a build of a commit that is not a release; `dev` for a development build.
    */
   release: string;
   /**

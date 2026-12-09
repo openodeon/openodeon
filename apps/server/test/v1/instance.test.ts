@@ -119,6 +119,17 @@ describe("who may call the operator API", () => {
     expect(last.rows[0].last_used_at).not.toBeNull();
   });
 
+  it("names its commit as its release when it is an image of a commit", async () => {
+    const info = () => call<{ release: string }>("GET", "/v1/instance", { token });
+    expect((await info()).body.release).toBe("dev");
+    process.env.ODEON_COMMIT = "0123456789abcdef0123456789abcdef01234567";
+    try {
+      expect((await info()).body.release).toBe("0123456789ab");
+    } finally {
+      delete process.env.ODEON_COMMIT;
+    }
+  });
+
   it("refuses a token that is not live", async () => {
     const revoked = await issueToken("old");
     expect((await call("GET", "/v1/instance", { token: revoked.token })).status).toBe(200);
