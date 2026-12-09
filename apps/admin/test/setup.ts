@@ -1,6 +1,10 @@
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
 import { forgetListViews } from "../src/lists/data-list.tsx";
+
+// `findBy` and `waitFor` give up after one second by default, which a render takes on CI's
+// runner while every other package's tests run beside it (vitest.config.ts, testTimeout).
+configure({ asyncUtilTimeout: 5_000 });
 
 afterEach(() => {
   cleanup();
