@@ -24,7 +24,11 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --filter @openodeon/core-node
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
-RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry \
+# The registry cache is locked to one step at a time (sharing=locked), here and in every other step
+# that mounts it, in this file and apps/site/Dockerfile: cargo's own lock file is outside the
+# mount, so two steps that fill an empty cache at once (this stage and `wasm`, or two builds side
+# by side) write over each other and fail.
+RUN --mount=type=cache,id=cargo-registry,sharing=locked,target=/usr/local/cargo/registry \
     set -eu; \
     case "$TARGETARCH" in \
       amd64) target=x86_64-unknown-linux-gnu ;; \
@@ -73,9 +77,9 @@ RUN set -eu; \
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
-RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry \
+RUN --mount=type=cache,id=cargo-registry,sharing=locked,target=/usr/local/cargo/registry \
     cargo fetch --locked
-RUN --network=none --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry \
+RUN --network=none --mount=type=cache,id=cargo-registry,sharing=locked,target=/usr/local/cargo/registry \
     cd crates/bindings-wasm && CARGO_NET_OFFLINE=true \
     wasm-pack build --target web --profile wasm-release --out-dir pkg --out-name core --no-pack
 
