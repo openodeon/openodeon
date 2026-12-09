@@ -20,9 +20,9 @@ declare module "vitest" {
   }
 }
 
-// MinIO no longer publishes images on Docker Hub; Chainguard builds it from source.
+// MinIO publishes no image and its repository is archived: coollabs' build of its last release.
 export const MINIO_IMAGE =
-  "cgr.dev/chainguard/minio@sha256:616286de6ef3a1892876b126e745e152d8e03add6357203f8a1f854bdd1dce76";
+  "ghcr.io/coollabsio/minio@sha256:69b55a1c1c5dc285ce04db96689f5b2102317fc77a50680a1874ca6efd1c87f9";
 
 const started: StartedTestContainer[] = [];
 
