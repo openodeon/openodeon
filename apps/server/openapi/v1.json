@@ -75318,6 +75318,21 @@
                 "required": ["contactUrl"],
                 "description": "The install's products: each event's are in the event's `products`"
               },
+              "replay": {
+                "type": ["object", "null"],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "description": "The PostHog project token"
+                  },
+                  "host": {
+                    "type": "string",
+                    "description": "The origin of PostHog's API"
+                  }
+                },
+                "required": ["key", "host"],
+                "description": "Where the admin sends recordings of its sessions, as the operator set it (`ODEON_REPLAY_POSTHOG_KEY`, `ODEON_REPLAY_POSTHOG_HOST`); null when the install records none. The admin records the page as the member sees it, without what they type into fields, and records neither instance admins nor members with the role `support`."
+              },
               "source": {
                 "type": "object",
                 "properties": {
@@ -75335,7 +75350,7 @@
                 "description": "The openodeon release the install runs and where its source code is published: the release's tag or the commit in openodeon's repository, or the install's own `ODEON_SOURCE_URL` when it runs modified code (AGPL section 13). The admin links to it from the account menu."
               }
             },
-            "required": ["mapTiles", "mail", "products", "source"],
+            "required": ["mapTiles", "mail", "products", "replay", "source"],
             "description": "What the install offers, as its operator configured it"
           },
           "instanceAdmin": {

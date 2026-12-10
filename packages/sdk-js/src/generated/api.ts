@@ -25610,6 +25610,19 @@ export type Me = {
       contactUrl: string | null;
     };
     /**
+     * Where the admin sends recordings of its sessions, as the operator set it (`ODEON_REPLAY_POSTHOG_KEY`, `ODEON_REPLAY_POSTHOG_HOST`); null when the install records none. The admin records the page as the member sees it, without what they type into fields, and records neither instance admins nor members with the role `support`.
+     */
+    replay: {
+      /**
+       * The PostHog project token
+       */
+      key: string;
+      /**
+       * The origin of PostHog's API
+       */
+      host: string;
+    } | null;
+    /**
      * The openodeon release the install runs and where its source code is published: the release's tag or the commit in openodeon's repository, or the install's own `ODEON_SOURCE_URL` when it runs modified code (AGPL section 13). The admin links to it from the account menu.
      */
     source: {

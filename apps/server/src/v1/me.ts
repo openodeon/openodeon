@@ -75,6 +75,15 @@ const meSchema = z
               ),
           })
           .describe("The install's products: each event's are in the event's `products`"),
+        replay: z
+          .object({
+            key: z.string().describe("The PostHog project token"),
+            host: z.string().describe("The origin of PostHog's API"),
+          })
+          .nullable()
+          .describe(
+            "Where the admin sends recordings of its sessions, as the operator set it (`ODEON_REPLAY_POSTHOG_KEY`, `ODEON_REPLAY_POSTHOG_HOST`); null when the install records none. The admin records the page as the member sees it, without what they type into fields, and records neither instance admins nor members with the role `support`.",
+          ),
         source: buildSourceSchema.describe(
           "The openodeon release the install runs and where its source code is published: the release's tag or the commit in openodeon's repository, or the install's own `ODEON_SOURCE_URL` when it runs modified code (AGPL section 13). The admin links to it from the account menu.",
         ),
@@ -88,7 +97,10 @@ const meSchema = z
   })
   .openapi("Me");
 
-export function meRoute(app: OpenAPIHono<V1Env>, deps: Pick<Container, "db" | "services">) {
+export function meRoute(
+  app: OpenAPIHono<V1Env>,
+  deps: Pick<Container, "db" | "services" | "config">,
+) {
   // Read once: it is the same for as long as the server runs.
   const source = sourceOffer();
   app.openapi(
@@ -133,6 +145,7 @@ export function meRoute(app: OpenAPIHono<V1Env>, deps: Pick<Container, "db" | "s
       // A user or organization removed since the middleware read the member.
       if (!user || !org) return fail(c, 401, "unauthenticated") as never;
       const role = c.get("role");
+      const { replay } = deps.config;
       const scopes = c.get("scopes") ?? null;
       // As `requireInstanceAdmin` decides: a session only.
       const [instanceAdmin] = scopes
@@ -156,6 +169,7 @@ export function meRoute(app: OpenAPIHono<V1Env>, deps: Pick<Container, "db" | "s
             mapTiles: deps.services.hooks.mapTiles?.configured ?? false,
             mail: deps.services.hooks.mailConfigured ?? false,
             products: { contactUrl: (await readInstanceProducts(deps.db)).contactUrl },
+            replay: replay ? { key: replay.key, host: replay.host } : null,
             source,
           },
           instanceAdmin: Boolean(instanceAdmin),

@@ -12,6 +12,7 @@ import {
   redirect,
   useParams,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { auth } from "../api/auth.ts";
 import {
   authKeys,
@@ -26,6 +27,7 @@ import { VenueWords } from "../i18n/venue.tsx";
 import { ActivityWords } from "../activities/words.tsx";
 import { browserTimeZone } from "../forms/time.ts";
 import { Shell } from "../shell/layout.tsx";
+import { record } from "../shell/replay.ts";
 import { ErrorState } from "../shell/page.tsx";
 import { editionsQuery, eventsQuery } from "../content/queries.ts";
 import { NotFoundPage } from "./not-found.tsx";
@@ -109,6 +111,7 @@ export const orgRoute = createRoute({
   },
   component: function OrgLayout() {
     const { org, member, session, me } = orgRoute.useRouteContext();
+    useEffect(() => record(me), [me]);
     return (
       <OrgProvider org={org} member={member} session={session} me={me}>
         <Outlet />

@@ -138,6 +138,7 @@ export function meFor(
       mapTiles: false,
       mail: true,
       products: { contactUrl },
+      replay: null,
       source: { release: "0.1.0", url: "https://github.com/openodeon/openodeon/tree/v0.1.0" },
     },
     instanceAdmin: false,
