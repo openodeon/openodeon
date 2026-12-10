@@ -119,11 +119,15 @@ test("build a form, receive a submission, handle it and export it", async ({ pag
     .getByTestId("form-end-send")
     .getByRole("button", { name: /Send button/ })
     .click();
-  await page.getByLabel("Button label").fill("Send");
-  await expect(frame.getByRole("button", { name: "Send" })).toBeVisible();
-  // What was answered in the preview stays through a change of the form.
+  // What was answered in the preview stays through a change of the form: the frame draws another
+  // label, then the first one again.
+  await page.getByLabel("Button label").fill("Send it");
+  await expect(frame.getByRole("button", { name: "Send it" })).toBeVisible();
   await expect(frame.getByLabel("Topic")).toHaveValue("press");
   await expect(frame.getByLabel("Which outlet?")).toBeVisible();
+  await page.getByLabel("Button label").fill("Send");
+  await expect(frame.getByRole("button", { name: "Send", exact: true })).toBeVisible();
+  await expect(frame.getByLabel("Topic")).toHaveValue("press");
   // So is what shows after sending: while it is open the preview shows the sent state.
   const ending = page.getByTestId("form-end-after").getByRole("button", { name: /Thank-you/ });
   await ending.click();
