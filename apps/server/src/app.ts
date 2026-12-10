@@ -49,7 +49,7 @@ const ASK_MAX = 10_000;
 
 /**
  * The HTTP app on the container's services: the health checks, Better Auth, the pages (`/go`,
- * `/scan/pair`, app links, OAuth), MCP, `/v1` and the admin's static files.
+ * `/scan/pair`, app links, OAuth), MCP, `/v1` and the admin's static files. `/` goes to the admin.
  */
 export function createApp(
   deps: Container,
@@ -174,6 +174,8 @@ export function createApp(
     ),
   );
   app.route("/admin", adminStatic(undefined, { origin: baseUrl }));
+  // The host's home is the admin: the only page of this host a person opens by its address.
+  app.get("/", (c) => c.redirect("/admin/", 302));
   // Hits are summed in memory between flushes: a server writes them before it stops.
   return Object.assign(app, { flushHits: () => deps.hits.flush() });
 }

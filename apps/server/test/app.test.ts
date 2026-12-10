@@ -89,6 +89,12 @@ describe("health", () => {
     await pool.end();
   });
 
+  it("GET / goes to the admin", async () => {
+    const res = await s.request("/");
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe("/admin/");
+  });
+
   it("unknown routes return a code, not prose", async () => {
     const res = await s.request("/nope");
     expect(res.status).toBe(404);
