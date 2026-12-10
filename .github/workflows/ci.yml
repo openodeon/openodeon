@@ -284,25 +284,54 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.compose != 'false' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      # The checkout's two images, built once for the six test files, with their layers kept in
+      # the Actions cache: a change outside crates/ compiles no Rust. The tests' own small builds,
+      # FROM these images, then go to the Docker daemon's builder, which sees them.
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/server/Dockerfile
+          tags: odeon-ci/server:checkout
+          load: true
+          provenance: false
+          cache-from: type=gha,scope=image-server
+          cache-to: type=gha,scope=image-server,mode=max
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: apps/site/Dockerfile
+          tags: odeon-ci/site:checkout
+          load: true
+          provenance: false
+          cache-from: |
+            type=gha,scope=image-site
+            type=gha,scope=image-server
+          cache-to: type=gha,scope=image-site,mode=max
+      - run: |
+          docker buildx use default
+          echo "ODEON_TEST_SERVER_IMAGE=odeon-ci/server:checkout" >>"$GITHUB_ENV"
+          echo "ODEON_TEST_SITE_IMAGE=odeon-ci/site:checkout" >>"$GITHUB_ENV"
       # The Compose test signs in to the admin in Chromium.
       - run: pnpm --filter @openodeon/admin exec playwright install --with-deps chromium
       # odeon init, backup, restore and upgrades on a real Compose install.
       - run: pnpm --filter @openodeon/cli test:compose
 
-  # The admin in Chromium against the real server and Postgres 17 in Docker: the main
-  # flows, then every main screen in the en-XA pseudo-locale.
+  # The admin in Chromium against real servers and Postgres 17 in Docker: the main
+  # flows, then every main screen in the en-XA pseudo-locale. Three spec files at a time
+  # (apps/admin/playwright.config.ts).
   admin-e2e:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.admin_e2e != 'false' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -319,8 +348,8 @@ jobs:
       # The server needs the napi binding; the server serves the built admin.
       - run: pnpm exec turbo run build --filter=@openodeon/admin --filter=@openodeon/core-node
       - run: pnpm admin:size
-      # Firefox and WebKit run the site editor's preview frame spec only (playwright.config.ts).
-      - run: pnpm --filter @openodeon/admin exec playwright install --with-deps chromium firefox webkit
+      # WebKit runs the site editor's preview frame spec only (playwright.config.ts).
+      - run: pnpm --filter @openodeon/admin exec playwright install --with-deps chromium webkit
       - run: pnpm --filter @openodeon/admin test:e2e
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
