@@ -11938,6 +11938,12 @@ msgstr "[Šţŕîþé one]"
 msgid "admin.tickets.accounts.connected"
 msgstr "[Çöññéçţéð one two]"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "[Ðéļéţé ţĥîš åççöûñţ öñçé ñö éðîţîöñ''š ţîçķéţ šéţţîñĝš ûšé îţ. one two three four five six]"
+
+msgid "admin.tickets.accounts.details"
+msgstr "[Åççöûñţ ðéţåîļš one two]"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "[Ñö þåýɱéñţ åççöûñţ ýéţ. Åðð öñé ţö šéļļ ţîçķéţš: îţš ñåɱé, ŵĥéţĥéŕ îţ îš ļîṽé öŕ ƒöŕ ţéšţš, åñð ţĥé ļéĝåļ ðéţåîļš ŕéçéîþţš šĥöŵ. one two three four five six seven eight nine ten eleven]"
 
@@ -11952,6 +11958,9 @@ msgstr "[Ļîṽé ţåķéš ŕéåļ þåýɱéñţš; ţéšţ ţåķéš Š�
 
 msgid "admin.tickets.accounts.new"
 msgstr "[Ñéŵ þåýɱéñţ åççöûñţ one two three]"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "[Îţš ðéţåîļš ƒîŕšţ. Öñçé îţ îš çŕéåţéð, ýöû çöññéçţ îţ ţö Šţŕîþé. one two three four five six]"
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "[Ñöţ çöññéçţéð one two]"

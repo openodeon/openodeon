@@ -11938,6 +11938,12 @@ msgstr "Stripe"
 msgid "admin.tickets.accounts.connected"
 msgstr "Connecté"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Supprimez ce compte une fois qu’aucun réglage de billetterie d’une édition ne l’utilise."
+
+msgid "admin.tickets.accounts.details"
+msgstr "Informations du compte"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "Aucun compte de paiement pour l’instant. Ajoutez-en un pour vendre des billets : son nom, s’il est réel ou de test, et les informations légales affichées sur les reçus."
 
@@ -11952,6 +11958,9 @@ msgstr "Réel encaisse de vrais paiements ; test n’accepte que les cartes de t
 
 msgid "admin.tickets.accounts.new"
 msgstr "Nouveau compte de paiement"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "D’abord ses informations. Une fois le compte créé, vous le connectez à Stripe."
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "Non connecté"

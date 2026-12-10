@@ -11938,6 +11938,12 @@ msgstr "Stripe"
 msgid "admin.tickets.accounts.connected"
 msgstr "Conectada"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Elimina esta cuenta cuando ningún ajuste de entradas de una edición la use."
+
+msgid "admin.tickets.accounts.details"
+msgstr "Datos de la cuenta"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "Aún no hay ninguna cuenta de pago. Añade una para vender entradas: su nombre, si es real o de prueba, y los datos legales que muestran los recibos."
 
@@ -11952,6 +11958,9 @@ msgstr "Real cobra pagos de verdad; prueba solo acepta las tarjetas de prueba de
 
 msgid "admin.tickets.accounts.new"
 msgstr "Nueva cuenta de pago"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "Primero sus datos. Una vez creada, la conectas a Stripe."
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "No conectada"

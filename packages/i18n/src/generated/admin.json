@@ -6962,6 +6962,10 @@
     "admin.tickets.accounts.add": ["New payment account"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Connected"],
+    "admin.tickets.accounts.delete_help": [
+      "Delete this account once no edition's ticket settings use it."
+    ],
+    "admin.tickets.accounts.details": ["Account details"],
     "admin.tickets.accounts.empty": [
       "No payment account yet. Add one to sell tickets: its name, whether it is live or for tests, and the legal details receipts show."
     ],
@@ -6975,6 +6979,9 @@
       "Live takes real payments; test takes Stripe's test cards only. It does not change once the account exists."
     ],
     "admin.tickets.accounts.new": ["New payment account"],
+    "admin.tickets.accounts.new_intro": [
+      "Its details first. Once it is created, you connect it to Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Not connected"],
     "admin.tickets.accounts.one": ["Payment account"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -17433,6 +17440,10 @@
     "admin.tickets.accounts.add": ["Nouveau compte de paiement"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Connecté"],
+    "admin.tickets.accounts.delete_help": [
+      "Supprimez ce compte une fois qu’aucun réglage de billetterie d’une édition ne l’utilise."
+    ],
+    "admin.tickets.accounts.details": ["Informations du compte"],
     "admin.tickets.accounts.empty": [
       "Aucun compte de paiement pour l’instant. Ajoutez-en un pour vendre des billets : son nom, s’il est réel ou de test, et les informations légales affichées sur les reçus."
     ],
@@ -17446,6 +17457,9 @@
       "Réel encaisse de vrais paiements ; test n’accepte que les cartes de test de Stripe. Ce choix ne change plus une fois le compte créé."
     ],
     "admin.tickets.accounts.new": ["Nouveau compte de paiement"],
+    "admin.tickets.accounts.new_intro": [
+      "D’abord ses informations. Une fois le compte créé, vous le connectez à Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Non connecté"],
     "admin.tickets.accounts.one": ["Compte de paiement"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -27913,6 +27927,10 @@
     "admin.tickets.accounts.add": ["Nueva cuenta de pago"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Conectada"],
+    "admin.tickets.accounts.delete_help": [
+      "Elimina esta cuenta cuando ningún ajuste de entradas de una edición la use."
+    ],
+    "admin.tickets.accounts.details": ["Datos de la cuenta"],
     "admin.tickets.accounts.empty": [
       "Aún no hay ninguna cuenta de pago. Añade una para vender entradas: su nombre, si es real o de prueba, y los datos legales que muestran los recibos."
     ],
@@ -27926,6 +27944,9 @@
       "Real cobra pagos de verdad; prueba solo acepta las tarjetas de prueba de Stripe. No cambia una vez creada la cuenta."
     ],
     "admin.tickets.accounts.new": ["Nueva cuenta de pago"],
+    "admin.tickets.accounts.new_intro": [
+      "Primero sus datos. Una vez creada, la conectas a Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["No conectada"],
     "admin.tickets.accounts.one": ["Cuenta de pago"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -38471,6 +38492,10 @@
     "admin.tickets.accounts.add": ["Neues Zahlungskonto"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Verbunden"],
+    "admin.tickets.accounts.delete_help": [
+      "Löschen Sie dieses Konto, sobald es keine Ticketeinstellungen einer Ausgabe mehr verwenden."
+    ],
+    "admin.tickets.accounts.details": ["Kontoangaben"],
     "admin.tickets.accounts.empty": [
       "Noch kein Zahlungskonto. Fügen Sie eines hinzu, um Tickets zu verkaufen: seinen Namen, ob es live oder für Tests ist, und die rechtlichen Angaben auf den Belegen."
     ],
@@ -38484,6 +38509,9 @@
       "Live nimmt echte Zahlungen an, Test nur die Testkarten von Stripe. Der Modus ändert sich nicht mehr, sobald das Konto angelegt ist."
     ],
     "admin.tickets.accounts.new": ["Neues Zahlungskonto"],
+    "admin.tickets.accounts.new_intro": [
+      "Zuerst seine Angaben. Sobald es erstellt ist, verbinden Sie es mit Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Nicht verbunden"],
     "admin.tickets.accounts.one": ["Zahlungskonto"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -48973,6 +49001,10 @@
     "admin.tickets.accounts.add": ["Nuovo conto di pagamento"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Collegato"],
+    "admin.tickets.accounts.delete_help": [
+      "Elimina questo conto quando nessuna impostazione dei biglietti di un’edizione lo usa più."
+    ],
+    "admin.tickets.accounts.details": ["Dati del conto"],
     "admin.tickets.accounts.empty": [
       "Nessun conto di pagamento. Aggiungine uno per vendere biglietti: il suo nome, se è reale o di prova, e i dati legali mostrati sulle ricevute."
     ],
@@ -48986,6 +49018,9 @@
       "Un conto reale accetta pagamenti veri; uno di prova accetta solo le carte di prova di Stripe. Non cambia più una volta creato il conto."
     ],
     "admin.tickets.accounts.new": ["Nuovo conto di pagamento"],
+    "admin.tickets.accounts.new_intro": [
+      "Prima i suoi dati. Una volta creato, lo colleghi a Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Non collegato"],
     "admin.tickets.accounts.one": ["Conto di pagamento"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -59415,6 +59450,10 @@
     "admin.tickets.accounts.add": ["Nieuw betaalaccount"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Verbonden"],
+    "admin.tickets.accounts.delete_help": [
+      "Verwijder dit account zodra geen ticketinstellingen van een editie het nog gebruiken."
+    ],
+    "admin.tickets.accounts.details": ["Accountgegevens"],
     "admin.tickets.accounts.empty": [
       "Nog geen betaalaccount. Voeg er een toe om tickets te verkopen: de naam, of het live of voor tests is, en de juridische gegevens op de bonnen."
     ],
@@ -59428,6 +59467,9 @@
       "Live neemt echte betalingen aan; test alleen de testkaarten van Stripe. Dit verandert niet meer zodra het account bestaat."
     ],
     "admin.tickets.accounts.new": ["Nieuw betaalaccount"],
+    "admin.tickets.accounts.new_intro": [
+      "Eerst de gegevens. Zodra het is aangemaakt, verbind je het met Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Niet verbonden"],
     "admin.tickets.accounts.one": ["Betaalaccount"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -69819,6 +69861,10 @@
     "admin.tickets.accounts.add": ["Nova conta de pagamento"],
     "admin.tickets.accounts.column.connection": ["Stripe"],
     "admin.tickets.accounts.connected": ["Ligada"],
+    "admin.tickets.accounts.delete_help": [
+      "Elimine esta conta quando nenhuma definição de bilhetes de uma edição a usar."
+    ],
+    "admin.tickets.accounts.details": ["Dados da conta"],
     "admin.tickets.accounts.empty": [
       "Ainda não há conta de pagamento. Adicione uma para vender bilhetes: o nome, se é real ou de teste, e os dados legais que os recibos mostram."
     ],
@@ -69832,6 +69878,9 @@
       "Uma conta real aceita pagamentos reais; uma de teste aceita apenas os cartões de teste do Stripe. Não muda depois de a conta existir."
     ],
     "admin.tickets.accounts.new": ["Nova conta de pagamento"],
+    "admin.tickets.accounts.new_intro": [
+      "Primeiro os seus dados. Depois de criada, ligue-a ao Stripe."
+    ],
     "admin.tickets.accounts.not_connected": ["Não ligada"],
     "admin.tickets.accounts.one": ["Conta de pagamento"],
     "admin.tickets.accounts.problem.key_invalid": [
@@ -81023,6 +81072,10 @@
     "admin.tickets.accounts.add": ["[Ñéŵ þåýɱéñţ åççöûñţ one two three]"],
     "admin.tickets.accounts.column.connection": ["[Šţŕîþé one]"],
     "admin.tickets.accounts.connected": ["[Çöññéçţéð one two]"],
+    "admin.tickets.accounts.delete_help": [
+      "[Ðéļéţé ţĥîš åççöûñţ öñçé ñö éðîţîöñ'š ţîçķéţ šéţţîñĝš ûšé îţ. one two three four five six]"
+    ],
+    "admin.tickets.accounts.details": ["[Åççöûñţ ðéţåîļš one two]"],
     "admin.tickets.accounts.empty": [
       "[Ñö þåýɱéñţ åççöûñţ ýéţ. Åðð öñé ţö šéļļ ţîçķéţš: îţš ñåɱé, ŵĥéţĥéŕ îţ îš ļîṽé öŕ ƒöŕ ţéšţš, åñð ţĥé ļéĝåļ ðéţåîļš ŕéçéîþţš šĥöŵ. one two three four five six seven eight nine ten eleven]"
     ],
@@ -81036,6 +81089,9 @@
       "[Ļîṽé ţåķéš ŕéåļ þåýɱéñţš; ţéšţ ţåķéš Šţŕîþé'š ţéšţ çåŕðš öñļý. Îţ ðöéš ñöţ çĥåñĝé öñçé ţĥé åççöûñţ éẋîšţš. one two three four five six seven eight nine]"
     ],
     "admin.tickets.accounts.new": ["[Ñéŵ þåýɱéñţ åççöûñţ one two three]"],
+    "admin.tickets.accounts.new_intro": [
+      "[Îţš ðéţåîļš ƒîŕšţ. Öñçé îţ îš çŕéåţéð, ýöû çöññéçţ îţ ţö Šţŕîþé. one two three four five six]"
+    ],
     "admin.tickets.accounts.not_connected": ["[Ñöţ çöññéçţéð one two]"],
     "admin.tickets.accounts.one": ["[Þåýɱéñţ åççöûñţ one two]"],
     "admin.tickets.accounts.problem.key_invalid": [

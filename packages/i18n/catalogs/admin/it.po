@@ -11938,6 +11938,12 @@ msgstr "Stripe"
 msgid "admin.tickets.accounts.connected"
 msgstr "Collegato"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Elimina questo conto quando nessuna impostazione dei biglietti di un’edizione lo usa più."
+
+msgid "admin.tickets.accounts.details"
+msgstr "Dati del conto"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "Nessun conto di pagamento. Aggiungine uno per vendere biglietti: il suo nome, se è reale o di prova, e i dati legali mostrati sulle ricevute."
 
@@ -11952,6 +11958,9 @@ msgstr "Un conto reale accetta pagamenti veri; uno di prova accetta solo le cart
 
 msgid "admin.tickets.accounts.new"
 msgstr "Nuovo conto di pagamento"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "Prima i suoi dati. Una volta creato, lo colleghi a Stripe."
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "Non collegato"

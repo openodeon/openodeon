@@ -11938,6 +11938,12 @@ msgstr "Stripe"
 msgid "admin.tickets.accounts.connected"
 msgstr "Verbunden"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Löschen Sie dieses Konto, sobald es keine Ticketeinstellungen einer Ausgabe mehr verwenden."
+
+msgid "admin.tickets.accounts.details"
+msgstr "Kontoangaben"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "Noch kein Zahlungskonto. Fügen Sie eines hinzu, um Tickets zu verkaufen: seinen Namen, ob es live oder für Tests ist, und die rechtlichen Angaben auf den Belegen."
 
@@ -11952,6 +11958,9 @@ msgstr "Live nimmt echte Zahlungen an, Test nur die Testkarten von Stripe. Der M
 
 msgid "admin.tickets.accounts.new"
 msgstr "Neues Zahlungskonto"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "Zuerst seine Angaben. Sobald es erstellt ist, verbinden Sie es mit Stripe."
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "Nicht verbunden"

@@ -11938,6 +11938,12 @@ msgstr "Stripe"
 msgid "admin.tickets.accounts.connected"
 msgstr "Verbonden"
 
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Verwijder dit account zodra geen ticketinstellingen van een editie het nog gebruiken."
+
+msgid "admin.tickets.accounts.details"
+msgstr "Accountgegevens"
+
 msgid "admin.tickets.accounts.empty"
 msgstr "Nog geen betaalaccount. Voeg er een toe om tickets te verkopen: de naam, of het live of voor tests is, en de juridische gegevens op de bonnen."
 
@@ -11952,6 +11958,9 @@ msgstr "Live neemt echte betalingen aan; test alleen de testkaarten van Stripe. 
 
 msgid "admin.tickets.accounts.new"
 msgstr "Nieuw betaalaccount"
+
+msgid "admin.tickets.accounts.new_intro"
+msgstr "Eerst de gegevens. Zodra het is aangemaakt, verbind je het met Stripe."
 
 msgid "admin.tickets.accounts.not_connected"
 msgstr "Niet verbonden"

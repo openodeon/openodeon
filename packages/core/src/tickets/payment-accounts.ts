@@ -447,7 +447,12 @@ function webhookError(err: unknown, permission: string): never {
 export function createPaymentAccountService(
   db: Db,
   box: SecretBox,
-  opts: { baseUrl: string; providers: PaymentProviders; now?: () => number },
+  opts: {
+    baseUrl: string;
+    providers: PaymentProviders;
+    log?: (event: string, data: Record<string, unknown>) => void;
+    now?: () => number;
+  },
 ): PaymentAccountService {
   const webhookUrl = (accountId: string) =>
     `${opts.baseUrl.replace(/\/+$/, "")}/v1/webhooks/stripe/${accountId}`;
@@ -665,6 +670,14 @@ export function createPaymentAccountService(
       // Nothing is held while Stripe is asked. A code works once.
       const tokens = await app.exchange(account.mode, input.code).catch((err: unknown) => {
         if (!(err instanceof PaymentProviderError)) throw err;
+        // The organizer's browser is only told that Stripe refused: why is for the operator.
+        opts.log?.("tickets.stripe_app.refused", {
+          accountId,
+          mode: account.mode,
+          status: err.status,
+          providerCode: err.code,
+          providerMessage: err.message.slice(0, 500),
+        });
         if (err.status >= 400 && err.status < 500) {
           throw new ServiceError("stripe_app_refused", 422, {
             ...(err.code ? { providerCode: err.code } : {}),

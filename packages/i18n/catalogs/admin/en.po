@@ -16052,6 +16052,14 @@ msgid "admin.tickets.accounts.connected"
 msgstr "Connected"
 
 #: apps/admin/src/tickets/accounts.tsx
+msgid "admin.tickets.accounts.delete_help"
+msgstr "Delete this account once no edition's ticket settings use it."
+
+#: apps/admin/src/tickets/accounts.tsx
+msgid "admin.tickets.accounts.details"
+msgstr "Account details"
+
+#: apps/admin/src/tickets/accounts.tsx
 msgid "admin.tickets.accounts.empty"
 msgstr "No payment account yet. Add one to sell tickets: its name, whether it is live or for tests, and the legal details receipts show."
 
@@ -16070,6 +16078,10 @@ msgstr "Live takes real payments; test takes Stripe's test cards only. It does n
 #: apps/admin/src/tickets/accounts.tsx
 msgid "admin.tickets.accounts.new"
 msgstr "New payment account"
+
+#: apps/admin/src/tickets/accounts.tsx
+msgid "admin.tickets.accounts.new_intro"
+msgstr "Its details first. Once it is created, you connect it to Stripe."
 
 #: apps/admin/src/tickets/settings.tsx
 msgid "admin.tickets.accounts.not_connected"

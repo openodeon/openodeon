@@ -539,7 +539,11 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     onFlood: (formId) => log.error("forms.flood", { formId }),
   });
   // Payment accounts' credentials are sealed in the same box as push and store credentials.
-  const paymentAccounts = createPaymentAccountService(db, box, { baseUrl, providers });
+  const paymentAccounts = createPaymentAccountService(db, box, {
+    baseUrl,
+    providers,
+    log: (event, data) => log.error(event, data),
+  });
   // Orders: holds bounded by admission control (B8), proofs of work signed with the auth secret,
   // "find my orders" limited in Postgres.
   const sharedLimiter = createSharedWindowLimiter({ db, secret: config.authSecret });

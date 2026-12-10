@@ -1,8 +1,8 @@
 /**
  * The organization's payment accounts: the Stripe accounts its events' orders pay into, each with
  * the legal details its receipts carry, reused by any edition's ticket settings. The list, and one
- * account: its details in the generated form (`EntityEditor`; its mode and provider do not change
- * once it exists), then its Stripe connection.
+ * account: its Stripe connection, then its details in the generated form (`EntityEditor`; its mode
+ * and provider do not change once it exists), and deleting it last. A new one is its details alone.
  *
  * The connection is a guided flow of its own (`stripe-connection.tsx`).
  */
@@ -60,6 +60,15 @@ export const PA = {
   modeHelp: msg(
     "admin.tickets.accounts.mode_help",
     "Live takes real payments; test takes Stripe's test cards only. It does not change once the account exists.",
+  ),
+  newIntro: msg(
+    "admin.tickets.accounts.new_intro",
+    "Its details first. Once it is created, you connect it to Stripe.",
+  ),
+  details: msg("admin.tickets.accounts.details", "Account details"),
+  deleteHelp: msg(
+    "admin.tickets.accounts.delete_help",
+    "Delete this account once no edition's ticket settings use it.",
   ),
   inUse: msg(
     "admin.tickets.accounts.in_use",
@@ -183,9 +192,14 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
         back={back}
         title={heading}
         badge={item ? <ModeBadge mode={item.mode as PaymentAccountResource["mode"]} /> : null}
+        description={id ? undefined : t(PA.newIntro)}
       />
-      <div className="flex flex-col gap-8">
-        <WithAuditLog entityId={id}>
+      <WithAuditLog entityId={id}>
+        <div className="flex flex-col gap-8">
+          {/* What a new account needs next comes first: it sells nothing until it is connected. */}
+          {item && canWrite ? (
+            <StripeConnection account={item as unknown as PaymentAccountResource} />
+          ) : null}
           <EntityEditor
             entityName={PaymentAccount.name}
             schemaVersion={PaymentAccount.schemaVersion}
@@ -196,6 +210,9 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
             locales={[]}
             defaultLocale=""
             canWrite={canWrite}
+            header={
+              item ? <h2 className="-mb-3 text-base font-semibold">{t(PA.details)}</h2> : null
+            }
             create={(values) => ops.create({ ...values, provider: "stripe" })}
             update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
             reload={(itemId) => ops.get(itemId)}
@@ -203,33 +220,32 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
               await refresh(saved);
               if (created) await navigate({ to: paths.account(saved.id), replace: true });
             }}
-            actions={
-              item ? (
-                <StatusActions
-                  item={item}
-                  name={name || t(PA.one)}
-                  ops={ops}
-                  hasStatus={false}
-                  canPublish={false}
-                  canDelete={canWrite}
-                  canRestore={canWrite}
-                  timeZone={browserTimeZone()}
-                  refusal={(err) => (errorCode(err) === "in_use" ? t(PA.inUse) : undefined)}
-                  onDone={async (next, action) => {
-                    if (action === "delete") {
-                      await refresh(null);
-                      await navigate({ to: paths.accounts });
-                    } else await refresh(next);
-                  }}
-                />
-              ) : null
-            }
           />
-        </WithAuditLog>
-        {item && canWrite ? (
-          <StripeConnection account={item as unknown as PaymentAccountResource} />
-        ) : null}
-      </div>
+          {/* Deleting is the page's last row, away from what is done here every time. */}
+          {item && canWrite ? (
+            <div className="flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-5">
+              <p className="text-sm text-muted-foreground">{t(PA.deleteHelp)}</p>
+              <StatusActions
+                item={item}
+                name={name || t(PA.one)}
+                ops={ops}
+                hasStatus={false}
+                canPublish={false}
+                canDelete
+                canRestore
+                timeZone={browserTimeZone()}
+                refusal={(err) => (errorCode(err) === "in_use" ? t(PA.inUse) : undefined)}
+                onDone={async (next, action) => {
+                  if (action === "delete") {
+                    await refresh(null);
+                    await navigate({ to: paths.accounts });
+                  } else await refresh(next);
+                }}
+              />
+            </div>
+          ) : null}
+        </div>
+      </WithAuditLog>
     </>
   );
 }
