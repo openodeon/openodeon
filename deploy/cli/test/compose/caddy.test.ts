@@ -11,6 +11,7 @@ import { request as plainRequest } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { checkoutImage } from "./images.ts";
 
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const cli = join(repo, "deploy", "cli", "src", "main.ts");
@@ -145,8 +146,8 @@ let festId = "";
 beforeAll(async () => {
   for (const f of ["docker-compose.yml", ".env.example", "Caddyfile"])
     copyFileSync(join(repo, "deploy", "compose", f), join(dir, f));
-  sh("docker", ["build", "-q", "-f", "apps/server/Dockerfile", "-t", images.server, "."], repo);
-  sh("docker", ["build", "-q", "-f", "apps/site/Dockerfile", "-t", images.site, "."], repo);
+  checkoutImage("server", images.server);
+  checkoutImage("site", images.site);
 
   const env = {
     COMPOSE_PROJECT_NAME: project,

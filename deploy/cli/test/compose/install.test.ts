@@ -11,6 +11,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { checkoutImage } from "./images.ts";
 
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const cli = join(repo, "deploy", "cli", "src", "main.ts");
@@ -206,13 +207,11 @@ beforeAll(() => {
     }),
   );
 
-  sh("docker", ["build", "-q", "-f", "apps/server/Dockerfile", "-t", tag("a"), "."], { cwd: repo });
+  checkoutImage("server", tag("a"));
   images.a = sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag("a")]).trim();
   // The site service needs an image too; without one Compose would try to build it from the
   // temporary project directory, which has no source tree.
-  sh("docker", ["build", "-q", "-f", "apps/site/Dockerfile", "-t", tag("site"), "."], {
-    cwd: repo,
-  });
+  checkoutImage("site", tag("site"));
   images.siteA = siteImage("a");
   images.siteB = siteImage("b");
   images.siteC = siteImage("c");

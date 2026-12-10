@@ -9,6 +9,7 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { checkoutImage } from "./images.ts";
 
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const cli = join(repo, "deploy", "cli", "src", "main.ts");
@@ -75,7 +76,7 @@ beforeAll(async () => {
     ].join("\n"),
   );
   // Every image this test starts is built here or public (postgres).
-  sh("docker", ["build", "-q", "-f", "apps/server/Dockerfile", "-t", image, "."], repo);
+  checkoutImage("server", image);
   compose("up", "-d", "server");
   const until = Date.now() + 180_000;
   for (;;) {
