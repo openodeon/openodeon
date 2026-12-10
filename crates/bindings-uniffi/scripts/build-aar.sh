@@ -26,25 +26,34 @@ if [ -z "${ANDROID_NDK_HOME:-}" ]; then
 fi
 android_jar=$(find "$sdk/platforms" -name android.jar | sort -V | tail -n 1)
 
-# JNA, only to compile the bindings against. Cached and checked against a pinned hash.
-jna="$cache/jna-$jna_version.jar"
-if [ ! -f "$jna" ]; then
-  mkdir -p "$cache"
-  curl -sSfL -o "$jna.tmp" \
-    "https://repo1.maven.org/maven2/net/java/dev/jna/jna/$jna_version/jna-$jna_version.jar"
-  mv "$jna.tmp" "$jna"
-fi
-echo "$jna_sha256  $jna" | shasum -a 256 -c - >/dev/null
+# fetch <file> <sha256> <url>...: a jar to compile the bindings against, kept in .cache and checked
+# against a pinned hash. The addresses are asked in order: Maven Central answers 429 to an address
+# that asks too often, which a shared runner's is, and Google's mirror of it holds the same file.
+fetch() {
+  file=$1 sum=$2
+  shift 2
+  if [ ! -f "$file" ]; then
+    mkdir -p "$cache"
+    for url in "$@"; do
+      if curl -sSfL --retry 3 --retry-all-errors --retry-max-time 60 -o "$file.tmp" "$url"; then
+        mv "$file.tmp" "$file"
+        break
+      fi
+    done
+  fi
+  echo "$sum  $file" | shasum -a 256 -c - >/dev/null
+}
 
-# The same for androidx.annotation, from Google's Maven repository.
+# JNA.
+jna="$cache/jna-$jna_version.jar"
+jna_path="net/java/dev/jna/jna/$jna_version/jna-$jna_version.jar"
+fetch "$jna" "$jna_sha256" "https://repo1.maven.org/maven2/$jna_path" \
+  "https://maven-central.storage-download.googleapis.com/maven2/$jna_path"
+
+# androidx.annotation, from Google's Maven repository.
 annotation="$cache/annotation-jvm-$annotation_version.jar"
-if [ ! -f "$annotation" ]; then
-  mkdir -p "$cache"
-  curl -sSfL -o "$annotation.tmp" \
-    "https://dl.google.com/android/maven2/androidx/annotation/annotation-jvm/$annotation_version/annotation-jvm-$annotation_version.jar"
-  mv "$annotation.tmp" "$annotation"
-fi
-echo "$annotation_sha256  $annotation" | shasum -a 256 -c - >/dev/null
+fetch "$annotation" "$annotation_sha256" \
+  "https://dl.google.com/android/maven2/androidx/annotation/annotation-jvm/$annotation_version/annotation-jvm-$annotation_version.jar"
 
 rm -rf "$out"
 mkdir -p "$out/aar"

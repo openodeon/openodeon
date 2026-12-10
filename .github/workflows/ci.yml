@@ -1,11 +1,10 @@
 # Every `run` step is a command that also runs locally.
 #
-# Runners: GitHub's own for the Linux jobs, and Blacksmith's
-# (docs.blacksmith.sh/blacksmith-runners/overview), which boot the images of GitHub's runners, for
-# the two jobs that run many things at once on 8 vCPU (test, android) and for the macOS jobs. The
-# macOS 27 image has Xcode 27, the major apps/ios is built with. On Blacksmith's runners the
-# upstream cache actions are served by Blacksmith's cache, so a job there shares no cache with a
-# job on GitHub's.
+# Runners are GitHub's own, which cost nothing on a public repository, for every job but `ios`:
+# ubuntu-24.04, and xcode-27 for the macOS jobs, the image with Xcode 27, the major apps/ios is
+# built with. `ios` runs on Blacksmith's six-core Mac (docs.blacksmith.sh/blacksmith-runners/overview),
+# which boots the same image: GitHub's three-core one takes eight minutes to boot the simulator
+# and forty for the job. There the upstream cache actions are served by Blacksmith's cache.
 # Rust comes from rust-toolchain.toml through the rustup preinstalled on the runners.
 # Every job has a timeout, a little over twice what it takes: a job that hangs stops there.
 # Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
@@ -104,7 +103,7 @@ jobs:
       - run: node scripts/licenses/licenses.ts rust --check
 
   test:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -156,7 +155,7 @@ jobs:
         include:
           - { target: linux-x64-gnu, runner: ubuntu-24.04 }
           - { target: linux-arm64-gnu, runner: ubuntu-24.04-arm }
-          - { target: darwin-arm64, runner: blacksmith-6vcpu-macos-27 }
+          - { target: darwin-arm64, runner: xcode-27 }
     name: napi (${{ matrix.target }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
@@ -195,7 +194,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { lang: swift, runner: blacksmith-6vcpu-macos-27 }
+          - { lang: swift, runner: xcode-27 }
           - { lang: kotlin, runner: ubuntu-24.04 }
           - { lang: rust, runner: ubuntu-24.04 }
     name: decoders (${{ matrix.lang }})
@@ -254,7 +253,7 @@ jobs:
   android:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -271,12 +270,13 @@ jobs:
       - uses: ./.github/actions/cargo-cache
         with:
           name: android
-      # Gradle's downloads.
+      # Gradle's downloads, and the Android that Robolectric downloads to run the tests on.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper
+            ~/.m2/repository/org/robolectric
           key: gradle-${{ hashFiles('apps/android/gradle/**', 'apps/android/**/*.gradle*') }}
       # Gradle and the tests on JDK 17, with the image's Android SDK and NDK (ANDROID_HOME).
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0

@@ -121,6 +121,14 @@ android {
                 it.systemProperty("jna.library.path", hostCoreDir.path)
                 it.systemProperty("odeon.bundleDir", bundleDir.path)
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                // Robolectric downloads the Android it runs the tests on, once. From Google's
+                // mirror of Maven Central: Central answers 429 to an address that asks too often,
+                // which a shared runner's is.
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
+                it.systemProperty("robolectric.dependency.repo.id", "maven-central-mirror")
                 // Robolectric's android.system.SystemCleaner, which the core's bindings use on SDK 34.
                 it.jvmArgs("--add-exports=java.base/jdk.internal.ref=ALL-UNNAMED")
                 it.maxHeapSize = "2g"

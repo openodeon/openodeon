@@ -99,7 +99,7 @@ gh workflow run openodeon-go.yml -f version=0.1.0 -f dry_run=true       # unsign
 - The Rust core is built once per platform and handed on as an artifact; `apps/ios/scripts/test.sh` and `apps/android/scripts/test.sh` run beside it. None of those jobs has a secret. The `ios` and `android` jobs wait for the tests, read the secrets in the steps that sign and upload, and write no cache.
 - `dry_run` runs the `dry_run` lanes instead (a simulator app, a debug APK kept as a run artifact for 14 days) and does not wait for the tests.
 - The signed `.ipa` with its dSYMs and the `.aab` with its mapping file are run artifacts for 14 days.
-- Runners are Blacksmith's, which needs their GitHub app on the organization. fastlane is the version `.github/fastlane/Gemfile.lock` names.
+- Runners are GitHub's own, but for `test-ios`, which runs on Blacksmith's and needs their GitHub app on the organization. fastlane is the version `.github/fastlane/Gemfile.lock` names.
 
 ### Secrets
 

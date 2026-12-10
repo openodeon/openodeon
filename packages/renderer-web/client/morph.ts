@@ -12,10 +12,15 @@
  *   runtime owns (`RUNTIME_STATE`) is carried onto the incoming node first, so the morph does not
  *   reset it. Elements marked `data-odeon-runtime` are never removed.
  *
+ * - What the visitor entered in a form of the runtime stays: the text of a field, a ticked box, a
+ *   chosen option (`answered`). The incoming document holds none of it, and taking its state would
+ *   empty the form at every edit.
+ *
  * What the runtime writes into the page (the language banner, the countdown's clock, the carousel's buttons) is not carried: the `odeon:enhance` event that follows a morph writes it again.
  */
 import { Idiomorph } from "idiomorph";
-import { RUNTIME_ATTR, RUNTIME_STATE } from "./hooks.ts";
+import { isRestorable } from "./forms.ts";
+import { FORM, RUNTIME_ATTR, RUNTIME_STATE } from "./hooks.ts";
 
 /** Set by the bridge on the element the editor asked to outline. Carried like runtime state. */
 export const REVEALED_ATTR = "data-odeon-revealed";
@@ -39,6 +44,20 @@ export function carryState(live: Element, incoming: Element): void {
   // `classList.toggle` leaves an empty `class` behind on an element that had none.
   if (incoming.getAttribute("class") === "" && !live.hasAttribute("class"))
     incoming.removeAttribute("class");
+}
+
+/**
+ * Whether `attr` of `el` is the visitor's answer in a form of the runtime: the value of a text
+ * field, `checked` of a box or a radio button, `selected` of an option. The `value` of a box or a
+ * radio button says which choice it is, and is the page's.
+ */
+export function answered(el: Element, attr: string): boolean {
+  const control = (el.tagName === "OPTION" ? el.closest("select") : el) as HTMLInputElement | null;
+  if (!control?.closest(FORM) || !isRestorable(control.name ?? "") || control.type === "hidden")
+    return false;
+  if (el.tagName === "OPTION") return attr === "selected";
+  const checkable = control.type === "checkbox" || control.type === "radio";
+  return attr === (checkable ? "checked" : "value");
 }
 
 function syncRoot(root: HTMLElement, next: HTMLElement): void {
@@ -113,6 +132,7 @@ export function morphDocument(doc: Document, html: string): void {
         return true;
       },
       beforeNodeRemoved: (node: Node) => !isRuntime(node),
+      beforeAttributeUpdated: (attr: string, el: Element) => !answered(el, attr),
     },
   });
 

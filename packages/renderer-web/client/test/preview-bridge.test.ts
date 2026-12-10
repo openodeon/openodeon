@@ -194,6 +194,41 @@ describe("framed", () => {
     expect($("#main").hasAttribute("class")).toBe(false);
   });
 
+  it("keeps what was answered in a form through the morph, and takes the rest of it", () => {
+    const form = (send: string) =>
+      page({
+        title: "Form",
+        body:
+          '<form data-odeon-form="f"><input name="who"><textarea name="why"></textarea>' +
+          '<select name="topic"><option value="">Choose…</option><option value="press">Press</option></select>' +
+          '<input type="checkbox" name="news" value="yes"><input type="radio" name="size" value="s">' +
+          `<input type="radio" name="size" value="l"><input type="hidden" name="_next" value="/${send}">` +
+          `<button>${send}</button></form><input id="search" name="q">`,
+      });
+    render(form("Send"), 1);
+    const field = <T extends HTMLElement>(selector: string) => $(selector) as T;
+    field<HTMLInputElement>('[name="who"]').value = "Ada";
+    field<HTMLTextAreaElement>('[name="why"]').value = "Because";
+    field<HTMLSelectElement>('[name="topic"]').value = "press";
+    field<HTMLInputElement>('[name="news"]').checked = true;
+    field<HTMLInputElement>('[value="l"]').checked = true;
+    field<HTMLInputElement>("#search").value = "typed outside a form";
+
+    render(form("Go"), 2);
+
+    expect(messages().at(-1)).toEqual({ type: PREVIEW_RENDERED, id: 2 });
+    expect($("button").textContent).toBe("Go");
+    expect(field<HTMLInputElement>('[name="who"]').value).toBe("Ada");
+    expect(field<HTMLTextAreaElement>('[name="why"]').value).toBe("Because");
+    expect(field<HTMLSelectElement>('[name="topic"]').value).toBe("press");
+    expect(field<HTMLInputElement>('[name="news"]').checked).toBe(true);
+    expect(field<HTMLInputElement>('[value="l"]').checked).toBe(true);
+    expect(field<HTMLInputElement>('[value="s"]').checked).toBe(false);
+    // The handler's own field is the page's, and so is a control outside the runtime's forms.
+    expect(field<HTMLInputElement>('[name="_next"]').value).toBe("/Go");
+    expect(field<HTMLInputElement>("#search").value).toBe("");
+  });
+
   it("puts the scroll position back when the morph moved it", async () => {
     render(page(START), 1);
     let y = 480;

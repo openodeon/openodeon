@@ -1,4 +1,6 @@
-# Blacksmith's runner labels (.github/workflows/openodeon-go.yml), which actionlint does not know.
+# Labels actionlint does not know: GitHub's Xcode 27 image (github.com/actions/runner-images) and
+# Blacksmith's Mac, where the jobs that boot the iOS simulator run.
 self-hosted-runner:
   labels:
-    - blacksmith-*
+    - xcode-27
+    - blacksmith-6vcpu-macos-27

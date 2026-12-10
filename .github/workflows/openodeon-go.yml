@@ -11,9 +11,10 @@
 # - dry_run builds unsigned instead (an iOS simulator app, an Android debug APK), with no secrets
 #   and no upload.
 #
-# Runners are Blacksmith's (docs.blacksmith.sh/blacksmith-runners/overview). Their macOS 27 image
-# has Xcode 27 selected, the major apps/ios is built with (BUILD_TOOLCHAIN). The upstream cache
-# actions are served by Blacksmith's cache on their runners; their own forks are archived.
+# Runners are GitHub's own, which cost nothing on a public repository: the macOS jobs run on
+# xcode-27, the image with Xcode 27, the major apps/ios is built with (BUILD_TOOLCHAIN). `test-ios`
+# alone runs on Blacksmith's six-core Mac, which boots the same image: the simulator takes minutes
+# to boot on GitHub's three-core one (ci.yml).
 name: openodeon-go
 run-name: >-
   openodeon Go ${{ inputs.version }} (${{ github.run_number }}), ${{ inputs.platform }}${{ inputs.dry_run && ', dry run' || '' }}
@@ -58,7 +59,7 @@ env:
 
 jobs:
   version:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: The version is three numbers
@@ -72,7 +73,7 @@ jobs:
   # The Rust core for iOS, once, for the jobs below.
   core-ios:
     if: inputs.platform != 'android'
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -96,7 +97,7 @@ jobs:
   # The Rust core for Android, once, for the jobs below.
   core-android:
     if: inputs.platform != 'ios'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -163,7 +164,7 @@ jobs:
   test-android:
     needs: core-android
     if: inputs.platform != 'ios'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -204,7 +205,7 @@ jobs:
   ios-dry-run:
     needs: [version, core-ios]
     if: inputs.dry_run && inputs.platform != 'android'
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -231,7 +232,7 @@ jobs:
   android-dry-run:
     needs: [version, core-android]
     if: inputs.dry_run && inputs.platform != 'ios'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -271,7 +272,7 @@ jobs:
   ios:
     needs: [version, core-ios, test-ios]
     if: "!inputs.dry_run && inputs.platform != 'android'"
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     timeout-minutes: 60
     environment: go-testers
     env:
@@ -333,7 +334,7 @@ jobs:
   android:
     needs: [version, core-android, test-android]
     if: "!inputs.dry_run && inputs.platform != 'ios'"
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: go-testers
     steps:
