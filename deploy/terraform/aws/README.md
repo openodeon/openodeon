@@ -63,7 +63,7 @@ provider "aws" {
 module "install" {
   source = "git::https://github.com/openodeon/openodeon.git//deploy/terraform/aws?ref=<release tag>"
 
-  name         = "eu-1"
+  name         = "eu"
   region       = "eu-west-3"
   release      = "0.1.0"
   server_image = "<registry>/openodeon/server@sha256:<digest>"
@@ -100,7 +100,7 @@ Terraform ignores changes to the edge's AMI and user-data, so an apply never rep
 
 | Variable | Default | What |
 |---|---|---|
-| `name` | required | Short name, unique per account and region, e.g. `eu-1` |
+| `name` | required | Short name, unique per account and region, e.g. `eu` |
 | `region` | required | The install's region; must match the provider |
 | `availability_zones` | `[]` | The two zones of the subnets. Empty: the first two the region lists, which can change from one apply to the next and replace the subnets with what sits in them. Name them for an install that holds data |
 | `release` | `""` | The release the images belong to (`ODEON_RELEASE`) |

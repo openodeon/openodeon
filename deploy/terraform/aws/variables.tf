@@ -1,7 +1,7 @@
 # --- The install ------------------------------------------------------------------------------
 
 variable "name" {
-  description = "Short name of the install, unique per AWS account and region (e.g. eu-1). Part of every resource name."
+  description = "Short name of the install, unique per AWS account and region (e.g. eu). Part of every resource name."
   type        = string
 
   validation {

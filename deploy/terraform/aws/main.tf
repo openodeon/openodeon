@@ -15,7 +15,7 @@ data "aws_availability_zones" "available" {
 }
 
 locals {
-  # e.g. odeon-eu-1-eu-west-3: at most 6 + 16 + 1 + 14 characters.
+  # e.g. odeon-eu-eu-west-1: at most 6 + 16 + 1 + 14 characters.
   id = "odeon-${var.name}-${var.region}"
   # The two zones of the subnets. Named ones stay put; the first two the region lists can change
   # when a zone is impaired or added, and a change replaces the subnets and what sits in them.
