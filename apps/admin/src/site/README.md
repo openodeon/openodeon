@@ -40,7 +40,7 @@ Every site screen renders inside `SiteLayout` (`shell/layout.tsx`): one draft st
 
 `/c/pages` redirects to `/site/pages`, `/c/pages/$id` to `/site/pages/$id`. The page editor's route validates `?block=` and `?locale=`; the editor reads them with `useSearch({ from: "/o/$org/e/$event/ed/$edition/site/pages/$page" })` and applies them.
 
-The route loads each screen lazily. A screen's `<h2>` is its title: the header's `<h1>` is "Website", visually hidden. The header takes no row of the page: its state and actions sit at the end of the shell's top bar (`HeaderEndSlotContext`), and a screen opened from a list puts the way back and its title in the top bar's path with `<PageHeader heading="h2" back={…} />`, as the page editor does. Set the tab title with `useDocumentTitle`. The settings tabs (redirects, tracking) are separate routes, so each of the three files draws the tab bar. The event's domains are a tab of the event's settings (`event-settings/domains.tsx`).
+The route loads each screen lazily. A screen's `<h2>` is its title: the header's `<h1>` is "Website", visually hidden. The header takes no row of the page: its state and actions sit at the end of the shell's top bar (`HeaderEndSlotContext`), and a screen opened from a list puts the way back and its title in the top bar's path with `<PageHeader heading="h2" back={…} />`, as the page editor does. Set the tab title with `useDocumentTitle`. The settings tabs (redirects, tracking, domains) are separate routes, so each of the four files draws the tab bar. The domains tab (`settings/domains.tsx`) is for `settings:manage` and does not open the site's draft.
 
 ## The draft
 

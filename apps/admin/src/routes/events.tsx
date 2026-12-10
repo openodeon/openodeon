@@ -79,6 +79,10 @@ const EV = {
     "admin.events.slug_help",
     "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes.",
   ),
+  slugHelpNew: msg(
+    "admin.events.slug_help_new",
+    "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes. The event's address on this install is made from it, and it cannot be changed afterwards, so choose the name you want people to see.",
+  ),
   defaultLocaleHelp: msg(
     "admin.events.default_locale_help",
     "The language texts are written in first. Visitors read it when a text has no translation in their language.",
@@ -144,7 +148,10 @@ function eventFields(
   locales: readonly string[],
 ): FieldDesc[] {
   const fields = describeEntity(Event.schema).flatMap((f): FieldDesc[] => {
-    if (f.name === "slug") return [{ ...f, help: EV.slugHelp }];
+    // Chosen once: the event's address on the install is made from it, and neither changes.
+    if (f.name === "slug") {
+      return [event ? { ...f, help: EV.slugHelp, readOnly: true } : { ...f, help: EV.slugHelpNew }];
+    }
     // What the event calls its activities is set in the Activities tab, beside their types.
     if (f.name === "activityName" || f.name === "activityNamePlural") return [];
     if (f.name === "perpetual") return [event ? { ...f, readOnly: true } : f];
@@ -527,12 +534,6 @@ export function EventFormPage({ eventSlug }: { eventSlug?: string }) {
             await navigate({
               to: saved.perpetual ? "/o/$org/e/$event" : "/o/$org/e/$event/editions/new",
               params: { org: org.slug, event: slug },
-            });
-          else if (slug !== eventSlug)
-            await navigate({
-              to: "/o/$org/e/$event/settings",
-              params: { org: org.slug, event: slug },
-              replace: true,
             });
         }}
       />

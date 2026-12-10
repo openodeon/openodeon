@@ -47,14 +47,34 @@ const EVENT = {
   locales: { defaultLocale: "en", enabledLocales: ["en"] },
 };
 
-async function createEvent(as: string, slug: string): Promise<string> {
+/** An event, its website published unless `publish` is false: a name of one's own needs it. */
+async function createEvent(as: string, slug: string, publish = true): Promise<string> {
   const res = await s.request("/v1/events", {
     method: "POST",
     cookie: as,
     json: { slug, ...EVENT },
   });
   expect(res.status, await res.clone().text()).toBe(201);
-  return (await json<{ id: string }>(res)).id;
+  const id = (await json<{ id: string }>(res)).id;
+  if (publish) await publishSite(as, id);
+  return id;
+}
+
+async function publishSite(as: string, event: string): Promise<void> {
+  const page = await json<{ id: string }>(
+    await s.request(`/v1/pages?event=${event}`, {
+      method: "POST",
+      cookie: as,
+      json: { slug: { en: "home" }, title: { en: "Home" }, status: "published" },
+    }),
+  );
+  for (const [method, path, body] of [
+    ["PATCH", `/v1/site?event=${event}`, { title: { en: "Fest" }, homePageId: page.id }],
+    ["POST", `/v1/site/publish?event=${event}`, {}],
+  ] as const) {
+    const res = await s.request(path, { method, cookie: as, json: body });
+    expect(res.status, await res.clone().text()).toBe(200);
+  }
 }
 
 const list = async (event = eventId, as = cookie) =>
@@ -227,27 +247,6 @@ describe("an event's hostnames", () => {
     expect((await remove(row!.id)).status).toBe(404);
     expect((await remove("nope")).status).toBe(404);
     expect((await added("tickets.example.com")).length).toBe(1);
-  });
-
-  it("renames the platform label, unless another event has it", async () => {
-    const [platform] = await list();
-    const patch = (hostname: string, id = platform!.id) =>
-      s.request(`/v1/site-domains/${id}`, { method: "PATCH", cookie, json: { hostname } });
-    const renamed = await json<SiteDomain>(await patch("Summer-Fest"));
-    expect(renamed).toMatchObject({ hostname: "summer-fest", host: `summer-fest.${BASE}` });
-    expect((await host(`summer-fest.${BASE}`)).status).toBe(200);
-    expect((await host(`fest.${BASE}`)).status).toBe(404);
-    const taken = await patch("fest-2");
-    expect(taken.status).toBe(409);
-    expect(await errorOf(taken)).toEqual({ code: "hostname_taken" });
-    for (const bad of ["a.b", "-a", "", "a".repeat(64)]) {
-      const res = await patch(bad);
-      expect(res.status, bad).toBe(400);
-      expect(await errorOf(res), bad).toEqual({ code: "invalid_hostname", reason: "invalid" });
-    }
-    const [row] = await added("tickets.example.com");
-    expect(await errorOf(await patch("x", row!.id))).toEqual({ code: "custom_domain" });
-    expect((await patch("fest")).status).toBe(200);
   });
 
   it("audits every change as site_domain.*", async () => {
@@ -443,6 +442,7 @@ describe("GET /v1/site/host", () => {
       redirect: false,
       customDomain: false,
       app: false,
+      tickets: true,
       attribution: true,
     });
     expect(await json(await host(`fest-2.${BASE}:8443`))).toMatchObject({ eventId: other.eventId });
@@ -460,6 +460,7 @@ describe("GET /v1/site/host", () => {
       redirect: false,
       customDomain: false,
       app: false,
+      tickets: true,
       attribution: true,
     });
   });
@@ -477,6 +478,7 @@ describe("GET /v1/site/host", () => {
       canonicalHost: "one.example.com",
       customDomain: true,
       app: false,
+      tickets: true,
       attribution: true,
     };
     expect(await json(await host("one.example.com"))).toEqual({ ...primary, redirect: false });
@@ -508,6 +510,7 @@ describe("GET /v1/site/host", () => {
       redirect: false,
       customDomain: false,
       app: false,
+      tickets: true,
       attribution: true,
     };
     expect(await json(await host("two.example.com"))).toEqual(fallback);
@@ -521,10 +524,39 @@ describe("GET /v1/site/host", () => {
       canonicalHost: "one.example.com",
       customDomain: true,
       app: false,
+      tickets: true,
       attribution: true,
     };
     expect(await json(await host("one.example.com"))).toEqual({ ...primary, redirect: false });
     expect(await json(await host("two.example.com"))).toEqual({ ...primary, redirect: true });
+  });
+
+  it("a name of one's own needs a published website; checking and removing one do not", async () => {
+    const draft = await createEvent(cookie, "draft", false);
+    const refused = await add("draft.example.com", draft);
+    expect(refused.status).toBe(409);
+    expect((await json<{ error: { code: string } }>(refused)).error.code).toBe(
+      "site_not_published",
+    );
+    expect((await list(draft)).filter((d) => d.kind === "custom")).toEqual([]);
+
+    // Connected while the site was live, then the site is taken offline.
+    await publishSite(cookie, draft);
+    const [row] = await added("draft.example.com", draft);
+    pointAt("draft.example.com", "draft");
+    const unpublished = await s.request(`/v1/site/unpublish?event=${draft}`, {
+      method: "POST",
+      cookie,
+      json: {},
+    });
+    expect(unpublished.status, await unpublished.clone().text()).toBe(200);
+    expect((await verified(row!.id)).status).toBe("verified");
+    const primary = await post(row!.id, "primary");
+    expect(primary.status).toBe(409);
+    expect((await json<{ error: { code: string } }>(primary)).error.code).toBe(
+      "site_not_published",
+    );
+    expect((await remove(row!.id)).status).toBe(204);
   });
 
   it("says whether the event has an app", async () => {

@@ -1,17 +1,18 @@
 /**
- * The domains tab of the event's settings against a faked API: the platform label (and the hint without a base domain),
- * a pending name with its DNS records and status in words, check again, make primary only once
- * verified, removal, the limit error, the list read again while a name is pending, and the
- * explanation shown to roles without `settings:manage`, and the rename of the platform label,
- * which warns that app links on the old name stop working when the event has an app.
+ * The domains tab of the website's settings against a faked API: what the event's address serves,
+ * the address on the install, which is shown and not changed (and the hint without a base domain),
+ * a name of one's own only once the website is published, a pending name with its DNS records and
+ * status in words, check again, make primary only once verified, removal, the limit error, the
+ * list read again while a name is pending, and the explanation shown to roles without
+ * `settings:manage`.
  */
 import type { SiteDomain } from "@openodeon/sdk";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ShareApp } from "../../src/app/settings/share-app.tsx";
-import { DomainsScreen } from "../../src/event-settings/domains.tsx";
-import { renderInApp } from "../render.tsx";
+import { ShareApp } from "../../../src/app/settings/share-app.tsx";
+import { DomainsScreen } from "../../../src/site/settings/domains.tsx";
+import { event, eventCtx, renderInApp } from "../../render.tsx";
 
 const EVENT = "00000000-0000-4000-8000-000000000001";
 
@@ -34,6 +35,8 @@ const row = (over: Partial<SiteDomain>): SiteDomain => ({
 
 const platform = (host: string | null = "lake.sites.example") =>
   row({ id: "p", kind: "platform", hostname: "lake", host, status: "verified" });
+
+let sitePublished = true;
 
 /** The `/v1/site-domains` routes in memory. */
 function fakeDomains(
@@ -72,6 +75,8 @@ function fakeDomains(
         },
       });
     }
+    // The website's state: published unless the test says otherwise.
+    if (url.pathname === "/v1/site/diff") return json({ from: sitePublished ? 1 : null });
     if (url.pathname === "/v1/site-domains" && method === "GET") return json({ items });
     if (url.pathname === "/v1/site-domains" && method === "POST") {
       const { hostname } = JSON.parse(String(init!.body)) as { hostname: string };
@@ -85,11 +90,6 @@ function fakeDomains(
     if (method === "DELETE") {
       items.splice(i, 1);
       return json(null, 204);
-    }
-    if (method === "PATCH") {
-      const { hostname } = JSON.parse(String(init!.body)) as { hostname: string };
-      items[i] = { ...items[i]!, hostname, host: `${hostname}.sites.example` };
-      return json(items[i]);
     }
     if (action === "verify") {
       items[i] = {
@@ -112,9 +112,58 @@ function fakeDomains(
 
 const render = async (role = "owner") => renderInApp(<DomainsScreen />, { router: true, role });
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  sitePublished = true;
+});
 
 describe("the domains tab", () => {
+  const without = (off: Partial<Record<keyof typeof event.products, boolean>>) =>
+    renderInApp(<DomainsScreen />, {
+      router: true,
+      ctx: { ...eventCtx, event: { ...event, products: { ...event.products, ...off } } as never },
+    });
+
+  it("lists what the event's address serves, by the products the event has", async () => {
+    fakeDomains([platform()], "app");
+    await render();
+    const all = within(await screen.findByTestId("domains-answers"));
+    expect(all.getByRole("link", { name: "https://lake.sites.example" })).toBeTruthy();
+    expect(await all.findByRole("link", { name: "https://lake.sites.example/app" })).toBeTruthy();
+    expect(all.getByRole("link", { name: "https://lake.sites.example/tickets" })).toBeTruthy();
+    expect(all.getByText("https://lake.sites.example/form/…")).toBeTruthy();
+  });
+
+  it("serves from the primary name once it is connected, and leaves out what the event lacks", async () => {
+    fakeDomains([
+      platform(),
+      row({ status: "verified", isPrimary: true, hostname: "tickets.lakefest.example" }),
+    ]);
+    without({ site: false, app: false });
+    const served = within(await screen.findByTestId("domains-answers"));
+    expect(
+      served.getByRole("link", { name: "https://tickets.lakefest.example/tickets" }),
+    ).toBeTruthy();
+    expect(served.getAllByRole("link")).toHaveLength(1);
+    expect(served.queryByText("Site")).toBeNull();
+    expect(served.queryByText("App")).toBeNull();
+  });
+
+  it("asks for the website to be published before a domain is connected", async () => {
+    sitePublished = false;
+    fakeDomains([platform()]);
+    await render();
+    expect(
+      await screen.findByText(
+        "Publish the website first: a domain of your own leads visitors to it.",
+      ),
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Open the website" }).getAttribute("href")).toMatch(
+      /\/site\/pages$/,
+    );
+    expect(screen.queryByLabelText("Domain")).toBeNull();
+  });
+
   it("shows a pending name with its records and its status in words", async () => {
     fakeDomains([
       platform(),
@@ -148,7 +197,7 @@ describe("the domains tab", () => {
     );
     const open = within(item).getByRole("link", { name: "Open https://lakefest.example" });
     expect(open.getAttribute("target")).toBe("_blank");
-    expect(screen.getByText("https://lake.sites.example")).toBeTruthy();
+    expect(screen.getByText("https://lake.sites.example", { selector: "code" })).toBeTruthy();
   });
 
   it("checks again, then makes the verified name primary", async () => {
@@ -218,37 +267,14 @@ describe("the domains tab", () => {
     expect(api.calls.filter((c) => c.includes("site-domains"))).toEqual([]);
   });
 
-  it("renames the label after asking, and warns that app links on the old name stop working", async () => {
-    const api = fakeDomains([platform()], "https://lake.sites.example/app");
+  it("shows the address on the install without a way to change it", async () => {
+    fakeDomains([platform()]);
     await render();
-    const label = await screen.findByRole("textbox", { name: "Label" });
-    await userEvent.clear(label);
-    await userEvent.type(label, "lakefest");
-    await userEvent.click(screen.getByRole("button", { name: "Rename" }));
-    const dialog = within(
-      await screen.findByRole("alertdialog", { name: "Rename to lakefest.sites.example?" }),
-    );
     expect(
-      await dialog.findByText(
-        /The event's app opens links on lake\.sites\.example\. Links and QR codes/,
-      ),
+      await screen.findByText("https://lake.sites.example", { selector: "code" }),
     ).toBeTruthy();
-    await userEvent.click(dialog.getByRole("button", { name: "Rename" }));
-    await waitFor(() => expect(api.calls).toContain("PATCH /v1/site-domains/p"));
-    expect(await screen.findByText("https://lakefest.sites.example")).toBeTruthy();
-  });
-
-  it("renames without the app warning when the event has no app", async () => {
-    const api = fakeDomains([platform()], null);
-    await render();
-    await waitFor(() => expect(api.calls).toContain("GET /v1/app-identity"));
-    const label = await screen.findByRole("textbox", { name: "Label" });
-    await userEvent.clear(label);
-    await userEvent.type(label, "lakefest");
-    await userEvent.click(screen.getByRole("button", { name: "Rename" }));
-    const dialog = within(await screen.findByRole("alertdialog"));
-    expect(dialog.getByText(/stops answering at once/)).toBeTruthy();
-    expect(dialog.queryByText(/The event's app opens links/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Rename" })).toBeNull();
+    expect(screen.queryByLabelText("Label")).toBeNull();
   });
 
   it("gives the share dialog the link on the new primary name, never the old one", async () => {

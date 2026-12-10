@@ -38,7 +38,7 @@ import { PlatformMark } from "../settings/platform-icons.tsx";
 import { ShareApp } from "../settings/share-app.tsx";
 import { AS } from "../settings/shared.tsx";
 import { useAppPaths } from "../shell/paths.ts";
-import { eventSettingsPaths } from "../../event-settings/tabs.tsx";
+import { sitePaths } from "../../site/publish/paths.ts";
 import { isFinal, type BuildState } from "./model.ts";
 import { buildsQuery } from "./queries.ts";
 import { BS, BuildStateBadge } from "./strings.tsx";
@@ -64,15 +64,6 @@ export const BL = {
     "admin.app.builds.empty_hint",
     "Start with a dry run: it needs no store account and checks the app builds with your content.",
   ),
-  apiOffDomainTitle: msg(
-    "admin.app.builds.api_off_domain.title",
-    "Add a domain before the first store build",
-  ),
-  apiOffDomain: msg(
-    "admin.app.builds.api_off_domain",
-    "A build started now calls this install at {url}, and keeps that address for as long as it is installed. Built on a domain of your own, the app calls it there instead, so it follows you with a DNS change if you move to another install. Without one, only this install's forwarding sends it on after a move.",
-  ),
-  apiAddDomain: msg("admin.app.builds.api_add_domain", "Add a domain"),
   apiRefusedTitle: msg(
     "admin.app.builds.api_refused.title",
     "Your domain does not answer the app's requests",
@@ -121,7 +112,7 @@ export function ApiDomainRefusal({ details }: { details: Record<string, unknown>
       action={
         can("settings:manage") ? (
           <Button asChild size="sm" variant="outline">
-            <Link to={eventSettingsPaths(org.slug, ctx.event.slug).domains}>
+            <Link to={sitePaths(org.slug, ctx.event.slug, ctx.edition?.id ?? "").domains}>
               {t(BL.apiDomains)}
             </Link>
           </Button>
@@ -141,32 +132,12 @@ export function ApiDomainRefusal({ details }: { details: Record<string, unknown>
 }
 
 /**
- * Where a build's app reaches the API: a warning while the event has no domain of its
- * own, and a note when uploaded builds have another address than a build started now.
+ * A note when uploaded builds have another API address than a build started now: the event's
+ * domain became its address since. Nothing for an event without a domain of its own.
  */
 export function ApiAddressNotice({ api: a }: { api: AppIdentity["api"] }) {
   const t = useT();
-  const { org, can } = useOrg();
-  const ctx = useEventCtx();
-  if (!a.onDomain) {
-    return (
-      <Alert
-        tone="warning"
-        title={t(BL.apiOffDomainTitle)}
-        action={
-          can("settings:manage") ? (
-            <Button asChild size="sm" variant="outline">
-              <Link to={eventSettingsPaths(org.slug, ctx.event.slug).domains}>
-                {t(BL.apiAddDomain)}
-              </Link>
-            </Button>
-          ) : undefined
-        }
-      >
-        {t(BL.apiOffDomain, { url: a.url })}
-      </Alert>
-    );
-  }
+  if (!a.onDomain) return null;
   const old = [a.built.ios, a.built.android].find((u) => u !== null && u !== a.url);
   return old ? <Alert>{t(BL.apiBuiltElsewhere, { url: old, next: a.url })}</Alert> : null;
 }

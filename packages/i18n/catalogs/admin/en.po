@@ -300,24 +300,12 @@ msgid "admin.app.builds.all_states"
 msgstr "All states"
 
 #: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.api_add_domain"
-msgstr "Add a domain"
-
-#: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "Apps already in stores were built on {url}. They move to {next} by themselves once it answers there."
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.api_domains"
 msgstr "Open the domains"
-
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.api_off_domain"
-msgstr "A build started now calls this install at {url}, and keeps that address for as long as it is installed. Built on a domain of your own, the app calls it there instead, so it follows you with a DNS change if you move to another install. Without one, only this install's forwarding sends it on after a move."
-
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.api_off_domain.title"
-msgstr "Add a domain before the first store build"
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.api_refused.fix"
@@ -5587,291 +5575,271 @@ msgstr "{count, plural, one {# session is outside these dates} other {# sessions
 msgid "admin.events.settings"
 msgstr "Event settings"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.add"
 msgstr "Add the domain"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.added"
 msgstr "Added {names}."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.answers"
+msgstr "Where your event answers"
+
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.answers_help"
+msgstr "One address serves everything the event has."
+
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.cancel"
 msgstr "Cancel"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.check"
 msgstr "Check again"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.checked"
 msgstr "Checked {when}."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.checked_now"
 msgstr "{host}: {status}"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.checking"
 msgstr "Checking…"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.copied"
 msgstr "Copied."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.copy"
 msgstr "Copy {what}"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.custom"
 msgstr "Your domains"
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.custom_help"
-msgstr "Use your own address, like www.myfestival.org. Adding example.org or www.example.org adds both; make one primary and the other sends visitors to it."
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.custom_publish"
+msgstr "Publish the website first: a domain of your own leads visitors to it."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.custom_publish.open"
+msgstr "Open the website"
+
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.custom_site"
+msgstr "Optional, and can be added at any time. Add your website's address, like www.myfestival.org: adding example.org or www.example.org adds both, and the primary one receives the other's visitors."
+
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.detail.dns_mismatch"
 msgstr "The name points somewhere else: its records do not lead to this install. Compare them with the values below."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.detail.dns_missing"
 msgstr "No record for this name was found yet. Add the records below; new records can take up to an hour to be seen."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.detail.dns_timeout"
 msgstr "Automatic checks stopped after three days without success. Fix the records, then check again."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.detail.taken"
 msgstr "Another event verified this name first. Remove it there, then check again here."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.detail.txt_missing"
 msgstr "The name reaches this install, but the TXT record that proves it is yours was not found."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns"
 msgstr "DNS records to create"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.apex"
 msgstr "Point the domain at this install's addresses, and add the TXT record that proves it is yours. A provider with ALIAS or CNAME flattening may point @ at {platform} instead."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.name"
 msgstr "Name"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.ownership"
 msgstr "Add these at your DNS provider. The TXT record proves the domain is yours."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.subdomain"
 msgstr "Add this at your DNS provider, in the zone of your domain. Changes can take up to an hour to be seen."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.type"
 msgstr "Type"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns.value"
 msgstr "Value"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.dns_shown"
 msgstr "DNS records"
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.error.custom_domain"
-msgstr "Only the install's own address can be renamed."
-
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.error.hostname_exists"
 msgstr "This event already has this name."
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.error.hostname_taken"
-msgstr "Another event already uses this label. Choose another one."
-
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.error.not_verified"
 msgstr "This name is not connected yet. It can become primary once its DNS checks pass."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.error.platform_domain"
 msgstr "The install's own address cannot be removed or made primary."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.forbidden"
 msgstr "Connecting a domain needs access to its DNS and changes where visitors arrive, so only admins and owners of the organization can see and change it here."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.forbidden.title"
 msgstr "Domains are managed by the organization's admins"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.hostname"
 msgstr "Domain"
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.label"
-msgstr "Label"
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.label_help"
-msgstr "Lowercase letters, digits and dashes."
-
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.limit.custom_domains"
 msgstr "Your organization has used all the custom domains its plan allows (a domain and its www count once). Remove one, or ask for a higher limit under Usage and limits."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.limit.event_domains"
 msgstr "An event holds at most 20 addresses. Remove one to add another."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.make_primary"
 msgstr "Make primary"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.never_checked"
 msgstr "Not checked yet."
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.no_base"
-msgstr "This install has no base domain for events, so the label below gives no address yet. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain."
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.no_base_address"
+msgstr "This install has no base domain for events, so the event has no address on it. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.none"
 msgstr "No domain connected yet."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.open"
 msgstr "Open {url}"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.open_help"
 msgstr "Opens the address in a new tab: the page shows whether HTTPS works, and the first visit asks for the certificate."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.platform"
 msgstr "Address on this install"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.platform_help"
 msgstr "Every event gets one. It keeps working when you connect your own domain."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.primary"
 msgstr "Primary"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.primary_done"
 msgstr "{host} is now the primary address."
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.primary_help"
-msgstr "The website's other addresses, this install's included, then send visitors to {host}, and the app's link uses it."
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.primary_effect"
+msgstr "The event's other addresses, this install's included, then send visitors to {host}, and the event's links use it."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.primary_wait"
 msgstr "A name can become primary once it is connected."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.empty"
 msgstr "Type a domain, like www.myfestival.org."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.invalid"
 msgstr "This is not a domain name. Use letters, digits, dashes and dots, like www.myfestival.org."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.ip"
 msgstr "Use a domain name, not an IP address."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.reserved"
 msgstr "This name belongs to the install itself and cannot be used."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.single_label"
 msgstr "A domain needs at least two parts, like myfestival.org."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.reason.too_long"
 msgstr "This name is too long."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.remove"
 msgstr "Remove {host}"
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.remove.body"
-msgstr "The website and the app's links stop answering at this address at once. You can delete its DNS records afterwards."
-
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.remove.confirm"
 msgstr "Remove"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.remove.effect"
+msgstr "The event stops answering at this address at once. You can delete its DNS records afterwards."
+
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.remove.title"
 msgstr "Remove {host}?"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.removed"
 msgstr "{host} was removed."
 
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.rename"
-msgstr "Rename"
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.rename.app"
-msgstr "The event's app opens links on {old}. Links and QR codes already shared on that name stop opening it, and installed apps keep claiming the old name until a new build is installed."
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.rename.body"
-msgstr "{old} stops answering at once. Links to it break, and a domain whose CNAME record points at it stops reaching the event until the record is changed."
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.rename.done"
-msgstr "Renamed."
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.rename.title"
-msgstr "Rename to {host}?"
-
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.status.error"
 msgstr "Problem"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.status.pending"
 msgstr "Waiting for DNS"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.status.verified"
 msgstr "Connected"
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
+msgid "admin.events.settings.domains.status_text.connected"
+msgstr "The event answers at this address."
+
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.status_text.error"
 msgstr "The records stopped leading here for a week. The address still answers, but its certificate will not renew."
 
-#: apps/admin/src/event-settings/domains.tsx
+#: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Checked every minute for ten minutes, then every ten minutes for three days."
-
-#: apps/admin/src/event-settings/domains.tsx
-msgid "admin.events.settings.domains.status_text.verified"
-msgstr "The website and the app's links answer at this address."
 
 #: apps/admin/src/event-settings/tabs.tsx
 msgid "admin.events.settings.tab.activities"
 msgstr "Activities"
 
-#: apps/admin/src/event-settings/tabs.tsx
+#: apps/admin/src/site/settings/shared.tsx
 msgid "admin.events.settings.tab.domains"
 msgstr "Domains"
 
@@ -5890,6 +5858,10 @@ msgstr "Event settings"
 #: apps/admin/src/routes/events.tsx
 msgid "admin.events.slug_help"
 msgstr "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes."
+
+#: apps/admin/src/routes/events.tsx
+msgid "admin.events.slug_help_new"
+msgstr "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes. The event's address on this install is made from it, and it cannot be changed afterwards, so choose the name you want people to see."
 
 #: apps/admin/src/routes/events.tsx
 msgid "admin.events.title"

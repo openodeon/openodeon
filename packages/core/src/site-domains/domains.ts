@@ -34,6 +34,7 @@ import {
 } from "./verify.ts";
 import { requireActive } from "../organizations/suspension.ts";
 import { effectiveLimit, limitReached } from "../limits/index.ts";
+import { assertProduct, eventProducts } from "../products/index.ts";
 
 type Row = typeof schema.siteDomains.$inferSelect;
 const domains = schema.siteDomains;
@@ -112,6 +113,8 @@ export interface SiteHost {
   customDomain: boolean;
   /** The event has an app: its identity names an iOS bundle id or an Android application id. */
   app: boolean;
+  /** The event has the `tickets` product: the name answers `/tickets`. */
+  tickets: boolean;
   /**
    * Whether the event's pages carry the "Built with openodeon" attribution: always, unless the
    * operator white-labeled the organization under the install's license.
@@ -134,8 +137,6 @@ export interface SiteDomainService {
   /** Checks a custom name's DNS now and restarts its scheduled checks. */
   verify(ctx: CallerContext, id: string): Promise<SiteDomain>;
   setPrimary(ctx: CallerContext, id: string): Promise<SiteDomain>;
-  /** Renames the platform label. */
-  rename(ctx: CallerContext, id: string, input: { hostname: string }): Promise<SiteDomain>;
 }
 
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
@@ -402,6 +403,22 @@ export function createSiteDomainService(
     if (!found) throw new ServiceError("event_not_found", 404);
   }
 
+  /**
+   * A name of the organizer's own is the website's: adding one and making one primary need the
+   * `site` product (`403 product_disabled`) and a published site (`409 site_not_published`).
+   * Checking and removing a name need neither.
+   */
+  async function requireWebsite(tx: Tx, eventId: string): Promise<void> {
+    await assertProduct(tx, eventId, "site");
+    const live =
+      (
+        await tx.execute(
+          sql`SELECT 1 FROM sites WHERE event_id = ${eventId} AND live_version IS NOT NULL`,
+        )
+      ).rows.length > 0;
+    if (!live) throw new ServiceError("site_not_published", 409);
+  }
+
   const one = async (tx: Tx, row: Row) => (await resources(o, tx, [row]))[0]!;
 
   return {
@@ -429,6 +446,7 @@ export function createSiteDomainService(
       return runWrite(db, ctx, perm, async (w) => {
         const tx = w.tx;
         await liveEvent(tx, eventId);
+        await requireWebsite(tx, eventId);
         // One writer per organization, so two additions cannot both pass the limit.
         await tx.execute(
           sql`SELECT pg_advisory_xact_lock(hashtextextended(${`site_domains:${ctx.orgId}`}, 0))`,
@@ -521,6 +539,7 @@ export function createSiteDomainService(
         const row = await load(w.tx, id);
         if (row.kind === "platform") throw new ServiceError("platform_domain", 409);
         if (row.status !== "verified") throw new ServiceError("not_verified", 409);
+        await requireWebsite(w.tx, row.eventId);
         const at = now(o);
         await w.tx
           .update(domains)
@@ -538,39 +557,6 @@ export function createSiteDomainService(
           summary: { eventId: row.eventId, hostname: row.hostname },
         });
         return one(w.tx, updated!);
-      });
-    },
-
-    rename(ctx, id, input) {
-      const label = dnsName(input.hostname);
-      if (!isHostLabel(label)) {
-        throw new ServiceError("invalid_hostname", 400, { reason: "invalid" });
-      }
-      if (platformHost(o, label) === o.apiHost) {
-        throw new ServiceError("invalid_hostname", 400, { reason: "reserved" });
-      }
-      return runWrite(db, ctx, perm, async (w) => {
-        const row = await load(w.tx, id);
-        if (row.kind !== "platform") throw new ServiceError("custom_domain", 409);
-        if (row.hostname === label) return one(w.tx, row);
-        let updated: Row;
-        try {
-          [updated] = (await w.tx
-            .update(domains)
-            .set({ hostname: label, updatedAt: now(o) })
-            .where(eq(domains.id, id))
-            .returning()) as [Row];
-        } catch (err) {
-          if (pgErrorCode(err) === "23505") throw new ServiceError("hostname_taken", 409);
-          throw err;
-        }
-        w.audit({
-          action: "site_domain.update",
-          entityType: "site_domain",
-          entityId: id,
-          summary: { eventId: row.eventId, from: row.hostname, to: label },
-        });
-        return one(w.tx, updated);
       });
     },
   };
@@ -642,8 +628,9 @@ export async function siteHost(
   const host = hostOf(name);
   const found = await hostEvent(db, o, host);
   if (!found) return null;
-  const { canonical, app, attribution } = await withOrg(db, found.orgId, async (tx) => ({
+  const { canonical, app, tickets, attribution } = await withOrg(db, found.orgId, async (tx) => ({
     canonical: await canonicalSiteHost(tx, o, found.eventId),
+    tickets: (await eventProducts(tx, found.eventId)).tickets,
     attribution: await attributionShown(tx, found.orgId, o.license ?? NO_LICENSE),
     app:
       (
@@ -658,6 +645,7 @@ export async function siteHost(
     redirect: canonical.primary && canonical.host !== host,
     customDomain: canonical.primary,
     app,
+    tickets,
     attribution,
   };
 }

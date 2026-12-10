@@ -757,7 +757,6 @@ export const OPERATIONS: Record<string, Record<string, OperationSpec>> = {
     list: { m: "GET", p: "/site-domains", q: 1 },
     create: { m: "POST", p: "/site-domains", b: "json", q: 1 },
     delete: { m: "DELETE", p: "/site-domains/{id}", r: "none" },
-    update: { m: "PATCH", p: "/site-domains/{id}", b: "json" },
     verify: { m: "POST", p: "/site-domains/{id}/verify" },
     primary: { m: "POST", p: "/site-domains/{id}/primary" },
   },

@@ -8,6 +8,7 @@ const HIT: SiteHost = {
   redirect: false,
   customDomain: true,
   app: false,
+  tickets: false,
   attribution: true,
 };
 

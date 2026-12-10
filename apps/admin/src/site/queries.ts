@@ -146,3 +146,14 @@ export const outdatedUnitsQuery = (
     staleTime: 60_000,
     retry: false,
   });
+
+export const domainKeys = {
+  list: (orgId: string, eventId: string) => [orgId, "site-domains", eventId] as const,
+};
+
+/** An event's hostnames, shared by the domains tab and the site's search preview. */
+export const domainsQuery = (orgId: string, eventId: string) =>
+  queryOptions({
+    queryKey: domainKeys.list(orgId, eventId),
+    queryFn: () => api.siteDomains.list({ event: eventId }),
+  });

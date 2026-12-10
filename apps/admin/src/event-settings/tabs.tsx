@@ -16,24 +16,22 @@ export const ES = {
   title: msg("admin.events.settings", "Event settings"),
   tabs: msg("admin.events.settings.tabs", "Event settings"),
   tabGeneral: msg("admin.events.settings.tab.general", "General"),
-  tabDomains: msg("admin.events.settings.tab.domains", "Domains"),
   tabActivities: msg("admin.events.settings.tab.activities", "Activities"),
   tabEdition: msg("admin.events.settings.tab.edition", "Time"),
 };
 
-export type EventSettingsTab = "general" | "activities" | "edition" | "domains";
+export type EventSettingsTab = "general" | "activities" | "edition";
 
 /** The event's settings paths under `/admin`. */
 export const eventSettingsPaths = (org: string, event: string) => ({
   general: `/o/${org}/e/${event}/settings`,
   activities: `/o/${org}/e/${event}/settings/activities`,
   edition: `/o/${org}/e/${event}/settings/edition`,
-  domains: `/o/${org}/e/${event}/settings/domains`,
 });
 
 export function EventSettingsTabs({ current }: { current: EventSettingsTab }) {
   const t = useT();
-  const { org, can } = useOrg();
+  const { org } = useOrg();
   const ctx = useEventCtx();
   const paths = eventSettingsPaths(org.slug, ctx.event.slug);
   const tabs: { id: EventSettingsTab; label: MessageDescriptor; to: string }[] = [
@@ -41,9 +39,6 @@ export function EventSettingsTabs({ current }: { current: EventSettingsTab }) {
     { id: "activities", label: ES.tabActivities, to: paths.activities },
     ...(isVenue(ctx.event)
       ? [{ id: "edition" as const, label: ES.tabEdition, to: paths.edition }]
-      : []),
-    ...(can("settings:manage") || current === "domains"
-      ? [{ id: "domains" as const, label: ES.tabDomains, to: paths.domains }]
       : []),
   ];
   return (

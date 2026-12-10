@@ -36,6 +36,8 @@ export interface SiteHost {
   customDomain: boolean;
   /** The event has an app: the name answers `/app`, and `/` leads there without a site. */
   app: boolean;
+  /** The event has the `tickets` product: `/` leads to `/tickets` without a site and an app. */
+  tickets: boolean;
   /** Whether the event's pages say "Built with openodeon": false for a white-labeled one. */
   attribution: boolean;
   /** The event's organization is suspended: the name serves the neutral 503 page. */
@@ -161,6 +163,7 @@ export function apiClient(apiUrl: string, fetchFn: Fetch = fetch) {
             redirect: false,
             customDomain: false,
             app: false,
+            tickets: false,
             attribution: true,
             suspended: true,
           };

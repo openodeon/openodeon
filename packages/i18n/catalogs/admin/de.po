@@ -226,20 +226,11 @@ msgstr "Alle Plattformen"
 msgid "admin.app.builds.all_states"
 msgstr "Alle Status"
 
-msgid "admin.app.builds.api_add_domain"
-msgstr "Domain hinzufügen"
-
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "Die Apps in den Stores wurden mit {url} gebaut. Sie wechseln von selbst zu {next}, sobald dort eine Antwort kommt."
 
 msgid "admin.app.builds.api_domains"
 msgstr "Domains öffnen"
-
-msgid "admin.app.builds.api_off_domain"
-msgstr "Ein jetzt gestarteter Build ruft diese Installation unter {url} auf und behält diese Adresse, solange er installiert ist. Mit einer eigenen Domain gebaut, ruft die App sie dort auf und folgt Ihnen per DNS-Änderung, wenn Sie zu einer anderen Installation wechseln. Ohne Domain leitet sie nach einem Umzug nur die Weiterleitung dieser Installation weiter."
-
-msgid "admin.app.builds.api_off_domain.title"
-msgstr "Fügen Sie vor dem ersten Store-Build eine Domain hinzu"
 
 msgid "admin.app.builds.api_refused.fix"
 msgstr "Wenn ein eigener Proxy oder ein eigenes CDN die Domain ausliefert, prüfen Sie, ob er /_/api an diese Installation weitergibt; gibt es keinen, informieren Sie den Betreiber. Oder entfernen Sie die Domain: Die App ruft dann diese Installation direkt auf. Der Build startet, sobald die Domain antwortet."
@@ -4174,6 +4165,12 @@ msgstr "Domain hinzufügen"
 msgid "admin.events.settings.domains.added"
 msgstr "Hinzugefügt: {names}."
 
+msgid "admin.events.settings.domains.answers"
+msgstr "Wo Ihre Veranstaltung antwortet"
+
+msgid "admin.events.settings.domains.answers_help"
+msgstr "Eine Adresse liefert alles, was die Veranstaltung hat."
+
 msgid "admin.events.settings.domains.cancel"
 msgstr "Abbrechen"
 
@@ -4198,8 +4195,14 @@ msgstr "{what} kopieren"
 msgid "admin.events.settings.domains.custom"
 msgstr "Eigene Domains"
 
-msgid "admin.events.settings.domains.custom_help"
-msgstr "Verwenden Sie Ihre eigene Adresse, etwa www.meinfestival.org. Wer beispiel.org oder www.beispiel.org hinzufügt, bekommt beide; machen Sie eine zur Hauptadresse, die andere leitet dorthin weiter."
+msgid "admin.events.settings.domains.custom_publish"
+msgstr "Veröffentlichen Sie zuerst die Website: Eine eigene Domain führt Besucher dorthin."
+
+msgid "admin.events.settings.domains.custom_publish.open"
+msgstr "Website öffnen"
+
+msgid "admin.events.settings.domains.custom_site"
+msgstr "Optional und jederzeit möglich. Fügen Sie die Adresse Ihrer Website hinzu, etwa www.meinfestival.org: Wer beispiel.org oder www.beispiel.org hinzufügt, bekommt beide, und die Hauptadresse erhält die Besucher der anderen."
 
 msgid "admin.events.settings.domains.detail.dns_mismatch"
 msgstr "Der Name zeigt woandershin: Seine Einträge führen nicht zu dieser Installation. Vergleichen Sie sie mit den Werten unten."
@@ -4240,14 +4243,8 @@ msgstr "Wert"
 msgid "admin.events.settings.domains.dns_shown"
 msgstr "DNS-Einträge"
 
-msgid "admin.events.settings.domains.error.custom_domain"
-msgstr "Nur die Adresse der Installation kann umbenannt werden."
-
 msgid "admin.events.settings.domains.error.hostname_exists"
 msgstr "Diese Veranstaltung hat diesen Namen bereits."
-
-msgid "admin.events.settings.domains.error.hostname_taken"
-msgstr "Eine andere Veranstaltung nutzt diese Bezeichnung schon. Wählen Sie eine andere."
 
 msgid "admin.events.settings.domains.error.not_verified"
 msgstr "Dieser Name ist noch nicht verbunden. Er kann Hauptadresse werden, sobald seine DNS-Prüfungen bestanden sind."
@@ -4264,12 +4261,6 @@ msgstr "Domains werden von den Admins der Organisation verwaltet"
 msgid "admin.events.settings.domains.hostname"
 msgstr "Domain"
 
-msgid "admin.events.settings.domains.label"
-msgstr "Bezeichnung"
-
-msgid "admin.events.settings.domains.label_help"
-msgstr "Kleinbuchstaben, Ziffern und Bindestriche."
-
 msgid "admin.events.settings.domains.limit.custom_domains"
 msgstr "Ihre Organisation hat alle eigenen Domains genutzt, die ihr Tarif erlaubt (eine Domain und ihr www zählen einmal). Entfernen Sie eine oder fragen Sie unter Nutzung und Limits ein höheres Limit an."
 
@@ -4282,8 +4273,8 @@ msgstr "Zur Hauptadresse machen"
 msgid "admin.events.settings.domains.never_checked"
 msgstr "Noch nicht geprüft."
 
-msgid "admin.events.settings.domains.no_base"
-msgstr "Diese Installation hat keine Basisdomain für Veranstaltungen, daher ergibt die Bezeichnung unten noch keine Adresse. Der Betreiber kann eine festlegen (ODEON_SITE_BASE_DOMAIN); bis dahin verbinden Sie Ihre eigene Domain."
+msgid "admin.events.settings.domains.no_base_address"
+msgstr "Diese Installation hat keine Basisdomain für Veranstaltungen, daher hat die Veranstaltung dort keine Adresse. Der Betreiber kann eine festlegen (ODEON_SITE_BASE_DOMAIN); bis dahin verbinden Sie Ihre eigene Domain."
 
 msgid "admin.events.settings.domains.none"
 msgstr "Noch keine Domain verbunden."
@@ -4306,8 +4297,8 @@ msgstr "Hauptadresse"
 msgid "admin.events.settings.domains.primary_done"
 msgstr "{host} ist jetzt die Hauptadresse."
 
-msgid "admin.events.settings.domains.primary_help"
-msgstr "Die anderen Adressen der Website, auch die dieser Installation, leiten Besucher dann zu {host} weiter, und der Link der App verwendet sie."
+msgid "admin.events.settings.domains.primary_effect"
+msgstr "Die anderen Adressen der Veranstaltung, auch die dieser Installation, leiten Besucher dann zu {host} weiter, und die Links der Veranstaltung verwenden sie."
 
 msgid "admin.events.settings.domains.primary_wait"
 msgstr "Ein Name kann Hauptadresse werden, sobald er verbunden ist."
@@ -4333,32 +4324,17 @@ msgstr "Dieser Name ist zu lang."
 msgid "admin.events.settings.domains.remove"
 msgstr "{host} entfernen"
 
-msgid "admin.events.settings.domains.remove.body"
-msgstr "Die Website und die Links der App antworten sofort nicht mehr unter dieser Adresse. Die DNS-Einträge können Sie danach löschen."
-
 msgid "admin.events.settings.domains.remove.confirm"
 msgstr "Entfernen"
+
+msgid "admin.events.settings.domains.remove.effect"
+msgstr "Die Veranstaltung antwortet sofort nicht mehr unter dieser Adresse. Die DNS-Einträge können Sie danach löschen."
 
 msgid "admin.events.settings.domains.remove.title"
 msgstr "{host} entfernen?"
 
 msgid "admin.events.settings.domains.removed"
 msgstr "{host} wurde entfernt."
-
-msgid "admin.events.settings.domains.rename"
-msgstr "Umbenennen"
-
-msgid "admin.events.settings.domains.rename.app"
-msgstr "Die App der Veranstaltung öffnet Links auf {old}. Bereits geteilte Links und QR-Codes auf diesem Namen öffnen sie nicht mehr, und installierte Apps beanspruchen den alten Namen, bis ein neuer Build installiert ist."
-
-msgid "admin.events.settings.domains.rename.body"
-msgstr "{old} antwortet sofort nicht mehr. Links dorthin funktionieren nicht mehr, und eine Domain, deren CNAME-Eintrag darauf zeigt, erreicht die Veranstaltung erst wieder, wenn der Eintrag geändert ist."
-
-msgid "admin.events.settings.domains.rename.done"
-msgstr "Umbenannt."
-
-msgid "admin.events.settings.domains.rename.title"
-msgstr "In {host} umbenennen?"
 
 msgid "admin.events.settings.domains.status.error"
 msgstr "Problem"
@@ -4369,14 +4345,14 @@ msgstr "Wartet auf DNS"
 msgid "admin.events.settings.domains.status.verified"
 msgstr "Verbunden"
 
+msgid "admin.events.settings.domains.status_text.connected"
+msgstr "Die Veranstaltung antwortet unter dieser Adresse."
+
 msgid "admin.events.settings.domains.status_text.error"
 msgstr "Die Einträge führen seit einer Woche nicht mehr hierher. Die Adresse antwortet noch, aber ihr Zertifikat wird nicht erneuert."
 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Wird zehn Minuten lang jede Minute geprüft, dann drei Tage lang alle zehn Minuten."
-
-msgid "admin.events.settings.domains.status_text.verified"
-msgstr "Die Website und die Links der App antworten unter dieser Adresse."
 
 msgid "admin.events.settings.tab.activities"
 msgstr "Beiträge"
@@ -4395,6 +4371,9 @@ msgstr "Veranstaltungseinstellungen"
 
 msgid "admin.events.slug_help"
 msgstr "Der Kurzname der Veranstaltung in Webadressen und in der API, etwa summer-fest: Kleinbuchstaben, Ziffern und Bindestriche."
+
+msgid "admin.events.slug_help_new"
+msgstr "Der Kurzname der Veranstaltung in Webadressen und in der API, etwa summer-fest: Kleinbuchstaben, Ziffern und Bindestriche. Die Adresse der Veranstaltung auf dieser Installation wird daraus gebildet, und er lässt sich danach nicht mehr ändern: Wählen Sie den Namen, den andere sehen sollen."
 
 msgid "admin.events.title"
 msgstr "Veranstaltungen"

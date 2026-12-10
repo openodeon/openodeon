@@ -127,6 +127,8 @@ interface Site {
   sitemaps: boolean;
   /** The event has an app: its names answer `/app`, which the server serves. */
   app: boolean;
+  /** The event has the `tickets` product: its home leads to `/tickets` without a site and an app. */
+  tickets: boolean;
   /** Where its pages load resized images from, when not from their own host (`SiteHost`). */
   images?: string;
   /** The event's pages go without the "Built with openodeon" attribution (`SiteHost`). */
@@ -258,6 +260,7 @@ export function createSite(opts: SiteOptions) {
         indexed: false,
         sitemaps: false,
         app: false,
+        tickets: false,
       };
     }
     if (found.suspended) return unavailablePage(c);
@@ -281,6 +284,7 @@ export function createSite(opts: SiteOptions) {
       indexed,
       sitemaps: found.customDomain,
       app: found.app,
+      tickets: found.tickets,
       // Only an https address: a page's policy allows images from https hosts and its own.
       ...(found.imagesUrl?.startsWith("https://") ? { images: found.imagesUrl } : {}),
       ...(found.attribution === false ? { whiteLabel: true as const } : {}),
@@ -977,9 +981,10 @@ export function createSite(opts: SiteOptions) {
       });
       return respond(c, out);
     } catch (err) {
-      // An event with an app and no website: its home is the app's link.
-      if (err instanceof NotPublishedError && site.app && url.pathname === "/") {
-        return redirect(c, 302, "/app", NO_STORE);
+      // An event without a website: its home is the app's link, else its checkout.
+      if (err instanceof NotPublishedError && url.pathname === "/") {
+        if (site.app) return redirect(c, 302, "/app", NO_STORE);
+        if (site.tickets) return redirect(c, 302, "/tickets", NO_STORE);
       }
       return failed(c, err);
     }

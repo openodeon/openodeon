@@ -342,7 +342,7 @@ export interface ResourceSpec {
   immutable?: readonly string[];
   /**
    * Fields set at creation that an update cannot change either, but may name: with the value the
-   * item holds, or else `400 immutable_field` (an event's `perpetual`).
+   * item holds, or else `400 immutable_field` (an event's `perpetual` and `slug`).
    */
   kept?: readonly string[];
   /**

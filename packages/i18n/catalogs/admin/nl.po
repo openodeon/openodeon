@@ -226,20 +226,11 @@ msgstr "Alle platforms"
 msgid "admin.app.builds.all_states"
 msgstr "Alle statussen"
 
-msgid "admin.app.builds.api_add_domain"
-msgstr "Domein toevoegen"
-
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "De apps in de stores zijn gebouwd met {url}. Ze stappen vanzelf over naar {next} zodra dat antwoordt."
 
 msgid "admin.app.builds.api_domains"
 msgstr "Domeinen openen"
-
-msgid "admin.app.builds.api_off_domain"
-msgstr "Een build die je nu start, roept deze installatie aan op {url} en houdt dat adres zolang hij geïnstalleerd is. Gebouwd op een eigen domein roept de app het daar aan, en volgt hij je met een DNS-wijziging als je naar een andere installatie gaat. Zonder domein stuurt alleen het doorsturen van deze installatie hem na een verhuizing verder."
-
-msgid "admin.app.builds.api_off_domain.title"
-msgstr "Voeg een domein toe vóór de eerste build voor de stores"
 
 msgid "admin.app.builds.api_refused.fix"
 msgstr "Als een eigen proxy of CDN het domein bedient, controleer dan of die /_/api naar deze installatie doorstuurt; is er geen, laat het de beheerder weten. Of verwijder het domein: de app roept dan rechtstreeks deze installatie aan. De build start zodra het domein antwoordt."
@@ -4174,6 +4165,12 @@ msgstr "Domein toevoegen"
 msgid "admin.events.settings.domains.added"
 msgstr "Toegevoegd: {names}."
 
+msgid "admin.events.settings.domains.answers"
+msgstr "Waar je evenement antwoordt"
+
+msgid "admin.events.settings.domains.answers_help"
+msgstr "Eén adres levert alles wat het evenement heeft."
+
 msgid "admin.events.settings.domains.cancel"
 msgstr "Annuleren"
 
@@ -4198,8 +4195,14 @@ msgstr "{what} kopiëren"
 msgid "admin.events.settings.domains.custom"
 msgstr "Je eigen domeinen"
 
-msgid "admin.events.settings.domains.custom_help"
-msgstr "Gebruik je eigen adres, zoals www.mijnfestival.nl. Wie voorbeeld.nl of www.voorbeeld.nl toevoegt, krijgt ze allebei; maak er één het hoofdadres en de ander stuurt bezoekers erheen."
+msgid "admin.events.settings.domains.custom_publish"
+msgstr "Publiceer eerst de website: een eigen domein brengt bezoekers ernaartoe."
+
+msgid "admin.events.settings.domains.custom_publish.open"
+msgstr "Website openen"
+
+msgid "admin.events.settings.domains.custom_site"
+msgstr "Optioneel, en kan op elk moment. Voeg het adres van je website toe, zoals www.mijnfestival.nl: wie voorbeeld.nl of www.voorbeeld.nl toevoegt, krijgt ze allebei, en het hoofdadres krijgt de bezoekers van het andere."
 
 msgid "admin.events.settings.domains.detail.dns_mismatch"
 msgstr "De naam wijst ergens anders heen: de records leiden niet naar deze installatie. Vergelijk ze met de waarden hieronder."
@@ -4240,14 +4243,8 @@ msgstr "Waarde"
 msgid "admin.events.settings.domains.dns_shown"
 msgstr "DNS-records"
 
-msgid "admin.events.settings.domains.error.custom_domain"
-msgstr "Alleen het adres van de installatie kan een andere naam krijgen."
-
 msgid "admin.events.settings.domains.error.hostname_exists"
 msgstr "Dit evenement heeft deze naam al."
-
-msgid "admin.events.settings.domains.error.hostname_taken"
-msgstr "Een ander evenement gebruikt dit label al. Kies een ander."
 
 msgid "admin.events.settings.domains.error.not_verified"
 msgstr "Deze naam is nog niet verbonden. Hij kan hoofdadres worden zodra de DNS-controles slagen."
@@ -4264,12 +4261,6 @@ msgstr "Domeinen worden beheerd door de beheerders van de organisatie"
 msgid "admin.events.settings.domains.hostname"
 msgstr "Domein"
 
-msgid "admin.events.settings.domains.label"
-msgstr "Label"
-
-msgid "admin.events.settings.domains.label_help"
-msgstr "Kleine letters, cijfers en streepjes."
-
 msgid "admin.events.settings.domains.limit.custom_domains"
 msgstr "Je organisatie heeft alle eigen domeinen gebruikt die haar abonnement toestaat (een domein en zijn www tellen als één). Verwijder er een, of vraag een hogere limiet aan onder Gebruik en limieten."
 
@@ -4282,8 +4273,8 @@ msgstr "Hoofdadres maken"
 msgid "admin.events.settings.domains.never_checked"
 msgstr "Nog niet gecontroleerd."
 
-msgid "admin.events.settings.domains.no_base"
-msgstr "Deze installatie heeft geen basisdomein voor evenementen, dus het label hieronder geeft nog geen adres. De beheerder kan er een instellen (ODEON_SITE_BASE_DOMAIN); verbind tot die tijd je eigen domein."
+msgid "admin.events.settings.domains.no_base_address"
+msgstr "Deze installatie heeft geen basisdomein voor evenementen, dus het evenement heeft er geen adres. De beheerder kan er een instellen (ODEON_SITE_BASE_DOMAIN); verbind tot die tijd je eigen domein."
 
 msgid "admin.events.settings.domains.none"
 msgstr "Nog geen domein verbonden."
@@ -4306,8 +4297,8 @@ msgstr "Hoofdadres"
 msgid "admin.events.settings.domains.primary_done"
 msgstr "{host} is nu het hoofdadres."
 
-msgid "admin.events.settings.domains.primary_help"
-msgstr "De andere adressen van de website, dat van deze installatie inbegrepen, sturen bezoekers dan naar {host}, en de link van de app gebruikt het."
+msgid "admin.events.settings.domains.primary_effect"
+msgstr "De andere adressen van het evenement, dat van deze installatie inbegrepen, sturen bezoekers dan naar {host}, en de links van het evenement gebruiken het."
 
 msgid "admin.events.settings.domains.primary_wait"
 msgstr "Een naam kan hoofdadres worden zodra hij verbonden is."
@@ -4333,32 +4324,17 @@ msgstr "Deze naam is te lang."
 msgid "admin.events.settings.domains.remove"
 msgstr "{host} verwijderen"
 
-msgid "admin.events.settings.domains.remove.body"
-msgstr "De website en de links van de app antwoorden meteen niet meer op dit adres. Daarna kun je de DNS-records verwijderen."
-
 msgid "admin.events.settings.domains.remove.confirm"
 msgstr "Verwijderen"
+
+msgid "admin.events.settings.domains.remove.effect"
+msgstr "Het evenement antwoordt meteen niet meer op dit adres. Daarna kun je de DNS-records verwijderen."
 
 msgid "admin.events.settings.domains.remove.title"
 msgstr "{host} verwijderen?"
 
 msgid "admin.events.settings.domains.removed"
 msgstr "{host} is verwijderd."
-
-msgid "admin.events.settings.domains.rename"
-msgstr "Naam wijzigen"
-
-msgid "admin.events.settings.domains.rename.app"
-msgstr "De app van het evenement opent links op {old}. Links en QR-codes die al op die naam zijn gedeeld, openen hem niet meer, en geïnstalleerde apps blijven de oude naam claimen tot een nieuwe build is geïnstalleerd."
-
-msgid "admin.events.settings.domains.rename.body"
-msgstr "{old} antwoordt meteen niet meer. Links ernaartoe werken niet meer, en een domein waarvan het CNAME-record ernaar wijst, bereikt het evenement pas weer als het record is aangepast."
-
-msgid "admin.events.settings.domains.rename.done"
-msgstr "Naam gewijzigd."
-
-msgid "admin.events.settings.domains.rename.title"
-msgstr "Naam wijzigen in {host}?"
 
 msgid "admin.events.settings.domains.status.error"
 msgstr "Probleem"
@@ -4369,14 +4345,14 @@ msgstr "Wacht op DNS"
 msgid "admin.events.settings.domains.status.verified"
 msgstr "Verbonden"
 
+msgid "admin.events.settings.domains.status_text.connected"
+msgstr "Het evenement antwoordt op dit adres."
+
 msgid "admin.events.settings.domains.status_text.error"
 msgstr "De records leiden al een week niet meer hierheen. Het adres antwoordt nog, maar het certificaat wordt niet vernieuwd."
 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Tien minuten lang elke minuut gecontroleerd, daarna drie dagen lang elke tien minuten."
-
-msgid "admin.events.settings.domains.status_text.verified"
-msgstr "De website en de links van de app antwoorden op dit adres."
 
 msgid "admin.events.settings.tab.activities"
 msgstr "Activiteiten"
@@ -4395,6 +4371,9 @@ msgstr "Evenementinstellingen"
 
 msgid "admin.events.slug_help"
 msgstr "De korte naam van het evenement in webadressen en in de API, zoals summer-fest: kleine letters, cijfers en streepjes."
+
+msgid "admin.events.slug_help_new"
+msgstr "De korte naam van het evenement in webadressen en in de API, zoals summer-fest: kleine letters, cijfers en streepjes. Het adres van het evenement op deze installatie wordt ervan gemaakt, en je kunt hem daarna niet meer wijzigen: kies de naam die mensen mogen zien."
 
 msgid "admin.events.title"
 msgstr "Evenementen"

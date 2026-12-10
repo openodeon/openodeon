@@ -26,6 +26,7 @@ function setup(open = true) {
     redirect: false,
     customDomain: true,
     app: false,
+    tickets: true,
     attribution: true,
   });
   server.publish(EVENT_ID, webSnapshot("en"));

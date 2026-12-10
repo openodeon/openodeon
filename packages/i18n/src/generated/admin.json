@@ -144,7 +144,6 @@
     ],
     "admin.app.builds.all_platforms": ["All platforms"],
     "admin.app.builds.all_states": ["All states"],
-    "admin.app.builds.api_add_domain": ["Add a domain"],
     "admin.app.builds.api_built_elsewhere": [
       "Apps already in stores were built on ",
       ["url"],
@@ -153,12 +152,6 @@
       " by themselves once it answers there."
     ],
     "admin.app.builds.api_domains": ["Open the domains"],
-    "admin.app.builds.api_off_domain": [
-      "A build started now calls this install at ",
-      ["url"],
-      ", and keeps that address for as long as it is installed. Built on a domain of your own, the app calls it there instead, so it follows you with a DNS change if you move to another install. Without one, only this install's forwarding sends it on after a move."
-    ],
-    "admin.app.builds.api_off_domain.title": ["Add a domain before the first store build"],
     "admin.app.builds.api_refused.fix": [
       "If a proxy or CDN of yours serves the domain, check that it passes /_/api on to this install; if none does, tell the operator. Or remove the domain: the app then calls this install directly. The build starts once the domain answers."
     ],
@@ -2504,6 +2497,8 @@
     "admin.events.settings": ["Event settings"],
     "admin.events.settings.domains.add": ["Add the domain"],
     "admin.events.settings.domains.added": ["Added ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Where your event answers"],
+    "admin.events.settings.domains.answers_help": ["One address serves everything the event has."],
     "admin.events.settings.domains.cancel": ["Cancel"],
     "admin.events.settings.domains.check": ["Check again"],
     "admin.events.settings.domains.checked": ["Checked ", ["when"], "."],
@@ -2512,8 +2507,12 @@
     "admin.events.settings.domains.copied": ["Copied."],
     "admin.events.settings.domains.copy": ["Copy ", ["what"]],
     "admin.events.settings.domains.custom": ["Your domains"],
-    "admin.events.settings.domains.custom_help": [
-      "Use your own address, like www.myfestival.org. Adding example.org or www.example.org adds both; make one primary and the other sends visitors to it."
+    "admin.events.settings.domains.custom_publish": [
+      "Publish the website first: a domain of your own leads visitors to it."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Open the website"],
+    "admin.events.settings.domains.custom_site": [
+      "Optional, and can be added at any time. Add your website's address, like www.myfestival.org: adding example.org or www.example.org adds both, and the primary one receives the other's visitors."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "The name points somewhere else: its records do not lead to this install. Compare them with the values below."
@@ -2546,13 +2545,7 @@
     "admin.events.settings.domains.dns.type": ["Type"],
     "admin.events.settings.domains.dns.value": ["Value"],
     "admin.events.settings.domains.dns_shown": ["DNS records"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Only the install's own address can be renamed."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["This event already has this name."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Another event already uses this label. Choose another one."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "This name is not connected yet. It can become primary once its DNS checks pass."
     ],
@@ -2566,8 +2559,6 @@
       "Domains are managed by the organization's admins"
     ],
     "admin.events.settings.domains.hostname": ["Domain"],
-    "admin.events.settings.domains.label": ["Label"],
-    "admin.events.settings.domains.label_help": ["Lowercase letters, digits and dashes."],
     "admin.events.settings.domains.limit.custom_domains": [
       "Your organization has used all the custom domains its plan allows (a domain and its www count once). Remove one, or ask for a higher limit under Usage and limits."
     ],
@@ -2576,8 +2567,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Make primary"],
     "admin.events.settings.domains.never_checked": ["Not checked yet."],
-    "admin.events.settings.domains.no_base": [
-      "This install has no base domain for events, so the label below gives no address yet. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain."
+    "admin.events.settings.domains.no_base_address": [
+      "This install has no base domain for events, so the event has no address on it. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain."
     ],
     "admin.events.settings.domains.none": ["No domain connected yet."],
     "admin.events.settings.domains.open": ["Open ", ["url"]],
@@ -2590,10 +2581,10 @@
     ],
     "admin.events.settings.domains.primary": ["Primary"],
     "admin.events.settings.domains.primary_done": [["host"], " is now the primary address."],
-    "admin.events.settings.domains.primary_help": [
-      "The website's other addresses, this install's included, then send visitors to ",
+    "admin.events.settings.domains.primary_effect": [
+      "The event's other addresses, this install's included, then send visitors to ",
       ["host"],
-      ", and the app's link uses it."
+      ", and the event's links use it."
     ],
     "admin.events.settings.domains.primary_wait": [
       "A name can become primary once it is connected."
@@ -2611,35 +2602,21 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["This name is too long."],
     "admin.events.settings.domains.remove": ["Remove ", ["host"]],
-    "admin.events.settings.domains.remove.body": [
-      "The website and the app's links stop answering at this address at once. You can delete its DNS records afterwards."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Remove"],
+    "admin.events.settings.domains.remove.effect": [
+      "The event stops answering at this address at once. You can delete its DNS records afterwards."
+    ],
     "admin.events.settings.domains.remove.title": ["Remove ", ["host"], "?"],
     "admin.events.settings.domains.removed": [["host"], " was removed."],
-    "admin.events.settings.domains.rename": ["Rename"],
-    "admin.events.settings.domains.rename.app": [
-      "The event's app opens links on ",
-      ["old"],
-      ". Links and QR codes already shared on that name stop opening it, and installed apps keep claiming the old name until a new build is installed."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " stops answering at once. Links to it break, and a domain whose CNAME record points at it stops reaching the event until the record is changed."
-    ],
-    "admin.events.settings.domains.rename.done": ["Renamed."],
-    "admin.events.settings.domains.rename.title": ["Rename to ", ["host"], "?"],
     "admin.events.settings.domains.status.error": ["Problem"],
     "admin.events.settings.domains.status.pending": ["Waiting for DNS"],
     "admin.events.settings.domains.status.verified": ["Connected"],
+    "admin.events.settings.domains.status_text.connected": ["The event answers at this address."],
     "admin.events.settings.domains.status_text.error": [
       "The records stopped leading here for a week. The address still answers, but its certificate will not renew."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Checked every minute for ten minutes, then every ten minutes for three days."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "The website and the app's links answer at this address."
     ],
     "admin.events.settings.tab.activities": ["Activities"],
     "admin.events.settings.tab.domains": ["Domains"],
@@ -2648,6 +2625,9 @@
     "admin.events.settings.tabs": ["Event settings"],
     "admin.events.slug_help": [
       "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes."
+    ],
+    "admin.events.slug_help_new": [
+      "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes. The event's address on this install is made from it, and it cannot be changed afterwards, so choose the name you want people to see."
     ],
     "admin.events.title": ["Events"],
     "admin.events.venue.help": [
@@ -10300,7 +10280,6 @@
     ],
     "admin.app.builds.all_platforms": ["Toutes les plateformes"],
     "admin.app.builds.all_states": ["Tous les états"],
-    "admin.app.builds.api_add_domain": ["Ajouter un domaine"],
     "admin.app.builds.api_built_elsewhere": [
       "Les apps déjà dans les stores ont été construites sur ",
       ["url"],
@@ -10309,14 +10288,6 @@
       " dès qu’il y répond."
     ],
     "admin.app.builds.api_domains": ["Ouvrir les domaines"],
-    "admin.app.builds.api_off_domain": [
-      "Une build lancée maintenant appelle cette installation à ",
-      ["url"],
-      " et garde cette adresse tant qu’elle est installée. Construite sur un domaine à vous, l’app l’appelle là, et vous suit par un simple changement DNS si vous passez sur une autre installation. Sans domaine, seul le renvoi de cette installation la fait suivre après un déménagement."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Ajoutez un domaine avant la première build pour les stores"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Si un proxy ou un CDN à vous sert le domaine, vérifiez qu’il transmet /_/api à cette installation ; s’il n’y en a pas, prévenez l’opérateur. Ou retirez le domaine : l’app appelle alors directement cette installation. La build démarre dès que le domaine répond."
     ],
@@ -12797,6 +12768,10 @@
     "admin.events.settings": ["Réglages de l’événement"],
     "admin.events.settings.domains.add": ["Ajouter le domaine"],
     "admin.events.settings.domains.added": ["Ajouté : ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Où répond votre événement"],
+    "admin.events.settings.domains.answers_help": [
+      "Une seule adresse sert tout ce que l’événement a."
+    ],
     "admin.events.settings.domains.cancel": ["Annuler"],
     "admin.events.settings.domains.check": ["Vérifier à nouveau"],
     "admin.events.settings.domains.checked": ["Vérifié ", ["when"], "."],
@@ -12805,8 +12780,12 @@
     "admin.events.settings.domains.copied": ["Copié."],
     "admin.events.settings.domains.copy": ["Copier ", ["what"]],
     "admin.events.settings.domains.custom": ["Vos domaines"],
-    "admin.events.settings.domains.custom_help": [
-      "Utilisez votre propre adresse, comme www.monfestival.org. Ajouter exemple.org ou www.exemple.org ajoute les deux ; rendez l’un principal et l’autre y envoie les visiteurs."
+    "admin.events.settings.domains.custom_publish": [
+      "Publiez d’abord le site web : un domaine à vous y mène les visiteurs."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Ouvrir le site web"],
+    "admin.events.settings.domains.custom_site": [
+      "Facultatif, et possible à tout moment. Ajoutez l’adresse de votre site web, comme www.monfestival.org : ajouter exemple.org ou www.exemple.org ajoute les deux, et le principal reçoit les visiteurs de l’autre."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "Le nom pointe ailleurs : ses enregistrements ne mènent pas à cette installation. Comparez-les aux valeurs ci-dessous."
@@ -12839,13 +12818,7 @@
     "admin.events.settings.domains.dns.type": ["Type"],
     "admin.events.settings.domains.dns.value": ["Valeur"],
     "admin.events.settings.domains.dns_shown": ["Enregistrements DNS"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Seule l’adresse de l’installation peut être renommée."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["Cet événement a déjà ce nom."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Un autre événement utilise déjà ce libellé. Choisissez-en un autre."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "Ce nom n’est pas encore connecté. Il pourra devenir principal une fois ses vérifications DNS réussies."
     ],
@@ -12859,8 +12832,6 @@
       "Les domaines sont gérés par les administrateurs de l’organisation"
     ],
     "admin.events.settings.domains.hostname": ["Domaine"],
-    "admin.events.settings.domains.label": ["Libellé"],
-    "admin.events.settings.domains.label_help": ["Lettres minuscules, chiffres et tirets."],
     "admin.events.settings.domains.limit.custom_domains": [
       "Votre organisation a utilisé tous les domaines personnalisés que permet son offre (un domaine et son www comptent pour un). Retirez-en un, ou demandez une limite plus élevée dans Utilisation et limites."
     ],
@@ -12869,8 +12840,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Rendre principal"],
     "admin.events.settings.domains.never_checked": ["Pas encore vérifié."],
-    "admin.events.settings.domains.no_base": [
-      "Cette installation n’a pas de domaine de base pour les événements, le libellé ci-dessous ne donne donc pas encore d’adresse. L’opérateur peut en définir un (ODEON_SITE_BASE_DOMAIN) ; d’ici là, connectez votre propre domaine."
+    "admin.events.settings.domains.no_base_address": [
+      "Cette installation n’a pas de domaine de base pour les événements, l’événement n’y a donc pas d’adresse. L’opérateur peut en définir un (ODEON_SITE_BASE_DOMAIN) ; d’ici là, connectez votre propre domaine."
     ],
     "admin.events.settings.domains.none": ["Aucun domaine connecté pour l’instant."],
     "admin.events.settings.domains.open": ["Ouvrir ", ["url"]],
@@ -12886,10 +12857,10 @@
       ["host"],
       " est désormais l’adresse principale."
     ],
-    "admin.events.settings.domains.primary_help": [
-      "Les autres adresses du site web, y compris celle de cette installation, envoient alors les visiteurs vers ",
+    "admin.events.settings.domains.primary_effect": [
+      "Les autres adresses de l’événement, y compris celle de cette installation, envoient alors les visiteurs vers ",
       ["host"],
-      ", et le lien de l’app l’utilise."
+      ", et les liens de l’événement l’utilisent."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Un nom peut devenir principal une fois connecté."
@@ -12909,35 +12880,21 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Ce nom est trop long."],
     "admin.events.settings.domains.remove": ["Retirer ", ["host"]],
-    "admin.events.settings.domains.remove.body": [
-      "Le site web et les liens de l’app cessent aussitôt de répondre à cette adresse. Vous pourrez ensuite supprimer ses enregistrements DNS."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Retirer"],
+    "admin.events.settings.domains.remove.effect": [
+      "L’événement cesse aussitôt de répondre à cette adresse. Vous pourrez ensuite supprimer ses enregistrements DNS."
+    ],
     "admin.events.settings.domains.remove.title": ["Retirer ", ["host"], " ?"],
     "admin.events.settings.domains.removed": [["host"], " a été retiré."],
-    "admin.events.settings.domains.rename": ["Renommer"],
-    "admin.events.settings.domains.rename.app": [
-      "L’app de l’événement ouvre les liens sur ",
-      ["old"],
-      ". Les liens et QR codes déjà partagés sur ce nom ne l’ouvrent plus, et les apps installées revendiquent l’ancien nom jusqu’à l’installation d’un nouveau build."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " cesse aussitôt de répondre. Les liens vers cette adresse ne fonctionnent plus, et un domaine dont l’enregistrement CNAME pointe vers elle n’atteint plus l’événement tant que l’enregistrement n’est pas modifié."
-    ],
-    "admin.events.settings.domains.rename.done": ["Renommé."],
-    "admin.events.settings.domains.rename.title": ["Renommer en ", ["host"], " ?"],
     "admin.events.settings.domains.status.error": ["Problème"],
     "admin.events.settings.domains.status.pending": ["En attente du DNS"],
     "admin.events.settings.domains.status.verified": ["Connecté"],
+    "admin.events.settings.domains.status_text.connected": ["L’événement répond à cette adresse."],
     "admin.events.settings.domains.status_text.error": [
       "Les enregistrements ne mènent plus ici depuis une semaine. L’adresse répond toujours, mais son certificat ne sera pas renouvelé."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Vérifié chaque minute pendant dix minutes, puis toutes les dix minutes pendant trois jours."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "Le site web et les liens de l’app répondent à cette adresse."
     ],
     "admin.events.settings.tab.activities": ["Activités"],
     "admin.events.settings.tab.domains": ["Domaines"],
@@ -12946,6 +12903,9 @@
     "admin.events.settings.tabs": ["Réglages de l’événement"],
     "admin.events.slug_help": [
       "Le nom court de l’événement dans les adresses web et dans l’API, comme summer-fest : minuscules, chiffres et tirets."
+    ],
+    "admin.events.slug_help_new": [
+      "Le nom court de l’événement dans les adresses web et dans l’API, comme summer-fest : minuscules, chiffres et tirets. L’adresse de l’événement sur cette installation en est faite, et il ne peut plus être changé ensuite : choisissez le nom que vous voulez montrer."
     ],
     "admin.events.title": ["Événements"],
     "admin.events.venue.help": [
@@ -20874,7 +20834,6 @@
     ],
     "admin.app.builds.all_platforms": ["Todas las plataformas"],
     "admin.app.builds.all_states": ["Todos los estados"],
-    "admin.app.builds.api_add_domain": ["Añadir un dominio"],
     "admin.app.builds.api_built_elsewhere": [
       "Las apps que ya están en las tiendas se construyeron con ",
       ["url"],
@@ -20883,14 +20842,6 @@
       " en cuanto responde allí."
     ],
     "admin.app.builds.api_domains": ["Abrir los dominios"],
-    "admin.app.builds.api_off_domain": [
-      "Una build iniciada ahora llama a esta instalación en ",
-      ["url"],
-      " y conserva esa dirección mientras esté instalada. Construida sobre un dominio propio, la app lo llama allí y te sigue con un cambio de DNS si te mudas a otra instalación. Sin dominio, solo el reenvío de esta instalación la lleva a la nueva tras una mudanza."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Añade un dominio antes de la primera build para las tiendas"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Si un proxy o una CDN tuyos sirven el dominio, comprueba que pasan /_/api a esta instalación; si no hay ninguno, avisa al operador. O quita el dominio: la app llamará entonces directamente a esta instalación. La build empieza en cuanto el dominio responda."
     ],
@@ -23347,6 +23298,10 @@
     "admin.events.settings": ["Ajustes del evento"],
     "admin.events.settings.domains.add": ["Añadir el dominio"],
     "admin.events.settings.domains.added": ["Añadido: ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Dónde responde tu evento"],
+    "admin.events.settings.domains.answers_help": [
+      "Una sola dirección sirve todo lo que tiene el evento."
+    ],
     "admin.events.settings.domains.cancel": ["Cancelar"],
     "admin.events.settings.domains.check": ["Comprobar de nuevo"],
     "admin.events.settings.domains.checked": ["Comprobado ", ["when"], "."],
@@ -23355,8 +23310,12 @@
     "admin.events.settings.domains.copied": ["Copiado."],
     "admin.events.settings.domains.copy": ["Copiar ", ["what"]],
     "admin.events.settings.domains.custom": ["Tus dominios"],
-    "admin.events.settings.domains.custom_help": [
-      "Usa tu propia dirección, como www.mifestival.org. Añadir ejemplo.org o www.ejemplo.org añade los dos; haz uno principal y el otro enviará a los visitantes a él."
+    "admin.events.settings.domains.custom_publish": [
+      "Publica primero el sitio web: un dominio propio lleva a los visitantes a él."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Abrir el sitio web"],
+    "admin.events.settings.domains.custom_site": [
+      "Opcional, y puede añadirse en cualquier momento. Añade la dirección de tu sitio web, como www.mifestival.org: añadir ejemplo.org o www.ejemplo.org añade los dos, y el principal recibe a los visitantes del otro."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "El nombre apunta a otro sitio: sus registros no llevan a esta instalación. Compáralos con los valores de abajo."
@@ -23389,13 +23348,7 @@
     "admin.events.settings.domains.dns.type": ["Tipo"],
     "admin.events.settings.domains.dns.value": ["Valor"],
     "admin.events.settings.domains.dns_shown": ["Registros DNS"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Solo se puede renombrar la dirección de la instalación."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["Este evento ya tiene este nombre."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Otro evento ya usa esta etiqueta. Elige otra."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "Este nombre aún no está conectado. Podrá ser principal cuando pase las comprobaciones de DNS."
     ],
@@ -23409,8 +23362,6 @@
       "Los dominios los gestionan los administradores de la organización"
     ],
     "admin.events.settings.domains.hostname": ["Dominio"],
-    "admin.events.settings.domains.label": ["Etiqueta"],
-    "admin.events.settings.domains.label_help": ["Letras minúsculas, números y guiones."],
     "admin.events.settings.domains.limit.custom_domains": [
       "Tu organización ha usado todos los dominios propios que permite su plan (un dominio y su www cuentan como uno). Quita uno o pide un límite más alto en Uso y límites."
     ],
@@ -23419,8 +23370,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Hacer principal"],
     "admin.events.settings.domains.never_checked": ["Aún no comprobado."],
-    "admin.events.settings.domains.no_base": [
-      "Esta instalación no tiene un dominio base para los eventos, así que la etiqueta de abajo aún no da ninguna dirección. El operador puede definir uno (ODEON_SITE_BASE_DOMAIN); mientras tanto, conecta tu propio dominio."
+    "admin.events.settings.domains.no_base_address": [
+      "Esta instalación no tiene un dominio base para los eventos, así que el evento no tiene dirección en ella. El operador puede definir uno (ODEON_SITE_BASE_DOMAIN); mientras tanto, conecta tu propio dominio."
     ],
     "admin.events.settings.domains.none": ["Aún no hay ningún dominio conectado."],
     "admin.events.settings.domains.open": ["Abrir ", ["url"]],
@@ -23433,10 +23384,10 @@
     ],
     "admin.events.settings.domains.primary": ["Principal"],
     "admin.events.settings.domains.primary_done": [["host"], " es ahora la dirección principal."],
-    "admin.events.settings.domains.primary_help": [
-      "Las demás direcciones del sitio web, incluida la de esta instalación, envían entonces a los visitantes a ",
+    "admin.events.settings.domains.primary_effect": [
+      "Las demás direcciones del evento, incluida la de esta instalación, envían entonces a los visitantes a ",
       ["host"],
-      ", y el enlace de la app la usa."
+      ", y los enlaces del evento la usan."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Un nombre puede ser principal una vez conectado."
@@ -23454,35 +23405,23 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Este nombre es demasiado largo."],
     "admin.events.settings.domains.remove": ["Quitar ", ["host"]],
-    "admin.events.settings.domains.remove.body": [
-      "El sitio web y los enlaces de la app dejan de responder en esta dirección de inmediato. Después puedes borrar sus registros DNS."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Quitar"],
+    "admin.events.settings.domains.remove.effect": [
+      "El evento deja de responder en esta dirección de inmediato. Después puedes borrar sus registros DNS."
+    ],
     "admin.events.settings.domains.remove.title": ["¿Quitar ", ["host"], "?"],
     "admin.events.settings.domains.removed": ["Se quitó ", ["host"], "."],
-    "admin.events.settings.domains.rename": ["Renombrar"],
-    "admin.events.settings.domains.rename.app": [
-      "La app del evento abre los enlaces de ",
-      ["old"],
-      ". Los enlaces y códigos QR ya compartidos con ese nombre dejan de abrirla, y las apps instaladas siguen reclamando el nombre antiguo hasta que se instale una compilación nueva."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " deja de responder de inmediato. Los enlaces a esa dirección dejan de funcionar, y un dominio cuyo registro CNAME apunte a ella deja de llegar al evento hasta que se cambie el registro."
-    ],
-    "admin.events.settings.domains.rename.done": ["Renombrado."],
-    "admin.events.settings.domains.rename.title": ["¿Renombrar a ", ["host"], "?"],
     "admin.events.settings.domains.status.error": ["Problema"],
     "admin.events.settings.domains.status.pending": ["Esperando el DNS"],
     "admin.events.settings.domains.status.verified": ["Conectado"],
+    "admin.events.settings.domains.status_text.connected": [
+      "El evento responde en esta dirección."
+    ],
     "admin.events.settings.domains.status_text.error": [
       "Los registros dejaron de llevar aquí hace una semana. La dirección sigue respondiendo, pero su certificado no se renovará."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Se comprueba cada minuto durante diez minutos y luego cada diez minutos durante tres días."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "El sitio web y los enlaces de la app responden en esta dirección."
     ],
     "admin.events.settings.tab.activities": ["Actividades"],
     "admin.events.settings.tab.domains": ["Dominios"],
@@ -23491,6 +23430,9 @@
     "admin.events.settings.tabs": ["Ajustes del evento"],
     "admin.events.slug_help": [
       "El nombre corto del evento en las direcciones web y en la API, como summer-fest: minúsculas, cifras y guiones."
+    ],
+    "admin.events.slug_help_new": [
+      "El nombre corto del evento en las direcciones web y en la API, como summer-fest: minúsculas, cifras y guiones. La dirección del evento en esta instalación se forma con él, y no se puede cambiar después, así que elige el nombre que quieres que se vea."
     ],
     "admin.events.title": ["Eventos"],
     "admin.events.venue.help": [
@@ -31322,7 +31264,6 @@
     ],
     "admin.app.builds.all_platforms": ["Alle Plattformen"],
     "admin.app.builds.all_states": ["Alle Status"],
-    "admin.app.builds.api_add_domain": ["Domain hinzufügen"],
     "admin.app.builds.api_built_elsewhere": [
       "Die Apps in den Stores wurden mit ",
       ["url"],
@@ -31331,14 +31272,6 @@
       ", sobald dort eine Antwort kommt."
     ],
     "admin.app.builds.api_domains": ["Domains öffnen"],
-    "admin.app.builds.api_off_domain": [
-      "Ein jetzt gestarteter Build ruft diese Installation unter ",
-      ["url"],
-      " auf und behält diese Adresse, solange er installiert ist. Mit einer eigenen Domain gebaut, ruft die App sie dort auf und folgt Ihnen per DNS-Änderung, wenn Sie zu einer anderen Installation wechseln. Ohne Domain leitet sie nach einem Umzug nur die Weiterleitung dieser Installation weiter."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Fügen Sie vor dem ersten Store-Build eine Domain hinzu"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Wenn ein eigener Proxy oder ein eigenes CDN die Domain ausliefert, prüfen Sie, ob er /_/api an diese Installation weitergibt; gibt es keinen, informieren Sie den Betreiber. Oder entfernen Sie die Domain: Die App ruft dann diese Installation direkt auf. Der Build startet, sobald die Domain antwortet."
     ],
@@ -33809,6 +33742,10 @@
     "admin.events.settings": ["Veranstaltungseinstellungen"],
     "admin.events.settings.domains.add": ["Domain hinzufügen"],
     "admin.events.settings.domains.added": ["Hinzugefügt: ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Wo Ihre Veranstaltung antwortet"],
+    "admin.events.settings.domains.answers_help": [
+      "Eine Adresse liefert alles, was die Veranstaltung hat."
+    ],
     "admin.events.settings.domains.cancel": ["Abbrechen"],
     "admin.events.settings.domains.check": ["Erneut prüfen"],
     "admin.events.settings.domains.checked": ["Geprüft ", ["when"], "."],
@@ -33817,8 +33754,12 @@
     "admin.events.settings.domains.copied": ["Kopiert."],
     "admin.events.settings.domains.copy": [["what"], " kopieren"],
     "admin.events.settings.domains.custom": ["Eigene Domains"],
-    "admin.events.settings.domains.custom_help": [
-      "Verwenden Sie Ihre eigene Adresse, etwa www.meinfestival.org. Wer beispiel.org oder www.beispiel.org hinzufügt, bekommt beide; machen Sie eine zur Hauptadresse, die andere leitet dorthin weiter."
+    "admin.events.settings.domains.custom_publish": [
+      "Veröffentlichen Sie zuerst die Website: Eine eigene Domain führt Besucher dorthin."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Website öffnen"],
+    "admin.events.settings.domains.custom_site": [
+      "Optional und jederzeit möglich. Fügen Sie die Adresse Ihrer Website hinzu, etwa www.meinfestival.org: Wer beispiel.org oder www.beispiel.org hinzufügt, bekommt beide, und die Hauptadresse erhält die Besucher der anderen."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "Der Name zeigt woandershin: Seine Einträge führen nicht zu dieser Installation. Vergleichen Sie sie mit den Werten unten."
@@ -33851,14 +33792,8 @@
     "admin.events.settings.domains.dns.type": ["Typ"],
     "admin.events.settings.domains.dns.value": ["Wert"],
     "admin.events.settings.domains.dns_shown": ["DNS-Einträge"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Nur die Adresse der Installation kann umbenannt werden."
-    ],
     "admin.events.settings.domains.error.hostname_exists": [
       "Diese Veranstaltung hat diesen Namen bereits."
-    ],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Eine andere Veranstaltung nutzt diese Bezeichnung schon. Wählen Sie eine andere."
     ],
     "admin.events.settings.domains.error.not_verified": [
       "Dieser Name ist noch nicht verbunden. Er kann Hauptadresse werden, sobald seine DNS-Prüfungen bestanden sind."
@@ -33873,8 +33808,6 @@
       "Domains werden von den Admins der Organisation verwaltet"
     ],
     "admin.events.settings.domains.hostname": ["Domain"],
-    "admin.events.settings.domains.label": ["Bezeichnung"],
-    "admin.events.settings.domains.label_help": ["Kleinbuchstaben, Ziffern und Bindestriche."],
     "admin.events.settings.domains.limit.custom_domains": [
       "Ihre Organisation hat alle eigenen Domains genutzt, die ihr Tarif erlaubt (eine Domain und ihr www zählen einmal). Entfernen Sie eine oder fragen Sie unter Nutzung und Limits ein höheres Limit an."
     ],
@@ -33883,8 +33816,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Zur Hauptadresse machen"],
     "admin.events.settings.domains.never_checked": ["Noch nicht geprüft."],
-    "admin.events.settings.domains.no_base": [
-      "Diese Installation hat keine Basisdomain für Veranstaltungen, daher ergibt die Bezeichnung unten noch keine Adresse. Der Betreiber kann eine festlegen (ODEON_SITE_BASE_DOMAIN); bis dahin verbinden Sie Ihre eigene Domain."
+    "admin.events.settings.domains.no_base_address": [
+      "Diese Installation hat keine Basisdomain für Veranstaltungen, daher hat die Veranstaltung dort keine Adresse. Der Betreiber kann eine festlegen (ODEON_SITE_BASE_DOMAIN); bis dahin verbinden Sie Ihre eigene Domain."
     ],
     "admin.events.settings.domains.none": ["Noch keine Domain verbunden."],
     "admin.events.settings.domains.open": [["url"], " öffnen"],
@@ -33897,10 +33830,10 @@
     ],
     "admin.events.settings.domains.primary": ["Hauptadresse"],
     "admin.events.settings.domains.primary_done": [["host"], " ist jetzt die Hauptadresse."],
-    "admin.events.settings.domains.primary_help": [
-      "Die anderen Adressen der Website, auch die dieser Installation, leiten Besucher dann zu ",
+    "admin.events.settings.domains.primary_effect": [
+      "Die anderen Adressen der Veranstaltung, auch die dieser Installation, leiten Besucher dann zu ",
       ["host"],
-      " weiter, und der Link der App verwendet sie."
+      " weiter, und die Links der Veranstaltung verwenden sie."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Ein Name kann Hauptadresse werden, sobald er verbunden ist."
@@ -33922,35 +33855,23 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Dieser Name ist zu lang."],
     "admin.events.settings.domains.remove": [["host"], " entfernen"],
-    "admin.events.settings.domains.remove.body": [
-      "Die Website und die Links der App antworten sofort nicht mehr unter dieser Adresse. Die DNS-Einträge können Sie danach löschen."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Entfernen"],
+    "admin.events.settings.domains.remove.effect": [
+      "Die Veranstaltung antwortet sofort nicht mehr unter dieser Adresse. Die DNS-Einträge können Sie danach löschen."
+    ],
     "admin.events.settings.domains.remove.title": [["host"], " entfernen?"],
     "admin.events.settings.domains.removed": [["host"], " wurde entfernt."],
-    "admin.events.settings.domains.rename": ["Umbenennen"],
-    "admin.events.settings.domains.rename.app": [
-      "Die App der Veranstaltung öffnet Links auf ",
-      ["old"],
-      ". Bereits geteilte Links und QR-Codes auf diesem Namen öffnen sie nicht mehr, und installierte Apps beanspruchen den alten Namen, bis ein neuer Build installiert ist."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " antwortet sofort nicht mehr. Links dorthin funktionieren nicht mehr, und eine Domain, deren CNAME-Eintrag darauf zeigt, erreicht die Veranstaltung erst wieder, wenn der Eintrag geändert ist."
-    ],
-    "admin.events.settings.domains.rename.done": ["Umbenannt."],
-    "admin.events.settings.domains.rename.title": ["In ", ["host"], " umbenennen?"],
     "admin.events.settings.domains.status.error": ["Problem"],
     "admin.events.settings.domains.status.pending": ["Wartet auf DNS"],
     "admin.events.settings.domains.status.verified": ["Verbunden"],
+    "admin.events.settings.domains.status_text.connected": [
+      "Die Veranstaltung antwortet unter dieser Adresse."
+    ],
     "admin.events.settings.domains.status_text.error": [
       "Die Einträge führen seit einer Woche nicht mehr hierher. Die Adresse antwortet noch, aber ihr Zertifikat wird nicht erneuert."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Wird zehn Minuten lang jede Minute geprüft, dann drei Tage lang alle zehn Minuten."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "Die Website und die Links der App antworten unter dieser Adresse."
     ],
     "admin.events.settings.tab.activities": ["Beiträge"],
     "admin.events.settings.tab.domains": ["Domains"],
@@ -33959,6 +33880,9 @@
     "admin.events.settings.tabs": ["Veranstaltungseinstellungen"],
     "admin.events.slug_help": [
       "Der Kurzname der Veranstaltung in Webadressen und in der API, etwa summer-fest: Kleinbuchstaben, Ziffern und Bindestriche."
+    ],
+    "admin.events.slug_help_new": [
+      "Der Kurzname der Veranstaltung in Webadressen und in der API, etwa summer-fest: Kleinbuchstaben, Ziffern und Bindestriche. Die Adresse der Veranstaltung auf dieser Installation wird daraus gebildet, und er lässt sich danach nicht mehr ändern: Wählen Sie den Namen, den andere sehen sollen."
     ],
     "admin.events.title": ["Veranstaltungen"],
     "admin.events.venue.help": [
@@ -41930,7 +41854,6 @@
     ],
     "admin.app.builds.all_platforms": ["Tutte le piattaforme"],
     "admin.app.builds.all_states": ["Tutti gli stati"],
-    "admin.app.builds.api_add_domain": ["Aggiungi un dominio"],
     "admin.app.builds.api_built_elsewhere": [
       "Le app già negli store sono state create con ",
       ["url"],
@@ -41939,14 +41862,6 @@
       " appena risponde lì."
     ],
     "admin.app.builds.api_domains": ["Apri i domini"],
-    "admin.app.builds.api_off_domain": [
-      "Una build avviata ora chiama questa installazione a ",
-      ["url"],
-      " e mantiene quell’indirizzo finché resta installata. Creata su un tuo dominio, l’app lo chiama lì e ti segue con una modifica DNS se passi a un’altra installazione. Senza dominio, dopo un trasferimento la indirizza solo l’inoltro di questa installazione."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Aggiungi un dominio prima della prima build per gli store"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Se un tuo proxy o una tua CDN serve il dominio, verifica che inoltri /_/api a questa installazione; se non ce n’è, avvisa l’amministratore dell’installazione. Oppure rimuovi il dominio: l’app chiamerà allora direttamente questa installazione. La build parte appena il dominio risponde."
     ],
@@ -44401,6 +44316,10 @@
     "admin.events.settings": ["Impostazioni dell’evento"],
     "admin.events.settings.domains.add": ["Aggiungi il dominio"],
     "admin.events.settings.domains.added": ["Aggiunto: ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Dove risponde il tuo evento"],
+    "admin.events.settings.domains.answers_help": [
+      "Un solo indirizzo serve tutto ciò che l’evento ha."
+    ],
     "admin.events.settings.domains.cancel": ["Annulla"],
     "admin.events.settings.domains.check": ["Verifica di nuovo"],
     "admin.events.settings.domains.checked": ["Verificato ", ["when"], "."],
@@ -44409,8 +44328,12 @@
     "admin.events.settings.domains.copied": ["Copiato."],
     "admin.events.settings.domains.copy": ["Copia ", ["what"]],
     "admin.events.settings.domains.custom": ["I tuoi domini"],
-    "admin.events.settings.domains.custom_help": [
-      "Usa il tuo indirizzo, come www.ilmiofestival.org. Aggiungere esempio.org o www.esempio.org li aggiunge entrambi; rendi uno principale e l’altro vi manderà i visitatori."
+    "admin.events.settings.domains.custom_publish": [
+      "Pubblica prima il sito web: un tuo dominio vi porta i visitatori."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Apri il sito web"],
+    "admin.events.settings.domains.custom_site": [
+      "Facoltativo, e si può aggiungere in qualsiasi momento. Aggiungi l’indirizzo del tuo sito web, come www.ilmiofestival.org: aggiungere esempio.org o www.esempio.org li aggiunge entrambi, e quello principale riceve i visitatori dell’altro."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "Il nome punta altrove: i suoi record non portano a questa installazione. Confrontali con i valori qui sotto."
@@ -44443,13 +44366,7 @@
     "admin.events.settings.domains.dns.type": ["Tipo"],
     "admin.events.settings.domains.dns.value": ["Valore"],
     "admin.events.settings.domains.dns_shown": ["Record DNS"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Si può rinominare solo l’indirizzo dell’installazione."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["Questo evento ha già questo nome."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Un altro evento usa già questa etichetta. Scegline un’altra."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "Questo nome non è ancora collegato. Potrà diventare principale quando supererà le verifiche DNS."
     ],
@@ -44463,8 +44380,6 @@
       "I domini sono gestiti dagli amministratori dell’organizzazione"
     ],
     "admin.events.settings.domains.hostname": ["Dominio"],
-    "admin.events.settings.domains.label": ["Etichetta"],
-    "admin.events.settings.domains.label_help": ["Lettere minuscole, cifre e trattini."],
     "admin.events.settings.domains.limit.custom_domains": [
       "La tua organizzazione ha usato tutti i domini personalizzati consentiti dal suo piano (un dominio e il suo www contano una volta). Rimuovine uno o chiedi un limite più alto in Utilizzo e limiti."
     ],
@@ -44473,8 +44388,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Rendi principale"],
     "admin.events.settings.domains.never_checked": ["Non ancora verificato."],
-    "admin.events.settings.domains.no_base": [
-      "Questa installazione non ha un dominio base per gli eventi, quindi l’etichetta qui sotto non dà ancora un indirizzo. L’operatore può impostarne uno (ODEON_SITE_BASE_DOMAIN); nel frattempo collega il tuo dominio."
+    "admin.events.settings.domains.no_base_address": [
+      "Questa installazione non ha un dominio base per gli eventi, quindi l’evento non vi ha un indirizzo. L’operatore può impostarne uno (ODEON_SITE_BASE_DOMAIN); nel frattempo collega il tuo dominio."
     ],
     "admin.events.settings.domains.none": ["Nessun dominio collegato per ora."],
     "admin.events.settings.domains.open": ["Apri ", ["url"]],
@@ -44487,10 +44402,10 @@
     ],
     "admin.events.settings.domains.primary": ["Principale"],
     "admin.events.settings.domains.primary_done": [["host"], " è ora l’indirizzo principale."],
-    "admin.events.settings.domains.primary_help": [
-      "Gli altri indirizzi del sito web, compreso quello di questa installazione, mandano allora i visitatori a ",
+    "admin.events.settings.domains.primary_effect": [
+      "Gli altri indirizzi dell’evento, compreso quello di questa installazione, mandano allora i visitatori a ",
       ["host"],
-      ", e il link dell’app lo usa."
+      ", e i link dell’evento lo usano."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Un nome può diventare principale una volta collegato."
@@ -44510,35 +44425,23 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Questo nome è troppo lungo."],
     "admin.events.settings.domains.remove": ["Rimuovi ", ["host"]],
-    "admin.events.settings.domains.remove.body": [
-      "Il sito web e i link dell’app smettono subito di rispondere a questo indirizzo. Potrai poi eliminare i suoi record DNS."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Rimuovi"],
+    "admin.events.settings.domains.remove.effect": [
+      "L’evento smette subito di rispondere a questo indirizzo. Potrai poi eliminare i suoi record DNS."
+    ],
     "admin.events.settings.domains.remove.title": ["Rimuovere ", ["host"], "?"],
     "admin.events.settings.domains.removed": [["host"], " è stato rimosso."],
-    "admin.events.settings.domains.rename": ["Rinomina"],
-    "admin.events.settings.domains.rename.app": [
-      "L’app dell’evento apre i link su ",
-      ["old"],
-      ". I link e i codici QR già condivisi su quel nome non la aprono più, e le app installate continuano a rivendicare il vecchio nome finché non è installata una nuova build."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " smette subito di rispondere. I link a questo indirizzo non funzionano più, e un dominio il cui record CNAME punta qui non raggiunge più l’evento finché il record non viene cambiato."
-    ],
-    "admin.events.settings.domains.rename.done": ["Rinominato."],
-    "admin.events.settings.domains.rename.title": ["Rinominare in ", ["host"], "?"],
     "admin.events.settings.domains.status.error": ["Problema"],
     "admin.events.settings.domains.status.pending": ["In attesa del DNS"],
     "admin.events.settings.domains.status.verified": ["Collegato"],
+    "admin.events.settings.domains.status_text.connected": [
+      "L’evento risponde a questo indirizzo."
+    ],
     "admin.events.settings.domains.status_text.error": [
       "Da una settimana i record non portano più qui. L’indirizzo risponde ancora, ma il suo certificato non verrà rinnovato."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Verificato ogni minuto per dieci minuti, poi ogni dieci minuti per tre giorni."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "Il sito web e i link dell’app rispondono a questo indirizzo."
     ],
     "admin.events.settings.tab.activities": ["Attività"],
     "admin.events.settings.tab.domains": ["Domini"],
@@ -44547,6 +44450,9 @@
     "admin.events.settings.tabs": ["Impostazioni dell’evento"],
     "admin.events.slug_help": [
       "Il nome breve dell’evento negli indirizzi web e nell’API, come summer-fest: lettere minuscole, cifre e trattini."
+    ],
+    "admin.events.slug_help_new": [
+      "Il nome breve dell’evento negli indirizzi web e nell’API, come summer-fest: lettere minuscole, cifre e trattini. L’indirizzo dell’evento su questa installazione viene creato da esso, e poi non si può più cambiare: scegli il nome che vuoi mostrare."
     ],
     "admin.events.title": ["Eventi"],
     "admin.events.venue.help": [
@@ -52393,7 +52299,6 @@
     ],
     "admin.app.builds.all_platforms": ["Alle platforms"],
     "admin.app.builds.all_states": ["Alle statussen"],
-    "admin.app.builds.api_add_domain": ["Domein toevoegen"],
     "admin.app.builds.api_built_elsewhere": [
       "De apps in de stores zijn gebouwd met ",
       ["url"],
@@ -52402,14 +52307,6 @@
       " zodra dat antwoordt."
     ],
     "admin.app.builds.api_domains": ["Domeinen openen"],
-    "admin.app.builds.api_off_domain": [
-      "Een build die je nu start, roept deze installatie aan op ",
-      ["url"],
-      " en houdt dat adres zolang hij geïnstalleerd is. Gebouwd op een eigen domein roept de app het daar aan, en volgt hij je met een DNS-wijziging als je naar een andere installatie gaat. Zonder domein stuurt alleen het doorsturen van deze installatie hem na een verhuizing verder."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Voeg een domein toe vóór de eerste build voor de stores"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Als een eigen proxy of CDN het domein bedient, controleer dan of die /_/api naar deze installatie doorstuurt; is er geen, laat het de beheerder weten. Of verwijder het domein: de app roept dan rechtstreeks deze installatie aan. De build start zodra het domein antwoordt."
     ],
@@ -54850,6 +54747,10 @@
     "admin.events.settings": ["Evenementinstellingen"],
     "admin.events.settings.domains.add": ["Domein toevoegen"],
     "admin.events.settings.domains.added": ["Toegevoegd: ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Waar je evenement antwoordt"],
+    "admin.events.settings.domains.answers_help": [
+      "Eén adres levert alles wat het evenement heeft."
+    ],
     "admin.events.settings.domains.cancel": ["Annuleren"],
     "admin.events.settings.domains.check": ["Opnieuw controleren"],
     "admin.events.settings.domains.checked": ["Gecontroleerd ", ["when"], "."],
@@ -54858,8 +54759,12 @@
     "admin.events.settings.domains.copied": ["Gekopieerd."],
     "admin.events.settings.domains.copy": [["what"], " kopiëren"],
     "admin.events.settings.domains.custom": ["Je eigen domeinen"],
-    "admin.events.settings.domains.custom_help": [
-      "Gebruik je eigen adres, zoals www.mijnfestival.nl. Wie voorbeeld.nl of www.voorbeeld.nl toevoegt, krijgt ze allebei; maak er één het hoofdadres en de ander stuurt bezoekers erheen."
+    "admin.events.settings.domains.custom_publish": [
+      "Publiceer eerst de website: een eigen domein brengt bezoekers ernaartoe."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Website openen"],
+    "admin.events.settings.domains.custom_site": [
+      "Optioneel, en kan op elk moment. Voeg het adres van je website toe, zoals www.mijnfestival.nl: wie voorbeeld.nl of www.voorbeeld.nl toevoegt, krijgt ze allebei, en het hoofdadres krijgt de bezoekers van het andere."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "De naam wijst ergens anders heen: de records leiden niet naar deze installatie. Vergelijk ze met de waarden hieronder."
@@ -54892,13 +54797,7 @@
     "admin.events.settings.domains.dns.type": ["Type"],
     "admin.events.settings.domains.dns.value": ["Waarde"],
     "admin.events.settings.domains.dns_shown": ["DNS-records"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Alleen het adres van de installatie kan een andere naam krijgen."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["Dit evenement heeft deze naam al."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Een ander evenement gebruikt dit label al. Kies een ander."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "Deze naam is nog niet verbonden. Hij kan hoofdadres worden zodra de DNS-controles slagen."
     ],
@@ -54912,8 +54811,6 @@
       "Domeinen worden beheerd door de beheerders van de organisatie"
     ],
     "admin.events.settings.domains.hostname": ["Domein"],
-    "admin.events.settings.domains.label": ["Label"],
-    "admin.events.settings.domains.label_help": ["Kleine letters, cijfers en streepjes."],
     "admin.events.settings.domains.limit.custom_domains": [
       "Je organisatie heeft alle eigen domeinen gebruikt die haar abonnement toestaat (een domein en zijn www tellen als één). Verwijder er een, of vraag een hogere limiet aan onder Gebruik en limieten."
     ],
@@ -54922,8 +54819,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Hoofdadres maken"],
     "admin.events.settings.domains.never_checked": ["Nog niet gecontroleerd."],
-    "admin.events.settings.domains.no_base": [
-      "Deze installatie heeft geen basisdomein voor evenementen, dus het label hieronder geeft nog geen adres. De beheerder kan er een instellen (ODEON_SITE_BASE_DOMAIN); verbind tot die tijd je eigen domein."
+    "admin.events.settings.domains.no_base_address": [
+      "Deze installatie heeft geen basisdomein voor evenementen, dus het evenement heeft er geen adres. De beheerder kan er een instellen (ODEON_SITE_BASE_DOMAIN); verbind tot die tijd je eigen domein."
     ],
     "admin.events.settings.domains.none": ["Nog geen domein verbonden."],
     "admin.events.settings.domains.open": [["url"], " openen"],
@@ -54936,10 +54833,10 @@
     ],
     "admin.events.settings.domains.primary": ["Hoofdadres"],
     "admin.events.settings.domains.primary_done": [["host"], " is nu het hoofdadres."],
-    "admin.events.settings.domains.primary_help": [
-      "De andere adressen van de website, dat van deze installatie inbegrepen, sturen bezoekers dan naar ",
+    "admin.events.settings.domains.primary_effect": [
+      "De andere adressen van het evenement, dat van deze installatie inbegrepen, sturen bezoekers dan naar ",
       ["host"],
-      ", en de link van de app gebruikt het."
+      ", en de links van het evenement gebruiken het."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Een naam kan hoofdadres worden zodra hij verbonden is."
@@ -54957,35 +54854,23 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Deze naam is te lang."],
     "admin.events.settings.domains.remove": [["host"], " verwijderen"],
-    "admin.events.settings.domains.remove.body": [
-      "De website en de links van de app antwoorden meteen niet meer op dit adres. Daarna kun je de DNS-records verwijderen."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Verwijderen"],
+    "admin.events.settings.domains.remove.effect": [
+      "Het evenement antwoordt meteen niet meer op dit adres. Daarna kun je de DNS-records verwijderen."
+    ],
     "admin.events.settings.domains.remove.title": [["host"], " verwijderen?"],
     "admin.events.settings.domains.removed": [["host"], " is verwijderd."],
-    "admin.events.settings.domains.rename": ["Naam wijzigen"],
-    "admin.events.settings.domains.rename.app": [
-      "De app van het evenement opent links op ",
-      ["old"],
-      ". Links en QR-codes die al op die naam zijn gedeeld, openen hem niet meer, en geïnstalleerde apps blijven de oude naam claimen tot een nieuwe build is geïnstalleerd."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " antwoordt meteen niet meer. Links ernaartoe werken niet meer, en een domein waarvan het CNAME-record ernaar wijst, bereikt het evenement pas weer als het record is aangepast."
-    ],
-    "admin.events.settings.domains.rename.done": ["Naam gewijzigd."],
-    "admin.events.settings.domains.rename.title": ["Naam wijzigen in ", ["host"], "?"],
     "admin.events.settings.domains.status.error": ["Probleem"],
     "admin.events.settings.domains.status.pending": ["Wacht op DNS"],
     "admin.events.settings.domains.status.verified": ["Verbonden"],
+    "admin.events.settings.domains.status_text.connected": [
+      "Het evenement antwoordt op dit adres."
+    ],
     "admin.events.settings.domains.status_text.error": [
       "De records leiden al een week niet meer hierheen. Het adres antwoordt nog, maar het certificaat wordt niet vernieuwd."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Tien minuten lang elke minuut gecontroleerd, daarna drie dagen lang elke tien minuten."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "De website en de links van de app antwoorden op dit adres."
     ],
     "admin.events.settings.tab.activities": ["Activiteiten"],
     "admin.events.settings.tab.domains": ["Domeinen"],
@@ -54994,6 +54879,9 @@
     "admin.events.settings.tabs": ["Evenementinstellingen"],
     "admin.events.slug_help": [
       "De korte naam van het evenement in webadressen en in de API, zoals summer-fest: kleine letters, cijfers en streepjes."
+    ],
+    "admin.events.slug_help_new": [
+      "De korte naam van het evenement in webadressen en in de API, zoals summer-fest: kleine letters, cijfers en streepjes. Het adres van het evenement op deze installatie wordt ervan gemaakt, en je kunt hem daarna niet meer wijzigen: kies de naam die mensen mogen zien."
     ],
     "admin.events.title": ["Evenementen"],
     "admin.events.venue.help": [
@@ -62858,7 +62746,6 @@
     ],
     "admin.app.builds.all_platforms": ["Todas as plataformas"],
     "admin.app.builds.all_states": ["Todos os estados"],
-    "admin.app.builds.api_add_domain": ["Adicionar um domínio"],
     "admin.app.builds.api_built_elsewhere": [
       "As apps que já estão nas lojas foram criadas com ",
       ["url"],
@@ -62867,14 +62754,6 @@
       " assim que responder lá."
     ],
     "admin.app.builds.api_domains": ["Abrir os domínios"],
-    "admin.app.builds.api_off_domain": [
-      "Uma build iniciada agora chama esta instalação em ",
-      ["url"],
-      " e mantém esse endereço enquanto estiver instalada. Criada num domínio seu, a app chama-o lá e segue-o com uma mudança de DNS se passar para outra instalação. Sem domínio, só o reencaminhamento desta instalação a leva adiante após uma mudança."
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "Adicione um domínio antes da primeira build para as lojas"
-    ],
     "admin.app.builds.api_refused.fix": [
       "Se um proxy ou uma CDN seus servem o domínio, verifique se passam /_/api a esta instalação; se não houver nenhum, avise o operador. Ou remova o domínio: a app passa a chamar diretamente esta instalação. A build começa assim que o domínio responder."
     ],
@@ -65305,6 +65184,10 @@
     "admin.events.settings": ["Definições do evento"],
     "admin.events.settings.domains.add": ["Adicionar o domínio"],
     "admin.events.settings.domains.added": ["Adicionado: ", ["names"], "."],
+    "admin.events.settings.domains.answers": ["Onde o seu evento responde"],
+    "admin.events.settings.domains.answers_help": [
+      "Um único endereço serve tudo o que o evento tem."
+    ],
     "admin.events.settings.domains.cancel": ["Cancelar"],
     "admin.events.settings.domains.check": ["Verificar de novo"],
     "admin.events.settings.domains.checked": ["Verificado ", ["when"], "."],
@@ -65313,8 +65196,12 @@
     "admin.events.settings.domains.copied": ["Copiado."],
     "admin.events.settings.domains.copy": ["Copiar ", ["what"]],
     "admin.events.settings.domains.custom": ["Os seus domínios"],
-    "admin.events.settings.domains.custom_help": [
-      "Use o seu próprio endereço, como www.omeufestival.org. Adicionar exemplo.org ou www.exemplo.org adiciona os dois; torne um principal e o outro envia os visitantes para ele."
+    "admin.events.settings.domains.custom_publish": [
+      "Publique primeiro o site: um domínio seu leva os visitantes até ele."
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["Abrir o site"],
+    "admin.events.settings.domains.custom_site": [
+      "Opcional, e pode ser adicionado em qualquer altura. Adicione o endereço do seu site, como www.omeufestival.org: adicionar exemplo.org ou www.exemplo.org adiciona os dois, e o principal recebe os visitantes do outro."
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "O nome aponta para outro lugar: seus registos não levam a esta instalação. Compare-os com os valores abaixo."
@@ -65347,13 +65234,7 @@
     "admin.events.settings.domains.dns.type": ["Tipo"],
     "admin.events.settings.domains.dns.value": ["Valor"],
     "admin.events.settings.domains.dns_shown": ["Registos DNS"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "Só o endereço da instalação pode ser renomeado."
-    ],
     "admin.events.settings.domains.error.hostname_exists": ["Este evento já tem este nome."],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "Outro evento já usa este etiqueta. Escolha outro."
-    ],
     "admin.events.settings.domains.error.not_verified": [
       "Este nome ainda não está ligado. Pode passar a principal quando passar nas verificações de DNS."
     ],
@@ -65367,8 +65248,6 @@
       "Os domínios são geridos pelos administradores da organização"
     ],
     "admin.events.settings.domains.hostname": ["Domínio"],
-    "admin.events.settings.domains.label": ["Etiqueta"],
-    "admin.events.settings.domains.label_help": ["Letras minúsculas, números e hífenes."],
     "admin.events.settings.domains.limit.custom_domains": [
       "A sua organização usou todos os domínios próprios que o plano permite (um domínio e o seu www contam uma vez). Remova um ou peça um limite mais alto em Utilização e limites."
     ],
@@ -65377,8 +65256,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["Tornar principal"],
     "admin.events.settings.domains.never_checked": ["Ainda não verificado."],
-    "admin.events.settings.domains.no_base": [
-      "Esta instalação não tem domínio base para eventos, por isso a etiqueta abaixo ainda não dá nenhum endereço. O operador pode definir um (ODEON_SITE_BASE_DOMAIN); até lá, ligue o seu próprio domínio."
+    "admin.events.settings.domains.no_base_address": [
+      "Esta instalação não tem domínio base para eventos, por isso o evento não tem endereço nela. O operador pode definir um (ODEON_SITE_BASE_DOMAIN); até lá, ligue o seu próprio domínio."
     ],
     "admin.events.settings.domains.none": ["Nenhum domínio ligado ainda."],
     "admin.events.settings.domains.open": ["Abrir ", ["url"]],
@@ -65391,10 +65270,10 @@
     ],
     "admin.events.settings.domains.primary": ["Principal"],
     "admin.events.settings.domains.primary_done": [["host"], " agora é o endereço principal."],
-    "admin.events.settings.domains.primary_help": [
-      "Os outros endereços do site, incluindo o desta instalação, enviam então os visitantes para ",
+    "admin.events.settings.domains.primary_effect": [
+      "Os outros endereços do evento, incluindo o desta instalação, enviam então os visitantes para ",
       ["host"],
-      ", e a ligação da aplicação usa-o."
+      ", e as ligações do evento usam-no."
     ],
     "admin.events.settings.domains.primary_wait": [
       "Um nome pode passar a principal depois de ligado."
@@ -65414,35 +65293,21 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["Este nome é longo demais."],
     "admin.events.settings.domains.remove": ["Remover ", ["host"]],
-    "admin.events.settings.domains.remove.body": [
-      "O site e as ligações da aplicação deixam de responder neste endereço de imediato. Depois pode apagar os seus registos DNS."
-    ],
     "admin.events.settings.domains.remove.confirm": ["Remover"],
+    "admin.events.settings.domains.remove.effect": [
+      "O evento deixa de responder neste endereço de imediato. Depois pode apagar os seus registos DNS."
+    ],
     "admin.events.settings.domains.remove.title": ["Remover ", ["host"], "?"],
     "admin.events.settings.domains.removed": [["host"], " foi removido."],
-    "admin.events.settings.domains.rename": ["Renomear"],
-    "admin.events.settings.domains.rename.app": [
-      "A aplicação do evento abre as ligações em ",
-      ["old"],
-      ". As ligações e códigos QR já partilhados com esse nome deixam de a abrir, e as aplicações instaladas continuam a reivindicar o nome antigo até ser instalada uma nova compilação."
-    ],
-    "admin.events.settings.domains.rename.body": [
-      ["old"],
-      " deixa de responder de imediato. As ligações para ele deixam de funcionar, e um domínio cujo registo CNAME aponte para ele deixa de chegar ao evento até o registo ser alterado."
-    ],
-    "admin.events.settings.domains.rename.done": ["Renomeado."],
-    "admin.events.settings.domains.rename.title": ["Renomear para ", ["host"], "?"],
     "admin.events.settings.domains.status.error": ["Problema"],
     "admin.events.settings.domains.status.pending": ["À espera do DNS"],
     "admin.events.settings.domains.status.verified": ["Ligado"],
+    "admin.events.settings.domains.status_text.connected": ["O evento responde neste endereço."],
     "admin.events.settings.domains.status_text.error": [
       "Os registos deixaram de apontar para aqui há uma semana. O endereço ainda responde, mas o seu certificado não será renovado."
     ],
     "admin.events.settings.domains.status_text.pending": [
       "Verificado a cada minuto durante dez minutos, depois a cada dez minutos durante três dias."
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "O site e as ligações da aplicação respondem neste endereço."
     ],
     "admin.events.settings.tab.activities": ["Atividades"],
     "admin.events.settings.tab.domains": ["Domínios"],
@@ -65451,6 +65316,9 @@
     "admin.events.settings.tabs": ["Definições do evento"],
     "admin.events.slug_help": [
       "O nome curto do evento nos endereços web e na API, como summer-fest: minúsculas, algarismos e hífenes."
+    ],
+    "admin.events.slug_help_new": [
+      "O nome curto do evento nos endereços web e na API, como summer-fest: minúsculas, algarismos e hífenes. O endereço do evento nesta instalação é feito a partir dele, e não pode ser alterado depois: escolha o nome que quer mostrar."
     ],
     "admin.events.title": ["Eventos"],
     "admin.events.venue.help": [
@@ -73266,7 +73134,6 @@
     ],
     "admin.app.builds.all_platforms": ["[Åļļ þļåţƒöŕɱš one two]"],
     "admin.app.builds.all_states": ["[Åļļ šţåţéš one two]"],
-    "admin.app.builds.api_add_domain": ["[Åðð å ðöɱåîñ one two]"],
     "admin.app.builds.api_built_elsewhere": [
       "[Åþþš åļŕéåðý îñ šţöŕéš ŵéŕé ƀûîļţ öñ ",
       ["url"],
@@ -73275,14 +73142,6 @@
       " ƀý ţĥéɱšéļṽéš öñçé îţ åñšŵéŕš ţĥéŕé. one two three four five six seven eight]"
     ],
     "admin.app.builds.api_domains": ["[Öþéñ ţĥé ðöɱåîñš one two]"],
-    "admin.app.builds.api_off_domain": [
-      "[Å ƀûîļð šţåŕţéð ñöŵ çåļļš ţĥîš îñšţåļļ åţ ",
-      ["url"],
-      ", åñð ķééþš ţĥåţ åððŕéšš ƒöŕ åš ļöñĝ åš îţ îš îñšţåļļéð. Ɓûîļţ öñ å ðöɱåîñ öƒ ýöûŕ öŵñ, ţĥé åþþ çåļļš îţ ţĥéŕé îñšţéåð, šö îţ ƒöļļöŵš ýöû ŵîţĥ å ÐÑŠ çĥåñĝé îƒ ýöû ɱöṽé ţö åñöţĥéŕ îñšţåļļ. Ŵîţĥöûţ öñé, öñļý ţĥîš îñšţåļļ'š ƒöŕŵåŕðîñĝ šéñðš îţ öñ åƒţéŕ å ɱöṽé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]"
-    ],
-    "admin.app.builds.api_off_domain.title": [
-      "[Åðð å ðöɱåîñ ƀéƒöŕé ţĥé ƒîŕšţ šţöŕé ƀûîļð one two three four]"
-    ],
     "admin.app.builds.api_refused.fix": [
       "[Îƒ å þŕöẋý öŕ ÇÐÑ öƒ ýöûŕš šéŕṽéš ţĥé ðöɱåîñ, çĥéçķ ţĥåţ îţ þåššéš /_/åþî öñ ţö ţĥîš îñšţåļļ; îƒ ñöñé ðöéš, ţéļļ ţĥé öþéŕåţöŕ. Öŕ ŕéɱöṽé ţĥé ðöɱåîñ: ţĥé åþþ ţĥéñ çåļļš ţĥîš îñšţåļļ ðîŕéçţļý. Ţĥé ƀûîļð šţåŕţš öñçé ţĥé ðöɱåîñ åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen]"
     ],
@@ -75987,6 +75846,10 @@
     "admin.events.settings": ["[Éṽéñţ šéţţîñĝš one two]"],
     "admin.events.settings.domains.add": ["[Åðð ţĥé ðöɱåîñ one two]"],
     "admin.events.settings.domains.added": ["[Åððéð ", ["names"], ". one]"],
+    "admin.events.settings.domains.answers": ["[Ŵĥéŕé ýöûŕ éṽéñţ åñšŵéŕš one two three]"],
+    "admin.events.settings.domains.answers_help": [
+      "[Öñé åððŕéšš šéŕṽéš éṽéŕýţĥîñĝ ţĥé éṽéñţ ĥåš. one two three four]"
+    ],
     "admin.events.settings.domains.cancel": ["[Çåñçéļ one]"],
     "admin.events.settings.domains.check": ["[Çĥéçķ åĝåîñ one two]"],
     "admin.events.settings.domains.checked": ["[Çĥéçķéð ", ["when"], ". one two]"],
@@ -75995,8 +75858,12 @@
     "admin.events.settings.domains.copied": ["[Çöþîéð. one]"],
     "admin.events.settings.domains.copy": ["[Çöþý ", ["what"], " one]"],
     "admin.events.settings.domains.custom": ["[Ýöûŕ ðöɱåîñš one two]"],
-    "admin.events.settings.domains.custom_help": [
-      "[Ûšé ýöûŕ öŵñ åððŕéšš, ļîķé ŵŵŵ.ɱýƒéšţîṽåļ.öŕĝ. Åððîñĝ éẋåɱþļé.öŕĝ öŕ ŵŵŵ.éẋåɱþļé.öŕĝ åððš ƀöţĥ; ɱåķé öñé þŕîɱåŕý åñð ţĥé öţĥéŕ šéñðš ṽîšîţöŕš ţö îţ. one two three four five six seven eight nine ten eleven twelve]"
+    "admin.events.settings.domains.custom_publish": [
+      "[Þûƀļîšĥ ţĥé ŵéƀšîţé ƒîŕšţ: å ðöɱåîñ öƒ ýöûŕ öŵñ ļéåðš ṽîšîţöŕš ţö îţ. one two three four five six seven]"
+    ],
+    "admin.events.settings.domains.custom_publish.open": ["[Öþéñ ţĥé ŵéƀšîţé one two]"],
+    "admin.events.settings.domains.custom_site": [
+      "[Öþţîöñåļ, åñð çåñ ƀé åððéð åţ åñý ţîɱé. Åðð ýöûŕ ŵéƀšîţé'š åððŕéšš, ļîķé ŵŵŵ.ɱýƒéšţîṽåļ.öŕĝ: åððîñĝ éẋåɱþļé.öŕĝ öŕ ŵŵŵ.éẋåɱþļé.öŕĝ åððš ƀöţĥ, åñð ţĥé þŕîɱåŕý öñé ŕéçéîṽéš ţĥé öţĥéŕ'š ṽîšîţöŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
     ],
     "admin.events.settings.domains.detail.dns_mismatch": [
       "[Ţĥé ñåɱé þöîñţš šöɱéŵĥéŕé éļšé: îţš ŕéçöŕðš ðö ñöţ ļéåð ţö ţĥîš îñšţåļļ. Çöɱþåŕé ţĥéɱ ŵîţĥ ţĥé ṽåļûéš ƀéļöŵ. one two three four five six seven eight nine]"
@@ -76029,14 +75896,8 @@
     "admin.events.settings.domains.dns.type": ["[Ţýþé one]"],
     "admin.events.settings.domains.dns.value": ["[Ṽåļûé one]"],
     "admin.events.settings.domains.dns_shown": ["[ÐÑŠ ŕéçöŕðš one two]"],
-    "admin.events.settings.domains.error.custom_domain": [
-      "[Öñļý ţĥé îñšţåļļ'š öŵñ åððŕéšš çåñ ƀé ŕéñåɱéð. one two three four five]"
-    ],
     "admin.events.settings.domains.error.hostname_exists": [
       "[Ţĥîš éṽéñţ åļŕéåðý ĥåš ţĥîš ñåɱé. one two three four]"
-    ],
-    "admin.events.settings.domains.error.hostname_taken": [
-      "[Åñöţĥéŕ éṽéñţ åļŕéåðý ûšéš ţĥîš ļåƀéļ. Çĥööšé åñöţĥéŕ öñé. one two three four five six]"
     ],
     "admin.events.settings.domains.error.not_verified": [
       "[Ţĥîš ñåɱé îš ñöţ çöññéçţéð ýéţ. Îţ çåñ ƀéçöɱé þŕîɱåŕý öñçé îţš ÐÑŠ çĥéçķš þåšš. one two three four five six seven]"
@@ -76051,10 +75912,6 @@
       "[Ðöɱåîñš åŕé ɱåñåĝéð ƀý ţĥé öŕĝåñîžåţîöñ'š åðɱîñš one two three four five]"
     ],
     "admin.events.settings.domains.hostname": ["[Ðöɱåîñ one]"],
-    "admin.events.settings.domains.label": ["[Ļåƀéļ one]"],
-    "admin.events.settings.domains.label_help": [
-      "[Ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four]"
-    ],
     "admin.events.settings.domains.limit.custom_domains": [
       "[Ýöûŕ öŕĝåñîžåţîöñ ĥåš ûšéð åļļ ţĥé çûšţöɱ ðöɱåîñš îţš þļåñ åļļöŵš (å ðöɱåîñ åñð îţš ŵŵŵ çöûñţ öñçé). Ŕéɱöṽé öñé, öŕ åšķ ƒöŕ å ĥîĝĥéŕ ļîɱîţ ûñðéŕ Ûšåĝé åñð ļîɱîţš. one two three four five six seven eight nine ten eleven twelve thirteen]"
     ],
@@ -76063,8 +75920,8 @@
     ],
     "admin.events.settings.domains.make_primary": ["[Ṁåķé þŕîɱåŕý one two]"],
     "admin.events.settings.domains.never_checked": ["[Ñöţ çĥéçķéð ýéţ. one two]"],
-    "admin.events.settings.domains.no_base": [
-      "[Ţĥîš îñšţåļļ ĥåš ñö ƀåšé ðöɱåîñ ƒöŕ éṽéñţš, šö ţĥé ļåƀéļ ƀéļöŵ ĝîṽéš ñö åððŕéšš ýéţ. Ţĥé öþéŕåţöŕ çåñ šéţ öñé (ÖÐÉÖÑ_ŠÎŢÉ_ƁÅŠÉ_ÐÖṀÅÎÑ); ûñţîļ ţĥéñ, çöññéçţ ýöûŕ öŵñ ðöɱåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    "admin.events.settings.domains.no_base_address": [
+      "[Ţĥîš îñšţåļļ ĥåš ñö ƀåšé ðöɱåîñ ƒöŕ éṽéñţš, šö ţĥé éṽéñţ ĥåš ñö åððŕéšš öñ îţ. Ţĥé öþéŕåţöŕ çåñ šéţ öñé (ÖÐÉÖÑ_ŠÎŢÉ_ƁÅŠÉ_ÐÖṀÅÎÑ); ûñţîļ ţĥéñ, çöññéçţ ýöûŕ öŵñ ðöɱåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
     ],
     "admin.events.settings.domains.none": ["[Ñö ðöɱåîñ çöññéçţéð ýéţ. one two three]"],
     "admin.events.settings.domains.open": ["[Öþéñ ", ["url"], " one]"],
@@ -76081,10 +75938,10 @@
       ["host"],
       " îš ñöŵ ţĥé þŕîɱåŕý åððŕéšš. one two three]"
     ],
-    "admin.events.settings.domains.primary_help": [
-      "[Ţĥé ŵéƀšîţé'š öţĥéŕ åððŕéššéš, ţĥîš îñšţåļļ'š îñçļûðéð, ţĥéñ šéñð ṽîšîţöŕš ţö ",
+    "admin.events.settings.domains.primary_effect": [
+      "[Ţĥé éṽéñţ'š öţĥéŕ åððŕéššéš, ţĥîš îñšţåļļ'š îñçļûðéð, ţĥéñ šéñð ṽîšîţöŕš ţö ",
       ["host"],
-      ", åñð ţĥé åþþ'š ļîñķ ûšéš îţ. one two three four five six seven eight nine]"
+      ", åñð ţĥé éṽéñţ'š ļîñķš ûšé îţ. one two three four five six seven eight nine]"
     ],
     "admin.events.settings.domains.primary_wait": [
       "[Å ñåɱé çåñ ƀéçöɱé þŕîɱåŕý öñçé îţ îš çöññéçţéð. one two three four five]"
@@ -76106,36 +75963,23 @@
     ],
     "admin.events.settings.domains.reason.too_long": ["[Ţĥîš ñåɱé îš ţöö ļöñĝ. one two three]"],
     "admin.events.settings.domains.remove": ["[Ŕéɱöṽé ", ["host"], " one]"],
-    "admin.events.settings.domains.remove.body": [
-      "[Ţĥé ŵéƀšîţé åñð ţĥé åþþ'š ļîñķš šţöþ åñšŵéŕîñĝ åţ ţĥîš åððŕéšš åţ öñçé. Ýöû çåñ ðéļéţé îţš ÐÑŠ ŕéçöŕðš åƒţéŕŵåŕðš. one two three four five six seven eight nine ten]"
-    ],
     "admin.events.settings.domains.remove.confirm": ["[Ŕéɱöṽé one]"],
+    "admin.events.settings.domains.remove.effect": [
+      "[Ţĥé éṽéñţ šţöþš åñšŵéŕîñĝ åţ ţĥîš åððŕéšš åţ öñçé. Ýöû çåñ ðéļéţé îţš ÐÑŠ ŕéçöŕðš åƒţéŕŵåŕðš. one two three four five six seven eight]"
+    ],
     "admin.events.settings.domains.remove.title": ["[Ŕéɱöṽé ", ["host"], "? one two]"],
     "admin.events.settings.domains.removed": ["[", ["host"], " ŵåš ŕéɱöṽéð. one two]"],
-    "admin.events.settings.domains.rename": ["[Ŕéñåɱé one]"],
-    "admin.events.settings.domains.rename.app": [
-      "[Ţĥé éṽéñţ'š åþþ öþéñš ļîñķš öñ ",
-      ["old"],
-      ". Ļîñķš åñð ǪŔ çöðéš åļŕéåðý šĥåŕéð öñ ţĥåţ ñåɱé šţöþ öþéñîñĝ îţ, åñð îñšţåļļéð åþþš ķééþ çļåîɱîñĝ ţĥé öļð ñåɱé ûñţîļ å ñéŵ ƀûîļð îš îñšţåļļéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
-    ],
-    "admin.events.settings.domains.rename.body": [
-      "[",
-      ["old"],
-      " šţöþš åñšŵéŕîñĝ åţ öñçé. Ļîñķš ţö îţ ƀŕéåķ, åñð å ðöɱåîñ ŵĥöšé ÇÑÅṀÉ ŕéçöŕð þöîñţš åţ îţ šţöþš ŕéåçĥîñĝ ţĥé éṽéñţ ûñţîļ ţĥé ŕéçöŕð îš çĥåñĝéð. one two three four five six seven eight nine ten eleven twelve]"
-    ],
-    "admin.events.settings.domains.rename.done": ["[Ŕéñåɱéð. one two]"],
-    "admin.events.settings.domains.rename.title": ["[Ŕéñåɱé ţö ", ["host"], "? one two]"],
     "admin.events.settings.domains.status.error": ["[Þŕöƀļéɱ one]"],
     "admin.events.settings.domains.status.pending": ["[Ŵåîţîñĝ ƒöŕ ÐÑŠ one two]"],
     "admin.events.settings.domains.status.verified": ["[Çöññéçţéð one two]"],
+    "admin.events.settings.domains.status_text.connected": [
+      "[Ţĥé éṽéñţ åñšŵéŕš åţ ţĥîš åððŕéšš. one two three four]"
+    ],
     "admin.events.settings.domains.status_text.error": [
       "[Ţĥé ŕéçöŕðš šţöþþéð ļéåðîñĝ ĥéŕé ƒöŕ å ŵééķ. Ţĥé åððŕéšš šţîļļ åñšŵéŕš, ƀûţ îţš çéŕţîƒîçåţé ŵîļļ ñöţ ŕéñéŵ. one two three four five six seven eight nine]"
     ],
     "admin.events.settings.domains.status_text.pending": [
       "[Çĥéçķéð éṽéŕý ɱîñûţé ƒöŕ ţéñ ɱîñûţéš, ţĥéñ éṽéŕý ţéñ ɱîñûţéš ƒöŕ ţĥŕéé ðåýš. one two three four five six seven]"
-    ],
-    "admin.events.settings.domains.status_text.verified": [
-      "[Ţĥé ŵéƀšîţé åñð ţĥé åþþ'š ļîñķš åñšŵéŕ åţ ţĥîš åððŕéšš. one two three four five]"
     ],
     "admin.events.settings.tab.activities": ["[Åçţîṽîţîéš one two]"],
     "admin.events.settings.tab.domains": ["[Ðöɱåîñš one]"],
@@ -76144,6 +75988,9 @@
     "admin.events.settings.tabs": ["[Éṽéñţ šéţţîñĝš one two]"],
     "admin.events.slug_help": [
       "[Ţĥé éṽéñţ'š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four five six seven eight nine ten]"
+    ],
+    "admin.events.slug_help_new": [
+      "[Ţĥé éṽéñţ'š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. Ţĥé éṽéñţ'š åððŕéšš öñ ţĥîš îñšţåļļ îš ɱåðé ƒŕöɱ îţ, åñð îţ çåññöţ ƀé çĥåñĝéð åƒţéŕŵåŕðš, šö çĥööšé ţĥé ñåɱé ýöû ŵåñţ þéöþļé ţö šéé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
     ],
     "admin.events.title": ["[Éṽéñţš one]"],
     "admin.events.venue.help": [

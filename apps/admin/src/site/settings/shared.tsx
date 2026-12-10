@@ -32,6 +32,7 @@ export const SS = {
   tabSettings: msg("admin.site.settings.tab.settings", "General"),
   tabRedirects: msg("admin.site.settings.tab.redirects", "Redirects"),
   tabTracking: msg("admin.site.settings.tab.tracking", "Tracking"),
+  tabDomains: msg("admin.events.settings.tab.domains", "Domains"),
   noSite: msg("admin.site.settings.no_site.title", "This event has no website yet"),
   noSiteBody: msg(
     "admin.site.settings.no_site.body",
@@ -133,16 +134,29 @@ export function Section({
   );
 }
 
-type Tab = "settings" | "redirects" | "tracking";
+type Tab = "settings" | "redirects" | "tracking" | "domains";
 
-/** The tabs of Settings: three routes, so each screen draws the bar with its own tab current. */
+/**
+ * The tabs of Settings: a route each, so each screen draws the bar with its own tab current.
+ * Domains is for `settings:manage`: connecting one needs the domain's DNS.
+ */
 export function SettingsTabs({ current }: { current: Tab }) {
   const t = useT();
   const params = useParams({ strict: false }) as never;
+  const { can } = useOrg();
   const tabs: { id: Tab; label: MessageDescriptor; to: string }[] = [
     { id: "settings", label: SS.tabSettings, to: "/o/$org/e/$event/ed/$edition/site/settings" },
     { id: "redirects", label: SS.tabRedirects, to: "/o/$org/e/$event/ed/$edition/site/redirects" },
     { id: "tracking", label: SS.tabTracking, to: "/o/$org/e/$event/ed/$edition/site/tracking" },
+    ...(can("settings:manage") || current === "domains"
+      ? [
+          {
+            id: "domains" as const,
+            label: SS.tabDomains,
+            to: "/o/$org/e/$event/ed/$edition/site/domains",
+          },
+        ]
+      : []),
   ];
   return (
     <nav aria-label={t(SS.tabs)} className="border-b">
