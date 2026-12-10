@@ -2,7 +2,7 @@
 // ADMIN_E2E_SCREENSHOTS names a directory; after admin.spec.ts, whose data it shows.
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { ownerEmail, signIn, turnOn, url } from "./helpers.ts";
+import { base, ownerEmail, signIn, turnOn, url } from "./helpers.ts";
 
 const dir = process.env.ADMIN_E2E_SCREENSHOTS;
 
@@ -20,7 +20,7 @@ for (const variant of ["light", "dark"] as const) {
     // The organization route made it the session's active one once its page shows.
     await expect(page.locator("h1").first()).toBeVisible();
     const org = process.env.ADMIN_E2E_ORG ?? "e2e-fest";
-    const api = process.env.ADMIN_E2E_BASE_URL;
+    const api = base();
     const event = (await (await page.request.get(`${api}/v1/events`)).json()).items.find(
       (e: { slug: string }) => e.slug === "summer-fest",
     );

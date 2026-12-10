@@ -2,7 +2,7 @@
 // frame while the save is held back, reload and find it saved. Also measures the browser's render
 // of a keystroke, which must stay under 16 ms at the median.
 import { expect, test } from "@playwright/test";
-import { ownerEmail, signIn, url } from "./helpers.ts";
+import { base, ownerEmail, signIn, url } from "./helpers.ts";
 import { createSite, openOrg, previewFrame } from "./site.ts";
 
 test("a heading typed in the inspector shows in the preview and is saved", async ({ page }) => {
@@ -50,8 +50,6 @@ test("a heading typed in the inspector shows in the preview and is saved", async
   await expect(previewFrame(page).locator("h1")).toHaveText("Welcome to the lake", {
     timeout: 30_000,
   });
-  const saved = await (
-    await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}/v1/pages/${site.homeId}`)
-  ).json();
+  const saved = await (await page.request.get(`${base()}/v1/pages/${site.homeId}`)).json();
   expect(saved.blocks[0].props.heading).toEqual({ en: "Welcome to the lake" });
 });

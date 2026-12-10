@@ -1,4 +1,4 @@
-// The site editor's preview frame, in Chromium, Firefox and WebKit: preview.html in
+// The site editor's preview frame, in Chromium and WebKit: preview.html in
 // `<iframe sandbox="allow-scripts">` has an opaque origin, loads its module script, stylesheet and
 // fonts from /admin/assets/ in CORS mode and images from the media route, cannot use storage,
 // and talks to the editor through postMessage both ways. The admin compiles WebAssembly under
@@ -14,12 +14,8 @@ test("the sandboxed preview frame renders, loads its assets and talks to the edi
   const violations: string[] = [];
   page.on("console", (m) => {
     const text = m.text();
-    // Firefox warns that X-Frame-Options yields to frame-ancestors, which is the point of sending
-    // both. Only refusals count.
+    // Only refusals count.
     if (m.type() !== "error") return;
-    // zod probes `new Function` once to pick its fast path; the admin's policy refuses it, as it
-    // should, and Firefox reports that probe.
-    if (/eval/i.test(text)) return;
     if (/Content[- ]Security[- ]Policy|CSP/i.test(text)) violations.push(text);
   });
   await signIn(page, ownerEmail(), "?lang=en");
