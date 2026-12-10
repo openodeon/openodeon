@@ -101,7 +101,7 @@ pnpm rust:check
 apps/        server, admin, site, ios, android, build-agent
 packages/    schema, codegen, db, document, core, renderer-web, map-style, ui, i18n, sdk-js, demo
 crates/      Rust core: core, sync, store, bindings-node, bindings-wasm, bindings-uniffi
-deploy/      compose, cli (odeon), releases, terraform (aws)
+deploy/      compose, cli (odeon), releases
 scripts/     release, api and mcp breaking-change checks, bundle-content.sh
 docs/        upgrades (one note per release)
 assets/      the logo, the icons and the images of this page
