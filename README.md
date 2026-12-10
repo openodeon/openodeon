@@ -76,7 +76,6 @@ The whole stack is self-hostable. Postgres is the only service it requires.
 | | What it is | Who it suits |
 |---|---|---|
 | The Compose install ([deploy/compose](deploy/compose/README.md)) | Everything on one host: Postgres, the server, the website and Caddy | Evaluation, a small event, and a team that runs its own servers. In the event-day load test it held 10,000 apps on 2 vCPU and 4 GB. One host means no failover, and you bring the rest: a mail provider, backups kept off the host, a street tile archive, and a Mac to build the apps |
-| The AWS module ([deploy/terraform/aws](deploy/terraform/aws/README.md)) | The same images on ECS, RDS and S3, sized by changing a number | Larger events and teams that want a managed database and more than one server task. A draft until CI provisions it |
 | openodeon Cloud ([openodeon.com](https://openodeon.com)) | Installs run by openodeon: app builds without a Mac of your own, mail, maps and backups set up, someone on call on event day | Organizers and agencies who would rather not operate any of this. Not open yet |
 
 To start a Compose install:

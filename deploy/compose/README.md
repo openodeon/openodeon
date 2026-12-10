@@ -11,7 +11,7 @@ One host runs everything. That is the right shape for trying openodeon, for a sm
 - **What you bring.** A mail provider for sign-in codes and ticket mails (`ODEON_SMTP_URL`), somewhere off the host for what `odeon backup` writes, a street tile archive if maps should show streets (`ODEON_MAP_TILES_SOURCE`), a logo.dev token for link logos, and a Mac with Xcode to build the iOS and Android apps ([apps/build-agent](../../apps/build-agent/README.md)).
 - **What you watch.** The host on event day, the disk, the certificates' rate limits (below) and the upgrades.
 
-For a managed database, more than one server task and resizing by changing a number, use the [AWS module](../terraform/aws/README.md), which is a draft until CI provisions it. openodeon also runs installs for organizers and agencies, with the app builds, mail, maps, backups and event-day scaling done for them: openodeon Cloud, at [openodeon.com](https://openodeon.com), not open yet.
+openodeon also runs installs for organizers and agencies, with the app builds, mail, maps, backups and event-day scaling done for them: openodeon Cloud, at [openodeon.com](https://openodeon.com), not open yet.
 
 This page is the operator's guide to serving the websites of the install's events: DNS, Caddy, running behind another proxy or a CDN, certificates and the client's address.
 

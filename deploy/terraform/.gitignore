@@ -1,5 +1,0 @@
-# A module for one install: callers keep their own lock file and state.
-.terraform/
-.terraform.lock.hcl
-*.tfstate
-*.tfstate.*
