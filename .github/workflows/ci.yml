@@ -241,9 +241,11 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes
           xcrun simctl list runtimes | grep -q 'iOS 27\.2 '
+          sysctl -n hw.ncpu hw.memsize
       - run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
       - run: swift test --package-path crates/bindings-uniffi
       - run: sh apps/ios/scripts/test.sh
+        timeout-minutes: 25
 
   # The AAR (crates/bindings-uniffi/scripts/build-aar.sh, which test.sh runs), then the Android app
   # on it: unit tests with the Rust core on the JVM, the golden images and a debug build.
