@@ -217,7 +217,8 @@ jobs:
 
   # The XCFramework and its Swift package's tests, then the iOS app's unit and golden tests on it.
   # The image carries the Xcode and the simulator runtime the golden references are valid on
-  # (apps/ios/scripts/test.sh).
+  # (apps/ios/scripts/test.sh). The runner has three cores, so the job keeps what it can of an
+  # earlier run: the framework while the core's sources are the same, and Xcode's build directory.
   ios:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
@@ -227,13 +228,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # test.sh checks the golden tests' fixtures against the schema, which needs the workspace.
-      - uses: ./.github/actions/setup
-      - uses: ./.github/actions/cargo-cache
-        with:
-          name: apple
-      # test.sh generates the project with xcodegen and lints with swiftlint.
-      - run: brew install xcodegen swiftlint
       # Xcode 27.2, whose simulator runtime is iOS 27.2. The image selects an earlier 27.
       - name: Xcode 27.2 and its simulator runtime
         run: |
@@ -241,11 +235,49 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes
           xcrun simctl list runtimes | grep -q 'iOS 27\.2 '
-          sysctl -n hw.ncpu hw.memsize
-      - run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
+      # The pinned simulator's first boot takes minutes here: it starts now, under the builds
+      # below, and test.sh waits for what is left of it.
+      - name: Start the simulator
+        run: nohup sh apps/ios/scripts/simulator.sh --boot >/dev/null 2>&1 &
+      # test.sh checks the golden tests' fixtures against the schema, which needs the workspace.
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/cargo-cache
+        with:
+          name: apple
+      # test.sh generates the project with xcodegen and lints with swiftlint.
+      - run: brew install xcodegen swiftlint
+      # The framework and its Swift bindings, kept while the sources they are built from are the
+      # same (sources-hash.sh). Saved as soon as built, whatever the tests after it do.
+      - id: core
+        run: echo "hash=$(sh crates/bindings-uniffi/scripts/sources-hash.sh)" >> "$GITHUB_OUTPUT"
+      - id: xcframework
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: crates/bindings-uniffi/build
+          key: xcframework-${{ steps.core.outputs.hash }}
+      - if: steps.xcframework.outputs.cache-hit != 'true'
+        run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
+      - if: steps.xcframework.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: crates/bindings-uniffi/build
+          key: xcframework-${{ steps.core.outputs.hash }}
       - run: swift test --package-path crates/bindings-uniffi
+      # Xcode's build directory: the Swift packages, and of the app what did not change since.
+      - id: dd
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/ios/build/dd
+          key: xcode-dd-${{ hashFiles('apps/ios/project.yml') }}-${{ github.sha }}
+          restore-keys: xcode-dd-${{ hashFiles('apps/ios/project.yml') }}-
+      - run: sh apps/ios/scripts/stable-mtimes.sh
       - run: sh apps/ios/scripts/test.sh
-        timeout-minutes: 25
+        timeout-minutes: 35
+      - if: always() && steps.dd.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/ios/build/dd
+          key: xcode-dd-${{ hashFiles('apps/ios/project.yml') }}-${{ github.sha }}
 
   # The AAR (crates/bindings-uniffi/scripts/build-aar.sh, which test.sh runs), then the Android app
   # on it: unit tests with the Rust core on the JVM, the golden images and a debug build.
