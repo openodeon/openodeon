@@ -11,12 +11,16 @@
 # Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
 # The slow jobs run only for a change that reaches them (job `changes`, scripts/ci/changes.ts);
 # a run started by hand runs them all.
+# A change to nothing but the repository's README and the images it shows starts no run, so
+# images.yml builds nothing for it either: no job reads those files.
 name: ci
 
 on:
   pull_request:
+    paths-ignore: &prose ["README.md", "assets/**"]
   push:
     branches: [main]
+    paths-ignore: *prose
   workflow_dispatch:
 
 permissions:
