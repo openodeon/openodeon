@@ -1,4 +1,4 @@
-# Blacksmith's runner labels (.github/workflows/openodeon-go.yml), which actionlint does not know.
+# GitHub's Xcode 27 image (github.com/actions/runner-images), a label actionlint does not know.
 self-hosted-runner:
   labels:
-    - blacksmith-*
+    - xcode-27

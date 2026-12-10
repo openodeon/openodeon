@@ -1,11 +1,7 @@
 # Every `run` step is a command that also runs locally.
 #
-# Runners: GitHub's own for the Linux jobs, and Blacksmith's
-# (docs.blacksmith.sh/blacksmith-runners/overview), which boot the images of GitHub's runners, for
-# the two jobs that run many things at once on 8 vCPU (test, android) and for the macOS jobs. The
-# macOS 27 image has Xcode 27, the major apps/ios is built with. On Blacksmith's runners the
-# upstream cache actions are served by Blacksmith's cache, so a job there shares no cache with a
-# job on GitHub's.
+# Runners are GitHub's own, which cost nothing on a public repository: ubuntu-24.04 for the Linux
+# jobs and xcode-27 for the macOS jobs, the image with Xcode 27, the major apps/ios is built with.
 # Rust comes from rust-toolchain.toml through the rustup preinstalled on the runners.
 # Every job has a timeout, a little over twice what it takes: a job that hangs stops there.
 # Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
@@ -104,7 +100,7 @@ jobs:
       - run: node scripts/licenses/licenses.ts rust --check
 
   test:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -156,7 +152,7 @@ jobs:
         include:
           - { target: linux-x64-gnu, runner: ubuntu-24.04 }
           - { target: linux-arm64-gnu, runner: ubuntu-24.04-arm }
-          - { target: darwin-arm64, runner: blacksmith-6vcpu-macos-27 }
+          - { target: darwin-arm64, runner: xcode-27 }
     name: napi (${{ matrix.target }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
@@ -195,7 +191,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { lang: swift, runner: blacksmith-6vcpu-macos-27 }
+          - { lang: swift, runner: xcode-27 }
           - { lang: kotlin, runner: ubuntu-24.04 }
           - { lang: rust, runner: ubuntu-24.04 }
     name: decoders (${{ matrix.lang }})
@@ -225,7 +221,7 @@ jobs:
   ios:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -254,7 +250,7 @@ jobs:
   android:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
