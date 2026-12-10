@@ -4,7 +4,6 @@
  *   GET    /v1/site/host?name=            public: the event a hostname serves, for the site
  *   GET    /v1/site-domains?event=        an event's hostnames, each with its DNS instructions
  *   POST   /v1/site-domains?event=        { hostname }: adds a name, with its apex or www partner
- *   PATCH  /v1/site-domains/{id}          { hostname }: renames the platform label
  *   DELETE /v1/site-domains/{id}
  *   POST   /v1/site-domains/{id}/verify   checks DNS now
  *   POST   /v1/site-domains/{id}/primary  makes a verified name the primary one
@@ -79,6 +78,10 @@ const siteHostSchema = z
     app: z.boolean().openapi({
       description:
         "The event has an app: its identity names an iOS bundle id or an Android application id. The name answers `/app` then.",
+    }),
+    tickets: z.boolean().openapi({
+      description:
+        "The event has the `tickets` product. The home of an event with neither a published site nor an app leads to `/tickets` then.",
     }),
     attribution: z.boolean().openapi({
       description:
@@ -157,7 +160,7 @@ export function siteDomainRoutes(
       operationId: "siteDomains.create",
       tags: ["site"],
       summary: "Add a custom domain to an event",
-      description: `${needs} Adding \`example.com\` or \`www.example.com\` adds both. A name starts \`pending\` and is checked from DNS. \`403 limit_reached\` names the limit: \`custom_domains\` (the organization's, an apex and its www counting once) or \`event_domains\` (${EVENT_DOMAINS_MAX} names per event).`,
+      description: `${needs} A name of the organizer's own is the website's: \`403 product_disabled\` for an event without the \`site\` product, \`409 site_not_published\` while its site is not published. Adding \`example.com\` or \`www.example.com\` adds both. A name starts \`pending\` and is checked from DNS. \`403 limit_reached\` names the limit: \`custom_domains\` (the organization's, an apex and its www counting once) or \`event_domains\` (${EVENT_DOMAINS_MAX} names per event).`,
       ...access.member("settings:manage"),
       request: { query: eventQuery, body: body(z.object({ hostname: z.string() })) },
       responses: {
@@ -169,28 +172,6 @@ export function siteDomainRoutes(
       c.json(
         await deps.siteDomains.add(callerOf(c), c.req.valid("query").event, c.req.valid("json")),
         201,
-      ),
-  );
-
-  app.openapi(
-    createRoute({
-      method: "patch",
-      path: "/site-domains/{id}",
-      operationId: "siteDomains.update",
-      tags: ["site"],
-      summary: "Rename an event's platform hostname",
-      description: `${needs} \`hostname\` is the new label. CNAME records pointing at the old name stop verifying.`,
-      ...access.member("settings:manage"),
-      request: { params: idParam, body: body(z.object({ hostname: z.string() })) },
-      responses: {
-        200: json(siteDomainSchema, "The hostname"),
-        ...errors(400, 401, 403, 404, 409),
-      },
-    }),
-    async (c) =>
-      c.json(
-        await deps.siteDomains.rename(callerOf(c), c.req.valid("param").id, c.req.valid("json")),
-        200,
       ),
   );
 
@@ -234,7 +215,7 @@ export function siteDomainRoutes(
       operationId: "siteDomains.primary",
       tags: ["site"],
       summary: "Make a verified domain the event's primary name",
-      description: `${needs} Every other name of the event then redirects to it. \`409 not_verified\` unless the domain is verified.`,
+      description: `${needs} Every other name of the event then redirects to it. \`409 not_verified\` unless the domain is verified; \`403 product_disabled\` and \`409 site_not_published\` as for adding one.`,
       ...access.member("settings:manage"),
       request: { params: idParam },
       responses: { 200: json(siteDomainSchema, "The domain"), ...errors(401, 403, 404, 409) },

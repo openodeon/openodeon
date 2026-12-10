@@ -15,6 +15,7 @@ const SiteSettingsScreen = page(
   "SiteSettingsScreen",
 );
 const RedirectsScreen = page(() => import("../site/settings/redirects.tsx"), "RedirectsScreen");
+const DomainsScreen = page(() => import("../site/settings/domains.tsx"), "DomainsScreen");
 const TrackingScreen = page(() => import("../site/settings/tracking.tsx"), "TrackingScreen");
 const VersionsScreen = page(() => import("../site/publish/versions.tsx"), "VersionsScreen");
 
@@ -74,6 +75,11 @@ const siteRedirectsRoute = createRoute({
   path: "/redirects",
   component: RedirectsScreen,
 });
+const siteDomainsRoute = createRoute({
+  getParentRoute: () => siteRoute,
+  path: "/domains",
+  component: DomainsScreen,
+});
 const siteTrackingRoute = createRoute({
   getParentRoute: () => siteRoute,
   path: "/tracking",
@@ -90,4 +96,5 @@ export const siteRoutes = siteRoute.addChildren([
   siteSettingsRoute,
   siteRedirectsRoute,
   siteTrackingRoute,
+  siteDomainsRoute,
 ]);

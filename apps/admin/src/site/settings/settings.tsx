@@ -42,7 +42,7 @@ import {
   TranslatableText,
   useSitePermissions,
 } from "./shared.tsx";
-import { domainsQuery } from "../../event-settings/queries.ts";
+import { domainsQuery } from "../queries.ts";
 import { OutdatedScope } from "../shell/outdated.tsx";
 
 const TITLE = msg("admin.site.settings.settings.title", "Settings");

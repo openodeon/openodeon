@@ -33,6 +33,7 @@ export interface SitePaths {
   settings: string;
   redirects: string;
   tracking: string;
+  domains: string;
   versions: string;
   strings: string;
   translations: string;
@@ -56,6 +57,7 @@ export function sitePaths(org: string, event: string, edition: string): SitePath
     settings: `${site}/settings`,
     redirects: `${site}/redirects`,
     tracking: `${site}/tracking`,
+    domains: `${site}/domains`,
     versions: `${site}/versions`,
     strings: `${ed}/strings/site`,
     translations: `${ed}/translations`,

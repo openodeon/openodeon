@@ -240,8 +240,12 @@ registerNav({
   level: "edition",
   area: "site",
   to: (p) => `${editionPath(p)}/site/settings`,
-  // The redirects and tracking tabs of the site's settings.
-  also: (p) => [`${editionPath(p)}/site/redirects`, `${editionPath(p)}/site/tracking`],
+  // The redirects, tracking and domains tabs of the site's settings.
+  also: (p) => [
+    `${editionPath(p)}/site/redirects`,
+    `${editionPath(p)}/site/tracking`,
+    `${editionPath(p)}/site/domains`,
+  ],
   order: 176,
 });
 registerNav({

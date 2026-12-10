@@ -214,7 +214,7 @@ A participant is on the sessions that name them and on every session of an activ
 
 ## Perpetual events and venues
 
-An event's `perpetual` is a boolean: `true` for a venue, `false` for a dated event. It is set when the event is created and never changes: an update that names another value is `400 immutable_field` with `field: "perpetual"`.
+An event's `perpetual` is a boolean: `true` for a venue, `false` for a dated event. It is set when the event is created and never changes: an update that names another value is `400 immutable_field` with `field: "perpetual"`. An event's `slug` is set when the event is created and never changes either (`field: "slug"`): the event's platform hostname is made from it.
 
 - A dated event (`perpetual: false`) runs editions with dates. Each edition has both `startsOn` and `endsOn`, the last not before the first: one without them is `422 edition_dates_required` with `field: "startsOn"`. Its editions are created after the event, and the create of the event takes no `edition` (`400 invalid_body` with `field: "edition"`).
 - A perpetual event (`perpetual: true`, a venue — a concert hall, a club, a theatre) runs a year-round programme. It has exactly one edition, without dates, created with the event in the same transaction from the create's `edition: { timeZone, dayStartsAt? }` and named like the event. A venue's create without `edition` is `400 invalid_body` with `field: "edition"`. Dates on its edition are `422 venue_edition_dates`, a second edition is `409 venue_edition_exists`, and deleting its edition is `409 venue_edition_required`. Its edition is always its current one. Creating the edition needs `content:write` beside `settings:manage`.
@@ -1306,8 +1306,9 @@ The site finds an event from the request's host. `GET /v1/site/host?name=<hostna
 - `redirect` says page requests on the name asked for answer 301 to the same path on `canonicalHost`.
 - `attribution` says whether the event's pages carry the "Built with openodeon" line, in the footer of the website and under the checkout, order and ticket pages. It is true unless the operator white-labeled the event's organization under the install's commercial license. The ticket confirmation mail follows the same switch. A page drawn inside an app never shows the line, and `site.attribution` takes no string override.
 - A custom domain routes once it is verified from DNS. A primary domain in `error` stops being the redirect target until it verifies again.
+- `app` says the event has an app and `tickets` that it has the `tickets` product. The home (`/`) of an event without a published site answers `302` to `/app` when it has an app, else to `/tickets` when it has the product, else `404 site_not_published`.
 
-An event's hostnames are managed at `/v1/site-domains` (`settings:manage`, no MCP tool). Each custom one lists the DNS records to create as `dns: { kind, records: [{ type, name, value }] }`.
+An event's custom hostnames are managed at `/v1/site-domains` (`settings:manage`, no MCP tool). Its platform hostname is the install's to give: the label is made from the event's slug when the event is created, with `-2`, `-3` and so on when another event of the install has it or another organization gave it up. No call of the management API changes it. A custom name is the website's: adding one and making one primary need the `site` product (`403 product_disabled`) and a published site (`409 site_not_published`); checking and removing one need neither, and a name connected earlier keeps routing. Each custom one lists the DNS records to create as `dns: { kind, records: [{ type, name, value }] }`.
 
 ### Page counters
 

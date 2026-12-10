@@ -2765,6 +2765,9 @@ export type EventUpdate = {
   name?: {
     [key: string]: string;
   };
+  /**
+   * Cannot change: another value is `400 immutable_field`.
+   */
   slug?: string;
   /**
    * Cannot change: another value is `400 immutable_field`.
@@ -13340,6 +13343,10 @@ export type SiteHost = {
    * The event has an app: its identity names an iOS bundle id or an Android application id. The name answers `/app` then.
    */
   app: boolean;
+  /**
+   * The event has the `tickets` product. The home of an event with neither a published site nor an app leads to `/tickets` then.
+   */
+  tickets: boolean;
   /**
    * Whether the event's pages carry the "Built with openodeon" attribution: always, unless the operator white-labeled its organization under the install's license
    */
@@ -36655,7 +36662,7 @@ export interface Api {
     /**
      * Add a custom domain to an event
      *
-     * Needs `settings:manage`. Adding `example.com` or `www.example.com` adds both. A name starts `pending` and is checked from DNS. `403 limit_reached` names the limit: `custom_domains` (the organization's, an apex and its www counting once) or `event_domains` (20 names per event).
+     * Needs `settings:manage`. A name of the organizer's own is the website's: `403 product_disabled` for an event without the `site` product, `409 site_not_published` while its site is not published. Adding `example.com` or `www.example.com` adds both. A name starts `pending` and is checked from DNS. `403 limit_reached` names the limit: `custom_domains` (the organization's, an apex and its www counting once) or `event_domains` (20 names per event).
      *
      * `POST /v1/site-domains`
      *
@@ -36693,27 +36700,6 @@ export interface Api {
      */
     delete(id: string, options?: RequestOptions): Promise<void>;
     /**
-     * Rename an event's platform hostname
-     *
-     * Needs `settings:manage`. `hostname` is the new label. CNAME records pointing at the old name stop verifying.
-     *
-     * `PATCH /v1/site-domains/{id}`
-     *
-     * Fails with an `OdeonApiError`:
-     * - 400: Invalid request
-     * - 401: Not signed in
-     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
-     * - 404: Not found
-     * - 409: Conflict
-     */
-    update(
-      id: string,
-      body: {
-        hostname: string;
-      },
-      options?: RequestOptions,
-    ): Promise<SiteDomain>;
-    /**
      * Check a custom domain's DNS now
      *
      * Needs `settings:manage`. Answers the domain with its new status, and starts its scheduled checks again.
@@ -36730,7 +36716,7 @@ export interface Api {
     /**
      * Make a verified domain the event's primary name
      *
-     * Needs `settings:manage`. Every other name of the event then redirects to it. `409 not_verified` unless the domain is verified.
+     * Needs `settings:manage`. Every other name of the event then redirects to it. `409 not_verified` unless the domain is verified; `403 product_disabled` and `409 site_not_published` as for adding one.
      *
      * `POST /v1/site-domains/{id}/primary`
      *

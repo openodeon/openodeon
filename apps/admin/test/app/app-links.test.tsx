@@ -298,13 +298,10 @@ describe("where a build's app reaches the API", () => {
     ...over,
   });
 
-  it("asks for a domain before the first store build while the event has none", async () => {
-    renderInApp(<ApiAddressNotice api={address()} />, { router: true });
-    expect(await screen.findByText("Add a domain before the first store build")).toBeTruthy();
-    expect(screen.getByText(/calls this install at https:\/\/odeon\.example/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Add a domain" }).getAttribute("href")).toMatch(
-      /\/settings\/domains$/,
-    );
+  it("says nothing of domains while the event has none", async () => {
+    const { container } = renderInApp(<ApiAddressNotice api={address()} />, { router: true });
+    await waitFor(() => expect(container.querySelector("[role=alert], [role=status]")).toBeNull());
+    expect(screen.queryByText(/domain/i)).toBeNull();
   });
 
   it("says why a build on the domain did not start, and how to fix it", async () => {
@@ -319,14 +316,14 @@ describe("where a build's app reaches the API", () => {
     );
     expect(screen.getByText(/passes \/_\/api on to this install/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Open the domains" }).getAttribute("href")).toMatch(
-      /\/settings\/domains$/,
+      /\/site\/domains$/,
     );
   });
 
   it("says nothing on the event's domain, and notes builds made before it", async () => {
     const onDomain = address({ url: "https://lakefest.example/_/api", onDomain: true });
     const { unmount } = renderInApp(<ApiAddressNotice api={onDomain} />, { router: true });
-    await waitFor(() => expect(screen.queryByText(/Add a domain/)).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/Apps already in stores/)).toBeNull());
     unmount();
     renderInApp(
       <ApiAddressNotice

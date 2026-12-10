@@ -9,8 +9,6 @@ const ActivitySettingsScreen = page(
 );
 const ActivityTypeScreen = page(() => import("../activities/types.tsx"), "ActivityTypeScreen");
 const EventHomePage = page(() => import("./events.tsx"), "EventHomePage");
-// The event's domains: a tab of the event's settings.
-const DomainsScreen = page(() => import("../event-settings/domains.tsx"), "DomainsScreen");
 // An event's insights and a partner's printable report, under `insights/`.
 const InsightsScreen = page(() => import("../insights/insights.tsx"), "InsightsScreen");
 const PartnerReportScreen = page(
@@ -43,11 +41,6 @@ const activityTypeRoute = createRoute({
     const { type } = activityTypeRoute.useParams();
     return <ActivityTypeScreen key={type} id={type} />;
   },
-});
-const eventDomainsRoute = createRoute({
-  getParentRoute: () => eventRoute,
-  path: "/settings/domains",
-  component: DomainsScreen,
 });
 // A venue's one edition: its time zone and day start, as a tab of the event's settings.
 const eventEditionSettingsRoute = createRoute({
@@ -89,7 +82,6 @@ export const eventRoutes = [
   eventSettingsRoute,
   eventActivitiesRoute,
   activityTypeRoute,
-  eventDomainsRoute,
   eventEditionSettingsRoute,
   insightsRoute,
   partnerReportRoute,

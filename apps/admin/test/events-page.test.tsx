@@ -210,6 +210,18 @@ describe("EventFormPage", () => {
     })) as HTMLInputElement;
     expect(dated.disabled).toBe(true);
   });
+
+  it("takes the short name once: a new event's form says so, a stored event's does not change it", async () => {
+    mockFetch({ "/v1/events": { items: [event], nextCursor: null } });
+    const stored = renderInApp(<EventFormPage eventSlug={event.slug} />, { router: true });
+    const slug = (await screen.findByRole("textbox", { name: /Slug/ })) as HTMLInputElement;
+    expect(slug.disabled || slug.readOnly).toBe(true);
+    stored.unmount();
+    renderInApp(<EventFormPage />, { router: true });
+    expect(await screen.findByText(/it cannot be changed afterwards/)).toBeTruthy();
+    const fresh = screen.getByRole("textbox", { name: /Slug/ }) as HTMLInputElement;
+    expect(fresh.disabled || fresh.readOnly).toBe(false);
+  });
 });
 
 describe("a venue", () => {

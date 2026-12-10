@@ -31,6 +31,7 @@ function setup(options: Partial<SiteOptions> = {}, prepare?: (server: FakeServer
     redirect: false,
     customDomain: true,
     app: true,
+    tickets: false,
     attribution: true,
   });
   server.hosts.set(PLATFORM, {
@@ -39,6 +40,7 @@ function setup(options: Partial<SiteOptions> = {}, prepare?: (server: FakeServer
     redirect: true,
     customDomain: true,
     app: true,
+    tickets: false,
     attribution: true,
   });
   server.hosts.set(SECOND, {
@@ -47,6 +49,7 @@ function setup(options: Partial<SiteOptions> = {}, prepare?: (server: FakeServer
     redirect: false,
     customDomain: true,
     app: true,
+    tickets: false,
     attribution: true,
   });
   server.publish(EVENT_ID, webSnapshot("en"));
@@ -142,6 +145,7 @@ describe("hosts", () => {
       redirect: false,
       customDomain: true,
       app: false,
+      tickets: false,
       attribution: true,
     });
     const draft = await get("draft.example", "/");
@@ -157,6 +161,7 @@ describe("hosts", () => {
       redirect: false,
       customDomain: true,
       app: true,
+      tickets: false,
       attribution: true,
     });
     const home = await get("app-only.example", "/");
@@ -168,6 +173,33 @@ describe("hosts", () => {
     expect(other.status).toBe(404);
     expect(await other.text()).toBe("site_not_published\n");
     expect((await get(HOST, "/")).status).toBe(200);
+  });
+
+  it("sends the home of an event with tickets and neither a website nor an app to the checkout", async () => {
+    const { server, get } = setup();
+    server.hosts.set("tickets-only.example", {
+      eventId: "no-site",
+      canonicalHost: "tickets-only.example",
+      redirect: false,
+      customDomain: true,
+      app: false,
+      tickets: true,
+      attribution: true,
+    });
+    const home = await get("tickets-only.example", "/");
+    expect(home.status).toBe(302);
+    expect(home.headers.get("location")).toBe("/tickets");
+    expect(home.headers.get("cache-control")).toBe("no-store");
+    server.hosts.set("nothing.example", {
+      eventId: "no-site",
+      canonicalHost: "nothing.example",
+      redirect: false,
+      customDomain: true,
+      app: false,
+      tickets: false,
+      attribution: true,
+    });
+    expect((await get("nothing.example", "/")).status).toBe(404);
   });
 
   it("redirects page requests on another name to the primary one, but not /_/ paths", async () => {
@@ -206,6 +238,7 @@ describe("hosts", () => {
         redirect: false,
         customDomain: false,
         app: true,
+        tickets: false,
         attribution: true,
       }),
     );
@@ -281,6 +314,7 @@ describe("hosts", () => {
       redirect: true,
       customDomain: true,
       app: true,
+      tickets: false,
       attribution: true,
     });
     expect(res.headers.get("cache-control")).toBe("no-store");
@@ -1234,6 +1268,7 @@ describe("the draft preview", () => {
         redirect: false,
         customDomain: true,
         app: false,
+        tickets: false,
         attribution: true,
       });
     });
@@ -1374,6 +1409,7 @@ describe("a form's own page", () => {
       redirect: false,
       customDomain: true,
       app: true,
+      tickets: false,
       attribution: true,
     });
     server.publishApp("no-site", appSnapshot("en"));

@@ -226,20 +226,11 @@ msgstr "Todas as plataformas"
 msgid "admin.app.builds.all_states"
 msgstr "Todos os estados"
 
-msgid "admin.app.builds.api_add_domain"
-msgstr "Adicionar um domínio"
-
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "As apps que já estão nas lojas foram criadas com {url}. Passam sozinhas para {next} assim que responder lá."
 
 msgid "admin.app.builds.api_domains"
 msgstr "Abrir os domínios"
-
-msgid "admin.app.builds.api_off_domain"
-msgstr "Uma build iniciada agora chama esta instalação em {url} e mantém esse endereço enquanto estiver instalada. Criada num domínio seu, a app chama-o lá e segue-o com uma mudança de DNS se passar para outra instalação. Sem domínio, só o reencaminhamento desta instalação a leva adiante após uma mudança."
-
-msgid "admin.app.builds.api_off_domain.title"
-msgstr "Adicione um domínio antes da primeira build para as lojas"
 
 msgid "admin.app.builds.api_refused.fix"
 msgstr "Se um proxy ou uma CDN seus servem o domínio, verifique se passam /_/api a esta instalação; se não houver nenhum, avise o operador. Ou remova o domínio: a app passa a chamar diretamente esta instalação. A build começa assim que o domínio responder."
@@ -4174,6 +4165,12 @@ msgstr "Adicionar o domínio"
 msgid "admin.events.settings.domains.added"
 msgstr "Adicionado: {names}."
 
+msgid "admin.events.settings.domains.answers"
+msgstr "Onde o seu evento responde"
+
+msgid "admin.events.settings.domains.answers_help"
+msgstr "Um único endereço serve tudo o que o evento tem."
+
 msgid "admin.events.settings.domains.cancel"
 msgstr "Cancelar"
 
@@ -4198,8 +4195,14 @@ msgstr "Copiar {what}"
 msgid "admin.events.settings.domains.custom"
 msgstr "Os seus domínios"
 
-msgid "admin.events.settings.domains.custom_help"
-msgstr "Use o seu próprio endereço, como www.omeufestival.org. Adicionar exemplo.org ou www.exemplo.org adiciona os dois; torne um principal e o outro envia os visitantes para ele."
+msgid "admin.events.settings.domains.custom_publish"
+msgstr "Publique primeiro o site: um domínio seu leva os visitantes até ele."
+
+msgid "admin.events.settings.domains.custom_publish.open"
+msgstr "Abrir o site"
+
+msgid "admin.events.settings.domains.custom_site"
+msgstr "Opcional, e pode ser adicionado em qualquer altura. Adicione o endereço do seu site, como www.omeufestival.org: adicionar exemplo.org ou www.exemplo.org adiciona os dois, e o principal recebe os visitantes do outro."
 
 msgid "admin.events.settings.domains.detail.dns_mismatch"
 msgstr "O nome aponta para outro lugar: seus registos não levam a esta instalação. Compare-os com os valores abaixo."
@@ -4240,14 +4243,8 @@ msgstr "Valor"
 msgid "admin.events.settings.domains.dns_shown"
 msgstr "Registos DNS"
 
-msgid "admin.events.settings.domains.error.custom_domain"
-msgstr "Só o endereço da instalação pode ser renomeado."
-
 msgid "admin.events.settings.domains.error.hostname_exists"
 msgstr "Este evento já tem este nome."
-
-msgid "admin.events.settings.domains.error.hostname_taken"
-msgstr "Outro evento já usa este etiqueta. Escolha outro."
 
 msgid "admin.events.settings.domains.error.not_verified"
 msgstr "Este nome ainda não está ligado. Pode passar a principal quando passar nas verificações de DNS."
@@ -4264,12 +4261,6 @@ msgstr "Os domínios são geridos pelos administradores da organização"
 msgid "admin.events.settings.domains.hostname"
 msgstr "Domínio"
 
-msgid "admin.events.settings.domains.label"
-msgstr "Etiqueta"
-
-msgid "admin.events.settings.domains.label_help"
-msgstr "Letras minúsculas, números e hífenes."
-
 msgid "admin.events.settings.domains.limit.custom_domains"
 msgstr "A sua organização usou todos os domínios próprios que o plano permite (um domínio e o seu www contam uma vez). Remova um ou peça um limite mais alto em Utilização e limites."
 
@@ -4282,8 +4273,8 @@ msgstr "Tornar principal"
 msgid "admin.events.settings.domains.never_checked"
 msgstr "Ainda não verificado."
 
-msgid "admin.events.settings.domains.no_base"
-msgstr "Esta instalação não tem domínio base para eventos, por isso a etiqueta abaixo ainda não dá nenhum endereço. O operador pode definir um (ODEON_SITE_BASE_DOMAIN); até lá, ligue o seu próprio domínio."
+msgid "admin.events.settings.domains.no_base_address"
+msgstr "Esta instalação não tem domínio base para eventos, por isso o evento não tem endereço nela. O operador pode definir um (ODEON_SITE_BASE_DOMAIN); até lá, ligue o seu próprio domínio."
 
 msgid "admin.events.settings.domains.none"
 msgstr "Nenhum domínio ligado ainda."
@@ -4306,8 +4297,8 @@ msgstr "Principal"
 msgid "admin.events.settings.domains.primary_done"
 msgstr "{host} agora é o endereço principal."
 
-msgid "admin.events.settings.domains.primary_help"
-msgstr "Os outros endereços do site, incluindo o desta instalação, enviam então os visitantes para {host}, e a ligação da aplicação usa-o."
+msgid "admin.events.settings.domains.primary_effect"
+msgstr "Os outros endereços do evento, incluindo o desta instalação, enviam então os visitantes para {host}, e as ligações do evento usam-no."
 
 msgid "admin.events.settings.domains.primary_wait"
 msgstr "Um nome pode passar a principal depois de ligado."
@@ -4333,32 +4324,17 @@ msgstr "Este nome é longo demais."
 msgid "admin.events.settings.domains.remove"
 msgstr "Remover {host}"
 
-msgid "admin.events.settings.domains.remove.body"
-msgstr "O site e as ligações da aplicação deixam de responder neste endereço de imediato. Depois pode apagar os seus registos DNS."
-
 msgid "admin.events.settings.domains.remove.confirm"
 msgstr "Remover"
+
+msgid "admin.events.settings.domains.remove.effect"
+msgstr "O evento deixa de responder neste endereço de imediato. Depois pode apagar os seus registos DNS."
 
 msgid "admin.events.settings.domains.remove.title"
 msgstr "Remover {host}?"
 
 msgid "admin.events.settings.domains.removed"
 msgstr "{host} foi removido."
-
-msgid "admin.events.settings.domains.rename"
-msgstr "Renomear"
-
-msgid "admin.events.settings.domains.rename.app"
-msgstr "A aplicação do evento abre as ligações em {old}. As ligações e códigos QR já partilhados com esse nome deixam de a abrir, e as aplicações instaladas continuam a reivindicar o nome antigo até ser instalada uma nova compilação."
-
-msgid "admin.events.settings.domains.rename.body"
-msgstr "{old} deixa de responder de imediato. As ligações para ele deixam de funcionar, e um domínio cujo registo CNAME aponte para ele deixa de chegar ao evento até o registo ser alterado."
-
-msgid "admin.events.settings.domains.rename.done"
-msgstr "Renomeado."
-
-msgid "admin.events.settings.domains.rename.title"
-msgstr "Renomear para {host}?"
 
 msgid "admin.events.settings.domains.status.error"
 msgstr "Problema"
@@ -4369,14 +4345,14 @@ msgstr "À espera do DNS"
 msgid "admin.events.settings.domains.status.verified"
 msgstr "Ligado"
 
+msgid "admin.events.settings.domains.status_text.connected"
+msgstr "O evento responde neste endereço."
+
 msgid "admin.events.settings.domains.status_text.error"
 msgstr "Os registos deixaram de apontar para aqui há uma semana. O endereço ainda responde, mas o seu certificado não será renovado."
 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Verificado a cada minuto durante dez minutos, depois a cada dez minutos durante três dias."
-
-msgid "admin.events.settings.domains.status_text.verified"
-msgstr "O site e as ligações da aplicação respondem neste endereço."
 
 msgid "admin.events.settings.tab.activities"
 msgstr "Atividades"
@@ -4395,6 +4371,9 @@ msgstr "Definições do evento"
 
 msgid "admin.events.slug_help"
 msgstr "O nome curto do evento nos endereços web e na API, como summer-fest: minúsculas, algarismos e hífenes."
+
+msgid "admin.events.slug_help_new"
+msgstr "O nome curto do evento nos endereços web e na API, como summer-fest: minúsculas, algarismos e hífenes. O endereço do evento nesta instalação é feito a partir dele, e não pode ser alterado depois: escolha o nome que quer mostrar."
 
 msgid "admin.events.title"
 msgstr "Eventos"

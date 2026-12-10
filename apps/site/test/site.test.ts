@@ -145,6 +145,7 @@ describe("hosts, through the server's lookup", () => {
         redirect: false,
         customDomain: true,
         app: false,
+        tickets: true,
         attribution: true,
       });
     } finally {

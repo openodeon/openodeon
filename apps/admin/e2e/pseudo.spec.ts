@@ -226,7 +226,6 @@ test.describe(`in ${locale}`, () => {
       `${ed}/collections/new`,
       `${ed}/settings`,
       `/o/${org}/e/summer-fest/settings`,
-      `/o/${org}/e/summer-fest/settings/domains`,
       `${ed}/media`,
       // The organizer spec's image, whose alternative text this spec knows as content.
       `${ed}/media/${media.find((m: { alt?: { en?: string } }) => m.alt?.en === "Red square").id}`,

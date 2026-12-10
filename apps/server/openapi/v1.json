@@ -5607,7 +5607,8 @@
           },
           "slug": {
             "type": "string",
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Cannot change: another value is `400 immutable_field`."
           },
           "perpetual": {
             "type": "boolean",
@@ -38146,6 +38147,10 @@
             "type": "boolean",
             "description": "The event has an app: its identity names an iOS bundle id or an Android application id. The name answers `/app` then."
           },
+          "tickets": {
+            "type": "boolean",
+            "description": "The event has the `tickets` product. The home of an event with neither a published site nor an app leads to `/tickets` then."
+          },
           "attribution": {
             "type": "boolean",
             "description": "Whether the event's pages carry the \"Built with openodeon\" attribution: always, unless the operator white-labeled its organization under the install's license"
@@ -38155,7 +38160,15 @@
             "description": "Present when the install serves media on a host of its own (`ODEON_MEDIA_BASE_URL`): `<that host>/v1/media-files`, where the event's pages load resized images from instead of their own host"
           }
         },
-        "required": ["eventId", "canonicalHost", "redirect", "customDomain", "app", "attribution"]
+        "required": [
+          "eventId",
+          "canonicalHost",
+          "redirect",
+          "customDomain",
+          "app",
+          "tickets",
+          "attribution"
+        ]
       },
       "SiteDomainList": {
         "type": "object",
@@ -147311,7 +147324,7 @@
         "operationId": "siteDomains.create",
         "tags": ["site"],
         "summary": "Add a custom domain to an event",
-        "description": "Needs `settings:manage`. Adding `example.com` or `www.example.com` adds both. A name starts `pending` and is checked from DNS. `403 limit_reached` names the limit: `custom_domains` (the organization's, an apex and its www counting once) or `event_domains` (20 names per event).",
+        "description": "Needs `settings:manage`. A name of the organizer's own is the website's: `403 product_disabled` for an event without the `site` product, `409 site_not_published` while its site is not published. Adding `example.com` or `www.example.com` adds both. A name starts `pending` and is checked from DNS. `403 limit_reached` names the limit: `custom_domains` (the organization's, an apex and its www counting once) or `event_domains` (20 names per event).",
         "security": [
           {
             "session": []
@@ -147465,160 +147478,6 @@
       }
     },
     "/site-domains/{id}": {
-      "patch": {
-        "operationId": "siteDomains.update",
-        "tags": ["site"],
-        "summary": "Rename an event's platform hostname",
-        "description": "Needs `settings:manage`. `hostname` is the new label. CNAME records pointing at the old name stop verifying.",
-        "security": [
-          {
-            "session": []
-          },
-          {
-            "bearer": []
-          }
-        ],
-        "x-odeon-access": {
-          "caller": "member",
-          "anyOf": ["settings:manage"]
-        },
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "required": true,
-            "name": "id",
-            "in": "path"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "hostname": {
-                    "type": "string"
-                  }
-                },
-                "required": ["hostname"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The hostname",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SiteDomain"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not signed in",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "headers": {
-              "X-Request-Id": {
-                "$ref": "#/components/headers/X-Request-Id"
-              },
-              "X-Odeon-Proto": {
-                "$ref": "#/components/headers/X-Odeon-Proto"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
       "delete": {
         "operationId": "siteDomains.delete",
         "tags": ["site"],
@@ -147860,7 +147719,7 @@
         "operationId": "siteDomains.primary",
         "tags": ["site"],
         "summary": "Make a verified domain the event's primary name",
-        "description": "Needs `settings:manage`. Every other name of the event then redirects to it. `409 not_verified` unless the domain is verified.",
+        "description": "Needs `settings:manage`. Every other name of the event then redirects to it. `409 not_verified` unless the domain is verified; `403 product_disabled` and `409 site_not_published` as for adding one.",
         "security": [
           {
             "session": []

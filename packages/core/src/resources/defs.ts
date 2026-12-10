@@ -152,7 +152,7 @@ const defs = [
     custom: ["locales"],
     serverSet: ["resolvedEditionId", "products"],
     immutable: ["orgId"],
-    kept: ["perpetual"],
+    kept: ["perpetual", "slug"],
     createInput: {
       edition: z
         .object({

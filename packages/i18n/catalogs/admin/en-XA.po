@@ -226,20 +226,11 @@ msgstr "[Åļļ þļåţƒöŕɱš one two]"
 msgid "admin.app.builds.all_states"
 msgstr "[Åļļ šţåţéš one two]"
 
-msgid "admin.app.builds.api_add_domain"
-msgstr "[Åðð å ðöɱåîñ one two]"
-
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "[Åþþš åļŕéåðý îñ šţöŕéš ŵéŕé ƀûîļţ öñ {url}. Ţĥéý ɱöṽé ţö {next} ƀý ţĥéɱšéļṽéš öñçé îţ åñšŵéŕš ţĥéŕé. one two three four five six seven eight]"
 
 msgid "admin.app.builds.api_domains"
 msgstr "[Öþéñ ţĥé ðöɱåîñš one two]"
-
-msgid "admin.app.builds.api_off_domain"
-msgstr "[Å ƀûîļð šţåŕţéð ñöŵ çåļļš ţĥîš îñšţåļļ åţ {url}, åñð ķééþš ţĥåţ åððŕéšš ƒöŕ åš ļöñĝ åš îţ îš îñšţåļļéð. Ɓûîļţ öñ å ðöɱåîñ öƒ ýöûŕ öŵñ, ţĥé åþþ çåļļš îţ ţĥéŕé îñšţéåð, šö îţ ƒöļļöŵš ýöû ŵîţĥ å ÐÑŠ çĥåñĝé îƒ ýöû ɱöṽé ţö åñöţĥéŕ îñšţåļļ. Ŵîţĥöûţ öñé, öñļý ţĥîš îñšţåļļ''š ƒöŕŵåŕðîñĝ šéñðš îţ öñ åƒţéŕ å ɱöṽé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]"
-
-msgid "admin.app.builds.api_off_domain.title"
-msgstr "[Åðð å ðöɱåîñ ƀéƒöŕé ţĥé ƒîŕšţ šţöŕé ƀûîļð one two three four]"
 
 msgid "admin.app.builds.api_refused.fix"
 msgstr "[Îƒ å þŕöẋý öŕ ÇÐÑ öƒ ýöûŕš šéŕṽéš ţĥé ðöɱåîñ, çĥéçķ ţĥåţ îţ þåššéš /_/åþî öñ ţö ţĥîš îñšţåļļ; îƒ ñöñé ðöéš, ţéļļ ţĥé öþéŕåţöŕ. Öŕ ŕéɱöṽé ţĥé ðöɱåîñ: ţĥé åþþ ţĥéñ çåļļš ţĥîš îñšţåļļ ðîŕéçţļý. Ţĥé ƀûîļð šţåŕţš öñçé ţĥé ðöɱåîñ åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen]"
@@ -4174,6 +4165,12 @@ msgstr "[Åðð ţĥé ðöɱåîñ one two]"
 msgid "admin.events.settings.domains.added"
 msgstr "[Åððéð {names}. one]"
 
+msgid "admin.events.settings.domains.answers"
+msgstr "[Ŵĥéŕé ýöûŕ éṽéñţ åñšŵéŕš one two three]"
+
+msgid "admin.events.settings.domains.answers_help"
+msgstr "[Öñé åððŕéšš šéŕṽéš éṽéŕýţĥîñĝ ţĥé éṽéñţ ĥåš. one two three four]"
+
 msgid "admin.events.settings.domains.cancel"
 msgstr "[Çåñçéļ one]"
 
@@ -4198,8 +4195,14 @@ msgstr "[Çöþý {what} one]"
 msgid "admin.events.settings.domains.custom"
 msgstr "[Ýöûŕ ðöɱåîñš one two]"
 
-msgid "admin.events.settings.domains.custom_help"
-msgstr "[Ûšé ýöûŕ öŵñ åððŕéšš, ļîķé ŵŵŵ.ɱýƒéšţîṽåļ.öŕĝ. Åððîñĝ éẋåɱþļé.öŕĝ öŕ ŵŵŵ.éẋåɱþļé.öŕĝ åððš ƀöţĥ; ɱåķé öñé þŕîɱåŕý åñð ţĥé öţĥéŕ šéñðš ṽîšîţöŕš ţö îţ. one two three four five six seven eight nine ten eleven twelve]"
+msgid "admin.events.settings.domains.custom_publish"
+msgstr "[Þûƀļîšĥ ţĥé ŵéƀšîţé ƒîŕšţ: å ðöɱåîñ öƒ ýöûŕ öŵñ ļéåðš ṽîšîţöŕš ţö îţ. one two three four five six seven]"
+
+msgid "admin.events.settings.domains.custom_publish.open"
+msgstr "[Öþéñ ţĥé ŵéƀšîţé one two]"
+
+msgid "admin.events.settings.domains.custom_site"
+msgstr "[Öþţîöñåļ, åñð çåñ ƀé åððéð åţ åñý ţîɱé. Åðð ýöûŕ ŵéƀšîţé''š åððŕéšš, ļîķé ŵŵŵ.ɱýƒéšţîṽåļ.öŕĝ: åððîñĝ éẋåɱþļé.öŕĝ öŕ ŵŵŵ.éẋåɱþļé.öŕĝ åððš ƀöţĥ, åñð ţĥé þŕîɱåŕý öñé ŕéçéîṽéš ţĥé öţĥéŕ''š ṽîšîţöŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
 
 msgid "admin.events.settings.domains.detail.dns_mismatch"
 msgstr "[Ţĥé ñåɱé þöîñţš šöɱéŵĥéŕé éļšé: îţš ŕéçöŕðš ðö ñöţ ļéåð ţö ţĥîš îñšţåļļ. Çöɱþåŕé ţĥéɱ ŵîţĥ ţĥé ṽåļûéš ƀéļöŵ. one two three four five six seven eight nine]"
@@ -4240,14 +4243,8 @@ msgstr "[Ṽåļûé one]"
 msgid "admin.events.settings.domains.dns_shown"
 msgstr "[ÐÑŠ ŕéçöŕðš one two]"
 
-msgid "admin.events.settings.domains.error.custom_domain"
-msgstr "[Öñļý ţĥé îñšţåļļ''š öŵñ åððŕéšš çåñ ƀé ŕéñåɱéð. one two three four five]"
-
 msgid "admin.events.settings.domains.error.hostname_exists"
 msgstr "[Ţĥîš éṽéñţ åļŕéåðý ĥåš ţĥîš ñåɱé. one two three four]"
-
-msgid "admin.events.settings.domains.error.hostname_taken"
-msgstr "[Åñöţĥéŕ éṽéñţ åļŕéåðý ûšéš ţĥîš ļåƀéļ. Çĥööšé åñöţĥéŕ öñé. one two three four five six]"
 
 msgid "admin.events.settings.domains.error.not_verified"
 msgstr "[Ţĥîš ñåɱé îš ñöţ çöññéçţéð ýéţ. Îţ çåñ ƀéçöɱé þŕîɱåŕý öñçé îţš ÐÑŠ çĥéçķš þåšš. one two three four five six seven]"
@@ -4264,12 +4261,6 @@ msgstr "[Ðöɱåîñš åŕé ɱåñåĝéð ƀý ţĥé öŕĝåñîžåţîö
 msgid "admin.events.settings.domains.hostname"
 msgstr "[Ðöɱåîñ one]"
 
-msgid "admin.events.settings.domains.label"
-msgstr "[Ļåƀéļ one]"
-
-msgid "admin.events.settings.domains.label_help"
-msgstr "[Ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four]"
-
 msgid "admin.events.settings.domains.limit.custom_domains"
 msgstr "[Ýöûŕ öŕĝåñîžåţîöñ ĥåš ûšéð åļļ ţĥé çûšţöɱ ðöɱåîñš îţš þļåñ åļļöŵš (å ðöɱåîñ åñð îţš ŵŵŵ çöûñţ öñçé). Ŕéɱöṽé öñé, öŕ åšķ ƒöŕ å ĥîĝĥéŕ ļîɱîţ ûñðéŕ Ûšåĝé åñð ļîɱîţš. one two three four five six seven eight nine ten eleven twelve thirteen]"
 
@@ -4282,8 +4273,8 @@ msgstr "[Ṁåķé þŕîɱåŕý one two]"
 msgid "admin.events.settings.domains.never_checked"
 msgstr "[Ñöţ çĥéçķéð ýéţ. one two]"
 
-msgid "admin.events.settings.domains.no_base"
-msgstr "[Ţĥîš îñšţåļļ ĥåš ñö ƀåšé ðöɱåîñ ƒöŕ éṽéñţš, šö ţĥé ļåƀéļ ƀéļöŵ ĝîṽéš ñö åððŕéšš ýéţ. Ţĥé öþéŕåţöŕ çåñ šéţ öñé (ÖÐÉÖÑ_ŠÎŢÉ_ƁÅŠÉ_ÐÖṀÅÎÑ); ûñţîļ ţĥéñ, çöññéçţ ýöûŕ öŵñ ðöɱåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
+msgid "admin.events.settings.domains.no_base_address"
+msgstr "[Ţĥîš îñšţåļļ ĥåš ñö ƀåšé ðöɱåîñ ƒöŕ éṽéñţš, šö ţĥé éṽéñţ ĥåš ñö åððŕéšš öñ îţ. Ţĥé öþéŕåţöŕ çåñ šéţ öñé (ÖÐÉÖÑ_ŠÎŢÉ_ƁÅŠÉ_ÐÖṀÅÎÑ); ûñţîļ ţĥéñ, çöññéçţ ýöûŕ öŵñ ðöɱåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
 
 msgid "admin.events.settings.domains.none"
 msgstr "[Ñö ðöɱåîñ çöññéçţéð ýéţ. one two three]"
@@ -4306,8 +4297,8 @@ msgstr "[Þŕîɱåŕý one]"
 msgid "admin.events.settings.domains.primary_done"
 msgstr "[{host} îš ñöŵ ţĥé þŕîɱåŕý åððŕéšš. one two three]"
 
-msgid "admin.events.settings.domains.primary_help"
-msgstr "[Ţĥé ŵéƀšîţé''š öţĥéŕ åððŕéššéš, ţĥîš îñšţåļļ''š îñçļûðéð, ţĥéñ šéñð ṽîšîţöŕš ţö {host}, åñð ţĥé åþþ''š ļîñķ ûšéš îţ. one two three four five six seven eight nine]"
+msgid "admin.events.settings.domains.primary_effect"
+msgstr "[Ţĥé éṽéñţ''š öţĥéŕ åððŕéššéš, ţĥîš îñšţåļļ''š îñçļûðéð, ţĥéñ šéñð ṽîšîţöŕš ţö {host}, åñð ţĥé éṽéñţ''š ļîñķš ûšé îţ. one two three four five six seven eight nine]"
 
 msgid "admin.events.settings.domains.primary_wait"
 msgstr "[Å ñåɱé çåñ ƀéçöɱé þŕîɱåŕý öñçé îţ îš çöññéçţéð. one two three four five]"
@@ -4333,32 +4324,17 @@ msgstr "[Ţĥîš ñåɱé îš ţöö ļöñĝ. one two three]"
 msgid "admin.events.settings.domains.remove"
 msgstr "[Ŕéɱöṽé {host} one]"
 
-msgid "admin.events.settings.domains.remove.body"
-msgstr "[Ţĥé ŵéƀšîţé åñð ţĥé åþþ''š ļîñķš šţöþ åñšŵéŕîñĝ åţ ţĥîš åððŕéšš åţ öñçé. Ýöû çåñ ðéļéţé îţš ÐÑŠ ŕéçöŕðš åƒţéŕŵåŕðš. one two three four five six seven eight nine ten]"
-
 msgid "admin.events.settings.domains.remove.confirm"
 msgstr "[Ŕéɱöṽé one]"
+
+msgid "admin.events.settings.domains.remove.effect"
+msgstr "[Ţĥé éṽéñţ šţöþš åñšŵéŕîñĝ åţ ţĥîš åððŕéšš åţ öñçé. Ýöû çåñ ðéļéţé îţš ÐÑŠ ŕéçöŕðš åƒţéŕŵåŕðš. one two three four five six seven eight]"
 
 msgid "admin.events.settings.domains.remove.title"
 msgstr "[Ŕéɱöṽé {host}? one two]"
 
 msgid "admin.events.settings.domains.removed"
 msgstr "[{host} ŵåš ŕéɱöṽéð. one two]"
-
-msgid "admin.events.settings.domains.rename"
-msgstr "[Ŕéñåɱé one]"
-
-msgid "admin.events.settings.domains.rename.app"
-msgstr "[Ţĥé éṽéñţ''š åþþ öþéñš ļîñķš öñ {old}. Ļîñķš åñð ǪŔ çöðéš åļŕéåðý šĥåŕéð öñ ţĥåţ ñåɱé šţöþ öþéñîñĝ îţ, åñð îñšţåļļéð åþþš ķééþ çļåîɱîñĝ ţĥé öļð ñåɱé ûñţîļ å ñéŵ ƀûîļð îš îñšţåļļéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
-
-msgid "admin.events.settings.domains.rename.body"
-msgstr "[{old} šţöþš åñšŵéŕîñĝ åţ öñçé. Ļîñķš ţö îţ ƀŕéåķ, åñð å ðöɱåîñ ŵĥöšé ÇÑÅṀÉ ŕéçöŕð þöîñţš åţ îţ šţöþš ŕéåçĥîñĝ ţĥé éṽéñţ ûñţîļ ţĥé ŕéçöŕð îš çĥåñĝéð. one two three four five six seven eight nine ten eleven twelve]"
-
-msgid "admin.events.settings.domains.rename.done"
-msgstr "[Ŕéñåɱéð. one two]"
-
-msgid "admin.events.settings.domains.rename.title"
-msgstr "[Ŕéñåɱé ţö {host}? one two]"
 
 msgid "admin.events.settings.domains.status.error"
 msgstr "[Þŕöƀļéɱ one]"
@@ -4369,14 +4345,14 @@ msgstr "[Ŵåîţîñĝ ƒöŕ ÐÑŠ one two]"
 msgid "admin.events.settings.domains.status.verified"
 msgstr "[Çöññéçţéð one two]"
 
+msgid "admin.events.settings.domains.status_text.connected"
+msgstr "[Ţĥé éṽéñţ åñšŵéŕš åţ ţĥîš åððŕéšš. one two three four]"
+
 msgid "admin.events.settings.domains.status_text.error"
 msgstr "[Ţĥé ŕéçöŕðš šţöþþéð ļéåðîñĝ ĥéŕé ƒöŕ å ŵééķ. Ţĥé åððŕéšš šţîļļ åñšŵéŕš, ƀûţ îţš çéŕţîƒîçåţé ŵîļļ ñöţ ŕéñéŵ. one two three four five six seven eight nine]"
 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "[Çĥéçķéð éṽéŕý ɱîñûţé ƒöŕ ţéñ ɱîñûţéš, ţĥéñ éṽéŕý ţéñ ɱîñûţéš ƒöŕ ţĥŕéé ðåýš. one two three four five six seven]"
-
-msgid "admin.events.settings.domains.status_text.verified"
-msgstr "[Ţĥé ŵéƀšîţé åñð ţĥé åþþ''š ļîñķš åñšŵéŕ åţ ţĥîš åððŕéšš. one two three four five]"
 
 msgid "admin.events.settings.tab.activities"
 msgstr "[Åçţîṽîţîéš one two]"
@@ -4395,6 +4371,9 @@ msgstr "[Éṽéñţ šéţţîñĝš one two]"
 
 msgid "admin.events.slug_help"
 msgstr "[Ţĥé éṽéñţ''š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four five six seven eight nine ten]"
+
+msgid "admin.events.slug_help_new"
+msgstr "[Ţĥé éṽéñţ''š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. Ţĥé éṽéñţ''š åððŕéšš öñ ţĥîš îñšţåļļ îš ɱåðé ƒŕöɱ îţ, åñð îţ çåññöţ ƀé çĥåñĝéð åƒţéŕŵåŕðš, šö çĥööšé ţĥé ñåɱé ýöû ŵåñţ þéöþļé ţö šéé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
 
 msgid "admin.events.title"
 msgstr "[Éṽéñţš one]"

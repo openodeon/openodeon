@@ -134,6 +134,13 @@ describe("REST", () => {
     expect(await json(await req(`/v1/events/${venue.id}`, "PATCH", { perpetual: false }))).toEqual({
       error: { code: "immutable_field", field: "perpetual" },
     });
+    // Nor does its slug, which its address on the install is made from; the same value is taken.
+    expect(await json(await req(`/v1/events/${venue.id}`, "PATCH", { slug: "renamed" }))).toEqual({
+      error: { code: "immutable_field", field: "slug" },
+    });
+    expect((await req(`/v1/events/${venue.id}`, "PATCH", { slug: venueBody.slug })).status).toBe(
+      200,
+    );
     // Its one edition has no dates, has no second, and stays.
     expect(
       await json(

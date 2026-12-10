@@ -1,11 +1,11 @@
 /**
- * Domains, a tab of the event's settings for `settings:manage`: the event's
- * platform hostname with its label, and custom names with their status, the DNS records to create,
- * "check again", the primary name and removal. A name serves the event's website and its app
- * links, so renaming the label of an event that has an app warns that links on the old name stop
- * working. The list is read again every ten seconds while a name waits for DNS. HTTPS is checked
- * by opening the name in a new tab, which also makes the proxy fetch its certificate. The admin
- * cannot check it in the page because it cannot call other hosts.
+ * Domains, a tab of the website's settings for `settings:manage`: where the event answers, its
+ * address on the install, which is made when the event is created and is not changed here, and the website's own
+ * names with their status, the DNS records to create, "check again", the primary name and
+ * removal. A name of one's own is connected once the website is published. The list is read again
+ * every ten seconds while a name waits for DNS. HTTPS is checked by opening the name in a new tab,
+ * which also makes the proxy fetch its certificate. The admin cannot check it in the page because
+ * it cannot call other hosts.
  */
 import { msg, type MessageDescriptor } from "@openodeon/i18n";
 import type { SiteDomain } from "@openodeon/sdk";
@@ -27,20 +27,24 @@ import {
   useToast,
 } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Check, Copy, ExternalLink, Lock, Plus, RefreshCw, Star, Trash2 } from "lucide-react";
-import { useId, useState, type FormEvent } from "react";
-import { api, OdeonApiError } from "../api/client.ts";
-import { useWrite } from "../api/write.ts";
-import { appIdentityQuery, appKeys } from "../app/queries.ts";
-import { useOrg } from "../auth/session.tsx";
-import { useEventCtx } from "../content/context.tsx";
-import { errorMessage } from "../i18n/errors.ts";
-import { useFormat } from "../i18n/format.ts";
-import { useT, type T } from "../i18n/i18n.tsx";
-import { LoadError, Loading, PageHeader, useDocumentTitle } from "../shell/page.tsx";
-import { domainKeys, domainsQuery } from "./queries.ts";
-import { Panel } from "../app/settings/shared.tsx";
-import { ES, EventSettingsTabs } from "./tabs.tsx";
+import { useId, useState } from "react";
+import { api, OdeonApiError } from "../../api/client.ts";
+import { useWrite } from "../../api/write.ts";
+import { appIdentityQuery, appKeys } from "../../app/queries.ts";
+import { useOrg } from "../../auth/session.tsx";
+import { useEventCtx } from "../../content/context.tsx";
+import { errorMessage } from "../../i18n/errors.ts";
+import { useFormat } from "../../i18n/format.ts";
+import { useT, type T } from "../../i18n/i18n.tsx";
+import { LoadError, Loading } from "../../shell/page.tsx";
+import { NAV_AREA_META } from "../../shell/nav.ts";
+import { hasProduct, sells } from "../../shell/products.tsx";
+import { sitePaths } from "../publish/paths.ts";
+import { domainKeys, domainsQuery, siteStatusQuery } from "../queries.ts";
+import { Panel } from "../../app/settings/shared.tsx";
+import { ScreenTitle, SettingsTabs, SS } from "./shared.tsx";
 
 /** How often the list is read again while a name is pending. */
 export const POLL_MS = 10_000;
@@ -60,25 +64,9 @@ const DM = {
     "Every event gets one. It keeps working when you connect your own domain.",
   ),
   noBase: msg(
-    "admin.events.settings.domains.no_base",
-    "This install has no base domain for events, so the label below gives no address yet. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain.",
+    "admin.events.settings.domains.no_base_address",
+    "This install has no base domain for events, so the event has no address on it. The operator can set one (ODEON_SITE_BASE_DOMAIN); until then, connect your own domain.",
   ),
-  label: msg("admin.events.settings.domains.label", "Label"),
-  labelHelp: msg(
-    "admin.events.settings.domains.label_help",
-    "Lowercase letters, digits and dashes.",
-  ),
-  rename: msg("admin.events.settings.domains.rename", "Rename"),
-  renameTitle: msg("admin.events.settings.domains.rename.title", "Rename to {host}?"),
-  renameBody: msg(
-    "admin.events.settings.domains.rename.body",
-    "{old} stops answering at once. Links to it break, and a domain whose CNAME record points at it stops reaching the event until the record is changed.",
-  ),
-  renameApp: msg(
-    "admin.events.settings.domains.rename.app",
-    "The event's app opens links on {old}. Links and QR codes already shared on that name stop opening it, and installed apps keep claiming the old name until a new build is installed.",
-  ),
-  renameDone: msg("admin.events.settings.domains.rename.done", "Renamed."),
   open: msg("admin.events.settings.domains.open", "Open {url}"),
   openHelp: msg(
     "admin.events.settings.domains.open_help",
@@ -86,8 +74,18 @@ const DM = {
   ),
   custom: msg("admin.events.settings.domains.custom", "Your domains"),
   customHelp: msg(
-    "admin.events.settings.domains.custom_help",
-    "Use your own address, like www.myfestival.org. Adding example.org or www.example.org adds both; make one primary and the other sends visitors to it.",
+    "admin.events.settings.domains.custom_site",
+    "Optional, and can be added at any time. Add your website's address, like www.myfestival.org: adding example.org or www.example.org adds both, and the primary one receives the other's visitors.",
+  ),
+  customPublish: msg(
+    "admin.events.settings.domains.custom_publish",
+    "Publish the website first: a domain of your own leads visitors to it.",
+  ),
+  customPublishOpen: msg("admin.events.settings.domains.custom_publish.open", "Open the website"),
+  answers: msg("admin.events.settings.domains.answers", "Where your event answers"),
+  answersHelp: msg(
+    "admin.events.settings.domains.answers_help",
+    "One address serves everything the event has.",
   ),
   hostname: msg("admin.events.settings.domains.hostname", "Domain"),
   add: msg("admin.events.settings.domains.add", "Add the domain"),
@@ -104,8 +102,8 @@ const DM = {
   checkedNow: msg("admin.events.settings.domains.checked_now", "{host}: {status}"),
   makePrimary: msg("admin.events.settings.domains.make_primary", "Make primary"),
   primaryHelp: msg(
-    "admin.events.settings.domains.primary_help",
-    "The website's other addresses, this install's included, then send visitors to {host}, and the app's link uses it.",
+    "admin.events.settings.domains.primary_effect",
+    "The event's other addresses, this install's included, then send visitors to {host}, and the event's links use it.",
   ),
   primaryDone: msg(
     "admin.events.settings.domains.primary_done",
@@ -118,8 +116,8 @@ const DM = {
   remove: msg("admin.events.settings.domains.remove", "Remove {host}"),
   removeTitle: msg("admin.events.settings.domains.remove.title", "Remove {host}?"),
   removeBody: msg(
-    "admin.events.settings.domains.remove.body",
-    "The website and the app's links stop answering at this address at once. You can delete its DNS records afterwards.",
+    "admin.events.settings.domains.remove.effect",
+    "The event stops answering at this address at once. You can delete its DNS records afterwards.",
   ),
   removeConfirm: msg("admin.events.settings.domains.remove.confirm", "Remove"),
   cancel: msg("admin.events.settings.domains.cancel", "Cancel"),
@@ -175,8 +173,8 @@ const STATUS_TEXT: Record<SiteDomain["status"], MessageDescriptor> = {
     "Checked every minute for ten minutes, then every ten minutes for three days.",
   ),
   verified: msg(
-    "admin.events.settings.domains.status_text.verified",
-    "The website and the app's links answer at this address.",
+    "admin.events.settings.domains.status_text.connected",
+    "The event answers at this address.",
   ),
   error: msg(
     "admin.events.settings.domains.status_text.error",
@@ -210,17 +208,9 @@ const CODES: Record<string, MessageDescriptor> = {
     "admin.events.settings.domains.error.hostname_exists",
     "This event already has this name.",
   ),
-  hostname_taken: msg(
-    "admin.events.settings.domains.error.hostname_taken",
-    "Another event already uses this label. Choose another one.",
-  ),
   platform_domain: msg(
     "admin.events.settings.domains.error.platform_domain",
     "The install's own address cannot be removed or made primary.",
-  ),
-  custom_domain: msg(
-    "admin.events.settings.domains.error.custom_domain",
-    "Only the install's own address can be renamed.",
   ),
   not_verified: msg(
     "admin.events.settings.domains.error.not_verified",
@@ -260,11 +250,10 @@ export function domainError(t: T, err: unknown): string {
 export function DomainsScreen() {
   const t = useT();
   const { can } = useOrg();
-  useDocumentTitle(t(ES.tabDomains));
   return (
-    <>
-      <PageHeader title={t(ES.title)} />
-      <EventSettingsTabs current="domains" />
+    <section aria-labelledby="site-screen-title" className="flex flex-col gap-4">
+      <ScreenTitle title={SS.tabDomains} headingTitle={SS.title} />
+      <SettingsTabs current="domains" />
       <div className="flex max-w-4xl flex-col gap-5">
         {can("settings:manage") ? (
           <Domains />
@@ -276,7 +265,7 @@ export function DomainsScreen() {
           />
         )}
       </div>
-    </>
+    </section>
   );
 }
 
@@ -297,6 +286,7 @@ function Domains() {
   const custom = items.filter((d) => d.kind === "custom");
   return (
     <>
+      <AnswersSection rows={items} />
       {platform ? <PlatformSection row={platform} /> : null}
       <CustomSection rows={custom} platformHost={platform?.host ?? null} />
     </>
@@ -307,6 +297,57 @@ function Domains() {
  * What a change of the event's names makes stale: the names, and the app identity with them: its
  * link and the hosts a build would claim follow the names.
  */
+/**
+ * The address the event answers at (its primary name while it is connected and not in `error`,
+ * else its address on the install) and what it serves there: a row per product the event has, and
+ * its forms, which need none, each named as its section of the sidebar is.
+ */
+function AnswersSection({ rows }: { rows: SiteDomain[] }) {
+  const t = useT();
+  const { org } = useOrg();
+  const ctx = useEventCtx();
+  const app = hasProduct(ctx.event, "app");
+  const identity = useQuery({ ...appIdentityQuery(org.id, ctx.event.id), enabled: app });
+  const primary = rows.find((d) => d.kind === "custom" && d.isPrimary && d.status === "verified");
+  const host = primary?.hostname ?? rows.find((d) => d.kind === "platform")?.host ?? null;
+  if (!host) return null;
+  const base = `https://${host}`;
+  // Built from the names, not read from the identity: its cached link is the old one for a moment
+  // after the primary name changes.
+  const hasApp = app && Boolean(identity.data?.appLink.url);
+  const served: { label: string; url: string; link: boolean }[] = [
+    ...(hasProduct(ctx.event, "site")
+      ? [{ label: t(NAV_AREA_META.site.label), url: base, link: true }]
+      : []),
+    ...(hasApp ? [{ label: t(NAV_AREA_META.app.label), url: `${base}/app`, link: true }] : []),
+    ...(sells(ctx.event)
+      ? [{ label: t(NAV_AREA_META.tickets.label), url: `${base}/tickets`, link: true }]
+      : []),
+    // i18n-ignore: an address, the form's key standing where the dots are
+    { label: t(NAV_AREA_META.forms.label), url: `${base}/form/…`, link: false },
+  ];
+  return (
+    <Panel title={t(DM.answers)} description={t(DM.answersHelp)} testId="domains-answers">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+        {served.map((row) => (
+          <div key={row.url} className="contents">
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="min-w-0 break-all font-mono">
+              {row.link ? (
+                <a href={row.url} target="_blank" rel="noopener noreferrer" className="ui-link">
+                  {row.url}
+                </a>
+              ) : (
+                row.url
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Panel>
+  );
+}
+
 function useDomainsChanged() {
   const { org } = useOrg();
   const ctx = useEventCtx();
@@ -326,35 +367,9 @@ function useReplaceRow() {
   };
 }
 
+/** The event's address on the install: made when the event is created, shown and not changed here. */
 function PlatformSection({ row }: { row: SiteDomain }) {
   const t = useT();
-  const { org } = useOrg();
-  const ctx = useEventCtx();
-  const replace = useReplaceRow();
-  const id = useId();
-  // An event with an app has links on this name: renaming it breaks them.
-  const identity = useQuery(appIdentityQuery(org.id, ctx.event.id));
-  const hasApp = Boolean(identity.data?.appLink.url);
-  const [label, setLabel] = useState(row.hostname);
-  const [confirm, setConfirm] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const base = row.host ? row.host.slice(row.hostname.length + 1) : null;
-  const next = base ? `${label.trim().toLowerCase()}.${base}` : label.trim().toLowerCase();
-  const rename = useWrite({
-    run: () => api.siteDomains.update(row.id, { hostname: label.trim().toLowerCase() }),
-    done: t(DM.renameDone),
-    after: (updated) => {
-      replace(updated);
-      setLabel(updated.hostname);
-      setError(null);
-    },
-    failure: (err) => setError(domainError(t, err)),
-  });
-  const changed = label.trim().toLowerCase() !== row.hostname && label.trim() !== "";
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (changed) setConfirm(true);
-  };
   return (
     <Panel title={t(DM.platform)} description={t(DM.platformHelp)}>
       {row.host ? (
@@ -370,49 +385,6 @@ function PlatformSection({ row }: { row: SiteDomain }) {
       ) : (
         <Alert tone="info">{t(DM.noBase)}</Alert>
       )}
-      <form onSubmit={submit}>
-        <Field id={id} label={t(DM.label)} help={t(DM.labelHelp)} error={error ?? undefined}>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex min-w-0 items-center gap-1">
-              <Input
-                value={label}
-                onChange={(e) => {
-                  setLabel(e.target.value);
-                  setError(null);
-                }}
-                spellCheck={false}
-                autoCapitalize="off"
-                autoCorrect="off"
-                autoComplete="off"
-                className="w-48 font-mono text-sm"
-              />
-              {base ? (
-                <span className="font-mono text-sm text-muted-foreground">.{base}</span>
-              ) : null}
-            </div>
-            <Button type="submit" variant="outline" disabled={!changed || rename.isPending}>
-              {t(DM.rename)}
-            </Button>
-          </div>
-        </Field>
-      </form>
-      <ConfirmDialog
-        open={confirm}
-        onOpenChange={setConfirm}
-        title={t(DM.renameTitle, { host: next })}
-        description={t(DM.renameBody, { old: row.host ?? row.hostname })}
-        confirmLabel={t(DM.rename)}
-        cancelLabel={t(DM.cancel)}
-        destructive
-        onConfirm={async () => {
-          await rename.attempt();
-          setConfirm(false);
-        }}
-      >
-        {hasApp ? (
-          <Alert tone="warning">{t(DM.renameApp, { old: row.host ?? row.hostname })}</Alert>
-        ) : null}
-      </ConfirmDialog>
     </Panel>
   );
 }
@@ -445,10 +417,14 @@ function CustomSection({
   const t = useT();
   const changed = useDomainsChanged();
   const ctx = useEventCtx();
+  const { org } = useOrg();
   const f = useFormat();
   const id = useId();
   const [hostname, setHostname] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // A name of one's own is the website's: it is connected once the site is published.
+  const status = useQuery(siteStatusQuery(org.id, ctx.event.id));
+  const published = status.data?.from != null;
   const add = useWrite({
     run: async () => {
       const res = await api.siteDomains.create(
@@ -465,41 +441,58 @@ function CustomSection({
   });
   return (
     <Panel title={t(DM.custom)} description={t(DM.customHelp)}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (hostname.trim()) add.mutate();
-        }}
-      >
-        <Field id={id} label={t(DM.hostname)} error={error ?? undefined}>
-          <div className="flex flex-wrap gap-2">
-            <Input
-              value={hostname}
-              onChange={(e) => {
-                setHostname(e.target.value);
-                setError(null);
-              }}
-              placeholder="www.myfestival.org" // i18n-ignore: an example address
-              inputMode="url"
-              spellCheck={false}
-              autoCapitalize="off"
-              autoCorrect="off"
-              autoComplete="off"
-              className="w-auto min-w-0 max-w-md flex-1 basis-64 font-mono text-sm"
-            />
-            <Button type="submit" disabled={!hostname.trim() || add.isPending}>
-              <Plus aria-hidden="true" />
-              {t(DM.add)}
+      {published ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (hostname.trim()) add.mutate();
+          }}
+        >
+          <Field id={id} label={t(DM.hostname)} error={error ?? undefined}>
+            <div className="flex flex-wrap gap-2">
+              <Input
+                value={hostname}
+                onChange={(e) => {
+                  setHostname(e.target.value);
+                  setError(null);
+                }}
+                placeholder="www.myfestival.org" // i18n-ignore: an example address
+                inputMode="url"
+                spellCheck={false}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                className="w-auto min-w-0 max-w-md flex-1 basis-64 font-mono text-sm"
+              />
+              <Button type="submit" disabled={!hostname.trim() || add.isPending}>
+                <Plus aria-hidden="true" />
+                {t(DM.add)}
+              </Button>
+            </div>
+          </Field>
+        </form>
+      ) : status.isFetched ? (
+        <Alert
+          tone="info"
+          action={
+            <Button asChild size="sm" variant="outline">
+              <Link to={sitePaths(org.slug, ctx.event.slug, ctx.edition?.id ?? "").pages}>
+                {t(DM.customPublishOpen)}
+              </Link>
             </Button>
-          </div>
-        </Field>
-      </form>
+          }
+        >
+          {t(DM.customPublish)}
+        </Alert>
+      ) : null}
       {rows.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t(DM.none)}</p>
+        published ? (
+          <p className="text-sm text-muted-foreground">{t(DM.none)}</p>
+        ) : null
       ) : (
         <ul className="flex flex-col gap-3">
           {rows.map((row) => (
-            <DomainRow key={row.id} row={row} platformHost={platformHost} />
+            <DomainRow key={row.id} row={row} platformHost={platformHost} website={published} />
           ))}
         </ul>
       )}
@@ -525,7 +518,16 @@ function StatusBadge({ row }: { row: SiteDomain }) {
   );
 }
 
-function DomainRow({ row, platformHost }: { row: SiteDomain; platformHost: string | null }) {
+function DomainRow({
+  row,
+  platformHost,
+  website,
+}: {
+  row: SiteDomain;
+  platformHost: string | null;
+  /** The event's website is published: a name becomes primary only then. */
+  website: boolean;
+}) {
   const t = useT();
   const f = useFormat();
   const changed = useDomainsChanged();
@@ -595,7 +597,7 @@ function DomainRow({ row, platformHost }: { row: SiteDomain; platformHost: strin
             <Button
               variant="outline"
               size="sm"
-              disabled={!done || primary.isPending}
+              disabled={!done || !website || primary.isPending}
               title={done ? t(DM.primaryHelp, { host }) : t(DM.primaryWait)}
               onClick={() => primary.mutate()}
             >
