@@ -65,6 +65,8 @@ COPY --from=napi --chown=root:root /build/crates/bindings-node/package.json \
 COPY --from=deps --chown=root:root /app/apps/site ./apps/site
 USER node
 EXPOSE 3001
-HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
+# Probed every second while it starts, so a start or an upgrade waits for the process and not for
+# the first ten-second probe (Docker Engine 25 and later; an older one probes at ten seconds).
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --start-interval=1s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_SITE_PORT+'/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 CMD ["node", "apps/site/src/main.ts"]

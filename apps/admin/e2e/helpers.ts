@@ -1,7 +1,8 @@
 import { expect, type Page } from "@playwright/test";
-import { codeFor, codesSent } from "./stack.ts";
+import { codeFor, codesSent, install } from "./stack.ts";
 
-export const base = () => process.env.ADMIN_E2E_BASE_URL!;
+/** The address of the install the running test uses. */
+export const base = () => install().baseUrl;
 export const url = (path: string) => `${base()}/admin${path}`;
 export const ownerEmail = () => process.env.ADMIN_E2E_EMAIL ?? "owner@e2e.test";
 

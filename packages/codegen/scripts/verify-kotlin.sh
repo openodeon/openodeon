@@ -4,8 +4,8 @@
 # (verify/server/proto1). Then does the same with the decoders frozen from each older protocol
 # (verify/proto<N>/kotlin) against the server's output in that protocol (verify/server/proto<N>).
 # Needs kotlinc (2.4) and a JDK 17+. The serialization
-# runtime jars are downloaded once from Maven Central into .cache/kotlin (gitignored) and checked
-# against pinned sha256 sums.
+# runtime jars are downloaded once from Maven Central, or Google's mirror of it, into
+# .cache/kotlin (gitignored) and checked against pinned sha256 sums.
 set -eu
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
@@ -16,7 +16,12 @@ mkdir -p "$CACHE"
 fetch() {
   jar="kotlinx-serialization-$1-jvm-$VERSION.jar"
   if [ ! -f "$CACHE/$jar" ]; then
-    curl -fsSL -o "$CACHE/$jar.tmp" "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-$1-jvm/$VERSION/$jar"
+    # Maven Central answers 429 to an address that asks too often, which a shared runner's is:
+    # Google's mirror of it is asked next. The sum below holds for either.
+    path="org/jetbrains/kotlinx/kotlinx-serialization-$1-jvm/$VERSION/$jar"
+    curl -fsSL --retry 2 -o "$CACHE/$jar.tmp" "https://repo1.maven.org/maven2/$path" ||
+      curl -fsSL --retry 5 --retry-all-errors --retry-max-time 120 -o "$CACHE/$jar.tmp" \
+        "https://maven-central.storage-download.googleapis.com/maven2/$path"
     mv "$CACHE/$jar.tmp" "$CACHE/$jar"
   fi
   echo "$2  $CACHE/$jar" | shasum -a 256 -c - >/dev/null

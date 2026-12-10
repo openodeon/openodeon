@@ -15,6 +15,9 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
+/** The repository's own presentation: its README and the logo, icons and images it shows. */
+const PROSE = ["README.md", "assets/"];
+
 /** The native apps' own directories and what only they use. */
 const NATIVE = ["apps/ios/", "apps/android/", "apps/maestro/", "crates/bindings-uniffi/"];
 /** What the server, the admin and the website are made of that the Rust core never reads. */
@@ -34,12 +37,26 @@ const WEB = [
 /** Per job, the directories whose files it does not read. */
 export const UNREAD: Record<string, string[]> = {
   // The app's tests read the core, the schema, the generated code and the map style.
-  ios: [...WEB, "apps/android/", "apps/maestro/", "crates/bindings-node/", "crates/bindings-wasm/"],
-  android: [...WEB, "apps/ios/", "apps/maestro/", "crates/bindings-node/", "crates/bindings-wasm/"],
+  ios: [
+    ...WEB,
+    ...PROSE,
+    "apps/android/",
+    "apps/maestro/",
+    "crates/bindings-node/",
+    "crates/bindings-wasm/",
+  ],
+  android: [
+    ...WEB,
+    ...PROSE,
+    "apps/ios/",
+    "apps/maestro/",
+    "crates/bindings-node/",
+    "crates/bindings-wasm/",
+  ],
   // rust, napi and wasm. crates/store's tests read apps/ios/Bundle.
-  rust: [...WEB, "apps/android/", "apps/maestro/", "packages/renderer-web/"],
-  admin_e2e: NATIVE,
-  compose: NATIVE,
+  rust: [...WEB, ...PROSE, "apps/android/", "apps/maestro/", "packages/renderer-web/"],
+  admin_e2e: [...NATIVE, ...PROSE, "deploy/terraform/"],
+  compose: [...NATIVE, ...PROSE, "deploy/terraform/"],
 };
 
 export function jobsFor(files: string[] | "all"): Record<string, boolean> {
@@ -106,6 +123,9 @@ function selfTest() {
     [["apps/android/README.md", ".github/workflows/ci.yml"], "ios android rust admin_e2e compose"],
     [["pnpm-lock.yaml"], "ios android rust admin_e2e compose"],
     [["somewhere/new.ts"], "ios android rust admin_e2e compose"],
+    [["README.md", "assets/logo/logo.svg"], ""],
+    [["deploy/terraform/aws/main.tf"], ""],
+    [["deploy/compose/docker-compose.yml"], "admin_e2e compose"],
   ];
   for (const [files, expected] of cases) {
     const got = Object.entries(jobsFor(files))

@@ -25,6 +25,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { checkoutImage } from "./images.ts";
 
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const cli = join(repo, "deploy", "cli", "src", "main.ts");
@@ -192,8 +193,8 @@ beforeAll(() => {
   );
   extSql("CREATE DATABASE openodeon", "postgres");
 
-  sh("docker", ["build", "-q", "-f", "apps/server/Dockerfile", "-t", image, "."], { cwd: repo });
-  sh("docker", ["build", "-q", "-f", "apps/site/Dockerfile", "-t", siteImage, "."], { cwd: repo });
+  checkoutImage("server", image);
+  checkoutImage("site", siteImage);
 }, 900_000);
 
 afterAll(() => {

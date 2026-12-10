@@ -9,11 +9,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { deflateSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
-import { orgActive, ownerEmail, signIn, toast, turnOn, url } from "./helpers.ts";
+import { base, orgActive, ownerEmail, signIn, toast, turnOn, url } from "./helpers.ts";
 
 test.describe.configure({ mode: "serial" });
 
-const api = () => process.env.ADMIN_E2E_BASE_URL!;
+const api = () => base();
 const org = () => process.env.ADMIN_E2E_ORG ?? "e2e-fest";
 let page: Page;
 let ed = "";

@@ -1,7 +1,7 @@
 // When the wasm module does not load: no preview, the pane says why, and
 // editing and saving still work.
 import { expect, test } from "@playwright/test";
-import { ownerEmail, signIn, url } from "./helpers.ts";
+import { base, ownerEmail, signIn, url } from "./helpers.ts";
 import { openOrg, createSite } from "./site.ts";
 
 test("a blocked .wasm leaves the editor working without a preview", async ({ page }) => {
@@ -18,8 +18,6 @@ test("a blocked .wasm leaves the editor working without a preview", async ({ pag
   const heading = page.getByRole("textbox", { name: /Heading/ });
   await heading.fill("Still saved");
   await expect(page.getByRole("status").filter({ hasText: "All changes saved" })).toBeVisible();
-  const saved = await (
-    await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}/v1/pages/${site.homeId}`)
-  ).json();
+  const saved = await (await page.request.get(`${base()}/v1/pages/${site.homeId}`)).json();
   expect(saved.blocks[0].props.heading).toEqual({ en: "Still saved" });
 });

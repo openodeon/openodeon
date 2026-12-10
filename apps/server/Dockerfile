@@ -129,6 +129,8 @@ COPY --from=admin --chown=root:root /app/apps/admin/dist ./apps/admin/dist
 RUN mkdir -p /data/files && chown node:node /data/files
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
+# Probed every second while it starts, so a start or an upgrade waits for the process and not for
+# the first ten-second probe (Docker Engine 25 and later; an older one probes at ten seconds).
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --start-interval=1s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_PORT+'/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 CMD ["node", "apps/server/src/main.ts"]

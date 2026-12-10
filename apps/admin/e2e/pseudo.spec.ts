@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { orgActive, ownerEmail, signIn, turnOn, url } from "./helpers.ts";
+import { base, orgActive, ownerEmail, signIn, turnOn, url } from "./helpers.ts";
 import { createSite, openOrg } from "./site.ts";
 import { repo } from "./stack.ts";
 
@@ -82,7 +82,7 @@ async function overflow(page: Page) {
 
 /** A page of summer-fest for the site editor's screens, made once. */
 async function siteFixture(page: Page, eventId: string): Promise<string> {
-  const api = process.env.ADMIN_E2E_BASE_URL;
+  const api = base();
   const found = await (
     await page.request.get(`${api}/v1/pages?event=${eventId}&q=summer-welcome`)
   ).json();
@@ -138,22 +138,17 @@ test.describe(`in ${locale}`, () => {
     await orgActive(page);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     const org = process.env.ADMIN_E2E_ORG ?? "e2e-fest";
-    const events = await (
-      await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}/v1/events`)
-    ).json();
+    const events = await (await page.request.get(`${base()}/v1/events`)).json();
     const event = events.items.find((e: { slug: string }) => e.slug === "summer-fest");
     await turnOn(page, event.id);
     const editions = await (
-      await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}/v1/editions?event=${event.id}`)
+      await page.request.get(`${base()}/v1/editions?event=${event.id}`)
     ).json();
     const ed = `/o/${org}/e/summer-fest/ed/${editions.items[0].id}`;
     const sessions = await (
-      await page.request.get(
-        `${process.env.ADMIN_E2E_BASE_URL}/v1/sessions?edition=${editions.items[0].id}`,
-      )
+      await page.request.get(`${base()}/v1/sessions?edition=${editions.items[0].id}`)
     ).json();
-    const get = async (path: string) =>
-      (await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}${path}`)).json();
+    const get = async (path: string) => (await page.request.get(`${base()}${path}`)).json();
     const media = (await get("/v1/media")).items;
     const imports = (await get(`/v1/imports?event=${event.id}`)).items;
     const participants = (await get(`/v1/participants?event=${event.id}`)).items;
@@ -163,7 +158,7 @@ test.describe(`in ${locale}`, () => {
     let form = (await get(`/v1/forms?event=${event.id}`)).items[0];
     if (!form) {
       form = await (
-        await page.request.post(`${process.env.ADMIN_E2E_BASE_URL}/v1/forms?event=${event.id}`, {
+        await page.request.post(`${base()}/v1/forms?event=${event.id}`, {
           data: {
             key: "pseudo",
             name: "Pseudo",
@@ -185,11 +180,11 @@ test.describe(`in ${locale}`, () => {
     let map = (await get(`/v1/maps?edition=${editionId}`)).items[0];
     if (!map) {
       map = await (
-        await page.request.post(`${process.env.ADMIN_E2E_BASE_URL}/v1/maps`, {
+        await page.request.post(`${base()}/v1/maps`, {
           data: { editionId, name: { en: "Square" }, basemap: "none" },
         })
       ).json();
-      await page.request.post(`${process.env.ADMIN_E2E_BASE_URL}/v1/map-features`, {
+      await page.request.post(`${base()}/v1/map-features`, {
         data: {
           editionId,
           mapId: map.id,
@@ -266,24 +261,33 @@ test.describe(`in ${locale}`, () => {
       `${ed}/app/settings/push`,
       `/o/${org}/build-agents`,
     ];
-    for (const width of [1280, 820]) {
-      await page.setViewportSize({ width, height: 900 });
-      for (const screen of screens) {
-        await page.goto(url(screen));
-        await page.waitForLoadState("networkidle");
-        await expect(page.locator("h1").first()).toBeVisible();
-        const untranslated = (await texts(page)).filter(
-          (t) =>
-            !PSEUDO_MARK.test(t) &&
-            !content.test(t) &&
-            t.split(/[^A-Za-z]+/).some((w) => w.length >= 4 && words.has(w.toLowerCase())),
-        );
-        expect(untranslated, `${screen} at ${width}px`).toEqual([]);
-        const o = await overflow(page);
-        expect(o.page, `${screen} overflows the page at ${width}px`).toBeLessThanOrEqual(1);
-        expect(o.main, `${screen} overflows its main area at ${width}px`).toBeLessThanOrEqual(1);
-      }
-    }
+    // Four pages of the one session at once: each width, and each half of the screens.
+    const half = Math.ceil(screens.length / 2);
+    const runs = [1280, 820].flatMap((width) =>
+      [screens.slice(0, half), screens.slice(half)].map((part) => ({ width, part })),
+    );
+    await Promise.all(
+      runs.map(async ({ width, part }) => {
+        const tab = await page.context().newPage();
+        await tab.setViewportSize({ width, height: 900 });
+        for (const screen of part) {
+          await tab.goto(url(screen));
+          await tab.waitForLoadState("networkidle");
+          await expect(tab.locator("h1").first()).toBeVisible();
+          const untranslated = (await texts(tab)).filter(
+            (t) =>
+              !PSEUDO_MARK.test(t) &&
+              !content.test(t) &&
+              t.split(/[^A-Za-z]+/).some((w) => w.length >= 4 && words.has(w.toLowerCase())),
+          );
+          expect(untranslated, `${screen} at ${width}px`).toEqual([]);
+          const o = await overflow(tab);
+          expect(o.page, `${screen} overflows the page at ${width}px`).toBeLessThanOrEqual(1);
+          expect(o.main, `${screen} overflows its main area at ${width}px`).toBeLessThanOrEqual(1);
+        }
+        await tab.close();
+      }),
+    );
   });
 });
 

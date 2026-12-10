@@ -1,17 +1,19 @@
 import type { FullConfig } from "@playwright/test";
-import { startStack } from "./stack.ts";
+import { startStacks } from "./stack.ts";
 
 /**
- * Starts the local install (stack.ts) unless ADMIN_E2E_BASE_URL points at one already running, and
- * hands its address to the tests through the environment.
+ * Starts the local installs (stack.ts), one for each worker and one for the chain, unless
+ * ADMIN_E2E_BASE_URL points at an install already running, and hands their addresses to the
+ * tests through the environment.
  */
-export default async function globalSetup(_config: FullConfig) {
+export default async function globalSetup(config: FullConfig) {
   if (process.env.ADMIN_E2E_BASE_URL) return;
-  const stack = await startStack();
-  process.env.ADMIN_E2E_BASE_URL = stack.baseUrl;
-  process.env.ADMIN_E2E_LOG_FILE = stack.logFile;
-  process.env.ADMIN_E2E_EMAIL = stack.ownerEmail;
-  process.env.ADMIN_E2E_ORG = stack.orgSlug;
-  process.env.ADMIN_E2E_ORG_NAME = stack.orgName;
-  return async () => stack.stop();
+  const { stacks, stop } = await startStacks(config.workers + 1);
+  process.env.ADMIN_E2E_STACKS = JSON.stringify(
+    stacks.map(({ baseUrl, logFile }) => ({ baseUrl, logFile })),
+  );
+  process.env.ADMIN_E2E_EMAIL = stacks[0]!.ownerEmail;
+  process.env.ADMIN_E2E_ORG = stacks[0]!.orgSlug;
+  process.env.ADMIN_E2E_ORG_NAME = stacks[0]!.orgName;
+  return stop;
 }

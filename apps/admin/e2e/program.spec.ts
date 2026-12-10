@@ -4,11 +4,11 @@
 // participants with a headliner and a support act, a session that is a label alone, and a
 // session duplicated.
 import { expect, test, type Page } from "@playwright/test";
-import { orgActive, ownerEmail, signIn, toast, url } from "./helpers.ts";
+import { base, orgActive, ownerEmail, signIn, toast, url } from "./helpers.ts";
 
 test.describe.configure({ mode: "serial" });
 
-const api = () => process.env.ADMIN_E2E_BASE_URL!;
+const api = () => base();
 const org = () => process.env.ADMIN_E2E_ORG ?? "e2e-fest";
 let page: Page;
 let ed = "";

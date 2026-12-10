@@ -2,7 +2,7 @@
 // with participants published, reorder, a translation, a custom collection with an item, the
 // "changed elsewhere" flow, and a viewer who cannot edit.
 import { expect, test, type Page } from "@playwright/test";
-import { ownerEmail, signIn, toast, url } from "./helpers.ts";
+import { base, ownerEmail, signIn, toast, url } from "./helpers.ts";
 
 test.describe.configure({ mode: "serial" });
 
@@ -164,7 +164,7 @@ test("edits a translation in the second locale", async () => {
 test("changed elsewhere: overwrite with mine", async () => {
   const id = page.url().split("/").at(-1)!;
   // Another client changes the session after the page read it.
-  const res = await page.request.patch(`${process.env.ADMIN_E2E_BASE_URL}/v1/sessions/${id}`, {
+  const res = await page.request.patch(`${base()}/v1/sessions/${id}`, {
     data: { priceMin: 5, currency: "EUR" },
   });
   expect(res.status()).toBe(200);
@@ -175,13 +175,11 @@ test("changed elsewhere: overwrite with mine", async () => {
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Overwrite with mine" }).click();
   await toast(page, "Saved.");
-  const now = await (
-    await page.request.get(`${process.env.ADMIN_E2E_BASE_URL}/v1/sessions/${id}`)
-  ).json();
+  const now = await (await page.request.get(`${base()}/v1/sessions/${id}`)).json();
   expect(now.priceMin).toBe(12);
 
   // And the other way: reload their version.
-  await page.request.patch(`${process.env.ADMIN_E2E_BASE_URL}/v1/sessions/${id}`, {
+  await page.request.patch(`${base()}/v1/sessions/${id}`, {
     data: { priceMin: 7 },
   });
   await page.getByLabel("Price", { exact: true }).fill("9");
