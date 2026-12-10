@@ -173,7 +173,10 @@ export function createApp(
         : [],
     ),
   );
-  app.route("/admin", adminStatic(undefined, { origin: baseUrl }));
+  app.route(
+    "/admin",
+    adminStatic(undefined, { origin: baseUrl, replay: deps.config.replay?.origins }),
+  );
   // The host's home is the admin: the only page of this host a person opens by its address.
   app.get("/", (c) => c.redirect("/admin/", 302));
   // Hits are summed in memory between flushes: a server writes them before it stops.

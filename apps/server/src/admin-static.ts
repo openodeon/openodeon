@@ -8,6 +8,8 @@
  *   them (SPA fallback). Missing files with an extension are 404.
  * - A `.br` or `.gz` file written next to an asset at build time is sent when the client accepts it.
  * - HTML responses carry a Content-Security-Policy: scripts and connections only from this origin.
+ *   An install with session replay (`ODEON_REPLAY_POSTHOG_KEY`) also connects to its PostHog; the
+ *   recorder is part of the admin's own files.
  *   WebAssembly may compile (`'wasm-unsafe-eval'`, the site editor's core), and the admin may frame
  *   its own origin (the editor's preview).
  * - `preview.html` is the site editor's preview frame and `app-preview.html` the app's phone
@@ -64,23 +66,26 @@ const COMPRESSIBLE = new Set([
   ".pbf",
 ]);
 
-export const ADMIN_CSP = [
-  "default-src 'self'",
-  // WebAssembly compiles (the site editor's core) and nothing else that `unsafe-eval` covers.
-  "script-src 'self' 'wasm-unsafe-eval'",
-  // Radix and the drag and drop library set inline styles.
-  "style-src 'self' 'unsafe-inline'",
-  // Media files too: the admin reads them by their path, not at the host their public URL names.
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  // The site editor's preview, `preview.html`.
-  "frame-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+/** The admin's policy. `replay` is the origins of the install's PostHog, when it has one. */
+export function adminCsp(replay: readonly string[] = []): string {
+  return [
+    "default-src 'self'",
+    // WebAssembly compiles (the site editor's core) and nothing else that `unsafe-eval` covers.
+    "script-src 'self' 'wasm-unsafe-eval'",
+    // Radix and the drag and drop library set inline styles.
+    "style-src 'self' 'unsafe-inline'",
+    // Media files too: the admin reads them by their path, not at the host their public URL names.
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    ["connect-src 'self'", ...replay].join(" "),
+    // The site editor's preview, `preview.html`.
+    "frame-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+}
 
 /** The preview frames: the site editor's and the app's phone. */
 export const PREVIEW_DOCUMENTS: readonly string[] = ["preview.html", "app-preview.html"];
@@ -112,6 +117,8 @@ export function previewCsp(origin: string): string {
 export interface AdminStaticOptions {
   /** The origin of `ODEON_BASE_URL`, for the policy of the preview frames. */
   origin?: string;
+  /** The origins of the install's PostHog, when the admin's sessions are recorded. */
+  replay?: readonly string[];
 }
 
 export const DEFAULT_ADMIN_DIR = fileURLToPath(new URL("../../admin/dist/", import.meta.url));
@@ -134,6 +141,7 @@ async function file(path: string): Promise<Found | null> {
 export function adminStatic(dir: string = DEFAULT_ADMIN_DIR, options: AdminStaticOptions = {}) {
   const root = normalize(dir.endsWith(sep) ? dir : dir + sep);
   const origin = options.origin ? new URL(options.origin).origin : "";
+  const csp = adminCsp(options.replay);
   const app = new Hono();
 
   const send = async (c: Context, rel: string, fallback: boolean): Promise<Response> => {
@@ -160,7 +168,7 @@ export function adminStatic(dir: string = DEFAULT_ADMIN_DIR, options: AdminStati
       headers["referrer-policy"] = "same-origin";
       headers["x-frame-options"] = "SAMEORIGIN";
     } else if (ext === ".html") {
-      headers["content-security-policy"] = ADMIN_CSP;
+      headers["content-security-policy"] = csp;
       headers["referrer-policy"] = "same-origin";
       headers["x-frame-options"] = "DENY";
     }

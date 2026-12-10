@@ -215,6 +215,18 @@ const env = z
     // logo of the site a web link leads to, which visitors' browsers and the apps load from
     // img.logo.dev. Unset: no logos, and nothing asks logo.dev for anything.
     ODEON_LOGO_DEV_TOKEN: optional.pipe(logoDevTokenSchema.optional()),
+    // Session replay of the admin, for the operator to see where organizers struggle: a PostHog
+    // project token (`phc_…`) and the address of its API (`https://eu.i.posthog.com`). Both or
+    // none. With them the admin records the sessions of signed-in members, as they see them
+    // except what they type into fields, and sends them to that PostHog. Unset: the admin loads no recorder and nothing
+    // reaches PostHog.
+    ODEON_REPLAY_POSTHOG_KEY: optional.pipe(
+      z
+        .string()
+        .regex(/^phc_[A-Za-z0-9_-]{8,128}$/)
+        .optional(),
+    ),
+    ODEON_REPLAY_POSTHOG_HOST: optional.pipe(z.url({ protocol: /^https$/ }).optional()),
     // The install's Stripe App (packages/core/src/tickets/stripe-app.ts), which connects a
     // payment account in one step. Per mode, all three or none: the app's install link of that
     // mode, an API key of the operator's Stripe account that exchanges tokens, and the signing
@@ -252,6 +264,14 @@ const env = z
             message: `required with the other ${prefix}_ settings`,
           });
         }
+      }
+    }
+    for (const [set, other] of [
+      ["ODEON_REPLAY_POSTHOG_KEY", "ODEON_REPLAY_POSTHOG_HOST"],
+      ["ODEON_REPLAY_POSTHOG_HOST", "ODEON_REPLAY_POSTHOG_KEY"],
+    ] as const) {
+      if (e[set] && !e[other]) {
+        ctx.addIssue({ code: "custom", path: [other], message: `required with ${set}` });
       }
     }
     // One secret in both places would make rotating the auth secret rotate the secrets key too.
@@ -343,6 +363,8 @@ export interface Config {
   movedMonths: number;
   /** Logos beside web links: the install's logo.dev publishable key, null without one. */
   logoDevToken: string | null;
+  /** Session replay of the admin: the PostHog project it is sent to, null without one. */
+  replay: ReplayConfig | null;
   /** The install's Stripe App, per mode it is set for; null without one. */
   stripeApp: StripeAppConfig | null;
   files:
@@ -373,6 +395,26 @@ function stripeAppOf(e: z.infer<typeof env>): StripeAppConfig | null {
   };
   if (!live && !test) return null;
   return { ...(live ? { live } : {}), ...(test ? { test } : {}) };
+}
+
+export interface ReplayConfig {
+  /** The PostHog project token. Public: the admin sends it with every recording. */
+  key: string;
+  /** The origin of PostHog's API. */
+  host: string;
+  /** The origins the admin connects to: the API's and the one the project's settings come from. */
+  origins: string[];
+}
+
+function replayOf(key: string, hostUrl: string): ReplayConfig {
+  const host = new URL(hostUrl).origin;
+  // PostHog Cloud serves a project's settings from a host beside the API's.
+  const cloud = /^https:\/\/(us|eu)\.i\.posthog\.com$/.exec(host);
+  return {
+    key,
+    host,
+    origins: cloud ? [host, `https://${cloud[1]}-assets.i.posthog.com`] : [host],
+  };
 }
 
 export function loadConfig(source: Record<string, string | undefined> = process.env): Config {
@@ -428,6 +470,10 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     appLinks: { matching: e.ODEON_APP_LINK_MATCHING === "true" },
     movedMonths: e.ODEON_MOVED_MONTHS,
     logoDevToken: e.ODEON_LOGO_DEV_TOKEN ?? null,
+    replay:
+      e.ODEON_REPLAY_POSTHOG_KEY && e.ODEON_REPLAY_POSTHOG_HOST
+        ? replayOf(e.ODEON_REPLAY_POSTHOG_KEY, e.ODEON_REPLAY_POSTHOG_HOST)
+        : null,
     stripeApp: stripeAppOf(e),
     mail:
       e.ODEON_SMTP_URL && e.ODEON_MAIL_FROM

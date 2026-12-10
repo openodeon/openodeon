@@ -31,6 +31,25 @@ function app(withBuild = true) {
 }
 
 describe("the admin at /admin", () => {
+  it("connects to the install's PostHog when sessions are recorded", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "odeon-admin-replay-"));
+    writeFileSync(join(dir, "index.html"), "<!doctype html><div id=root></div>");
+    const a = new Hono();
+    a.route(
+      "/admin",
+      adminStatic(dir, {
+        replay: ["https://eu.i.posthog.com", "https://eu-assets.i.posthog.com"],
+      }),
+    );
+    const csp = (await a.request("/admin/")).headers.get("content-security-policy")!.split("; ");
+    expect(csp).toEqual(
+      expect.arrayContaining([
+        "script-src 'self' 'wasm-unsafe-eval'",
+        "connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com",
+      ]),
+    );
+  });
+
   it("serves index.html uncached, with a Content-Security-Policy", async () => {
     const res = await app().request("/admin/");
     expect(res.status).toBe(200);

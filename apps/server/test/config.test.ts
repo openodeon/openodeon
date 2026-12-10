@@ -179,6 +179,40 @@ it("has link logos only with a logo.dev publishable key", () => {
   );
 });
 
+it("records the admin's sessions only with a PostHog project and its address", () => {
+  expect(loadConfig(base).replay).toBeNull();
+  expect(
+    loadConfig({
+      ...base,
+      ODEON_REPLAY_POSTHOG_KEY: "phc_AbCdEf123456",
+      ODEON_REPLAY_POSTHOG_HOST: "https://eu.i.posthog.com/",
+    }).replay,
+  ).toEqual({
+    key: "phc_AbCdEf123456",
+    host: "https://eu.i.posthog.com",
+    origins: ["https://eu.i.posthog.com", "https://eu-assets.i.posthog.com"],
+  });
+  // A PostHog of one's own serves everything from one host.
+  expect(
+    loadConfig({
+      ...base,
+      ODEON_REPLAY_POSTHOG_KEY: "phc_AbCdEf123456",
+      ODEON_REPLAY_POSTHOG_HOST: "https://posthog.example",
+    }).replay?.origins,
+  ).toEqual(["https://posthog.example"]);
+  expect(() => loadConfig({ ...base, ODEON_REPLAY_POSTHOG_KEY: "phc_AbCdEf123456" })).toThrow(
+    /ODEON_REPLAY_POSTHOG_HOST/,
+  );
+  // A personal API key reads the project's data.
+  expect(() =>
+    loadConfig({
+      ...base,
+      ODEON_REPLAY_POSTHOG_KEY: "phx_AbCdEf123456",
+      ODEON_REPLAY_POSTHOG_HOST: "https://eu.i.posthog.com",
+    }),
+  ).toThrow(/ODEON_REPLAY_POSTHOG_KEY/);
+});
+
 it("makes media URLs on the API's address unless another origin is named", () => {
   expect(loadConfig(base).media.baseUrl).toBe("http://localhost:3000");
   const media = { ...base, ODEON_MEDIA_BASE_URL: "https://media.example.test" };
