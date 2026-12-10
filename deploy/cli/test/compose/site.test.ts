@@ -152,6 +152,7 @@ describe("odeon site domains verify", () => {
       redirect: false,
       customDomain: false,
       app: false,
+      tickets: true,
       attribution: true,
     });
     expect(audit("operator.site_domain_verify")).toBe("org-a site_domain");
