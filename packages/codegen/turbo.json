@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The tests compare what the generators write with the committed files, which live where they
+    // are used: they are named here so that a change to them tests the generators again.
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/ios/Generated/**",
+        "$TURBO_ROOT$/apps/ios/Resources/Localizable.xcstrings",
+        "$TURBO_ROOT$/apps/android/generated/**",
+        "$TURBO_ROOT$/apps/server/mcp/**",
+        "$TURBO_ROOT$/crates/core/src/generated/**",
+        "$TURBO_ROOT$/packages/i18n/catalogs/app/**",
+        "$TURBO_ROOT$/packages/schema/generated/**"
+      ]
+    }
+  }
+}

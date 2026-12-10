@@ -15,7 +15,7 @@
         "$TURBO_ROOT$/rust-toolchain.toml"
       ]
     },
-    // The binding's tests load what its build writes.
+    // The binding's tests load what its build writes, and read the schema's vectors.
     "test": {
       "dependsOn": ["build", "^build"],
       "inputs": [
@@ -25,7 +25,8 @@
         "$TURBO_ROOT$/crates/store/**",
         "$TURBO_ROOT$/Cargo.toml",
         "$TURBO_ROOT$/Cargo.lock",
-        "$TURBO_ROOT$/rust-toolchain.toml"
+        "$TURBO_ROOT$/rust-toolchain.toml",
+        "$TURBO_ROOT$/packages/schema/vectors/**"
       ]
     }
   }

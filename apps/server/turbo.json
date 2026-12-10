@@ -1,0 +1,16 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The tests read the operator's audit query from the cli and compare the server's output with
+    // the copy the decoders are verified against. Neither is a dependency of the package: they are
+    // named here so that a change to them tests the server again.
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/deploy/cli/src/**",
+        "$TURBO_ROOT$/packages/codegen/verify/server/**"
+      ]
+    }
+  }
+}

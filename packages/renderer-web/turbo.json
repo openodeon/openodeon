@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The tests compare the app screens' tokens and drawings with the iPhone app's theme and golden
+    // images, named here so that a change to them tests the renderer again.
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/ios/Sources/ThemeEngine/**",
+        "$TURBO_ROOT$/apps/ios/OpenodeonSnapshotTests/__Snapshots__/**"
+      ]
+    }
+  }
+}
