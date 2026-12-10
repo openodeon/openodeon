@@ -1,10 +1,11 @@
 # Every `run` step is a command that also runs locally.
 #
-# Runners are GitHub's own, which cost nothing on a public repository, for every job but `ios`:
-# ubuntu-24.04, and xcode-27 for the macOS jobs, the image with Xcode 27, the major apps/ios is
-# built with. `ios` runs on Blacksmith's six-core Mac (docs.blacksmith.sh/blacksmith-runners/overview),
-# which boots the same image: GitHub's three-core one takes eight minutes to boot the simulator
-# and forty for the job. There the upstream cache actions are served by Blacksmith's cache.
+# The Linux jobs run on GitHub's own runners (ubuntu-24.04), which cost nothing on a public
+# repository. The macOS jobs (`ios`, the Mac build of `napi`, the Swift decoders) run on
+# Blacksmith's six-core Mac, its smallest (docs.blacksmith.sh/blacksmith-runners/overview), whose
+# image carries Xcode 27, the major apps/ios is built with. GitHub's three-core Mac takes eight
+# minutes to boot the simulator and forty for `ios`, and its Macs are few, so a job waits for
+# one. On Blacksmith the upstream cache actions are served by Blacksmith's cache.
 # Rust comes from rust-toolchain.toml through the rustup preinstalled on the runners.
 # Every job has a timeout, a little over twice what it takes: a job that hangs stops there.
 # Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
@@ -176,7 +177,7 @@ jobs:
         include:
           - { target: linux-x64-gnu, runner: ubuntu-24.04 }
           - { target: linux-arm64-gnu, runner: ubuntu-24.04-arm }
-          - { target: darwin-arm64, runner: xcode-27 }
+          - { target: darwin-arm64, runner: blacksmith-6vcpu-macos-27 }
     name: napi (${{ matrix.target }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
@@ -217,7 +218,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { lang: swift, runner: xcode-27 }
+          - { lang: swift, runner: blacksmith-6vcpu-macos-27 }
           - { lang: kotlin, runner: ubuntu-24.04 }
           - { lang: rust, runner: ubuntu-24.04 }
     name: decoders (${{ matrix.lang }})

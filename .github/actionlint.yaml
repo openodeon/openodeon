@@ -1,5 +1,5 @@
 # Labels actionlint does not know: GitHub's Xcode 27 image (github.com/actions/runner-images) and
-# Blacksmith's Mac, where the jobs that boot the iOS simulator run.
+# Blacksmith's Mac, where ci's macOS jobs and the job of openodeon-go that boots the iOS simulator run.
 self-hosted-runner:
   labels:
     - xcode-27
