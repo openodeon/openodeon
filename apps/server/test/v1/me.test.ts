@@ -31,11 +31,13 @@ it("names the user, the organization, the role and its permissions", async () =>
   expect(me.role).toBe("owner");
   expect(me.scopes).toBeNull();
   expect(me.permissions).toContain("audit:read");
-  // No tile source here: maps have no streets. No contact address for products either.
+  // No tile source here: maps have no streets. No contact address for products either, and no
+  // PostHog project to record sessions in.
   expect(me.instance).toEqual({
     mapTiles: false,
     mail: false,
     products: { contactUrl: null },
+    replay: null,
     source: sourceOffer(),
   });
   expect(me.roles.find((r) => r.role === "translator")?.permissions).toEqual([
