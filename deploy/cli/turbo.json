@@ -1,0 +1,16 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The cli imports packages/core's sources by path and its tests sign with the release's script.
+    // Neither is a dependency of the package: they are named here so that a change to them tests the
+    // cli again.
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/core/src/**",
+        "$TURBO_ROOT$/scripts/release/**"
+      ]
+    }
+  }
+}

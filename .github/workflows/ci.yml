@@ -8,8 +8,9 @@
 # Rust comes from rust-toolchain.toml through the rustup preinstalled on the runners.
 # Every job has a timeout, a little over twice what it takes: a job that hangs stops there.
 # Cargo's downloads and target directory are cached per kind of build (.github/actions/cargo-cache).
-# The slow jobs run only for a change that reaches them (job `changes`, scripts/ci/changes.ts);
-# a run started by hand runs them all.
+# Every job but lint runs only for a change that reaches what it reads, and `test` runs the tests
+# of the packages the change reaches (job `changes`, scripts/ci/changes.ts, whose summary says
+# why each job runs); a run started by hand runs them all.
 # A change to nothing but files no job reads starts no run, so images.yml builds nothing for it
 # either: the markdown, the images of the README (assets/), the issue templates and the git hooks.
 # The markdown a job does read still starts one: CONTRACT.md (a test of packages/core), the
@@ -40,7 +41,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Which of the slow jobs this change needs. They run as well when this job fails.
+  # Which of the jobs this change needs. They run as well when this job fails.
   changes:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -49,22 +50,30 @@ jobs:
       # The commit of the last run that passed.
       actions: read
     outputs:
+      test: ${{ steps.jobs.outputs.test }}
+      test_filter: ${{ steps.jobs.outputs.test_filter }}
+      client_size: ${{ steps.jobs.outputs.client_size }}
+      api: ${{ steps.jobs.outputs.api }}
+      rust: ${{ steps.jobs.outputs.rust }}
+      napi: ${{ steps.jobs.outputs.napi }}
+      wasm: ${{ steps.jobs.outputs.wasm }}
+      decoders: ${{ steps.jobs.outputs.decoders }}
       ios: ${{ steps.jobs.outputs.ios }}
       android: ${{ steps.jobs.outputs.android }}
-      rust: ${{ steps.jobs.outputs.rust }}
       admin_e2e: ${{ steps.jobs.outputs.admin_e2e }}
       compose: ${{ steps.jobs.outputs.compose }}
     steps:
+      # The branch's history without the files' contents: the change is told from the commits.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
+          fetch-depth: 0
+          filter: blob:none
+      # turbo, which tells the packages a change reaches.
+      - uses: ./.github/actions/setup
       - id: jobs
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         # bash, named, stops at the script's failure and not at tee's success.
         shell: bash
         run: node scripts/ci/changes.ts --github | tee -a "$GITHUB_OUTPUT"
@@ -103,6 +112,8 @@ jobs:
       - run: node scripts/licenses/licenses.ts rust --check
 
   test:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.test != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -122,9 +133,19 @@ jobs:
           name: bindings
       # The site's browser test (apps/site/test/browser.test.ts) drives Chromium.
       - run: pnpm --filter @openodeon/site exec playwright install --with-deps chromium
-      # Postgres 17 and MinIO through testcontainers, on the runner's Docker.
-      - run: pnpm test
-      - run: pnpm client:size
+      # Postgres 17 and MinIO through testcontainers, on the runner's Docker. The filters name the
+      # packages the change reaches; none is every package (`pnpm test`).
+      - env:
+          FILTERS: ${{ needs.changes.outputs.test_filter }}
+        run: |
+          # shellcheck disable=SC2086 # A word for each filter.
+          pnpm exec turbo run test $FILTERS
+      # The client's size, when the change reaches renderer-web: its build, which the tests of a
+      # package on it have run already.
+      - if: ${{ needs.changes.outputs.client_size != 'false' }}
+        run: pnpm exec turbo run build --filter=@openodeon/renderer-web
+      - if: ${{ needs.changes.outputs.client_size != 'false' }}
+        run: pnpm client:size
 
   rust:
     needs: changes
@@ -148,7 +169,7 @@ jobs:
 
   napi:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.napi != 'false' }}
     strategy:
       fail-fast: false
       matrix:
@@ -172,7 +193,7 @@ jobs:
 
   wasm:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.wasm != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -190,6 +211,8 @@ jobs:
       - run: pnpm wasm:size
 
   decoders:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.decoders != 'false' }}
     strategy:
       fail-fast: false
       matrix:
@@ -379,6 +402,8 @@ jobs:
   # `pnpm contract:breaking` against the releases (its warnings against the base branch), with
   # their `--self-test`s.
   api:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.api != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

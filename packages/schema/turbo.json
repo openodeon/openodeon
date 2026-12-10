@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The tests run the script that bundles an event's content, named here so that a change to it
+    // tests the schema again.
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/bundle-content.sh"]
+    }
+  }
+}

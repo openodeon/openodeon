@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // The tests run on a database made by packages/db, which is not a dependency of the package:
+    // it is named here so that a change to it tests the site again.
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/db/**"]
+    }
+  }
+}

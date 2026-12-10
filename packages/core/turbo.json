@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // A test reads the image sizes CONTRACT.md documents, named here so that a change to it tests the
+    // package again.
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/CONTRACT.md"]
+    }
+  }
+}
