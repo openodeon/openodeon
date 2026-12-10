@@ -16,7 +16,8 @@ mkdir -p "$CACHE"
 fetch() {
   jar="kotlinx-serialization-$1-jvm-$VERSION.jar"
   if [ ! -f "$CACHE/$jar" ]; then
-    curl -fsSL -o "$CACHE/$jar.tmp" "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-$1-jvm/$VERSION/$jar"
+    # Maven Central answers 429 to an address that asks too often, which a shared runner's is.
+    curl -fsSL --retry 5 --retry-all-errors --retry-max-time 120 -o "$CACHE/$jar.tmp" "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-$1-jvm/$VERSION/$jar"
     mv "$CACHE/$jar.tmp" "$CACHE/$jar"
   fi
   echo "$2  $CACHE/$jar" | shasum -a 256 -c - >/dev/null

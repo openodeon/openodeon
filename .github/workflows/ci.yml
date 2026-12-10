@@ -195,6 +195,12 @@ jobs:
         uses: fwilhe2/setup-kotlin@b325539ca8f6e1d9ee04efed06f49bdbf5426dbb # v2.1
         with:
           version: 2.4.21
+      # The serialization jars verify-kotlin.sh downloads from Maven Central.
+      - if: matrix.lang == 'kotlin'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: packages/codegen/.cache/kotlin
+          key: kotlin-jars-${{ hashFiles('packages/codegen/scripts/verify-kotlin.sh') }}
       # The generated decoders against the cases and the server's output. Decoders frozen from a
       # superseded protocol run here too, once one exists.
       - run: sh packages/codegen/scripts/verify-${{ matrix.lang }}.sh
