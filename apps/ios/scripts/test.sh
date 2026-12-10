@@ -88,9 +88,7 @@ xcodebuild -resolvePackageDependencies -project Openodeon.xcodeproj -scheme Open
 node "$root/scripts/licenses/licenses.ts" ios "$ios/build/dd/SourcePackages/checkouts" --check
 fi
 
-# Booted before xcodebuild asks for it: a first boot takes minutes on a small machine, and
-# xcodebuild's own wait for the simulator is the part of a test run that hangs.
-sim=$(sh scripts/simulator.sh --boot)
+sim=$(sh scripts/simulator.sh)
 
 # run_tests <scheme> <-only-testing arguments, or "all"> [xcodebuild arguments]
 run_tests() {

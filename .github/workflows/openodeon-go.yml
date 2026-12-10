@@ -11,8 +11,10 @@
 # - dry_run builds unsigned instead (an iOS simulator app, an Android debug APK), with no secrets
 #   and no upload.
 #
-# Runners are GitHub's own, which cost nothing on a public repository. The macOS jobs run on
-# xcode-27, the image with Xcode 27, the major apps/ios is built with (BUILD_TOOLCHAIN).
+# Runners are GitHub's own, which cost nothing on a public repository: the macOS jobs run on
+# xcode-27, the image with Xcode 27, the major apps/ios is built with (BUILD_TOOLCHAIN). `test-ios`
+# alone runs on Blacksmith's six-core Mac, which boots the same image: the simulator takes minutes
+# to boot on GitHub's three-core one (ci.yml).
 name: openodeon-go
 run-name: >-
   openodeon Go ${{ inputs.version }} (${{ github.run_number }}), ${{ inputs.platform }}${{ inputs.dry_run && ', dry run' || '' }}
@@ -130,7 +132,7 @@ jobs:
   test-ios:
     needs: core-ios
     if: inputs.platform != 'android'
-    runs-on: xcode-27
+    runs-on: blacksmith-6vcpu-macos-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
