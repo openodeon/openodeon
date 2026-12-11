@@ -684,7 +684,9 @@ function SubPools({
           </Button>
         ) : null}
       </div>
-      {pools.isLoading ? null : sub.length ? (
+      {pools.isLoading ? (
+        <Loading shape="text" count={2} />
+      ) : sub.length ? (
         <ul className="flex flex-col gap-1.5">
           {sub.map((p) => (
             <li

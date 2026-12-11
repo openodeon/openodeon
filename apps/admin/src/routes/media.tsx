@@ -19,7 +19,6 @@ import {
   EmptyState,
   Input,
   Select,
-  Spinner,
   Switch,
   Table,
   TBody,
@@ -367,9 +366,7 @@ export function MediaLibraryPage() {
       </FilterBar>
 
       {list.isLoading ? (
-        <div className="flex justify-center p-8">
-          <Spinner />
-        </div>
+        <Loading shape={view === "grid" ? "tiles" : "table"} thumbnail />
       ) : list.error ? (
         <LoadError error={list.error} retry={() => void list.refetch()} />
       ) : loaded.length === 0 ? (

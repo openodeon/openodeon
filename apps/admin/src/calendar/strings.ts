@@ -48,7 +48,6 @@ export const CAL = {
   undo: msg("admin.calendar.undo", "Undo"),
   undone: msg("admin.calendar.undone", "Moved back."),
   moveFailed: msg("admin.calendar.move_failed", "“{name}” was not moved: {reason}"),
-  loading: msg("admin.ui.loading", "Loading…"),
   retry: msg("admin.page.retry", "Try again"),
   season: msg("admin.calendar.season", "Season {name}"),
 };

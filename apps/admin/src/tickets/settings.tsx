@@ -671,7 +671,9 @@ function TestCheckoutCard() {
       <p className="text-sm text-muted-foreground">{t(TQ.testBody)}</p>
       {!hasTestAccount ? (
         <Alert tone="info">{t(TQ.testNoAccount)}</Alert>
-      ) : q.isLoading ? null : q.error ? (
+      ) : q.isLoading ? (
+        <Loading shape="text" count={1} />
+      ) : q.error ? (
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : q.data ? (
         <>
@@ -750,7 +752,9 @@ function SigningKeysCard() {
         {t(TQ.keys)}
       </h2>
       <p className="text-sm text-muted-foreground">{t(TQ.keysBody)}</p>
-      {q.isLoading ? null : q.error ? (
+      {q.isLoading ? (
+        <Loading shape="text" count={1} />
+      ) : q.error ? (
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : q.data ? (
         <div className="flex flex-wrap items-center justify-between gap-2">

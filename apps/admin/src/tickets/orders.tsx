@@ -384,7 +384,7 @@ function Orders() {
         </FilterBar>
         {exporting.error ? <Alert tone="danger">{errorMessage(t, exporting.error)}</Alert> : null}
         {list.isLoading ? (
-          <Loading shape="list" />
+          <Loading shape="table" />
         ) : list.error ? (
           <LoadError error={list.error} retry={() => void list.refetch()} />
         ) : rows.length === 0 ? (

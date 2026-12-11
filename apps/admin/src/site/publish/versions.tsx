@@ -6,7 +6,7 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { SiteDiff, SiteVersion } from "@openodeon/sdk";
-import { Alert, Badge, Button, cn, Dialog, EmptyState, Spinner, useToast } from "@openodeon/ui";
+import { Alert, Badge, Button, cn, Dialog, EmptyState, useToast } from "@openodeon/ui";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ChevronDown, History, RotateCcw, Undo2, WifiOff } from "lucide-react";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import { useEventCtx } from "../../content/context.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { LoadError, PageHeader, useDocumentTitle } from "../../shell/page.tsx";
+import { LoadError, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { useDraftStore } from "../draft/context.tsx";
 import { DiffChanges, DiffWarnings, diffSummary } from "./diff.tsx";
 import { fullOrganizationQuery } from "../../auth/queries.ts";
@@ -134,7 +134,7 @@ export function VersionsScreen() {
       <section aria-labelledby="site-screen-title" className="flex max-w-4xl flex-col gap-4">
         {unpublishError ? <Alert tone="danger">{errorMessage(t, unpublishError)}</Alert> : null}
         {q.isLoading ? (
-          <Spinner />
+          <Loading shape="rows" />
         ) : q.error ? (
           <LoadError error={q.error} retry={() => void q.refetch()} />
         ) : !versions.length ? (
@@ -303,7 +303,7 @@ function CompareWithLive({ from, to }: { from: number; to: number }) {
   const q = useVersionDiff(from, to);
   const { lookup, pageTitle } = draftLookups(store, ctx.locales);
   const formName = useFormNames(q.data);
-  if (q.isLoading) return <Spinner />;
+  if (q.isLoading) return <Loading shape="text" />;
   if (q.error) return <Alert tone="danger">{errorMessage(t, q.error)}</Alert>;
   if (!q.data) return null;
   return (

@@ -14,13 +14,13 @@ import {
   Dialog,
   Field,
   Input,
-  Spinner,
   Table,
   TBody,
   Td,
   Th,
   THead,
   Tr,
+  Skeleton,
 } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -167,13 +167,7 @@ function Share({ identity, close }: { identity: AppIdentity; close: () => void }
       <p className="text-sm text-muted-foreground">{t(SA.what)}</p>
       <figure className="mx-auto flex w-full max-w-56 flex-col items-center gap-2">
         <div className="w-full overflow-hidden rounded-xl bg-white ring-1 ring-border">
-          <Suspense
-            fallback={
-              <div className="flex aspect-square w-full items-center justify-center">
-                <Spinner />
-              </div>
-            }
-          >
+          <Suspense fallback={<Skeleton className="aspect-square w-full rounded-none" />}>
             <QrCode value={url} label={t(SA.qr)} />
           </Suspense>
         </div>

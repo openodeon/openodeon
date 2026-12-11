@@ -42,7 +42,7 @@ export function MailPage() {
   const { org, can } = useOrg();
   useDocumentTitle(t(ML.title));
   const q = useQuery(mailIdentityQuery(org.id));
-  if (q.isLoading) return <Loading />;
+  if (q.isLoading) return <Loading shape="form" />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   return (
     <>

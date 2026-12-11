@@ -117,7 +117,7 @@ function Reports() {
   const header = (
     <PageHeader title={t(RP.title)} description={settings ? t(RP.intro) : undefined} />
   );
-  if (settingsQ.isLoading) return <Loading shape="list" />;
+  if (settingsQ.isLoading) return <Loading shape="table" />;
   if (settingsQ.error) return <LoadError error={settingsQ.error} />;
   if (!settings) {
     return (
@@ -138,7 +138,7 @@ function Reports() {
             {t(RP.sales)}
           </h2>
           {sales.isLoading ? (
-            <Loading shape="list" />
+            <Loading shape="table" />
           ) : sales.error ? (
             <LoadError error={sales.error} retry={() => void sales.refetch()} />
           ) : sales.data ? (

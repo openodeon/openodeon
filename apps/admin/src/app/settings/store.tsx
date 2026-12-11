@@ -96,7 +96,7 @@ function StoreCredentialCards() {
   const { event } = useEventCtx();
   const qc = useQueryClient();
   const q = useQuery(storeCredentialsQuery(org.id, event.id));
-  if (q.isLoading) return <Loading shape="form" />;
+  if (q.isLoading) return <Loading shape="cards" count={3} />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const c = q.data;
   const set = (next: StoreCredentials) =>

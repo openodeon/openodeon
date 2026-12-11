@@ -323,7 +323,7 @@ function Entries({
       />
       <ResourceTabs current={r} />
       {entries.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="rows" />
       ) : entries.error ? (
         <LoadError error={entries.error} retry={() => entries.refetch()} />
       ) : rows.length === 0 ? (

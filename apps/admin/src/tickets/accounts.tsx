@@ -100,7 +100,7 @@ export function PaymentAccountsScreen() {
         }
       />
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : !q.data?.length ? (

@@ -44,7 +44,7 @@ function renderAt(at: string, path: string, ui: React.ReactNode) {
 }
 
 describe("Loading", () => {
-  it.each(["list", "form", "cards", "spinner"] as const)(
+  it.each(["list", "table", "rows", "form", "cards", "tiles", "text", "spinner"] as const)(
     "announces itself once as a busy status (%s)",
     (shape) => {
       renderInApp(<Loading shape={shape} />);
@@ -66,6 +66,22 @@ describe("Loading", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("draws a skeleton of the screen's own in place of a shape", () => {
+    renderInApp(
+      <Loading>
+        <div data-testid="own" />
+      </Loading>,
+    );
+    const status = screen.getByRole("status");
+    expect(status.textContent).toMatch(/^Loading/);
+    expect(screen.getByTestId("own").closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it("draws as many rows as it is told", () => {
+    const { container } = renderInApp(<Loading shape="rows" count={2} />);
+    expect(container.querySelectorAll(".rounded-lg.border")).toHaveLength(2);
   });
 
   it("shows at once when it continues a load whose placeholder was showing", () => {
@@ -94,9 +110,13 @@ describe("Loading", () => {
     expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/")).toBe("cards");
     expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/c/$resource")).toBe("list");
     expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/c/$resource/$id")).toBe("form");
-    expect(loadingShapeOf("/o/$org/members")).toBe("list");
+    expect(loadingShapeOf("/o/$org/members")).toBe("table");
+    expect(loadingShapeOf("/o/$org/audit")).toBe("list");
+    expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/lineup")).toBe("rows");
+    expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/site/versions")).toBe("rows");
     expect(loadingShapeOf("/o/$org/e/$event/settings")).toBe("form");
-    expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/app/settings/push")).toBe("form");
+    expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/app/settings/push")).toBe("cards");
+    expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/tickets/settings")).toBe("form");
     expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/site/pages/$page")).toBe("spinner");
     expect(loadingShapeOf("/o/$org/e/$event/ed/$edition/maps/$map")).toBe("spinner");
     expect(loadingShapeOf("/sign-in")).toBe("spinner");

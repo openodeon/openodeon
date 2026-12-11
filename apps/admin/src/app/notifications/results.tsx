@@ -11,7 +11,6 @@ import {
   Dialog,
   Progress,
   Select,
-  Spinner,
   Table,
   TBody,
   Td,
@@ -29,6 +28,7 @@ import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
 import { progress, type Notification } from "./model.ts";
 import { deliveriesQuery } from "./queries.ts";
 import { NS } from "./strings.tsx";
+import { Loading } from "../../shell/page.tsx";
 
 export const NR = {
   heading: msg("admin.app.notifications.results", "Results"),
@@ -207,7 +207,7 @@ function Deliveries({ id }: { id: string }) {
         ))}
       </Select>
       {q.isLoading ? (
-        <Spinner />
+        <Loading shape="table" count={4} />
       ) : q.error ? (
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : rows.length === 0 ? (

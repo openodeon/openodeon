@@ -137,7 +137,7 @@ export function StringsPage({ catalog }: { catalog: Catalog }) {
         </Alert>
       ) : null}
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="rows" />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : !matching.length ? (

@@ -5,7 +5,7 @@
  * how many shapes came and how many lost what they stood for.
  */
 import { EventMap } from "@openodeon/schema";
-import { Alert, Button, Dialog, Field, Input, Select, Spinner } from "@openodeon/ui";
+import { Alert, Button, Dialog, Field, Input, Select, Skeleton } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Copy, Plus } from "lucide-react";
@@ -251,7 +251,7 @@ function CopyMap() {
           </Field>
           <Field label={t(MS.copyMap)}>
             {maps.isLoading ? (
-              <Spinner />
+              <Skeleton className="h-9 w-full" />
             ) : list.length ? (
               <Select value={chosen} onChange={(e) => setMapId(e.target.value)}>
                 {list.map((m) => (

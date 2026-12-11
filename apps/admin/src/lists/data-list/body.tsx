@@ -4,12 +4,12 @@ import { Link } from "@tanstack/react-router";
 import { Inbox, Plus, Search, Trash2, Undo2 } from "lucide-react";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { TableSkeleton } from "./skeleton.tsx";
 import { DL } from "./strings.ts";
 import { ListTable } from "./table.tsx";
 import { ClearFilters } from "./toolbar.tsx";
 import type { DataListProps } from "./types.ts";
 import type { ListState } from "./use-data-list.ts";
+import { Loading } from "../../shell/page.tsx";
 
 export function ListBody({
   spec,
@@ -43,13 +43,7 @@ export function ListBody({
     !deleted;
 
   if (q.isLoading) {
-    return (
-      <TableSkeleton
-        checkbox={withCheckbox}
-        thumbnail={Boolean(spec.thumbnail)}
-        label={t(DL.loading)}
-      />
-    );
+    return <Loading shape="table" checkbox={withCheckbox} thumbnail={Boolean(spec.thumbnail)} />;
   }
   if (q.error) {
     return (

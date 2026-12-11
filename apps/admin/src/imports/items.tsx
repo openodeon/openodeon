@@ -11,7 +11,6 @@ import {
   Button,
   EmptyState,
   Select,
-  Spinner,
   Table,
   TBody,
   Td,
@@ -29,7 +28,7 @@ import { resourceByKey } from "../content/resources.ts";
 import { errorMessage } from "../i18n/errors.ts";
 import { useFormat } from "../i18n/format.ts";
 import { useT } from "../i18n/i18n.tsx";
-import { FilterBar } from "../shell/page.tsx";
+import { FilterBar, Loading } from "../shell/page.tsx";
 
 const M = {
   title: msg("admin.import.items.title", "Row by row"),
@@ -111,11 +110,7 @@ export function ImportItems({
 
   let body: ReactNode;
   if (q.isLoading) {
-    body = (
-      <div className="flex justify-center p-6">
-        <Spinner />
-      </div>
-    );
+    body = <Loading shape="table" />;
   } else if (q.error) {
     body = (
       <Alert

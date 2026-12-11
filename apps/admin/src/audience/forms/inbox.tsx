@@ -116,7 +116,7 @@ function Inbox() {
     <>
       <PageHeader title={t(SUB.inboxTitle)} />
       {all.isLoading ? (
-        <Loading />
+        <Loading shape="list" />
       ) : all.error ? (
         <LoadError error={all.error} retry={() => void all.refetch()} />
       ) : forms.size === 0 ? (

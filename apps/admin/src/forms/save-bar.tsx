@@ -115,7 +115,7 @@ export function SubmitButton({
   return (
     <Button type="submit" size="lg" className="min-w-28" {...props}>
       {pending ? (
-        <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+        <Loader2 className="animate-spin" aria-hidden="true" />
       ) : creating ? (
         <Plus aria-hidden="true" />
       ) : (

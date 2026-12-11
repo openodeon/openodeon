@@ -1235,7 +1235,7 @@ export function CodesReportScreen() {
   const report = useQuery(codeReportQuery(org.id, ctx.edition!.id));
   useDocumentTitle(t(CO.tabReport));
   const header = <PageHeader title={t(CO.title)} description={t(CO.reportIntro)} />;
-  if (settingsQ.isLoading || report.isLoading) return <Loading shape="list" />;
+  if (settingsQ.isLoading || report.isLoading) return <Loading shape="table" />;
   const error = settingsQ.error ?? report.error;
   if (error) return <LoadError error={error} retry={() => void report.refetch()} />;
   if (!settings) {

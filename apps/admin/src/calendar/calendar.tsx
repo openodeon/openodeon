@@ -36,7 +36,7 @@ import { DL } from "../lists/data-list.tsx";
 import { FilterPill } from "../lists/filter-pill.tsx";
 import { Segmented } from "../lists/segmented.tsx";
 import { useNow } from "../shell/now.ts";
-import { FilterBar, PrimaryActionButton, TopBarActions } from "../shell/page.tsx";
+import { FilterBar, PrimaryActionButton, TopBarActions, Loading } from "../shell/page.tsx";
 import type { ChipInfo } from "./chip.tsx";
 import { putInMonths, useCalendarMonths } from "./data.ts";
 import { useDrawTime, useSessionDrag, type DropTarget } from "./drag.ts";
@@ -331,10 +331,9 @@ export function SessionCalendar(props: SessionCalendarProps) {
     );
   } else if (loaded.loading) {
     body = (
-      <div role="status">
-        <span className="sr-only">{t(CAL.loading)}</span>
-        <Skeleton aria-hidden="true" className="h-[36rem] w-full rounded-lg" />
-      </div>
+      <Loading>
+        <Skeleton className="h-[36rem] w-full rounded-lg" />
+      </Loading>
     );
   } else if (view.scale === "month") {
     body = (

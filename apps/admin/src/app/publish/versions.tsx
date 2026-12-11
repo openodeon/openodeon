@@ -7,7 +7,7 @@
 import { findBlock } from "@openodeon/document";
 import { msg } from "@openodeon/i18n";
 import type { AppDiff, AppVersion } from "@openodeon/sdk";
-import { Alert, Badge, Button, cn, Dialog, EmptyState, Spinner } from "@openodeon/ui";
+import { Alert, Badge, Button, cn, Dialog, EmptyState } from "@openodeon/ui";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ChevronDown, History, Undo2 } from "lucide-react";
 import { useState } from "react";
@@ -18,7 +18,7 @@ import { useEventCtx } from "../../content/context.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { LoadError, PageHeader, useDocumentTitle } from "../../shell/page.tsx";
+import { LoadError, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { useMemberNames, V } from "../../site/publish/versions.tsx";
 import { useAppStore } from "../draft/context.tsx";
 import {
@@ -85,7 +85,7 @@ export function AppVersionsScreen() {
       <PageHeader heading="h2" title={<span id="app-screen-title">{t(AV.title)}</span>} />
       <section aria-labelledby="app-screen-title" className="flex max-w-4xl flex-col gap-4">
         {q.isLoading ? (
-          <Spinner />
+          <Loading shape="rows" />
         ) : q.error ? (
           <LoadError error={q.error} retry={() => void q.refetch()} />
         ) : !versions.length ? (
@@ -225,7 +225,7 @@ function CompareWithLive({ from, to }: { from: number; to: number }) {
   const ctx = useEventCtx();
   const lookup = useLookup();
   const q = useQuery(appVersionDiffQuery(org.id, ctx.event.id, from, to));
-  if (q.isLoading) return <Spinner />;
+  if (q.isLoading) return <Loading shape="text" />;
   if (q.error) return <Alert tone="danger">{errorMessage(t, q.error)}</Alert>;
   if (!q.data) return null;
   return (

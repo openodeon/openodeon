@@ -7,7 +7,7 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { AppPreviewLink } from "@openodeon/sdk";
-import { Alert, Button, Dialog, Field, Input, Select, Spinner, Tooltip } from "@openodeon/ui";
+import { Alert, Button, Dialog, Field, Input, Select, Tooltip, Skeleton } from "@openodeon/ui";
 import { Check, Copy, QrCode as QrIcon } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { api } from "../../api/client.ts";
@@ -162,13 +162,7 @@ function GoForm({ close }: { close: () => void }) {
           {/* Large enough to scan from a phone held at arm's length; narrower dialogs shrink it. */}
           <figure className="mx-auto flex w-full max-w-64 flex-col items-center gap-2">
             <div className="w-full overflow-hidden rounded-xl bg-white ring-1 ring-border">
-              <Suspense
-                fallback={
-                  <div className="flex aspect-square w-full items-center justify-center">
-                    <Spinner />
-                  </div>
-                }
-              >
+              <Suspense fallback={<Skeleton className="aspect-square w-full rounded-none" />}>
                 <QrCode value={link.url} label={t(GO.qr)} />
               </Suspense>
             </div>

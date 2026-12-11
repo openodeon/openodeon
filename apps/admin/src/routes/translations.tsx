@@ -34,6 +34,7 @@ import {
   Textarea,
   Tooltip,
   useToast,
+  Skeleton,
 } from "@openodeon/ui";
 import {
   useInfiniteQuery,
@@ -737,7 +738,15 @@ export function TranslationsPage({
         }
       />
       {progress.isLoading ? (
-        <Spinner />
+        <Loading className="mb-4">
+          {/* A language's card, and the line that unfolds the kinds of item. */}
+          <div className="flex flex-col gap-3">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <Skeleton className="h-[4.5rem] rounded-lg" />
+            </div>
+            <Skeleton className="h-9 rounded-lg" />
+          </div>
+        </Loading>
       ) : progress.error ? (
         <LoadError error={progress.error} retry={() => void progress.refetch()} />
       ) : (
@@ -799,7 +808,7 @@ export function TranslationsPage({
         </Alert>
       )}
       {units.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="rows" />
       ) : units.error ? (
         <LoadError error={units.error} retry={() => void units.refetch()} />
       ) : !list.length ? (

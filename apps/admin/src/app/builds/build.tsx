@@ -899,7 +899,7 @@ function ManifestPanel({ b }: { b: Build }) {
   return (
     <Panel title={t(BB.manifest)} description={t(BB.manifestHelp)} testId="build-manifest">
       {q.isLoading ? (
-        <Loading />
+        <Loading shape="text" />
       ) : q.error ? (
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : q.data ? (

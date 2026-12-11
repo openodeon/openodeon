@@ -226,7 +226,7 @@ function CountsCard({
       </h2>
       <p className="text-sm text-muted-foreground">{t(CI.countsHelp)}</p>
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" count={3} />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : c ? (
@@ -315,7 +315,7 @@ function ScansCard({
       </h2>
       <p className="text-sm text-muted-foreground">{t(CI.scansHelp)}</p>
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" count={3} />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : !q.data?.items.length ? (
@@ -449,7 +449,7 @@ function FindAndAdmit({ listId, onClose }: { listId: string; onClose: () => void
         </label>
         {typed.length >= 2 ? (
           found.isLoading ? (
-            <Loading shape="list" />
+            <Loading shape="table" count={3} />
           ) : found.error ? (
             <Alert tone="danger">{errorMessage(t, found.error)}</Alert>
           ) : found.data?.items.length ? (

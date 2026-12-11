@@ -161,7 +161,7 @@ export function CollectionsPage() {
         }
       />
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="cards" />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => q.refetch()} />
       ) : (
