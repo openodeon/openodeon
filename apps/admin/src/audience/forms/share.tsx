@@ -7,7 +7,7 @@
  */
 import { msg } from "@openodeon/i18n";
 import { isPublic } from "@openodeon/schema";
-import { Alert, Button, Dialog, Field, Input, Spinner } from "@openodeon/ui";
+import { Alert, Button, Dialog, Field, Input, Skeleton } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -164,13 +164,7 @@ function Shared({ url, fileName }: { url: string; fileName: string }) {
       </div>
       <figure className="flex w-full max-w-48 flex-col items-center gap-2 self-center sm:self-start">
         <div className="w-full overflow-hidden rounded-xl bg-white ring-1 ring-border">
-          <Suspense
-            fallback={
-              <div className="flex aspect-square w-full items-center justify-center">
-                <Spinner />
-              </div>
-            }
-          >
+          <Suspense fallback={<Skeleton className="aspect-square w-full rounded-none" />}>
             <QrCode value={url} label={t(SH.qr)} testId="form-share-qr" />
           </Suspense>
         </div>

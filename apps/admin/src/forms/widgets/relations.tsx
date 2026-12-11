@@ -8,8 +8,8 @@ import {
   PopoverContent,
   PopoverTrigger,
   SortableList,
-  Spinner,
   useFieldControl,
+  Skeleton,
 } from "@openodeon/ui";
 import { Check, Plus, X } from "lucide-react";
 import { useContext, useId, useMemo, useState } from "react";
@@ -32,6 +32,7 @@ import { MediaPicker } from "../../media/picker.tsx";
 import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
 import { useTagsInUse } from "../../content/tag-usage.ts";
 import { FormEntity, useLabel, W, type WidgetProps } from "../widget.ts";
+import { Loading } from "../../shell/page.tsx";
 
 /** No ids: the one empty list, so what depends on a field's ids sees the same one. */
 const NONE: string[] = [];
@@ -272,7 +273,7 @@ export function TagsWidget({ value, onChange, disabled }: WidgetProps) {
       ? [groups, []]
       : [a, groups.filter((g) => !a.includes(g))];
   }, [groups, inUse, opened]);
-  if (isLoading) return <Spinner />;
+  if (isLoading) return <Loading shape="text" count={2} />;
   if (!items.length) return <p className="text-sm text-muted-foreground">{t(W.noTags)}</p>;
   const group = ([kind, tags]: [string, Resource[]]) => (
     <div key={kind} className="flex flex-col gap-1.5">
@@ -367,7 +368,7 @@ export function MediaWidget({ value, onChange, disabled, field, fallback }: Widg
                   ) : null}
                 </>
               ) : isLoading ? (
-                <Spinner />
+                <Skeleton className="h-4 w-32" />
               ) : (
                 <span className="text-destructive">{t(W.mediaMissing)}</span>
               )}

@@ -5,7 +5,7 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { MediaUsage } from "@openodeon/sdk";
-import { Badge, Button, Spinner } from "@openodeon/ui";
+import { Badge, Button } from "@openodeon/ui";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ENTITY_TYPES, entityPath } from "../audit/audit.tsx";
@@ -15,7 +15,7 @@ import { mediaUsageQuery } from "./queries.ts";
 import { useFormat } from "../i18n/format.ts";
 import { languageName, useI18n, useT } from "../i18n/i18n.tsx";
 import { useBasePath } from "../routes/content.tsx";
-import { LoadError } from "../shell/page.tsx";
+import { LoadError, Loading } from "../shell/page.tsx";
 
 const MU = {
   inText: msg("admin.media.usage.in_text", "{field}, in the text ({languages})"),
@@ -87,7 +87,7 @@ export function MediaUsageList({ id, pageSize = 10 }: { id: string; pageSize?: n
   const base = useBasePath();
   const fieldText = useFieldText();
   const q = useMediaUsage(id, pageSize);
-  if (q.isLoading) return <Spinner />;
+  if (q.isLoading) return <Loading shape="text" count={2} className="mt-2" />;
   if (q.error) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const items = q.data?.pages.flatMap((p) => p.items) ?? [];
   const at = {

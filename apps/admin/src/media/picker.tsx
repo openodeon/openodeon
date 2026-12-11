@@ -6,7 +6,7 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { MediaResource } from "@openodeon/sdk";
-import { Button, Input, Select, Spinner } from "@openodeon/ui";
+import { Button, Input, Select } from "@openodeon/ui";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -19,6 +19,7 @@ import { useDebounced } from "../lists/debounce.ts";
 import { fileDescription, matchesType, type MediaTypeFilter } from "./label.ts";
 import { MediaThumb } from "./parts.tsx";
 import { addedThisSession, MediaScopeToggle, MS, useMediaScope } from "./scope.tsx";
+import { Loading } from "../shell/page.tsx";
 
 const MP = {
   search: msg("admin.media.picker.search", "Search alternative text or credit"),
@@ -149,10 +150,8 @@ export function MediaPicker({
           </Select>
         )}
       </div>
-      {list.isLoading ? (
-        <Spinner />
-      ) : shown.length === 0 && list.isFetchingNextPage ? (
-        <Spinner />
+      {list.isLoading || (shown.length === 0 && list.isFetchingNextPage) ? (
+        <Loading shape="table" count={4} thumbnail />
       ) : shown.length === 0 && !list.hasNextPage ? (
         <p className="text-sm text-muted-foreground" role="status">
           {search

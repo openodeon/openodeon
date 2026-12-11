@@ -18,7 +18,6 @@ export const DL = {
   clearFilters: msg("admin.list.clear_filters", "Clear"),
   removeFilter: msg("admin.list.remove_filter", "Remove the filter: {name}"),
   noFilterMatch: msg("admin.list.no_filter_match", "Nothing matches these filters."),
-  loading: msg("admin.ui.loading", "Loading…"),
   loadMore: msg("admin.list.load_more", "Load more"),
   shown: msg("admin.list.shown", "{count, plural, one {# item shown} other {# items shown}}"),
   matching: msg(

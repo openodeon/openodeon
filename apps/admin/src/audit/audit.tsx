@@ -12,7 +12,6 @@ import {
   EmptyState,
   Input,
   Select,
-  Spinner,
   Tabs,
   TabsContent,
   TabsList,
@@ -29,7 +28,7 @@ import { useOptionalEventCtx } from "../content/context.tsx";
 import { errorMessage } from "../i18n/errors.ts";
 import { useFormat } from "../i18n/format.ts";
 import { useI18n, useT } from "../i18n/i18n.tsx";
-import { FilterBar, PageHeader, useDocumentTitle } from "../shell/page.tsx";
+import { FilterBar, PageHeader, useDocumentTitle, Loading } from "../shell/page.tsx";
 import { Summary } from "./values.tsx";
 
 export { Summary };
@@ -360,12 +359,7 @@ export function AuditLogEntries({
   const f = useFormat();
   const q = useAuditLog(filters);
   const items = q.data?.pages.flatMap((p) => p.items) ?? [];
-  if (q.isLoading)
-    return (
-      <div className="flex justify-center p-8">
-        <Spinner />
-      </div>
-    );
+  if (q.isLoading) return <Loading shape="table" />;
   if (q.error)
     return (
       <Alert

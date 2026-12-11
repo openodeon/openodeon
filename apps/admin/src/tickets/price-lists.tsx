@@ -139,7 +139,7 @@ export function PriceListsScreen() {
       }
     />
   );
-  if (q.isLoading || lists.isLoading || types.isLoading) return <Loading shape="list" />;
+  if (q.isLoading || lists.isLoading || types.isLoading) return <Loading shape="table" />;
   const error = q.error ?? lists.error ?? types.error;
   if (error) return <LoadError error={error} retry={() => void lists.refetch()} />;
   if (!settings) {

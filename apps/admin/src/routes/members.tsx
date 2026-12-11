@@ -183,7 +183,7 @@ export function MembersPage() {
   });
   // Only an owner can make someone an owner.
   const assignable = ROLES.filter((r) => r !== "owner" || me.role.split(",").includes("owner"));
-  if (full.isLoading) return <Loading shape="list" />;
+  if (full.isLoading) return <Loading shape="table" />;
   if (full.error || !full.data)
     return <LoadError error={full.error} retry={() => full.refetch()} />;
   const pending = full.data.invitations.filter((i) => i.status === "pending");

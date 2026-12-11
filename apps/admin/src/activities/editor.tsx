@@ -416,7 +416,9 @@ function EditionPanel({ activity, name }: { activity: Resource; name: string }) 
       help={t(AC.editionHelp)}
       aside={entry ? <StatusBadge item={entry} timeZone={ctx.timeZone} /> : null}
     >
-      {entries.isLoading ? null : entry ? (
+      {entries.isLoading ? (
+        <Loading shape="text" count={1} />
+      ) : entry ? (
         <div className="flex flex-wrap items-center gap-2" data-testid="activity-entry">
           <StatusActions
             item={entry}

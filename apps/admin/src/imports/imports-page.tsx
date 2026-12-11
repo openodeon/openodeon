@@ -21,7 +21,7 @@ import { FileUp } from "lucide-react";
 import { errorMessage } from "../i18n/errors.ts";
 import { useFormat } from "../i18n/format.ts";
 import { useT } from "../i18n/i18n.tsx";
-import { LoadError, PageHeader } from "../shell/page.tsx";
+import { LoadError, PageHeader, Loading } from "../shell/page.tsx";
 import { TARGETS, type ImportTarget } from "./fields.ts";
 import { useNewImport } from "./state.ts";
 import { IM, ST_TONE } from "./strings.ts";
@@ -105,7 +105,7 @@ export function ImportsPage() {
           {t(IM.past)}
         </h2>
         {list.isLoading ? (
-          <Spinner />
+          <Loading shape="table" count={3} />
         ) : list.error ? (
           <LoadError error={list.error} retry={() => void list.refetch()} />
         ) : !past.length ? (

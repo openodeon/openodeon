@@ -29,7 +29,13 @@ import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { DL } from "../../lists/data-list.tsx";
 import { useDebounced } from "../../lists/debounce.ts";
-import { FilterBar, PageHeader, PrimaryActionButton, useDocumentTitle } from "../../shell/page.tsx";
+import {
+  FilterBar,
+  PageHeader,
+  PrimaryActionButton,
+  useDocumentTitle,
+  Loading,
+} from "../../shell/page.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import type { Notification } from "./model.ts";
 import { notificationsQuery } from "./queries.ts";
@@ -147,9 +153,7 @@ export function NotificationsScreen() {
           </span>
         </FilterBar>
         {q.isLoading ? (
-          <div className="flex justify-center p-8">
-            <Spinner />
-          </div>
+          <Loading shape="table" />
         ) : q.error ? (
           <Alert
             tone="danger"

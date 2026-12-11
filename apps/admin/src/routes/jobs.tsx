@@ -47,7 +47,7 @@ export function JobsPage() {
         ? 2000
         : false,
   });
-  if (q.isLoading) return <Loading shape="list" />;
+  if (q.isLoading) return <Loading shape="table" />;
   if (q.error) return <LoadError error={q.error} retry={() => q.refetch()} />;
   const runs = q.data?.items ?? [];
   return (

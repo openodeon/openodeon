@@ -106,7 +106,7 @@ function PushCredentialCards() {
   const qc = useQueryClient();
   const q = useQuery(pushCredentialsQuery(org.id, event.id));
   const identity = useQuery(appIdentityQuery(org.id, event.id));
-  if (q.isLoading) return <Loading shape="form" />;
+  if (q.isLoading) return <Loading shape="cards" count={2} />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const c = q.data;
   const set = (next: PushCredentials) =>

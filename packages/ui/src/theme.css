@@ -394,6 +394,8 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /* Once: an animation that repeats (a spinner, a pulse) would flicker at that speed. */
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }

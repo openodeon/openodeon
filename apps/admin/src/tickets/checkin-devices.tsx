@@ -309,7 +309,7 @@ function Devices() {
         </section>
       ) : null}
       {q.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : items.length === 0 ? (

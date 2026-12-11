@@ -139,7 +139,7 @@ export function PoolsScreen() {
       />
       <TypeTabs current="pools" />
       {pools.isLoading || types.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" />
       ) : pools.error ? (
         <LoadError error={pools.error} retry={() => void pools.refetch()} />
       ) : !pools.data?.length ? (

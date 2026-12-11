@@ -90,7 +90,7 @@ export function UsagePage() {
   useDocumentTitle(t(U.title));
   const q = useQuery(usageQuery(org.id));
   const href = useContactUrl({ org: org.slug });
-  if (q.isLoading) return <Loading />;
+  if (q.isLoading) return <Loading shape="table" count={5} className="max-w-3xl" />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const { limits, usage } = q.data;
   const contact = href ? (

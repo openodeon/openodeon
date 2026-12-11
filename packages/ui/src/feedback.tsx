@@ -19,15 +19,12 @@ export function Spinner({ className, label }: { className?: string; label?: stri
 /**
  * A placeholder block shaped like content that is still loading. Size it with
  * `className`. Hidden from assistive tech: the surrounding region announces the
- * loading state. The pulse stops under `prefers-reduced-motion` (the global
- * rule only shortens animations, which would make an infinite pulse flicker).
+ * loading state. Its tone is a share of the text's colour, so it reads on the page
+ * and on a surface alike. Under `prefers-reduced-motion` it holds still (theme.css).
  */
 export function Skeleton({ className }: { className?: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className={cn("animate-pulse rounded-md bg-muted motion-reduce:animate-none", className)}
-    />
+    <div aria-hidden="true" className={cn("animate-pulse rounded-md bg-foreground/8", className)} />
   );
 }
 

@@ -18,7 +18,6 @@ import {
   ConfirmDialog,
   Field,
   Select,
-  Spinner,
   Switch,
   cn,
 } from "@openodeon/ui";
@@ -38,7 +37,7 @@ import { useRecordDraft } from "../../forms/record-draft.ts";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { LoadError, PageHeader, useDocumentTitle } from "../../shell/page.tsx";
+import { LoadError, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { Section } from "../../site/settings/shared.tsx";
 import { uploadedBuildsQuery } from "../builds/queries.ts";
 import { BS } from "../builds/strings.tsx";
@@ -170,7 +169,7 @@ export function AppOperationsScreen() {
         {!allowed ? (
           <Alert tone="info">{t(OP.noPermission)}</Alert>
         ) : q.isLoading ? (
-          <Spinner />
+          <Loading shape="form" />
         ) : q.error ? (
           <LoadError error={q.error} retry={() => void q.refetch()} />
         ) : controls ? (

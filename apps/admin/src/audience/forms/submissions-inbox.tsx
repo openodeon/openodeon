@@ -46,7 +46,7 @@ import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { useDebounced } from "../../lists/debounce.ts";
 import { Segmented } from "../../lists/segmented.tsx";
-import { FilterBar, LoadError } from "../../shell/page.tsx";
+import { FilterBar, LoadError, Loading } from "../../shell/page.tsx";
 import { useMediaQuery } from "../../shell/sidebar.ts";
 import {
   SubmissionDialog,
@@ -604,7 +604,7 @@ export function SubmissionsInbox({
       </div>
 
       {q.isLoading ? (
-        <Spinner />
+        <Loading shape="table" checkbox />
       ) : q.error ? (
         <LoadError error={q.error} retry={() => void q.refetch()} />
       ) : (
@@ -879,7 +879,7 @@ export function SubmissionsInbox({
                     data-testid="submission-none"
                   >
                     {openId && one.isLoading ? (
-                      <Spinner />
+                      <Loading />
                     ) : openId && one.error ? (
                       t(SUB.gone)
                     ) : (

@@ -13,6 +13,9 @@
  *   pnpm admin:shot --full / shot.png                 # the whole page, not only the window
  *   pnpm admin:shot --wait 'text=Design' / shot.png   # once that element shows (a Playwright selector)
  *   pnpm admin:shot --click 'role=tab[name="Design"]' / shot.png   # after clicking it; may repeat
+ *   pnpm admin:shot --hold '/orders' '{e}/tickets/orders' shot.png  # while the requests to the server whose
+ *                                                     # address matches (a regular expression) stay
+ *                                                     # unanswered: the screen's loading state
  *
  * A relative path is taken from where pnpm was run. Console errors of the page are printed.
  */
@@ -30,6 +33,7 @@ const { values, positionals } = parseArgs({
     full: { type: "boolean", default: false },
     wait: { type: "string" },
     click: { type: "string", multiple: true },
+    hold: { type: "string" },
   },
   allowPositionals: true,
 });
@@ -37,7 +41,7 @@ let [route, out] = positionals;
 const size = /^(\d+)x(\d+)$/.exec(values.size);
 if (!route || !/^(\/|\{e\})/.test(route) || !out || !size) {
   console.error(
-    "usage: pnpm admin:shot [--port <port>] [--as <role>] [--event <slug>] [--size <w>x<h>] [--full] [--wait <selector>] [--click <selector>]... </route> <out.png>",
+    "usage: pnpm admin:shot [--port <port>] [--as <role>] [--event <slug>] [--size <w>x<h>] [--full] [--wait <selector>] [--click <selector>]... [--hold <pattern>] </route> <out.png>",
   );
   process.exit(2);
 }
@@ -82,13 +86,34 @@ try {
     if (m.type() === "error") console.error(`admin:shot: console: ${m.text()}`);
   });
   page.on("pageerror", (e) => console.error(`admin:shot: error: ${e.message}`));
-  await page.goto(`${install.url}/admin${route}`, { waitUntil: "networkidle" });
+  if (values.hold) {
+    // The held requests never answer, so the network never falls idle: the picture is taken once
+    // the first of them has waited long enough for its placeholder to show.
+    const held = new RegExp(values.hold);
+    let first: (() => void) | undefined;
+    const holding = new Promise<void>((done) => (first = done));
+    await page.route(
+      (url) => !url.pathname.startsWith("/admin") && held.test(url.pathname + url.search),
+      (r) => {
+        console.error(`admin:shot: held ${new URL(r.request().url()).pathname}`);
+        first?.();
+      },
+    );
+    await page.goto(`${install.url}/admin${route}`, { waitUntil: "commit" });
+    const none = new Promise<never>((_, fail) =>
+      setTimeout(() => fail(new Error(`no request matched --hold ${values.hold}`)), 15_000),
+    );
+    await Promise.race([holding, none]);
+    await page.waitForTimeout(1000);
+  } else {
+    await page.goto(`${install.url}/admin${route}`, { waitUntil: "networkidle" });
+  }
   if (new URL(page.url()).pathname.includes("/sign-in")) {
     throw new Error(`the admin sent ${route} to its sign-in page`);
   }
   for (const selector of values.click ?? []) {
     await page.locator(selector).first().click();
-    await page.waitForLoadState("networkidle");
+    if (!values.hold) await page.waitForLoadState("networkidle");
   }
   if (values.wait) await page.locator(values.wait).first().waitFor({ timeout: 15_000 });
   await page.evaluate(() => document.fonts.ready);

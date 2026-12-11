@@ -182,7 +182,7 @@ function TypesList() {
         ) : null}
       </div>
       {types.isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="rows" />
       ) : rows.length === 0 ? (
         <EmptyState icon={<Shapes />} title={t(TY.none)} />
       ) : (

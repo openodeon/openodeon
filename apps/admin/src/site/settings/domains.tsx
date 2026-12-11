@@ -278,7 +278,7 @@ function Domains() {
     refetchInterval: (q) =>
       q.state.data?.items.some((d) => d.status === "pending") ? POLL_MS : false,
   });
-  if (list.isLoading) return <Loading shape="list" />;
+  if (list.isLoading) return <Loading shape="form" />;
   if (list.error || !list.data)
     return <LoadError error={list.error} retry={() => void list.refetch()} />;
   const items = list.data.items;

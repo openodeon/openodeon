@@ -20,6 +20,7 @@ import { useT } from "../i18n/i18n.tsx";
 import { CardChevron, LINK_CARD } from "../routes/link-card.tsx";
 import { useNow } from "../shell/now.ts";
 import { byDay } from "./model.ts";
+import { Loading } from "../shell/page.tsx";
 
 const TW = {
   title: msg("admin.venue.week.title", "This week"),
@@ -109,11 +110,7 @@ export function VenueWeek({ base }: { base: string }) {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="rounded-lg border bg-surface">
           {q.isLoading ? (
-            <div className="flex flex-col gap-2 p-4" aria-hidden="true">
-              {[0, 1, 2].map((k) => (
-                <Skeleton key={k} className="h-5 w-full" />
-              ))}
-            </div>
+            <Loading shape="text" className="p-4" />
           ) : week.length === 0 ? (
             <p className="p-4 text-sm text-muted-foreground">{t(TW.empty)}</p>
           ) : (

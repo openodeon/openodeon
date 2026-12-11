@@ -1,9 +1,8 @@
 import { msg, type MessageDescriptor } from "@openodeon/i18n";
-import { Alert, Button, cn, Skeleton, useUiStrings, type ButtonProps } from "@openodeon/ui";
+import { Alert, Button, cn, type ButtonProps } from "@openodeon/ui";
 import { createLink, isNotFound, Link, useParams, useRouterState } from "@tanstack/react-router";
 import {
   ChevronRight,
-  Loader2,
   CirclePause,
   MoreHorizontal,
   SearchX,
@@ -498,137 +497,7 @@ export function PageHeader({
   );
 }
 
-/** What a loading screen looks like: the shape of what is coming, or a spinner. */
-export type LoadingShape = "list" | "form" | "cards" | "spinner";
-
-/** How long a load runs before its placeholder shows, so a fast one does not flash. */
-const LOADING_DELAY_MS = 200;
-
-/**
- * When a placeholder that was showing went away. A load is often a chain (the route's code, then
- * the layout's data, then the screen's code), each step with a placeholder of its own: one that
- * follows a shown one at once shows at once too, so the chain reads as one load, not as a
- * placeholder that blinks out between steps.
- */
-let shownNow = 0;
-let lastShownUntil = 0;
-const CHAIN_MS = 300;
-const continuesShownLoad = () => shownNow > 0 || Date.now() - lastShownUntil < CHAIN_MS;
-
-/**
- * The placeholder of a screen or a part of one while its data loads: a skeleton shaped like what
- * is coming (`list`: a toolbar and rows; `form`: labels and fields at the editor's width; `cards`:
- * a grid of cards, for the overviews), or a spinner for anything else. Screen readers hear
- * "Loading" once; the skeleton itself is hidden from them. It stays invisible for the first moment
- * of a load, holding its place, so a fast load shows nothing at all, unless it continues a load
- * whose placeholder was showing.
- */
-export function Loading({ shape = "spinner" }: { shape?: LoadingShape }) {
-  const s = useUiStrings();
-  const [shown, setShown] = useState(continuesShownLoad);
-  useEffect(() => {
-    if (shown) return;
-    const timer = setTimeout(() => setShown(true), LOADING_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [shown]);
-  useEffect(() => {
-    if (!shown) return;
-    shownNow += 1;
-    return () => {
-      shownNow -= 1;
-      lastShownUntil = Date.now();
-    };
-  }, [shown]);
-  return (
-    <div role="status" aria-busy="true" className={cn("w-full", shape === "spinner" && "p-10")}>
-      <span className="sr-only">{s.loading}</span>
-      <div className={cn(!shown && "invisible")} aria-hidden="true">
-        {shape === "list" ? (
-          <ListSkeleton />
-        ) : shape === "form" ? (
-          <FormSkeleton />
-        ) : shape === "cards" ? (
-          <CardsSkeleton />
-        ) : (
-          <div className="flex justify-center text-muted-foreground">
-            <Loader2 className="size-4 animate-spin motion-reduce:animate-none" />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-const ROW_WIDTHS = ["w-2/5", "w-1/3", "w-1/2", "w-1/4", "w-2/5", "w-1/3"];
-
-function ListSkeleton() {
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2 py-2">
-        <Skeleton className="h-9 w-full max-w-64" />
-        <Skeleton className="h-9 w-24" />
-        <Skeleton className="ms-auto h-9 w-28" />
-      </div>
-      <div className="overflow-hidden rounded-md border">
-        <div className="flex items-center gap-4 border-b bg-muted/40 px-3 py-3">
-          <Skeleton className="h-3 w-24" />
-          <Skeleton className="ms-auto hidden h-3 w-16 sm:block" />
-          <Skeleton className="hidden h-3 w-20 sm:block" />
-        </div>
-        {ROW_WIDTHS.map((width, i) => (
-          <div key={i} className="flex items-center gap-4 border-b px-3 py-3.5 last:border-b-0">
-            <Skeleton className="size-4 shrink-0 rounded-sm" />
-            <Skeleton className={cn("h-4", width)} />
-            <Skeleton className="ms-auto hidden h-5 w-16 rounded-full sm:block" />
-            <Skeleton className="hidden h-4 w-20 sm:block" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function FormSkeleton() {
-  return (
-    <div className="max-w-3xl space-y-6">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="space-y-2">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="h-9 w-full" />
-        </div>
-      ))}
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-36" />
-        <Skeleton className="h-28 w-full" />
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {[0, 1].map((i) => (
-          <div key={i} className="space-y-2">
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-9 w-full" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function CardsSkeleton() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className="space-y-3 rounded-lg border bg-surface p-4">
-          <div className="flex items-center gap-3">
-            <Skeleton className="size-8 shrink-0" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-          <Skeleton className="h-3 w-full" />
-          <Skeleton className="h-3 w-2/3" />
-        </div>
-      ))}
-    </div>
-  );
-}
+export { Loading, type LoadingShape } from "./loading.tsx";
 
 /** What went wrong, as the person can act on it: a wrong address, a missing right, or the rest. */
 export type ErrorKind = "not_found" | "forbidden" | "other";

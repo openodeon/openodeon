@@ -56,7 +56,7 @@ export function McpPage() {
   const { org } = useOrg();
   useDocumentTitle(t(MC.title));
   const q = useQuery(instanceMcpQuery(org.id));
-  if (q.isLoading) return <Loading />;
+  if (q.isLoading) return <Loading shape="form" />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const s = q.data;
   const on = s.organization.enabled;

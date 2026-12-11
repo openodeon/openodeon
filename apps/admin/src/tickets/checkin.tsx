@@ -534,7 +534,7 @@ function Lists() {
       />
       <CheckInTabs current="lists" />
       {isLoading ? (
-        <Loading shape="list" />
+        <Loading shape="table" />
       ) : error ? (
         <LoadError error={error} retry={refetch} />
       ) : views.length === 0 ? (
