@@ -25,6 +25,7 @@ import { schema, withOrg, type Db } from "@openodeon/db";
 import { createI18n, msg } from "@openodeon/i18n";
 import { z } from "zod";
 import type { MailMessage } from "../../mail.ts";
+import { button, esc, mailHtml, p } from "../../mail-layout.ts";
 import { defineTask } from "../task.ts";
 
 const M = {
@@ -33,6 +34,7 @@ const M = {
   yes: msg("admin.forms.mail.yes", "Yes"),
   no: msg("admin.forms.mail.no", "No"),
   open: msg("admin.forms.mail.open", "Open it in openodeon: {url}"),
+  openButton: msg("admin.mail.open", "Open in openodeon"),
 };
 
 const LINE_BREAK = /\r\n|[\n\v\f\r\u0085\u2028\u2029]/;
@@ -52,10 +54,18 @@ function answerLines(value: string): string {
 }
 
 /**
- * The notification as a plain-text mail, in its locale, under the organization's name. Replies
- * go to the form's reply address (the visitor's) when it has one, else to the organization's.
- * Header values and labels lose their line breaks; an answer keeps its own, indented
- * (`answerLines`).
+ * An answer in the HTML: its label in bold on a line of its own, then what the visitor typed with
+ * its line breaks, set in from the margin. Both are escaped, so nothing typed is markup, and only
+ * the mail's own lines start at the margin there too.
+ */
+const answerHtml = (label: string, value: string) =>
+  `<p style="margin:0 0 4px;font-size:14px;font-weight:600">${esc(label)}</p>\n<p style="margin:0 0 16px;padding-left:12px">${esc(value).split(LINE_BREAK).join("<br>")}</p>`;
+
+/**
+ * The notification, as plain text and as HTML under openodeon's mark, in its locale and under the
+ * organization's name. Replies go to the form's reply address (the visitor's) when it has one,
+ * else to the organization's. Header values and labels lose their line breaks; an answer keeps
+ * its own, indented (`answerLines`, `answerHtml`).
  */
 export function notificationMail(
   n: FormNotification,
@@ -65,16 +75,32 @@ export function notificationMail(
   const { t } = createI18n("admin", n.locale);
   const form = n.formName.replace(/\s+/g, " ");
   const url = `${baseUrl.replace(/\/+$/, "")}/admin/o/${n.orgSlug}/go/form_submission/${n.submissionId}`;
-  const lines = n.lines.map(
-    (l) =>
-      `${l.label.replace(/\s+/g, " ")}: ${
-        typeof l.value === "boolean" ? t(l.value ? M.yes : M.no) : answerLines(l.value)
-      }`,
-  );
+  const subject = t(M.subject, { form });
+  const answers = n.lines.map((l) => ({
+    label: l.label.replace(/\s+/g, " "),
+    value: typeof l.value === "boolean" ? t(l.value ? M.yes : M.no) : l.value,
+  }));
   return {
     to: n.to,
-    subject: t(M.subject, { form }),
-    text: [t(M.intro, { form }), "", ...lines, "", t(M.open, { url }), ""].join("\n"),
+    subject,
+    text: [
+      t(M.intro, { form }),
+      "",
+      ...answers.map((a) => `${a.label}: ${answerLines(a.value)}`),
+      "",
+      t(M.open, { url }),
+      "",
+    ].join("\n"),
+    ...mailHtml({
+      locale: n.locale,
+      subject,
+      head: "openodeon",
+      body: [
+        p(t(M.intro, { form })),
+        ...answers.map((a) => answerHtml(a.label, a.value)),
+        `<div style="margin:24px 0 0">${button(t(M.openButton), url)}</div>`,
+      ],
+    }),
     ...(identity.fromName ? { fromName: identity.fromName } : {}),
     ...((n.replyTo ?? identity.replyTo) ? { replyTo: (n.replyTo ?? identity.replyTo)! } : {}),
   };

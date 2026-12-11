@@ -7177,14 +7177,17 @@ msgstr "[Éåçĥ ðåý''š ṽîšîţöŕš åððéð ûþ: šöɱéöñé �
 msgid "admin.insights.zone"
 msgstr "[Ðåýš îñ {zone}. one two]"
 
+msgid "admin.invitation.mail.accept"
+msgstr "[Šîĝñ îñ ţö åççéþţ one two]"
+
 msgid "admin.invitation.mail.expires"
 msgstr "[Ţĥé îñṽîţåţîöñ îš öþéñ ûñţîļ {date}. one two three]"
 
-msgid "admin.invitation.mail.how"
-msgstr "[Šîĝñ îñ ŵîţĥ ţĥîš éɱåîļ åððŕéšš ţö åççéþţ: {url}. Ýöû ĝéţ å šîĝñ-îñ çöðé ƀý éɱåîļ; ñö þåššŵöŕð îš ñééðéð. one two three four five six seven eight nine]"
-
 msgid "admin.invitation.mail.intro"
 msgstr "[Ýöû åŕé îñṽîţéð ţö ɱåñåĝé {organization} îñ öþéñöðéöñ, åš {role}. one two three four]"
+
+msgid "admin.invitation.mail.signIn"
+msgstr "[Šîĝñ îñ ŵîţĥ ţĥîš éɱåîļ åððŕéšš ţö åççéþţ. Ýöû ĝéţ å šîĝñ-îñ çöðé ƀý éɱåîļ; ñö þåššŵöŕð îš ñééðéð. one two three four five six seven eight nine]"
 
 msgid "admin.invitation.mail.subject"
 msgstr "[Ýöû åŕé îñṽîţéð ţö {organization} one two three]"
@@ -7479,6 +7482,9 @@ msgstr "[Ƒöŕ éẋåɱþļé ýöûŕ ƒéšţîṽåļ''š ñåɱé. Éɱþ�
 
 msgid "admin.mail.intro"
 msgstr "[Ûšéð ƒöŕ îñṽîţåţîöñš åñð ƒöŕɱ ñöţîƒîçåţîöñš. Šîĝñ-îñ çöðéš åŕé ñöţ åƒƒéçţéð. one two three four five six seven]"
+
+msgid "admin.mail.open"
+msgstr "[Öþéñ îñ öþéñöðéöñ one two]"
 
 msgid "admin.mail.read_only"
 msgstr "[Öñļý öŵñéŕš åñð åðɱîñš çĥåñĝé ţĥéšé. one two three four]"

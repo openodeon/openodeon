@@ -7177,14 +7177,17 @@ msgstr "De bezoekers van elke dag opgeteld: wie op twee dagen kwam, telt twee ke
 msgid "admin.insights.zone"
 msgstr "Dagen in {zone}."
 
+msgid "admin.invitation.mail.accept"
+msgstr "Inloggen om te accepteren"
+
 msgid "admin.invitation.mail.expires"
 msgstr "De uitnodiging is geldig tot {date}."
 
-msgid "admin.invitation.mail.how"
-msgstr "Log in met dit e-mailadres om te accepteren: {url}. Je krijgt een inlogcode per e-mail; een wachtwoord is niet nodig."
-
 msgid "admin.invitation.mail.intro"
 msgstr "Je bent uitgenodigd om {organization} in openodeon te beheren, als {role}."
+
+msgid "admin.invitation.mail.signIn"
+msgstr "Log in met dit e-mailadres om te accepteren. Je krijgt een inlogcode per e-mail; een wachtwoord is niet nodig."
 
 msgid "admin.invitation.mail.subject"
 msgstr "Je bent uitgenodigd voor {organization}"
@@ -7479,6 +7482,9 @@ msgstr "Bijvoorbeeld de naam van je festival. Leeg: de eigen naam van de install
 
 msgid "admin.mail.intro"
 msgstr "Gebruikt voor uitnodigingen en formuliermeldingen. Inlogcodes veranderen niet."
+
+msgid "admin.mail.open"
+msgstr "Openen in openodeon"
 
 msgid "admin.mail.read_only"
 msgstr "Alleen eigenaren en beheerders wijzigen deze."

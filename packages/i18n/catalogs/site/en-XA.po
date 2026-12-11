@@ -892,6 +892,9 @@ msgstr "[Ţîçķéţ {n}: {name} one two]"
 msgid "site.tickets.mail.total"
 msgstr "[Ţöţåļ: {amount} one]"
 
+msgid "site.tickets.mail.viewOrder"
+msgstr "[Ṽîéŵ ýöûŕ öŕðéŕ one two]"
+
 msgid "site.tickets.missing"
 msgstr "[Šöļð öûţ, åñð ļéƒţ öûţ öƒ ýöûŕ öŕðéŕ: {lines}. Ţĥé ŕéšţ îš ĥéļð ƒöŕ ýöû. one two three four five six]"
 

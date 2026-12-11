@@ -892,6 +892,9 @@ msgstr "Entrada {n}: {name}"
 msgid "site.tickets.mail.total"
 msgstr "Total: {amount}"
 
+msgid "site.tickets.mail.viewOrder"
+msgstr "Ver tu pedido"
+
 msgid "site.tickets.missing"
 msgstr "Agotado, y fuera de tu pedido: {lines}. El resto está reservado para ti."
 

@@ -12,6 +12,7 @@ pnpm demo --scale large    # also a generated event: 750 sessions, 750 participa
 pnpm demo --reset          # throw the install away first
 pnpm demo --portless       # names instead of ports, through portless
 pnpm demo --lan            # links a phone on this network can open
+pnpm demo --mail           # the install's mail goes to a local inbox
 ```
 
 It needs Docker. The command stays in the foreground; Ctrl-C stops the install and keeps its data.
@@ -86,7 +87,23 @@ One organization, `demo`, with one member per role:
 | `translator@demo.test` | translator |
 | `viewer@demo.test` | viewer |
 
-Sign-in is by email code. There is no mail server, so the command prints each code when you ask for one in the admin: `sign-in code for editor@demo.test: 123456`.
+Sign-in is by email code. The command prints each code when you ask for one in the admin: `sign-in code for editor@demo.test: 123456`. Without `--mail` the install sends no mail at all.
+
+### The inbox
+
+`pnpm demo --mail` (or `ODEON_DEMO_MAIL=1` in `.env.demo`) gives the install a mail server that delivers nothing: [Mailpit](https://mailpit.axllent.org), in a container of its own (`openodeon-mail`), which shows every mail the install sends at `http://localhost:8025`, with its HTML, its plain text, its headers, and a check of the HTML against what mail clients support. The install then sends what a real one does: sign-in codes (still printed, and still found by `pnpm demo:api` and `pnpm admin:shot`, which read them from the server log the demo copies them to), invitations, form notifications, and the confirmation of an order made by hand.
+
+One inbox serves every install on the machine, a scratch one too; each sends from an address of its own (`demo-<port>@demo.test`). It is left running when the demo stops, and `docker rm -f openodeon-mail` removes it with its mails. `ODEON_DEMO_MAIL_PORT` and `ODEON_DEMO_SMTP_PORT` move it from 8025 and 1025.
+
+To look at a mail without making what sends it, `pnpm mail:samples` puts one of every mail the server sends in the inbox, with made-up values (`apps/server/scripts/mail/samples.ts`), and prints what Mailpit's check found for each:
+
+```sh
+pnpm mail:samples                 # every mail, in English
+pnpm mail:samples --locale fr     # in another language
+pnpm mail:samples --only refund   # the mails whose name has this in it
+```
+
+It starts the inbox when it does not run, and needs no demo. The mails' one layout is `apps/server/src/mail-layout.ts`.
 
 ## The festivals
 
@@ -139,7 +156,7 @@ A few things the platform shows are not content a data set writes, and the demo 
 - **Insights** (`src/insights.ts`): usage counters for each festival's Insights screen, about five weeks of app and website use up to today (or up to some days after a festival that is over), rising to the edition and falling after it, with installs in the festival's languages and their favorites, three notifications already sent and opened, partner logos and promos seen and clicked, page views per page, per path and per locale, referrers, and the website's daily visitors by country, device, browser and system. Nothing writes counters through the API but phones and the website, so the seed writes them with SQL as the database owner.
 - **A volunteer form** (`addDemoForms` in `src/submissions.ts`, for a data set with `extras.volunteers`): `chanclachella` gets a "Volunteer sign-up" form (`/form/volunteers`): two steps, a phone number, the days as several choices, the team as a list of choices with a follow-up question for "another team", hours, an arrival date, a heading with a paragraph and a comment, a button after sending, a limit of 200 submissions and one per email address. The festival's app leads to it twice: a form block at the top of its Info screen, and a `form` link at the end of the home screen's list of links.
 - **Form submissions** (`src/submissions.ts`): three submissions to each published form, from "Demo visitor 1" to 3 at `example.com`, sent from the website, the form's page and the app, the first one handled. The volunteer form gets 24, spread over the last two weeks, in two languages, a third of them handled and a few with a note and tags. Only the public submit endpoint writes submissions, behind a proof of work, so the seed writes them with SQL as the database owner, under fixed ids.
-- **Ticket sales** (`src/tickets.ts`, for a data set with `extras.tickets`): `chanclachella` sells passes (a full pass, a day ticket for each of the first three days, a free kids' pass with a name on each ticket) from a sale block on its home page and its app's home screen, with one question at checkout; `cannes-sur-meuse` sells tickets per screening (Adult, Reduced and a free Under-12 from one price list, 120 seats a screening and one with 3 to try selling out) and two passes that book screenings. The organization's payment accounts have made-up credentials: no payment reaches Stripe, so only free orders complete. Opening sales needs an install that sends mail, which the demo does not, so the seed opens them with SQL.
+- **Ticket sales** (`src/tickets.ts`, for a data set with `extras.tickets`): `chanclachella` sells passes (a full pass, a day ticket for each of the first three days, a free kids' pass with a name on each ticket) from a sale block on its home page and its app's home screen, with one question at checkout; `cannes-sur-meuse` sells tickets per screening (Adult, Reduced and a free Under-12 from one price list, 120 seats a screening and one with 3 to try selling out) and two passes that book screenings. The organization's payment accounts have made-up credentials: no payment reaches Stripe, so only free orders complete. Opening sales needs an install that sends mail, which the demo is only with `--mail`, so the seed opens them with SQL.
 
 `--scale large` adds `load-fest`, a generated edition (`src/generated.ts`): 750 sessions, 750 participants, 120 activities of three types, 150 places, text of made-up words, the first festival's images, and a website of its own (`website()` in `src/build.ts`). Use it for long lists, search and sync, not for reading.
 

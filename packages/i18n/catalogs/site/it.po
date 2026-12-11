@@ -892,6 +892,9 @@ msgstr "Biglietto {n}: {name}"
 msgid "site.tickets.mail.total"
 msgstr "Totale: {amount}"
 
+msgid "site.tickets.mail.viewOrder"
+msgstr "Vedi il tuo ordine"
+
 msgid "site.tickets.missing"
 msgstr "Esaurito, e tolto dall'ordine: {lines}. Il resto è prenotato per te."
 

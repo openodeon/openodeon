@@ -464,6 +464,7 @@
     "site.tickets.mail.test": ["Test order: these tickets admit no one."],
     "site.tickets.mail.ticket": ["Ticket ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Total: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["View your order"],
     "site.tickets.missing": [
       "Sold out, and left out of your order: ",
       ["lines"],
@@ -1147,6 +1148,7 @@
     "site.tickets.mail.test": ["Commande de test : ces billets ne donnent accès à rien."],
     "site.tickets.mail.ticket": ["Billet ", ["n"], " : ", ["name"]],
     "site.tickets.mail.total": ["Total : ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Voir votre commande"],
     "site.tickets.missing": [
       "Épuisé, et retiré de votre commande : ",
       ["lines"],
@@ -1818,6 +1820,7 @@
     "site.tickets.mail.test": ["Pedido de prueba: estas entradas no dan acceso."],
     "site.tickets.mail.ticket": ["Entrada ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Total: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Ver tu pedido"],
     "site.tickets.missing": [
       "Agotado, y fuera de tu pedido: ",
       ["lines"],
@@ -2498,6 +2501,7 @@
     "site.tickets.mail.test": ["Testbestellung: Diese Tickets gewähren keinen Einlass."],
     "site.tickets.mail.ticket": ["Ticket ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Gesamt: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Deine Bestellung ansehen"],
     "site.tickets.missing": [
       "Ausverkauft und nicht in deiner Bestellung: ",
       ["lines"],
@@ -3167,6 +3171,7 @@
     "site.tickets.mail.test": ["Ordine di prova: questi biglietti non danno accesso."],
     "site.tickets.mail.ticket": ["Biglietto ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Totale: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Vedi il tuo ordine"],
     "site.tickets.missing": [
       "Esaurito, e tolto dall'ordine: ",
       ["lines"],
@@ -3836,6 +3841,7 @@
     "site.tickets.mail.test": ["Testbestelling: deze tickets geven geen toegang."],
     "site.tickets.mail.ticket": ["Ticket ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Totaal: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Je bestelling bekijken"],
     "site.tickets.missing": [
       "Uitverkocht, en niet in je bestelling: ",
       ["lines"],
@@ -4513,6 +4519,7 @@
     "site.tickets.mail.test": ["Encomenda de teste: estes bilhetes não dão acesso."],
     "site.tickets.mail.ticket": ["Bilhete ", ["n"], ": ", ["name"]],
     "site.tickets.mail.total": ["Total: ", ["amount"]],
+    "site.tickets.mail.viewOrder": ["Ver a sua encomenda"],
     "site.tickets.missing": [
       "Esgotado, e retirado da sua encomenda: ",
       ["lines"],
@@ -5254,6 +5261,7 @@
     "site.tickets.mail.test": ["[Ţéšţ öŕðéŕ: ţĥéšé ţîçķéţš åðɱîţ ñö öñé. one two three four]"],
     "site.tickets.mail.ticket": ["[Ţîçķéţ ", ["n"], ": ", ["name"], " one two]"],
     "site.tickets.mail.total": ["[Ţöţåļ: ", ["amount"], " one]"],
+    "site.tickets.mail.viewOrder": ["[Ṽîéŵ ýöûŕ öŕðéŕ one two]"],
     "site.tickets.missing": [
       "[Šöļð öûţ, åñð ļéƒţ öûţ öƒ ýöûŕ öŕðéŕ: ",
       ["lines"],

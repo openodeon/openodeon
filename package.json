@@ -33,6 +33,7 @@
     "admin:size": "node apps/admin/scripts/size.ts",
     "admin:shot": "pnpm -s --filter @openodeon/admin shot",
     "demo": "node --env-file-if-exists=.env.demo packages/demo/src/main.ts",
+    "mail:samples": "node apps/server/scripts/mail/send.ts",
     "demo:api": "node --env-file-if-exists=.env.demo packages/demo/src/call.ts",
     "go:android": "sh apps/android/scripts/install-go.sh",
     "go:ios": "sh apps/ios/scripts/install-go.sh"
