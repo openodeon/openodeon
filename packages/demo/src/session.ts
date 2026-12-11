@@ -1,7 +1,8 @@
 /**
  * A session with a running demo install, for a script: which installs run, and one of the demo's
  * people signed in to the management API. The sign-in code is read from the install's server log
- * (it has no SMTP) and the session is kept beside that log (`session-<role>.json`), so the next
+ * (the server writes it there without SMTP, and the demo copies it there from the inbox with
+ * `--mail`) and the session is kept beside that log (`session-<role>.json`), so the next
  * script does not sign in again.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

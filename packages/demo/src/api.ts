@@ -1,6 +1,6 @@
 /**
- * The seeder's client of the demo install: signs the owner in with an email code read from the
- * server log (the install has no SMTP) and calls the management API with the session cookie.
+ * The seeder's client of the demo install: signs the owner in with an email code the install's
+ * stack gives it and calls the management API with the session cookie.
  */
 export class Api {
   cookie = "";

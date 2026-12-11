@@ -18,7 +18,7 @@
  * identity of the development builds (`run.sh --demo` on either platform): the `openodeon` URL
  * scheme and `com.openodeon.app` on iOS and Android, so the order and ticket pages offer "Save to
  * the app". Opening sales needs
- * an install that sends mail, which the demo does not, so the seed opens them with SQL as the
+ * an install that sends mail, which the demo is only with `--mail`, so the seed opens them with SQL as the
  * database's owner, then writes the sessions' sales, so each session is derived as selling. The
  * confirmation mails are not sent.
  */

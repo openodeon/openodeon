@@ -19,6 +19,7 @@ import { createConnection } from "node:net";
 import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { codesFrom, ensureInbox, type Inbox } from "./inbox.ts";
 
 export const repo = join(import.meta.dirname, "..", "..", "..");
 // ODEON_DEMO_DIR, with another container, volume and ports, runs a second install beside the first.
@@ -197,7 +198,13 @@ export interface Stack {
   /** The server in the links it makes; `baseUrl` unless ODEON_DEMO_BASE_URL or `lan` names another. */
   publicUrl: string;
   logFile: string;
-  /** The newest sign-in code the server logged for `email` (no SMTP, codes go to the log). */
+  /** The inbox the install's mail goes to (`mail`); without it the install sends none. */
+  inbox?: Inbox;
+  /**
+   * The newest sign-in code for `email`. The server logs it when it has no SMTP; with the inbox it
+   * mails it, and the stack copies each code from the inbox to the log, where the scripts that
+   * sign in read it (`session.ts`).
+   */
   code(email: string): Promise<string>;
   /** Called for every sign-in code from now on. */
   onCode(listener: (email: string, code: string) => void): void;
@@ -210,7 +217,7 @@ export interface Stack {
 
 export async function startStack(
   log: (s: string) => void,
-  options: { portless?: boolean; lan?: boolean } = {},
+  options: { portless?: boolean; lan?: boolean; mail?: boolean } = {},
 ): Promise<Stack> {
   // Before anything starts, so a mistyped address stops here. ODEON_DEMO_BASE_URL comes before `lan`.
   const named = process.env.ODEON_DEMO_BASE_URL || (options.lan ? lanUrl() : undefined);
@@ -356,6 +363,39 @@ export async function startStack(
   const codes: { email: string; code: string }[] = [];
   const listeners: ((email: string, code: string) => void)[] = [];
   const children: ChildProcess[] = [];
+  const found = (email: string, code: string) => {
+    codes.push({ email, code });
+    for (const l of listeners) l(email, code);
+  };
+  // With the inbox the install sends its mail there, from an address of its own (the inbox is
+  // shared), and each code it mails is copied to the log, as the line the server writes without
+  // SMTP.
+  const inbox = options.mail ? await ensureInbox(log) : undefined;
+  const mailFrom = `demo-${PORTS.server}@demo.test`;
+  const seen = new Set<string>();
+  let reading = false;
+  const readInbox = async () => {
+    if (!inbox || reading) return;
+    reading = true;
+    try {
+      for (const c of await codesFrom(inbox, mailFrom)) {
+        if (seen.has(c.id)) continue;
+        seen.add(c.id);
+        appendFileSync(
+          logFile,
+          `inbox ${JSON.stringify({ msg: "auth.otp", email: c.email, otp: c.code })}\n`,
+        );
+        found(c.email, c.code);
+      }
+    } catch {
+      // The inbox was stopped: the next read finds it again.
+    } finally {
+      reading = false;
+    }
+  };
+  // The codes of an earlier run are not this run's.
+  if (inbox) for (const c of await codesFrom(inbox, mailFrom)) seen.add(c.id);
+  const inboxTimer = inbox ? setInterval(() => void readInbox(), 500) : undefined;
   const start = (name: string, script: string, env: Record<string, string>) => {
     const child = spawn("node", [join(repo, script)], {
       env: { ...process.env, ...env },
@@ -368,9 +408,7 @@ export async function startStack(
         if (!line.includes('"auth.otp"')) return;
         const email = /"email":"([^"]+)"/.exec(line)?.[1];
         const code = /"otp":"(\d+)"/.exec(line)?.[1];
-        if (!email || !code) return;
-        codes.push({ email, code });
-        for (const l of listeners) l(email, code);
+        if (email && code) found(email, code);
       });
     }
     return child;
@@ -393,6 +431,7 @@ export async function startStack(
     return url;
   };
   const stop = async () => {
+    clearInterval(inboxTimer);
     for (const name of routes) quiet("portless", ["alias", "--remove", name]);
     for (const c of children) c.kill("SIGTERM");
     await new Promise((r) => setTimeout(r, 500));
@@ -423,7 +462,8 @@ export async function startStack(
     ODEON_AUTH_SECRET: state.authSecret,
     ODEON_SECRETS_KEY: state.secretsKey,
     ODEON_FILES_DIR: join(dir, "files"),
-    ODEON_SMTP_URL: "",
+    ODEON_SMTP_URL: inbox?.smtpUrl ?? "",
+    ODEON_MAIL_FROM: inbox ? `openodeon demo <${mailFrom}>` : "",
     // Pushes go nowhere and need no credentials: each is logged as push.fake_send.
     ODEON_PUSH_TRANSPORT: "fake",
     ODEON_SIGN_IN_LIMITS: "false",
@@ -441,6 +481,7 @@ export async function startStack(
     operatorToken,
     publicUrl: linksUrl,
     logFile,
+    ...(inbox ? { inbox } : {}),
     async code(email) {
       let found: string | undefined;
       await waitFor(

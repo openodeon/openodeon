@@ -24,6 +24,8 @@ export interface DemoOptions {
   portless: boolean;
   /** Links a phone on this network can open. */
   lan: boolean;
+  /** Send the install's mail to the local inbox (`inbox.ts`) instead of sending none. */
+  mail?: boolean;
   /** Remove the install when it stops: `--scratch`, an install of its own beside the first. */
   scratch?: boolean;
 }
@@ -42,7 +44,11 @@ export async function runDemo(o: DemoOptions): Promise<void> {
     reset();
   }
 
-  const stack = await startStack(log, { portless: o.portless, lan: o.lan }).catch((e: Error) => {
+  const stack = await startStack(log, {
+    portless: o.portless,
+    lan: o.lan,
+    mail: o.mail ?? false,
+  }).catch((e: Error) => {
     console.error(`demo: ${e.message}`);
     // What a scratch install had started before it failed: its container, volume and directory.
     if (o.scratch) reset();
@@ -100,6 +106,9 @@ export async function runDemo(o: DemoOptions): Promise<void> {
       "  Sign in to the admin with an email code, as any of:",
       ...PEOPLE.map((p) => `    ${p.email.padEnd(24)} ${p.role}`),
       "  The code is printed here when you ask for one.",
+      ...(stack.inbox
+        ? [`  Inbox          ${stack.inbox.url}   every mail the install sends`]
+        : []),
       "",
       `  Operator API   ${stack.baseUrl}/v1/instance   Authorization: Bearer ${stack.operatorToken}`,
       "",

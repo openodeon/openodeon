@@ -10,6 +10,7 @@
  *   pnpm demo --reset          # throw the install away first
  *   pnpm demo --portless       # names instead of ports, through portless (or ODEON_DEMO_PORTLESS=1)
  *   pnpm demo --lan            # links a phone on this network can open
+ *   pnpm demo --mail           # the install's mail goes to a local inbox (or ODEON_DEMO_MAIL=1)
  *   pnpm demo --scratch        # a second install beside the first, on free ports, removed when it stops
  *
  * Needs Docker and a built checkout (`pnpm build`). See packages/demo/README.md.
@@ -28,6 +29,7 @@ const { values } = parseArgs({
     reset: { type: "boolean", default: false },
     portless: { type: "boolean", default: process.env.ODEON_DEMO_PORTLESS === "1" },
     lan: { type: "boolean", default: false },
+    mail: { type: "boolean", default: process.env.ODEON_DEMO_MAIL === "1" },
     scratch: { type: "boolean", default: false },
   },
 });
@@ -43,7 +45,7 @@ if (
   if (unknown.length)
     console.error(`demo: no festival ${unknown.join(", ")}; there are ${all.join(", ")}`);
   console.error(
-    "usage: pnpm demo [--festival <slug,...>] [--when upcoming|live|past] [--scale normal|large] [--reset] [--portless] [--lan] [--scratch]",
+    "usage: pnpm demo [--festival <slug,...>] [--when upcoming|live|past] [--scale normal|large] [--reset] [--portless] [--lan] [--mail] [--scratch]",
   );
   process.exit(2);
 }
@@ -64,5 +66,6 @@ await runDemo({
   reset: values.reset,
   portless: values.portless,
   lan: values.lan,
+  mail: values.mail,
   scratch: values.scratch,
 });
