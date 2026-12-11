@@ -1188,6 +1188,10 @@ msgstr "Ticket {n}: {name}"
 msgid "site.tickets.mail.total"
 msgstr "Total: {amount}"
 
+#: apps/server/src/tickets-mail.ts
+msgid "site.tickets.mail.viewOrder"
+msgstr "View your order"
+
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.missing"
 msgstr "Sold out, and left out of your order: {lines}. The rest is held for you."
@@ -1220,6 +1224,7 @@ msgstr "Your device could not reach us. Check your connection and try again."
 msgid "site.tickets.order.title"
 msgstr "Your order"
 
+#: apps/server/src/tickets-mail.ts
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.orderCode"
 msgstr "Order {code}"
@@ -1433,6 +1438,7 @@ msgstr "Refund receipt"
 msgid "site.tickets.refundTax"
 msgstr "Tax refunded at {rate} %: {tax} of {gross}"
 
+#: apps/server/src/tickets-mail.ts
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.refundTotal"
 msgstr "Refunded"
@@ -1525,6 +1531,7 @@ msgstr "A session in your basket is no longer on sale and was taken out of it."
 msgid "site.tickets.sessions"
 msgstr "Sessions"
 
+#: apps/server/src/tickets-mail.ts
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.share"
 msgstr "Share this ticket"
@@ -1661,6 +1668,7 @@ msgstr "Tickets"
 msgid "site.tickets.tooManyHeld"
 msgstr "Your network already holds many unpaid tickets. Pay for them or wait for them to be released, then try again."
 
+#: apps/server/src/tickets-mail.ts
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.total"
 msgstr "Total"

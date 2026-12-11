@@ -7,7 +7,10 @@ it("writes the sign-in mail as text and HTML with the code in the subject", () =
   expect(m.text).toContain("\n042917\n");
   expect(m.html).toContain('<html lang="en">');
   expect(m.html).toContain(">042917</p>");
-  expect(m.html).not.toMatch(/<a |<img |https?:/);
+  expect(m.html).not.toMatch(/<a |https?:/);
+  // openodeon's mark, a part of the mail.
+  expect(m.html).toContain('src="cid:mark@openodeon"');
+  expect(m.inline.map((a) => a.cid)).toEqual(["mark@openodeon"]);
 });
 
 it("writes it in the asked language, and in English for one it does not have", () => {

@@ -29,6 +29,7 @@ import { sql } from "drizzle-orm";
 import type pg from "pg";
 import { z } from "zod";
 import type { MailMessage } from "../../mail.ts";
+import { button, esc, mailHtml, p, quiet } from "../../mail-layout.ts";
 import type { Storage } from "../../storage/index.ts";
 import type { Jobs } from "../registry.ts";
 import { defineTask } from "../task.ts";
@@ -40,34 +41,50 @@ const M = {
     "You are invited to manage {organization} in openodeon, as {role}.",
   ),
   how: msg(
-    "admin.invitation.mail.how",
-    "Sign in with this email address to accept: {url}. You get a sign-in code by email; no password is needed.",
+    "admin.invitation.mail.signIn",
+    "Sign in with this email address to accept. You get a sign-in code by email; no password is needed.",
   ),
+  accept: msg("admin.invitation.mail.accept", "Sign in to accept"),
   expires: msg("admin.invitation.mail.expires", "The invitation is open until {date}."),
 };
 
+/** The day an invitation closes, as the mail's language writes a date. */
+function closingDay(iso: string, locale: string): string {
+  try {
+    return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+      new Date(iso),
+    );
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
 /**
- * The invitation as a plain-text mail, under the organization's name and reply address when it
- * set them. Header values lose their line breaks.
+ * The invitation, as plain text and as HTML under openodeon's mark, sent under the organization's
+ * name and reply address when it set them. Header values lose their line breaks.
  */
 export function invitationMessage(
   i: InvitationMail,
   baseUrl: string,
   identity: MailIdentity = { fromName: null, replyTo: null },
 ): MailMessage {
-  const { t } = createI18n("admin", i.locale ?? "en");
+  const locale = i.locale ?? "en";
+  const { t } = createI18n("admin", locale);
   const organization = i.organizationName.replace(/\s+/g, " ");
   const url = `${baseUrl.replace(/\/+$/, "")}/admin/`;
+  const subject = t(M.subject, { organization });
+  const intro = t(M.intro, { organization, role: i.role });
+  const expires = t(M.expires, { date: closingDay(i.expiresAt, locale) });
   return {
     to: [i.email],
-    subject: t(M.subject, { organization }),
-    text: [
-      t(M.intro, { organization, role: i.role }),
-      "",
-      t(M.how, { url }),
-      t(M.expires, { date: i.expiresAt.slice(0, 10) }),
-      "",
-    ].join("\n"),
+    subject,
+    text: [intro, "", t(M.how), url, "", expires, ""].join("\n"),
+    ...mailHtml({
+      locale,
+      subject,
+      head: "openodeon",
+      body: [p(intro), p(t(M.how)), button(t(M.accept), url), quiet(esc(expires))],
+    }),
     ...(identity.fromName ? { fromName: identity.fromName } : {}),
     ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
   };

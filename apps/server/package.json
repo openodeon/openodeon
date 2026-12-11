@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "catalog:",
+    "@openodeon/demo": "workspace:*",
     "@openodeon/document": "workspace:*",
     "@openodeon/map-style": "workspace:*",
     "@testcontainers/postgresql": "catalog:",

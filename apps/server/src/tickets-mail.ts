@@ -1,23 +1,23 @@
 /**
  * Buyers' mails of ticketing (G2), written in the order's locale with the site's catalog, sent
- * under the organization's mail identity by the jobs that render them (`jobs/tasks/tickets.ts`):
+ * under the organization's mail identity by the jobs that render them (`jobs/tasks/tickets.ts`).
+ * Each is plain text and HTML (`mail-layout.ts`), headed by the event's name:
  *
- * - the confirmation: HTML and plain text, each ticket's QR code a PNG attached inline and named
- *   by `cid:` (multipart/related; never a `data:` address), opaque white with a quiet zone of 4
- *   modules so no dark theme makes it unreadable, a link to the order page and each ticket's share
- *   link, the receipt (each line with its session, and what a code took off), and one last line,
- *   "Built with openodeon", unless the organization is white-labeled;
+ * - the confirmation: a button to the order page, then each ticket with its QR code, a PNG
+ *   attached inline and named by `cid:` (multipart/related; never a `data:` address), opaque white
+ *   with a quiet zone of 4 modules so no dark theme makes it unreadable, and its share link, the
+ *   receipt (each line with its session, and what a code took off), and one last line, "Built with
+ *   openodeon", unless the organization is white-labeled;
  * - a refund (staff's, or automatic: money that came after the hold lapsed with no stock left, a
- *   second payment, an order cancelled meanwhile): plain text with the order's link, and for a
- *   refund that took a receipt number its receipt (the receipt it refunds, its lines and the tax
- *   reversed per rate);
- * - "find my orders": plain text with the links of the address's orders;
- * - the code that links an app install to the buyer's address, plain text and simple HTML;
+ *   second payment, an order cancelled meanwhile): the order's link, and for a refund that took a
+ *   receipt number its receipt (the receipt it refunds, its lines and the tax reversed per rate);
+ * - "find my orders": the links of the address's orders;
+ * - the code that links an app install to the buyer's address, with nothing to click;
  * - staff's mail to the buyers of one session (G2): their subject and text as written, then the
  *   links of the recipient's orders.
  *
- * And one to staff, in the admin's catalog: a dispute opened or closed (D10), to the members who
- * handle orders.
+ * And one to staff, in the admin's catalog and under openodeon's mark: a dispute opened or closed
+ * (D10), to the members who handle orders.
  */
 import { ATTRIBUTION_URL } from "@openodeon/core";
 import type { DeviceEmailCodeMail, MailIdentity, OrderMail } from "@openodeon/core";
@@ -27,6 +27,20 @@ import { currencyExponent } from "@openodeon/schema";
 import { correction, generate } from "lean-qr";
 import { toPngBuffer } from "lean-qr/extras/node_export";
 import type { MailInline, MailMessage } from "./mail.ts";
+import {
+  amounts,
+  button,
+  code,
+  esc,
+  frame,
+  line,
+  lines,
+  link,
+  mailHtml,
+  notice,
+  p,
+  quiet,
+} from "./mail-layout.ts";
 
 const M = {
   attribution: msg("site.attribution", "Built with openodeon"),
@@ -34,6 +48,12 @@ const M = {
   test: msg("site.tickets.mail.test", "Test order: these tickets admit no one."),
   intro: msg("site.tickets.mail.intro", "Thank you, {name}. Your order {code} is confirmed."),
   order: msg("site.tickets.mail.order", "Your order, its receipt and every ticket: {url}"),
+  viewOrder: msg("site.tickets.mail.viewOrder", "View your order"),
+  // The order page's own words.
+  orderCode: msg("site.tickets.orderCode", "Order {code}"),
+  shareTicket: msg("site.tickets.share", "Share this ticket"),
+  totalLabel: msg("site.tickets.total", "Total"),
+  refundedLabel: msg("site.tickets.refundTotal", "Refunded"),
   ticket: msg("site.tickets.mail.ticket", "Ticket {n}: {name}"),
   holder: msg("site.tickets.mail.holder", "Holder: {name}"),
   share: msg("site.tickets.mail.share", "Share this ticket: {url}"),
@@ -89,15 +109,6 @@ const M = {
   ),
 };
 
-const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
-  );
-
-/** One line: no line break a value could add to the mail's own lines. */
-const line = (s: string) => s.replace(/\s+/g, " ").trim();
-
 /** An amount in minor units in the locale's way of writing money. */
 export function money(amount: number, currency: string, locale: string): string {
   const e = currencyExponent(currency);
@@ -127,6 +138,16 @@ export function qrPng(secret: string, scale = 6): Uint8Array {
   });
 }
 
+/** One line of a receipt as the text says it: what was bought, then its amount. */
+const bought = (l: { quantity: number; description: string; session?: string | undefined }) =>
+  `${l.quantity} × ${line(l.description)}${l.session ? ` (${line(l.session)})` : ""}`;
+
+/** The organization's name and reply address on a mail, when it set them. */
+const from = (identity: MailIdentity) => ({
+  ...(identity.fromName ? { fromName: identity.fromName } : {}),
+  ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
+});
+
 /** The confirmation mail of a paid order. */
 export function confirmationMail(m: OrderMail, identity: MailIdentity): MailMessage {
   const { t } = createI18n("site", m.locale);
@@ -136,31 +157,24 @@ export function confirmationMail(m: OrderMail, identity: MailIdentity): MailMess
   const text: string[] = [];
   const html: string[] = [];
   const inline: MailInline[] = [];
-  const p = 'style="margin:0 0 12px"';
   if (m.test) {
     text.push(t(M.test), "");
-    html.push(`<p ${p}><strong>${esc(t(M.test))}</strong></p>`);
+    html.push(notice(t(M.test)));
   }
   text.push(intro, "");
-  html.push(`<p ${p}>${esc(intro)}</p>`);
+  html.push(p(intro));
   if (m.orderUrl) {
     text.push(t(M.order, { url: m.orderUrl }), "");
-    const [before, after] = t(M.order, { url: "\u0000" }).split("\u0000");
-    html.push(
-      `<p ${p}>${esc(before ?? "")}<a href="${esc(m.orderUrl)}">${esc(m.orderUrl)}</a>${esc(after ?? "")}</p>`,
-    );
+    html.push(button(t(M.viewOrder), m.orderUrl));
   }
   m.tickets.forEach((ticket, i) => {
     const title = t(M.ticket, { n: String(i + 1), name: line(ticket.name) });
     text.push(title);
-    html.push(
-      `<div style="margin:0 0 24px;padding:16px;border:1px solid #d1d5db;border-radius:8px">`,
-      `<p style="margin:0 0 8px;font-weight:600">${esc(title)}</p>`,
-    );
+    const card = [`<p style="margin:0 0 8px;font-weight:600">${esc(title)}</p>`];
     if (ticket.holderName) {
       const holder = t(M.holder, { name: line(ticket.holderName) });
       text.push(holder);
-      html.push(`<p style="margin:0 0 8px">${esc(holder)}</p>`);
+      card.push(`<p style="margin:0 0 8px">${esc(holder)}</p>`);
     }
     if (ticket.secret) {
       const cid = `ticket-${i + 1}@openodeon`;
@@ -170,66 +184,54 @@ export function confirmationMail(m: OrderMail, identity: MailIdentity): MailMess
         contentType: "image/png",
         content: qrPng(ticket.secret),
       });
-      html.push(
-        `<div style="background:#ffffff;display:inline-block;padding:0;margin:0 0 8px">`,
-        `<img src="cid:${cid}" width="246" height="246" alt="${esc(title)}" style="display:block;background:#ffffff;width:246px;height:246px">`,
-        `</div>`,
+      card.push(
+        `<img src="cid:${cid}" width="246" height="246" alt="${esc(title)}" style="display:block;margin:0 0 8px;border:0;background:#ffffff;width:246px;height:246px">`,
       );
     }
     if (ticket.shareUrl) {
       text.push(t(M.share, { url: ticket.shareUrl }));
-      const [before, after] = t(M.share, { url: "\u0000" }).split("\u0000");
-      html.push(
-        `<p style="margin:0">${esc(before ?? "")}<a href="${esc(ticket.shareUrl)}">${esc(ticket.shareUrl)}</a>${esc(after ?? "")}</p>`,
+      card.push(
+        `<p style="margin:0;font-size:14px">${link(t(M.shareTicket), ticket.shareUrl)}</p>`,
       );
     }
     text.push("");
-    html.push(`</div>`);
+    html.push(frame(card));
   });
   const receipt = m.view.receipt;
   if (receipt) {
+    const amount = (n: number) => money(n, receipt.currency, m.locale);
     const head =
       receipt.number !== undefined ? t(M.receipt, { number: String(receipt.number) }) : "";
     const seller = [receipt.seller.legalName, receipt.seller.streetAddress, receipt.seller.taxId]
       .filter(Boolean)
       .map((s) => line(s!));
-    const rows = receipt.lines.map(
-      (l) =>
-        `${l.quantity} × ${line(l.description)}${l.session ? ` (${line(l.session)})` : ""}  ${money(l.total, receipt.currency, m.locale)}`,
-    );
     // What a code took off, as the order page says it.
     const off = m.view.lines.reduce((n, l) => n + l.discount * l.quantity, 0);
     const discount =
       off > 0 && m.view.discountCode
-        ? t(M.discount, {
-            amount: money(off, receipt.currency, m.locale),
-            code: line(m.view.discountCode),
-          })
+        ? t(M.discount, { amount: amount(off), code: line(m.view.discountCode) })
         : null;
     const taxes = receipt.taxes
       .filter((x) => x.tax > 0)
-      .map((x) =>
-        t(M.tax, { rate: String(x.rate), amount: money(x.tax, receipt.currency, m.locale) }),
-      );
-    const total = t(M.total, { amount: money(receipt.total, receipt.currency, m.locale) });
+      .map((x) => t(M.tax, { rate: String(x.rate), amount: amount(x.tax) }));
+    const notes = [...(discount ? [discount] : []), ...taxes];
     text.push(
       ...(head ? [head] : []),
       ...seller,
       "",
-      ...rows,
-      total,
-      ...(discount ? [discount] : []),
-      ...taxes,
+      ...receipt.lines.map((l) => `${bought(l)}  ${amount(l.total)}`),
+      t(M.total, { amount: amount(receipt.total) }),
+      ...notes,
       "",
     );
     html.push(
-      `<div style="margin:24px 0 0;font-size:14px">`,
-      ...(head ? [`<p style="margin:0 0 4px;font-weight:600">${esc(head)}</p>`] : []),
-      ...seller.map((s) => `<p style="margin:0">${esc(s)}</p>`),
-      `<p style="margin:12px 0 0">${rows.map(esc).join("<br>")}</p>`,
-      `<p style="margin:8px 0 0;font-weight:600">${esc(total)}</p>`,
-      ...(discount ? [`<p style="margin:0">${esc(discount)}</p>`] : []),
-      ...taxes.map((x) => `<p style="margin:0">${esc(x)}</p>`),
+      `<div style="margin:32px 0 0">`,
+      ...(head || seller.length ? [lines(seller, head || undefined)] : []),
+      amounts([
+        ...receipt.lines.map((l) => ({ label: bought(l), amount: amount(l.total) })),
+        { label: t(M.totalLabel), amount: amount(receipt.total), total: true },
+      ]),
+      ...(notes.length ? [quiet(notes.map(esc).join("<br>"))] : []),
       `</div>`,
     );
   }
@@ -239,41 +241,22 @@ export function confirmationMail(m: OrderMail, identity: MailIdentity): MailMess
     const built = t(M.attribution);
     text.push(`${built}: ${ATTRIBUTION_URL}`, "");
     html.push(
-      `<p style="margin:32px 0 0;font-size:12px;opacity:.6"><a href="${esc(ATTRIBUTION_URL)}" style="color:inherit;text-decoration:none">${esc(built)}</a></p>`,
+      `<p class="quiet" style="margin:32px 0 0;font-size:12px;color:#6c6f74"><a href="${esc(ATTRIBUTION_URL)}" style="color:inherit;text-decoration:none">${esc(built)}</a></p>`,
     );
   }
   return {
     to: [m.email!],
     subject,
     text: `${text.join("\n")}\n`,
-    html: [
-      "<!doctype html>",
-      `<html lang="${esc(m.locale)}">`,
-      "<head>",
-      '<meta charset="utf-8">',
-      '<meta name="viewport" content="width=device-width, initial-scale=1">',
-      '<meta name="color-scheme" content="light dark">',
-      '<meta name="supported-color-schemes" content="light dark">',
-      `<title>${esc(subject)}</title>`,
-      "</head>",
-      "<body style=\"margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5\">",
-      '<div style="max-width:560px;margin:0 auto">',
-      ...html,
-      "</div>",
-      "</body>",
-      "</html>",
-      "",
-    ].join("\n"),
-    inline,
-    ...(identity.fromName ? { fromName: identity.fromName } : {}),
-    ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
+    ...mailHtml({ locale: m.locale, subject, head: { name: event }, body: html, inline }),
+    ...from(identity),
   };
 }
 
 /**
- * The plain-text mail of a refund: staff's, or an automatic one with its reason. A refund that
- * took a receipt (E4) carries it: its number and date, the seller, the receipt it refunds, the
- * tickets whose money went back and their tax per rate.
+ * The mail of a refund: staff's, or an automatic one with its reason. A refund that took a
+ * receipt (E4) carries it: its number and date, the seller, the receipt it refunds, the tickets
+ * whose money went back and their tax per rate.
  */
 export function refundMail(
   r: {
@@ -295,7 +278,8 @@ export function refundMail(
   identity: MailIdentity,
 ): MailMessage {
   const { t } = createI18n("site", o.locale);
-  const amount = money(r.amount, r.currency, o.locale);
+  const event = line(o.eventName);
+  const subject = t(M.refundSubject, { event });
   const body =
     r.source === "staff"
       ? M.refundStaff
@@ -304,26 +288,37 @@ export function refundMail(
         : r.reason === "cancelled"
           ? M.refundCancelled
           : M.refundLate;
+  const said = t(body, { code: r.code, amount: money(r.amount, r.currency, o.locale) });
+  const receipt = o.receipt ? refundReceipt(o.receipt, o, t) : null;
   return {
     to: [r.email],
-    subject: t(M.refundSubject, { event: line(o.eventName) }),
+    subject,
     text: [
-      t(body, { code: r.code, amount }),
+      said,
       "",
-      ...(o.receipt ? [...refundReceiptText(o.receipt, o, t), ""] : []),
+      ...(receipt ? [...receipt.text, ""] : []),
       ...(o.orderUrl ? [o.orderUrl, ""] : []),
     ].join("\n"),
-    ...(identity.fromName ? { fromName: identity.fromName } : {}),
-    ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
+    ...mailHtml({
+      locale: o.locale,
+      subject,
+      head: { name: event },
+      body: [
+        p(said),
+        ...(o.orderUrl ? [button(t(M.viewOrder), o.orderUrl)] : []),
+        ...(receipt ? [`<div style="margin:32px 0 0">`, ...receipt.html, `</div>`] : []),
+      ],
+    }),
+    ...from(identity),
   };
 }
 
-/** A refund's receipt as plain-text lines. */
-function refundReceiptText(
+/** A refund's receipt, as the lines of the text and as the pieces of the HTML. */
+function refundReceipt(
   r: RefundReceipt,
   o: { locale: string; timeZone: string; seller?: Receipt["seller"] | undefined },
   t: Translator["t"],
-): string[] {
+): { text: string[]; html: string[] } {
   const m = (n: number) => money(n, r.currency, o.locale);
   let date: string;
   try {
@@ -338,27 +333,39 @@ function refundReceiptText(
         .filter(Boolean)
         .map((s) => line(s!))
     : [];
-  return [
-    ...(r.number !== undefined ? [t(M.refundReceipt, { number: String(r.number) })] : []),
+  const number = r.number !== undefined ? t(M.refundReceipt, { number: String(r.number) }) : "";
+  const about = [
     t(M.refundIssued, { date }),
     ...(r.refunds !== undefined ? [t(M.refundOf, { number: String(r.refunds) })] : []),
     ...seller,
-    "",
-    ...r.lines.map(
-      (l) =>
-        `${l.quantity} × ${line(l.description)}${l.session ? ` (${line(l.session)})` : ""}  ${m(l.total)}`,
-    ),
-    t(M.refundTotal, { amount: m(r.amount) }),
-    ...r.taxes
-      .filter((x) => x.tax > 0)
-      .map((x) => t(M.refundTax, { rate: String(x.rate), amount: m(x.tax) })),
   ];
+  const taxes = r.taxes
+    .filter((x) => x.tax > 0)
+    .map((x) => t(M.refundTax, { rate: String(x.rate), amount: m(x.tax) }));
+  return {
+    text: [
+      ...(number ? [number] : []),
+      ...about,
+      "",
+      ...r.lines.map((l) => `${bought(l)}  ${m(l.total)}`),
+      t(M.refundTotal, { amount: m(r.amount) }),
+      ...taxes,
+    ],
+    html: [
+      lines(about, number || undefined),
+      amounts([
+        ...r.lines.map((l) => ({ label: bought(l), amount: m(l.total) })),
+        { label: t(M.refundedLabel), amount: m(r.amount), total: true },
+      ]),
+      ...(taxes.length ? [quiet(taxes.map(esc).join("<br>"))] : []),
+    ],
+  };
 }
 
 /**
  * The code that links an app install to an address (My tickets): the code in the subject, so a
- * notification shows it, then the same lines as plain text and simple HTML, with no link to click,
- * as the sign-in mail.
+ * notification shows it, then the same lines as plain text and as HTML, the code first and alone
+ * on its line, with no link to click, as the sign-in mail.
  */
 export function deviceEmailCodeMail(m: DeviceEmailCodeMail): MailMessage {
   const { t } = createI18n("site", m.locale);
@@ -369,38 +376,27 @@ export function deviceEmailCodeMail(m: DeviceEmailCodeMail): MailMessage {
     t(M.deviceCodeValidity),
     t(M.deviceCodeIgnore),
   ];
-  const p = 'style="margin:0 0 16px"';
   return {
     to: [m.to],
     subject,
     text: [intro, "", m.code, "", validity, "", ignore, ""].join("\n"),
-    html: [
-      "<!doctype html>",
-      `<html lang="${esc(m.locale)}">`,
-      "<head>",
-      '<meta charset="utf-8">',
-      '<meta name="viewport" content="width=device-width, initial-scale=1">',
-      '<meta name="color-scheme" content="light dark">',
-      '<meta name="supported-color-schemes" content="light dark">',
-      `<title>${esc(subject)}</title>`,
-      "</head>",
-      "<body style=\"margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5\">",
-      '<div style="max-width:480px;margin:0 auto">',
-      `<p ${p}>${esc(intro)}</p>`,
-      `<p style="margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:6px">${esc(m.code)}</p>`,
-      `<p ${p}>${esc(validity)}</p>`,
-      `<p style="margin:0;font-size:14px;color:#6b7280">${esc(ignore)}</p>`,
-      "</div>",
-      "</body>",
-      "</html>",
-      "",
-    ].join("\n"),
-    ...(m.identity.fromName ? { fromName: m.identity.fromName } : {}),
-    ...(m.identity.replyTo ? { replyTo: m.identity.replyTo } : {}),
+    ...mailHtml({
+      locale: m.locale,
+      subject,
+      head: { name: event },
+      body: [p(intro), code(m.code), p(validity), quiet(esc(ignore))],
+    }),
+    ...from(m.identity),
   };
 }
 
-/** The plain-text mail of "find my orders". */
+/** The links of a buyer's orders, one a line, each named by its order's code. */
+const orderLinks = (orders: readonly { code: string; url: string }[], t: Translator["t"]) =>
+  `<p style="margin:0 0 16px">${orders
+    .map((o) => link(t(M.orderCode, { code: o.code }), o.url))
+    .join("<br>")}</p>`;
+
+/** The mail of "find my orders". */
 export function lookupMail(
   orders: readonly { code: string; url: string }[],
   o: { email: string; eventName: string; locale: string },
@@ -408,9 +404,10 @@ export function lookupMail(
 ): MailMessage {
   const { t } = createI18n("site", o.locale);
   const event = line(o.eventName);
+  const subject = t(M.lookupSubject, { event });
   return {
     to: [o.email],
-    subject: t(M.lookupSubject, { event }),
+    subject,
     text: [
       t(M.lookupIntro, { event }),
       "",
@@ -419,31 +416,49 @@ export function lookupMail(
       t(M.lookupIgnore),
       "",
     ].join("\n"),
-    ...(identity.fromName ? { fromName: identity.fromName } : {}),
-    ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
+    ...mailHtml({
+      locale: o.locale,
+      subject,
+      head: { name: event },
+      body: [p(t(M.lookupIntro, { event })), orderLinks(orders, t), quiet(esc(t(M.lookupIgnore)))],
+    }),
+    ...from(identity),
   };
 }
 
 /**
  * Staff's mail to a buyer of one session's tickets: the subject and text they wrote (one line for
- * the subject), then the links of the recipient's orders.
+ * the subject), then the links of the recipient's orders. The HTML keeps their paragraphs and
+ * line breaks and nothing else: what they typed is text, never markup.
  */
 export function holderMail(
-  m: { email: string; subject: string; body: string; locale: string },
+  m: { email: string; subject: string; body: string; locale: string; eventName: string },
   orders: readonly { code: string; url: string }[],
   identity: MailIdentity,
 ): MailMessage {
   const { t } = createI18n("site", m.locale);
+  const subject = line(m.subject);
+  const body = m.body.replace(/\r\n?/g, "\n").trimEnd();
   return {
     to: [m.email],
-    subject: line(m.subject),
+    subject,
     text: [
-      m.body.replace(/\r\n?/g, "\n").trimEnd(),
+      body,
       "",
       ...(orders.length ? ["--", ...orders.map((o) => t(M.lookupOrder, o)), ""] : []),
     ].join("\n"),
-    ...(identity.fromName ? { fromName: identity.fromName } : {}),
-    ...(identity.replyTo ? { replyTo: identity.replyTo } : {}),
+    ...mailHtml({
+      locale: m.locale,
+      subject,
+      head: { name: m.eventName },
+      body: [
+        ...body
+          .split(/\n{2,}/)
+          .map((part) => `<p style="margin:0 0 16px">${esc(part).replace(/\n/g, "<br>")}</p>`),
+        ...(orders.length ? [orderLinks(orders, t)] : []),
+      ],
+    }),
+    ...from(identity),
   };
 }
 
@@ -465,9 +480,10 @@ const D = {
     "The dispute of order {code} of {event} is closed: {status}. When it is won, unblock the order's tickets from the order.",
   ),
   open: msg("admin.tickets.mail.dispute.open", "Open the order in openodeon: {url}"),
+  openButton: msg("admin.mail.open", "Open in openodeon"),
 };
 
-/** The plain-text mail to staff of a dispute opened or closed. */
+/** The mail to staff of a dispute opened or closed. */
 export function disputeMail(
   d: {
     to: string[];
@@ -489,15 +505,18 @@ export function disputeMail(
     amount: money(d.amount, d.currency, d.locale),
     status: line(d.status),
   };
+  const subject = t(d.change === "created" ? D.createdSubject : D.closedSubject, vars);
+  const said = t(d.change === "created" ? D.created : D.closed, vars);
   return {
     to: d.to,
-    subject: t(d.change === "created" ? D.createdSubject : D.closedSubject, vars),
-    text: [
-      t(d.change === "created" ? D.created : D.closed, vars),
-      "",
-      t(D.open, { url: d.url }),
-      "",
-    ].join("\n"),
-    ...(identity.fromName ? { fromName: identity.fromName } : {}),
+    subject,
+    text: [said, "", t(D.open, { url: d.url }), ""].join("\n"),
+    ...mailHtml({
+      locale: d.locale,
+      subject,
+      head: "openodeon",
+      body: [p(said), button(t(D.openButton), d.url)],
+    }),
+    ...from(identity),
   };
 }

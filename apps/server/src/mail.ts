@@ -2,6 +2,7 @@ import { createI18n, LAUNCH_LOCALES, msg } from "@openodeon/i18n";
 import nodemailer from "nodemailer";
 import type { Config } from "./config.ts";
 import type { Logger } from "./log.ts";
+import { code, esc, mailHtml, p, quiet } from "./mail-layout.ts";
 
 export interface SignInCode {
   email: string;
@@ -77,12 +78,6 @@ const S = {
   ),
 };
 
-const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
-  );
-
 /**
  * The language of a sign-in mail: the account's admin language when it chose one, then the first
  * launch locale of the browser's `Accept-Language`, then English.
@@ -98,50 +93,51 @@ export function signInLocale(adminLocale: string | null | undefined, acceptLangu
 
 /**
  * The sign-in mail: the code in the subject, so a notification shows it, then the same four lines
- * as plain text and as HTML. No link and no image: the code is typed where it was asked for, and
- * a mail with nothing to click teaches nobody to click. The HTML sets no colours of its own but
- * one grey, so it reads in a light and in a dark client.
+ * as plain text and as HTML under openodeon's mark. The code comes first and is the only number,
+ * alone on its line in both parts, so a mail client that offers to copy a code finds it. No link:
+ * the code is typed where it was asked for, and a mail with nothing to click teaches nobody to
+ * click.
  */
 export function signInCodeMessage(
-  code: string,
+  otp: string,
   locale = "en",
-): { subject: string; text: string; html: string } {
+): { subject: string; text: string; html: string; inline: MailInline[] } {
   const { t } = createI18n("admin", locale);
-  const subject = t(S.subject, { code });
+  const subject = t(S.subject, { code: otp });
   const [intro, validity, ignore] = [t(S.intro), t(S.validity), t(S.ignore)];
-  const p = 'style="margin:0 0 16px"';
   return {
     subject,
-    text: [intro, "", code, "", validity, "", ignore, ""].join("\n"),
-    html: [
-      "<!doctype html>",
-      `<html lang="${esc(locale)}">`,
-      "<head>",
-      '<meta charset="utf-8">',
-      '<meta name="viewport" content="width=device-width, initial-scale=1">',
-      '<meta name="color-scheme" content="light dark">',
-      '<meta name="supported-color-schemes" content="light dark">',
-      `<title>${esc(subject)}</title>`,
-      "</head>",
-      "<body style=\"margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5\">",
-      '<div style="max-width:480px;margin:0 auto">',
-      `<p ${p}>${esc(intro)}</p>`,
-      `<p style="margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:6px">${esc(code)}</p>`,
-      `<p ${p}>${esc(validity)}</p>`,
-      `<p style="margin:0;font-size:14px;color:#6b7280">${esc(ignore)}</p>`,
-      "</div>",
-      "</body>",
-      "</html>",
-      "",
-    ].join("\n"),
+    text: [intro, "", otp, "", validity, "", ignore, ""].join("\n"),
+    ...mailHtml({
+      locale,
+      subject,
+      head: "openodeon",
+      body: [p(intro), code(otp), p(validity), quiet(esc(ignore))],
+    }),
   };
 }
 
 /**
- * What marks a mail as written by a machine, so that out-of-office and other automatic replies
- * are not sent back to it (RFC 3834; the second is what Exchange reads).
+ * What marks a mail as sent by a machine, so that out-of-office and other automatic replies are
+ * not sent back to it (RFC 3834; the second is what Exchange reads). Every mail carries it: none
+ * is written by a person to one person, and an organization's reply address would get the
+ * automatic replies of every buyer.
  */
 const AUTOMATIC = { "Auto-Submitted": "auto-generated", "X-Auto-Response-Suppress": "All" };
+
+/** The parts of the mail an HTML names by `cid:`, as nodemailer attaches them. */
+const attachments = (inline: MailInline[] | undefined) =>
+  inline?.length
+    ? {
+        attachments: inline.map((a) => ({
+          cid: a.cid,
+          filename: a.filename,
+          contentType: a.contentType,
+          content: Buffer.from(a.content),
+          contentDisposition: "inline" as const,
+        })),
+      }
+    : {};
 
 /**
  * The server's mail: one pooled SMTP transport for everything it sends, the sign-in codes, the
@@ -173,31 +169,23 @@ export function createMailer(mail: Config["mail"], log: Logger): Mailer {
   return {
     configured: true,
     async sendSignInCode({ email, otp, locale }) {
+      const { inline, ...message } = signInCodeMessage(otp, locale);
       await transport.sendMail({
         from: mail.from,
         to: email,
         headers: AUTOMATIC,
-        ...signInCodeMessage(otp, locale),
+        ...message,
+        ...attachments(inline),
       });
     },
     async send({ to, subject, text, html, inline, replyTo, fromName }) {
       await transport.sendMail({
         ...envelope(mail.from, { fromName, replyTo }),
         to,
+        headers: AUTOMATIC,
         subject,
         text,
-        ...(html ? { html } : {}),
-        ...(inline?.length
-          ? {
-              attachments: inline.map((a) => ({
-                cid: a.cid,
-                filename: a.filename,
-                contentType: a.contentType,
-                content: Buffer.from(a.content),
-                contentDisposition: "inline" as const,
-              })),
-            }
-          : {}),
+        ...(html ? { html, ...attachments(inline) } : {}),
       });
     },
   };

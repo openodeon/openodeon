@@ -2083,14 +2083,20 @@ describe("the notification", () => {
     expect(await withOrg(s.db, orgId, (tx) => formNotification(tx, submissionId))).toBeNull();
   });
 
-  it("is plain text in the form's mail locale, with a Reply-To and a link to the admin", async () => {
+  it("is in the form's mail locale, with a Reply-To and a link to the admin", async () => {
     await patch(`/v1/form-settings/${f.id}`, {
       notifyEmails: ["team@festival.example", "press@festival.example"],
       mailLocale: "fr",
     });
     await run(submissionId);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toEqual({
+    const { html, inline, ...plain } = sent[0]!;
+    const admin = `https://odeon.example/admin/o/forms-org/go/form_submission/${submissionId}`;
+    expect(html).toContain('<html lang="fr">');
+    expect(html).toContain(">Hello there</p>");
+    expect(html).toContain(`<a href="${admin}"`);
+    expect(inline!.map((a) => a.cid)).toEqual(["mark@openodeon"]);
+    expect(plain).toEqual({
       to: ["team@festival.example", "press@festival.example"],
       subject: "Nouvel envoi : Contact us",
       replyTo: "Ann@Example.COM",
@@ -2103,7 +2109,7 @@ describe("the notification", () => {
         "Message: Hello there",
         "Recevoir les nouvelles: Oui",
         "",
-        `Ouvrez-le dans openodeon : https://odeon.example/admin/o/forms-org/go/form_submission/${submissionId}`,
+        `Ouvrez-le dans openodeon : ${admin}`,
         "",
       ].join("\n"),
     });

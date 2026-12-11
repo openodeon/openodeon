@@ -358,7 +358,8 @@ describe("organizations", () => {
     expect(m.to).toEqual(["a@b.test"]);
     expect(m.subject).toBe("You are invited to Acme Festivals");
     expect(m.text).toContain("https://odeon.example.org/admin/");
-    expect(m.text).toContain("2026-11-23");
+    expect(m.text).toContain("November 23, 2026");
+    expect(m.html).toContain('<a href="https://odeon.example.org/admin/"');
   });
 });
 

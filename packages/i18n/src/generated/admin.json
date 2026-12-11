@@ -4088,18 +4088,17 @@
       "Each day's visitors added up: someone who came on two days counts twice."
     ],
     "admin.insights.zone": ["Days in ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Sign in to accept"],
     "admin.invitation.mail.expires": ["The invitation is open until ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Sign in with this email address to accept: ",
-      ["url"],
-      ". You get a sign-in code by email; no password is needed."
-    ],
     "admin.invitation.mail.intro": [
       "You are invited to manage ",
       ["organization"],
       " in openodeon, as ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Sign in with this email address to accept. You get a sign-in code by email; no password is needed."
     ],
     "admin.invitation.mail.subject": ["You are invited to ", ["organization"]],
     "admin.jobs.attempts": [
@@ -4385,6 +4384,7 @@
     "admin.mail.intro": [
       "Used for invitations and form notifications. Sign-in codes are not affected."
     ],
+    "admin.mail.open": ["Open in openodeon"],
     "admin.mail.read_only": ["Only owners and admins change these."],
     "admin.mail.reply_to": ["Reply address"],
     "admin.mail.reply_to_help": [
@@ -14438,18 +14438,17 @@
       "Les visiteurs de chaque jour additionnés : une personne venue deux jours compte deux fois."
     ],
     "admin.insights.zone": ["Jours en ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Se connecter pour accepter"],
     "admin.invitation.mail.expires": ["L’invitation est valable jusqu’au ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Connectez-vous avec cette adresse e-mail pour accepter : ",
-      ["url"],
-      ". Vous recevez un code de connexion par e-mail ; aucun mot de passe n’est nécessaire."
-    ],
     "admin.invitation.mail.intro": [
       "Vous êtes invité à gérer ",
       ["organization"],
       " dans openodeon, en tant que ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Connectez-vous avec cette adresse e-mail pour accepter. Vous recevez un code de connexion par e-mail ; aucun mot de passe n’est nécessaire."
     ],
     "admin.invitation.mail.subject": ["Vous êtes invité à rejoindre ", ["organization"]],
     "admin.jobs.attempts": [
@@ -14742,6 +14741,7 @@
     "admin.mail.intro": [
       "Utilisé pour les invitations et les notifications de formulaires. Les codes de connexion ne sont pas concernés."
     ],
+    "admin.mail.open": ["Ouvrir dans openodeon"],
     "admin.mail.read_only": ["Seuls les propriétaires et les administrateurs les modifient."],
     "admin.mail.reply_to": ["Adresse de réponse"],
     "admin.mail.reply_to_help": [
@@ -24955,18 +24955,17 @@
       "Los visitantes de cada día sumados: alguien que vino dos días cuenta dos veces."
     ],
     "admin.insights.zone": ["Días en ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Iniciar sesión para aceptar"],
     "admin.invitation.mail.expires": ["La invitación es válida hasta el ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Inicia sesión con esta dirección de correo para aceptar: ",
-      ["url"],
-      ". Recibirás un código de acceso por correo; no hace falta contraseña."
-    ],
     "admin.invitation.mail.intro": [
       "Te han invitado a gestionar ",
       ["organization"],
       " en openodeon, como ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Inicia sesión con esta dirección de correo para aceptar. Recibirás un código de acceso por correo; no hace falta contraseña."
     ],
     "admin.invitation.mail.subject": ["Te han invitado a ", ["organization"]],
     "admin.jobs.attempts": [
@@ -25252,6 +25251,7 @@
     "admin.mail.intro": [
       "Se usa para las invitaciones y las notificaciones de formularios. Los códigos de inicio de sesión no cambian."
     ],
+    "admin.mail.open": ["Abrir en openodeon"],
     "admin.mail.read_only": ["Solo los propietarios y los administradores los cambian."],
     "admin.mail.reply_to": ["Dirección de respuesta"],
     "admin.mail.reply_to_help": [
@@ -35432,18 +35432,17 @@
       "Die Besucher jedes Tages zusammengezählt: Wer an zwei Tagen kam, zählt zweimal."
     ],
     "admin.insights.zone": ["Tage in ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Anmelden und annehmen"],
     "admin.invitation.mail.expires": ["Die Einladung gilt bis ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Melden Sie sich mit dieser E-Mail-Adresse an, um anzunehmen: ",
-      ["url"],
-      ". Sie erhalten einen Anmeldecode per E-Mail; ein Passwort ist nicht nötig."
-    ],
     "admin.invitation.mail.intro": [
       "Sie sind eingeladen, ",
       ["organization"],
       " in openodeon zu verwalten, als ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Melden Sie sich mit dieser E-Mail-Adresse an, um anzunehmen. Sie erhalten einen Anmeldecode per E-Mail; ein Passwort ist nicht nötig."
     ],
     "admin.invitation.mail.subject": ["Sie sind zu ", ["organization"], " eingeladen"],
     "admin.jobs.attempts": [
@@ -35737,6 +35736,7 @@
     "admin.mail.intro": [
       "Wird für Einladungen und Formularbenachrichtigungen verwendet. Anmeldecodes sind davon nicht betroffen."
     ],
+    "admin.mail.open": ["In openodeon öffnen"],
     "admin.mail.read_only": ["Nur Inhaber und Admins ändern diese Angaben."],
     "admin.mail.reply_to": ["Antwortadresse"],
     "admin.mail.reply_to_help": [
@@ -45973,18 +45973,17 @@
       "I visitatori di ogni giorno sommati: chi è venuto in due giorni conta due volte."
     ],
     "admin.insights.zone": ["Giorni in ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Accedi per accettare"],
     "admin.invitation.mail.expires": ["L’invito è valido fino al ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Accedi con questo indirizzo email per accettare: ",
-      ["url"],
-      ". Ricevi un codice di accesso via email; non serve una password."
-    ],
     "admin.invitation.mail.intro": [
       "Sei invitato a gestire ",
       ["organization"],
       " in openodeon, come ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Accedi con questo indirizzo email per accettare. Ricevi un codice di accesso via email; non serve una password."
     ],
     "admin.invitation.mail.subject": ["Sei invitato in ", ["organization"]],
     "admin.jobs.attempts": [
@@ -46270,6 +46269,7 @@
     "admin.mail.intro": [
       "Usato per gli inviti e le notifiche dei moduli. I codici di accesso non cambiano."
     ],
+    "admin.mail.open": ["Apri in openodeon"],
     "admin.mail.read_only": ["Solo i proprietari e gli amministratori li modificano."],
     "admin.mail.reply_to": ["Indirizzo di risposta"],
     "admin.mail.reply_to_help": [
@@ -56405,18 +56405,17 @@
       "De bezoekers van elke dag opgeteld: wie op twee dagen kwam, telt twee keer."
     ],
     "admin.insights.zone": ["Dagen in ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Inloggen om te accepteren"],
     "admin.invitation.mail.expires": ["De uitnodiging is geldig tot ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Log in met dit e-mailadres om te accepteren: ",
-      ["url"],
-      ". Je krijgt een inlogcode per e-mail; een wachtwoord is niet nodig."
-    ],
     "admin.invitation.mail.intro": [
       "Je bent uitgenodigd om ",
       ["organization"],
       " in openodeon te beheren, als ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Log in met dit e-mailadres om te accepteren. Je krijgt een inlogcode per e-mail; een wachtwoord is niet nodig."
     ],
     "admin.invitation.mail.subject": ["Je bent uitgenodigd voor ", ["organization"]],
     "admin.jobs.attempts": [
@@ -56702,6 +56701,7 @@
     "admin.mail.intro": [
       "Gebruikt voor uitnodigingen en formuliermeldingen. Inlogcodes veranderen niet."
     ],
+    "admin.mail.open": ["Openen in openodeon"],
     "admin.mail.read_only": ["Alleen eigenaren en beheerders wijzigen deze."],
     "admin.mail.reply_to": ["Antwoordadres"],
     "admin.mail.reply_to_help": [
@@ -66825,18 +66825,17 @@
       "Os visitantes de cada dia somados: quem veio em dois dias conta duas vezes."
     ],
     "admin.insights.zone": ["Dias em ", ["zone"], "."],
+    "admin.invitation.mail.accept": ["Iniciar sessão para aceitar"],
     "admin.invitation.mail.expires": ["O convite é válido até ", ["date"], "."],
-    "admin.invitation.mail.how": [
-      "Inicie sessão com este endereço de email para aceitar: ",
-      ["url"],
-      ". Recebe um código de acesso por email; não é precisa palavra-passe."
-    ],
     "admin.invitation.mail.intro": [
       "Foi convidado para gerir ",
       ["organization"],
       " no openodeon, como ",
       ["role"],
       "."
+    ],
+    "admin.invitation.mail.signIn": [
+      "Inicie sessão com este endereço de email para aceitar. Recebe um código de acesso por email; não é precisa palavra-passe."
     ],
     "admin.invitation.mail.subject": ["Foi convidado para ", ["organization"]],
     "admin.jobs.attempts": [
@@ -67122,6 +67121,7 @@
     "admin.mail.intro": [
       "Usado nos convites e nas notificações de formulários. Os códigos de início de sessão não mudam."
     ],
+    "admin.mail.open": ["Abrir no openodeon"],
     "admin.mail.read_only": ["Só os proprietários e os administradores os alteram."],
     "admin.mail.reply_to": ["Endereço de resposta"],
     "admin.mail.reply_to_help": [
@@ -77677,15 +77677,11 @@
       "[Éåçĥ ðåý'š ṽîšîţöŕš åððéð ûþ: šöɱéöñé ŵĥö çåɱé öñ ţŵö ðåýš çöûñţš ţŵîçé. one two three four five six seven]"
     ],
     "admin.insights.zone": ["[Ðåýš îñ ", ["zone"], ". one two]"],
+    "admin.invitation.mail.accept": ["[Šîĝñ îñ ţö åççéþţ one two]"],
     "admin.invitation.mail.expires": [
       "[Ţĥé îñṽîţåţîöñ îš öþéñ ûñţîļ ",
       ["date"],
       ". one two three]"
-    ],
-    "admin.invitation.mail.how": [
-      "[Šîĝñ îñ ŵîţĥ ţĥîš éɱåîļ åððŕéšš ţö åççéþţ: ",
-      ["url"],
-      ". Ýöû ĝéţ å šîĝñ-îñ çöðé ƀý éɱåîļ; ñö þåššŵöŕð îš ñééðéð. one two three four five six seven eight nine]"
     ],
     "admin.invitation.mail.intro": [
       "[Ýöû åŕé îñṽîţéð ţö ɱåñåĝé ",
@@ -77693,6 +77689,9 @@
       " îñ öþéñöðéöñ, åš ",
       ["role"],
       ". one two three four]"
+    ],
+    "admin.invitation.mail.signIn": [
+      "[Šîĝñ îñ ŵîţĥ ţĥîš éɱåîļ åððŕéšš ţö åççéþţ. Ýöû ĝéţ å šîĝñ-îñ çöðé ƀý éɱåîļ; ñö þåššŵöŕð îš ñééðéð. one two three four five six seven eight nine]"
     ],
     "admin.invitation.mail.subject": ["[Ýöû åŕé îñṽîţéð ţö ", ["organization"], " one two three]"],
     "admin.jobs.attempts": [
@@ -78020,6 +78019,7 @@
     "admin.mail.intro": [
       "[Ûšéð ƒöŕ îñṽîţåţîöñš åñð ƒöŕɱ ñöţîƒîçåţîöñš. Šîĝñ-îñ çöðéš åŕé ñöţ åƒƒéçţéð. one two three four five six seven]"
     ],
+    "admin.mail.open": ["[Öþéñ îñ öþéñöðéöñ one two]"],
     "admin.mail.read_only": ["[Öñļý öŵñéŕš åñð åðɱîñš çĥåñĝé ţĥéšé. one two three four]"],
     "admin.mail.reply_to": ["[Ŕéþļý åððŕéšš one two]"],
     "admin.mail.reply_to_help": [

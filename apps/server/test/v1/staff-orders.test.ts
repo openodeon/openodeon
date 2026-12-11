@@ -1602,7 +1602,7 @@ describe("mail to a session's buyers", () => {
     expect(audit.rows[0]!.n).toBe(3);
   });
 
-  it("mails a staff refund to the buyer in plain text", async () => {
+  it("mails a staff refund to the buyer", async () => {
     const o = await paidOrder([{ ticketTypeId: passId, quantity: 1 }]);
     const r = await ok(call("POST", `/v1/orders/${o.id}/refunds`, { requestKey: key() }), 201);
     const sent: MailMessage[] = [];
@@ -1611,7 +1611,7 @@ describe("mail to a session's buyers", () => {
       taskContext({ configured: true, send: async (m) => void sent.push(m) }),
     );
     expect(sent).toHaveLength(1);
-    expect(sent[0]!.html).toBeUndefined();
     expect(sent[0]!.text).toContain(`We refunded €50.00 of your order ${o.code}.`);
+    expect(sent[0]!.html).toContain(`We refunded €50.00 of your order ${o.code}.`);
   });
 });

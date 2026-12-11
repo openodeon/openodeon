@@ -9618,16 +9618,20 @@ msgid "admin.insights.zone"
 msgstr "Days in {zone}."
 
 #: apps/server/src/jobs/tasks/organizations.ts
+msgid "admin.invitation.mail.accept"
+msgstr "Sign in to accept"
+
+#: apps/server/src/jobs/tasks/organizations.ts
 msgid "admin.invitation.mail.expires"
 msgstr "The invitation is open until {date}."
 
 #: apps/server/src/jobs/tasks/organizations.ts
-msgid "admin.invitation.mail.how"
-msgstr "Sign in with this email address to accept: {url}. You get a sign-in code by email; no password is needed."
-
-#: apps/server/src/jobs/tasks/organizations.ts
 msgid "admin.invitation.mail.intro"
 msgstr "You are invited to manage {organization} in openodeon, as {role}."
+
+#: apps/server/src/jobs/tasks/organizations.ts
+msgid "admin.invitation.mail.signIn"
+msgstr "Sign in with this email address to accept. You get a sign-in code by email; no password is needed."
 
 #: apps/server/src/jobs/tasks/organizations.ts
 msgid "admin.invitation.mail.subject"
@@ -10040,6 +10044,11 @@ msgstr "For example your festival's name. Empty: the install's own name."
 #: apps/admin/src/routes/mail.tsx
 msgid "admin.mail.intro"
 msgstr "Used for invitations and form notifications. Sign-in codes are not affected."
+
+#: apps/server/src/jobs/tasks/forms.ts
+#: apps/server/src/tickets-mail.ts
+msgid "admin.mail.open"
+msgstr "Open in openodeon"
 
 #: apps/admin/src/routes/mail.tsx
 msgid "admin.mail.read_only"
@@ -20270,9 +20279,7 @@ msgstr "Moved to position {position} of {total}."
 msgid "admin.ui.drag_start"
 msgstr "Picked up the item at position {position} of {total}."
 
-#: apps/admin/src/calendar/strings.ts
 #: apps/admin/src/i18n/ui-strings.tsx
-#: apps/admin/src/lists/data-list/strings.ts
 #: apps/admin/src/tickets/orders.tsx
 msgid "admin.ui.loading"
 msgstr "Loading…"

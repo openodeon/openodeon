@@ -313,7 +313,13 @@ export const ticketsHolderMailTask = defineTask({
     }
     await mailer.send(
       holderMail(
-        { email: first.email!, subject: payload.subject, body: payload.body, locale: first.locale },
+        {
+          email: first.email!,
+          subject: payload.subject,
+          body: payload.body,
+          locale: first.locale,
+          eventName: first.eventName,
+        },
         found.mails.flatMap((m) => (m.orderUrl ? [{ code: m.code, url: m.orderUrl }] : [])),
         found.identity,
       ),

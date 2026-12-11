@@ -601,6 +601,9 @@ importers:
       '@modelcontextprotocol/client':
         specifier: 'catalog:'
         version: 2.4.0
+      '@openodeon/demo':
+        specifier: workspace:*
+        version: link:../../packages/demo
       '@openodeon/document':
         specifier: workspace:*
         version: link:../../packages/document

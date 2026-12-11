@@ -7177,14 +7177,17 @@ msgstr "Os visitantes de cada dia somados: quem veio em dois dias conta duas vez
 msgid "admin.insights.zone"
 msgstr "Dias em {zone}."
 
+msgid "admin.invitation.mail.accept"
+msgstr "Iniciar sessão para aceitar"
+
 msgid "admin.invitation.mail.expires"
 msgstr "O convite é válido até {date}."
 
-msgid "admin.invitation.mail.how"
-msgstr "Inicie sessão com este endereço de email para aceitar: {url}. Recebe um código de acesso por email; não é precisa palavra-passe."
-
 msgid "admin.invitation.mail.intro"
 msgstr "Foi convidado para gerir {organization} no openodeon, como {role}."
+
+msgid "admin.invitation.mail.signIn"
+msgstr "Inicie sessão com este endereço de email para aceitar. Recebe um código de acesso por email; não é precisa palavra-passe."
 
 msgid "admin.invitation.mail.subject"
 msgstr "Foi convidado para {organization}"
@@ -7479,6 +7482,9 @@ msgstr "Por exemplo, o nome do seu festival. Vazio: o nome da própria instalaç
 
 msgid "admin.mail.intro"
 msgstr "Usado nos convites e nas notificações de formulários. Os códigos de início de sessão não mudam."
+
+msgid "admin.mail.open"
+msgstr "Abrir no openodeon"
 
 msgid "admin.mail.read_only"
 msgstr "Só os proprietários e os administradores os alteram."
