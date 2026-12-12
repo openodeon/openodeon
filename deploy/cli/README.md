@@ -218,14 +218,34 @@ odeon backup --dir /srv/odeon --out /var/backups/odeon --json
 The server runs the job worker (graphile-worker) in its own process, so the Compose install stays Postgres, the migrate step, the server, the site and Caddy. The settings in `.env` for it and for the database pools:
 
 - `ODEON_WORKER_ENABLED` (default `true`): `false` turns the in-process worker off.
-- `ODEON_WORKER_CONCURRENCY` (default `2`): jobs run at once in each of the worker's two lanes, so twice as many in all. The `prompt` lane runs what is due at a given time (scheduled publications, pushes, domain checks, mail), the `bulk` lane what takes as long as the organization is large (imports, map tile cuts, exports, deletions, nightly cleanups). Bulk jobs never take a prompt slot; an organization runs one bulk job at a time; and the next free slot of a lane goes to the organization with the fewest jobs waiting in it, so one client's backlog does not delay another's job by more than about one job. Each lane holds up to `ODEON_WORKER_CONCURRENCY + 2` Postgres connections.
+- `ODEON_WORKER_CONCURRENCY` (default `2`): jobs run at once in each of the worker's two lanes, so twice as many in all. The `prompt` lane runs what is due at a given time (scheduled publications, pushes, domain checks, mail), the `bulk` lane what takes as long as the organization is large (imports, map tile cuts, exports, deletions, nightly cleanups). Bulk jobs never take a prompt slot; an organization runs one bulk job at a time; and the next free slot of a lane goes to the organization with the fewest jobs waiting in it, so one client's backlog does not delay another's job by more than about one job. graphile-worker's own queries hold up to `2 + max(2, ODEON_WORKER_CONCURRENCY)` Postgres connections: one per lane that listens for new jobs, the rest for the short queries of both.
 - `ODEON_DATABASE_POOL_SIZE` (default `10`): Postgres connections the server's requests hold at most, besides the jobs' (`2 × ODEON_WORKER_CONCURRENCY + 2`) and two for `/readyz`. A request waits at most 5 seconds for one, then gets `503 database_unavailable`.
-- `ODEON_DATABASE_STATEMENT_TIMEOUT_MS` (default `30000`): how long one statement of a request may run before Postgres cancels it. Jobs have no such limit.
+- `ODEON_DATABASE_STATEMENT_TIMEOUT_MS` (default `30000`): how long one statement of a request may run before Postgres cancels it. Jobs have no such limit. Behind a transaction pooler the server does not send it: the limit is the server role's own (below).
 - `ODEON_SERVER_TASKS` (default `1`): how many server tasks the install runs side by side. Ticketing lets each process create at most `min(4, floor(0.4 × ODEON_DATABASE_POOL_SIZE))` orders of one event at once, divided by this number (at least 1), and run at most `floor(0.6 × ODEON_DATABASE_POOL_SIZE)` ticketing writes at once; past either a buyer's request answers `429 sales_busy` with `Retry-After`.
+
+A server process holds at most 23 Postgres connections with these defaults: 10 for requests, 6 for the jobs, 2 for `/readyz`, 4 for graphile-worker's own queries and 1 that listens for feed changes. Postgres's `max_connections` must cover that for every server and worker process, plus the migrate step and `odeon`'s own.
+
+A refused connection does not end the process. The jobs' pools try a failed connect again for about 31 seconds, a request gets `503 database_unavailable`, and every pool logs its connection errors (`db.pool_error`, `db.connect_retrying`). A promise that rejects with nobody waiting for it is logged as `process.unhandled_rejection`.
 
 A larger setup turns it off on the server and runs one or more worker containers from the same image, with the server's environment and the command `node apps/server/src/worker.ts`. That process runs only the worker and answers `/healthz` and `/readyz` on `ODEON_PORT`, so the image's health check works unchanged. Both stop gracefully on `SIGTERM`: no new jobs are taken, running jobs get five seconds before their abort signal fires, and a batch job stops between batches and resumes from its cursor later. Either exits within 9.5 seconds, under Docker's default grace period of 10.
 
 If the server or a worker container is killed (not stopped), the jobs it was running stay locked until graphile-worker's stale-lock timeout, four hours. `odeon restore` releases such locks; on a live install, `SELECT graphile_worker.force_unlock_workers(ARRAY['<worker id>'])` with the dead worker's id (`locked_by` in `graphile_worker.jobs`) does the same.
+
+### Behind a transaction pooler
+
+With an external database, `ODEON_PG_POOLER_PORT` in `.env` names the port of a transaction pooler (PgBouncer in transaction mode) on `ODEON_PG_HOST`, such as PlanetScale's 6432. `docker-compose.yml` then gives the server `ODEON_DATABASE_URL` on the pooler's port and `ODEON_DATABASE_DIRECT_URL` on `ODEON_PG_PORT`. A server that gets the two from elsewhere is behind a pooler when the second is set and differs from the first.
+
+- Through the pooler: every pool of the server and of a worker container, that is requests, jobs, `/readyz` and graphile-worker's own queries. graphile-worker runs without prepared statements, with or without a pooler.
+- Direct: one connection per process, which listens (`LISTEN`), because a transaction pooler delivers no notifications. It hears the feed changes for the live streams and graphile-worker's notice of new jobs, and wakes the worker. It is replaced every 12 to 18 hours, and there are two for a moment while it is. The migrate step and `odeon` connect as the owner, direct.
+- PgBouncer refuses session settings at connect, so the server sends none and the statement timeouts are the server role's own settings. Set them once, as the owner:
+
+  ```sql
+  ALTER ROLE "odeon_server" SET statement_timeout = '30s';
+  ALTER ROLE "odeon_server" SET idle_in_transaction_session_timeout = '60s';
+  ```
+
+  The role is `ODEON_APP_DB_USER`. Without them Postgres cancels no statement of the server, and at start the server logs `db.pooled_without_timeouts` with the statements to run. `ODEON_DATABASE_STATEMENT_TIMEOUT_MS` then sets nothing but the value in that log line. The role's statement timeout bounds a job's statements too, which without a pooler have no limit.
+- Sizing: a process opens up to 22 client connections to the pooler with the defaults (the 23 above without the listener), so PgBouncer's `max_client_conn` must cover 22 per server and worker process. Its pool size for the server's role, plus the direct connections (one per process, two while one is replaced), plus the migrate step's and `odeon`'s, must stay under Postgres's `max_connections`.
 
 ## Media
 

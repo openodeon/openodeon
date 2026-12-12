@@ -67,7 +67,12 @@ services:
     <<: *image
     environment:
       ODEON_CONFIG_VERSION: ${ODEON_CONFIG_VERSION:-1}
-      ODEON_DATABASE_URL: postgres://${ODEON_APP_DB_USER:-odeon_server}:${ODEON_APP_DB_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_PORT:-5432}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
+      # With ODEON_PG_POOLER_PORT, a transaction pooler (PgBouncer) in front of the external
+      # database: the server's queries go through it, and the one connection per process that
+      # listens for notifications goes to the database itself. Without it the two URLs are the
+      # same, which the server reads as no pooler.
+      ODEON_DATABASE_URL: postgres://${ODEON_APP_DB_USER:-odeon_server}:${ODEON_APP_DB_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_POOLER_PORT:-${ODEON_PG_PORT:-5432}}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
+      ODEON_DATABASE_DIRECT_URL: postgres://${ODEON_APP_DB_USER:-odeon_server}:${ODEON_APP_DB_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_PORT:-5432}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
       ODEON_BASE_URL: ${ODEON_BASE_URL:-http://localhost:3000}
       ODEON_MEDIA_BASE_URL: ${ODEON_MEDIA_BASE_URL:-}
       # The two secrets (README.md, "Secrets"): short-lived signatures, and what lasts.

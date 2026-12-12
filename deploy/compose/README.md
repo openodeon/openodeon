@@ -32,6 +32,8 @@ The server and the site are on loopback only. Use them for a trial without a dom
 
 `ODEON_PG_HOST` points the migrate step and the server at a Postgres 17 elsewhere, such as AWS RDS, instead of the `postgres` service; `ODEON_PG_PORT`, `ODEON_PG_SSLMODE` and `ODEON_PG_SSLROOTCERT` go with it (RDS requires TLS: `no-verify`, or `verify-full` with RDS's certificate bundle as `ODEON_PG_SSLROOTCERT`). The database must exist, owned by `ODEON_PG_OWNER_USER`, which needs CREATEROLE and not superuser. `odeon` then never starts the `postgres` container, and runs psql, pg_dump and pg_restore in a throwaway container of the `pgclient` service (never started by `up`). A plain `docker compose up -d` starts the unused `postgres` service unless you add `--scale postgres=0`. Details in [the CLI](../cli/README.md#external-database).
 
+`ODEON_PG_POOLER_PORT` names the port of a transaction pooler (PgBouncer) on that host, such as PlanetScale's 6432. The server then gets two addresses: `ODEON_DATABASE_URL` on the pooler's port, for every query, and `ODEON_DATABASE_DIRECT_URL` on `ODEON_PG_PORT`, for the one connection per process that listens for notifications. The migrate step and `odeon` stay on `ODEON_PG_PORT`. Without it both addresses are the same and the server runs as without a pooler. The server's role needs its statement timeouts set once: see [Behind a transaction pooler](../cli/README.md#behind-a-transaction-pooler).
+
 ## Setting up the hostnames
 
 Pick:
