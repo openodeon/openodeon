@@ -335,9 +335,18 @@ describe("a database that refuses connections", () => {
   }, 60_000);
 
   it("a rejection nobody handles is logged and the process goes on", async () => {
-    const { stdout } = await promisify(execFile)(process.execPath, [
-      join(import.meta.dirname, "fixtures/unhandled-child.ts"),
-    ]);
+    // A rejection nobody handles, then a line that only a process still running prints.
+    const child = `
+      import { createLogger } from "./src/log.ts";
+      import { logUnhandledRejections } from "./src/unhandled.ts";
+      logUnhandledRejections(createLogger());
+      void Promise.reject(Object.assign(new Error("no connection"), { code: "53300" }));
+      setTimeout(() => process.stdout.write('{"event":"test.still_running"}\\n'), 200);`;
+    const { stdout } = await promisify(execFile)(
+      process.execPath,
+      ["--input-type=module", "-e", child],
+      { cwd: join(import.meta.dirname, "..") },
+    );
     const events = stdout
       .trim()
       .split("\n")

@@ -141,10 +141,9 @@ describe("the declarations", () => {
   it("make public exactly the listed operations", () => {
     const pub = operations.filter((o) => o.access?.caller === "public");
     expect(pub.map(name).sort()).toEqual(PUBLIC);
+    const document = openApiDocument();
     for (const o of pub) {
-      expect(openApiDocument().paths![o.path]![o.method.toLowerCase() as "get"]!.security).toBe(
-        undefined,
-      );
+      expect(document.paths![o.path]![o.method.toLowerCase() as "get"]!.security).toBe(undefined);
     }
   });
 });
