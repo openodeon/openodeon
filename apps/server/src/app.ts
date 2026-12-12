@@ -35,7 +35,8 @@ function databaseUnavailable(err: unknown): boolean {
     if (
       e.message === "timeout exceeded when trying to connect" ||
       e.message === "Connection terminated due to connection timeout" ||
-      (e as { code?: unknown }).code === "ECONNREFUSED"
+      // Refused by the network, by a Postgres with every connection taken, or by one starting up.
+      ["ECONNREFUSED", "53300", "57P03"].includes(String((e as { code?: unknown }).code))
     ) {
       return true;
     }

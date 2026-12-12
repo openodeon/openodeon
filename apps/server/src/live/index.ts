@@ -26,6 +26,8 @@ export function startLive(
     log: Logger;
     /** Shared feed responses; none when absent. */
     feeds?: Omit<FeedResponseOptions, "sync" | "log">;
+    /** New jobs, heard for a worker that cannot hear them itself (listener.ts). */
+    onJobs?: (count: number) => void;
   },
 ): Live {
   // The hub reads the horizon on the listener's connection (hub.ts); `listener` is set below,
@@ -44,6 +46,7 @@ export function startLive(
       feeds?.reset();
       hub.listenerRestored();
     },
+    ...(o.onJobs ? { onJobs: o.onJobs } : {}),
   });
   if (o.feeds) feeds = new FeedResponses({ ...o.feeds, log: o.log, sync: () => listener.sync() });
   return {

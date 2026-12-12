@@ -7,9 +7,12 @@ import { startWorkerWhenReady } from "./jobs/index.ts";
 import { startLive } from "./live/index.ts";
 import { listen, somaxconn } from "./listen.ts";
 import { createLogger } from "./log.ts";
+import { checkPooledTimeouts } from "./pools.ts";
 import { recordSecretsKeyIds } from "./secrets-key-ids.ts";
+import { logUnhandledRejections } from "./unhandled.ts";
 
 const log = createLogger();
+logUnhandledRejections(log);
 
 let config: Config;
 try {
@@ -23,14 +26,20 @@ try {
 }
 
 // One Postgres connection listens for feed changes and fans them out to SSE clients.
-// The same listener keeps identical feed reads sharing one computation honest.
+// The same listener keeps identical feed reads sharing one computation honest. It is the
+// process's one connection to the database itself when the rest go through a pooler, so it
+// also hears of new jobs for the worker, which then cannot.
+const pooled = config.database.pooled;
+let wakeWorker: (count: number) => void = () => {};
 const live = startLive({
-  connectionString: config.databaseUrl,
+  connectionString: config.databaseDirectUrl,
   log,
   ...config.live,
   ...(config.feedCache ? { feeds: config.feedCache } : {}),
+  ...(pooled && config.worker.enabled ? { onJobs: (count: number) => wakeWorker(count) } : {}),
 });
 const container = createContainer(config, { log, live: live.hub, feeds: live.feeds });
+if (pooled) void checkPooledTimeouts(container.pool, log, config.database.statementTimeoutMs);
 // A license that gives nothing is the operator's to know: every organization then carries the
 // "Built with openodeon" attribution, whatever its white-label switch says.
 const license = describeLicense(config.license, new Date());
@@ -45,12 +54,14 @@ const stopRecordingKeyIds = recordSecretsKeyIds(container.readyPool, config.secr
 const worker = config.worker.enabled
   ? startWorkerWhenReady({
       connectionString: config.databaseUrl,
+      pooled,
       pool: container.jobsPool,
       jobs: container.jobs,
       log,
       concurrency: config.worker.concurrency,
     })
   : null;
+if (worker) wakeWorker = worker.wake;
 const app = createApp(container, { worker: worker?.state });
 
 // The kernel caps the backlog at net.core.somaxconn; the effective value is logged.

@@ -3,21 +3,41 @@
  * or migrates graphile-worker's schema: the migrate step does that as the owner. When the
  * schema is missing or older than this code, the worker does not start and /readyz says so.
  *
- * Two pools of `concurrency` workers each, one per lane: `prompt` runs what someone waits
+ * Two sets of `concurrency` workers, one per lane: `prompt` runs what someone waits
  * for at a given time, `bulk` the long work. graphile-worker fetches only the tasks of the pool's
  * own task list, so a bulk job never takes a prompt slot. The scheduled tasks are added by the
  * prompt pool's scheduler; either pool runs them according to their lane.
+ *
+ * Both lanes share one Postgres pool for graphile-worker's own queries (take a job, record its
+ * result, the schedule), which retries its connects: graphile-worker records a result without
+ * anyone waiting for it, so a connect that failed for good would be an unhandled rejection and a
+ * job left locked for hours.
+ *
+ * graphile-worker hears of a new job by LISTEN on a connection of that pool. Through a
+ * transaction pooler no notification arrives, so the process's direct listener (live/listener.ts)
+ * hears them and calls `wake`; without either, a job waits for the next poll.
  */
 import { workerSchemaStatus } from "@openodeon/db";
-import { Logger as WorkerLogger, parseCronItems, run, type Runner } from "graphile-worker";
+import { EventEmitter } from "node:events";
+import {
+  Logger as WorkerLogger,
+  parseCronItems,
+  run,
+  type Runner,
+  type WorkerEvents,
+  type WorkerPool,
+} from "graphile-worker";
 import type pg from "pg";
 import type { Logger } from "../log.ts";
+import { openPool } from "../pools.ts";
 import type { Jobs } from "./registry.ts";
 import type { Lane } from "./task.ts";
 
 export interface WorkerOptions {
-  /** The app role's connection string. graphile-worker keeps its own small pool. */
+  /** The app role's connection string, for the pool of graphile-worker's own queries. */
   connectionString: string;
+  /** `connectionString` is a transaction pooler (pools.ts). */
+  pooled?: boolean;
   /** The server's pool, for the schema check. */
   pool: pg.Pool;
   jobs: Jobs;
@@ -32,6 +52,8 @@ export type WorkerState = "starting" | "running" | "stopping" | "stopped" | "fai
 
 export interface WorkerHandle {
   state(): WorkerState;
+  /** `count` jobs were added: idle workers look for them now, not at the next poll. */
+  wake(count: number): void;
   /** Stops taking jobs, waits for running ones (aborting their signal after 5 s), then resolves. */
   stop(): Promise<void>;
 }
@@ -64,12 +86,27 @@ export async function startWorker(o: WorkerOptions): Promise<WorkerHandle> {
     (lane) => Object.keys(o.jobs.lanes[lane]).length > 0,
   );
   const runners: Runner[] = [];
+  // One connection per lane listens; the rest carry the short queries of both.
+  const pgPool = openPool({
+    name: "worker",
+    connectionString: o.connectionString,
+    log: o.log,
+    pooled: o.pooled ?? false,
+    max: lanes.length + Math.max(2, o.concurrency),
+    retryConnect: true,
+  });
+  const workerPools = new Set<WorkerPool>();
+  const events: WorkerEvents = new EventEmitter();
+  events.on("pool:create", ({ workerPool }) => workerPools.add(workerPool));
+  events.on("pool:release", ({ workerPool }) => workerPools.delete(workerPool));
   try {
     for (const lane of lanes) {
       runners.push(
         await run({
-          connectionString: o.connectionString,
-          maxPoolSize: Math.max(2, o.concurrency + 2),
+          pgPool,
+          events,
+          // A pooler keeps no statement for a client between transactions.
+          noPreparedStatements: true,
           concurrency: o.concurrency,
           pollInterval: o.pollInterval ?? 2000,
           noHandleSignals: true,
@@ -84,6 +121,7 @@ export async function startWorker(o: WorkerOptions): Promise<WorkerHandle> {
     }
   } catch (err) {
     await Promise.allSettled(runners.map((r) => r.stop()));
+    await pgPool.end().catch(() => {});
     throw err;
   }
   state = "running";
@@ -107,16 +145,24 @@ export async function startWorker(o: WorkerOptions): Promise<WorkerHandle> {
   }
   return {
     state: () => state,
+    wake(count) {
+      if (state !== "running") return;
+      for (const workerPool of workerPools) workerPool.nudge(count);
+    },
     async stop() {
-      if (state === "stopped" || state === "failed") return;
+      if (state === "stopped") return;
+      const failed = state === "failed";
       state = "stopping";
-      await Promise.all(
-        runners.map((r) =>
-          r.stop().catch((err: unknown) => {
-            o.log.error("jobs.stop_failed", { error: String(err) });
-          }),
-        ),
-      );
+      if (!failed) {
+        await Promise.all(
+          runners.map((r) =>
+            r.stop().catch((err: unknown) => {
+              o.log.error("jobs.stop_failed", { error: String(err) });
+            }),
+          ),
+        );
+      }
+      await pgPool.end().catch(() => {});
       state = "stopped";
       o.log.info("jobs.worker_stopped");
     },
@@ -153,6 +199,7 @@ export function startWorkerWhenReady(o: WorkerOptions & { retryMs?: number }): W
   let current = attempt();
   return {
     state: () => handle?.state() ?? (stopped ? "stopped" : "starting"),
+    wake: (count) => handle?.wake(count),
     async stop() {
       stopped = true;
       clearTimeout(timer);

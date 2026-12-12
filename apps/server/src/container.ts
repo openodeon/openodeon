@@ -80,10 +80,10 @@ import {
 } from "@openodeon/core";
 import { createDb, type Db } from "@openodeon/db";
 import type { MiddlewareHandler } from "hono";
-import pg from "pg";
+import type pg from "pg";
 import { createAuth, type Auth } from "./auth.ts";
 import type { Config } from "./config.ts";
-import { connectionLifetimeSeconds } from "./connection-lifetime.ts";
+import { openPool, type PoolOptions } from "./pools.ts";
 import type { FeedResponses } from "./feed-cache.ts";
 import {
   createJobs,
@@ -124,9 +124,6 @@ import { sourceOffer } from "./source.ts";
 import { createStorage, type Storage } from "./storage/index.ts";
 import type { V1Env } from "./v1/env.ts";
 import { requireInstanceAdmin, requireOperator, requireOrg } from "./v1/org.ts";
-
-/** How long a caller waits for a connection; a request then gets 503 `database_unavailable`. */
-const CONNECT_TIMEOUT_MS = 5_000;
 
 export interface BuildServices {
   apps: AppIdentityService;
@@ -261,35 +258,38 @@ export interface ContainerOverrides {
 
 export function createContainer(config: Config, overrides: ContainerOverrides = {}): Container {
   const log = overrides.log ?? createLogger();
-  /**
-   * A pool of `name`. An idle connection that breaks (a database failover) is logged, not fatal.
-   * A connection past the pool's maximum age is closed once it is idle and replaced on demand.
-   */
-  const openPool = (name: string, o: pg.PoolConfig): pg.Pool => {
-    const p = new pg.Pool({
+  const open = (
+    name: string,
+    o: Omit<PoolOptions, "name" | "connectionString" | "log" | "pooled">,
+  ) =>
+    openPool({
+      name,
       connectionString: config.databaseUrl,
-      connectionTimeoutMillis: CONNECT_TIMEOUT_MS,
-      maxLifetimeSeconds: connectionLifetimeSeconds(),
+      log,
+      pooled: config.database.pooled,
       ...o,
     });
-    p.on("error", (err) => log.error("db.pool_error", { pool: name, error: String(err) }));
-    return p;
-  };
   const pool =
     overrides.pool ??
-    openPool("requests", {
+    open("requests", {
       max: config.database.poolSize,
-      statement_timeout: config.database.statementTimeoutMs,
-      idle_in_transaction_session_timeout: 60_000,
+      statementTimeoutMs: config.database.statementTimeoutMs,
+      idleInTransactionTimeoutMs: 60_000,
     });
   const jobsPool =
     overrides.jobsPool ??
     overrides.pool ??
-    openPool("jobs", { max: 2 * config.worker.concurrency + 2 });
+    open("jobs", { max: 2 * config.worker.concurrency + 2, retryConnect: true });
+  // Behind a pooler a query can wait in its queue: the client gives up where Postgres would have.
   const readyPool =
     overrides.readyPool ??
     overrides.pool ??
-    openPool("ready", { max: 2, connectionTimeoutMillis: 2_000, statement_timeout: 2_000 });
+    open("ready", {
+      max: 2,
+      connectionTimeoutMillis: 2_000,
+      statementTimeoutMs: 2_000,
+      ...(config.database.pooled ? { queryTimeoutMs: 2_000 } : {}),
+    });
   const db = createDb(pool);
 
   const core = overrides.core ?? loadCore(config.coreBinding);

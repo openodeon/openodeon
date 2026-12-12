@@ -39,6 +39,10 @@ const env = z
   .object({
     ODEON_CONFIG_VERSION: z.literal("1"),
     ODEON_DATABASE_URL: z.string().min(1),
+    // The database itself, when ODEON_DATABASE_URL is a transaction pooler (PgBouncer) in front of
+    // it: the one connection per process that listens for notifications goes there, everything
+    // else through the pooler. Unset, or the same address: there is no pooler.
+    ODEON_DATABASE_DIRECT_URL: optional,
     // The request pool: connections the API holds at most, and how long one statement of a request
     // may run before Postgres cancels it. Jobs and /readyz have pools of their own.
     ODEON_DATABASE_POOL_SIZE: z.coerce.number().int().min(1).max(1000).default(10),
@@ -106,7 +110,7 @@ const env = z
     ODEON_WORKER_ENABLED: z.enum(["true", "false"]).default("true"),
     // Jobs run at once in each of the worker's two lanes, prompt and bulk. Two is the
     // smallest number that leaves a bulk slot free while one organization runs a long job, which
-    // holds one slot at most. The worker then holds up to eight connections: two pools of n + 2.
+    // holds one slot at most. The worker's own queries hold up to n + 2 connections more.
     ODEON_WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(64).default(2),
     // Where the source of what this install runs is, for the native apps' source code offer
     // (LICENSE-APP-STORE): set it when the install runs modified code. Default: openodeon's
@@ -315,8 +319,13 @@ const env = z
 
 export interface Config {
   databaseUrl: string;
-  /** The request pool's size and statement timeout. */
-  database: { poolSize: number; statementTimeoutMs: number };
+  /** The database itself: `databaseUrl` unless that is a pooler in front of it. */
+  databaseDirectUrl: string;
+  /**
+   * The request pool's size and statement timeout. `pooled`: `databaseUrl` is a transaction
+   * pooler (pools.ts).
+   */
+  database: { poolSize: number; statementTimeoutMs: number; pooled: boolean };
   /** How many server tasks run side by side (`ODEON_SERVER_TASKS`). */
   serverTasks: number;
   baseUrl: string;
@@ -421,9 +430,13 @@ export function loadConfig(source: Record<string, string | undefined> = process.
   const e = env.parse(source);
   return {
     databaseUrl: e.ODEON_DATABASE_URL,
+    databaseDirectUrl: e.ODEON_DATABASE_DIRECT_URL ?? e.ODEON_DATABASE_URL,
     database: {
       poolSize: e.ODEON_DATABASE_POOL_SIZE,
       statementTimeoutMs: e.ODEON_DATABASE_STATEMENT_TIMEOUT_MS,
+      pooled:
+        e.ODEON_DATABASE_DIRECT_URL !== undefined &&
+        e.ODEON_DATABASE_DIRECT_URL !== e.ODEON_DATABASE_URL,
     },
     serverTasks: e.ODEON_SERVER_TASKS,
     baseUrl: e.ODEON_BASE_URL,

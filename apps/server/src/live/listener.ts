@@ -25,6 +25,9 @@
  * and a barrier still means what it says. A rotation that fails leaves the old connection in
  * place and is tried again a minute later.
  *
+ * With `onJobs`, the connection also listens for graphile-worker's notice of new jobs, for a
+ * process whose worker is behind a transaction pooler and so cannot hear it (jobs/worker.ts).
+ *
  * `horizon()` reads the cluster's snapshot bounds on the same connection, for the hub to hold an
  * event until its change can be served (hub.ts).
  */
@@ -42,6 +45,8 @@ export interface FeedListenerOptions {
   onChange(change: FeedChange, xid: bigint | null): void;
   /** Listening again after the connection was lost. Not called for the first connection. */
   onRestored(): void;
+  /** `count` jobs were added to graphile-worker's queue. Listened for only when given. */
+  onJobs?(count: number): void;
 }
 
 export interface FeedListener {
@@ -77,6 +82,18 @@ const ROTATE_TIMEOUT = 10_000;
 const ROTATE_RETRY = 60_000;
 /** Silence after which TCP keepalive starts probing the connection. */
 const KEEPALIVE_DELAY = 10_000;
+
+/** The channel graphile-worker's `add_job` notifies; the payload is `{"count": n}` or empty. */
+const JOBS_CHANNEL = "jobs:insert";
+
+function jobCount(payload: string | undefined): number {
+  try {
+    const count = (JSON.parse(payload ?? "") as { count?: unknown }).count;
+    return typeof count === "number" && count > 0 ? count : 1;
+  } catch {
+    return 1;
+  }
+}
 
 const HORIZON_SQL = `SELECT pg_snapshot_xmin(s)::text AS xmin, pg_snapshot_xmax(s)::text AS xmax
   FROM pg_current_snapshot() s`;
@@ -208,6 +225,10 @@ export function startFeedListener(o: FeedListenerOptions): FeedListener {
       } else if (client === c && syncOut?.token === msg.payload) syncDone(true);
       return;
     }
+    if (msg.channel === JOBS_CHANNEL) {
+      o.onJobs?.(jobCount(msg.payload));
+      return;
+    }
     if (msg.channel !== FEED_CHANNEL) return;
     const change = parseFeedChange(msg.payload);
     if (change) o.onChange(change, xidOf(msg.payload));
@@ -230,6 +251,7 @@ export function startFeedListener(o: FeedListenerOptions): FeedListener {
       await c.connect();
       await c.query(`LISTEN ${FEED_CHANNEL}`);
       await c.query(`LISTEN ${syncChannel}`);
+      if (o.onJobs) await c.query(`LISTEN "${JOBS_CHANNEL}"`);
       const r = await c.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
       return { c, pid: r.rows[0]!.pid };
     } catch (err) {

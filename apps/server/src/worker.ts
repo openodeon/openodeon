@@ -8,11 +8,15 @@ import { ZodError } from "zod";
 import { loadConfig, type Config } from "./config.ts";
 import { createContainer } from "./container.ts";
 import { startWorkerWhenReady } from "./jobs/index.ts";
+import { startFeedListener } from "./live/listener.ts";
 import { createLogger } from "./log.ts";
+import { checkPooledTimeouts } from "./pools.ts";
 import { liveness, notReady } from "./ready.ts";
+import { logUnhandledRejections } from "./unhandled.ts";
 import { fail } from "./v1/errors.ts";
 
 const log = createLogger();
+logUnhandledRejections(log);
 
 let config: Config;
 try {
@@ -29,13 +33,26 @@ try {
 // options the environment names.
 const container = createContainer(config, { log });
 const { readyPool } = container;
+const pooled = config.database.pooled;
+if (pooled) void checkPooledTimeouts(container.jobsPool, log, config.database.statementTimeoutMs);
 const worker = startWorkerWhenReady({
   connectionString: config.databaseUrl,
+  pooled,
   pool: container.jobsPool,
   jobs: container.jobs,
   log,
   concurrency: config.worker.concurrency,
 });
+// Behind a pooler the worker cannot hear of new jobs: one direct connection listens for it.
+const listener = pooled
+  ? startFeedListener({
+      connectionString: config.databaseDirectUrl,
+      log,
+      onChange: () => {},
+      onRestored: () => {},
+      onJobs: worker.wake,
+    })
+  : null;
 
 const app = new Hono();
 app.get("/healthz", (c) => c.json({ status: "ok" }));
@@ -76,6 +93,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
     server.close();
     void worker
       .stop()
+      .then(() => listener?.close())
       .then(() => container.close())
       .then(() => process.exit(0));
   });
