@@ -12,7 +12,7 @@ describe("the More screen's promo", () => {
     const data = dataWithPromos([more, promoItem(2, [{ slot: "block", weight: 1 }])]);
     const got = appMorePromo({ data, now: NOW, urls, promos: promoDrawer() });
     expect(got).toMatchObject({ promoId: more.id, width: 1200, height: 360, alt: "Promo 1" });
-    expect(got?.image?.src).toMatch(/^\/v1\/media-files\/[^"]+\/sig1\/w720\.webp$/);
+    expect(got?.image?.src).toMatch(/^\/v1\/media-files\/[^"]+\/sig1\/w960\.webp$/);
   });
 
   it("is none without a candidate or a drawer", () => {

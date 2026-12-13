@@ -62,7 +62,7 @@ describe("promo@1", () => {
     );
     // Responsive variants under the site's media path, the size reserved, the item's alt text.
     expect(html).toMatch(
-      /src="\/_\/media\/[^"]+\/sig1" srcset="[^"]+\/sig1\/w480\.webp 480w, [^"]+\/sig1\/w960\.webp 960w, [^"]+\/sig1 1200w"/,
+      /src="\/_\/media\/[^"]+\/sig1" srcset="[^"]+\/sig1\/w288\.webp 288w, [^"]+\/sig1\/w960\.webp 960w, [^"]+\/sig1 1200w"/,
     );
     expect(html).toContain('sizes="(min-width: 76rem) 70rem, 92vw" width="1200" height="360"');
     expect(html).toContain('alt="Promo 1"');

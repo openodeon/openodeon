@@ -250,9 +250,8 @@ export default defineBlockRenderer({
                       decorative
                       ratio={1}
                       {...(rows
-                        ? { widths: [96, 192, 288], width: 96, sizes: "6rem" }
+                        ? { width: 96, sizes: "6rem" }
                         : {
-                            widths: [240, 360, 480, 720],
                             width: 360,
                             sizes: "(min-width: 720px) 20vw, 100vw",
                           })}

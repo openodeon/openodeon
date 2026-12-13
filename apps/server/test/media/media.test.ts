@@ -15,7 +15,7 @@ import { BASE_URL, localFiles, s3Files, testServer } from "../helpers.ts";
 import { mediaThumbhashesTask } from "../../src/jobs/tasks/media.ts";
 import { rgbaToThumbHash, thumbhashOf } from "../../src/media/thumbhash.ts";
 import { createDb } from "@openodeon/db";
-import { APP_VARIANT_WIDTHS, THUMBHASH } from "@openodeon/schema";
+import { APP_VARIANT_WIDTHS, SITE_VARIANT_WIDTHS, THUMBHASH } from "@openodeon/schema";
 import * as img from "./images.ts";
 
 type Server_ = Awaited<ReturnType<typeof testServer>>;
@@ -446,7 +446,7 @@ describe("thumbhash", () => {
   });
 });
 
-describe("the app's variants", () => {
+describe("the variants the apps and the website ask for", () => {
   const stored = (m: Media, width: number) =>
     existsSync(
       join(files.dir, "media-variants", new URL(m.url).pathname.slice(1), `w${width}.webp`),
@@ -475,6 +475,30 @@ describe("the app's variants", () => {
     const m = await uploaded(await img.jpeg(900, 600));
     await settled(() => stored(m, 1280));
     expect(APP_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([true, true, true, false]);
+    // The website's: no wider than the image, which leaves 1280 to the apps alone.
+    expect(SITE_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+    ]);
+    const wide = await uploaded(await img.jpeg(2000, 20));
+    await settled(() => stored(wide, 2560));
+    expect(SITE_VARIANT_WIDTHS.map((w) => stored(wide, w))).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect(
+      existsSync(
+        join(files.dir, "media-variants", new URL(wide.url).pathname.slice(1), "w960.avif"),
+      ),
+    ).toBe(false);
     const small = await uploaded(await img.jpeg(200, 100));
     await settled(() => stored(small, 288));
     expect(APP_VARIANT_WIDTHS.map((w) => stored(small, w))).toEqual([true, false, false, false]);

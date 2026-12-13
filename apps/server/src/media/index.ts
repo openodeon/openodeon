@@ -1,7 +1,8 @@
 /**
  * The media library on the server: uploads and URL imports (sniffed, measured, fetched
  * safely), the public original and variant URLs, and the engine that renders variants, which are
- * kept in the file store. The variants the apps ask for are rendered when a media item is made.
+ * kept in the file store. The variants the apps and the website ask for are rendered when a media
+ * item is made.
  */
 import {
   createMediaService,
@@ -14,7 +15,7 @@ import {
   type Services,
 } from "@openodeon/core";
 import { withOrg, type Db } from "@openodeon/db";
-import { APP_VARIANT_WIDTHS } from "@openodeon/schema";
+import { APP_VARIANT_WIDTHS, SITE_VARIANT_WIDTHS } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { Logger } from "../log.ts";
 import type { Storage } from "../storage/index.ts";
@@ -44,7 +45,7 @@ export interface MediaRuntime {
   service: MediaService;
   delivery: Delivery;
   maxBytes: number;
-  /** A media item was made: its app variants are rendered once the write is committed. */
+  /** A media item was made: its variants are rendered once the write is committed. */
   prerenderLater(orgId: string, id: string): void;
 }
 
@@ -73,8 +74,10 @@ export function createMediaRuntime(deps: {
     log,
   });
   /**
-   * Renders the app's variants of a new image, so that no app waits for a render: each width up
-   * to the first that holds the whole image, as the apps ask for no wider one. One item at a
+   * Renders the variants of a new image that the apps and the website ask for, as WebP, so that
+   * nobody waits for a render: the apps' widths up to the first that holds the whole image, and
+   * the website's up to the image's own width (each asks for no wider one). The website's AVIF
+   * is left to the first request for it: it takes several times as long to make. One item at a
    * time, each render under the limit a request's render runs under, so requests are not kept
    * waiting. Nobody waits for this, nothing of it outlives the process, and a variant it did not
    * make is rendered when it is asked for.
@@ -102,11 +105,13 @@ export function createMediaRuntime(deps: {
       urls.signature({ orgId, id, fileId: item.file_id }),
     );
     if (!file) return;
-    const last = APP_VARIANT_WIDTHS.find((w) => w >= (item.width ?? Infinity));
-    for (const w of APP_VARIANT_WIDTHS) {
-      await delivery.variant(file, `w${w}.webp`);
-      if (w === last) break;
-    }
+    const width = item.width ?? Infinity;
+    const cover = APP_VARIANT_WIDTHS.find((w) => w >= width) ?? Infinity;
+    const widths = new Set([
+      ...APP_VARIANT_WIDTHS.filter((w) => w <= cover),
+      ...SITE_VARIANT_WIDTHS.filter((w, i) => w <= width || i === 0),
+    ]);
+    for (const w of [...widths].sort((a, b) => a - b)) await delivery.variant(file, `w${w}.webp`);
   }
   function prerenderLater(orgId: string, id: string) {
     if (!publicUrls) return;

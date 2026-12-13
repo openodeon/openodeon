@@ -26,6 +26,13 @@ export const APP_VARIANT_WIDTHS = [288, 640, 1280, 2560] as const;
 export const APP_VARIANT_SLACK = 1.1;
 
 /**
+ * The widths the website offers of an image (`srcset`), whatever the block and however it crops:
+ * the apps' and two between them for wide screens. A picture so has the same addresses on every
+ * page, and the server renders them when it is uploaded.
+ */
+export const SITE_VARIANT_WIDTHS = [288, 640, 960, 1280, 1920, 2560] as const;
+
+/**
  * A media item's `thumbhash`: the bytes of a ThumbHash (5 to 25), in base64 with padding.
  */
 export const THUMBHASH = /^[A-Za-z0-9+/]{6,34}={0,2}$/;

@@ -100,7 +100,7 @@ export function navModel(ctx: RenderContext): NavModel {
     brand: {
       name: ctx.site.title,
       href: href(ctx, "/"),
-      logo: mediaImage(ctx, ctx.site.logoId, { width: 240, widths: [240, 480] }),
+      logo: mediaImage(ctx, ctx.site.logoId, { width: 240 }),
     },
     items,
     button,

@@ -140,14 +140,7 @@ function ActivityCard({
   return (
     <li class="oa-acts-card">
       <span class="oa-acts-picture">
-        <MediaFill
-          ctx={ctx}
-          id={a.imageId}
-          seed={a.id}
-          class="oa-acts-image"
-          widths={[320, 640, 960]}
-          sizes="264px"
-        >
+        <MediaFill ctx={ctx} id={a.imageId} seed={a.id} class="oa-acts-image" sizes="264px">
           <span class="oa-acts-initials">{initials(a.title)}</span>
         </MediaFill>
         <span class="oa-acts-heart">
@@ -186,14 +179,7 @@ function ActivityRow({
     .join(" · ");
   return (
     <li class="oa-acts-row">
-      <MediaFill
-        ctx={ctx}
-        id={a.imageId}
-        seed={a.id}
-        class="oa-acts-thumb"
-        widths={[112, 224]}
-        sizes="56px"
-      >
+      <MediaFill ctx={ctx} id={a.imageId} seed={a.id} class="oa-acts-thumb" sizes="56px">
         <span class="oa-acts-thumb-initials">{initials(a.title)}</span>
       </MediaFill>
       <span class="oa-acts-texts">

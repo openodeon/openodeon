@@ -33,7 +33,7 @@ const messages = {
 };
 
 /** The logo's variants: laid out at most 28rem wide. */
-const LOGO = { width: 960, widths: [320, 480, 640, 960, 1280], sizes: "min(28rem, 100vw)" };
+const LOGO = { width: 960, sizes: "min(28rem, 100vw)" };
 
 /** Whether `block` is the first hero the page shows at this moment: its image opens the page. */
 function opensPage(ctx: RenderContext, block: BlockJson): boolean {

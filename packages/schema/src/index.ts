@@ -924,6 +924,7 @@ export {
   APP_VARIANT_SLACK,
   APP_VARIANT_WIDTHS,
   ladderSize,
+  SITE_VARIANT_WIDTHS,
   THUMBHASH,
   VARIANT_SIZES,
 } from "./media.ts";

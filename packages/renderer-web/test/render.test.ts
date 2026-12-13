@@ -499,7 +499,7 @@ describe("markdown", () => {
       '<a href="/">home</a> gone <a href="/practical-info/lineup-announced">news</a> band ',
     );
     expect(html).toMatch(
-      /<picture><source type="image\/avif" srcset="[^"]+\/sig1\/w320\.avif 320w, [^"]+\/sig1\/w960\.avif 960w" sizes="100vw"\/><img src="\/_\/media\/0a000000-0000-4000-8000-000000000001\/3ed1a000-0000-4000-8000-000000000001\/sig1\/w960\.webp" srcset="[^"]+ 320w, [^"]+ 960w" sizes="100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"\/>/,
+      /<picture><source type="image\/avif" srcset="[^"]+\/sig1\/w288\.avif 288w, [^"]+\/sig1\/w960\.avif 960w" sizes="100vw"\/><img src="\/_\/media\/0a000000-0000-4000-8000-000000000001\/3ed1a000-0000-4000-8000-000000000001\/sig1\/w960\.webp" srcset="[^"]+ 288w, [^"]+ 960w" sizes="100vw" width="960" height="640" alt="The band on stage under blue lights" loading="lazy" decoding="async"\/>/,
     );
     expect(html).toContain(
       '<a href="/_/media/0a000000-0000-4000-8000-000000000001/3ed1a000-0000-4000-8000-000000000002/sig2">pdf</a>',

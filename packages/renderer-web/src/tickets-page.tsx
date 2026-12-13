@@ -318,7 +318,7 @@ function documentOf(
 ): string {
   const { site } = formPageLook(input.snapshot);
   const t = ctx.t;
-  const logo = mediaImage(ctx, site.logoId, { width: 240, widths: [240, 480] });
+  const logo = mediaImage(ctx, site.logoId, { width: 240 });
   const icon32 = iconUrl(ctx, site.iconId, 32);
   const icon180 = iconUrl(ctx, site.iconId, 180);
   const app = input.fromApp ? appLook(input.fromApp.theme) : null;

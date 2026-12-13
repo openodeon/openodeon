@@ -48,7 +48,6 @@ function Entry({ ctx, item, grid }: { ctx: RenderContext; item: ArticleItem; gri
           id={item.coverId}
           class="news-cover"
           ratio={3 / 2}
-          widths={[360, 480, 720, 960]}
           width={480}
           sizes="(min-width: 720px) 33vw, 100vw"
           // The title is beside it.

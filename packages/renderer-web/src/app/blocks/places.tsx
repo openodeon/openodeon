@@ -84,7 +84,6 @@ function PlaceCard({ ctx, place }: { ctx: AppContext; place: PlaceItem }) {
           id={place.imageId}
           seed={place.id}
           class="oa-places-image"
-          widths={[240, 480, 720]}
           sizes="50vw"
         >
           <span class="oa-places-glyph">
@@ -104,14 +103,7 @@ function PlaceRow({ ctx, place }: { ctx: AppContext; place: PlaceItem }) {
   const excerpt = markdownPlain(place.description, 90);
   return (
     <li class="oa-places-row">
-      <MediaFill
-        ctx={ctx}
-        id={place.imageId}
-        seed={place.id}
-        class="oa-places-thumb"
-        widths={[96, 192]}
-        sizes="48px"
-      >
+      <MediaFill ctx={ctx} id={place.imageId} seed={place.id} class="oa-places-thumb" sizes="48px">
         <span class="oa-places-glyph">
           <Pin />
         </span>

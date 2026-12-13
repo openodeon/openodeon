@@ -264,7 +264,7 @@ function formDocument(input: DocumentInput): {
     forwards && input.forward && query.get("sent") === form.key ? httpsUrl(form.redirectUrl) : null;
   const heading = form.title || site.title;
   const title = form.title && site.title ? `${form.title} · ${site.title}` : heading;
-  const logo = mediaImage(ctx, site.logoId, { width: 240, widths: [240, 480] });
+  const logo = mediaImage(ctx, site.logoId, { width: 240 });
   const icon32 = iconUrl(ctx, site.iconId, 32);
   const icon180 = iconUrl(ctx, site.iconId, 180);
   const fonts = fontFaceCss(theme, ctx.urls, ctx.assets);

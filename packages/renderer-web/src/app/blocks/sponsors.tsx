@@ -43,7 +43,6 @@ function PartnerLogo({ ctx, item }: { ctx: AppContext; item: PartnerItem }) {
         fit="contain"
         class="oa-sponsors-logo"
         width={320}
-        widths={[160, 320, 480]}
       >
         <span class="oa-sponsors-name">{item.name}</span>
       </MediaFill>

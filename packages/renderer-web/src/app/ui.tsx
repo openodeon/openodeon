@@ -120,6 +120,7 @@ export function MediaFill({
             srcset={image.srcset}
             sizes={image.sizes}
             alt={image.alt}
+            style={image.color ? `background-color:${image.color}` : undefined}
             loading="lazy"
             decoding="async"
           />

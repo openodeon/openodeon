@@ -34,13 +34,11 @@ const IMAGE_OPTIONS: Record<string, ImageOptions> = {
   grid: {
     width: 480,
     ratio: 4 / 3,
-    widths: [320, 480, 640, 960],
     sizes: "(min-width:1200px) 25vw, (min-width:720px) 33vw, (min-width:480px) 50vw, 100vw",
   },
   carousel: {
     width: 640,
     ratio: 4 / 3,
-    widths: [320, 480, 640, 960, 1280],
     sizes: "(min-width:640px) 512px, 80vw",
   },
 };

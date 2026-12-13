@@ -211,7 +211,6 @@ export function AgendaRow({ ctx, item }: { ctx: RenderContext; item: SessionItem
             ctx={ctx}
             id={thumb}
             ratio={1}
-            widths={[96, 192, 288]}
             width={96}
             sizes="4rem"
             // The title is beside it.
