@@ -18,7 +18,7 @@ import {
   siteLogo,
   type Art,
 } from "./art.ts";
-import { loopFile, pictureFile } from "./pictures.ts";
+import { fontFile, loopFile, pictureFile } from "./pictures.ts";
 import { addDays, firstDay, localInstant, today, type When } from "./time.ts";
 import type { Dataset, DHomePart, DLink, Status, T } from "./types.ts";
 import { editionDates, festivalWebsite, type Programme, type TagFilter } from "./website.ts";
@@ -1089,6 +1089,18 @@ export function build(d: Dataset, when: When, now = new Date()): Built {
   // A page is written after the pages its blocks link to: the home page last.
   const pages = [...web.pages.slice(0, -1), ...collectionPages, ...ownPages, web.pages.at(-1)!];
   const footer = web.site.footer as { links: Doc[] };
+  /** The festival's own font files, in the library: what the two themes name. */
+  const fontFiles: { displayFileId?: string; bodyFileId?: string } = {};
+  for (const role of ["display", "body"] as const) {
+    const font = d.look.fontFiles?.[role];
+    if (!font) continue;
+    fontFiles[`${role}FileId`] = filed(
+      `font-${role}`,
+      fontFile(d.event.slug, font),
+      `${font.name}, SIL Open Font License 1.1. ${font.source}`,
+    );
+  }
+
   const site = {
     ...web.site,
     footer: {
@@ -1114,7 +1126,7 @@ export function build(d: Dataset, when: When, now = new Date()): Built {
     },
     theme: {
       colors,
-      fonts: d.look.fonts ?? {},
+      fonts: { ...d.look.fonts, ...fontFiles },
       motion: "full",
       ...opt("radius", d.look.radius),
     },
@@ -1129,6 +1141,7 @@ export function build(d: Dataset, when: When, now = new Date()): Built {
     currency: d.currency,
     density: d.look.density,
     fontDesign: d.look.fontDesign,
+    fonts: d.look.fonts || d.look.fontFiles ? { ...d.look.fonts, ...fontFiles } : undefined,
     tabs: d.tabs,
     placeKind,
     iconId,

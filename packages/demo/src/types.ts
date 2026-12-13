@@ -63,6 +63,17 @@ export interface DPicture {
  * pexels.com/video. The package holds it as a file, without sound and made to loop
  * (`src/pictures.ts`).
  */
+/**
+ * A font file of the package, with its licence's text beside it: `file` and `licence` are names
+ * in `assets/<event slug>/`, `source` where the file came from.
+ */
+export interface DFontFile {
+  name: string;
+  file: string;
+  licence: string;
+  source: string;
+}
+
 export interface DVideo {
   file: string;
   page: string;
@@ -414,8 +425,14 @@ export interface Dataset {
      * app's icon and its app's launch image are made of it.
      */
     mark: (ink: string, paper: string) => string;
-    /** The website's fonts, of the theme's families. Absent: the design's own. */
+    /** The fonts of the website and of the app, of the theme's families. Absent: the design's own on the website, the system font in the app. */
     fonts?: { display?: ThemeFont; body?: ThemeFont };
+    /**
+     * A font file of the festival's own for a role, over the family of `fonts`: a file of the
+     * package (`assets/<event slug>/`), uploaded to the library and named by the themes of the
+     * website and of the app.
+     */
+    fontFiles?: { display?: DFontFile; body?: DFontFile };
     /** How the name is set in the website's logo, beside the mark. Absent: `wide`. */
     logo?: "wide" | "condensed" | "serif";
     /** The website's header across the full width. */

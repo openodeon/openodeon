@@ -2110,6 +2110,15 @@ export const film = (): Dataset => ({
     },
     radius: "small",
     fonts: { display: "playfairDisplay", body: "inter" },
+    // The festival's own face for its headings, a file it uploaded: the poster's fat Didone.
+    fontFiles: {
+      display: {
+        name: "Abril Fatface",
+        file: "abril-fatface.ttf",
+        licence: "abril-fatface.OFL.txt",
+        source: "https://github.com/google/fonts/tree/main/ofl/abrilfatface",
+      },
+    },
     logo: "serif",
     fontDesign: "serif",
     // The festival's prize, the Golden Waffle, as a frame of film.

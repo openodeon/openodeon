@@ -82,7 +82,7 @@ async function uploadMedia(api: Api, media: BuiltMedia[]): Promise<void> {
     } else if (m.file) {
       bytes = new Uint8Array(readFileSync(m.file.path));
       const measured = await measure(bytes);
-      if (!measured) throw new Error(`${m.file.url}: not an image the library takes`);
+      if (!measured) throw new Error(`${m.file.url}: not a file the library takes`);
       described = measured;
     } else throw new Error(`media ${m.id} has neither art nor a file`);
     const file = await api.request("POST", "/v1/files", {

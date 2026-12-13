@@ -22,6 +22,7 @@ import {
   MIN_TEXT_CONTRAST,
   themeContrastIssues,
   type ThemeColorKey,
+  type ThemeFont,
 } from "@openodeon/schema";
 import type { AppDoc, Doc } from "./build.ts";
 import {
@@ -53,6 +54,10 @@ export interface AppInput {
   /** The theme's spacing and the design of its system font. Absent: the default app's. */
   density?: "compact" | "regular" | "comfortable" | undefined;
   fontDesign?: "default" | "rounded" | "serif" | "monospaced" | undefined;
+  /** The theme's families and font files, the website's. Absent: the system font. */
+  fonts?:
+    | { display?: ThemeFont; body?: ThemeFont; displayFileId?: string; bodyFileId?: string }
+    | undefined;
   /**
    * The tab bar: icons by tab, and `places` puts a screen of the stages or venues (`placeKind`)
    * in the map's tab, the map going to More.
@@ -734,6 +739,7 @@ export function festivalApp(o: AppInput): (doc: AppDoc) => AppDoc {
         ...(o.radius ? { radius: o.radius } : {}),
         ...(o.density ? { density: o.density } : {}),
         ...(o.fontDesign ? { fontDesign: o.fontDesign } : {}),
+        ...(o.fonts ? { fonts: o.fonts } : {}),
       },
       ...(o.iconId ? { iconId: o.iconId } : {}),
       ...(o.splashId ? { splashId: o.splashId } : {}),

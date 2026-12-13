@@ -101,7 +101,7 @@ describe("the photographs of a festival", () => {
     for (const slug of slugs) {
       const d = DATASETS[slug]!();
       const pictures = Object.values(d.pictures ?? {});
-      const files = built(slug).media.filter((m) => m.file && !m.file.path.endsWith(".mp4"));
+      const files = built(slug).media.filter((m) => m.file && m.file.path.endsWith(".webp"));
       expect(files).toHaveLength(pictures.length);
       expect(new Set(pictures.map((p) => p.photo)).size).toBe(pictures.length);
       for (const m of files) {
@@ -111,6 +111,29 @@ describe("the photographs of a festival", () => {
         );
       }
     }
+  });
+});
+
+describe("a festival's own font", () => {
+  it("is a file of the package with its licence, which the website's theme and the app's both name", () => {
+    const d = DATASETS["cannes-sur-meuse"]!();
+    const font = d.look.fontFiles!.display!;
+    const b = built("cannes-sur-meuse");
+    const item = b.media.find((m) => m.file?.path.endsWith(font.file))!;
+    expect(existsSync(item.file!.path)).toBe(true);
+    expect(existsSync(item.file!.path.replace(font.file, font.licence))).toBe(true);
+    expect(item.credit![d.event.defaultLocale]).toContain("SIL Open Font License");
+    // Over the family, which stays for a client that does not have the file yet.
+    const site = b.site.theme as { fonts: Record<string, string> };
+    expect(site.fonts).toEqual({
+      display: "playfairDisplay",
+      body: "inter",
+      displayFileId: item.id,
+    });
+    const app = b.app!({ screens: [], tabs: [], more: [], theme: {} } as never) as unknown as {
+      theme: { fonts: Record<string, string> };
+    };
+    expect(app.theme.fonts).toEqual(site.fonts);
   });
 });
 

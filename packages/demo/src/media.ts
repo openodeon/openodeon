@@ -1,5 +1,5 @@
 /**
- * Image files as the server's upload reads them: a media item names the type and the size the
+ * Image, video and font files as the server's upload reads them: a media item names the type and the size the
  * server reads from its bytes.
  */
 import sharp from "sharp";
@@ -36,6 +36,10 @@ export async function measure(bytes: Uint8Array): Promise<Measured | undefined> 
     if (["isom", "iso2", "iso4", "iso5", "iso6", "mp41", "mp42", "avc1", "M4V "].includes(brand))
       return { contentType: "video/mp4" };
   }
+  // A font, by its sfnt version tag: TrueType outlines, or CFF.
+  if (bytes.length > 12 && bytes[0] === 0 && bytes[1] === 1 && bytes[2] === 0 && bytes[3] === 0)
+    return { contentType: "font/ttf" };
+  if (bytes.length > 12 && ascii(0, 4) === "OTTO") return { contentType: "font/otf" };
   try {
     const m = await sharp(bytes, { limitInputPixels: false }).metadata();
     const contentType =

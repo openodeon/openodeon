@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import type { Dataset, DPicture, DVideo } from "./types.ts";
+import type { Dataset, DFontFile, DPicture, DVideo } from "./types.ts";
 
 const ASSETS = join(import.meta.dirname, "../assets");
 
@@ -30,6 +30,11 @@ export function pictureFile(slug: string, key: string, picture: DPicture): strin
 export function loopFile(slug: string, video: DVideo): string {
   const token = createHash("sha256").update(video.file).digest("hex").slice(0, 10);
   return join(ASSETS, slug, `loop.${token}.mp4`);
+}
+
+/** A festival's own font file, which is committed with its licence's text beside it. */
+export function fontFile(slug: string, font: DFontFile): string {
+  return join(ASSETS, slug, font.file);
 }
 
 /** Seconds of the fade from the end of a loop to its start. */
@@ -141,6 +146,14 @@ async function main() {
         fetched++;
       }
     }
+    // A font file is not fetched: it is committed, with the text of its licence.
+    const fonts = Object.values(d.look.fontFiles ?? {});
+    for (const font of fonts) {
+      for (const name of [font.file, font.licence]) {
+        if (!existsSync(join(dir, name))) throw new Error(`${d.event.slug}: no ${name}`);
+        wanted.add(name);
+      }
+    }
     let removed = 0;
     for (const name of readdirSync(dir)) {
       if (wanted.has(name)) continue;
@@ -160,7 +173,13 @@ async function main() {
         `| File | Photographer | Source |\n|---|---|---|\n${rows.join("\n")}\n` +
         (loopName
           ? `\n\`${loopName}\` is footage published on Pexels under the Pexels License (https://www.pexels.com/license/), cut, resized and without its sound: https://www.pexels.com/video/${video!.page}/\n`
-          : ""),
+          : "") +
+        fonts
+          .map(
+            (f) =>
+              `\n\`${f.file}\` is the font ${f.name}, under the SIL Open Font License 1.1, whose text is \`${f.licence}\`: ${f.source}\n`,
+          )
+          .join(""),
     );
     process.stdout.write(
       `${d.event.slug}: ${pictures.length} photographs, ${fetched} fetched, ${removed} removed\n`,

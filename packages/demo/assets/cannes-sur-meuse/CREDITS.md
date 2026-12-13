@@ -132,3 +132,5 @@ Each file is a photograph published on Unsplash under the Unsplash License (http
 | `place-terrasses-2.1783503502938.webp` | Michael Starkie | https://unsplash.com/photos/rows-of-empty-red-velvet-theater-seats-in-an-auditorium-_AvFzZWvdtI |
 | `place-terrasses.1778111225878.webp` | ser_vus_ | https://unsplash.com/photos/cinemac-sign-above-buildings-on-a-sunny-day-cVg53AWWBRk |
 | `place-tram.1708037227140.webp` | Jean-Luc Picard | https://unsplash.com/photos/a-public-transit-bus-on-a-city-street-at-night-Nzg4Q5btcDk |
+
+`abril-fatface.ttf` is the font Abril Fatface, under the SIL Open Font License 1.1, whose text is `abril-fatface.OFL.txt`: https://github.com/google/fonts/tree/main/ofl/abrilfatface
