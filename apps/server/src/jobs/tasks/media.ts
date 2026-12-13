@@ -22,7 +22,8 @@ export const mediaThumbhashesTask = defineTask({
   lane: "bulk",
   scope: "instance",
   payload: z.object({}),
-  maxAttempts: 1,
+  // Tried again when it fails as a whole: a server may start before the migrate step is done.
+  maxAttempts: 5,
   async run(_payload, ctx) {
     const orgs = await ctx.db.select({ id: schema.organizations.id }).from(schema.organizations);
     let made = 0;

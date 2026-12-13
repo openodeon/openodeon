@@ -15,7 +15,7 @@
 import { createHash } from "node:crypto";
 import { schema, withOrg, type Db, type Tx } from "@openodeon/db";
 import { uuid } from "@openodeon/schema";
-import { and, eq, sql, type SQL } from "drizzle-orm";
+import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
 import type { CallerContext } from "../access/context.ts";
 import { requirePermission } from "../access/permissions.ts";
 import { entityLabels } from "../audit/index.ts";
@@ -255,7 +255,16 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
         .where(and(eq(schema.files.sha256, sha256), eq(schema.files.contentType, file.contentType)))
         .orderBy(schema.files.createdAt)
         .limit(1);
-      if (same) return { fileId: same.id, key: null };
+      if (same) {
+        // A file stored before files had a ThumbHash takes the one just made of the same bytes.
+        if (file.thumbhash) {
+          await w.tx
+            .update(schema.files)
+            .set({ thumbhash: file.thumbhash })
+            .where(and(eq(schema.files.id, same.id), isNull(schema.files.thumbhash)));
+        }
+        return { fileId: same.id, key: null };
+      }
       await assertStorageRoom(w.tx, ctx.orgId, file.bytes.byteLength);
       const fileId = crypto.randomUUID();
       const key = `${ctx.orgId}/${fileId}`;
