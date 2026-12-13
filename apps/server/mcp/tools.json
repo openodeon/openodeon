@@ -96805,6 +96805,10 @@
                 "type": "integer",
                 "minimum": 1
               },
+              "thumbhash": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+              },
               "alt": {
                 "type": "object",
                 "propertyNames": {
@@ -96913,6 +96917,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "propertyNames": {
@@ -97005,6 +97013,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "propertyNames": {
@@ -97061,6 +97073,10 @@
           "height": {
             "type": "integer",
             "minimum": 1
+          },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
           },
           "alt": {
             "type": "object",
@@ -97217,6 +97233,10 @@
           "height": {
             "type": "integer",
             "minimum": 1
+          },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
           },
           "alt": {
             "type": "object",
@@ -97385,6 +97405,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "propertyNames": {
@@ -97489,6 +97513,10 @@
                 "height": {
                   "type": "integer",
                   "minimum": 1
+                },
+                "thumbhash": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
                 },
                 "alt": {
                   "type": "object",
@@ -97634,6 +97662,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "propertyNames": {
@@ -97759,6 +97791,10 @@
               "height": {
                 "type": "integer",
                 "minimum": 1
+              },
+              "thumbhash": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
               },
               "alt": {
                 "type": "object",

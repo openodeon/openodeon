@@ -3,7 +3,8 @@
  */
 import {
   appCapabilities,
-  VARIANT_SIZES,
+  APP_VARIANT_SLACK,
+  APP_VARIANT_WIDTHS,
   blockBaseName,
   blockCatalog,
   blockRegistry,
@@ -55,8 +56,9 @@ export interface Model {
    */
   appCapabilities: string[];
   appCapsHash: string;
-  /** The media variant ladder (`VARIANT_SIZES`): the widths the apps ask the server for. */
-  variantSizes: number[];
+  /** The widths the apps ask for, and how much narrower than its view a picture may be. */
+  appVariantWidths: number[];
+  appVariantSlack: number;
 }
 
 export const FILES = [
@@ -189,6 +191,7 @@ export function buildModel(): Model {
     capsHash: capsHash(blocks.map((b) => b.type)),
     appCapabilities: appCapabilities(),
     appCapsHash: capsHash(appCapabilities()),
-    variantSizes: [...VARIANT_SIZES],
+    appVariantWidths: [...APP_VARIANT_WIDTHS],
+    appVariantSlack: APP_VARIANT_SLACK,
   };
 }

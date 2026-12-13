@@ -22,7 +22,7 @@ import {
 
 /** A card's photo: half the page in the grid, all of it in the list. */
 const IMAGE_OPTIONS: Record<string, ImageOptions> = {
-  grid: { width: 960, widths: [480, 640, 960, 1280], sizes: "(min-width:720px) 50vw, 100vw" },
+  grid: { width: 960, sizes: "(min-width:720px) 50vw, 100vw" },
   list: { width: 1280, sizes: "100vw" },
 };
 

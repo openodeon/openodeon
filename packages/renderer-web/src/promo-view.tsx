@@ -18,8 +18,6 @@ import { imageModel, mediaUrl } from "./media.ts";
 import { promosOf, promoParts } from "./promos.ts";
 import type { RenderContext } from "./types.ts";
 
-/** Widths offered for the content column, from a phone to a wide screen at twice the density. */
-const WIDTHS = [480, 640, 960, 1280, 1920, 2560] as const;
 /** The content column: the page's width less its gutters (`--wrap`, `--gutter`). */
 const SIZES = "(min-width: 76rem) 70rem, 92vw";
 /** The widest the content column is, in CSS pixels (70rem): picks `src`. */
@@ -41,11 +39,10 @@ export function PromoView({
   const model = imageModel(
     ctx,
     { url: image.url, width: image.width, height: image.height, alt: image.alt, contentType },
-    { width: TARGET, widths: WIDTHS, sizes: SIZES },
+    { width: TARGET, sizes: SIZES },
   );
   if (!model) return null;
-  // The original is the widest candidate when no variant reaches it: a 1200 pixel file is what the
-  // admin asks for, wider than the variant below it.
+  // An image wider than the widest variant is a candidate itself, the widest.
   const original = mediaUrl(ctx, image);
   const widest = Number(/(\d+)w$/.exec(model.srcset ?? "")?.[1] ?? 0);
   const whole = model.srcset !== undefined && original !== null && image.width > widest;

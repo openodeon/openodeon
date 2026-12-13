@@ -237,7 +237,81 @@ final class RegistryTests: XCTestCase {
             "id": "m", "fileId": "f", "contentType": "image/svg+xml", "url": "https://cdn.example/m",
             "schemaVersion": 1, "updatedAt": "2026-11-14T00:00:00Z", "size": 100,
         ]))
-        XCTAssertEqual(MediaURL.image(svg, points: 100, scale: 3)?.absoluteString, "https://cdn.example/m/w320.webp")
+        XCTAssertEqual(MediaURL.image(svg, points: 100, scale: 3)?.absoluteString, "https://cdn.example/m/w288.webp")
+    }
+
+    private func picture(_ id: String, width: Int? = nil, type: String = "image/jpeg") -> MediaUpsert {
+        MediaUpsert(id: id, fileId: "f", contentType: type, size: 1, width: width, height: width, schemaVersion: 1, url: "https://cdn.example/\(id)", updatedAt: "2026-11-14T00:00:00Z")
+    }
+
+    /// Views of about the same size ask for one file: a picture has four addresses in the app.
+    func testViewsOfAboutTheSameSizeShareOneRendition() {
+        let photo = picture("m", width: 4000)
+        let width = { (points: CGFloat, scale: CGFloat) in MediaURL.image(photo, points: points, scale: scale).flatMap(MediaURL.width) }
+        // Every row's thumbnail, whatever its size and the screen's scale.
+        XCTAssertEqual([48, 56, 72, 84, 96, 104].map { width($0, 3) }, Array(repeating: 288, count: 6))
+        XCTAssertEqual([48, 96, 144].map { width($0, 2) }, [288, 288, 288])
+        // A grid's card, then a full-width card, a detail's header and what a tap loads.
+        XCTAssertEqual([120, 174, 213].map { width($0, 3) }, [640, 640, 640])
+        XCTAssertEqual([353, 361, 393, 400, 430, 440].map { width($0, 3) }, Array(repeating: 1280, count: 6))
+        XCTAssertEqual(width(375, 2), 1280)
+        // The viewer, and anything wider than the widest.
+        XCTAssertEqual([852, 956, 2000].map { width($0, 3) }, [2560, 2560, 2560])
+        // No wider than the first that holds the whole picture: a wider one is the same pixels.
+        let small = picture("s", width: 1000)
+        XCTAssertEqual([56, 393, 852].map { MediaURL.image(small, points: $0, scale: 3).flatMap(MediaURL.width) }, [288, 1280, 1280])
+        XCTAssertEqual(MediaURL.image(picture("i", width: 200), points: 852, scale: 3)?.absoluteString, "https://cdn.example/i/w288.webp")
+        XCTAssertNil(MediaURL.width(of: URL(string: "https://cdn.example/m")!))
+    }
+
+    /// A view draws at once what memory holds of its picture: a wider rendition as the picture
+    /// itself, a narrower one until its own has loaded.
+    func testAViewDrawsTheRenditionAlreadyHeld() async {
+        let base = URL(string: "https://cdn.example/held-\(UUID().uuidString)")!
+        let image = { (side: CGFloat) in UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { _ in } }
+        let cache = ImageCache.shared
+        XCTAssertNil(cache.held(renditionOf: MediaURL.rendition(base, width: 1280)))
+        let thumb = image(2)
+        await cache.keep(thumb, for: MediaURL.rendition(base, width: 288))
+        let narrower = cache.held(renditionOf: MediaURL.rendition(base, width: 1280))
+        XCTAssertTrue(narrower?.image === thumb)
+        XCTAssertEqual(narrower?.covers, false)
+        XCTAssertEqual(cache.held(renditionOf: MediaURL.rendition(base, width: 288))?.covers, true)
+        let full = image(4)
+        await cache.keep(full, for: MediaURL.rendition(base, width: 2560))
+        let wider = cache.held(renditionOf: MediaURL.rendition(base, width: 640))
+        XCTAssertTrue(wider?.image === full)
+        XCTAssertEqual(wider?.covers, true)
+        // Its own rendition comes before a wider one.
+        let own = image(3)
+        await cache.keep(own, for: MediaURL.rendition(base, width: 640))
+        XCTAssertTrue(cache.held(renditionOf: MediaURL.rendition(base, width: 640))?.image === own)
+    }
+
+    /// Fetched ahead: the heroes at the screen's width first, then every picture's thumbnail.
+    func testPicturesFetchedAhead() {
+        let media = ["b": picture("b", width: 3000), "a": picture("a", width: 3000), "doc": picture("doc", type: "application/pdf")]
+        XCTAssertEqual(MediaURL.ahead(media, wide: ["b", "gone"], points: 393, scale: 3).map(\.absoluteString), [
+            "https://cdn.example/b/w1280.webp", "https://cdn.example/a/w288.webp", "https://cdn.example/b/w288.webp",
+        ])
+    }
+
+    /// A ThumbHash decodes to the pixels the format's reference decoder gives.
+    func testAThumbHashIsItsPicture() throws {
+        let opaque = try XCTUnwrap(ThumbHash.rgba([UInt8](Data(base64Encoded: "HggKLJpwdndwd3d3d3aQgAn4hw==")!)))
+        XCTAssertEqual([opaque.width, opaque.height], [32, 18])
+        XCTAssertEqual(Array(opaque.rgba[0..<8]), [0, 0, 61, 255, 0, 0, 65, 255])
+        XCTAssertEqual(Array(opaque.rgba.suffix(4)), [240, 227, 105, 255])
+        let clear = try XCTUnwrap(ThumbHash.rgba([UInt8](Data(base64Encoded: "YeiGPQhJU3ZAmHh4d2W/94yHf3WIeIiIeA==")!)))
+        XCTAssertEqual([clear.width, clear.height], [32, 32])
+        XCTAssertEqual(Array(clear.rgba[0..<8]), [208, 24, 43, 255, 208, 25, 43, 255])
+        XCTAssertEqual(Array(clear.rgba.suffix(4)), [195, 97, 167, 26])
+        let image = try XCTUnwrap(ThumbHash.image("HggKLJpwdndwd3d3d3aQgAn4hw=="))
+        XCTAssertEqual(image.cgImage.map { [$0.width, $0.height] }, [32, 18])
+        XCTAssertTrue(ThumbHash.image("HggKLJpwdndwd3d3d3aQgAn4hw==") === image, "decoded once")
+        XCTAssertNil(ThumbHash.image(nil))
+        XCTAssertNil(ThumbHash.image("AAA="))
+        XCTAssertNil(ThumbHash.image("not base64"))
     }
 
     func testLinkTargets() {

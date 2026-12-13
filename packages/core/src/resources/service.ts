@@ -113,6 +113,11 @@ export interface ServiceHooks {
   publishAt?(tx: Tx, orgId: string, at: Date): Promise<void>;
   /** The public URL of a media item, served as its `url`. */
   mediaUrl?(m: MediaAddress): string;
+  /**
+   * A media item was made, in a write that is not committed yet: the host renders the variants
+   * the apps ask for once it is.
+   */
+  mediaAdded?(orgId: string, id: string): void;
   /** A map's tile file: the `map.tiles` job and where files are served. */
   mapTiles?: MapTilesHooks;
   /**

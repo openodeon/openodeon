@@ -4,6 +4,7 @@ import { createApp } from "./app.ts";
 import { loadConfig, type Config } from "./config.ts";
 import { createContainer } from "./container.ts";
 import { startWorkerWhenReady } from "./jobs/index.ts";
+import { mediaThumbhashesTask } from "./jobs/tasks/media.ts";
 import { startLive } from "./live/index.ts";
 import { listen, somaxconn } from "./listen.ts";
 import { createLogger } from "./log.ts";
@@ -62,6 +63,17 @@ const worker = config.worker.enabled
     })
   : null;
 if (worker) wakeWorker = worker.wake;
+// The image files stored before files had a ThumbHash get theirs (jobs/tasks/media.ts). One job
+// however many servers start. Tried again until the queue takes it: the database may not answer
+// yet, and the migrate step may not have made the queue.
+const enqueueThumbhashes = () =>
+  void container.jobs
+    .enqueue(mediaThumbhashesTask, {}, { jobKey: mediaThumbhashesTask.name })
+    .catch((err: unknown) => {
+      log.error("media.thumbhashes_not_enqueued", { error: String(err) });
+      setTimeout(enqueueThumbhashes, 30_000).unref();
+    });
+enqueueThumbhashes();
 const app = createApp(container, { worker: worker?.state });
 
 // The kernel caps the backlog at net.core.somaxconn; the effective value is logged.

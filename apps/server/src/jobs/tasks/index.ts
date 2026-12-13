@@ -11,6 +11,7 @@ import { formsCleanupTask, formsNotifyTask, formsPurgeTask } from "./forms.ts";
 import { importApplyTask } from "./import.ts";
 import { insightsCleanupTask } from "./insights.ts";
 import { mapTilesCleanupTask, mapTilesTask } from "./map.ts";
+import { mediaThumbhashesTask } from "./media.ts";
 import {
   deleteTask,
   exportsCleanupTask,
@@ -49,6 +50,7 @@ export const tasks: readonly AnyTask[] = [
   appLinksCleanupTask,
   mapTilesTask,
   mapTilesCleanupTask,
+  mediaThumbhashesTask,
   inviteMailTask,
   exportTask,
   deleteTask,

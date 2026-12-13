@@ -32,7 +32,7 @@ export function AppPromo({
       ? imageModel(
           ctx,
           { url: image.url, width: image.width, height: image.height, alt: image.alt, contentType },
-          { width: 720, widths: [480, 720, 960, 1280] },
+          { width: 720 },
         )
       : null;
   return (
@@ -123,7 +123,7 @@ export function appMorePromo(input: {
     image: imageModel(
       { urls: input.urls },
       { url: image.url, width: image.width, height: image.height, alt: image.alt, contentType },
-      { width: 720, widths: [480, 720, 960, 1280] },
+      { width: 720 },
     ),
     width: image.width,
     height: image.height,

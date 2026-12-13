@@ -55,7 +55,9 @@ describe("news@1", () => {
   it("shows covers in the grid, and a placeholder without one", () => {
     const html = renderBlock(fixtureContext(), block("grid", { query: NEWEST }));
     expect(html).toMatch(/<img class="news-cover" [^>]*alt=""/);
-    expect(html).toContain("sig1/w480-h320-cover");
+    expect(html).toMatch(
+      /<img class="news-cover" [^>]*sig1\/w640\.webp 640w[^>]* style="--crop:1\.5"/,
+    );
     const bare = renderBlock(manyArticles(1), block("grid", { query: NEWEST }));
     expect(bare).toContain('<span class="news-ph" aria-hidden="true">S</span>');
   });

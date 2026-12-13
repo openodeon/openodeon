@@ -24,6 +24,7 @@ html{background:var(--bg);color:var(--text);font-family:var(--font-body);line-he
 body{margin:0;overflow-wrap:break-word}
 a{color:inherit}
 img{max-inline-size:100%;block-size:auto;display:block}
+:where(img[data-crop]){aspect-ratio:var(--crop);object-fit:cover}
 picture{display:contents}
 picture>source{display:none}
 :focus-visible{outline:3px solid var(--accent-icon);outline-offset:2px}

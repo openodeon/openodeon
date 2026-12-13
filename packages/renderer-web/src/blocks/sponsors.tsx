@@ -25,7 +25,7 @@ const messages = {
 };
 
 function Logo({ ctx, item }: { ctx: RenderContext; item: PartnerItem }) {
-  const options = { width: 320, widths: [160, 320, 480], sizes: "10rem" };
+  const options = { width: 320, sizes: "10rem" };
   const image = mediaImage(ctx, item.logoId, options);
   const to = (item.links?.find((link) => link.kind === "website") ?? item.links?.[0])?.url;
   const inner = image ? (

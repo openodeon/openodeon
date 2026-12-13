@@ -132,10 +132,9 @@ function Card({ ctx, item, days, attrs, thumb }: EntryProps & { thumb: boolean }
           // The name is beside it.
           decorative
           {...(thumb
-            ? { ratio: 1, widths: [96, 192, 288], width: 96, sizes: "3rem" }
+            ? { ratio: 1, width: 96, sizes: "3rem" }
             : {
                 ratio: 3 / 4,
-                widths: [240, 360, 480, 720, 960],
                 width: headliner ? 480 : 240,
                 sizes: headliner
                   ? "(min-width: 720px) 30vw, 100vw"

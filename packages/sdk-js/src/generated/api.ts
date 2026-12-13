@@ -8,6 +8,7 @@ export type MediaResource = {
   size: number;
   width?: number;
   height?: number;
+  thumbhash?: string;
   alt?: {
     [key: string]: string;
   };
@@ -11019,6 +11020,7 @@ export type MediaCreate = {
   size: number;
   width?: number;
   height?: number;
+  thumbhash?: string;
   alt?: {
     [key: string]: string;
   };
@@ -11051,6 +11053,7 @@ export type MediaBulk = {
     size?: number;
     width?: number;
     height?: number;
+    thumbhash?: string;
     alt?: {
       [key: string]: string;
     };
@@ -20193,6 +20196,7 @@ export type MediaUpsert = {
   size: number;
   width?: number;
   height?: number;
+  thumbhash?: string;
   alt?: string;
   credit?: string;
   schemaVersion: 1;

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -74,10 +75,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -89,7 +92,13 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import com.openodeon.app.promos.ListPromo
 import androidx.compose.ui.unit.dp
+import coil3.Image as CoilImage
+import coil3.SingletonImageLoader
+import coil3.asImage
 import coil3.compose.SubcomposeAsyncImage
+import coil3.request.ImageRequest
+import com.openodeon.app.ui.Pictures
+import com.openodeon.app.ui.ThumbHash
 import coil3.compose.SubcomposeAsyncImageContent
 import coil3.compose.AsyncImagePainter
 import com.openodeon.app.R
@@ -162,10 +171,11 @@ val MediaUpsert.aspectRatio: Float?
     }
 
 /**
- * The image of a media item ([mediaId]), at a variant as wide as the view, with a gradient
- * placeholder while it loads, offline, on error and in golden tests. [description] null: the
- * media item's own alt text; empty: decorative. With [fullScreen], a tap opens the picture in the
- * [PictureViewer], paging through the pictures of [gallery] (media ids) when it is among them.
+ * The image of a media item ([mediaId]), at the app's width for the view. Until it has loaded the
+ * view shows what there is of it ([RemoteImage]), else a gradient placeholder, which is also what
+ * an item without a picture and golden tests show. [description] null: the media item's own alt
+ * text; empty: decorative. With [fullScreen], a tap opens the picture in the [PictureViewer],
+ * paging through the pictures of [gallery] (media ids) when it is among them.
  */
 @Composable
 fun MediaImage(
@@ -183,7 +193,7 @@ fun MediaImage(
     // The viewer's renditions cover the screen's longer side, so a zoom has pixels to show.
     val screen = LocalWindowInfo.current.containerSize.let { max(it.width, it.height) }
     BoxWithConstraints(modifier) {
-        val px = with(LocalDensity.current) { maxWidth.roundToPx() }.coerceAtLeast(64)
+        val px = with(LocalDensity.current) { maxWidth.roundToPx() }.coerceAtLeast(1)
         val viewer: (() -> Pair<List<ViewerPicture>, Int>)? = if (fullScreen && mediaId != null && item?.contentType?.startsWith("image/") == true) {
             {
                 val ids = if (mediaId in gallery) gallery else listOf(mediaId)
@@ -196,14 +206,28 @@ fun MediaImage(
         } else {
             null
         }
-        RemoteImage(env.media.image(item, px), alt?.ifBlank { null }, Modifier.fillMaxSize(), contentScale, placeholderIcon, seed = mediaId, viewer = viewer)
+        RemoteImage(
+            env.media.image(item, px),
+            alt?.ifBlank { null },
+            Modifier.fillMaxSize(),
+            contentScale,
+            placeholderIcon,
+            seed = mediaId,
+            viewer = viewer,
+            thumbhash = item?.thumbhash,
+            thumbnail = env.media.thumbnail(item),
+        )
     }
 }
 
 /**
- * A remote image by address; see [MediaImage]. [onLoaded] runs once the image is drawn, never for
- * the placeholder. With [viewer], a tap opens the [PictureViewer] on the pictures it returns, at
- * the index it returns.
+ * A remote image by address. Until it has loaded the view shows, in this order: an image of the
+ * same media file that memory holds (a list's thumbnail under a detail's header; a wider one is
+ * shown as the image itself, with no request), the [thumbnail] when the disk holds it, the
+ * picture of [thumbhash] (a media item's), and a sweep; without a URL, offline with nothing held
+ * and in golden tests, the gradient placeholder. [onLoaded] runs once the image is drawn, never
+ * for what stands in for it. With [viewer], a tap opens the [PictureViewer] on the pictures it
+ * returns, at the index it returns.
  */
 @Composable
 fun RemoteImage(
@@ -215,11 +239,18 @@ fun RemoteImage(
     seed: String? = url,
     onLoaded: (() -> Unit)? = null,
     viewer: (() -> Pair<List<ViewerPicture>, Int>)? = null,
+    thumbhash: String? = null,
+    thumbnail: String? = null,
 ) {
     val env = LocalBlockEnv.current
+    val blur = remember(thumbhash) { ThumbHash.bitmap(thumbhash) }
     val placeholder: @Composable () -> Unit = {
-        Box(Modifier.fillMaxSize().background(placeholderBrush(seed.orEmpty())), contentAlignment = Alignment.Center) {
-            if (placeholderIcon != null) Icon(placeholderIcon, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(40.dp))
+        if (blur != null) {
+            Image(blur.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = contentScale)
+        } else {
+            Box(Modifier.fillMaxSize().background(placeholderBrush(seed.orEmpty())), contentAlignment = Alignment.Center) {
+                if (placeholderIcon != null) Icon(placeholderIcon, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(40.dp))
+            }
         }
     }
     val described = if (contentDescription.isNullOrBlank()) modifier else modifier.semantics { this.contentDescription = contentDescription }
@@ -235,16 +266,43 @@ fun RemoteImage(
         val (pictures, start) = remember(viewer) { viewer() }
         PictureViewer(pictures, start) { viewing = false }
     }
-    SubcomposeAsyncImage(model = url, contentDescription = contentDescription, contentScale = contentScale, modifier = tappable) {
+    val context = LocalContext.current
+    val loader = remember(context) { SingletonImageLoader.get(context) }
+    // The request is made once what stands in for the image is known: at once from memory, or
+    // after a look at the disk for the thumbnail, which takes no request.
+    fun request(address: String, standIn: CoilImage?): ImageRequest =
+        ImageRequest.Builder(context).data(address).placeholder(standIn).error(standIn).build()
+    val now = remember(url, thumbnail, blur, loader) {
+        val held = Pictures.held(loader, url)
+        when {
+            held != null && held.covers -> request(held.url, null)
+            held != null -> request(url, held.image)
+            thumbnail == null || thumbnail == url -> request(url, blur?.asImage())
+            else -> null
+        }
+    }
+    // Held per address: a view whose address changes never shows the request of the one before.
+    var late by remember(url, thumbnail, blur, loader) { mutableStateOf<ImageRequest?>(null) }
+    LaunchedEffect(url, thumbnail, blur, loader) {
+        if (now == null) late = request(url, thumbnail?.let { Pictures.stored(loader, context, it) } ?: blur?.asImage())
+    }
+    val model = now ?: late
+    if (model == null) {
+        Box(tappable) { if (blur != null) placeholder() else Shimmer(Modifier.fillMaxSize()) }
+        return
+    }
+    SubcomposeAsyncImage(model = model, imageLoader = loader, contentDescription = contentDescription, contentScale = contentScale, modifier = tappable) {
         val state by painter.state.collectAsState()
-        when (state) {
-            is AsyncImagePainter.State.Success -> {
+        when {
+            state is AsyncImagePainter.State.Success -> {
                 SubcomposeAsyncImageContent()
                 LaunchedEffect(Unit) { drawn = true }
                 if (onLoaded != null) LaunchedEffect(Unit) { onLoaded() }
             }
-            is AsyncImagePainter.State.Loading -> Shimmer(Modifier.fillMaxSize())
-            else -> placeholder()
+            // What stands in for it, which the image fades in over.
+            state.painter != null -> SubcomposeAsyncImageContent()
+            state is AsyncImagePainter.State.Error -> placeholder()
+            else -> Shimmer(Modifier.fillMaxSize())
         }
     }
 }

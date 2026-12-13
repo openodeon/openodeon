@@ -131,6 +131,7 @@ struct AppShellView: View {
             guard router.form?.id == opening.id else { return }
             openForm = OpenForm(id: opening.id, form: form)
         }
+        .fetchesPicturesAhead(model.content.media, wide: heroPictures, when: model.syncer != nil)
         .environment(\.content, model.content)
         .environment(\.contentRevision, model.contentRevision)
         .environment(\.event, model.event)
@@ -159,6 +160,13 @@ struct AppShellView: View {
             MeasurementAskSheet { on in Task { await model.setMeasurement(on) } }
                 .odeonTheme(model.theme)
                 .environment(\.strings, t)
+        }
+    }
+
+    /// The pictures of the screens' heroes: what a screen shows first, at its full width.
+    private var heroPictures: [String] {
+        (model.snapshot?.screens ?? []).flatMap(\.blocks).compactMap {
+            if case .hero(let hero) = $0 { hero.props.imageId } else { nil }
         }
     }
 

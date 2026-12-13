@@ -77,7 +77,6 @@ function HeadingView({ ctx, props }: { ctx: AppContext; props: HeroTexts }) {
     ctx.media === "live"
       ? mediaImage(ctx, props.logoId, {
           width: LOGO_W * 2,
-          widths: [280, 560, 840],
           sizes: `${LOGO_W}px`,
         })
       : null;

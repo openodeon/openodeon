@@ -154,6 +154,9 @@ class AppModel(
     /** The release the app is built from and its source (LICENSE-APP-STORE); null in Go. */
     val source: BundleSource? get() = manifest.source
 
+    /** Whether the app reaches a server at all: false for bundled content alone (tests). */
+    val syncs: Boolean get() = syncer != null
+
     private val _state = MutableStateFlow(State(locale = manifest.defaultLocale, build = client.build))
     val state: StateFlow<State> = _state.asStateFlow()
 

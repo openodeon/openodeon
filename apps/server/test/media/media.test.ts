@@ -12,6 +12,10 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FetchPolicy } from "../../src/media/fetch.ts";
 import { BASE_URL, localFiles, s3Files, testServer } from "../helpers.ts";
+import { mediaThumbhashesTask } from "../../src/jobs/tasks/media.ts";
+import { rgbaToThumbHash, thumbhashOf } from "../../src/media/thumbhash.ts";
+import { createDb } from "@openodeon/db";
+import { APP_VARIANT_WIDTHS, SITE_VARIANT_WIDTHS, THUMBHASH } from "@openodeon/schema";
 import * as img from "./images.ts";
 
 type Server_ = Awaited<ReturnType<typeof testServer>>;
@@ -22,6 +26,7 @@ type Media = {
   size: number;
   width?: number;
   height?: number;
+  thumbhash?: string;
   alt?: Record<string, string>;
   credit?: Record<string, string>;
   url: string;
@@ -343,6 +348,174 @@ describe("upload", () => {
         (expected[1] as { error: { code: string } }).error.code,
       ]);
     }
+  });
+});
+
+describe("thumbhash", () => {
+  it("makes the format's own bytes: proportions, colours and transparency", () => {
+    const pixels = (w: number, h: number, alpha: (x: number) => number) => {
+      const px = new Uint8Array(w * h * 4);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          px[i] = (x * 255) / w;
+          px[i + 1] = (y * 255) / h;
+          px[i + 2] = (x * y) % 255;
+          px[i + 3] = alpha(x);
+        }
+      }
+      return Buffer.from(rgbaToThumbHash(w, h, px)).toString("base64");
+    };
+    // What the reference encoder (the `thumbhash` package, 0.1.1) makes of the same pixels.
+    expect(pixels(100, 60, () => 255)).toBe("HggKLJpwdndwd3d3d3aQgAn4hw==");
+    expect(pixels(40, 100, () => 255)).toBe("XvgJKxpwcHd3dnd3oZAJ94g=");
+    expect(pixels(64, 64, (x) => (x < 32 ? 255 : 40))).toBe("mqeFFQ5JQ3VAh3dnd3NQOvV7f3WIeIiIeA==");
+    expect(() => rgbaToThumbHash(101, 10, new Uint8Array(101 * 10 * 4))).toThrow();
+  });
+
+  it("gives an image its ThumbHash, which no write changes", async () => {
+    const m = await uploaded(await img.png(300, 200));
+    expect(m.thumbhash).toMatch(THUMBHASH);
+    expect(await thumbhashOf(await img.png(300, 200))).toBe(m.thumbhash);
+    // The same pixels turned by EXIF are another picture.
+    expect((await uploaded(await img.rotatedJpeg())).thumbhash).not.toBe(m.thumbhash);
+    expect((await uploaded(img.svg(64, 32))).thumbhash).toMatch(THUMBHASH);
+    expect((await uploaded(img.pdf())).thumbhash).toBeUndefined();
+
+    const patched = await s.request(`/v1/media/${m.id}`, {
+      method: "PATCH",
+      cookie: owner,
+      json: { alt: { en: "Card" }, thumbhash: "AAgCBwAAAAAAAAAAAAAAAAAAAAAAAAAA" },
+    });
+    expect(await json(patched)).toMatchObject({ alt: { en: "Card" }, thumbhash: m.thumbhash });
+    // An item made from metadata has its file's, whatever it says.
+    // The same bytes again give a file stored without one its own.
+    await ownerQuery("UPDATE files SET thumbhash = NULL WHERE id = $1", [m.fileId]);
+    const again = await uploaded(await img.png(300, 200));
+    expect(again).toMatchObject({ fileId: m.fileId, thumbhash: m.thumbhash });
+    const second = await created<Media>("/v1/media", {
+      fileId: m.fileId,
+      contentType: "image/png",
+      size: m.size,
+      width: 300,
+      height: 200,
+      thumbhash: "AAgCBwAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    });
+    expect(second.thumbhash).toBe(m.thumbhash);
+    // A file stored by itself is read the same way.
+    const bytes = await img.jpeg(90, 30);
+    const raw = await json<{ id: string; size: number }>(
+      await s.request("/v1/files", { method: "POST", cookie: owner, body: bytes }),
+    );
+    const third = await created<Media>("/v1/media", {
+      fileId: raw.id,
+      contentType: "image/jpeg",
+      size: raw.size,
+      width: 90,
+      height: 30,
+    });
+    expect(third.thumbhash).toBe(await thumbhashOf(bytes));
+  });
+
+  it("gives the files stored without one theirs, and sends their items again", async () => {
+    const m = await uploaded(await img.png(120, 90));
+    const doc = await uploaded(img.pdf());
+    await ownerQuery("UPDATE files SET thumbhash = NULL WHERE id = ANY($1)", [
+      [m.fileId, doc.fileId],
+    ]);
+    await ownerQuery("UPDATE media SET thumbhash = NULL WHERE id = $1", [m.id]);
+    const before = await json<Media>(await s.request(`/v1/media/${m.id}`, { cookie: owner }));
+    expect(before.thumbhash).toBeUndefined();
+
+    const run = () =>
+      mediaThumbhashesTask.run({}, {
+        db: createDb(s.pool),
+        log: s.log,
+        deps: s.container.taskDeps,
+        signal: new AbortController().signal,
+      } as never);
+    await run();
+    const after = await json<Media>(await s.request(`/v1/media/${m.id}`, { cookie: owner }));
+    expect(after.thumbhash).toBe(m.thumbhash);
+    expect(after.updatedAt > before.updatedAt).toBe(true);
+    expect(
+      await ownerQuery("SELECT thumbhash FROM files WHERE id = ANY($1) ORDER BY thumbhash", [
+        [m.fileId, doc.fileId],
+      ]),
+    ).toEqual([{ thumbhash: m.thumbhash }, { thumbhash: null }]);
+    // Nothing is left to do: no item moves.
+    await run();
+    const again = await json<Media>(await s.request(`/v1/media/${m.id}`, { cookie: owner }));
+    expect(again.updatedAt).toBe(after.updatedAt);
+  });
+});
+
+describe("the variants the apps and the website ask for", () => {
+  const stored = (m: Media, width: number) =>
+    existsSync(
+      join(files.dir, "media-variants", new URL(m.url).pathname.slice(1), `w${width}.webp`),
+    );
+  const settled = async (check: () => boolean) => {
+    const until = Date.now() + 10_000;
+    while (!check() && Date.now() < until) await new Promise((r) => setTimeout(r, 20));
+  };
+
+  it("are rendered of an item made from a file's metadata too", async () => {
+    const raw = await json<{ id: string; size: number }>(
+      await s.request("/v1/files", { method: "POST", cookie: owner, body: await img.jpeg(70, 40) }),
+    );
+    const m = await created<Media>("/v1/media", {
+      fileId: raw.id,
+      contentType: "image/jpeg",
+      size: raw.size,
+      width: 70,
+      height: 40,
+    });
+    await settled(() => stored(m, 288));
+    expect(APP_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([true, false, false, false]);
+  });
+
+  it("are rendered when an image is added, up to the first that holds it whole", async () => {
+    const m = await uploaded(await img.jpeg(900, 600));
+    await settled(() => stored(m, 1280));
+    expect(APP_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([true, true, true, false]);
+    // The website's too: 960 holds the whole image, and 1280 is the apps' alone.
+    expect(SITE_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+    ]);
+    const wide = await uploaded(await img.jpeg(2000, 20));
+    await settled(() => stored(wide, 2560));
+    expect(SITE_VARIANT_WIDTHS.map((w) => stored(wide, w))).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect(
+      existsSync(
+        join(files.dir, "media-variants", new URL(wide.url).pathname.slice(1), "w960.avif"),
+      ),
+    ).toBe(false);
+    const small = await uploaded(await img.jpeg(200, 100));
+    await settled(() => stored(small, 288));
+    expect(APP_VARIANT_WIDTHS.map((w) => stored(small, w))).toEqual([true, false, false, false]);
+    // What an app then asks for is read from the store.
+    const res = await s.request(new URL(`${m.url}/w640.webp`).pathname);
+    expect(res.status).toBe(200);
+    expect((await sharp(Buffer.from(await res.arrayBuffer())).metadata()).width).toBe(640);
+  });
+
+  it("are not made of a file without variants", async () => {
+    const doc = await uploaded(img.pdf());
+    await new Promise((r) => setTimeout(r, 200));
+    expect(stored(doc, 288)).toBe(false);
   });
 });
 

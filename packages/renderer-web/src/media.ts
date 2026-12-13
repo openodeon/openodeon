@@ -10,22 +10,22 @@
  * ladder. A page names the format itself: an image is offered as AVIF in a `<source>` and as WebP
  * in its `<img>` (`Picture`), so a URL is one file whoever asks.
  *
+ * Every image on a page is offered at the same few widths (`SITE_VARIANT_WIDTHS`, up to the first
+ * that holds all of it) and whole: a
+ * block that shows it in a box of other proportions crops it in CSS. A picture so has the same
+ * addresses in a list, on its own page and in every block, and a browser that has loaded one has
+ * it for the others.
+ *
  * A page given `urls.images` (a media host with a CDN in front) reads resized images there instead,
  * and everything else under `urls.media` still.
  *
  * A media id that is not in the `media` feed, an item without a `url`, and a file that is not an
  * image where an image is asked for, all render nothing.
  */
-import { ladderSize, VARIANT_SIZES, type MediaItem } from "@openodeon/schema";
+import { SITE_VARIANT_WIDTHS, type MediaItem } from "@openodeon/schema";
 import type { RenderContext } from "./types.ts";
 
 type MediaContext = Pick<RenderContext, "data" | "urls">;
-
-/** The widths and heights a variant may ask for, shared with the server and the apps. */
-const LADDER = new Set<number>(VARIANT_SIZES);
-
-/** Widths a responsive image offers, when the caller names none. */
-const DEFAULT_WIDTHS = [320, 480, 640, 960, 1280, 1920, 2560] as const;
 
 export function mediaItem(ctx: MediaContext, id: string | null | undefined): MediaItem | undefined {
   return id ? ctx.data.get("media", id) : undefined;
@@ -78,10 +78,11 @@ export interface ImageOptions {
   width?: number;
   /** The `sizes` attribute. Default `100vw`. */
   sizes?: string;
-  /** Width over height of a cropped box, e.g. `16 / 9`. Absent: the image keeps its proportions. */
+  /**
+   * Width over height of the box the image fills, e.g. `16 / 9`: the image is cropped to it
+   * around its centre, in CSS. Absent: the image keeps its proportions.
+   */
   ratio?: number;
-  /** The widths offered in `srcset`. Default 320 to 2560. */
-  widths?: readonly number[];
 }
 
 /**
@@ -97,10 +98,60 @@ export interface ImageModel {
    * `<img>`. Absent for an image without variants.
    */
   avif?: string;
+  /** The size of the box the image fills: its own, or that of its `ratio`. */
   width?: number;
   height?: number;
+  /** The `ratio` asked for: the files are whole, and the `<img>` crops them (`imageStyle`). */
+  ratio?: number;
+  /**
+   * The image's average colour (`#rrggbb`, from its ThumbHash), shown behind it until it has
+   * loaded. Absent for an image with transparency, which would show it for good, and for one
+   * without a ThumbHash.
+   */
+  color?: string;
   /** The media item's own alt text. Empty for a decorative image. */
   alt: string;
+}
+
+/**
+ * The average colour a ThumbHash holds, as `#rrggbb`, or null for one that does not read or that
+ * says its image has transparency.
+ */
+export function thumbhashColor(thumbhash: string | undefined): string | null {
+  if (!thumbhash) return null;
+  let bytes: string;
+  try {
+    bytes = atob(thumbhash);
+  } catch {
+    return null;
+  }
+  if (bytes.length < 5) return null;
+  const header = bytes.charCodeAt(0) | (bytes.charCodeAt(1) << 8) | (bytes.charCodeAt(2) << 16);
+  if (header >> 23) return null;
+  const l = (header & 63) / 63;
+  const p = ((header >> 6) & 63) / 31.5 - 1;
+  const q = ((header >> 12) & 63) / 31.5 - 1;
+  const b = l - (2 / 3) * p;
+  const r = (3 * l - b + q) / 2;
+  const g = r - q;
+  const hex = (v: number) =>
+    Math.round(255 * Math.min(1, Math.max(0, v)))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
+/**
+ * The `style` of the `<img>` of `image`: its colour behind it, and its `ratio` as `--crop`, which
+ * the page's stylesheet turns into the box it is cropped to unless the block's own rules give it
+ * another (`img[data-crop]`, design/css.ts). Undefined when it has neither.
+ */
+export function imageStyle(image: Pick<ImageModel, "ratio" | "color">): string | undefined {
+  const parts = [
+    ...(image.ratio ? [`--crop:${Math.round(image.ratio * 10000) / 10000}`] : []),
+    ...(image.color ? [`background-color:${image.color}`] : []),
+  ];
+  return parts.length ? parts.join(";") : undefined;
 }
 
 /**
@@ -118,7 +169,10 @@ export function mediaImage(
 }
 
 /** What `imageModel` reads of an image: a media item, or a promo's image with its media item's type. */
-export type ImageSource = Pick<MediaItem, "url" | "width" | "height" | "alt" | "contentType">;
+export type ImageSource = Pick<
+  MediaItem,
+  "url" | "width" | "height" | "alt" | "contentType" | "thumbhash"
+>;
 
 /** An image as `mediaImage` makes it, from the item itself rather than its id. */
 export function imageModel(
@@ -137,45 +191,44 @@ export function imageModel(
     };
   }
   const { ratio } = options;
-  const height = (w: number) => (ratio ? w / ratio : undefined);
-  const variant = (w: number, format: string) =>
-    `${ratio ? `w${w}-h${height(w)}-cover` : `w${w}`}.${format}`;
   const max = media.width ?? Number.POSITIVE_INFINITY;
-  // Each width on the ladder (rounded up, as the server would), once, with a height on it too.
-  const steps = [...new Set((options.widths ?? DEFAULT_WIDTHS).map(ladderSize))].filter((w) => {
-    const h = height(w);
-    return h === undefined || LADDER.has(h);
-  });
-  let widths = steps.filter((w) => w <= max);
-  // An image narrower than every step: the smallest step, which the server never enlarges.
-  if (widths.length === 0) widths = steps.slice(0, 1);
-  if (widths.length === 0) return { src: original, alt };
+  // Each width up to the first that holds the whole image, which the server answers with the
+  // image at its own size (it never enlarges): an image 600 wide is offered at 288 and at 600.
+  const cover = SITE_VARIANT_WIDTHS.find((w) => w >= max) ?? Number.POSITIVE_INFINITY;
+  const widths: number[] = SITE_VARIANT_WIDTHS.filter((w) => w <= cover);
+  // How much of a file's width the box shows: all of it, unless the image is wider than the box
+  // is, when its sides are cropped away. A file `w` wide then fills a box `w * shown` wide, which
+  // is the width its `srcset` candidate declares, so the browser takes a file that fills the box.
+  const own = media.width && media.height ? media.width / media.height : undefined;
+  const shown = ratio && own && own > ratio ? ratio / own : 1;
+  const fills = (w: number) => Math.round(Math.min(w, max) * shown);
   const target = options.width ?? 960;
-  const chosen = widths.find((w) => w >= target) ?? widths.at(-1)!;
+  const chosen = widths.find((w) => fills(w) >= target) ?? widths.at(-1)!;
   // Resized images come from the media host when the page is given one (`urls.images`).
   const url = (w: number, format = "webp") =>
-    mediaUrl(ctx, media, variant(w, format), ctx.urls.images ?? ctx.urls.media)!;
+    mediaUrl(ctx, media, `w${w}.${format}`, ctx.urls.images ?? ctx.urls.media)!;
   const several = widths.length > 1;
-  const size =
-    media.width && media.height
-      ? {
-          width: Math.min(chosen, media.width),
-          height: Math.round(
-            ratio
-              ? Math.min(chosen, media.width) / ratio
-              : (media.height * Math.min(chosen, media.width)) / media.width,
-          ),
-        }
-      : ratio
-        ? { width: chosen, height: Math.round(chosen / ratio) }
-        : {};
+  const boxWidth = fills(chosen);
+  const size = ratio
+    ? { width: boxWidth, height: Math.round(boxWidth / ratio) }
+    : media.width && media.height
+      ? { width: boxWidth, height: Math.round((media.height * boxWidth) / media.width) }
+      : {};
+  const color = thumbhashColor(media.thumbhash);
   return {
     src: url(chosen),
     ...(several
-      ? { srcset: widths.map((w) => `${url(w)} ${w}w`).join(", "), sizes: options.sizes ?? "100vw" }
+      ? {
+          srcset: widths.map((w) => `${url(w)} ${fills(w)}w`).join(", "),
+          sizes: options.sizes ?? "100vw",
+        }
       : {}),
-    avif: several ? widths.map((w) => `${url(w, "avif")} ${w}w`).join(", ") : url(chosen, "avif"),
+    avif: several
+      ? widths.map((w) => `${url(w, "avif")} ${fills(w)}w`).join(", ")
+      : url(chosen, "avif"),
     ...size,
+    ...(ratio ? { ratio } : {}),
+    ...(color ? { color } : {}),
     alt,
   };
 }

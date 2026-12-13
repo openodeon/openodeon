@@ -39,7 +39,11 @@ describe("image@1", () => {
     expect(html).toContain('class="band image image-grid"');
     expect(html).toContain('<h2 class="block-heading">Last year</h2>');
     expect(count(html, /<figure/g)).toBe(2);
-    expect(html).toContain("/sig1/w480-h360-cover");
+    // The whole image, cropped by the page: the same files as anywhere else it shows.
+    expect(html).toMatch(
+      /<img [^>]*\/sig1\/w640\.webp 569w[^>]* data-crop="" style="--crop:1\.3333"/,
+    );
+    expect(html).not.toContain("-cover");
     expect(html).not.toContain("Not an image");
     // An SVG is served as it is, with the media item's alt text.
     expect(html).toContain('alt="Brasserie du Coin logo"');
@@ -72,7 +76,7 @@ describe("image@1", () => {
     );
     expect(count(html, /<a class="image-open" href="[^"]+" title="View full screen"/g)).toBe(2);
     expect(html).toMatch(
-      /<a class="image-open" href="[^"]*\/sig1\/w960\.webp"[^>]*data-odeon-picture/,
+      /<a class="image-open" href="[^"]*\/sig1\/w1280\.webp"[^>]*data-odeon-picture/,
     );
     // An SVG is its own file.
     expect(html).toMatch(/<a class="image-open" href="[^"]*\/sig3"/);

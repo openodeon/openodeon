@@ -706,6 +706,9 @@ pub struct MediaUpsert {
     /// Height in pixels
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i64>,
+    /// Loading preview
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbhash: Option<String>,
     /// Alternative text Describes the image for people who cannot see it. Leave empty for a decorative image.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alt: Option<String>,

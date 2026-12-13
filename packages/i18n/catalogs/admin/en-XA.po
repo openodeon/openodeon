@@ -17287,6 +17287,9 @@ msgstr "[Ĥéîĝĥţ îñ þîẋéļš one two]"
 msgid "field.media.size.label"
 msgstr "[Šîžé îñ ƀýţéš one two]"
 
+msgid "field.media.thumbhash.label"
+msgstr "[Ļöåðîñĝ þŕéṽîéŵ one two]"
+
 msgid "field.media.width.label"
 msgstr "[Ŵîðţĥ îñ þîẋéļš one two]"
 

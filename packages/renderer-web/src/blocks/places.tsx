@@ -118,13 +118,11 @@ function Place({
           {...(variant === "grid"
             ? {
                 ratio: 3 / 2,
-                widths: [360, 480, 720, 960],
                 width: 480,
                 sizes: "(min-width: 720px) 30vw, 100vw",
               }
             : {
                 ratio: 1,
-                widths: [96, 192, 288, 384],
                 width: 192,
                 sizes: "(min-width: 600px) 9rem, 6rem",
               })}

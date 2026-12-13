@@ -32,9 +32,9 @@ private struct OpensPicture: ViewModifier {
             let described = [alt, content.media[mediaId]?.alt].compactMap { $0 }.first { !$0.isEmpty }
             Button {
                 guard remoteMedia, let url = MediaURL.image(content.media[mediaId], points: 400, scale: scale) else { return }
+                if ImageCache.shared.held(renditionOf: url) != nil { shown = true; return }
                 Task {
-                    if await ImageCache.shared.held(renditionOf: url) != nil { shown = true }
-                    else if await ImageCache.shared.image(for: url) != nil { shown = true }
+                    if await ImageCache.shared.image(for: url) != nil { shown = true }
                 }
             } label: { view }
                 .buttonStyle(PictureButtonStyle())
@@ -232,8 +232,9 @@ private struct PicturePage: View {
                 guard enabled else { failed = true; return }
                 let media = content.media[mediaId]
                 guard let sharp = MediaURL.image(media, points: max(geo.size.width, geo.size.height), scale: scale) else { failed = true; return }
-                if let held = await ImageCache.shared.held(renditionOf: sharp) { image = held }
-                if let img = await ImageCache.shared.image(for: sharp) { image = img }
+                let held = ImageCache.shared.held(renditionOf: sharp)
+                if let held { image = held.image }
+                if held?.covers != true, let img = await ImageCache.shared.image(for: sharp) { image = img }
                 failed = image == nil
             }
         }

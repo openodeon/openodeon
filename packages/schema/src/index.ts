@@ -920,7 +920,14 @@ export {
   type ClientInfo,
   type Proto,
 } from "./protocol.ts";
-export { ladderSize, VARIANT_SIZES } from "./media.ts";
+export {
+  APP_VARIANT_SLACK,
+  APP_VARIANT_WIDTHS,
+  ladderSize,
+  SITE_VARIANT_WIDTHS,
+  THUMBHASH,
+  VARIANT_SIZES,
+} from "./media.ts";
 export { canonicalJson, contentName } from "./canonical.ts";
 export { sha256Hex } from "./sha256.ts";
 export {

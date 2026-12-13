@@ -565,9 +565,53 @@ class LogicTest {
     fun mediaVariantsAndLoopbackRewrite() {
         val media = MediaUpsert(id = "m", fileId = "f", contentType = "image/png", size = 1, schemaVersion = 1, url = "http://localhost:3000/v1/media-files/o/m/s", updatedAt = "x")
         val urls = MediaUrls(okhttp3.HttpUrl.Builder().scheme("http").host("10.0.2.2").port(3300).build())
-        assertEquals("http://10.0.2.2:3300/v1/media-files/o/m/s/w720.webp", urls.image(media, 700))
-        assertEquals("http://localhost:3000/v1/media-files/o/m/s/w3840.webp", MediaUrls(null).image(media, 9000))
+        assertEquals("http://10.0.2.2:3300/v1/media-files/o/m/s/w640.webp", urls.image(media, 700))
+        assertEquals("http://localhost:3000/v1/media-files/o/m/s/w2560.webp", MediaUrls(null).image(media, 9000))
         assertNull(urls.image(media.copy(contentType = "application/pdf"), 100))
+    }
+
+    /** Views of about the same size ask for one file: a picture has four addresses in the app. */
+    @Test
+    fun viewsOfAboutTheSameSizeShareOneImage() {
+        val urls = MediaUrls(null)
+        fun picture(id: String, width: Int?, type: String = "image/jpeg") =
+            MediaUpsert(id = id, fileId = "f", contentType = type, size = 1, width = width, height = width, schemaVersion = 1, url = "https://cdn.example/$id", updatedAt = "x")
+        val photo = picture("m", 4000)
+        fun width(px: Int, of: MediaUpsert = photo) = urls.image(of, px)?.let(MediaUrls::widthOf)
+        // Every row's thumbnail, a grid's card, then a full-width card, a header and what is wider.
+        assertEquals(listOf(288, 288, 288, 288), listOf(1, 126, 252, 316).map { width(it) })
+        assertEquals(listOf(640, 640, 640), listOf(317, 500, 704).map { width(it) })
+        assertEquals(listOf(1280, 1280, 1280), listOf(705, 1080, 1408).map { width(it) })
+        assertEquals(listOf(2560, 2560), listOf(1409, 9000).map { width(it) })
+        // No wider than the first that holds the whole picture: a wider one is the same pixels.
+        val small = picture("s", 1000)
+        assertEquals(listOf(288, 1280, 1280), listOf(150, 1080, 2400).map { width(it, small) })
+        assertEquals("https://cdn.example/i/w288.webp", urls.image(picture("i", 200), 2400))
+        assertEquals("https://cdn.example/m/w288.webp", urls.thumbnail(photo))
+        assertEquals("https://cdn.example/m", MediaUrls.originalOf("https://cdn.example/m/w640.webp"))
+        assertNull(MediaUrls.widthOf("https://cdn.example/m"))
+        assertNull(MediaUrls.widthOf("https://cdn.example/m/w128-h128-cover.png"))
+        // Fetched ahead: the heroes at the window's width first, then every picture's thumbnail.
+        val media = mapOf("b" to picture("b", 3000), "a" to picture("a", 3000), "doc" to picture("doc", null, "application/pdf"))
+        assertEquals(
+            listOf("https://cdn.example/b/w1280.webp", "https://cdn.example/a/w288.webp", "https://cdn.example/b/w288.webp"),
+            urls.ahead(media, listOf("b", "gone", "doc"), 1080),
+        )
+    }
+
+    /** A ThumbHash decodes to the pixels the format's reference decoder gives. */
+    @Test
+    fun aThumbHashIsItsPicture() {
+        val decode = { s: String -> com.openodeon.app.ui.ThumbHash.decode(java.util.Base64.getDecoder().decode(s))!! }
+        val opaque = decode("HggKLJpwdndwd3d3d3aQgAn4hw==")
+        assertEquals(32 to 18, opaque.width to opaque.height)
+        assertEquals(listOf(0, 0, 61, 255, 0, 0, 65, 255), opaque.rgba.take(8))
+        assertEquals(listOf(240, 227, 105, 255), opaque.rgba.takeLast(4))
+        val clear = decode("YeiGPQhJU3ZAmHh4d2W/94yHf3WIeIiIeA==")
+        assertEquals(32 to 32, clear.width to clear.height)
+        assertEquals(listOf(208, 24, 43, 255, 208, 25, 43, 255), clear.rgba.take(8))
+        assertEquals(listOf(195, 97, 167, 26), clear.rgba.takeLast(4))
+        assertNull(com.openodeon.app.ui.ThumbHash.decode(byteArrayOf(0, 0)))
     }
 
     // ------------------------------------------------------------------ navigation

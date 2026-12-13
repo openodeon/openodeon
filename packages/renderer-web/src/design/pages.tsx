@@ -733,7 +733,7 @@ function itemFieldValue(
   return (
     <span class="detail-pictures">
       {media.map((id) => (
-        <MediaImage ctx={ctx} id={id} ratio={1} widths={[128, 256, 384]} width={256} sizes="8rem" />
+        <MediaImage ctx={ctx} id={id} ratio={1} width={256} sizes="8rem" />
       ))}
     </span>
   );

@@ -171,7 +171,7 @@ final class BlockGoldenTests: XCTestCase {
                 let snapshot = try JSONDecoder().decode(LayoutSnapshot.self, from: JSONSerialization.data(withJSONObject: json))
                 let resolved = Resolver.resolve(snapshot: snapshot, store: store, locale: "en", now: Self.now)
                 let media = try XCTUnwrap(resolved.media["3ed1a000-0000-4000-8000-000000000003"], "the logo is resolved")
-                for width in MediaURL.ladder {
+                for width in MediaVariants.widths {
                     await ImageCache.shared.keep(wordmark, for: URL(string: "\(media.url!)/w\(width).webp")!)
                 }
                 let event = EventInfo(snapshot.event)

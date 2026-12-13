@@ -388,6 +388,7 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
       paymentWebhookRemoval: (tx, orgId, accountId) =>
         automaticWebhookRemoval(tx, box, providers, orgId, accountId),
       ...(publicMedia ? { mediaUrl: mediaUrls.url } : {}),
+      mediaAdded: (orgId, id) => media.prerenderLater(orgId, id),
       deleteFile: (key) => storage.delete(key),
       deleteFiles: async (prefix) => {
         for (const o of await storage.list(prefix)) await storage.delete(o.key);

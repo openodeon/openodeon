@@ -8,7 +8,7 @@ import type { Child } from "hono/jsx";
 import { LinkLogo, linkLogoSrc } from "../link-logo.tsx";
 import { resolveLink } from "../links.ts";
 import { markdownToHtml, type MarkdownOptions } from "../markdown.ts";
-import { mediaImage, type ImageOptions } from "../media.ts";
+import { imageStyle, mediaImage, type ImageOptions } from "../media.ts";
 import { Picture } from "../picture.tsx";
 import { messages } from "../messages.ts";
 import type { FeedItems, QueryFeed, RenderContext } from "../types.ts";
@@ -88,6 +88,8 @@ export function MediaImage({
         width={image.width}
         height={image.height}
         alt={decorative ? "" : image.alt}
+        data-crop={image.ratio ? "" : undefined}
+        style={imageStyle(image)}
         loading={priority ? undefined : "lazy"}
         fetchpriority={priority ? "high" : undefined}
         decoding="async"

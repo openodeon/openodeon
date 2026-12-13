@@ -167,6 +167,17 @@ export const mediaHooks: ResourceHooks = {
     const remove = host?.deleteFile;
     if (remove) for (const f of gone) afterCommit(() => remove(f.key));
   },
+  // An item's ThumbHash is its file's, whatever the write says.
+  async prepare({ w, doc }) {
+    const [file] = (
+      await w.tx.execute(sql`SELECT thumbhash FROM files WHERE id::text = ${String(doc.fileId)}`)
+    ).rows as { thumbhash: string | null }[];
+    if (file?.thumbhash) doc.thumbhash = file.thumbhash;
+    else delete doc.thumbhash;
+  },
+  async after({ w, op, doc, host }) {
+    if (op === "create") host?.mediaAdded?.(w.ctx.orgId, doc.id as string);
+  },
   async check({ w, op, doc, prev }) {
     // A promo's image (promos.ts).
     if (op === "delete") return checkPromoImageDelete(w.tx, doc.id as string);

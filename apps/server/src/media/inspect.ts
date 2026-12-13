@@ -1,11 +1,13 @@
 /**
  * Checks a file before it enters the library: the type sniffed from its bytes must be one the
  * library holds, an image must decode as that type, and its size is read (after EXIF orientation,
- * which variants apply). A video is only sniffed: it has no size here and no variants.
+ * which variants apply) and its ThumbHash made. A video is only sniffed: it has no size here and
+ * no variants.
  */
 import { isVideoType, ServiceError, type InspectedFile } from "@openodeon/core";
 import sharp, { type Metadata } from "sharp";
 import { sniff, svgHasEntities } from "./sniff.ts";
+import { thumbhashOf } from "./thumbhash.ts";
 
 /** Largest image accepted, in pixels (width x height): 100 megapixels. */
 export const MAX_PIXELS = 100_000_000;
@@ -52,5 +54,12 @@ export async function inspect(bytes: Uint8Array): Promise<InspectedFile> {
   const height = meta.autoOrient?.height ?? meta.height;
   if (!width || !height) throw new ServiceError("unreadable_image", 422);
   if (width * height > MAX_PIXELS) throw new ServiceError("image_too_large", 422);
-  return { bytes, contentType, width, height };
+  // An image whose pixels cannot be scaled has no variants either: it is refused here.
+  let thumbhash: string;
+  try {
+    thumbhash = await thumbhashOf(bytes);
+  } catch {
+    throw new ServiceError("unreadable_image", 422);
+  }
+  return { bytes, contentType, width, height, thumbhash };
 }

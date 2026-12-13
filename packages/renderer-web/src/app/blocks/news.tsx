@@ -77,7 +77,6 @@ function Article({ ctx, item }: { ctx: AppContext; item: ArticleItem }) {
         seed={item.id}
         class="oa-news-cover"
         ratio={16 / 9}
-        widths={[480, 960]}
         width={480}
       />
       <div class="oa-news-texts oa-news-card-texts">

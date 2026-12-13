@@ -120,6 +120,8 @@ export function MediaFill({
             srcset={image.srcset}
             sizes={image.sizes}
             alt={image.alt}
+            // Behind a picture that fills its box only: one shown whole would keep it in its margins.
+            style={image.color && fit === "cover" ? `background-color:${image.color}` : undefined}
             loading="lazy"
             decoding="async"
           />

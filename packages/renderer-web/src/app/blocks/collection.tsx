@@ -297,7 +297,6 @@ export default defineAppBlock({
                     seed={id}
                     class="oa-collection-thumb"
                     ratio={1}
-                    widths={[168, 252]}
                     sizes="84px"
                   />
                   <Texts item={item} fields={fields} host={host} />
@@ -310,7 +309,6 @@ export default defineAppBlock({
                     seed={id}
                     class="oa-collection-picture"
                     ratio={4 / 3}
-                    widths={[240, 480, 720]}
                     sizes="50vw"
                   />
                   <Texts item={item} fields={fields} host={host} />

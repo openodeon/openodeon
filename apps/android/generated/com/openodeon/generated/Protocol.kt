@@ -18,9 +18,15 @@ public object Capabilities {
 }
 
 /**
- * The widths a media variant asks for (`<url>/w<width>`), ascending: the server's
- * ladder, which rounds any other width up to the next of them.
+ * The widths the app asks a picture for (`<url>/w<width>.webp`), ascending. Every view takes
+ * one of these, so views of about the same size show one file.
  */
 public object MediaVariants {
-    public val WIDTHS: List<Int> = listOf(64, 96, 128, 144, 160, 192, 240, 256, 288, 320, 360, 384, 432, 480, 512, 540, 576, 640, 720, 768, 800, 864, 960, 1024, 1080, 1152, 1200, 1280, 1440, 1536, 1600, 1920, 2048, 2160, 2560, 2880, 3200, 3840)
+    public val WIDTHS: List<Int> = listOf(288, 640, 1280, 2560)
+
+    /** How much narrower than its view a picture may be before the next width is taken. */
+    public const val SLACK: Double = 1.1
+
+    /** The width for a view [pixels] wide: the smallest that covers it within the slack. */
+    public fun width(pixels: Int): Int = WIDTHS.firstOrNull { it * SLACK >= pixels } ?: WIDTHS.last()
 }

@@ -143,7 +143,6 @@ function ParticipantCard({ ctx, item, subtitle, large }: EntryProps & { large?: 
           id={item.imageId}
           seed={item.id}
           class="oa-lineup-image"
-          widths={[240, 480, 720, 960]}
           sizes={large ? "100vw" : "50vw"}
         >
           <span class="oa-lineup-initials">{initials(item.name)}</span>
@@ -163,14 +162,7 @@ function ParticipantCard({ ctx, item, subtitle, large }: EntryProps & { large?: 
 function ParticipantRow({ ctx, item, subtitle }: EntryProps) {
   return (
     <li class="oa-lineup-row">
-      <MediaFill
-        ctx={ctx}
-        id={item.imageId}
-        seed={item.id}
-        class="oa-lineup-thumb"
-        widths={[96, 192]}
-        sizes="48px"
-      >
+      <MediaFill ctx={ctx} id={item.imageId} seed={item.id} class="oa-lineup-thumb" sizes="48px">
         <span class="oa-lineup-thumb-initials">{initials(item.name)}</span>
       </MediaFill>
       <span class="oa-lineup-texts">

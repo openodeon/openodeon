@@ -399,7 +399,7 @@ const defs = [
     table: schema.media,
     scope: "organization",
     // The file and what was measured from it never change; alt text and credit do.
-    immutable: ["fileId", "contentType", "size", "width", "height"],
+    immutable: ["fileId", "contentType", "size", "width", "height", "thumbhash"],
     write: "media:write",
     filters: mediaFilters,
     feed: { name: "media", ...mediaFeed },

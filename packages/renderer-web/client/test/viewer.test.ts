@@ -54,7 +54,7 @@ beforeEach(() => {
 describe("image block's viewer", () => {
   it("is rendered closed and empty, each image a link to itself", () => {
     expect(links().length).toBe(4);
-    expect(links()[0]?.getAttribute("href")).toMatch(/\/sig1\/w960\.webp$/);
+    expect(links()[0]?.getAttribute("href")).toMatch(/\/sig1\/w1280\.webp$/);
     expect(dialog().open).toBe(false);
     expect(track().children.length).toBe(0);
   });
