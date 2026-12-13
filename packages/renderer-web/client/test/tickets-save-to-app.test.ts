@@ -3,7 +3,7 @@
 // order's `saveToApp`: the address for the phone's platform, none on a computer or without an
 // app, first on the page with `?source=app` and after the tickets otherwise.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { startOrder } from "../tickets/order.ts";
+import { RETURN_AFTER_MS, startOrder } from "../tickets/order.ts";
 import { renderOrderPage, renderTicketPage } from "../../src/index.ts";
 import {
   fixtureFeeds,
@@ -79,6 +79,9 @@ function page(kind: "order" | "ticket") {
   return (kind === "order" ? renderOrderPage(input) : renderTicketPage(input)).html;
 }
 
+/** The app addresses the page opened by itself. */
+let opened: string[] = [];
+
 /** Loads a page into the document as a phone of `ua` at `path`, answering its call with `body`. */
 async function open(
   kind: "order" | "ticket",
@@ -93,7 +96,7 @@ async function open(
     "fetch",
     vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })),
   );
-  startOrder(document);
+  startOrder(document, (href) => opened.push(href));
   await vi.waitFor(() => {
     expect(document.querySelector("[data-tp-order]")!.getAttribute("aria-busy")).toBeNull();
   });
@@ -102,11 +105,12 @@ async function open(
 
 const button = (root: HTMLElement) =>
   [...root.querySelectorAll<HTMLAnchorElement>("a")].find((a) =>
-    a.textContent?.includes("Save to the app"),
+    /^(Save|Back) to the app$/.test(a.textContent ?? ""),
   );
 
 beforeEach(() => {
   document.documentElement.innerHTML = "";
+  opened = [];
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -148,9 +152,9 @@ describe("Save to the app", () => {
       order({ saveToApp: app }),
       `/order/${TOKEN}?source=app`,
     );
-    expect(first(fromApp)).toBe("Save to the app");
-    // Paid in a checkout the app opened: the thanks first, then that the app takes the order
-    // back, then the way back to it.
+    expect(first(fromApp)).toBe("Back to the app");
+    // Paid in a checkout the app opened: the thanks first, then the way back to the app, and
+    // no word of waiting for it.
     sessionStorage.setItem("odeon.claim.e", "A".repeat(43));
     const back = await open(
       "order",
@@ -158,16 +162,42 @@ describe("Save to the app", () => {
       order({ saveToApp: app, email: "ana@example.org" }),
       `/order/${TOKEN}?source=app`,
     );
-    const texts = [...back.children].slice(0, 3).map((x) => x.textContent ?? "");
+    const texts = [...back.children].slice(0, 2).map((x) => x.textContent ?? "");
     expect(texts[0]).toMatch(/^Thank you\./);
-    expect(texts[1]).toBe("Returning to the app…");
-    expect(texts[2]).toContain("Save to the app");
+    expect(texts[1]).toMatch(/^Back to the appOpens the app with your tickets/);
+    expect(button(back)?.getAttribute("href")).toBe(IOS);
     // A pending order is saved too: its tickets come once it is paid.
     expect(
       button(
         await open("order", UA.iphone, order({ state: "pending", tickets: [], saveToApp: app })),
       ),
     ).toBeDefined();
+  });
+
+  it("opens the app by itself five seconds after a paid checkout the app opened", async () => {
+    const app = { ios: IOS, android: ANDROID };
+    const timers = vi.spyOn(globalThis, "setTimeout");
+    const returns = () =>
+      timers.mock.calls.filter((c) => c[1] === RETURN_AFTER_MS).map((c) => c[0] as () => void);
+    // Without a claim code the app is not expected back: the button alone.
+    await open("order", UA.android, order({ saveToApp: app }), `/order/${TOKEN}?source=app`);
+    expect(returns()).toEqual([]);
+    // With one, nothing at first, then the button's address.
+    sessionStorage.setItem("odeon.claim.e", "A".repeat(43));
+    await open("order", UA.android, order({ saveToApp: app }), `/order/${TOKEN}?source=app`);
+    expect(RETURN_AFTER_MS).toBe(5000);
+    expect(returns()).toHaveLength(1);
+    expect(opened).toEqual([]);
+    returns()[0]!();
+    expect(opened).toEqual([ANDROID]);
+    // Not from a page the person left behind.
+    vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    returns()[0]!();
+    expect(opened).toEqual([ANDROID]);
+    // A pending order, or a computer, has nothing to open.
+    sessionStorage.setItem("odeon.claim.e", "A".repeat(43));
+    await open("order", UA.desktop, order({ saveToApp: app }), `/order/${TOKEN}?source=app`);
+    expect(returns()).toHaveLength(1);
   });
 
   it("is on a ticket's page", async () => {
@@ -180,6 +210,6 @@ describe("Save to the app", () => {
     };
     const root = await open("ticket", UA.iphone, answer, `/ticket/${VIEW}?source=app`);
     expect(button(root)?.href).toBe(`odeonfest://ticket/${VIEW}`);
-    expect(root.firstElementChild?.querySelector("a")?.textContent).toBe("Save to the app");
+    expect(root.firstElementChild?.querySelector("a")?.textContent).toBe("Back to the app");
   });
 });

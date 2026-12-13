@@ -589,6 +589,12 @@ msgstr "[Ţĥîš öŕðéŕ îš åļŕéåðý þåîð. one two three]"
 msgid "site.tickets.attemptsExhausted"
 msgstr "[Þåýɱéñţ ŵåš šţåŕţéð ţöö ɱåñý ţîɱéš ƒöŕ ţĥîš öŕðéŕ. Çĥööšé ýöûŕ ţîçķéţš åĝåîñ. one two three four five six seven]"
 
+msgid "site.tickets.backToApp"
+msgstr "[Ɓåçķ ţö ţĥé åþþ one two]"
+
+msgid "site.tickets.backToAppNote"
+msgstr "[Öþéñš ţĥé åþþ ŵîţĥ ýöûŕ ţîçķéţš, ŵĥéŕé ţĥéý šĥöŵ ŵîţĥöûţ å çöññéçţîöñ. one two three four five six seven]"
+
 msgid "site.tickets.backToTickets"
 msgstr "[Ĝö ţö ţĥé ţîçķéţ þåĝé one two three]"
 
@@ -1119,9 +1125,6 @@ msgstr "[Ŕéšéŕṽîñĝ ýöûŕ ţîçķéţš… one two three]"
 
 msgid "site.tickets.reservingNote"
 msgstr "[Ţĥîš ţåķéš å ƒéŵ šéçöñðš. Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ 10 ɱîñûţéš öñçé ŕéšéŕṽéð. one two three four five six seven]"
-
-msgid "site.tickets.returningToApp"
-msgstr "[Ŕéţûŕñîñĝ ţö ţĥé åþþ… one two three]"
 
 msgid "site.tickets.salesClosed"
 msgstr "[Ţîçķéţ šåļéš åŕé çļöšéð. one two three]"

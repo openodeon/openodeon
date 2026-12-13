@@ -589,6 +589,12 @@ msgstr "Deze bestelling is al betaald."
 msgid "site.tickets.attemptsExhausted"
 msgstr "De betaling van deze bestelling is te vaak gestart. Kies je tickets opnieuw."
 
+msgid "site.tickets.backToApp"
+msgstr "Terug naar de app"
+
+msgid "site.tickets.backToAppNote"
+msgstr "Opent de app met je tickets, waar je ze ook zonder verbinding ziet."
+
 msgid "site.tickets.backToTickets"
 msgstr "Naar de ticketpagina"
 
@@ -1119,9 +1125,6 @@ msgstr "Je tickets worden gereserveerd…"
 
 msgid "site.tickets.reservingNote"
 msgstr "Dit duurt een paar seconden. Eenmaal gereserveerd worden je tickets 10 minuten voor je vastgehouden."
-
-msgid "site.tickets.returningToApp"
-msgstr "Terug naar de app…"
 
 msgid "site.tickets.salesClosed"
 msgstr "De ticketverkoop is gesloten."

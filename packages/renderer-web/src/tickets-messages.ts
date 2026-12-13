@@ -314,8 +314,12 @@ export const ticketMessages = {
     "site.tickets.saveToAppNote",
     "Keeps your tickets in the event's app, where they show without a connection.",
   ),
-  // Back from paying in a checkout an app opened with a claim code: the app takes the order.
-  returningToApp: msg("site.tickets.returningToApp", "Returning to the app…"),
+  // The same button back from a checkout an app opened: the way back to the app.
+  backToApp: msg("site.tickets.backToApp", "Back to the app"),
+  backToAppNote: msg(
+    "site.tickets.backToAppNote",
+    "Opens the app with your tickets, where they show without a connection.",
+  ),
   passBookedWith: msg("site.tickets.pass.bookedWith", "Booked with this pass"),
   book: msg("site.tickets.pass.book", "Book"),
   bookSession: msg("site.tickets.pass.bookSession", "Book {session}"),

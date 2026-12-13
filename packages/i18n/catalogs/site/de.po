@@ -589,6 +589,12 @@ msgstr "Diese Bestellung ist bereits bezahlt."
 msgid "site.tickets.attemptsExhausted"
 msgstr "Die Zahlung dieser Bestellung wurde zu oft gestartet. Wähle deine Tickets neu."
 
+msgid "site.tickets.backToApp"
+msgstr "Zurück zur App"
+
+msgid "site.tickets.backToAppNote"
+msgstr "Öffnet die App mit deinen Tickets, wo sie auch ohne Verbindung angezeigt werden."
+
 msgid "site.tickets.backToTickets"
 msgstr "Zur Ticketseite"
 
@@ -1119,9 +1125,6 @@ msgstr "Deine Tickets werden reserviert…"
 
 msgid "site.tickets.reservingNote"
 msgstr "Das dauert ein paar Sekunden. Reserviert werden deine Tickets 10 Minuten für dich gehalten."
-
-msgid "site.tickets.returningToApp"
-msgstr "Zurück zur App…"
 
 msgid "site.tickets.salesClosed"
 msgstr "Der Ticketverkauf ist geschlossen."
