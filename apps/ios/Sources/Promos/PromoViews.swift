@@ -101,8 +101,8 @@ private struct PromoPicture: View {
 
     private var url: URL? {
         guard width > 0 else { return nil }
-        // The server's ladder of widths is the step: a resize asks for a new file only across one.
-        return MediaURL.image(url: image.url, points: width, scale: scale)
+        // The app's few widths are the step: a resize asks for a new file only across one.
+        return MediaURL.image(url: image.url, points: width, scale: scale, sourceWidth: image.width)
     }
 
     var body: some View {

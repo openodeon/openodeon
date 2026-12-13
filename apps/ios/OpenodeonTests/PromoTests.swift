@@ -458,7 +458,7 @@ final class PromoTests: XCTestCase {
             ctx.fill(CGRect(x: 0, y: 0, width: 12, height: 4))
         }
         let held = "https://media.example/promo-\(UUID().uuidString)"
-        for width in MediaURL.ladder { await ImageCache.shared.keep(picture, for: URL(string: "\(held)/w\(width).webp")!) }
+        for width in MediaVariants.widths { await ImageCache.shared.keep(picture, for: URL(string: "\(held)/w\(width).webp")!) }
 
         func impressions(_ url: String) async throws -> Int {
             let store = try Self.countingStore()
