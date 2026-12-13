@@ -143,8 +143,8 @@ export function parseAccessToken(
 }
 
 /**
- * An app's claim code: 43 base64url characters, 32 random bytes the app makes for each checkout it
- * opens and keeps sealed. The checkout sends it with the order; the server keeps only its SHA-256.
+ * An app's claim code: 43 base64url characters, 32 random bytes the app makes, keeps sealed and
+ * opens its checkout with, one at a time. The checkout sends it with the order; the server keeps only its SHA-256.
  * Once the order is paid, the app claims it with the code (`POST /v1/devices/{id}/claims`).
  */
 export const CLAIM_CODE = /^[A-Za-z0-9_-]{43}$/;

@@ -13,9 +13,10 @@
  * Raising `token_version` revokes every link of the row at once. A token is compared in constant
  * time, and nothing logs one (`redactTokens`).
  *
- * An app's claim code (`claimCode`, 32 random bytes the app makes for each checkout it opens) is
- * stored only as its SHA-256 (`claimCodeHash`): it is as random as a key, so a plain hash keeps
- * it as unguessable as a slow one would, and the stored value opens nothing.
+ * An app's claim code (`claimCode`, 32 random bytes the app makes and opens its checkout with,
+ * the same until an order is claimed with it, it ends or an hour passed since the last opening)
+ * is stored only as its SHA-256 (`claimCodeHash`): it is as random as a key, so a plain hash
+ * keeps it as unguessable as a slow one would, and the stored value opens nothing.
  */
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { ORDER_CODE_ALPHABET, ORDER_CODE_LENGTH, type AccessKind } from "@openodeon/schema";
