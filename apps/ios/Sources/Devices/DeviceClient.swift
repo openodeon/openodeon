@@ -13,16 +13,21 @@ struct DeviceState: Codable, Sendable, Equatable {
     var apnsEnvironment: ApnsEnvironment
     var notificationsEnabled: Bool
 
+    /// The build number as the server takes it (`0...2147483647`), or nil for one it would refuse
+    /// the whole body for: an install whose build number is out of range still registers, and so
+    /// still claims tickets, without it.
+    var sentBuild: Int? { (0...Int(Int32.max)).contains(build) ? build : nil }
+
     /// The fields of a registration body.
     var registration: [String: Any] {
         var out: [String: Any] = [
             "platform": "ios",
             "appVersion": appVersion,
-            "build": build,
             "locale": locale,
             "apnsEnvironment": apnsEnvironment.rawValue,
             "notificationsEnabled": notificationsEnabled,
         ]
+        if let sentBuild { out["build"] = sentBuild }
         if let timeZone { out["timeZone"] = timeZone }
         if let pushToken { out["pushToken"] = pushToken }
         return out
@@ -33,7 +38,7 @@ struct DeviceState: Codable, Sendable, Equatable {
     func patch(since old: DeviceState?) -> [String: Any] {
         var out: [String: Any] = [:]
         if old?.appVersion != appVersion { out["appVersion"] = appVersion }
-        if old?.build != build { out["build"] = build }
+        if old?.build != build, let sentBuild { out["build"] = sentBuild }
         if old?.locale != locale { out["locale"] = locale }
         if old == nil || old?.timeZone != timeZone { out["timeZone"] = timeZone ?? NSNull() }
         if old == nil || old?.pushToken != pushToken { out["pushToken"] = pushToken ?? NSNull() }

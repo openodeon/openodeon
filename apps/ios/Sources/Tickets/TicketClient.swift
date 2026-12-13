@@ -95,8 +95,8 @@ extension DeviceClient {
 /// Links to orders and tickets the install has not claimed yet: kept in the Keychain (this device
 /// only, never in a backup or the defaults), so a link opened offline is claimed once the server
 /// answers, after a relaunch too. Each is dropped once the server answered it. Beside them, the
-/// claim codes of the checkouts the app opened (`CheckoutClaim`), until their order is claimed,
-/// ends, or they are an hour old.
+/// claim code of the checkout the app opened (`CheckoutClaim`), until its order is claimed, ends,
+/// or it is an hour old.
 protocol PendingClaimStore: Sendable {
     func load() -> [PendingClaim]
     func save(_ claims: [PendingClaim])
@@ -115,10 +115,8 @@ struct CheckoutClaim: Codable, Sendable, Equatable {
     var code: String
     var openedAt: Date
 
-    /// How long a code is asked about, from the checkout's opening.
+    /// How long a code is asked about, from the last opening of the checkout with it.
     static let lifetime: TimeInterval = 60 * 60
-    /// The most codes kept: the newest.
-    static let kept = 5
 
     /// A new code: 32 random bytes, base64url without padding (43 characters).
     static func newCode() -> String {

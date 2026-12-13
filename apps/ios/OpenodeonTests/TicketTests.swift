@@ -733,12 +733,17 @@ final class CheckoutClaimTests: XCTestCase {
         XCTAssertEqual(opened.absoluteString, "\(checkout.absoluteString)#claim=\(code)")
         XCTAssertNotNil(code.range(of: "^[A-Za-z0-9_-]{43}$", options: .regularExpression))
         XCTAssertNotEqual(CheckoutClaim.newCode(), code)
-        // The newest five, none older than an hour.
-        for _ in 0..<6 { _ = w.openCheckout(checkout) }
-        XCTAssertEqual(pending.loadCheckouts().count, 5)
+        // Opened again, the same code: one to ask about however often the checkout opens.
+        for _ in 0..<6 { XCTAssertEqual(w.openCheckout(checkout), opened) }
+        XCTAssertEqual(pending.loadCheckouts().map(\.code), [code])
+        XCTAssertTrue(w.awaitsCheckout)
+        // An hour after its last opening it is over: a new one.
+        w.checkoutClosed()
         sleeper.advance(61 * 60)
+        XCTAssertFalse(w.awaitsCheckout)
         _ = w.openCheckout(checkout)
         XCTAssertEqual(pending.loadCheckouts().count, 1)
+        XCTAssertNotEqual(pending.loadCheckouts().last?.code, code)
     }
 
     func testWaitingThenClaimedKeepsTheTicketsAndClosesTheSheet() async throws {
@@ -834,8 +839,9 @@ final class CheckoutClaimTests: XCTestCase {
 
     func testTheLinkFirstThenTheCodeShowsNothingTwice() async throws {
         let w = wallet(try Fixtures.store())
-        var closed = 0
+        var closed = 0, paid = 0
         w.onCheckoutClaimed = { closed += 1 }
+        w.onCheckoutPaid = { paid += 1 }
         sleeper.remaining = 0
         _ = w.openCheckout(checkout)
         await settle(w)
@@ -849,6 +855,7 @@ final class CheckoutClaimTests: XCTestCase {
         await settle(w)
         XCTAssertEqual(tickets.asked.count, 1)
         XCTAssertEqual(closed, 0, "no second navigation")
+        XCTAssertEqual(paid, 1, "what was chosen is bought all the same")
         XCTAssertNil(w.notice)
         XCTAssertEqual(w.tickets.count, 2)
         XCTAssertTrue(pending.loadCheckouts().isEmpty)

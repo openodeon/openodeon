@@ -19,8 +19,8 @@ final class TicketSale {
     /// `availability` is this launch's answer from the server, not a kept one.
     private(set) var fresh = false
     /// The passes and day tickets chosen in the `sale` block: a quantity per type id. Kept while
-    /// the app runs, until the bar's Clear, and emptied once a checkout the app opened was paid
-    /// and claimed.
+    /// the app runs, until the bar's Clear, and emptied once a checkout the app opened is paid
+    /// and its tickets are on this phone.
     var passChoice: [String: Int] = [:]
     /// What was chosen in a session's sheet, by session id, kept as `passChoice` is: closing the
     /// sheet keeps it, the bar's Clear drops it.
