@@ -64,7 +64,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -282,10 +281,12 @@ fun RemoteImage(
             else -> null
         }
     }
-    val request by produceState(now, url, thumbnail, blur, loader) {
-        if (now == null) value = request(url, thumbnail?.let { Pictures.stored(loader, context, it) } ?: blur?.asImage())
+    // Held per address: a view whose address changes never shows the request of the one before.
+    var late by remember(url, thumbnail, blur, loader) { mutableStateOf<ImageRequest?>(null) }
+    LaunchedEffect(url, thumbnail, blur, loader) {
+        if (now == null) late = request(url, thumbnail?.let { Pictures.stored(loader, context, it) } ?: blur?.asImage())
     }
-    val model = request
+    val model = now ?: late
     if (model == null) {
         Box(tappable) { if (blur != null) placeholder() else Shimmer(Modifier.fillMaxSize()) }
         return
