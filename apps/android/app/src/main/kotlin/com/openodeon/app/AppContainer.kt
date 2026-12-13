@@ -88,6 +88,9 @@ class AppContainer(context: Context) {
 
     val media = MediaUrls { api?.url }
 
+    /** The theme's own font files, kept under the app's files. */
+    val fontFiles = com.openodeon.app.theme.ThemeFontFiles.of(app.filesDir, http)
+
     private val syncClient = api?.let { SyncClient(it, client, http) }
 
     /** The maps' styles and offline files, beside the store they are recorded in. */

@@ -62,6 +62,8 @@ import com.openodeon.app.blocks.FavoriteSet
 import com.openodeon.app.blocks.EmptyState
 import com.openodeon.app.blocks.LocalBlockEnv
 import com.openodeon.app.content.MediaUrls
+import com.openodeon.app.theme.RoleFontFiles
+import com.openodeon.app.theme.ThemeFontFiles
 import com.openodeon.app.navigation.Navigator
 import com.openodeon.app.navigation.Opener
 import com.openodeon.app.navigation.Route
@@ -102,7 +104,7 @@ fun rememberMoment(event: SnapshotEvent?, now: () -> Instant = Instant::now): Mo
 /**
  * The root of the UI: the theme from the snapshot, the gates, then the shell. openodeon Go passes
  * no [services], no [links] and no [insights], and [gates] false: a preview shows no update or
- * maintenance screen and counts nothing. [api] is the address the app talks to now, which a debug build on an emulator reaches a development server's forms at.
+ * maintenance screen and counts nothing. [fonts] holds the theme's own font files. [api] is the address the app talks to now, which a debug build on an emulator reaches a development server's forms at.
  */
 @Composable
 fun AppRoot(
@@ -114,6 +116,7 @@ fun AppRoot(
     insights: Insights? = null,
     api: () -> HttpUrl? = { null },
     tickets: MyTickets? = null,
+    fonts: ThemeFontFiles? = null,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -126,7 +129,18 @@ fun AppRoot(
     val askPermission = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
-    OpenodeonTheme(state.snapshot?.app?.theme) {
+    // The theme's own font files: what the device holds draws from the first frame, what it lacks
+    // is fetched once the media say where it is, and the theme is drawn again when it arrives.
+    val themeFonts = state.snapshot?.app?.theme?.fonts
+    val wantedFonts = remember(themeFonts, state.lookups.media) { ThemeFontFiles.wanted(themeFonts, state.lookups.media, media) }
+    val heldFonts = fonts?.held?.collectAsStateWithLifecycle()?.value
+    val fontFiles = remember(wantedFonts, heldFonts) { fonts?.files(wantedFonts) ?: RoleFontFiles.NONE }
+    if (fonts != null) {
+        val known = state.ready && state.snapshot != null && ThemeFontFiles.resolved(themeFonts, state.lookups.media)
+        // Again after each round of sync: a file that could not be fetched is tried again.
+        LaunchedEffect(wantedFonts, known, state.sync) { fonts.want(wantedFonts, prune = known) }
+    }
+    OpenodeonTheme(state.snapshot?.app?.theme, fontFiles = fontFiles) {
         val snapshot = state.snapshot
         val opener = remember(context) { Opener(context, 0) }
         // The Custom Tab in the app's ground and light or dark, whatever the phone's setting; the

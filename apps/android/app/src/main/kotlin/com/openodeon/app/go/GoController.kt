@@ -46,6 +46,9 @@ class GoController(context: Context) {
 
     val http: OkHttpClient = AppContainer.httpClient()
 
+    /** The font files of the draft's theme, the one store for every link: the last opened keeps its own. */
+    val fontFiles = com.openodeon.app.theme.ThemeFontFiles.of(app.filesDir, http)
+
     private val _state = MutableStateFlow<GoState>(GoState.Start)
     val state: StateFlow<GoState> = _state.asStateFlow()
 

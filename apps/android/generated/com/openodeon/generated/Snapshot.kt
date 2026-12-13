@@ -283,6 +283,10 @@ public data class ThemeFonts(
     @SerialName("display") val display: ThemeFont? = null,
     /** Text */
     @SerialName("body") val body: ThemeFont? = null,
+    /** Headings font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included. */
+    @SerialName("displayFileId") val displayFileId: String? = null,
+    /** Text font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included. */
+    @SerialName("bodyFileId") val bodyFileId: String? = null,
 )
 
 @Serializable(with = ThemeRadiusSerializer::class)
@@ -504,6 +508,8 @@ public data class AppTheme(
     @SerialName("radius") val radius: ThemeRadius? = null,
     /** Density */
     @SerialName("density") val density: AppDensity,
+    /** Fonts */
+    @SerialName("fonts") val fonts: ThemeFonts? = null,
     /** Font style */
     @SerialName("fontDesign") val fontDesign: AppFontDesign,
     /** Motion */

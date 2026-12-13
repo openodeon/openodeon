@@ -48,6 +48,7 @@ view's iOS counterpart is: [`../DEVELOPING.md`](../DEVELOPING.md).
 | `generated/res/values-*/strings.xml` | interface strings from `packages/i18n/catalogs/app` | `pnpm codegen` |
 | `bundle/` | a fresh install's content: `manifest.json` (with `feeds`), `<locale>/snapshot.json`, `<locale>/<feed>.json` for every feed | `scripts/bundle-content.sh` (the root script) |
 | `app/src/test/resources/fixtures/en.json` | the schema's block fixtures and fixture feeds (`collections` and `collection:food-trucks` included) | `scripts/export-fixtures.ts` |
+| `apps/fonts/*.ttf`, `*.OFL.txt` | the eight families a theme can name (`THEME_FONTS`), each with its licence, copied into the APK's `fonts/` assets at build time (`fontAssets`) | the renderer's woff2 files (`packages/renderer-web/assets/fonts`), decompressed |
 | `packages/map-style/assets/{sprite,glyphs}` | the map's SDF sprite and glyphs, copied into the APK's `map/` assets at build time (`mapAssets`) | `@openodeon/map-style` |
 | `crates/bindings-uniffi/build/android/OpenodeonCore.aar` | the Rust core and store with their Kotlin bindings | `crates/bindings-uniffi/scripts/build-aar.sh` |
 | `target/debug/libopenodeon_ffi.{dylib,so}` | the core for the JVM tests | `cargo build -p openodeon-bindings-uniffi` |
@@ -58,6 +59,28 @@ organizer's overrides of those strings (the snapshot's `strings`) are not applie
 built. It means reading every `stringResource` through the overrides, and formatting an override's
 named ICU arguments where a resource takes positional ones. Layout is left to right only. `res/font/nunito.ttf` (SIL Open Font License 1.1, its notice and text in `nunito.OFL.txt`, which Android does not allow beside the font) is the
 `rounded` font design.
+
+The theme's `fonts` name families of a fixed list, which every build carries as assets (`fonts/<name>.ttf`,
+Latin, SIL Open Font License 1.1, each licence beside its file): `display` draws the titles (Material's
+`display*`, `headline*` and `titleLarge`), `body` every other style (`ThemeEngine.typography`). A
+role without a family is the system font in the theme's `fontDesign`. A variable file is drawn at
+the weight asked for, held inside its axis; Archivo Black and Bebas Neue have one cut, drawn as it
+is. Characters a file lacks are the system font's. Code set in a monospaced font stays so, and
+openodeon Go's own screens keep the system font.
+
+A role can also name a font file of the organizer's own (`fonts.displayFileId`, `fonts.bodyFileId`:
+a media item of type `font/ttf` or `font/otf`), which wins over its family. `ThemeFontFiles` keeps
+such files under the app's files (`theme-fonts/`, one file per address of an original, so a new
+upload is a new file): `AppRoot` asks for what the theme names once the media say where it is and
+again after each round of sync, draws the theme again when a file arrives, and removes the files
+the theme names no more. A file on the device draws from the first frame of the next launch,
+offline included; until it is there the role is drawn as without it (its family, else the system
+font). A file that could not be fetched is asked for again after each round of sync; one that is
+no font, or that the system does not read as one, is not kept and its address is not asked again
+until the next launch. Every weight is declared with the weight axis set: a variable file follows
+it, a file of one weight is drawn as it is at every weight, never thickened. A font of the theme
+(a family or a file) has no italic and is never slanted: emphasis in such text stays upright.
+openodeon Go keeps one such store for the drafts it opens.
 
 ## Layout (`app/src/main/kotlin/com/openodeon/app`)
 
@@ -73,7 +96,7 @@ named ICU arguments where a resource takes positional ones. Layout is left to ri
 | `map/` | `MapSource` (the store's `mapData`, the style online, offline or the fallback), `MapCanvas` (MapLibre: features source, uploaded icons, selection filters, camera, hit-testing, location), `MapSheet` (three heights), `MapScreen` (the map screen and its sheet), `MapViews` (`map@1`, the places map, attribution), `MapModel` (rows, chips, search) |
 | `navigation/` | `Navigator` (tabs + More, a back stack per tab; each route in a stack is an entry under which the shell saves what the screen holds, kept while it stays in its stack and dropped when it leaves), `Destination`/`Links` (link targets), `AppLink` (push, scheme and app links, `LinkConfig`, `PendingLinks`), `InstallLink` (the Play install referrer's link), `Opener` (Custom Tabs, intents) |
 | `ui/` | `AppRoot` (theme, gates, moments, `BlockEnv`), `Shell` (bottom bar, predictive back), `ScreenPage`, detail screens, search, My schedule, More, settings, `ElementIds` (an element's `testTag` is the iOS app's `accessibilityIdentifier`, read by UI automation as its resource id) |
-| `theme/` | `ThemeEngine`: `AppTheme` to Material 3, shapes, spacing, font design, motion scaled by the system animator setting |
+| `theme/` | `ThemeEngine`: `AppTheme` to Material 3, shapes, spacing, the families and the font design, motion scaled by the system animator setting; `ThemeFontFiles`: a theme's own font files on the device |
 | `update/` | `Gate` (the core's `appGate`: forced update, suspension, update prompt, maintenance, in that order), `KillSwitches`, their screens |
 | `device/` | `DeviceSync` (registration with its proof of work, the device id switch, profile `PATCH`, favorites upload, `401`, deleting the data), `DeviceClient` (the device API over OkHttp), `KeystoreIdentityStore`, `DeviceServices` (wires them, push, reminders and the permission to the model) |
 | `forms/` | `FormAddress` (the page's address from the snapshot's `event.formsUrl`), `FormPages` (the rules: what is the form's page, its post, the same page on another host, a link out) and `FormLoad` (one load of the page: what the web view may load, where a navigation goes, where the page stands); `form@1` is `blocks/FormBlockView`, the page in its sheet `ui/FormSheet` (`FormWebViews`, `FormWeb`: the web view kept through a new configuration) |

@@ -182,7 +182,7 @@ private fun PreviewScreen(go: GoController, session: GoSession) {
     var showsLaunch by rememberSaveable(session) { mutableStateOf(launch.customised) }
     val canShake = rememberShake { menu = true }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        AppRoot(session.model, session.media, links = session.links, gates = false, api = { session.link.base }, tickets = session.tickets)
+        AppRoot(session.model, session.media, links = session.links, gates = false, api = { session.link.base }, tickets = session.tickets, fonts = go.fontFiles)
         DraftUpdated(updated, Modifier.align(Alignment.TopCenter))
         // A phone that cannot tell a shake keeps its button: nothing else opens the menu.
         AnimatedVisibility(!button.hidden || !canShake, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {

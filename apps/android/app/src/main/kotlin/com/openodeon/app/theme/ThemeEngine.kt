@@ -1,5 +1,6 @@
 package com.openodeon.app.theme
 
+import android.content.res.AssetManager
 import android.provider.Settings
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -33,6 +35,8 @@ import com.openodeon.generated.AppDensity
 import com.openodeon.generated.AppFontDesign
 import com.openodeon.generated.AppTheme
 import com.openodeon.generated.ThemeColors
+import com.openodeon.generated.ThemeFont
+import com.openodeon.generated.ThemeFonts
 import com.openodeon.generated.ThemeMotion
 import com.openodeon.generated.ThemeRadius
 import com.openodeon.core.ThemePalette
@@ -106,7 +110,8 @@ val LocalMotion = staticCompositionLocalOf { Motion(1f) }
 /**
  * `AppTheme` as Material 3: the ten colour tokens of its one palette to a colour scheme,
  * the same in the device's light and dark mode, `radius` to shapes, `density` to spacing,
- * `fontDesign` to the system font's design, `motion` to a scale. Colours resolve as [palette] does.
+ * `fonts` to the families that draw titles and text, `fontDesign` to the system font's design where
+ * the theme names no family, `motion` to a scale. Colours resolve as [palette] does.
  */
 object ThemeEngine {
     private val shell = ThemeColors(
@@ -327,32 +332,118 @@ object ThemeEngine {
         else -> FontFamily.Default
     }
 
-    fun typography(design: AppFontDesign?): Typography {
-        val family = fontFamily(design)
-        val base = Typography()
-        val heavy = if (design == AppFontDesign.Rounded) FontWeight.ExtraBold else FontWeight.Bold
-        val semi = if (design == AppFontDesign.Rounded) FontWeight.Bold else FontWeight.SemiBold
-        fun TextStyle.f(weight: FontWeight? = null, tracking: Float? = null) = copy(
-            fontFamily = family,
-            fontWeight = weight ?: fontWeight,
-            letterSpacing = tracking?.let { (it * fontSize.value).sp } ?: letterSpacing,
+    /**
+     * The files of the theme's families, assets under `fonts/` (`apps/fonts`, the `fontAssets`
+     * task): the weight axis's range of a variable file, or null for a file of one cut.
+     */
+    private val fontFiles: Map<ThemeFont, Pair<String, IntRange?>> = mapOf(
+        ThemeFont.Inter to ("inter" to 100..900),
+        ThemeFont.SpaceGrotesk to ("space-grotesk" to 300..700),
+        ThemeFont.DmSans to ("dm-sans" to 100..1000),
+        ThemeFont.Unbounded to ("unbounded" to 200..900),
+        ThemeFont.ArchivoBlack to ("archivo-black" to null),
+        ThemeFont.BebasNeue to ("bebas-neue" to null),
+        ThemeFont.Fraunces to ("fraunces" to 100..900),
+        ThemeFont.PlayfairDisplay to ("playfair-display" to 400..900),
+    )
+
+    /** The asset of a family's file, or null for a family this build does not know. */
+    fun fontAsset(font: ThemeFont?): String? = fontFiles[font]?.let { "fonts/${it.first}.ttf" }
+
+    /** The value the weight axis takes for [weight] in a family's file; null for a file of one cut. */
+    fun fontAxisWeight(font: ThemeFont, weight: Int): Int? = fontFiles[font]?.second?.let { weight.coerceIn(it.first, it.last) }
+
+    /**
+     * A family of the theme from its file: every weight is declared, so a weight outside a
+     * variable file's axis draws its nearest end and a file of one cut is drawn as it is, never
+     * thickened. Characters the Latin file lacks are the system font's. Null without [assets] or
+     * for a family this build does not know: the system font.
+     */
+    @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+    fun fontFamily(font: ThemeFont?, assets: AssetManager?): FontFamily? {
+        val path = fontAsset(font) ?: return null
+        if (font == null || assets == null) return null
+        return FontFamily(
+            (100..900 step 100).map { w ->
+                val axis = fontAxisWeight(font, w)
+                Font(
+                    path, assets, FontWeight(w),
+                    variationSettings = if (axis == null) FontVariation.Settings() else FontVariation.Settings(FontVariation.weight(axis)),
+                )
+            },
         )
+    }
+
+    /**
+     * A font file of the theme's own ([ThemeFontFiles]): every weight is declared with the weight
+     * axis set, which a variable file follows (the engine keeps it to the axis's range) and a file
+     * of one weight ignores, so that one is drawn as it is and never thickened. Characters the
+     * file lacks are the system font's.
+     */
+    @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+    fun fontFamily(file: java.io.File?): FontFamily? = file?.let {
+        FontFamily(
+            (100..900 step 100).map { w ->
+                Font(it, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
+            },
+        )
+    }
+
+    /** What draws a text style: the theme's `display` font for titles, its `body` font for the rest. */
+    enum class FontRole { Display, Body }
+
+    /**
+     * The type scale. `display*`, `headline*` and `titleLarge` are the titles, drawn in the
+     * theme's `display` font; every other style is drawn in its `body` font. A role's font is its
+     * file of [files] when the device holds one, else its family, else the system font in the
+     * theme's `fontDesign`.
+     * A font of the theme is never made italic by the system.
+     */
+    fun typography(
+        design: AppFontDesign?,
+        fonts: ThemeFonts? = null,
+        assets: AssetManager? = null,
+        files: RoleFontFiles = RoleFontFiles.NONE,
+    ): Typography {
+        val system = fontFamily(design)
+        val display = fontFamily(files.display) ?: fontFamily(fonts?.display, assets)
+        val body = fontFamily(files.body) ?: fontFamily(fonts?.body, assets)
+        val base = Typography()
+        fun TextStyle.f(role: FontRole, heavy: Boolean? = null, tracking: Float? = null): TextStyle {
+            val own = if (role == FontRole.Display) display else body
+            // The rounded design is drawn a step heavier; a family of the theme takes the plain weights.
+            val rounded = own == null && design == AppFontDesign.Rounded
+            val weight = when (heavy) {
+                true -> if (rounded) FontWeight.ExtraBold else FontWeight.Bold
+                false -> if (rounded) FontWeight.Bold else FontWeight.SemiBold
+                null -> fontWeight
+            }
+            return copy(
+                fontFamily = own ?: system,
+                fontWeight = weight,
+                // A font of the theme has every weight declared and no italic: emphasis stays upright, never slanted by the system.
+                fontSynthesis = if (own != null) FontSynthesis.None else fontSynthesis,
+                letterSpacing = tracking?.let { (it * fontSize.value).sp } ?: letterSpacing,
+            )
+        }
+        val d = FontRole.Display
+        val b = FontRole.Body
         return Typography(
-            displayLarge = base.displayLarge.f(heavy, -0.02f),
-            displayMedium = base.displayMedium.f(heavy, -0.02f),
-            displaySmall = base.displaySmall.f(heavy, -0.015f),
-            headlineLarge = base.headlineLarge.f(heavy, -0.01f),
-            headlineMedium = base.headlineMedium.f(heavy, -0.01f),
-            headlineSmall = base.headlineSmall.f(heavy),
-            titleLarge = base.titleLarge.f(heavy),
-            titleMedium = base.titleMedium.f(semi),
-            titleSmall = base.titleSmall.f(semi),
-            bodyLarge = base.bodyLarge.f(tracking = 0f).copy(lineHeight = 25.sp),
-            bodyMedium = base.bodyMedium.f(tracking = 0f).copy(lineHeight = 21.sp),
-            bodySmall = base.bodySmall.f(),
-            labelLarge = base.labelLarge.f(semi),
-            labelMedium = base.labelMedium.f(semi),
-            labelSmall = base.labelSmall.f(semi),
+            displayLarge = base.displayLarge.f(d, true, -0.02f),
+            displayMedium = base.displayMedium.f(d, true, -0.02f),
+            displaySmall = base.displaySmall.f(d, true, -0.015f),
+            headlineLarge = base.headlineLarge.f(d, true, -0.01f),
+            headlineMedium = base.headlineMedium.f(d, true, -0.01f),
+            headlineSmall = base.headlineSmall.f(d, true),
+            titleLarge = base.titleLarge.f(d, true),
+            titleMedium = base.titleMedium.f(b, false),
+            titleSmall = base.titleSmall.f(b, false),
+            bodyLarge = base.bodyLarge.f(b, tracking = 0f).copy(lineHeight = 25.sp),
+            bodyMedium = base.bodyMedium.f(b, tracking = 0f).copy(lineHeight = 21.sp),
+            bodySmall = base.bodySmall.f(b),
+            labelLarge = base.labelLarge.f(b, false),
+            labelMedium = base.labelMedium.f(b, false),
+            labelSmall = base.labelSmall.f(b, false),
         )
     }
 }
@@ -375,20 +466,25 @@ fun systemAnimatorScale(): Float {
 }
 
 /**
- * The app's theme from the snapshot (Material 3 defaults of the shell until one is read). The app
- * is laid out left to right in every language.
+ * The app's theme from the snapshot (Material 3 defaults of the shell until one is read), with
+ * the theme's own font files the device holds ([fontFiles]). The app is laid out left to right in
+ * every language.
  */
 @Composable
 fun OpenodeonTheme(
     theme: AppTheme?,
     animatorScale: Float = systemAnimatorScale(),
+    fontFiles: RoleFontFiles = RoleFontFiles.NONE,
     content: @Composable () -> Unit,
 ) {
     val colors = theme?.colors
     val dark = remember(colors) { ThemeEngine.isDark(colors) }
     val scheme = remember(colors) { ThemeEngine.colorScheme(colors) }
     val brand = remember(colors) { ThemeEngine.brand(colors) }
-    val typography = remember(theme?.fontDesign) { ThemeEngine.typography(theme?.fontDesign) }
+    val assets = LocalContext.current.assets
+    val typography = remember(theme?.fontDesign, theme?.fonts, assets, fontFiles) {
+        ThemeEngine.typography(theme?.fontDesign, theme?.fonts, assets, fontFiles)
+    }
     val shapes = remember(theme?.radius) { ThemeEngine.shapes(theme?.radius) }
     CompositionLocalProvider(
         LocalSpacing provides ThemeEngine.spacing(theme?.density),

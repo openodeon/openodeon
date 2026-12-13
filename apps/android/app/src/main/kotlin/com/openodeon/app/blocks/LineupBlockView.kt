@@ -371,9 +371,11 @@ private fun PosterWall(people: List<ParticipantUpsert>) {
                     3 -> 19.sp
                     else -> 16.sp
                 }
+                // The first two ranks are titles; the others are text, in the theme's text font.
+                val family = if (person.rank == 1 || person.rank == 2) MaterialTheme.typography.titleLarge.fontFamily else MaterialTheme.typography.titleMedium.fontFamily
                 Text(
                     person.name,
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = size, lineHeight = size * 1.2f),
+                    style = MaterialTheme.typography.titleLarge.copy(fontFamily = family, fontSize = size, lineHeight = size * 1.2f),
                     color = if (person.rank == 1) LocalBrand.current.primaryText else MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.clip(RoundedCornerShape(4.dp)).testTag("participant.${person.id}").clickable(role = Role.Button) { env.onOpen(Destination.Participant(person.id)) },
                 )

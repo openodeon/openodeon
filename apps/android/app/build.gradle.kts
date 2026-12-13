@@ -3,6 +3,7 @@
 //   schema (Kotlin sources) and interface strings from packages/i18n/catalogs/app (res).
 // - ../bundle (scripts/bundle-content.sh): the content a fresh install shows offline, packaged as
 //   assets under bundle/.
+// - apps/fonts: the families a theme can name, packaged as assets under fonts/.
 // - crates/bindings-uniffi/build/android/OpenodeonCore.aar (build-aar.sh): the Rust core.
 // - For unit tests, the core built for the host (`cargo build -p openodeon-bindings-uniffi`),
 //   loaded by JNA from target/debug.
@@ -181,6 +182,29 @@ val mapAssets = tasks.register<MapAssetsTask>("mapAssets") {
     outputDir.set(layout.buildDirectory.dir("generated/map/assets"))
 }
 
+/**
+ * The families a theme can name (apps/fonts: a TTF and its licence each) as assets under `fonts/`,
+ * which the theme reads (theme/ThemeEngine). Copied at build time, never committed twice.
+ */
+abstract class FontAssetsTask : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val source: DirectoryProperty
+
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        source.get().asFile.copyRecursively(out.resolve("fonts"))
+    }
+}
+
+val fontAssets = tasks.register<FontAssetsTask>("fontAssets") {
+    source.set(repoRoot.resolve("apps/fonts"))
+    outputDir.set(layout.buildDirectory.dir("generated/fonts/assets"))
+}
+
 // `openSourceLicenses`: what the app ships and under which licenses (licenses.gradle.kts).
 apply(from = rootProject.file("licenses.gradle.kts"))
 
@@ -191,6 +215,7 @@ androidComponents {
         variant.sources.res?.addStaticSourceDirectory(generatedDir.resolve("res").path)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleAssets, BundleAssetsTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(mapAssets, MapAssetsTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(fontAssets, FontAssetsTask::outputDir)
     }
 }
 

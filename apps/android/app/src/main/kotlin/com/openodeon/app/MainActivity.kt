@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             Box(Modifier.fillMaxSize().elementIds()) {
-                AppRoot(model, container.media, container.services, container.links, insights = container.insights, api = { container.api?.url }, tickets = container.tickets)
+                AppRoot(model, container.media, container.services, container.links, insights = container.insights, api = { container.api?.url }, tickets = container.tickets, fonts = container.fontFiles)
             }
         }
     }
