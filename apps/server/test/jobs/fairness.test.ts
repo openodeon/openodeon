@@ -206,9 +206,10 @@ describe("an organization's long jobs do not hold another's", () => {
       `fairness: prompt, 2 slots both held by A: B waited ${waited("b1")} ms (A's jobs: ${LONG_MS} ms, 4 more queued)`,
     );
     expect(waited("b1")).toBeLessThan(LONG_MS + 1000);
-    // B went before A's queued jobs: none still queued when it came started before it.
+    // B waited for none of A's queued jobs: none still queued when it came ended before it started.
+    // One may start beside it, when A's two running jobs end together and free both slots at once.
     expect(backlog.length).toBeGreaterThan(0);
-    const before = backlog.filter((l) => job(l).start < job("b1").start);
+    const before = backlog.filter((l) => job(l).end <= job("b1").start);
     expect(before).toEqual([]);
   });
 });
