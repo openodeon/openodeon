@@ -35,7 +35,7 @@ import {
   TEMPLATE_FEEDS,
   type TemplateResult,
 } from "./design/pages.tsx";
-import { fontFaceCss, themeCss } from "./design/theme.ts";
+import { fontFaceCss, themeCss, themeFontFiles } from "./design/theme.ts";
 import { formRedirect } from "./blocks/form.tsx";
 import { headModel } from "./head.tsx";
 import type { InsightsView } from "./insights.tsx";
@@ -435,14 +435,13 @@ export function renderSite(input: RenderInput): RenderResult {
     template = notFoundPage(ctx);
   }
 
-  const themed = fontFaceCss(snapshot.theme, ctx.urls, ctx.assets) + themeCss(snapshot.theme);
+  const fontFiles = themeFontFiles(snapshot.theme, ctx);
+  const faces = fontFaceCss(snapshot.theme, ctx.urls, ctx.assets, fontFiles);
+  const themed = faces + themeCss(snapshot.theme, fontFiles);
   // Inline, a page carries the design and the blocks it holds. As a file, the sheet is whole.
   const css = ctx.assets.css
     ? themed
-    : fontFaceCss(snapshot.theme, ctx.urls, ctx.assets) +
-      designCss +
-      blockCss(types) +
-      themeCss(snapshot.theme);
+    : faces + designCss + blockCss(types) + themeCss(snapshot.theme, fontFiles);
   const html = `<!doctype html>${String(
     <Layout ctx={ctx} head={headModel(ctx, template.head)} kind={kind} css={css} view={view}>
       {template.body}

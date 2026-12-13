@@ -30,6 +30,8 @@ import {
   dataWithPromos,
   fixtureContext,
   fixtureData,
+  VIDEO_ID,
+  withVideo,
   fixtureFeeds,
   fixtureSnapshot,
   ORIGIN,
@@ -559,6 +561,29 @@ describe("head", () => {
       assets: { fonts: { "unbounded.woff2": "fonts/unbounded.abc.woff2" } },
     }).html;
     expect(hashed).toContain('href="/_/assets/fonts/unbounded.abc.woff2"');
+  });
+  it("draws a role in the theme's own font file, served by the site itself, and not in a file that is no font", () => {
+    const data = withVideo(fixtureData("en"), "font/ttf");
+    const own = (s: ReturnType<typeof fixtureSnapshot>) => {
+      s.theme!.fonts = { ...s.theme!.fonts, displayFileId: VIDEO_ID };
+    };
+    const html = render("/", { change: own, data }).html;
+    const address = `/_/media/0a000000-0000-4000-8000-000000000001/${VIDEO_ID}/sig6`;
+    expect(html).toContain(
+      `@font-face{font-family:'Odeon Display';font-style:normal;font-weight:1 1000;font-display:swap;src:url("${address}") format("truetype")}`,
+    );
+    expect(html).toContain("--font-display:'Odeon Display',");
+    expect(html).toContain(
+      `<link rel="preload" as="font" type="font/ttf" href="${address}" crossorigin="anonymous"/>`,
+    );
+    // The family the file replaces is not loaded.
+    expect(html).not.toContain("unbounded.woff2");
+    // An id that names a video, or nothing in the feed: the theme's family as before.
+    for (const other of [withVideo(fixtureData("en")), fixtureData("en")]) {
+      const plain = render("/", { change: own, data: other }).html;
+      expect(plain).not.toContain("Odeon Display");
+      expect(plain).toContain('url("/_/assets/fonts/unbounded.woff2")');
+    }
   });
   it("links the icon and the manifest when the site has an icon, and no manifest in preview", () => {
     expect(render("/").html).not.toContain('rel="icon"');

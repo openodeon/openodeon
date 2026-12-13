@@ -39,7 +39,17 @@ import { FIELD_MESSAGES, FieldView } from "./blocks/form.tsx";
 import { Markdown } from "./blocks/helpers.tsx";
 import { designCss } from "./design/css.ts";
 import { designSettings, DESIGN_COLORS } from "./design/manifest.ts";
-import { fontFaceCss, fontUrl, themeColor, themeCss, themeFonts } from "./design/theme.ts";
+import {
+  fontFaceRule,
+  fontType,
+  fontUrl,
+  themeColor,
+  themeCss,
+  themeFontFiles,
+  themeFonts,
+  type FontFace,
+  type ThemeFontFiles,
+} from "./design/theme.ts";
 import { blockCss } from "./blocks/index.tsx";
 import { formPageLook } from "./form-page.tsx";
 import { dataJson } from "./head.tsx";
@@ -243,17 +253,23 @@ const APP_DEFAULTS: AppTheme = {
 
 /**
  * A page opened from an app, in the app's look: its palette (each colour checked, the shell's where
- * it sets none), corners and motion as a theme, and the rules of the `from-app` page: the app's
- * system font, the browser's colour scheme of the palette, headings at the app's weight.
+ * it sets none), fonts, corners and motion as a theme, and the rules of the `from-app` page: the
+ * app's fonts (its families, the system font where it names none), the browser's colour scheme of
+ * the palette, headings at the app's weight.
  */
-function appLook(app: AppTheme | undefined): {
+function appLook(
+  app: AppTheme | undefined,
+  files: ThemeFontFiles = {},
+): {
   theme: Theme;
   css: string;
+  /** The fonts the app's theme names, which the page loads in place of the website's. */
+  faces: FontFace[];
   ground: string;
   scheme: "dark" | "light";
 } {
   const own = app ?? APP_DEFAULTS;
-  const tokens = appTokens({ ...APP_DEFAULTS, ...own });
+  const tokens = appTokens({ ...APP_DEFAULTS, ...own }, files);
   const theme: Theme = {
     colors: tokens.colors,
     fonts: {},
@@ -262,13 +278,14 @@ function appLook(app: AppTheme | undefined): {
   };
   // The font stacks are the renderer's own constants: nothing of the theme is written here.
   const css =
-    `.from-app{--font-display:${tokens.fontFamily};--font-body:${tokens.fontFamily};` +
+    `.from-app{--font-display:${tokens.fonts.display};--font-body:${tokens.fonts.body};` +
     `color-scheme:${tokens.dark ? "dark" : "light"}}` +
     `.from-app h1,.from-app h2,.from-app h3{font-weight:700;letter-spacing:0;text-transform:none}` +
     `.from-app.tickets-page main{padding-block:1.25rem 3rem}`;
   return {
     theme,
     css,
+    faces: tokens.faces,
     ground: themeColor(theme, DESIGN_COLORS.background),
     scheme: tokens.dark ? "dark" : "light",
   };
@@ -325,14 +342,20 @@ function documentOf(
   const logo = mediaImage(ctx, site.logoId, { width: 240 });
   const icon32 = iconUrl(ctx, site.iconId, 32);
   const icon180 = iconUrl(ctx, site.iconId, 180);
-  const app = input.fromApp ? appLook(input.fromApp.theme) : null;
+  const app = input.fromApp
+    ? appLook(input.fromApp.theme, themeFontFiles(input.fromApp.theme, ctx))
+    : null;
   const script = page === "checkout" ? ctx.assets.checkout : ctx.assets.tickets;
-  // An app's page draws with the system's font: no web font is loaded.
-  const fonts = app ? "" : fontFaceCss(theme, ctx.urls, ctx.assets);
+  // An app's page loads the fonts of the app's theme and none of the website's: a role the app
+  // draws in the system's font is drawn so here.
+  const fontFiles = app ? {} : themeFontFiles(theme, ctx);
+  const faces = app ? app.faces : themeFonts(theme, fontFiles);
+  const fonts = faces.map((f) => fontFaceRule(f, ctx.urls, ctx.assets)).join("");
   const css =
     (ctx.assets.css
-      ? fonts + themeCss(theme) + pageCss
-      : fonts + designCss + blockCss(["form@1"]) + themeCss(theme) + pageCss) + (app?.css ?? "");
+      ? fonts + themeCss(theme, fontFiles) + pageCss
+      : fonts + designCss + blockCss(["form@1"]) + themeCss(theme, fontFiles) + pageCss) +
+    (app?.css ?? "");
   return `<!doctype html>${String(
     <html
       lang={ctx.locale}
@@ -362,11 +385,11 @@ function documentOf(
             <link rel="apple-touch-icon" href={icon180} />
           </>
         ) : null}
-        {(app ? [] : themeFonts(theme)).map((font) => (
+        {faces.map((font) => (
           <link
             rel="preload"
             as="font"
-            type="font/woff2"
+            type={fontType(font)}
             href={fontUrl(font, ctx.urls, ctx.assets)}
             crossorigin="anonymous"
           />

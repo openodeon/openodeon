@@ -1,17 +1,22 @@
 /**
  * The theme as CSS: the tokens a theme sets, over the design's own, and the font files the page
  * uses. No Google Fonts: fonts are files of this package (`assets/fonts`, open licences, Latin),
- * served under `urls.assets`.
+ * served under `urls.assets`, or a file of the theme's own from the media library, served under
+ * `urls.media`: on the site both are the site's own addresses.
  */
 import {
+  THEME_FONT_FILE_TYPES,
+  type MediaItem,
   type Theme,
   type ThemeColorKey,
   type ThemeFont,
+  type ThemeFonts,
   type ThemeForegrounds,
   themeForegrounds,
   type ThemeRadius,
 } from "@openodeon/schema";
-import type { RenderAssets, RenderUrls } from "../types.ts";
+import { mediaUrl } from "../media.ts";
+import type { RenderAssets, RenderContext, RenderUrls } from "../types.ts";
 import { SYSTEM_SANS } from "./css.ts";
 import { DESIGN_COLORS } from "./manifest.ts";
 
@@ -29,6 +34,65 @@ export interface FontFace {
   weight: string;
   /** The stack a token takes: the family, then system fonts for scripts the file lacks. */
   stack: string;
+  /** A theme's own file in place of one of `assets/fonts`: its address and its type. */
+  own?: ThemeFontFile;
+}
+
+/** A font file of the media library, as a page names it: its address under `urls.media`. */
+export interface ThemeFontFile {
+  url: string;
+  type: (typeof THEME_FONT_FILE_TYPES)[number];
+}
+
+/** The theme's own font files that can be drawn, by role (`themeFontFiles`). */
+export type ThemeFontFiles = { display?: ThemeFontFile; body?: ThemeFontFile };
+
+type FontRole = "display" | "body";
+
+/** The CSS family a theme's own file is declared under, per role. */
+const OWN_FAMILY: Record<FontRole, string> = { display: "Odeon Display", body: "Odeon Text" };
+
+/**
+ * The font files a theme names (`displayFileId`, `bodyFileId`) that are in the media feed, are a
+ * font the library holds as one, and have an address. Any other id draws as if it were absent.
+ */
+export function themeFontFiles(
+  theme: { fonts?: ThemeFonts | undefined } | undefined,
+  ctx: Pick<RenderContext, "data" | "urls">,
+): ThemeFontFiles {
+  const out: ThemeFontFiles = {};
+  for (const role of ["display", "body"] as const) {
+    const id = theme?.fonts?.[`${role}FileId`];
+    const media: MediaItem | undefined = id ? ctx.data.get("media", id) : undefined;
+    const type = THEME_FONT_FILE_TYPES.find((t) => t === media?.contentType);
+    const url = type ? mediaUrl(ctx, media) : null;
+    if (type && url) out[role] = { url, type };
+  }
+  return out;
+}
+
+/**
+ * The face of a role: the theme's own file, declared for every weight so that a browser draws a
+ * file of one weight as it is and moves a variable one along its axis, else the family the theme
+ * names. `fallback` is the stack after it.
+ */
+export function roleFont(
+  fonts: ThemeFonts | undefined,
+  files: ThemeFontFiles,
+  role: FontRole,
+  fallback?: string,
+): FontFace | undefined {
+  const named = fonts?.[role] && FONTS[fonts[role]] ? FONTS[fonts[role]] : undefined;
+  const own = files[role];
+  if (!own) return named && fallback ? { ...named, stack: `'${named.family}',${fallback}` } : named;
+  const rest = fallback ?? (named ? named.stack.slice(named.stack.indexOf(",") + 1) : SYSTEM_SANS);
+  return {
+    family: OWN_FAMILY[role],
+    file: "",
+    weight: "1 1000",
+    stack: `'${OWN_FAMILY[role]}',${rest}`,
+    own,
+  };
 }
 
 /** The eight families a theme can name, each a Latin woff2 file with a system fallback. */
@@ -144,7 +208,10 @@ const DESIGN_FOREGROUNDS = foregroundTokens(DESIGN_COLORS);
  * The CSS custom properties a theme sets, only the ones that differ from the design's: its
  * colours, and the foregrounds of its colours over the design's where they differ.
  */
-export function themeTokens(theme: Theme | undefined): Record<string, string> {
+export function themeTokens(
+  theme: Theme | undefined,
+  files: ThemeFontFiles = {},
+): Record<string, string> {
   const out: Record<string, string> = {};
   if (!theme) return out;
   const palette = { ...DESIGN_COLORS };
@@ -159,8 +226,8 @@ export function themeTokens(theme: Theme | undefined): Record<string, string> {
   for (const [variable, value] of Object.entries(foregroundTokens(palette))) {
     if (value !== DESIGN_FOREGROUNDS[variable]) out[variable] = value;
   }
-  const display = theme.fonts.display && FONTS[theme.fonts.display];
-  const body = theme.fonts.body && FONTS[theme.fonts.body];
+  const display = roleFont(theme.fonts, files, "display");
+  const body = roleFont(theme.fonts, files, "body");
   if (display) out["--font-display"] = display.stack;
   if (body) out["--font-body"] = body.stack;
   if (theme.radius && THEME_RADII[theme.radius]) out["--radius"] = THEME_RADII[theme.radius];
@@ -168,17 +235,31 @@ export function themeTokens(theme: Theme | undefined): Record<string, string> {
 }
 
 /** The fonts a page loads: the theme's, else the design's, each once. */
-export function themeFonts(theme: Theme | undefined): FontFace[] {
-  const ids = [
-    theme?.fonts.display && FONTS[theme.fonts.display] ? theme.fonts.display : DESIGN_FONTS.display,
-    theme?.fonts.body && FONTS[theme.fonts.body] ? theme.fonts.body : DESIGN_FONTS.body,
-  ];
-  return [...new Set(ids)].map((id) => FONTS[id]);
+export function themeFonts(theme: Theme | undefined, files: ThemeFontFiles = {}): FontFace[] {
+  const faces = (["display", "body"] as const).map(
+    (role) => roleFont(theme?.fonts, files, role) ?? FONTS[DESIGN_FONTS[role]],
+  );
+  return faces.filter((f, i) => faces.findIndex((x) => x.family === f.family) === i);
 }
 
-/** The address of a font file: its hashed name from the build's manifest, else `fonts/{file}`. */
+/**
+ * The address of a font file: a theme's own file's, else its hashed name from the build's
+ * manifest, else `fonts/{file}`.
+ */
 export function fontUrl(font: FontFace, urls: RenderUrls, assets: RenderAssets): string {
-  return `${urls.assets}${assets.fonts?.[font.file] ?? `fonts/${font.file}`}`;
+  return font.own?.url ?? `${urls.assets}${assets.fonts?.[font.file] ?? `fonts/${font.file}`}`;
+}
+
+/** The media type of a font file, for its preload. */
+export const fontType = (font: FontFace): string => font.own?.type ?? "font/woff2";
+
+/**
+ * The `@font-face` rule of one family. A file of this package is the Latin subset; a theme's own
+ * file holds whatever it holds.
+ */
+export function fontFaceRule(f: FontFace, urls: RenderUrls, assets: RenderAssets): string {
+  const format = f.own ? (f.own.type === "font/otf" ? "opentype" : "truetype") : "woff2";
+  return `@font-face{font-family:'${f.family}';font-style:normal;font-weight:${f.weight};font-display:swap;src:url("${fontUrl(f, urls, assets)}") format("${format}")${f.own ? "" : `;unicode-range:${LATIN}`}}`;
 }
 
 /** `@font-face` rules for the fonts the theme uses, and no other. */
@@ -186,18 +267,16 @@ export function fontFaceCss(
   theme: Theme | undefined,
   urls: RenderUrls,
   assets: RenderAssets,
+  files: ThemeFontFiles = {},
 ): string {
-  return themeFonts(theme)
-    .map(
-      (f) =>
-        `@font-face{font-family:'${f.family}';font-style:normal;font-weight:${f.weight};font-display:swap;src:url("${fontUrl(f, urls, assets)}") format("woff2");unicode-range:${LATIN}}`,
-    )
+  return themeFonts(theme, files)
+    .map((f) => fontFaceRule(f, urls, assets))
     .join("");
 }
 
 /** `:root{…}` with the theme's overrides, or nothing when it overrides nothing. */
-export function themeCss(theme: Theme | undefined): string {
-  const entries = Object.entries(themeTokens(theme));
+export function themeCss(theme: Theme | undefined, files: ThemeFontFiles = {}): string {
+  const entries = Object.entries(themeTokens(theme, files));
   return entries.length ? `:root{${entries.map(([k, v]) => `${k}:${v}`).join(";")}}` : "";
 }
 

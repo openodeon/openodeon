@@ -18,7 +18,7 @@ import type { RenderContext, RouteKind } from "../types.ts";
 import { hrefInLocale } from "../url.ts";
 import { Insights, type InsightsView } from "../insights.tsx";
 import { ConsentOpen, Tracking } from "../trackers.tsx";
-import { fontUrl, themeFonts } from "./theme.ts";
+import { fontType, fontUrl, themeFontFiles, themeFonts } from "./theme.ts";
 import { pluralAttrs } from "../filters.tsx";
 import { checkoutHref } from "../ticketing.ts";
 import { ticketMessages } from "../tickets-messages.ts";
@@ -225,11 +225,11 @@ export function Layout({
     >
       <head>
         <Head ctx={ctx} head={head} />
-        {themeFonts(ctx.snapshot.theme).map((font) => (
+        {themeFonts(ctx.snapshot.theme, themeFontFiles(ctx.snapshot.theme, ctx)).map((font) => (
           <link
             rel="preload"
             as="font"
-            type="font/woff2"
+            type={fontType(font)}
             href={fontUrl(font, ctx.urls, ctx.assets)}
             crossorigin="anonymous"
           />

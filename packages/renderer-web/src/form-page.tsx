@@ -44,7 +44,15 @@ import { refreshContent } from "./head.tsx";
 import { BlockHeading, Markdown } from "./blocks/helpers.tsx";
 import { designCss } from "./design/css.ts";
 import { designSettings, DESIGN_COLORS } from "./design/manifest.ts";
-import { fontFaceCss, fontUrl, themeColor, themeCss, themeFonts } from "./design/theme.ts";
+import {
+  fontFaceCss,
+  fontType,
+  fontUrl,
+  themeColor,
+  themeCss,
+  themeFontFiles,
+  themeFonts,
+} from "./design/theme.ts";
 import { mediaImage, iconUrl } from "./media.ts";
 import { messages } from "./messages.ts";
 import { Picture } from "./picture.tsx";
@@ -101,13 +109,13 @@ const NIL = "00000000-0000-0000-0000-000000000000";
 
 /**
  * A web theme from the app's: its colours as the app draws them (the shell's where it sets none,
- * so no colour of the dark design shows through), its corners and its motion.
+ * so no colour of the dark design shows through), its families, its corners and its motion.
  */
 function themeOfApp(theme: AppTheme): Theme {
   const serif = theme.fontDesign === "serif";
   return {
     colors: appPalette(theme),
-    fonts: serif ? { display: "fraunces", body: "fraunces" } : {},
+    fonts: { ...(serif ? { display: "fraunces", body: "fraunces" } : {}), ...theme.fonts },
     ...(theme.radius ? { radius: theme.radius } : {}),
     motion: theme.motion,
   };
@@ -267,11 +275,12 @@ function formDocument(input: DocumentInput): {
   const logo = mediaImage(ctx, site.logoId, { width: 240 });
   const icon32 = iconUrl(ctx, site.iconId, 32);
   const icon180 = iconUrl(ctx, site.iconId, 180);
-  const fonts = fontFaceCss(theme, ctx.urls, ctx.assets);
+  const fontFiles = themeFontFiles(theme, ctx);
+  const fonts = fontFaceCss(theme, ctx.urls, ctx.assets, fontFiles);
   // As on a page: the sheet as a file when the build has one, else the design and the form inline.
   const css = ctx.assets.css
-    ? fonts + themeCss(theme) + pageCss
-    : fonts + designCss + blockCss(["form@1"]) + themeCss(theme) + pageCss;
+    ? fonts + themeCss(theme, fontFiles) + pageCss
+    : fonts + designCss + blockCss(["form@1"]) + themeCss(theme, fontFiles) + pageCss;
   const html = `<!doctype html>${String(
     <html
       lang={ctx.locale}
@@ -293,11 +302,11 @@ function formDocument(input: DocumentInput): {
             <link rel="apple-touch-icon" href={icon180} />
           </>
         ) : null}
-        {themeFonts(theme).map((font) => (
+        {themeFonts(theme, fontFiles).map((font) => (
           <link
             rel="preload"
             as="font"
-            type="font/woff2"
+            type={fontType(font)}
             href={fontUrl(font, ctx.urls, ctx.assets)}
             crossorigin="anonymous"
           />

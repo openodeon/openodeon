@@ -85,7 +85,14 @@ export {
   type DesignSetting,
   type DesignSettings,
 } from "./design/manifest.ts";
-export { FONTS, themeTokens, type FontFace } from "./design/theme.ts";
+export {
+  FONTS,
+  themeFontFiles,
+  themeTokens,
+  type FontFace,
+  type ThemeFontFile,
+  type ThemeFontFiles,
+} from "./design/theme.ts";
 
 // Blocks.
 export { BLOCK_RENDERERS, renderBlock, SUPPORTED_BLOCKS } from "./blocks/index.tsx";
