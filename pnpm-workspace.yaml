@@ -4,11 +4,12 @@ packages:
   - deploy/cli
   - crates/bindings-node
   - crates/bindings-wasm
-  # native shells, the UI flows that drive them and their fixtures are not JS packages
+  # native shells, the UI flows that drive them, their fixtures and their fonts are not JS packages
   - "!apps/ios"
   - "!apps/android"
   - "!apps/maestro"
   - "!apps/fixtures"
+  - "!apps/fonts"
 
 # pnpm's default, stated so it is visible: a version must be a day old before it installs.
 minimumReleaseAge: 1440
