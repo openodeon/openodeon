@@ -2032,7 +2032,7 @@ msgstr "This ticket link is incomplete. Open it again from your mail or the orde
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
 #: apps/ios/Sources/Tickets/TicketViews.swift
 msgid "app.tickets.claim.notFound"
-msgstr "This link opens no ticket of this event. A newer link may have replaced it."
+msgstr "This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them."
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt

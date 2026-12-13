@@ -432,7 +432,7 @@
         <item quantity="other">[%1$d ţîçķéţš šåṽéð öñ ţĥîš þĥöñé one two three]</item>
     </plurals>
     <string name="app_tickets_claim_invalid">[Ţĥîš ţîçķéţ ļîñķ îš îñçöɱþļéţé. Öþéñ îţ åĝåîñ ƒŕöɱ ýöûŕ ɱåîļ öŕ ţĥé öŕðéŕ þåĝé. one two three four five six seven]</string>
-    <string name="app_tickets_claim_notFound">[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Å ñéŵéŕ ļîñķ ɱåý ĥåṽé ŕéþļåçéð îţ. one two three four five six seven]</string>
+    <string name="app_tickets_claim_notFound">[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]</string>
     <string name="app_tickets_claim_paused">[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ\'š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]</string>
     <string name="app_tickets_claim_unavailable">[Ţĥé éṽéñţ\'š šéŕṽéŕ çåññöţ šåṽé ţîçķéţš ŕîĝĥţ ñöŵ. Ţĥé ļîñķ îš ķéþţ åñð ţŕîéð åĝåîñ ļåţéŕ. one two three four five six seven eight]</string>
     <string name="app_tickets_claim_unpaid">[Öŕðéŕ šåṽéð. Îţš ţîçķéţš šĥöŵ ĥéŕé öñçé îţ îš þåîð. one two three four five]</string>

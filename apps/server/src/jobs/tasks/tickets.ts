@@ -15,7 +15,8 @@
  * - `tickets.holder_mail`: staff's mail to one buyer of a session's tickets (one job per address,
  *   so a failure retries that address alone).
  * - `tickets.cleanup_email_codes`, daily on the bulk lane: deletes the codes mailed to verify an
- *   app install's address that expired untyped (`deleteExpiredDeviceEmailCodes`).
+ *   app install's address that expired untyped (`deleteExpiredDeviceEmailCodes`), and the claim
+ *   codes of checkouts installs opened more than seven days ago (`deleteOldDeviceCheckouts`).
  * - `tickets.sweep`, every minute on the bulk lane: expires the holds that lapsed more than a
  *   minute ago and settles those whose payment went through (`sweepHolds`), then derives again
  *   what the sessions of editions that sold in the last two minutes show (`refreshRecentSales`).
@@ -28,6 +29,7 @@
 import {
   can,
   deleteExpiredDeviceEmailCodes,
+  deleteOldDeviceCheckouts,
   orderMail,
   readMailIdentity,
   reconcileCodes,
@@ -337,9 +339,12 @@ export const ticketsEmailCodesCleanupTask = defineTask({
   async run(_payload, ctx) {
     const orgs = await ctx.db.select({ id: schema.organizations.id }).from(schema.organizations);
     let deleted = 0;
+    let checkouts = 0;
     for (const { id } of orgs) {
       deleted += await withOrg(ctx.db, id, (tx) => deleteExpiredDeviceEmailCodes(tx));
+      checkouts += await withOrg(ctx.db, id, (tx) => deleteOldDeviceCheckouts(tx));
     }
     if (deleted) ctx.log.info("tickets.email_codes_cleaned", { deleted });
+    if (checkouts) ctx.log.info("tickets.device_checkouts_cleaned", { deleted: checkouts });
   },
 });

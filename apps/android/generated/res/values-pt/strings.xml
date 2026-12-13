@@ -434,7 +434,7 @@
         <item quantity="other">%1$d bilhetes guardados neste telemóvel</item>
     </plurals>
     <string name="app_tickets_claim_invalid">Este link do bilhete está incompleto. Abre-o de novo a partir do teu e-mail ou da página da encomenda.</string>
-    <string name="app_tickets_claim_notFound">Este link não abre nenhum bilhete deste evento. Talvez um link mais recente o tenha substituído.</string>
+    <string name="app_tickets_claim_notFound">Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os.</string>
     <string name="app_tickets_claim_paused">Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes.</string>
     <string name="app_tickets_claim_unavailable">O servidor do evento não pode guardar bilhetes agora. O link fica guardado e é tentado mais tarde.</string>
     <string name="app_tickets_claim_unpaid">Encomenda guardada. Os bilhetes aparecem aqui depois de paga.</string>

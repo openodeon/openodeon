@@ -1126,6 +1126,12 @@ msgstr "Reservando tus entradas…"
 msgid "site.tickets.reservingNote"
 msgstr "Tarda unos segundos. Una vez reservadas, tus entradas se guardan 10 minutos."
 
+msgid "site.tickets.returnByButton"
+msgstr "Tus entradas están guardadas en la app. Toca el botón para verlas."
+
+msgid "site.tickets.returningToApp"
+msgstr "Tus entradas están guardadas en la app. Volviendo…"
+
 msgid "site.tickets.salesClosed"
 msgstr "La venta de entradas está cerrada."
 

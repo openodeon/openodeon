@@ -19,15 +19,19 @@
  *   link to the installed app (the app's scheme on iOS, an intent pinned to its package on
  *   Android). With `?source=app` (back from a checkout an app opened) it is the page's first
  *   action and reads "Back to the app"; otherwise it follows the tickets. A computer gets none.
- *   When the checkout kept the app's claim code (`claim.ts`), the app claims a paid order by
- *   itself and closes the browser; the page says nothing of it, forgets the code and keeps the
- *   button. An app that cannot ask (Android freezes it behind a full-screen browser) never comes:
- *   after five seconds, still showing, the page opens the button's address by itself.
+ *   The button takes the width of the page.
+ * - An order made in a checkout an app opened is that install's from the start (the server ties
+ *   it to the install that named the checkout's claim code, `claim.ts`), which the order says
+ *   (`savedInApp`). Paid, back in the app's browser, the page says the tickets are saved in the
+ *   app and that it is taking the buyer back, above the button: the app closes the browser a
+ *   moment after it has them. Where the app cannot (Android behind a full-screen browser), the
+ *   status says after `RETURN_AFTER_MS` to tap the button. The page opens nothing by itself, and
+ *   is the same on every phone. It forgets the tab's claim code once the order is paid.
  * - "Find my orders" sends an address, and always says the same thing.
  */
 import { formFieldError } from "../../../schema/src/form-rules.ts";
 import { readBasket, writeBasket, emptyBasket } from "./basket.ts";
-import { claimCode, forgetClaimCode } from "./claim.ts";
+import { forgetClaimCode } from "./claim.ts";
 import { goApp } from "./go-app.ts";
 import { ticketWhen } from "../../src/ticket-dates.ts";
 import { passSection, type PassBookings } from "./pass.ts";
@@ -121,6 +125,7 @@ interface Order {
     currency: string;
   }[];
   saveToApp?: SaveToApp;
+  savedInApp?: boolean;
 }
 
 interface TicketPageAnswer {
@@ -134,14 +139,13 @@ interface TicketPageAnswer {
 
 const CONFIRM_EVERY_MS = 2000;
 const CONFIRM_FOR_MS = 30_000;
-/** How long the page waits for the app to take a paid order back before opening it itself. */
-export const RETURN_AFTER_MS = 5000;
+/**
+ * How long the page says the app is coming before it says to tap the button: longer than the
+ * app's slowest return, one ask (4 seconds), its answer and the moment it leaves the page up.
+ */
+export const RETURN_AFTER_MS = 8000;
 
-/** `open` goes to an app's address ("Save to the app" by itself); tests name their own. */
-export function startOrder(
-  doc: Document,
-  open: (href: string) => void = (href) => doc.location.assign(href),
-): void {
+export function startOrder(doc: Document): void {
   const found = pageData<OrderData>(doc, "order") ?? pageData<OrderData>(doc, "ticket");
   if (!found) return;
   const data: OrderData = found;
@@ -165,26 +169,35 @@ export function startOrder(
   const source = new URLSearchParams(doc.location.search).get("source");
   const fromApp = source === "app" || source === "go";
 
+  const ua = navigator.userAgent;
+  const platform =
+    /\b(iPhone|iPad|iPod)\b/.test(ua) || (/\bMacintosh\b/.test(ua) && navigator.maxTouchPoints > 1)
+      ? "ios"
+      : /\bAndroid\b/.test(ua)
+        ? "android"
+        : null;
+
   /**
    * "Save to the app" for this phone, or null on a computer or without the app's address. Back from
-   * a checkout openodeon Go opened (`?source=go`), it opens Go, not the event's app.
+   * a checkout openodeon Go opened (`?source=go`), it opens Go, not the event's app. `returning`:
+   * the app holds the tickets and takes the buyer back, which a status above the button says.
    */
-  function saveToApp(app: SaveToApp | undefined): HTMLElement | null {
-    const ua = navigator.userAgent;
-    const ios =
-      /\b(iPhone|iPad|iPod)\b/.test(ua) ||
-      (/\bMacintosh\b/.test(ua) && navigator.maxTouchPoints > 1);
+  function saveToApp(app: SaveToApp | undefined, returning = false): HTMLElement | null {
     const target = source === "go" ? goApp(data.kind, data.token, doc.location.href) : app;
-    const href = ios ? target?.ios : /\bAndroid\b/.test(ua) ? target?.android : undefined;
+    const href = platform ? target?.[platform] : undefined;
     if (!href) return null;
     return h(
       "div",
       { class: "tp-save tp-noprint" },
-      h(
-        "p",
-        { class: "tp-actions" },
-        h("a", { class: "cta", href }, fromApp ? s.backToApp! : s.saveToApp!),
-      ),
+      returning
+        ? h(
+            "p",
+            { class: "tp-returning", role: "status", "data-tp-returning": "" },
+            h("span", { class: "tp-spinner", "aria-hidden": "true" }),
+            h("span", {}, s.returningToApp!),
+          )
+        : null,
+      h("a", { class: "cta", href }, fromApp ? s.backToApp! : s.saveToApp!),
       h("p", { class: "tp-muted" }, fromApp ? s.backToAppNote! : s.saveToAppNote!),
     );
   }
@@ -531,24 +544,25 @@ export function startOrder(
         s.backToTickets!,
       ),
     );
+    // Made in a checkout the app opened, the order is that install's: its tickets are in the app.
+    const returning = fromApp && order.state === "paid" && order.savedInApp === true;
     const save =
-      order.state === "paid" || order.state === "pending" ? saveToApp(order.saveToApp) : null;
+      order.state === "paid" || order.state === "pending"
+        ? saveToApp(order.saveToApp, returning)
+        : null;
     // The confirmation first; opened from an app, then the way back to it.
     if (order.state === "paid" && order.email) {
       parts.push(h("p", {}, fill(s.paidIntro!, { email: order.email })));
     }
     if (order.state === "pending") parts.push(h("p", { class: "tp-note" }, s.statePending!));
-    // The app opened the checkout with a claim code: it takes the paid order by itself.
-    const returning = fromApp && order.state === "paid" && claimCode(doc, data.eventId) !== null;
+    // The checkout's claim code has done its work.
+    if (fromApp && order.state === "paid") forgetClaimCode(doc, data.eventId);
     if (returning) {
-      forgetClaimCode(doc, data.eventId);
-      // The app closes this page once it has the order. Still here after a while, the app is
-      // not asking: the page hands it the order as the button does.
-      const href = save?.querySelector("a")?.getAttribute("href");
-      if (href) {
-        setTimeout(() => {
-          if (doc.visibilityState !== "hidden") open(href);
-        }, RETURN_AFTER_MS);
+      // The app closes this page once it has the tickets. Still here after a while, it cannot
+      // (Android behind a full-screen browser): the button is the way back.
+      const status = save?.querySelector<HTMLElement>("[data-tp-returning]");
+      if (status) {
+        setTimeout(() => status.replaceChildren(h("span", {}, s.returnByButton!)), RETURN_AFTER_MS);
       }
     }
     if (fromApp) parts.push(save);

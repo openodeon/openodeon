@@ -130,15 +130,21 @@ class CheckoutClaimsTest {
             now = { Instant.now() },
             codes = codes,
             onCheckoutClaimed = { s.front++ },
+            returnDwellMs = 0,
         )
         s = Setup(my, server, codes)
         return s
     }
 
     /** Opens the checkout, as the Custom Tab does: its claim code. */
+    /** Opens the checkout and waits for the ask that goes at once, which names the code as the install's. */
     private fun open(s: Setup): String {
+        val before = s.server.asked.size
         val url = s.my.openingCheckout("$tickets?source=app", tickets)
         assertTrue(url, url.startsWith("$tickets?source=app#claim="))
+        val until = System.currentTimeMillis() + 5_000
+        while (s.server.asked.size == before && System.currentTimeMillis() < until) Thread.sleep(10)
+        assertTrue("asked at once", s.server.asked.size > before)
         return url.substringAfter("#claim=")
     }
 
@@ -159,7 +165,7 @@ class CheckoutClaimsTest {
         assertEquals(listOf(code), s.codes.load().map { it.code })
         s.my.setPassChoice(mapOf("t1" to 2))
         s.my.askRound()
-        assertEquals(listOf(code), s.server.asked)
+        assertEquals(listOf(code), s.server.asked.distinct())
         assertTrue(s.my.state.value.tickets.isEmpty())
         assertEquals(0, s.front)
         // Paid: claimed, kept, the app back over the tab and My tickets shown.
@@ -174,8 +180,9 @@ class CheckoutClaimsTest {
         s.my.consumeLanded()
         assertFalse(s.my.state.value.landed)
         // The code is spent: nothing more is asked.
+        val asked = s.server.asked.size
         s.my.askRound()
-        assertEquals(2, s.server.asked.size)
+        assertEquals(asked, s.server.asked.size)
     }
 
     @Test
@@ -240,6 +247,8 @@ class CheckoutClaimsTest {
         s.my.claim(ClaimKind.Order, order)
         assertEquals(ClaimStatus.Done(listOf("a", "b")), s.my.state.value.claim)
         s.my.dismissClaim()
+        // The link brought the app in front: the tab is closed.
+        s.my.checkoutClosed()
         s.server.checkouts[code] = order
         s.my.askRound()
         assertEquals(listOf("a", "b"), s.my.state.value.tickets.map { it.id })

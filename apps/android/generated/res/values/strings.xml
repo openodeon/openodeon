@@ -432,7 +432,7 @@
         <item quantity="other">%1$d tickets saved on this phone</item>
     </plurals>
     <string name="app_tickets_claim_invalid">This ticket link is incomplete. Open it again from your mail or the order page.</string>
-    <string name="app_tickets_claim_notFound">This link opens no ticket of this event. A newer link may have replaced it.</string>
+    <string name="app_tickets_claim_notFound">This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them.</string>
     <string name="app_tickets_claim_paused">This phone no longer syncs with the event\'s server. Turn syncing back on in Settings to save tickets.</string>
     <string name="app_tickets_claim_unavailable">The event\'s server cannot save tickets right now. The link is kept and tried again later.</string>
     <string name="app_tickets_claim_unpaid">Order saved. Its tickets show here once it is paid.</string>

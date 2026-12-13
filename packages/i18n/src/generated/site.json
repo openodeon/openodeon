@@ -591,6 +591,10 @@
     "site.tickets.reservingNote": [
       "This takes a few seconds. Your tickets are held for 10 minutes once reserved."
     ],
+    "site.tickets.returnByButton": [
+      "Your tickets are saved in the app. Tap the button to see them."
+    ],
+    "site.tickets.returningToApp": ["Your tickets are saved in the app. Taking you back…"],
     "site.tickets.salesClosed": ["Ticket sales are closed."],
     "site.tickets.save": ["Save"],
     "site.tickets.saveToApp": ["Save to the app"],
@@ -1278,6 +1282,10 @@
     "site.tickets.reservingNote": [
       "Cela prend quelques secondes. Une fois réservés, vos billets sont gardés 10 minutes."
     ],
+    "site.tickets.returnByButton": [
+      "Vos billets sont enregistrés dans l'app. Touchez le bouton pour les voir."
+    ],
+    "site.tickets.returningToApp": ["Vos billets sont enregistrés dans l'app. Retour à l'app…"],
     "site.tickets.salesClosed": ["La vente de billets est fermée."],
     "site.tickets.save": ["Enregistrer"],
     "site.tickets.saveToApp": ["Enregistrer dans l'app"],
@@ -1951,6 +1959,10 @@
     "site.tickets.reservingNote": [
       "Tarda unos segundos. Una vez reservadas, tus entradas se guardan 10 minutos."
     ],
+    "site.tickets.returnByButton": [
+      "Tus entradas están guardadas en la app. Toca el botón para verlas."
+    ],
+    "site.tickets.returningToApp": ["Tus entradas están guardadas en la app. Volviendo…"],
     "site.tickets.salesClosed": ["La venta de entradas está cerrada."],
     "site.tickets.save": ["Guardar"],
     "site.tickets.saveToApp": ["Guardar en la app"],
@@ -2639,6 +2651,12 @@
     "site.tickets.reservingNote": [
       "Das dauert ein paar Sekunden. Reserviert werden deine Tickets 10 Minuten für dich gehalten."
     ],
+    "site.tickets.returnByButton": [
+      "Deine Tickets sind in der App gespeichert. Tippe auf den Button, um sie zu sehen."
+    ],
+    "site.tickets.returningToApp": [
+      "Deine Tickets sind in der App gespeichert. Du kommst gleich zurück …"
+    ],
     "site.tickets.salesClosed": ["Der Ticketverkauf ist geschlossen."],
     "site.tickets.save": ["Speichern"],
     "site.tickets.saveToApp": ["In der App speichern"],
@@ -3308,6 +3326,10 @@
     "site.tickets.reservingNote": [
       "Ci vogliono pochi secondi. Una volta prenotati, i tuoi biglietti restano bloccati per 10 minuti."
     ],
+    "site.tickets.returnByButton": [
+      "I tuoi biglietti sono salvati nell'app. Tocca il pulsante per vederli."
+    ],
+    "site.tickets.returningToApp": ["I tuoi biglietti sono salvati nell'app. Ritorno all'app…"],
     "site.tickets.salesClosed": ["La vendita dei biglietti è chiusa."],
     "site.tickets.save": ["Salva"],
     "site.tickets.saveToApp": ["Salva nell'app"],
@@ -3975,6 +3997,10 @@
     "site.tickets.reservingNote": [
       "Dit duurt een paar seconden. Eenmaal gereserveerd worden je tickets 10 minuten voor je vastgehouden."
     ],
+    "site.tickets.returnByButton": [
+      "Je tickets zijn opgeslagen in de app. Tik op de knop om ze te zien."
+    ],
+    "site.tickets.returningToApp": ["Je tickets zijn opgeslagen in de app. Je gaat zo terug…"],
     "site.tickets.salesClosed": ["De ticketverkoop is gesloten."],
     "site.tickets.save": ["Opslaan"],
     "site.tickets.saveToApp": ["Bewaren in de app"],
@@ -4660,6 +4686,10 @@
     "site.tickets.reservingNote": [
       "Demora uns segundos. Depois de reservados, os seus bilhetes ficam guardados 10 minutos."
     ],
+    "site.tickets.returnByButton": [
+      "Os teus bilhetes estão guardados na app. Toca no botão para os veres."
+    ],
+    "site.tickets.returningToApp": ["Os teus bilhetes estão guardados na app. A voltar…"],
     "site.tickets.salesClosed": ["A venda de bilhetes está fechada."],
     "site.tickets.save": ["Guardar"],
     "site.tickets.saveToApp": ["Guardar na app"],
@@ -5441,6 +5471,12 @@
     "site.tickets.reserving": ["[Ŕéšéŕṽîñĝ ýöûŕ ţîçķéţš… one two three]"],
     "site.tickets.reservingNote": [
       "[Ţĥîš ţåķéš å ƒéŵ šéçöñðš. Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ 10 ɱîñûţéš öñçé ŕéšéŕṽéð. one two three four five six seven]"
+    ],
+    "site.tickets.returnByButton": [
+      "[Ýöûŕ ţîçķéţš åŕé šåṽéð îñ ţĥé åþþ. Ţåþ ţĥé ƀûţţöñ ţö šéé ţĥéɱ. one two three four five six]"
+    ],
+    "site.tickets.returningToApp": [
+      "[Ýöûŕ ţîçķéţš åŕé šåṽéð îñ ţĥé åþþ. Ţåķîñĝ ýöû ƀåçķ… one two three four five]"
     ],
     "site.tickets.salesClosed": ["[Ţîçķéţ šåļéš åŕé çļöšéð. one two three]"],
     "site.tickets.save": ["[Šåṽé one]"],

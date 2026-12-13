@@ -754,7 +754,7 @@ final class CheckoutClaimTests: XCTestCase {
         sleeper.onWait = { n in if n == 3 { tickets.codeState = "claimed" } }
         _ = w.openCheckout(checkout)
         await settle(w)
-        XCTAssertEqual(sleeper.delays, [4, 4, 4], "every 4 seconds while the sheet shows")
+        XCTAssertEqual(sleeper.delays, [0, 4, 4], "at once, which names the code as the install's, then every 4 seconds while the sheet shows")
         XCTAssertEqual(tickets.asked.count, 3)
         XCTAssertEqual(Set(tickets.asked).count, 1, "the one code")
         XCTAssertEqual(closed, 1)
@@ -787,7 +787,7 @@ final class CheckoutClaimTests: XCTestCase {
         sleeper.remaining = 3
         _ = w.openCheckout(checkout)
         await settle(w)
-        XCTAssertEqual(sleeper.delays, [4, 9, 9])
+        XCTAssertEqual(sleeper.delays, [0, 9, 9])
         XCTAssertEqual(pending.loadCheckouts().count, 1)
     }
 
@@ -864,10 +864,27 @@ final class CheckoutClaimTests: XCTestCase {
     func testAClaimedCheckoutClosesTheBrowserAndShowsMyTickets() throws {
         let model = try Fixtures.model(try Fixtures.store())
         model.router.browser = Router.BrowserPage(url: checkout, checkout: true)
-        model.wallet?.onCheckoutClaimed()
+        model.checkoutClaimed(after: 0)
         XCTAssertNil(model.router.browser)
         let shown = model.router.paths.values.contains { $0.last == .tickets }
         XCTAssertTrue(shown, "My tickets shows")
+    }
+
+    func testAClaimedCheckoutLeavesTheConfirmationUpForAMoment() async throws {
+        let model = try Fixtures.model(try Fixtures.store())
+        model.router.browser = Router.BrowserPage(url: checkout, checkout: true)
+        model.checkoutClaimed(after: 0.05)
+        XCTAssertNotNil(model.router.browser, "the page still says the app is coming")
+        try await Task.sleep(for: .seconds(0.3))
+        XCTAssertNil(model.router.browser)
+        XCTAssertTrue(model.router.paths.values.contains { $0.last == .tickets }, "My tickets shows")
+        // Another page opened meanwhile is not closed.
+        model.router.browser = Router.BrowserPage(url: checkout, checkout: true)
+        model.checkoutClaimed(after: 0.05)
+        let other = Router.BrowserPage(url: URL(string: "https://example.org/")!)
+        model.router.browser = other
+        try await Task.sleep(for: .seconds(0.3))
+        XCTAssertEqual(model.router.browser, other)
     }
 }
 

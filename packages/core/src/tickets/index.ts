@@ -192,6 +192,7 @@ export {
   type DeviceTicketService,
   type DeviceTicketServiceOptions,
 } from "./claims.ts";
+export { attachToCheckoutDevice, deleteOldDeviceCheckouts } from "./orders/attach.ts";
 export {
   createDeviceEmailService,
   deleteExpiredDeviceEmailCodes,

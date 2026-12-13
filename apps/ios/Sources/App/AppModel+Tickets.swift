@@ -49,11 +49,27 @@ extension AppModel {
         if case .claimed = await wallet.claim(order: order, token: token), fromCheckout { sale.choicesBought() }
     }
 
-    /// A checkout's order was claimed by its code: the browser sheet closes by itself, and My
-    /// tickets shows what it came to.
-    func checkoutClaimed() {
-        router.browser = nil
-        showMyTickets()
+    /// How long the order page's confirmation stays up once the app holds the order's tickets: it
+    /// says the app is coming ("Taking you back to the app…"), and a page gone at once reads as a
+    /// fault.
+    static let checkoutDwell: TimeInterval = 1.5
+
+    /// A checkout's order was claimed by its code: the browser sheet closes by itself, after
+    /// `dwell` while it shows the checkout, and My tickets shows what it came to. The tickets are
+    /// on the phone already. A sheet the person closed meanwhile, or one a link replaced, is left
+    /// as it is.
+    func checkoutClaimed(after dwell: TimeInterval = AppModel.checkoutDwell) {
+        guard dwell > 0, let page = router.browser, page.checkout else {
+            router.browser = nil
+            showMyTickets()
+            return
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(dwell))
+            guard router.browser == nil || router.browser == page else { return }
+            router.browser = nil
+            showMyTickets()
+        }
     }
 
     /// A checkout's order is paid and its tickets are here: the `sale` block and the sessions'

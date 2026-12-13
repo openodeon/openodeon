@@ -1126,6 +1126,12 @@ msgstr "Prenotazione dei tuoi biglietti…"
 msgid "site.tickets.reservingNote"
 msgstr "Ci vogliono pochi secondi. Una volta prenotati, i tuoi biglietti restano bloccati per 10 minuti."
 
+msgid "site.tickets.returnByButton"
+msgstr "I tuoi biglietti sono salvati nell'app. Tocca il pulsante per vederli."
+
+msgid "site.tickets.returningToApp"
+msgstr "I tuoi biglietti sono salvati nell'app. Ritorno all'app…"
+
 msgid "site.tickets.salesClosed"
 msgstr "La vendita dei biglietti è chiusa."
 

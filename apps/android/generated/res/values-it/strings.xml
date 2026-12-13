@@ -434,7 +434,7 @@
         <item quantity="other">%1$d biglietti salvati su questo telefono</item>
     </plurals>
     <string name="app_tickets_claim_invalid">Questo link del biglietto è incompleto. Aprilo di nuovo dalla tua email o dalla pagina dell\'ordine.</string>
-    <string name="app_tickets_claim_notFound">Questo link non apre nessun biglietto di questo evento. Forse un link più recente lo ha sostituito.</string>
+    <string name="app_tickets_claim_notFound">Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell\'e-mail dell\'ordine li apre.</string>
     <string name="app_tickets_claim_paused">Questo telefono non si sincronizza più con il server dell\'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti.</string>
     <string name="app_tickets_claim_unavailable">Il server dell\'evento non può salvare biglietti in questo momento. Il link è conservato e riprovato più tardi.</string>
     <string name="app_tickets_claim_unpaid">Ordine salvato. I suoi biglietti compaiono qui una volta pagato.</string>

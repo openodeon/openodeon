@@ -1148,7 +1148,7 @@ msgid "app.tickets.claim.invalid"
 msgstr "Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de bestelpagina."
 
 msgid "app.tickets.claim.notFound"
-msgstr "Deze link opent geen ticket van dit evenement. Misschien is hij vervangen door een nieuwere link."
+msgstr "Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze."
 
 msgid "app.tickets.claim.paused"
 msgstr "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."

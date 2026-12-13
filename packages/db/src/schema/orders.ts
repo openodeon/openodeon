@@ -302,6 +302,18 @@ export const deviceEmails = pgTable("device_emails", {
   verifiedAt: tz("verified_at").notNull().defaultNow(),
 });
 
+/** The claim code of a checkout an app install opened, as its SHA-256, with that install. */
+export const deviceCheckouts = pgTable(
+  "device_checkouts",
+  {
+    orgId: text("org_id").notNull(),
+    deviceId: uuid("device_id").notNull(),
+    claimHash: text("claim_hash").notNull(),
+    createdAt: tz("created_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.orgId, t.claimHash] })],
+);
+
 /** The code mailed to an address an install asked to verify, kept as an HMAC. */
 export const deviceEmailCodes = pgTable("device_email_codes", {
   orgId: text("org_id").notNull(),

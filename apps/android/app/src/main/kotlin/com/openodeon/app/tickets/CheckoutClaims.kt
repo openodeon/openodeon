@@ -93,6 +93,12 @@ object CheckoutClaims {
     val BURST: List<Long> = listOf(0L, 2, 4, 7, 11, 16, 22, 30, 40, 50, 60, 75, 90, 105, 120)
     const val MIN_BACKOFF_MS = 4_000L
 
+    /**
+     * How long the order page's confirmation stays up once the app holds the order's tickets: it
+     * says the app is coming, and a page gone at once reads as a fault.
+     */
+    const val RETURN_DWELL_MS = 1_500L
+
     /** A code is asked about this long after the checkout last opened with it, then forgotten. */
     const val CODE_TTL_MS = 60 * 60_000L
 

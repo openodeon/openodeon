@@ -213,7 +213,8 @@ class TicketCallException(val code: String?, val offline: Boolean, cause: Throwa
  *   once its order is paid, the order is claimed under the install's identity as its link claims
  *   it, the code is dropped, what was chosen is emptied, and when that brought tickets the install
  *   did not hold,
- *   [onCheckoutClaimed] brings the app back over the Custom Tab and My tickets shows them
+ *   [onCheckoutClaimed] brings the app back over the Custom Tab, a moment later
+ *   ([CheckoutClaims.RETURN_DWELL_MS]: the order page says the app is coming), and My tickets shows them
  *   ([TicketsState.landed]). When "Save to the app" claimed the order first, it brings nothing new
  *   and nothing more shows. An order that ended drops its code once the tab is closed.
  * - **A verified address** ([EmailLink], [KEY_EMAIL]) brings the install the orders made with it
@@ -238,6 +239,8 @@ class MyTickets(
     var onCheckoutClaimed: () -> Unit = {},
     /** The registered identity's id, without registering. */
     private val identityId: suspend () -> String? = { null },
+    /** How long the order page's confirmation stays up before [onCheckoutClaimed]; tests wait none. */
+    private val returnDwellMs: Long = CheckoutClaims.RETURN_DWELL_MS,
 ) {
     private val _state = MutableStateFlow(TicketsState(available = api != null))
     val state: StateFlow<TicketsState> = _state.asStateFlow()
@@ -320,11 +323,15 @@ class MyTickets(
     }
 
     private suspend fun askLoop() {
+        // The first ask of an opening goes at once: it names the code as this install's on the
+        // server, so the order the checkout holds is the install's from then on.
+        var first = tabOpenedAt != null
         while (true) {
             val at = now().toEpochMilli()
             val live = CheckoutClaims.live(withContext(Dispatchers.IO) { codes.load() }, at)
             if (live.isEmpty()) return
-            val wait = CheckoutClaims.nextDelay(at, tabOpenedAt, burstStartedAt, burstAsked) ?: return
+            val wait = if (first) 0L else CheckoutClaims.nextDelay(at, tabOpenedAt, burstStartedAt, burstAsked) ?: return
+            first = false
             kotlinx.coroutines.delay(maxOf(wait, backoffUntil - at))
             if (tabOpenedAt == null) burstAsked++
             askRound()
@@ -358,10 +365,21 @@ class MyTickets(
                     log("tickets: checkout's order claimed${if (fresh) "" else ", already held"}")
                     // What was chosen is bought, whichever way its tickets came.
                     _state.update { it.copy(passChoice = emptyMap(), sessionChoices = emptyMap()) }
-                    if (fresh) {
-                        val front = tabOpenedAt != null
+                    // New here, or brought by a refresh while the checkout's tab is still open (the
+                    // order is the install's from its hold): said, and the app comes back over it.
+                    val front = tabOpenedAt != null
+                    if (fresh || (front && answer.claimed.isNotEmpty())) {
                         _state.update { it.copy(claim = ClaimStatus.Done(answer.claimed), landed = true) }
-                        if (front) onCheckoutClaimed()
+                        // The tickets are kept; the page that says the app is coming stays up a moment,
+                        // unless the person closed the tab meanwhile.
+                        if (front && returnDwellMs <= 0) {
+                            onCheckoutClaimed()
+                        } else if (front) {
+                            scope.launch {
+                                kotlinx.coroutines.delay(returnDwellMs)
+                                if (tabOpenedAt != null) onCheckoutClaimed()
+                            }
+                        }
                     }
                 }
                 CodeAnswer.Ended -> if (tabOpenedAt == null) {

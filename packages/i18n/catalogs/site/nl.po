@@ -1126,6 +1126,12 @@ msgstr "Je tickets worden gereserveerd…"
 msgid "site.tickets.reservingNote"
 msgstr "Dit duurt een paar seconden. Eenmaal gereserveerd worden je tickets 10 minuten voor je vastgehouden."
 
+msgid "site.tickets.returnByButton"
+msgstr "Je tickets zijn opgeslagen in de app. Tik op de knop om ze te zien."
+
+msgid "site.tickets.returningToApp"
+msgstr "Je tickets zijn opgeslagen in de app. Je gaat zo terug…"
+
 msgid "site.tickets.salesClosed"
 msgstr "De ticketverkoop is gesloten."
 

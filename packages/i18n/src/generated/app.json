@@ -590,7 +590,7 @@
       "This ticket link is incomplete. Open it again from your mail or the order page."
     ],
     "app.tickets.claim.notFound": [
-      "This link opens no ticket of this event. A newer link may have replaced it."
+      "This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them."
     ],
     "app.tickets.claim.paused": [
       "This phone no longer syncs with the event's server. Turn syncing back on in Settings to save tickets."
@@ -1378,7 +1378,7 @@
       "Ce lien de billet est incomplet. Ouvrez-le à nouveau depuis votre e-mail ou la page de la commande."
     ],
     "app.tickets.claim.notFound": [
-      "Ce lien n'ouvre aucun billet de cet événement. Un lien plus récent l'a peut-être remplacé."
+      "Ce lien n'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l'e-mail de votre commande les ouvre."
     ],
     "app.tickets.claim.paused": [
       "Ce téléphone ne se synchronise plus avec le serveur de l'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets."
@@ -2158,7 +2158,7 @@
       "Este enlace de entrada está incompleto. Ábrelo de nuevo desde tu correo o la página del pedido."
     ],
     "app.tickets.claim.notFound": [
-      "Este enlace no abre ninguna entrada de este evento. Puede que otro más reciente lo haya sustituido."
+      "Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre."
     ],
     "app.tickets.claim.paused": [
       "Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas."
@@ -2961,7 +2961,7 @@
       "Dieser Ticketlink ist unvollständig. Öffne ihn erneut aus deiner E-Mail oder der Bestellseite."
     ],
     "app.tickets.claim.notFound": [
-      "Dieser Link öffnet kein Ticket dieser Veranstaltung. Vielleicht hat ein neuerer Link ihn ersetzt."
+      "Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie."
     ],
     "app.tickets.claim.paused": [
       "Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern."
@@ -3762,7 +3762,7 @@
       "Questo link del biglietto è incompleto. Aprilo di nuovo dalla tua email o dalla pagina dell'ordine."
     ],
     "app.tickets.claim.notFound": [
-      "Questo link non apre nessun biglietto di questo evento. Forse un link più recente lo ha sostituito."
+      "Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell'e-mail dell'ordine li apre."
     ],
     "app.tickets.claim.paused": [
       "Questo telefono non si sincronizza più con il server dell'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti."
@@ -4558,7 +4558,7 @@
       "Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de bestelpagina."
     ],
     "app.tickets.claim.notFound": [
-      "Deze link opent geen ticket van dit evenement. Misschien is hij vervangen door een nieuwere link."
+      "Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze."
     ],
     "app.tickets.claim.paused": [
       "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."
@@ -5340,7 +5340,7 @@
       "Este link do bilhete está incompleto. Abre-o de novo a partir do teu e-mail ou da página da encomenda."
     ],
     "app.tickets.claim.notFound": [
-      "Este link não abre nenhum bilhete deste evento. Talvez um link mais recente o tenha substituído."
+      "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
     ],
     "app.tickets.claim.paused": [
       "Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes."
@@ -6206,7 +6206,7 @@
       "[Ţĥîš ţîçķéţ ļîñķ îš îñçöɱþļéţé. Öþéñ îţ åĝåîñ ƒŕöɱ ýöûŕ ɱåîļ öŕ ţĥé öŕðéŕ þåĝé. one two three four five six seven]"
     ],
     "app.tickets.claim.notFound": [
-      "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Å ñéŵéŕ ļîñķ ɱåý ĥåṽé ŕéþļåçéð îţ. one two three four five six seven]"
+      "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]"
     ],
     "app.tickets.claim.paused": [
       "[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ'š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]"

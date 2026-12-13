@@ -1148,7 +1148,7 @@ msgid "app.tickets.claim.invalid"
 msgstr "Este link do bilhete está incompleto. Abre-o de novo a partir do teu e-mail ou da página da encomenda."
 
 msgid "app.tickets.claim.notFound"
-msgstr "Este link não abre nenhum bilhete deste evento. Talvez um link mais recente o tenha substituído."
+msgstr "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
 
 msgid "app.tickets.claim.paused"
 msgstr "Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes."

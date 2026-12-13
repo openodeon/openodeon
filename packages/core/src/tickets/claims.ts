@@ -22,7 +22,10 @@
  * - Several installs may claim the same order or ticket; each is sent its own claims.
  * - A checkout an app opened carries the app's claim code (`#claim=`), which its order keeps as a
  *   hash (`orders.claim_hash`, moved to the order that replaces a hold). The app asks with the
- *   code (`claimCode`): `waiting` until a paid order holds it, then that order is claimed for the
+ *   code (`claimCode`) from the moment it opens the checkout, which names the code as that
+ *   install's (`device_checkouts`): the order held with it is tied to the install at once
+ *   (`orders/attach.ts`), so once paid its tickets are among the install's at every read, asked
+ *   with the code again or not. The ask answers `waiting` until a paid order holds it, then that order is claimed for the
  *   install exactly as its link claims it, once: the first install to claim it is recorded
  *   (`claimed_by_device`), any other is answered `ended`, and that install asking again gets the
  *   tickets its claim shows now without the claim being renewed (a revoked link stays revoked).
@@ -66,6 +69,7 @@ import {
   type TicketRow,
 } from "./orders.ts";
 import { bookSession, cancelBooking, passSessions } from "./passes.ts";
+import { attachToCheckoutDevice } from "./orders/attach.ts";
 import { claimCodeHash, hashesMatch, tokenMatches } from "./tokens.ts";
 
 /** How long after its order was made a claim code claims it. */
@@ -420,6 +424,15 @@ export function createDeviceTicketService(o: DeviceTicketServiceOptions): Device
       const hash = claimCodeHash(body.code);
       const since = new Date(now() - CLAIM_CODE_TTL_MS).toISOString();
       return inOrg(auth, async (tx) => {
+        // The code is this install's from its first ask: the checkout's order is tied to it as
+        // soon as it is held (`attach.ts`). A code another install named is none of this one's.
+        await tx.execute(sql`INSERT INTO device_checkouts (org_id, device_id, claim_hash)
+          VALUES (${auth.orgId}, ${auth.deviceId}, ${hash})
+          ON CONFLICT (org_id, claim_hash) DO NOTHING`);
+        const [named] = (
+          await tx.execute(sql`SELECT device_id FROM device_checkouts WHERE claim_hash = ${hash}`)
+        ).rows as { device_id: string }[];
+        if (named && named.device_id !== auth.deviceId) return { state: "ended" as const };
         // The order holding the code: a paid one first, then one still held or paying.
         const [order] = (
           await tx.execute(sql`SELECT id, state, claim_hash, claimed_by_device, token_version,
@@ -440,21 +453,16 @@ export function createDeviceTicketService(o: DeviceTicketServiceOptions): Device
         const mine = order.claimed_by_device === auth.deviceId;
         if (order.claimed_by_device && !mine) return { state: "ended" as const };
         if (order.anonymized || (!mine && !order.fresh)) return { state: "ended" as const };
-        if (order.state === "held" || order.state === "pending") {
-          return { state: "waiting" as const };
+        if (order.state !== "held" && order.state !== "pending" && order.state !== "paid") {
+          return { state: "ended" as const };
         }
-        if (order.state !== "paid") return { state: "ended" as const };
-        if (!mine) {
-          const took = await tx.execute(sql`UPDATE orders SET claimed_by_device = ${auth.deviceId}
-            WHERE id = ${order.id} AND claimed_by_device IS NULL`);
+        // An order held before the install named the code is tied to it now, as a hold made
+        // after is: as the order's link claims it; a claim the install already has stays as it is.
+        if (!mine && !(await attachToCheckoutDevice(tx, order.id))) {
           // Another install took it in the meantime.
-          if (!took.rowCount) return { state: "ended" as const };
-          // As the order's link claims it; a claim the install already has stays as it is.
-          await tx.execute(sql`INSERT INTO device_orders (org_id, device_id, order_id,
-              claimed_token_version)
-            VALUES (${auth.orgId}, ${auth.deviceId}, ${order.id}, ${order.token_version})
-            ON CONFLICT (device_id, order_id) DO NOTHING`);
+          return { state: "ended" as const };
         }
+        if (order.state !== "paid") return { state: "waiting" as const };
         const all = await served(tx, o.site, auth, locale);
         return {
           state: "claimed" as const,

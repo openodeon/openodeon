@@ -565,6 +565,12 @@ export const orderViewSchema = z
         "The refunds of its money that went through, oldest first, each with its own receipt; absent when there is none. Money refunded automatically (a payment that came too late or twice) is not among them.",
       ),
     saveToApp: saveToAppSchema.optional(),
+    savedInApp: z
+      .boolean()
+      .optional()
+      .describe(
+        "On the order's page: an app install holds the order (the install whose checkout made it, or one that claimed its link), so its tickets are in that app once it is paid.",
+      ),
   })
   .meta({ id: "OrderView" });
 export type OrderView = z.infer<typeof orderViewSchema>;

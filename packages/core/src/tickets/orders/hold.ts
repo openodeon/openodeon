@@ -40,6 +40,7 @@ import {
   takeStock,
 } from "../stock.ts";
 import { claimCodeHash, newAccessSecret, newOrderCode, tokenMatches } from "../tokens.ts";
+import { attachToCheckoutDevice } from "./attach.ts";
 import { orderByToken, parse, publicEvent, tokenOwner } from "./access.ts";
 import {
   HOLD_MS,
@@ -283,6 +284,8 @@ async function holdOrder(tx: Tx, secret: string, req: HoldRequest): Promise<Held
     await tx.execute(sql`UPDATE orders SET replaced_by = ${orderId}, claim_hash = NULL
       WHERE id = ${old.id}`);
   }
+  // The install that opened this checkout holds the order from now on.
+  if (claim) await attachToCheckoutDevice(tx, orderId);
   // The challenge is spent with the order it made, and only then.
   const spent = await tx.execute(sql`INSERT INTO form_challenges (org_id, nonce, expires_at)
     VALUES (${ev.orgId}, ${checked.nonce},

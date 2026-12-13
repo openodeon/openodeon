@@ -1148,7 +1148,7 @@ msgid "app.tickets.claim.invalid"
 msgstr "[Ţĥîš ţîçķéţ ļîñķ îš îñçöɱþļéţé. Öþéñ îţ åĝåîñ ƒŕöɱ ýöûŕ ɱåîļ öŕ ţĥé öŕðéŕ þåĝé. one two three four five six seven]"
 
 msgid "app.tickets.claim.notFound"
-msgstr "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Å ñéŵéŕ ļîñķ ɱåý ĥåṽé ŕéþļåçéð îţ. one two three four five six seven]"
+msgstr "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]"
 
 msgid "app.tickets.claim.paused"
 msgstr "[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ''š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]"

@@ -1504,6 +1504,14 @@ msgid "site.tickets.reservingNote"
 msgstr "This takes a few seconds. Your tickets are held for 10 minutes once reserved."
 
 #: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.returnByButton"
+msgstr "Your tickets are saved in the app. Tap the button to see them."
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.returningToApp"
+msgstr "Your tickets are saved in the app. Taking you back…"
+
+#: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.salesClosed"
 msgstr "Ticket sales are closed."
 

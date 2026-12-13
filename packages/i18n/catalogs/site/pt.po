@@ -1126,6 +1126,12 @@ msgstr "A reservar os seus bilhetes…"
 msgid "site.tickets.reservingNote"
 msgstr "Demora uns segundos. Depois de reservados, os seus bilhetes ficam guardados 10 minutos."
 
+msgid "site.tickets.returnByButton"
+msgstr "Os teus bilhetes estão guardados na app. Toca no botão para os veres."
+
+msgid "site.tickets.returningToApp"
+msgstr "Os teus bilhetes estão guardados na app. A voltar…"
+
 msgid "site.tickets.salesClosed"
 msgstr "A venda de bilhetes está fechada."
 

@@ -389,6 +389,11 @@ async function seedTheRest(orgId: string, userId: string, fileKey: string, fileI
         VALUES ($1, $2, 'other@example.test', $3, now() + interval '10 minutes')`,
       [device, "c".repeat(64)],
     );
+    // The claim code of a checkout it opened.
+    await q(`INSERT INTO device_checkouts (org_id, device_id, claim_hash) VALUES ($1, $2, $3)`, [
+      device,
+      "d".repeat(64),
+    ]);
     await q(
       `INSERT INTO stat_hours (org_id, event_id, surface, hour, metric, kind, ref_id, count,
           daily_uniques, new_uniques) VALUES ($1, $2, 'app', '2026-07-03 16:00Z', 'view', 'session', 'x', 3, 1, 1)`,

@@ -32,6 +32,7 @@ import {
 import { PaymentProviderError, type CreatePaymentInput } from "../provider.ts";
 import { testKey } from "../test-key.ts";
 import { accessToken, claimCodeHash } from "../tokens.ts";
+import { attachToCheckoutDevice } from "./attach.ts";
 import { orderByToken, parse, tokenOwner, type TokenOwner } from "./access.ts";
 import { PAYMENT_HOLD_MS, PAYMENT_STARTS_MAX } from "./limits.ts";
 import { orderPages } from "./links.ts";
@@ -119,6 +120,7 @@ async function startPayment(
   if (body.claimCode && (order.source === "app" || order.source === "go")) {
     await tx.execute(sql`UPDATE orders SET claim_hash = ${claimCodeHash(body.claimCode)}
       WHERE id = ${order.id}`);
+    await attachToCheckoutDevice(tx, order.id);
   }
   for (const [lineId, names] of d.holders) {
     await tx.execute(sql`UPDATE order_lines SET holders = ${JSON.stringify(names)}::jsonb

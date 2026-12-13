@@ -20,11 +20,15 @@ import OpenodeonCore
 /// - A checkout the app opens (`openCheckout`) carries the install's claim code (`CheckoutClaim`,
 ///   kept in the Keychain beside the links): one code at a time, the same for every opening until
 ///   an order is claimed with it, it ends or it is an hour old, so asking costs one call however
-///   often the checkout is opened. The wallet asks `POST /v1/devices/{id}/claims` with it on
-///   `CheckoutSchedule`'s timetable: while the browser sheet is open, and in a burst after it
-///   closes, back in the foreground and at launch. Once the order is paid the answer is `claimed`:
+///   often the checkout is opened. The wallet asks `POST /v1/devices/{id}/claims` with it at once
+///   when the checkout opens, which names the code as this install's on the server: the order the
+///   checkout then holds is the install's, and once paid its tickets come with every `refresh`,
+///   whatever became of the sheet, the app or the code. The asks after that only bring them
+///   sooner, on `CheckoutSchedule`'s timetable: while the browser sheet is open, and in a burst
+///   after it closes, back in the foreground and at launch. Once the order is paid the answer is `claimed`:
 ///   its tickets are kept as a link's claim keeps them, `onCheckoutPaid` empties what was chosen,
-///   and `onCheckoutClaimed` closes the sheet and shows My tickets, unless the order's tickets
+///   and `onCheckoutClaimed` closes the sheet a moment later (`AppModel.checkoutDwell`) and shows My
+///   tickets, unless the order's tickets
 ///   were all stored already ("Save to the app" came first), when nothing more shows. `ended`
 ///   drops the code once the sheet is closed.
 /// - An install may verify one email address (`EmailLink`), which brings it the orders made with
@@ -293,7 +297,9 @@ final class TicketWallet {
             var wait: TimeInterval = 0
             while !Task.isCancelled, let self {
                 let at = self.now()
-                let delay = opened.map { CheckoutSchedule.whileOpen(sinceOpened: at.timeIntervalSince($0)) }
+                // The first ask of an opening goes at once: it names the code as this install's,
+                // so the order the checkout holds is the install's from then on.
+                let delay = opened.map { step == 0 ? 0 : CheckoutSchedule.whileOpen(sinceOpened: at.timeIntervalSince($0)) }
                     ?? CheckoutSchedule.burst(step: step)
                 step += 1
                 guard let delay else { break }
@@ -327,7 +333,9 @@ final class TicketWallet {
                     dropCheckout(checkout.code)
                     await load()
                     onCheckoutPaid()
-                    if out.claimed.contains(where: { !before.contains($0) }) {
+                    // New here, or brought by a refresh while the checkout's sheet still shows
+                    // (the order is the install's from its hold): said, and the sheet closes.
+                    if out.claimed.contains(where: { !before.contains($0) }) || (checkoutOpenedAt != nil && !out.claimed.isEmpty) {
                         notice = .claimed(out.claimed.count)
                         onCheckoutClaimed()
                     }

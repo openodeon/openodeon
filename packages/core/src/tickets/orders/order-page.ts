@@ -66,7 +66,11 @@ async function orderPage(
   const view = await orderView(tx, order, locale);
   const pages = await orderPages(tx, site, order.event_id, order.locale);
   const app = await saveToApp(tx, order.event_id, "order", token, pages?.order(token) ?? null);
-  return app ? { ...view, saveToApp: app } : view;
+  const [held] = (
+    await tx.execute(sql`SELECT 1 FROM device_orders d JOIN orders o ON o.id = d.order_id
+      WHERE d.order_id = ${order.id} AND d.claimed_token_version = o.token_version LIMIT 1`)
+  ).rows;
+  return { ...view, ...(app ? { saveToApp: app } : {}), ...(held ? { savedInApp: true } : {}) };
 }
 
 export async function read(

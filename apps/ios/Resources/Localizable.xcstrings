@@ -21874,49 +21874,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Link öffnet kein Ticket dieser Veranstaltung. Vielleicht hat ein neuerer Link ihn ersetzt."
+            "value": "Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This link opens no ticket of this event. A newer link may have replaced it."
+            "value": "This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them."
           }
         },
         "en-XA": {
           "stringUnit": {
             "state": "translated",
-            "value": "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Å ñéŵéŕ ļîñķ ɱåý ĥåṽé ŕéþļåçéð îţ. one two three four five six seven]"
+            "value": "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este enlace no abre ninguna entrada de este evento. Puede que otro más reciente lo haya sustituido."
+            "value": "Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce lien n'ouvre aucun billet de cet événement. Un lien plus récent l'a peut-être remplacé."
+            "value": "Ce lien n'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l'e-mail de votre commande les ouvre."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo link non apre nessun biglietto di questo evento. Forse un link più recente lo ha sostituito."
+            "value": "Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell'e-mail dell'ordine li apre."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deze link opent geen ticket van dit evenement. Misschien is hij vervangen door een nieuwere link."
+            "value": "Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este link não abre nenhum bilhete deste evento. Talvez um link mais recente o tenha substituído."
+            "value": "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
           }
         }
       }

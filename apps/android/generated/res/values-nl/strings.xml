@@ -432,7 +432,7 @@
         <item quantity="other">%1$d tickets bewaard op deze telefoon</item>
     </plurals>
     <string name="app_tickets_claim_invalid">Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de bestelpagina.</string>
-    <string name="app_tickets_claim_notFound">Deze link opent geen ticket van dit evenement. Misschien is hij vervangen door een nieuwere link.</string>
+    <string name="app_tickets_claim_notFound">Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze.</string>
     <string name="app_tickets_claim_paused">Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren.</string>
     <string name="app_tickets_claim_unavailable">De server van het evenement kan nu geen tickets bewaren. De link wordt bewaard en later opnieuw geprobeerd.</string>
     <string name="app_tickets_claim_unpaid">Bestelling bewaard. De tickets verschijnen hier zodra ze betaald is.</string>

@@ -1148,7 +1148,7 @@ msgid "app.tickets.claim.invalid"
 msgstr "Ce lien de billet est incomplet. Ouvrez-le à nouveau depuis votre e-mail ou la page de la commande."
 
 msgid "app.tickets.claim.notFound"
-msgstr "Ce lien n'ouvre aucun billet de cet événement. Un lien plus récent l'a peut-être remplacé."
+msgstr "Ce lien n'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l'e-mail de votre commande les ouvre."
 
 msgid "app.tickets.claim.paused"
 msgstr "Ce téléphone ne se synchronise plus avec le serveur de l'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets."

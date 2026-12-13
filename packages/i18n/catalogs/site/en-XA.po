@@ -1126,6 +1126,12 @@ msgstr "[Ŕéšéŕṽîñĝ ýöûŕ ţîçķéţš… one two three]"
 msgid "site.tickets.reservingNote"
 msgstr "[Ţĥîš ţåķéš å ƒéŵ šéçöñðš. Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ 10 ɱîñûţéš öñçé ŕéšéŕṽéð. one two three four five six seven]"
 
+msgid "site.tickets.returnByButton"
+msgstr "[Ýöûŕ ţîçķéţš åŕé šåṽéð îñ ţĥé åþþ. Ţåþ ţĥé ƀûţţöñ ţö šéé ţĥéɱ. one two three four five six]"
+
+msgid "site.tickets.returningToApp"
+msgstr "[Ýöûŕ ţîçķéţš åŕé šåṽéð îñ ţĥé åþþ. Ţåķîñĝ ýöû ƀåçķ… one two three four five]"
+
 msgid "site.tickets.salesClosed"
 msgstr "[Ţîçķéţ šåļéš åŕé çļöšéð. one two three]"
 

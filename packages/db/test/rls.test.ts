@@ -97,6 +97,7 @@ describe("tenant isolation", () => {
       "codes",
       "collection_items",
       "collections",
+      "device_checkouts",
       "device_email_codes",
       "device_emails",
       "device_favorites",

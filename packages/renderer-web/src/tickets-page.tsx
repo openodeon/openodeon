@@ -122,6 +122,10 @@ const pageCss = `
 .tp-alert .tp-actions{margin-block-start:.6rem}
 .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0}
 .tp-actions .cta{min-block-size:3rem}
+.tp-save{display:grid;gap:.75rem}
+.tp-save .cta{inline-size:100%;min-block-size:3rem}
+.tp-returning{display:flex;gap:.6rem;align-items:center;margin:0;font-weight:600}
+.tp-returning .tp-spinner{inline-size:1.25rem;block-size:1.25rem;border-width:2px}
 .tp h1[tabindex="-1"]:focus,.tp h2[tabindex="-1"]:focus{outline:none}
 .tp-steps{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:-.75rem 0 0;padding:0;list-style:none;counter-reset:tp-step;font-size:.9rem;color:var(--muted)}
 .tp-steps li{display:flex;align-items:center;gap:.45rem;counter-increment:tp-step}
@@ -951,6 +955,8 @@ function orderStrings(t: Translate) {
     saveToAppNote: t(m.saveToAppNote),
     backToApp: t(m.backToApp),
     backToAppNote: t(m.backToAppNote),
+    returningToApp: t(m.returningToApp),
+    returnByButton: t(m.returnByButton),
     receiptDiscount: template(t, m.receiptDiscount, ["amount", "code"]),
     free: t(m.free),
     failed: t(m.failed),

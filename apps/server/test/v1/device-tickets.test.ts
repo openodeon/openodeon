@@ -691,6 +691,62 @@ describe("a checkout's claim code", () => {
     expect((await ok(ask(phone, code))).claimed).toEqual(claimed.claimed);
   });
 
+  it("ties the order to the install that opened the checkout, with no ask after paying", async () => {
+    // The app names its code when it opens the checkout; the hold that follows is the install's.
+    const code = claimCode();
+    const phone = await install();
+    expect(await ok(ask(phone, code))).toEqual({ state: "waiting" });
+    const o = await holdFree({ code });
+    const row = async (id: string) =>
+      (await owner.query("SELECT claimed_by_device FROM orders WHERE id = $1", [id])).rows[0]!
+        .claimed_by_device as string | null;
+    expect(await row(o.id)).toBe(phone.id);
+    // Held, it shows nothing.
+    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toEqual([]);
+    const page = (token: string) =>
+      ok(call("GET", `/v1/events/${eventId}/orders/${token}`, undefined, {}, undefined));
+    expect((await page(o.token)).savedInApp).toBe(true);
+    // The browser closed, the app killed: paid, its tickets are the install's at its next read.
+    await payFree(o.token);
+    const mine = (await ok(as(phone, "GET", "/tickets"))).tickets as Body[];
+    expect(mine).toHaveLength(1);
+    expect(mine[0]!.capability).toBe("manage");
+    // The order that replaces a hold is the install's too.
+    const second = claimCode();
+    await ok(ask(phone, second));
+    const old = await holdFree({ code: second });
+    const next = await holdFree({ replace: old.token });
+    expect(await row(next.id)).toBe(phone.id);
+    await payFree(next.token);
+    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toHaveLength(2);
+    // A hold made before the install named its code is tied at the first ask, still unpaid.
+    const late = claimCode();
+    const l = await holdFree({ code: late });
+    expect(await row(l.id)).toBeNull();
+    expect((await page(l.token)).savedInApp).toBeUndefined();
+    expect(await ok(ask(phone, late))).toEqual({ state: "waiting" });
+    expect(await row(l.id)).toBe(phone.id);
+    await payFree(l.token);
+    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toHaveLength(3);
+    // A code is one install's: another that names it gets nothing, before or after.
+    const other = await install();
+    expect(await ok(ask(other, late))).toEqual({ state: "ended" });
+    const taken = claimCode();
+    await ok(ask(phone, taken));
+    expect(await ok(ask(other, taken))).toEqual({ state: "ended" });
+    const t = await holdFree({ code: taken });
+    expect(await row(t.id)).toBe(phone.id);
+    // An install of another event that names a code holds no order of this one.
+    const foreign = claimCode();
+    await ok(ask(await install(otherEventId), foreign));
+    expect(await row((await holdFree({ code: foreign })).id)).toBeNull();
+    // The codes named are forgotten with their install.
+    await owner.query("DELETE FROM devices WHERE id = $1", [other.id]);
+    expect(
+      (await owner.query("SELECT 1 FROM device_checkouts WHERE device_id = $1", [other.id])).rows,
+    ).toEqual([]);
+  });
+
   it("is a no-op after the order's link claimed it, and keeps a revoked link revoked", async () => {
     const code = claimCode();
     const d = await install();

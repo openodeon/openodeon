@@ -3,8 +3,9 @@
  * checkout at `?source=app#claim={code}` (43 base64url characters it made at random). The fragment
  * never reaches a server, a log or a referrer. The checkout takes it out of the address at once,
  * keeps it in this tab's `sessionStorage` (the in-app browser's tab, which Stripe's return and
- * cancel come back to), and sends it with the hold and with paying (`claimCode`). The app then
- * claims the paid order with it by itself; the order page says so, and forgets it once paid.
+ * cancel come back to), and sends it with the hold and with paying (`claimCode`). The app named
+ * the code to the server when it opened the checkout, so the order is that install's from its
+ * hold, and its tickets are in the app once it is paid; the order page forgets the code then.
  *
  * Beside it, an app with a verified address adds `&email={email}&name={name}` (each URL-encoded):
  * kept for the tab the same way, never logged, and filled into the buyer's form when empty.

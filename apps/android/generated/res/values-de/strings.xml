@@ -432,7 +432,7 @@
         <item quantity="other">%1$d Tickets auf diesem Telefon gespeichert</item>
     </plurals>
     <string name="app_tickets_claim_invalid">Dieser Ticketlink ist unvollständig. Öffne ihn erneut aus deiner E-Mail oder der Bestellseite.</string>
-    <string name="app_tickets_claim_notFound">Dieser Link öffnet kein Ticket dieser Veranstaltung. Vielleicht hat ein neuerer Link ihn ersetzt.</string>
+    <string name="app_tickets_claim_notFound">Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie.</string>
     <string name="app_tickets_claim_paused">Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern.</string>
     <string name="app_tickets_claim_unavailable">Der Server der Veranstaltung kann gerade keine Tickets speichern. Der Link wird aufbewahrt und später erneut versucht.</string>
     <string name="app_tickets_claim_unpaid">Bestellung gespeichert. Ihre Tickets erscheinen hier, sobald sie bezahlt ist.</string>

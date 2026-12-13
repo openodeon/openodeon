@@ -32,6 +32,8 @@ export const EXCLUDED_TABLES: Readonly<Record<string, string>> = {
   form_challenges: "proof-of-work challenges of forms that expire within minutes",
   checkin_pairings:
     "single-use pairing codes of check-in devices that expire within minutes, or within two days when sent as a link",
+  device_checkouts:
+    "the claim codes of checkouts app installs opened in the last days: the orders made with them are already tied to their installs (device_orders)",
   device_email_codes:
     "single-use codes mailed to verify an app install's address, kept as HMACs keyed with this install's secret, that expire within minutes",
   stat_visitors:

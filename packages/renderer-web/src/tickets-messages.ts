@@ -320,6 +320,16 @@ export const ticketMessages = {
     "site.tickets.backToAppNote",
     "Opens the app with your tickets, where they show without a connection.",
   ),
+  // Paid in a checkout an app opened: the tickets are that install's, and the app closes the
+  // browser; then, when it has not, what to do.
+  returningToApp: msg(
+    "site.tickets.returningToApp",
+    "Your tickets are saved in the app. Taking you back…",
+  ),
+  returnByButton: msg(
+    "site.tickets.returnByButton",
+    "Your tickets are saved in the app. Tap the button to see them.",
+  ),
   passBookedWith: msg("site.tickets.pass.bookedWith", "Booked with this pass"),
   book: msg("site.tickets.pass.book", "Book"),
   bookSession: msg("site.tickets.pass.bookSession", "Book {session}"),

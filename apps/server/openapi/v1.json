@@ -1130,6 +1130,10 @@
           },
           "saveToApp": {
             "$ref": "#/components/schemas/SaveToApp"
+          },
+          "savedInApp": {
+            "type": "boolean",
+            "description": "On the order's page: an app install holds the order (the install whose checkout made it, or one that claimed its link), so its tickets are in that app once it is paid."
           }
         },
         "required": [

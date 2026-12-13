@@ -553,6 +553,10 @@ export type OrderView = {
    */
   refunds?: Array<RefundReceipt>;
   saveToApp?: SaveToApp;
+  /**
+   * On the order's page: an app install holds the order (the install whose checkout made it, or one that claimed its link), so its tickets are in that app once it is paid.
+   */
+  savedInApp?: boolean;
 };
 
 export type TicketView = {

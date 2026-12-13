@@ -1148,7 +1148,7 @@ msgid "app.tickets.claim.invalid"
 msgstr "Este enlace de entrada está incompleto. Ábrelo de nuevo desde tu correo o la página del pedido."
 
 msgid "app.tickets.claim.notFound"
-msgstr "Este enlace no abre ninguna entrada de este evento. Puede que otro más reciente lo haya sustituido."
+msgstr "Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre."
 
 msgid "app.tickets.claim.paused"
 msgstr "Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas."
