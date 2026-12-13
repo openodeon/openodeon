@@ -21,7 +21,8 @@ const cutout = {
   id: "c",
   thumbhash: "mqeFFQ5JQ3VAh3dnd3NQOvV7f3WIeIiIeA==",
 } as MediaItem;
-const items: Record<string, MediaItem> = { m: media, s: small, c: cutout };
+const logo = { ...small, id: "l", width: 600, height: 300 } as MediaItem;
+const items: Record<string, MediaItem> = { m: media, s: small, c: cutout, l: logo };
 const ctx = {
   data: { get: (_: string, id: string) => items[id] },
   urls: { media: "/_/media" },
@@ -47,10 +48,22 @@ describe("mediaImage", () => {
     for (const options of [{ ratio: 1, width: 96, sizes: "3rem" }, { ratio: 16 / 9 }, {}]) {
       expect(urls(mediaImage(ctx, "m", options)!.srcset!)).toEqual(urls(plain.srcset!));
     }
-    // No wider than the image: the server would send the same pixels again.
+    // Up to the first width that holds the whole image, which is the image at its own size: a
+    // wider one would be the same pixels again, and a narrower one alone would blur it.
     const narrow = mediaImage(ctx, "s")!;
-    expect(urls(narrow.srcset!)).toEqual(["w288.webp", "w640.webp", "w960.webp"]);
+    expect(candidates(narrow.srcset!)).toEqual([
+      ["w288.webp", 288],
+      ["w640.webp", 640],
+      ["w960.webp", 960],
+      ["w1280.webp", 1000],
+    ]);
     expect(narrow).toMatchObject({ src: "/_/media/org/m/sig/w960.webp", width: 960, height: 480 });
+    const logo = mediaImage(ctx, "l", { width: 448 })!;
+    expect(candidates(logo.srcset!)).toEqual([
+      ["w288.webp", 288],
+      ["w640.webp", 600],
+    ]);
+    expect(logo).toMatchObject({ src: "/_/media/org/m/sig/w640.webp", width: 600, height: 300 });
   });
 
   it("crops in CSS, and says how wide a box each file fills", () => {

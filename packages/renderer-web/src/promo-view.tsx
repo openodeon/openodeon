@@ -42,8 +42,7 @@ export function PromoView({
     { width: TARGET, sizes: SIZES },
   );
   if (!model) return null;
-  // The original is the widest candidate when no variant reaches it: a 1200 pixel file is what the
-  // admin asks for, wider than the variant below it.
+  // An image wider than the widest variant is a candidate itself, the widest.
   const original = mediaUrl(ctx, image);
   const widest = Number(/(\d+)w$/.exec(model.srcset ?? "")?.[1] ?? 0);
   const whole = model.srcset !== undefined && original !== null && image.width > widest;

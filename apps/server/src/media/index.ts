@@ -75,8 +75,8 @@ export function createMediaRuntime(deps: {
   });
   /**
    * Renders the variants of a new image that the apps and the website ask for, as WebP, so that
-   * nobody waits for a render: the apps' widths up to the first that holds the whole image, and
-   * the website's up to the image's own width (each asks for no wider one). The website's AVIF
+   * nobody waits for a render: the widths of each up to the first that holds the whole image, as
+   * neither asks for a wider one. The website's AVIF
    * is left to the first request for it: it takes several times as long to make. One item at a
    * time, each render under the limit a request's render runs under, so requests are not kept
    * waiting. Nobody waits for this, nothing of it outlives the process, and a variant it did not
@@ -106,11 +106,11 @@ export function createMediaRuntime(deps: {
     );
     if (!file) return;
     const width = item.width ?? Infinity;
-    const cover = APP_VARIANT_WIDTHS.find((w) => w >= width) ?? Infinity;
-    const widths = new Set([
-      ...APP_VARIANT_WIDTHS.filter((w) => w <= cover),
-      ...SITE_VARIANT_WIDTHS.filter((w, i) => w <= width || i === 0),
-    ]);
+    const upTo = (all: readonly number[]) => {
+      const cover = all.find((w) => w >= width) ?? Infinity;
+      return all.filter((w) => w <= cover);
+    };
+    const widths = new Set([...upTo(APP_VARIANT_WIDTHS), ...upTo(SITE_VARIANT_WIDTHS)]);
     for (const w of [...widths].sort((a, b) => a - b)) await delivery.variant(file, `w${w}.webp`);
   }
   function prerenderLater(orgId: string, id: string) {

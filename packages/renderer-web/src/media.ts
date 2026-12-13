@@ -10,7 +10,8 @@
  * ladder. A page names the format itself: an image is offered as AVIF in a `<source>` and as WebP
  * in its `<img>` (`Picture`), so a URL is one file whoever asks.
  *
- * Every image on a page is offered at the same few widths (`SITE_VARIANT_WIDTHS`) and whole: a
+ * Every image on a page is offered at the same few widths (`SITE_VARIANT_WIDTHS`, up to the first
+ * that holds all of it) and whole: a
  * block that shows it in a box of other proportions crops it in CSS. A picture so has the same
  * addresses in a list, on its own page and in every block, and a browser that has loaded one has
  * it for the others.
@@ -191,22 +192,23 @@ export function imageModel(
   }
   const { ratio } = options;
   const max = media.width ?? Number.POSITIVE_INFINITY;
-  let widths: number[] = SITE_VARIANT_WIDTHS.filter((w) => w <= max);
-  // An image narrower than every width: the smallest, which the server never enlarges.
-  if (widths.length === 0) widths = [SITE_VARIANT_WIDTHS[0]];
+  // Each width up to the first that holds the whole image, which the server answers with the
+  // image at its own size (it never enlarges): an image 600 wide is offered at 288 and at 600.
+  const cover = SITE_VARIANT_WIDTHS.find((w) => w >= max) ?? Number.POSITIVE_INFINITY;
+  const widths: number[] = SITE_VARIANT_WIDTHS.filter((w) => w <= cover);
   // How much of a file's width the box shows: all of it, unless the image is wider than the box
   // is, when its sides are cropped away. A file `w` wide then fills a box `w * shown` wide, which
   // is the width its `srcset` candidate declares, so the browser takes a file that fills the box.
   const own = media.width && media.height ? media.width / media.height : undefined;
   const shown = ratio && own && own > ratio ? ratio / own : 1;
-  const fills = (w: number) => Math.round(w * shown);
+  const fills = (w: number) => Math.round(Math.min(w, max) * shown);
   const target = options.width ?? 960;
   const chosen = widths.find((w) => fills(w) >= target) ?? widths.at(-1)!;
   // Resized images come from the media host when the page is given one (`urls.images`).
   const url = (w: number, format = "webp") =>
     mediaUrl(ctx, media, `w${w}.${format}`, ctx.urls.images ?? ctx.urls.media)!;
   const several = widths.length > 1;
-  const boxWidth = fills(Math.min(chosen, max));
+  const boxWidth = fills(chosen);
   const size = ratio
     ? { width: boxWidth, height: Math.round(boxWidth / ratio) }
     : media.width && media.height

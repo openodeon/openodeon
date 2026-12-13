@@ -389,6 +389,10 @@ describe("thumbhash", () => {
     });
     expect(await json(patched)).toMatchObject({ alt: { en: "Card" }, thumbhash: m.thumbhash });
     // An item made from metadata has its file's, whatever it says.
+    // The same bytes again give a file stored without one its own.
+    await ownerQuery("UPDATE files SET thumbhash = NULL WHERE id = $1", [m.fileId]);
+    const again = await uploaded(await img.png(300, 200));
+    expect(again).toMatchObject({ fileId: m.fileId, thumbhash: m.thumbhash });
     const second = await created<Media>("/v1/media", {
       fileId: m.fileId,
       contentType: "image/png",
@@ -475,11 +479,11 @@ describe("the variants the apps and the website ask for", () => {
     const m = await uploaded(await img.jpeg(900, 600));
     await settled(() => stored(m, 1280));
     expect(APP_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([true, true, true, false]);
-    // The website's: no wider than the image, which leaves 1280 to the apps alone.
+    // The website's too: 960 holds the whole image, and 1280 is the apps' alone.
     expect(SITE_VARIANT_WIDTHS.map((w) => stored(m, w))).toEqual([
       true,
       true,
-      false,
+      true,
       true,
       false,
       false,

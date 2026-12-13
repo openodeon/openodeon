@@ -76,7 +76,7 @@ describe("image@1", () => {
     );
     expect(count(html, /<a class="image-open" href="[^"]+" title="View full screen"/g)).toBe(2);
     expect(html).toMatch(
-      /<a class="image-open" href="[^"]*\/sig1\/w960\.webp"[^>]*data-odeon-picture/,
+      /<a class="image-open" href="[^"]*\/sig1\/w1280\.webp"[^>]*data-odeon-picture/,
     );
     // An SVG is its own file.
     expect(html).toMatch(/<a class="image-open" href="[^"]*\/sig3"/);
