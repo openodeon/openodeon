@@ -43,11 +43,11 @@ const LOGO_H = 140;
 const css = `
 .oa-hero-texts{display:flex;flex-direction:column;align-items:flex-start;gap:${sp(8)}}
 .oa-hero-eyebrow{${text("subheadline", "semibold")};color:var(--primary-text)}
-.oa-hero-heading{font-size:34px;line-height:41px;font-weight:800;color:var(--text)}
+.oa-hero-heading{${text("largeTitle", "heavy")};color:var(--text)}
 .oa-hero-logo-heading{align-self:stretch}
 .oa-hero-logo{display:block;inline-size:auto;block-size:auto;max-inline-size:min(${LOGO_W}px,100%);max-block-size:${LOGO_H}px}
 .oa-hero-logo-sized{inline-size:min(${LOGO_W}px,100%,${LOGO_H}px * var(--logo-ratio));max-block-size:none}
-.oa-hero-text{${text("title3", "medium")};color:var(--muted)}
+.oa-hero-text{${text("title3", "medium")};font-family:var(--font);color:var(--muted)}
 .oa-hero-link{display:flex;align-items:center;gap:6px;min-block-size:46px;padding-inline:18px;margin-block-start:${sp(6)};border-radius:999px;${text("headline")};color:var(--on-primary);background:var(--primary)}
 .oa-hero-link>.oa-icon{font-size:17px;stroke-width:2.6}
 .oa-hero-texts>:is(p,h1),.oa-hero-link>span{unicode-bidi:plaintext;text-align:match-parent}
@@ -56,6 +56,10 @@ const css = `
 .oa-hero-poster{display:flex;flex-direction:column;gap:${sp(16)}}
 .oa-hero-poster-image{aspect-ratio:var(--poster-ratio);inline-size:min(100%,${POSTER_H}px * var(--poster-ratio));border-radius:var(--radius)}
 .oa-hero-box{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-block-size:420px;overflow:hidden}
+/* A hero that opens the screen runs up under the bars: taller by what they cover, and shaded there so the white of the bar's title and buttons stays readable. */
+.oa-screen-hero>:first-child .oa-hero-box{min-block-size:calc(420px + var(--safe-top))}
+.oa-screen-hero>:first-child .oa-hero-over{margin-block-start:calc(80px + var(--safe-top))}
+.oa-screen-hero>:first-child .oa-hero-media::after{content:"";position:absolute;inset-inline:0;inset-block-start:0;block-size:calc(var(--safe-top) + 28px);background:linear-gradient(to bottom,rgb(0 0 0/.55),rgb(0 0 0/.4) 60%,transparent);pointer-events:none}
 .oa-hero-media{position:absolute;inset:0}
 .oa-hero-video{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
 .oa-hero-over{position:relative;margin-block-start:80px;padding-inline:20px;padding-block-end:28px}

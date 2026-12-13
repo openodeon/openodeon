@@ -18,11 +18,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Doors open</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main gate</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">30 Min.</span>
-</p>
+<p class="oa-schedule-row-meta">Main gate · 30 Min.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -47,11 +43,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Making of the festival</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std.</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 Std.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -76,11 +68,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Les Étoiles</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std. 30 Min.</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · 1 Std. 30 Min.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -105,11 +93,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Night Shift</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 Std.</span>
-</p>
+<p class="oa-schedule-row-meta">The Club · 2 Std.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -134,11 +118,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Aurore</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 Std.</span>
-</p>
+<p class="oa-schedule-row-meta">The Club · 2 Std.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -169,11 +149,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Exhibition match</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std. 30 Min.</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 Std. 30 Min.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -198,11 +174,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Sound engineering 101</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std.</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 Std.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -227,13 +199,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Midnight Choir</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std.</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>2 Termine</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · 1 Std. · 2 Termine</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -257,9 +223,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Secret set</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -290,13 +254,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Les Étoiles</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>mit Aurore</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 Std.</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · mit Aurore · 1 Std.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -321,17 +279,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Midnight Choir</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>Closing concert</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>mit Les Étoiles</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 Std.</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>2 Termine</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · Closing concert · mit Les Étoiles · 2 Std. · 2 Termine</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -356,11 +304,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Last shuttle</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main gate</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">30 Min.</span>
-</p>
+<p class="oa-schedule-row-meta">Main gate · 30 Min.</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>
@@ -386,9 +330,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Silent disco</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-</p>
+<p class="oa-schedule-row-meta">The Club</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">Läuft gerade</span>
 </span>

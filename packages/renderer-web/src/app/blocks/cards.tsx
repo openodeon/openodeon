@@ -43,9 +43,10 @@ const css = `
 .oa-cards-thumb{flex:none;inline-size:84px;block-size:84px;border-radius:var(--radius-small)}
 .oa-cards-texts{display:flex;flex-direction:column;gap:4px;min-inline-size:0}
 .oa-cards-texts>span{unicode-bidi:plaintext;text-align:match-parent}
-.oa-cards-heading{${text("headline")};color:var(--text)}
-.oa-cards-body{${text("subheadline")};color:var(--muted)}
-.oa-cards-link{${text("subheadline", "semibold")};color:var(--primary-text);padding-block-start:2px}
+/* Each line is as tall as SwiftUI sets it: the font's own height, 1.1934 of its size. */
+.oa-cards-heading{${text("headline")};margin-block:-.86px;color:var(--text)}
+.oa-cards-body{${text("subheadline")};margin-block:-1.05px;color:var(--muted)}
+.oa-cards-link{${text("subheadline", "semibold")};margin-block:-1.05px;color:var(--primary-text);padding-block-start:2px}
 `;
 
 export default defineAppBlock({

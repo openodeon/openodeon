@@ -13,6 +13,7 @@
  * | `odeon:select` | frame to editor | `blockId` or `region` |
  * | `odeon:open` | frame to editor | `path`, `query` |
  * | `odeon:escape` | frame to editor | |
+ * | `odeon:scroll` | frame to editor | `y` |
  *
  * The frame is sandboxed without `allow-same-origin`, so its origin is opaque: the editor posts
  * with target `*` and accepts messages only from the frame's `contentWindow`. The frame accepts
@@ -26,6 +27,7 @@ export const PREVIEW_REVEAL = "odeon:reveal";
 export const PREVIEW_SELECT = "odeon:select";
 export const PREVIEW_OPEN = "odeon:open";
 export const PREVIEW_ESCAPE = "odeon:escape";
+export const PREVIEW_SCROLL = "odeon:scroll";
 
 /**
  * The path of a screen in the app's phone frame: `/screens/<id>`. A link to one is an
@@ -83,6 +85,15 @@ export interface PreviewEscapeMessage {
   type: typeof PREVIEW_ESCAPE;
 }
 
+/**
+ * How far an app screen is scrolled, in CSS pixels: sent when the frame's document is one
+ * (`data-app-screen`), on each scroll and after each render. The phone's title bar reads it.
+ */
+export interface PreviewScrollMessage {
+  type: typeof PREVIEW_SCROLL;
+  y: number;
+}
+
 export type PreviewEditorMessage = PreviewRenderMessage | PreviewRevealMessage;
 export type PreviewFrameMessage =
   | PreviewReadyMessage
@@ -90,7 +101,8 @@ export type PreviewFrameMessage =
   | PreviewRenderErrorMessage
   | PreviewSelectMessage
   | PreviewOpenMessage
-  | PreviewEscapeMessage;
+  | PreviewEscapeMessage
+  | PreviewScrollMessage;
 
 const record = (data: unknown): Record<string, unknown> | null =>
   typeof data === "object" && data !== null ? (data as Record<string, unknown>) : null;
@@ -129,6 +141,8 @@ export function isPreviewFrameMessage(data: unknown): data is PreviewFrameMessag
       return isTarget(m);
     case PREVIEW_OPEN:
       return typeof m.path === "string" && typeof m.query === "string";
+    case PREVIEW_SCROLL:
+      return typeof m.y === "number";
     default:
       return false;
   }

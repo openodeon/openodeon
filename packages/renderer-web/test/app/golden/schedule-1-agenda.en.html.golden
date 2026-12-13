@@ -101,7 +101,7 @@
 <p class="oa-schedule-row-title">Open-air cinema</p>
 <p class="oa-schedule-row-meta">Talks tent</p>
 <span class="oa-schedule-row-cancelled">
-<span class="oa-badge">Postponed</span>
+<span class="oa-badge oa-badge-neutral">Postponed</span>
 </span>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
@@ -260,7 +260,7 @@
 <p class="oa-schedule-row-title">Piano recital</p>
 <p class="oa-schedule-row-meta">The Club</p>
 <span class="oa-schedule-row-cancelled">
-<span class="oa-badge">Cancelled</span>
+<span class="oa-badge oa-badge-neutral">Cancelled</span>
 </span>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>

@@ -265,7 +265,7 @@ export function TimetableGrid({
                     datetime={s.startsAt}
                     data-odeon-time-end={s.endsAt}
                   >
-                    {statusLabel(ctx, s) ? `${statusLabel(ctx, s)} · ` : ""}
+                    {statusLabel(ctx, s) ? `${statusLabel(ctx, s)!.text} · ` : ""}
                     {times.range(instant(s.startsAt), instant(s.endsAt))}
                   </time>
                 </div>

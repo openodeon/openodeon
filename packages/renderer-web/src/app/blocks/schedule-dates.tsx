@@ -134,7 +134,7 @@ export function AgendaRow({
         {meta.length ? <p class="oa-schedule-row-meta">{meta.join(" · ")}</p> : null}
         {status ? (
           <span class="oa-schedule-row-cancelled">
-            <Badge text={status} />
+            <Badge text={status.text} neutral={!status.selling} />
           </span>
         ) : null}
         <span class="oa-schedule-row-live">

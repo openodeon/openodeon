@@ -16,12 +16,14 @@ const fixture = (name: string) =>
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
 describe("schedule screen", () => {
-  it("is the whole screen, with the days and the controls pinned under the bar", () => {
-    const { html, layout, errors } = renderAppScreen(stageInput([fixture("timetable")]));
+  it("is the whole screen, with the days pinned under the bar and its buttons for the bar", () => {
+    const { html, layout, bar, errors } = renderAppScreen(stageInput([fixture("timetable")]));
     expect(errors).toEqual([]);
     expect(layout).toBe("schedule");
     expect(html).toContain('class="oa-schedule-screen"');
-    expect(html).toMatch(/\.oa-schedule-pinned\{position:sticky;inset-block-start:0/);
+    expect(html).toMatch(
+      /\.oa-schedule-pinned\{position:sticky;inset-block-start:var\(--safe-top\)/,
+    );
     const pinned = html.slice(
       html.indexOf('class="oa-schedule-pinned"'),
       html.indexOf('class="oa-schedule oa-schedule-whole"'),
@@ -30,11 +32,34 @@ describe("schedule screen", () => {
     expect(pinned).toContain(
       'data-day="2027-07-09" aria-label="Friday, July 9" aria-current="true"',
     );
-    expect(pinned).toContain('href="/screens/golden?favorites=1"');
-    expect(pinned).toContain('href="/screens/golden?view=list"');
+    // The favorites filter and the switch to the list are the title bar's, which the frame draws.
+    expect(pinned).not.toContain("oa-schedule-control");
+    expect(bar).toEqual([
+      {
+        id: "favorites",
+        icon: "heart",
+        label: "My favorites",
+        query: "favorites=1",
+        on: false,
+      },
+      { id: "view", icon: "list", label: "List view", query: "view=list" },
+    ]);
     // The first day's grid, and the session without a day under it.
     expect(html).toContain('class="oa-schedule-grid"');
     expect(html).toContain("Time to be announced");
+  });
+
+  it("keeps clear of what the frame's bars cover, and has no bar buttons among other blocks", () => {
+    const whole = renderAppScreen({
+      ...stageInput([fixture("timetable")]),
+      insets: { top: 98, bottom: 83 },
+    });
+    expect(whole.html).toContain(":root{--safe-top:98px;--safe-bottom:83px}");
+    expect(whole.html).toContain('data-app-screen="golden"');
+    const plain = renderAppScreen(stageInput([fixture("timetable"), fixture("by-day")]));
+    expect(plain.html).toContain(":root{--safe-top:0px;--safe-bottom:0px}");
+    expect(plain.layout).toBe("blocks");
+    expect(plain.bar).toEqual([]);
   });
 
   it("shows the picked day, as a list when asked", () => {
@@ -51,8 +76,20 @@ describe("schedule screen", () => {
     expect(html).not.toContain('class="oa-schedule-grid"');
     expect(html).toContain("Midnight Choir");
     expect(html).not.toContain("Doors open");
-    // The switch leads back to the grid.
-    expect(html).toContain('href="/screens/golden?day=2027-07-10"');
+  });
+
+  it("leads back to the grid from the list, and off the favorites from them", () => {
+    const { bar } = renderAppScreen(
+      stageInput(
+        [fixture("timetable")],
+        { locale: "en" },
+        { query: { day: "2027-07-10", view: "list", favorites: "1" } },
+      ),
+    );
+    expect(bar.map((b) => [b.id, b.icon, b.query, b.on])).toEqual([
+      ["favorites", "heart", "day=2027-07-10&view=list", true],
+      ["view", "grid", "day=2027-07-10&favorites=1", undefined],
+    ]);
   });
 
   it("shows one day at a time for a list grouped by day", () => {

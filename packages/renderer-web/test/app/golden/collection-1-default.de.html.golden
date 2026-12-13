@@ -24,7 +24,7 @@
 <span class="oa-collection-badges">
 <span class="oa-badge">Vegetarian</span>
 </span>
-<span class="oa-collection-field" data-field="cuisines">
+<span class="oa-collection-field oa-collection-field-first" data-field="cuisines">
 <span class="oa-collection-label">Cuisines</span>
 <span class="oa-collection-value">crepes</span>
 </span>

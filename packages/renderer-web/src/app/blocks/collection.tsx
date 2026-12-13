@@ -204,8 +204,12 @@ function Texts({
           ))}
         </span>
       ) : null}
-      {fields.map((l) => (
-        <span class="oa-collection-field" data-field={l.name}>
+      {fields.map((l, i) => (
+        <span
+          class={`oa-collection-field${i === 0 ? " oa-collection-field-first" : ""}`}
+          data-field={l.name}
+        >
+          {/* The name, then the value, as one line that wraps. */}
           <span class="oa-collection-label">{l.label}</span>
           <span class="oa-collection-value">{l.value}</span>
         </span>
@@ -251,9 +255,9 @@ const css = `
 .oa-collection-subtitle{${tight("subheadline")};color:var(--muted)}
 .oa-collection-text{${tight("subheadline")};color:color-mix(in srgb,var(--text) 85%,transparent);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .oa-collection-badges{display:flex;flex-wrap:wrap;gap:6px;padding-block-start:2px}
-.oa-collection-field{display:flex;flex-direction:column;gap:1px;padding-block-start:2px}
-.oa-collection-label{${tight("caption", "semibold")};color:var(--muted)}
-.oa-collection-value{${tight("subheadline")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.oa-collection-field{${tight("footnote")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.oa-collection-field-first{padding-block-start:2px}
+.oa-collection-label{font-weight:600;color:var(--muted);margin-inline-end:.5em}
 .oa-collection-link{display:flex;align-items:center;gap:4px;padding-block-start:2px;${tight("subheadline", "semibold")};color:var(--primary-text)}
 .oa-collection-link>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oa-collection-link>svg{flex:none}

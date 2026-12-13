@@ -45,6 +45,10 @@ export const COUNTDOWN_CLOCK = "[data-odeon-countdown-clock]";
 export const COUNTDOWN_UNIT_ATTR = "data-odeon-countdown-unit";
 export const COUNTDOWN_VALUE = "[data-odeon-countdown-value]";
 export const COUNTDOWN_LABEL = "[data-odeon-countdown-label]";
+/** On a value: the digits it has at least (`2` writes `06`). */
+export const COUNTDOWN_PAD_ATTR = "data-odeon-countdown-pad";
+/** On a unit: `hide` leaves the unit out while it is at zero. */
+export const COUNTDOWN_ZERO_ATTR = "data-odeon-countdown-zero";
 
 // The image block's carousel.
 export const CAROUSEL = "[data-odeon-carousel]";

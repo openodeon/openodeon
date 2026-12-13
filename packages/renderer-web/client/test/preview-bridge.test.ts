@@ -9,6 +9,7 @@ import {
   PREVIEW_RENDER,
   PREVIEW_RENDER_ERROR,
   PREVIEW_RENDERED,
+  PREVIEW_SCROLL,
   PREVIEW_REVEAL,
   PREVIEW_SELECT,
 } from "../../src/preview-messages.ts";
@@ -251,6 +252,43 @@ describe("framed", () => {
     // The second look, a frame later, leaves the position where it belongs.
     await new Promise((r) => requestAnimationFrame(r));
     expect(y).toBe(480);
+  });
+
+  it("opens another screen of the app at its top, and says how far a screen is scrolled", async () => {
+    const screen = (id: string) =>
+      page(START).replace('data-page="page"', `data-app-screen="${id}"`);
+    render(screen("home"), 1);
+    let y = 480;
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => y);
+    vi.spyOn(window, "scrollTo").mockImplementation(((_x: number, top: number) => {
+      y = top;
+    }) as typeof window.scrollTo);
+    posted.length = 0;
+    // The same screen drawn again stays where it is.
+    render(screen("home").replace("Old heading", "New heading"), 2);
+    expect(y).toBe(480);
+    expect(messages()).toEqual([
+      { type: PREVIEW_SCROLL, y: 480 },
+      { type: PREVIEW_RENDERED, id: 2 },
+    ]);
+    posted.length = 0;
+    render(screen("lineup"), 3);
+    expect(y).toBe(0);
+    expect(messages()).toEqual([
+      { type: PREVIEW_SCROLL, y: 0 },
+      { type: PREVIEW_RENDERED, id: 3 },
+    ]);
+    // A scroll is told once a frame.
+    await new Promise((r) => requestAnimationFrame(r));
+    posted.length = 0;
+    y = 300;
+    window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((r) => requestAnimationFrame(r));
+    expect(messages()).toEqual([{ type: PREVIEW_SCROLL, y: 300 }]);
+    // Back to a page that is no app screen, for the tests after this one.
+    vi.restoreAllMocks();
+    render(page(START), 4);
   });
 
   it("answers odeon:render-error with the id when the morph fails", () => {

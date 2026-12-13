@@ -14,7 +14,12 @@ export default defineAppBlock({
     if (!link) return null;
     return (
       <div class="oa-button">
-        <ActionLabel title={link.label} secondary={variant === "secondary"} href={link.href} />
+        <ActionLabel
+          title={link.label}
+          secondary={variant === "secondary"}
+          opensPage={link.kind === "browser"}
+          href={link.href}
+        />
       </div>
     );
   },

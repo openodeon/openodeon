@@ -18,11 +18,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Doors open</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main gate</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">30 min</span>
-</p>
+<p class="oa-schedule-row-meta">Main gate · 30 min</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -47,11 +43,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Making of the festival</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -76,11 +68,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Les Étoiles</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr 30 min</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · 1 hr 30 min</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -105,11 +93,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Night Shift</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 hr</span>
-</p>
+<p class="oa-schedule-row-meta">The Club · 2 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -134,11 +118,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Aurore</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 hr</span>
-</p>
+<p class="oa-schedule-row-meta">The Club · 2 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -169,11 +149,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Exhibition match</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr 30 min</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 hr 30 min</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -198,11 +174,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Sound engineering 101</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Talks tent</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr</span>
-</p>
+<p class="oa-schedule-row-meta">Talks tent · 1 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -227,13 +199,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Midnight Choir</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>2 times</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · 1 hr · 2 times</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -257,9 +223,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Secret set</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -290,13 +254,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Les Étoiles</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>with Aurore</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">1 hr</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · with Aurore · 1 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -321,17 +279,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Midnight Choir</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main stage</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>Closing concert</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>with Les Étoiles</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">2 hr</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>2 times</span>
-</p>
+<p class="oa-schedule-row-meta">Main stage · Closing concert · with Les Étoiles · 2 hr · 2 times</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -356,11 +304,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Last shuttle</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">Main gate</span>
-<span class="oa-schedule-row-dot">·</span>
-<span class="oa-schedule-row-length">30 min</span>
-</p>
+<p class="oa-schedule-row-meta">Main gate · 30 min</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -386,9 +330,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Silent disco</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-place">The Club</span>
-</p>
+<p class="oa-schedule-row-meta">The Club</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>

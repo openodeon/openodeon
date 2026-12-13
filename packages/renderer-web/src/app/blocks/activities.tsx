@@ -215,13 +215,17 @@ const css = `
 .oa-acts-picture{position:relative;display:block}
 .oa-acts-image{aspect-ratio:4/3;border-radius:var(--radius)}
 .oa-acts-initials,.oa-acts-thumb-initials{position:absolute;inset:0;display:grid;place-items:center;color:rgb(255 255 255/.95)}
-.oa-acts-initials{font-family:ui-rounded,'SF Pro Rounded',system-ui,sans-serif;font-size:32px;font-weight:700}
+.oa-acts-initials{font-family:var(--font-initials);font-size:32px;font-weight:700}
 .oa-acts-thumb-initials{${text("headline", "bold")}}
 .oa-acts-heart{position:absolute;inset-block-start:2px;inset-inline-end:2px}
 .oa-acts-texts{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
 .oa-acts-card>.oa-acts-texts{padding-inline:2px}
+/* A card's lines are as tall as SwiftUI sets them: the font's own height, 1.1934 of its size. */
+.oa-acts-card .oa-acts-title{margin-block:-.86px}
+.oa-acts-card .oa-acts-when{margin-block:-1.05px}
+.oa-acts-card :is(.oa-acts-type,.oa-acts-times){margin-block:-1.24px}
 .oa-acts-type{${text("footnote", "semibold")};color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.oa-acts-title{${text("headline")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-block-size:44px}
+.oa-acts-title{${text("headline")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .oa-acts-when{${text("subheadline")};color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oa-acts-times{${text("footnote")};color:var(--muted)}
 .oa-acts-rows{margin-inline:var(--inset)}

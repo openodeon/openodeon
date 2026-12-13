@@ -191,7 +191,7 @@ const css = `
 .oa-lineup-image{aspect-ratio:1;border-radius:var(--radius)}
 .oa-lineup-card-large .oa-lineup-image{aspect-ratio:16/10}
 .oa-lineup-initials,.oa-lineup-thumb-initials{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
-.oa-lineup-initials{font-family:ui-rounded,'SF Pro Rounded',system-ui,sans-serif;font-size:32px;font-weight:700;color:rgb(255 255 255/.95)}
+.oa-lineup-initials{font-family:var(--font-initials);font-size:32px;font-weight:700;color:rgb(255 255 255/.95)}
 .oa-lineup-card-large .oa-lineup-initials{font-size:48px}
 .oa-lineup-heart{position:absolute;inset-block-start:2px;inset-inline-end:2px}
 .oa-lineup-texts{display:flex;flex-direction:column;gap:2px;min-inline-size:0}

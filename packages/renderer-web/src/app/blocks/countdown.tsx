@@ -4,22 +4,20 @@
  * the event has a window, which a venue never has) or until the organizer's instant (`at`).
  * Nothing once the target has passed, or without one.
  *
- * - `blocks`: the heading, a tile per unit with large digits, and the text, on a gradient of the
- *   primary and accent colours.
- * - `inline`: a clock on a disc, then the heading, the time left and the text, on one card.
+ * - `blocks`: a card in the theme's surface: the heading, a raised tile per unit (days, hours,
+ *   minutes, seconds) with its number large in the primary colour and its unit under it, the text.
+ * - `inline`: one row on a wash of the primary: a clock, then the heading, the time left in words
+ *   (`7 days 12 hours 0 minutes 0 seconds`, days and hours only when there are some) and the text.
  *
- * The figures are those of `ctx.now`, as the app draws them: days, hours, minutes and seconds.
- * The frame's runtime (`client/countdown.ts`) then keeps the days, hours and minutes current
- * through the `data-odeon-countdown…` hooks, a started minute counting as one. It drives no
- * seconds, so what shows them (`oa-countdown-still`) leaves once the runtime has run, and what
- * only the runtime keeps right (`oa-countdown-moving`) shows from then on. The runtime says it has
- * run by unhiding the first `[data-odeon-countdown-clock]`, an empty marker here.
+ * The figures are those of `ctx.now`. The frame's runtime (`client/countdown.ts`) then keeps them
+ * current second by second through the `data-odeon-countdown…` hooks, as the app's clock does.
  */
 import { countdownBlock, msg, type MessageDescriptor } from "@openodeon/schema";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
 import { TEXT_STYLES, type TextStyle, type TextWeight } from "../tokens.ts";
-import { Card, Svg, sp, text } from "../ui.tsx";
+import { alpha } from "../css.ts";
+import { Svg, sp, text } from "../ui.tsx";
 
 const messages = {
   startsIn: msg("app.default.startsIn", "Starts in"),
@@ -117,10 +115,8 @@ function unitLabel(ctx: AppContext, message: MessageDescriptor, count: number): 
   return phrase;
 }
 
-/** The marker the runtime unhides once it has written the figures. */
-function Running() {
-  return <span class="oa-countdown-running" data-odeon-countdown-clock hidden />;
-}
+const UNITS = ["days", "hours", "minutes", "seconds"] as const;
+type Unit = (typeof UNITS)[number];
 
 function Tiles({
   ctx,
@@ -134,14 +130,16 @@ function Tiles({
   body: string | undefined;
 }) {
   const digits = numberFormat(ctx, { minimumIntegerDigits: 2, useGrouping: false });
-  const driven = ["days", "hours", "minutes"] as const;
+  // The raised surface, or the background when the palette's raised surface is its surface.
+  const { surface, surfaceRaised } = ctx.tokens.colors;
+  const flat = surface.toLowerCase() === surfaceRaised.toLowerCase();
   return (
-    <div class="oa-countdown-tiles">
+    <div class={`oa-countdown-tiles${flat ? " oa-countdown-tiles-flat" : ""}`}>
       <p class="oa-countdown-tiles-heading">{heading}</p>
       <div class="oa-countdown-units" role="timer">
-        {driven.map((unit) => (
+        {UNITS.map((unit) => (
           <span class="oa-countdown-unit" data-odeon-countdown-unit={unit}>
-            <b class="oa-countdown-value" data-odeon-countdown-value>
+            <b class="oa-countdown-value" data-odeon-countdown-value data-odeon-countdown-pad="2">
               {digits.format(parts[unit])}
             </b>
             <small
@@ -153,84 +151,45 @@ function Tiles({
             </small>
           </span>
         ))}
-        <span class="oa-countdown-unit oa-countdown-still">
-          <b class="oa-countdown-value">{digits.format(parts.seconds)}</b>
-          <small class="oa-countdown-label">
-            {unitLabel(ctx, messages.seconds, parts.seconds)}
-          </small>
-        </span>
       </div>
       {body ? <p class="oa-countdown-tiles-text">{body}</p> : null}
     </div>
   );
 }
 
-const SHORT_UNITS = { days: "day", hours: "hour", minutes: "minute" } as const;
-type ShortUnit = keyof typeof SHORT_UNITS;
-
-/** What separates the units of a duration in the locale: `, ` in `6 days, 5 hr`. */
-function unitSeparator(ctx: AppContext): string {
-  try {
-    const parts = new Intl.ListFormat(ctx.locale, { type: "unit", style: "short" }).formatToParts([
-      "a",
-      "b",
-      "c",
-    ]);
-    return parts.find((p) => p.type === "literal")?.value ?? ", ";
-  } catch {
-    return ", ";
-  }
-}
-
 /**
- * The time left on one line (`short`): `107 days, 5 hr, 18 min` in the locale, units at zero left
- * out, or `05:18:07` within the last day. Beside it, hidden until the runtime runs, the same
- * units as cells the runtime writes: each a number and its abbreviated unit.
+ * The time left in words (`short`): each unit as its counted phrase, days and hours only when
+ * there are some. Every unit is written, the ones left out hidden, so the runtime can bring one
+ * back: its number and its unit are the cells the runtime writes.
  */
 function Short({ ctx, parts }: { ctx: AppContext; parts: Parts }) {
-  const format = (unit: ShortUnit) =>
-    numberFormat(ctx, { style: "unit", unit: SHORT_UNITS[unit], unitDisplay: "short" });
-  const separator = unitSeparator(ctx);
-  const two = (n: number) => String(n).padStart(2, "0");
-  const units: ShortUnit[] = parts.days > 0 ? ["days", "hours", "minutes"] : ["hours", "minutes"];
-  const still =
-    parts.days > 0
-      ? units
-          .filter((unit) => parts[unit] > 0)
-          .map((unit) => format(unit).format(parts[unit]))
-          .join(separator)
-      : `${two(parts.hours)}:${two(parts.minutes)}:${two(parts.seconds)}`;
-  const unitOf = (unit: ShortUnit, n: number) =>
-    format(unit)
-      .formatToParts(n)
-      .find((p) => p.type === "unit")?.value ?? "";
   return (
     <p class="oa-countdown-short" role="timer">
-      <span class="oa-countdown-still">{still}</span>
-      <span class="oa-countdown-moving">
-        {units.map((unit, i) => {
-          const shown = format(unit).formatToParts(parts[unit]);
-          const first = shown.findIndex((p) => p.type !== "unit" && p.type !== "literal");
-          return (
-            <>
-              {i > 0 ? separator : null}
-              <span data-odeon-countdown-unit={unit}>
-                {shown.map((p, at) =>
-                  p.type === "unit" ? (
-                    <span data-odeon-countdown-label {...pluralForms(ctx, (n) => unitOf(unit, n))}>
-                      {p.value}
-                    </span>
-                  ) : p.type === "literal" ? (
-                    p.value
-                  ) : at === first ? (
-                    <span data-odeon-countdown-value>{String(parts[unit])}</span>
-                  ) : null,
-                )}
-              </span>
-            </>
-          );
-        })}
-      </span>
+      {UNITS.map((unit: Unit, i) => {
+        const count = parts[unit];
+        const label = (
+          <span
+            data-odeon-countdown-label
+            {...pluralForms(ctx, (n) => unitLabel(ctx, messages[unit], n))}
+          >
+            {unitLabel(ctx, messages[unit], count)}
+          </span>
+        );
+        const value = <span data-odeon-countdown-value>{String(count)}</span>;
+        // Most languages put the number first; one that does not keeps its order.
+        const numberFirst = /^\s*\p{Nd}/u.test(ctx.t(messages[unit], { count }));
+        return (
+          <>
+            <span
+              data-odeon-countdown-unit={unit}
+              data-odeon-countdown-zero={i < 2 ? "hide" : undefined}
+              hidden={i < 2 && count === 0}
+            >
+              {numberFirst ? value : label} {numberFirst ? label : value}
+            </span>{" "}
+          </>
+        );
+      })}
     </p>
   );
 }
@@ -247,11 +206,11 @@ function Inline({
   body: string | undefined;
 }) {
   return (
-    <Card class="oa-countdown-inline">
-      <span class="oa-countdown-disc">
+    <div class="oa-countdown-inline">
+      <span class="oa-countdown-clock">
         <Svg>
-          <circle cx="12" cy="12" r="11" fill="currentColor" stroke="none" />
-          <path d="M12 6.5V12l3.5 2" stroke="var(--primary)" />
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 7v5l3.2 2" />
         </Svg>
       </span>
       <div class="oa-countdown-texts">
@@ -259,7 +218,7 @@ function Inline({
         <Short ctx={ctx} parts={parts} />
         {body ? <p class="oa-countdown-inline-text">{body}</p> : null}
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -276,27 +235,25 @@ function tight(style: TextStyle, weight?: TextWeight): string {
   return `${text(style, weight)};margin-block:${trim(style)}px`;
 }
 
-const live = ".oa-countdown:has(.oa-countdown-running:not([hidden]))";
 const css = `
 /* A text reads in its own direction, aligned as the screen is (as a SwiftUI Text). */
 .oa-countdown :is(.oa-countdown-tiles-heading,.oa-countdown-tiles-text,.oa-countdown-inline-heading,.oa-countdown-inline-text){unicode-bidi:plaintext;text-align:match-parent}
 .oa-countdown{padding-inline:var(--inset)}
-.oa-countdown-running,.oa-countdown-moving{display:none}
-${live} .oa-countdown-still{display:none}
-${live} .oa-countdown-moving{display:inline}
-.oa-countdown-tiles{display:flex;flex-direction:column;gap:${sp(14)};padding:calc(${sp(14)} + 4px);border-radius:var(--radius);color:var(--on-primary);background:linear-gradient(to bottom right,var(--primary),var(--accent))}
-.oa-countdown-tiles-heading{${tight("headline")};opacity:.92}
-.oa-countdown-tiles-text{${tight("subheadline")};opacity:.9}
+.oa-countdown-tiles{display:flex;flex-direction:column;gap:12px;padding:round(${sp(16)},1px);border-radius:var(--radius);background:var(--surface)}
+.oa-countdown-tiles-heading{${tight("headline")};color:var(--text);padding-inline-start:2px}
+.oa-countdown-tiles-text{${tight("subheadline")};color:var(--muted);padding-inline-start:2px}
 .oa-countdown-units{display:flex;gap:8px}
-.oa-countdown-unit{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-inline-size:0;padding-block:10px;border-radius:max(4px,var(--radius-small));background:rgb(255 255 255/.16)}
-.oa-countdown-value{font-family:ui-rounded,'SF Pro Rounded',var(--font);font-size:32px;line-height:38px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.oa-countdown-label{${text("caption2", "bold")};text-transform:uppercase;white-space:nowrap;opacity:.85}
-.oa-countdown-inline{display:flex;align-items:center;gap:12px;padding:12px}
-.oa-countdown-disc{display:grid;place-items:center;inline-size:40px;block-size:40px;flex:none;border-radius:50%;font-size:18px;color:var(--on-primary);background:var(--primary)}
-.oa-countdown-texts{display:flex;flex-direction:column;gap:2px;flex:1;min-inline-size:0}
-.oa-countdown-inline-heading{${tight("subheadline")};color:var(--muted)}
-.oa-countdown-short{${tight("headline")};font-variant-numeric:tabular-nums;color:var(--text)}
-.oa-countdown-inline-text{${tight("footnote")};color:var(--muted)}
+.oa-countdown-unit{display:flex;flex-direction:column;align-items:center;flex:1;min-inline-size:0;padding-block:14px;border-radius:var(--radius-small);background:var(--surface-raised)}
+.oa-countdown-tiles-flat .oa-countdown-unit{background:var(--bg)}
+.oa-countdown-value{font-family:var(--font-display);font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text)}
+.oa-countdown-label{${tight("caption", "semibold")};white-space:nowrap;color:var(--muted)}
+.oa-countdown-inline{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:min(calc(var(--radius-small) + 6px),26px);background:${alpha("var(--primary-text)", 12)}}
+.oa-dark .oa-countdown-inline{background:${alpha("var(--primary-text)", 26)}}
+.oa-countdown-clock{display:grid;place-items:center;inline-size:20px;block-size:20px;flex:none;font-size:19px;stroke-width:2.2;color:var(--primary-text)}
+.oa-countdown-texts{display:flex;flex-direction:column;flex:1;min-inline-size:0}
+.oa-countdown-inline-heading{${tight("caption")};color:var(--muted)}
+.oa-countdown-short{${tight("subheadline", "semibold")};font-variant-numeric:tabular-nums;color:var(--primary-text)}
+.oa-countdown-inline-text{${tight("caption")};color:var(--muted)}
 `;
 
 export default defineAppBlock({
@@ -312,7 +269,6 @@ export default defineAppBlock({
     const heading = props.heading ?? ctx.t(messages.startsIn);
     return (
       <div class="oa-countdown" data-odeon-countdown={instant}>
-        <Running />
         {variant === "inline" ? (
           <Inline ctx={ctx} parts={parts} heading={heading} body={props.text} />
         ) : (

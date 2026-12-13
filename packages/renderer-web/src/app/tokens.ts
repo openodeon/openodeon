@@ -1,7 +1,7 @@
 /**
  * The app theme as the iPhone app draws it (`apps/ios/Sources/ThemeEngine/ThemeEngine.swift`):
  * the palette with the shell's colours where the theme sets none, the corner radius, the spacing
- * scale of a density, the font design and the motion level. Sizes are CSS pixels, one per point.
+ * scale of a density, the fonts and the motion level. Sizes are CSS pixels, one per point.
  * `test/app/tokens.test.ts` holds these against the Swift source.
  */
 import {
@@ -12,6 +12,8 @@ import {
   type ThemeRadius,
   themeForegrounds,
 } from "@openodeon/schema";
+import { fontFaceRule, roleFont, type FontFace, type ThemeFontFiles } from "../design/theme.ts";
+import type { RenderAssets, RenderUrls } from "../types.ts";
 
 /** Corner radius of cards and pictures per theme radius. */
 export const APP_RADII: Record<ThemeRadius, number> = { none: 0, small: 6, medium: 12, large: 20 };
@@ -46,7 +48,15 @@ export interface AppTokens {
   /** Spacing scale: 1 is regular. */
   density: number;
   motion: AppTheme["motion"];
+  /** The system font in the theme's design: what a role without a family is drawn in. */
   fontFamily: string;
+  /**
+   * The stack of each role: the theme's own font file or its family over the system font, else
+   * the system font alone. `display` draws the titles (`DISPLAY_STYLES`), `body` everything else.
+   */
+  fonts: { display: string; body: string };
+  /** The faces the theme names, each once: the files the document loads. */
+  faces: FontFace[];
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -85,9 +95,17 @@ export function isDark(background: string): boolean {
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! < 0.179;
 }
 
-export function appTokens(theme: AppTheme): AppTokens {
+/**
+ * The tokens of an app theme. `files` are its own font files that can be drawn
+ * (`themeFontFiles`): without them a role with a file is drawn as its family, else the system font.
+ */
+export function appTokens(theme: AppTheme, files: ThemeFontFiles = {}): AppTokens {
   const colors = appPalette(theme);
   const radius = APP_RADII[theme.radius ?? "medium"] ?? APP_RADII.medium;
+  const fontFamily = FONT_STACKS[theme.fontDesign] ?? FONT_STACKS.default;
+  const display = roleFont(theme.fonts, files, "display", fontFamily);
+  const body = roleFont(theme.fonts, files, "body", fontFamily);
+  const faces = [display, body].filter((f) => f !== undefined);
   return {
     colors,
     foregrounds: themeForegrounds(colors),
@@ -96,7 +114,9 @@ export function appTokens(theme: AppTheme): AppTokens {
     smallRadius: Math.max(0, radius * 0.6),
     density: APP_DENSITY_SCALE[theme.density] ?? 1,
     motion: theme.motion ?? "full",
-    fontFamily: FONT_STACKS[theme.fontDesign] ?? FONT_STACKS.default,
+    fontFamily,
+    fonts: { display: display?.stack ?? fontFamily, body: body?.stack ?? fontFamily },
+    faces: faces.filter((f, i) => faces.findIndex((x) => x.family === f.family) === i),
   };
 }
 
@@ -121,11 +141,24 @@ export function tokensCss(t: AppTokens): string {
     "--radius": `${t.radius}px`,
     "--radius-small": `${t.smallRadius}px`,
     "--d": String(t.density),
-    "--font": t.fontFamily,
+    "--font": t.fonts.body,
+    "--font-display": t.fonts.display,
+    // A placeholder's initials: the display family, else the rounded system font.
+    "--font-initials": t.fonts.display === t.fontFamily ? FONT_STACKS.rounded : t.fonts.display,
+    "--font-system": t.fontFamily,
   };
   return `:root{${Object.entries(vars)
     .map(([k, v]) => `${k}:${v}`)
     .join(";")};color-scheme:${t.dark ? "dark" : "light"}}`;
+}
+
+/**
+ * `@font-face` rules for the fonts the theme names: the website's files, which the apps carry as
+ * `apps/fonts`, and the theme's own files, which the apps download. A theme that names none loads
+ * nothing.
+ */
+export function appFontFaceCss(t: AppTokens, urls: RenderUrls, assets: RenderAssets): string {
+  return t.faces.map((f) => fontFaceRule(f, urls, assets)).join("");
 }
 
 /**
@@ -150,14 +183,19 @@ export type TextStyle = keyof typeof TEXT_STYLES;
 const WEIGHTS = { regular: 400, medium: 500, semibold: 600, bold: 700, heavy: 800, black: 900 };
 export type TextWeight = keyof typeof WEIGHTS;
 
+/** The styles the theme's `display` family draws, as the apps do: the titles. */
+export const DISPLAY_STYLES: readonly TextStyle[] = ["largeTitle", "title", "title2", "title3"];
+
 /**
  * A text style as CSS declarations, for a block's stylesheet: `.x{${text("title2", "bold")}}`.
- * `headline` is semibold unless told otherwise, the others regular.
+ * `headline` is semibold unless told otherwise, the others regular. A title is in the theme's
+ * `display` family, any other style in its `body` family.
  */
 export function text(style: TextStyle, weight?: TextWeight): string {
   const [size, line] = TEXT_STYLES[style];
   const w = WEIGHTS[weight ?? (style === "headline" ? "semibold" : "regular")];
-  return `font-size:${size}px;line-height:${line}px;font-weight:${w}`;
+  const family = DISPLAY_STYLES.includes(style) ? "var(--font-display)" : "var(--font)";
+  return `font-family:${family};font-size:${size}px;line-height:${line}px;font-weight:${w}`;
 }
 
 /** A length scaled by the theme's density, as the app's `theme.spacing(n)`: `${sp(24)}`. */

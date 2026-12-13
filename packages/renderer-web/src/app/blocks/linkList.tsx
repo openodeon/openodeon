@@ -70,7 +70,12 @@ export default defineAppBlock({
         {variant === "buttons" ? (
           <div class="oa-linklist-buttons">
             {links.map((link) => (
-              <ActionLabel title={link.label} secondary href={link.href} />
+              <ActionLabel
+                title={link.label}
+                secondary
+                opensPage={link.kind === "browser"}
+                href={link.href}
+              />
             ))}
           </div>
         ) : (

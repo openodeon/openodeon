@@ -113,12 +113,21 @@ export function syncHead(head: HTMLHeadElement, next: HTMLHeadElement): void {
   }
 }
 
-/** Applies a whole HTML document (a `renderSite` result) to `doc` in place. Throws when it cannot. */
+/** On the document of an app screen (`renderAppScreen`): the screen's id. */
+export const APP_SCREEN_ATTR = "data-app-screen";
+
+/**
+ * Applies a whole HTML document (a `renderSite` or `renderAppScreen` result) to `doc` in place.
+ * Throws when it cannot. The page stays scrolled where it was, but when the document becomes
+ * another screen of the app, which opens at its top as a tab of the app does.
+ */
 export function morphDocument(doc: Document, html: string): void {
   const win = doc.defaultView;
   if (!win) throw new Error("document has no window");
   const next = new win.DOMParser().parseFromString(html, "text/html");
-  const { scrollX, scrollY } = win;
+  const shown = doc.documentElement.getAttribute(APP_SCREEN_ATTR);
+  const other = shown !== null && next.documentElement.getAttribute(APP_SCREEN_ATTR) !== shown;
+  const { scrollX, scrollY } = other ? { scrollX: 0, scrollY: 0 } : win;
 
   syncRoot(doc.documentElement, next.documentElement);
   syncHead(doc.head, next.head);

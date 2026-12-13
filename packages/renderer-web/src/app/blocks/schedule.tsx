@@ -34,7 +34,7 @@ import {
 } from "@openodeon/schema";
 import type { Child } from "hono/jsx";
 import type { BlockPropsOf } from "../../blocks/contract.ts";
-import type { AppContext } from "../contract.ts";
+import type { AppBarItem, AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
 import { appGroupPromo, appListParts } from "../promo.tsx";
 import { sessionMeta } from "../session-meta.ts";
@@ -303,34 +303,15 @@ function SessionRow({
       <i class="oa-schedule-row-category" style={color ? `background:${color}` : undefined} />
       <div class="oa-schedule-row-texts">
         <p class="oa-schedule-row-title">{s.title}</p>
-        {status ? (
-          <span class="oa-schedule-row-cancelled">
-            <Badge text={status} />
-          </span>
-        ) : null}
-        {meta.length ? (
-          <p class="oa-schedule-row-meta">
-            {meta.map((part, i) => (
-              <>
-                {i > 0 ? <span class="oa-schedule-row-dot">·</span> : null}
-                <span
-                  class={
-                    part === place
-                      ? "oa-schedule-row-place"
-                      : part === length
-                        ? "oa-schedule-row-length"
-                        : undefined
-                  }
-                >
-                  {part}
-                </span>
-              </>
-            ))}
-          </p>
-        ) : null}
+        {meta.length ? <p class="oa-schedule-row-meta">{meta.join(" · ")}</p> : null}
         <span class="oa-schedule-row-live">
           <Badge text={ctx.t(m.live)} filled />
         </span>
+        {status ? (
+          <span class="oa-schedule-row-cancelled">
+            <Badge text={status.text} neutral={!status.selling} />
+          </span>
+        ) : null}
       </div>
       <span class="oa-schedule-row-space" />
       <FavoriteHeart ctx={ctx} item={favoriteKey(s)} />
@@ -448,7 +429,7 @@ function ScheduleHeader({
 }: {
   ctx: AppContext;
   data: ScheduleData;
-  controls: Child;
+  controls?: Child;
 }) {
   return (
     <div class="oa-schedule-header">
@@ -655,24 +636,15 @@ export default defineAppBlock({
       </section>
     );
   },
-  // The app has the favorites filter and the timetable/list switch in its navigation bar. The
-  // bar is the frame's, so they are at the trailing edge of the pinned header here.
+  // The app has the favorites filter and the timetable/list switch in its navigation bar, which
+  // is the frame's: `bar` names them and the frame draws them.
   screen: ({ ctx, block, props, variant }) => {
     const data = scheduleData(ctx, props, variant, true);
     if (data.all.length === 0) return null;
     return (
       <section class="oa-schedule-screen">
         <div class="oa-schedule-pinned">
-          <ScheduleHeader
-            ctx={ctx}
-            data={data}
-            controls={
-              <>
-                <FavoritesOnlyButton ctx={ctx} data={data} />
-                {data.timetable ? <ScheduleModeButton ctx={ctx} data={data} /> : null}
-              </>
-            }
-          />
+          <ScheduleHeader ctx={ctx} data={data} />
         </div>
         <div class="oa-schedule oa-schedule-whole">
           <Heading text={props.heading} />
@@ -680,5 +652,31 @@ export default defineAppBlock({
         </div>
       </section>
     );
+  },
+  bar: ({ ctx, props, variant }) => {
+    const data = scheduleData(ctx, props, variant, true);
+    if (data.all.length === 0) return [];
+    const query = (params: Record<string, string | undefined>) =>
+      selfHref(ctx, params).split("?")[1] ?? "";
+    const items: AppBarItem[] = [
+      {
+        id: "favorites",
+        icon: "heart",
+        label: ctx.t(m.favoritesOnly),
+        query: query({ favorites: data.favoritesOnly ? undefined : "1" }),
+        on: data.favoritesOnly,
+      },
+    ];
+    if (data.timetable) {
+      // The one a tap leads to, as the app's button shows.
+      const next = data.isGrid ? "list" : "grid";
+      items.push({
+        id: "view",
+        icon: next,
+        label: ctx.t(next === "grid" ? m.viewGrid : m.viewList),
+        query: query({ view: next === "list" ? "list" : undefined }),
+      });
+    }
+    return items;
   },
 });

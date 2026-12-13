@@ -13,6 +13,7 @@ const noBar = (s: string) => `${s}{scrollbar-width:none}${s}::-webkit-scrollbar{
 export const scheduleCss = `
 .oa-schedule{display:flex;flex-direction:column;gap:${sp(12)}}
 .oa-schedule-header{display:flex;flex-direction:column;gap:8px}
+.oa-schedule-header:empty{display:none}
 .oa-schedule-header-row{display:flex;align-items:center;gap:4px}
 .oa-schedule-header-fill{flex:1}
 .oa-schedule-header-day{flex:1;min-inline-size:0;padding-inline-start:calc(var(--inset) + 4px)}
@@ -62,10 +63,7 @@ ${noBar(".oa-schedule-days")}
 .oa-schedule-row-category{flex:none;align-self:stretch;inline-size:3px;min-block-size:36px;border-radius:2px;background:${alpha("var(--primary-icon)", 60)}}
 .oa-schedule-row-texts{flex:0 1 auto;min-inline-size:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .oa-schedule-row-title{${text("body", "semibold")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.oa-schedule-row-meta{display:flex;max-inline-size:100%;white-space:nowrap;${text("subheadline")};line-height:19px;color:var(--muted)}
-.oa-schedule-row-place{min-inline-size:0;overflow:hidden;text-overflow:ellipsis}
-.oa-schedule-row-dot{flex:none;padding-inline:4px}
-.oa-schedule-row-length{flex:none}
+.oa-schedule-row-meta{max-inline-size:100%;${text("subheadline")};line-height:19px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .oa-schedule-row-live{display:none;padding-block-start:2px}
 .oa-schedule-row[data-odeon-now] .oa-schedule-row-live{display:flex}
 .oa-schedule-row-space{flex:1;min-inline-size:4px}
@@ -111,12 +109,18 @@ ${noBar(".oa-schedule-scroll")}
 .oa-agenda-doors{font-weight:400;color:var(--muted)}
 .oa-agenda-thumb{flex:none;inline-size:48px;block-size:48px;border-radius:calc(var(--radius) * .5)}
 .oa-agenda-divider-day{margin-inline-start:0}
+/* A row of the agenda is as tall as its texts, each line the font's own height as SwiftUI sets it. */
+.oa-agenda-row .oa-schedule-row-title{margin-block:-.86px}
+.oa-agenda-row .oa-schedule-row-meta,.oa-agenda-row .oa-agenda-when{line-height:18px}
+.oa-agenda-month{gap:${sp(18)}}
+.oa-agenda-month>.oa-schedule-group-head{padding-block:6px}
 .oa-calendar{display:flex;flex-direction:column;gap:${sp(12)}}
 .oa-calendar-head{display:flex;align-items:center;gap:2px;padding-inline:calc(var(--inset) + 4px) var(--inset)}
 .oa-calendar-month{flex:1;min-inline-size:0}
 .oa-calendar-today{display:grid;place-items:center;min-block-size:44px;padding-inline:8px;${text("subheadline", "semibold")};color:var(--primary-text)}
 .oa-month{display:flex;flex-direction:column;gap:4px;padding-inline:var(--inset)}
 .oa-month-weekdays,.oa-month-days{display:grid;grid-template-columns:repeat(7,1fr)}
+.oa-month-days{row-gap:2px}
 .oa-month-weekdays>span{text-align:center;${text("caption", "semibold")};color:var(--muted)}
 .oa-month-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-block-size:44px;color:var(--muted)}
 .oa-month-day>b{display:grid;place-items:center;inline-size:32px;block-size:32px;border-radius:50%;${text("body")};font-variant-numeric:tabular-nums}
@@ -137,6 +141,7 @@ span.oa-month-day{opacity:.45}
 .oa-daypick-month{display:flex;flex-direction:column;gap:8px}
 .oa-daypick-month>.oa-group-heading{padding-inline:calc(var(--inset) + 4px)}
 
-.oa-schedule-pinned{position:sticky;inset-block-start:0;z-index:2;padding-block:2px 8px;background:var(--bg)}
+.oa-schedule-pinned{position:sticky;inset-block-start:var(--safe-top);z-index:2;padding-block:2px 8px;background:var(--bg)}
+.oa-schedule-pinned:has(>.oa-schedule-header:empty){display:none}
 .oa-schedule-whole{padding-block:8px 32px}
 `;

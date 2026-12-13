@@ -35,7 +35,10 @@ const only = asked && asked !== "1" ? asked.split(",") : null;
 export const HEIGHT_TOLERANCE = { points: 12, share: 0.04 };
 
 /** Fixtures not held to the height: `<name>` or `<name>-<config>`, with the reason. */
-export const KNOWN: Record<string, string> = {};
+export const KNOWN: Record<string, string> = {
+  "tickets-1-sale":
+    "the app draws each type's state of the moment (few left, sold out, all in checkouts), which the server answers and the preview does not have: three cards are shorter here",
+};
 
 /**
  * Run in the page: the height of the first image and the mean absolute difference per channel of
@@ -100,6 +103,7 @@ describe.skipIf(!asked)("app screen parity with the iPhone app's golden images",
           // A block that draws nothing is 32 points of padding, as on the app's stage.
           await page.screenshot({
             path: ours,
+            fullPage: true,
             clip: { x: 0, y: 0, width: STAGE_WIDTH, height: Math.max(1, Math.ceil(box.height)) },
           });
           const goldenFile = join(GOLDEN, `block.${id}.png`);

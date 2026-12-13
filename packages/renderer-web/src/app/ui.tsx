@@ -351,8 +351,21 @@ export function tagGroups<T extends { tagIds?: string[] | undefined }>(
 }
 
 /** A small capsule label (`Badge`): "On now", "Pinned". Tinted, or filled in the primary colour. */
-export function Badge({ text, filled }: { text: string; filled?: boolean }) {
-  return <span class={cx("oa-badge", filled && "oa-badge-filled")}>{text}</span>;
+export function Badge({
+  text,
+  filled,
+  neutral,
+}: {
+  text: string;
+  filled?: boolean;
+  /** Tinted in the text colour, not the primary: a state that sells nothing (cancelled, postponed). */
+  neutral?: boolean;
+}) {
+  return (
+    <span class={cx("oa-badge", filled && "oa-badge-filled", neutral && "oa-badge-neutral")}>
+      {text}
+    </span>
+  );
 }
 
 /**

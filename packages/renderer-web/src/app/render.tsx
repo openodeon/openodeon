@@ -5,8 +5,9 @@
  * hand. Pure, like `renderSite`: the snapshot, the data, the clock, the strings and every URL
  * prefix are inputs.
  *
- * The document holds the screen's content only. The bars around it (status, title, tabs) are the
- * frame's, which reads `layout` and `heroFirst` to draw them as the app would.
+ * The document holds the screen's content only. The bars over it (status, title, tabs) are the
+ * frame's, which reads `layout` and `heroFirst` to draw them as the app would, and says how much
+ * of the screen they cover (`insets`): the content scrolls under them, as in the app.
  */
 import type { BlockJson, LayoutSnapshot, Moment } from "@openodeon/schema";
 import { raw } from "hono/html";
@@ -19,17 +20,19 @@ import type { RenderAssets, RenderError, RenderUrls, SiteData } from "../types.t
 import { drawPagePromos, type PromoDrawer } from "../promos.ts";
 import {
   APP_BLOCK_RENDERERS,
+  appBlockBar,
   appBlockCss,
   appPromoRequests,
   renderAppBlock,
   renderAppBlockScreen,
 } from "./blocks/index.tsx";
-import type { AppContext, AppScreen } from "./contract.ts";
+import type { AppBarItem, AppContext, AppScreen } from "./contract.ts";
 import { appCss } from "./css.ts";
 import { APP_EDITION_SKIPPED } from "./editions.ts";
 import { appMessages } from "./messages.ts";
 import { appPromoCss } from "./promo.tsx";
-import { appTokens, tokensCss } from "./tokens.ts";
+import { themeFontFiles } from "../design/theme.ts";
+import { appFontFaceCss, appTokens, tokensCss } from "./tokens.ts";
 import { EmptyState } from "./ui.tsx";
 
 export interface AppRenderInput {
@@ -58,6 +61,12 @@ export interface AppRenderInput {
    * preview holds, new when the editor asks to draw again. Without it the screen shows none.
    */
   promos?: PromoDrawer;
+  /**
+   * What the frame's bars cover of the screen, in points: the status and title bars at the top, the
+   * tab bar at the bottom. The content keeps clear of them and scrolls under them; a hero that
+   * opens the screen runs up under the top ones. Default: nothing.
+   */
+  insets?: { top: number; bottom: number };
   /** Called for each block that threw. */
   onError?: (error: RenderError) => void;
 }
@@ -75,6 +84,8 @@ export interface AppRenderResult {
   heroFirst: boolean;
   /** The screen's title; empty when the snapshot has no such screen. */
   title: string;
+  /** The buttons the screen has in the title bar besides the app's own: a schedule's. */
+  bar: AppBarItem[];
   errors: RenderError[];
 }
 
@@ -104,7 +115,7 @@ export function appContext(input: AppRenderInput, errors: RenderError[] = []): A
     media: input.media ?? "live",
     t: input.t,
     format: eventTimeFormat(locale, snapshot.event, input.now),
-    tokens: appTokens(snapshot.app.theme),
+    tokens: appTokens(snapshot.app.theme, themeFontFiles(snapshot.app.theme, input)),
     favorites: new Set(input.favorites ?? []),
     report(error) {
       errors.push(error);
@@ -131,15 +142,27 @@ export function appContext(input: AppRenderInput, errors: RenderError[] = []): A
 export function appDocument(
   ctx: AppContext,
   body: string,
-  options: { layout?: AppScreenLayout; types?: Iterable<string> } = {},
+  options: {
+    layout?: AppScreenLayout;
+    types?: Iterable<string>;
+    insets?: { top: number; bottom: number };
+  } = {},
 ): string {
-  const css = tokensCss(ctx.tokens) + appCss + appPromoCss + appBlockCss(options.types);
+  const inset = (n: number | undefined) => Math.max(0, Math.round(Number(n) || 0));
+  const css =
+    appFontFaceCss(ctx.tokens, ctx.urls, ctx.assets) +
+    tokensCss(ctx.tokens) +
+    `:root{--safe-top:${inset(options.insets?.top)}px;--safe-bottom:${inset(options.insets?.bottom)}px}` +
+    appCss +
+    appPromoCss +
+    appBlockCss(options.types);
   return `<!doctype html>${String(
     <html
       lang={ctx.locale}
       class={ctx.tokens.dark ? "oa-dark" : undefined}
       data-motion={ctx.tokens.motion}
       data-app-layout={options.layout}
+      data-app-screen={ctx.screen?.id}
       data-odeon-locale={ctx.locale}
     >
       <head>
@@ -205,10 +228,15 @@ export function renderAppScreen(input: AppRenderInput): AppRenderResult {
       .join("")}</main>`;
   }
   return {
-    html: appDocument(ctx, body, { layout, types }),
+    html: appDocument(ctx, body, {
+      layout,
+      types,
+      ...(input.insets ? { insets: input.insets } : {}),
+    }),
     layout,
     heroFirst: layout === "blocks" && heroFirst,
     title: screen?.title ?? "",
+    bar: whole !== null ? appBlockBar(ctx, shown[0]!.block) : [],
     errors,
   };
 }

@@ -8,7 +8,7 @@ import { escapeHtml } from "../../markdown.ts";
 import { blockEdition } from "../../editions.ts";
 import { showsAt } from "../../query.ts";
 import { blockHoldsSlot, type KeyedRequest } from "../../promos.ts";
-import type { AppBlockRenderer, AppContext } from "../contract.ts";
+import type { AppBarItem, AppBlockRenderer, AppContext } from "../contract.ts";
 import { appInEdition } from "../editions.ts";
 import activities from "./activities.tsx";
 import button from "./button.tsx";
@@ -157,5 +157,19 @@ export function renderAppBlockScreen(shown: AppContext, block: BlockJson): strin
   } catch (error) {
     ctx.report({ blockId: block.id, blockType: block.type, error });
     return null;
+  }
+}
+
+/** The title bar's buttons of a block drawn as its whole screen (`renderAppBlockScreen`). */
+export function appBlockBar(shown: AppContext, block: BlockJson): AppBarItem[] {
+  const renderer = APP_BLOCK_RENDERERS.get(block.type);
+  if (!renderer?.bar) return [];
+  const ctx = appInEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
+  if (!ctx) return [];
+  try {
+    return renderer.bar({ ctx, block, props: block.props, variant: variantOf(renderer, block) });
+  } catch {
+    // The screen's own render reports what throws.
+    return [];
   }
 }

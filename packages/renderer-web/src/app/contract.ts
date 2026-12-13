@@ -87,6 +87,22 @@ export type AppBlockRender<D extends BlockDefinition = BlockDefinition> = (
   props: AppBlockProps<D>,
 ) => Child;
 
+/**
+ * A button a screen puts in the app's title bar, after search: a schedule's favorites filter and
+ * its switch between the grid and the list. The bar is the frame's, so the frame draws it; a tap
+ * draws the screen again with `query` as what was picked on it.
+ */
+export interface AppBarItem {
+  id: string;
+  icon: "heart" | "list" | "grid";
+  /** Its accessible name, in the interface locale. */
+  label: string;
+  /** The screen's picks once tapped, as a query string. */
+  query: string;
+  /** A toggle's state; absent for a button that is none. */
+  on?: boolean;
+}
+
 export interface AppBlockRenderer<D extends BlockDefinition = BlockDefinition> {
   definition: D;
   render: AppBlockRender<D>;
@@ -96,6 +112,8 @@ export interface AppBlockRenderer<D extends BlockDefinition = BlockDefinition> {
    * `null` to be drawn as a block like any other.
    */
   screen?: AppBlockRender<D>;
+  /** The buttons the block's whole screen has in the title bar (`screen` draws none of them). */
+  bar?: (props: AppBlockProps<D>) => AppBarItem[];
   /** The block's own CSS. Logical properties only. */
   css: string;
   /** Feeds the block reads besides the source of its `query` prop and `media`. */
@@ -112,6 +130,7 @@ export function defineAppBlock<D extends BlockDefinition>(input: {
   definition: D;
   render: AppBlockRender<D>;
   screen?: AppBlockRender<D>;
+  bar?: AppBlockRenderer<D>["bar"];
   css?: string;
   reads?: readonly FeedName[];
   promo?: AppBlockRenderer<D>["promo"];
@@ -120,6 +139,7 @@ export function defineAppBlock<D extends BlockDefinition>(input: {
     definition: input.definition,
     render: input.render,
     ...(input.screen ? { screen: input.screen } : {}),
+    ...(input.bar ? { bar: input.bar } : {}),
     css: input.css ?? "",
     reads: input.reads ?? [],
     ...(input.promo ? { promo: input.promo } : {}),

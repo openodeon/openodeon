@@ -84,12 +84,15 @@ function sheetChips(
 
 const css = `
 .oa-mapblock{display:flex;flex-direction:column;gap:${sp(12)}}
-.oa-mapscreen{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.oa-mapscreen{position:fixed;inset-inline:0;inset-block:var(--safe-top) 0;overflow:hidden;background:var(--bg)}
 .oa-mapscreen>.oa-map-fill{position:absolute;inset:0;margin:0;border-radius:0;box-shadow:none}
 .oa-mapscreen-empty{position:absolute;inset:0;display:grid;align-content:center;padding-block-end:120px}
 .oa-mapscreen-control{position:absolute;inset-block-start:8px;inset-inline-end:12px;display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:50%;font-size:18px;color:rgb(0 0 0/.8);background:rgb(250 250 250/.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 2px 12px rgb(0 0 0/.15)}
-.oa-mapscreen-sheet{position:absolute;inset-inline:0;inset-block-end:0;display:flex;flex-direction:column;block-size:88px;background:var(--surface);border-start-start-radius:22px;border-start-end-radius:22px;box-shadow:0 -2px 32px rgb(0 0 0/.18)}
-.oa-mapscreen-sheet-chips{block-size:132px}
+.oa-mapscreen-sheet{position:absolute;inset-inline:0;inset-block-end:0;display:flex;flex-direction:column;block-size:calc(88px + var(--safe-bottom));background:var(--surface);border-start-start-radius:22px;border-start-end-radius:22px;box-shadow:0 -2px 32px rgb(0 0 0/.18)}
+.oa-mapscreen-sheet-chips{block-size:calc(132px + var(--safe-bottom))}
+/* The map's own corner controls (the scale, the attribution) stay above the sheet. */
+.oa-mapscreen .maplibregl-ctrl-bottom-left,.oa-mapscreen .maplibregl-ctrl-bottom-right{inset-block-end:calc(88px + var(--safe-bottom))}
+.oa-mapscreen:has(.oa-mapscreen-sheet-chips) :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){inset-block-end:calc(132px + var(--safe-bottom))}
 .oa-mapscreen-grabber{display:grid;place-items:center;min-block-size:20px;flex:none}
 .oa-mapscreen-grabber::before{content:"";inline-size:38px;block-size:5px;border-radius:999px;background:${alpha("var(--muted)", 40)}}
 .oa-mapscreen-browse{display:flex;flex-direction:column;gap:10px}

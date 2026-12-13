@@ -18,9 +18,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Exhibition match</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-length">1 hr 30 min</span>
-</p>
+<p class="oa-schedule-row-meta">1 hr 30 min</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -45,9 +43,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Sound engineering 101</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-length">1 hr</span>
-</p>
+<p class="oa-schedule-row-meta">1 hr</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>
@@ -78,11 +74,7 @@
 </i>
 <div class="oa-schedule-row-texts">
 <p class="oa-schedule-row-title">Midnight Choir</p>
-<p class="oa-schedule-row-meta">
-<span class="oa-schedule-row-length">1 hr</span>
-<span class="oa-schedule-row-dot">·</span>
-<span>2 times</span>
-</p>
+<p class="oa-schedule-row-meta">1 hr · 2 times</p>
 <span class="oa-schedule-row-live">
 <span class="oa-badge oa-badge-filled">On now</span>
 </span>

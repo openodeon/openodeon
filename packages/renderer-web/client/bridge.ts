@@ -5,7 +5,8 @@
  * The editor renders the draft itself and posts `odeon:render` with the whole document. The page
  * is morphed in place (`morph.ts`), `odeon:enhance` is fired on the document so the runtime sets
  * up what is new, and the frame answers `odeon:rendered`, or `odeon:render-error` when the morph
- * threw. `odeon:reveal` scrolls to a block or a region and outlines it.
+ * threw. `odeon:reveal` scrolls to a block or a region and outlines it. An app screen
+ * (`data-app-screen` on the document) tells the editor how far it is scrolled (`odeon:scroll`).
  *
  * Who talks to whom. The frame is sandboxed, its origin is opaque. `preview.html` is served with
  * `frame-ancestors 'self'`, so the one window that can be its parent is a page of the origin the
@@ -20,12 +21,13 @@ import {
   PREVIEW_READY,
   PREVIEW_RENDER_ERROR,
   PREVIEW_RENDERED,
+  PREVIEW_SCROLL,
   type PreviewFrameMessage,
   type PreviewRevealMessage,
 } from "../src/preview-messages.ts";
 import { all, motionAllowed, once } from "./dom.ts";
 import { ENHANCE_EVENT, RUNTIME_ATTR } from "./hooks.ts";
-import { morphDocument, REVEALED_ATTR } from "./morph.ts";
+import { APP_SCREEN_ATTR, morphDocument, REVEALED_ATTR } from "./morph.ts";
 import { elementOf, initPreviewClicks } from "./preview.ts";
 
 const OUTLINE = `[${REVEALED_ATTR}]{outline:2px solid #2f6fed;outline-offset:-2px}`;
@@ -63,6 +65,23 @@ export function initBridge(win: Window): void {
   style.textContent = OUTLINE;
   doc.head.append(style);
 
+  // An app screen says how far it is scrolled: once a frame while it moves, and after a render.
+  const appScreen = () => doc.documentElement.getAttribute(APP_SCREEN_ATTR);
+  let told = false;
+  const tellScroll = () => {
+    told = false;
+    if (appScreen() !== null) post({ type: PREVIEW_SCROLL, y: Math.round(win.scrollY) });
+  };
+  win.addEventListener(
+    "scroll",
+    () => {
+      if (told) return;
+      told = true;
+      win.requestAnimationFrame(tellScroll);
+    },
+    { passive: true },
+  );
+
   win.addEventListener("message", (event: MessageEvent) => {
     if (event.source !== win.parent || (origin !== "*" && event.origin !== origin)) return;
     const data: unknown = event.data;
@@ -74,6 +93,7 @@ export function initBridge(win: Window): void {
       const message = error instanceof Error ? error.message : String(error);
       return post({ type: PREVIEW_RENDER_ERROR, id: data.id, message });
     }
+    tellScroll();
     // A listener that throws is the browser's to report: the DOM is the new render by then.
     doc.dispatchEvent(new (win as Window & typeof globalThis).CustomEvent(ENHANCE_EVENT));
     post({ type: PREVIEW_RENDERED, id: data.id });

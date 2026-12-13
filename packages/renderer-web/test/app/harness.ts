@@ -23,6 +23,7 @@ import {
   type AppRenderInput,
 } from "../../src/app/index.ts";
 import type { Translate } from "../../src/index.ts";
+import type { SiteData } from "../../src/types.ts";
 import { chainOf, fixtureData, promoDrawer, URLS, venueEvent, wireBlock } from "../harness.ts";
 
 /** The app's golden images are taken at this width, and at this instant. */
@@ -112,7 +113,64 @@ export function appSnapshot(
     ],
   }) as LayoutSnapshot;
   if (config.venue) venueEvent(snapshot);
+  if (sells(blocks)) {
+    // The event sells its own tickets: `tickets@1`'s `sale` style draws its types.
+    snapshot.event.ticketsUrl = "https://festival.example/tickets";
+    snapshot.event.ticketsCurrency = "EUR";
+  }
   return snapshot;
+}
+
+const sells = (blocks: StoredBlock[]) =>
+  blocks.some((b) => b.type === "tickets@1" && b.variant === "sale");
+
+/**
+ * The fixture edition's sale as the `ticket-types` feed gives it, the types of the app's golden
+ * images (`BlockGoldenTests.sale`): a pass, day tickets, a free kids' pass, one whose sale opens
+ * later; a type that needs a code and one whose sale ended are left out.
+ */
+const SALE_TYPES = [
+  {
+    n: 1,
+    name: "Full festival pass",
+    scope: "edition",
+    price: 12_000,
+    description: "Every day of the festival, camping not included.",
+  },
+  { n: 2, name: "Friday", scope: "days", price: 4_550, days: ["2027-07-09"] },
+  { n: 3, name: "Saturday", scope: "days", price: 4_550, days: ["2027-07-10"] },
+  { n: 4, name: "Kids' pass", scope: "edition", price: 0, description: "Under 12, with an adult." },
+  {
+    n: 5,
+    name: "Sunday",
+    scope: "days",
+    price: 4_550,
+    days: ["2027-07-11"],
+    saleFrom: "2027-07-05T08:00:00Z",
+  },
+  { n: 6, name: "Crew", scope: "edition", price: 0, requiresCode: true },
+  { n: 7, name: "Early bird", scope: "edition", price: 9_000, saleUntil: "2027-05-01T00:00:00Z" },
+].map(({ n, ...t }, position) => ({
+  id: `71000000-0000-4000-8000-00000000000${n}`,
+  kind: "admission",
+  position,
+  status: "published",
+  schemaVersion: 1,
+  ...t,
+}));
+
+/** `data` with the sale's ticket types. */
+function withSale(data: SiteData): SiteData {
+  return {
+    ...data,
+    query: data.query.bind(data),
+    bySlug: data.bySlug.bind(data),
+    get: data.get.bind(data),
+    list: ((feed: string) =>
+      feed === "ticket-types" ? SALE_TYPES : (data.list?.(feed as never) ?? [])) as NonNullable<
+      SiteData["list"]
+    >,
+  };
 }
 
 /** The render input of the stage, for `renderAppScreen` or `appContext`. */
@@ -124,7 +182,9 @@ export function stageInput(
   return {
     snapshot: appSnapshot(blocks, config),
     screenId: "golden",
-    data: fixtureData("en", STAGE_NOW, config.venue),
+    data: sells(blocks)
+      ? withSale(fixtureData("en", STAGE_NOW, config.venue))
+      : fixtureData("en", STAGE_NOW, config.venue),
     now: STAGE_NOW,
     moment: config.venue ? "open" : "before",
     urls: URLS,

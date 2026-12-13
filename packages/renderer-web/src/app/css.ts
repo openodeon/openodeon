@@ -1,6 +1,8 @@
 /**
  * The app screen's stylesheet: the document, the screen's column of blocks and the pieces every
- * block shares (`ui.tsx`), as the iPhone app lays them out. Sizes are CSS pixels, one per point;
+ * block shares (`ui.tsx`), as the iPhone app lays them out. The frame's bars cover `--safe-top`
+ * and `--safe-bottom` of the screen (`AppRenderInput.insets`): the content keeps clear of them and
+ * scrolls under them. Sizes are CSS pixels, one per point;
  * spacing the app scales by density is `calc(n*var(--d))` (`sp(n)`). A block's own rules live
  * with the block.
  *
@@ -33,10 +35,10 @@ time{font-variant-numeric:tabular-nums}
 .oa-icon{inline-size:1em;block-size:1em;flex:none}
 .oa-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.oa-screen{display:flex;flex-direction:column;gap:${sp(24)};padding-block:8px 32px}
+.oa-screen{display:flex;flex-direction:column;gap:${sp(24)};padding-block:calc(8px + var(--safe-top)) calc(32px + var(--safe-bottom))}
 .oa-screen-hero{padding-block-start:0}
-.oa-screen-whole{display:block;padding:0}
-.oa-screen-empty{min-block-size:100vh;justify-content:center;padding:0}
+.oa-screen-whole{display:block;padding-block:var(--safe-top) var(--safe-bottom);padding-inline:0}
+.oa-screen-empty{min-block-size:100vh;justify-content:center;padding-block:var(--safe-top) var(--safe-bottom);padding-inline:0}
 
 .oa-heading{${text("title2", "bold")};color:var(--text);padding-inline:var(--inset)}
 .oa-group-heading{${text("subheadline", "heavy")};line-height:18px;color:var(--primary-text);text-transform:uppercase;letter-spacing:.4px}
@@ -62,7 +64,7 @@ time{font-variant-numeric:tabular-nums}
 .oa-chips::-webkit-scrollbar{display:none}
 .oa-chips a{flex:none;display:flex;align-items:center;min-block-size:36px;padding-inline:14px;border-radius:999px;white-space:nowrap;${text("subheadline", "semibold")};color:var(--text);background:${SUBTLE_FILL};box-shadow:inset 0 0 0 1px var(--border)}
 .oa-chips a[aria-current]{color:var(--on-primary);background:var(--primary);box-shadow:none}
-.oa-filters{display:flex;gap:8px;overflow-x:auto;margin-block:-4px;padding-inline:var(--inset);scroll-padding-inline:var(--inset);scrollbar-width:none}
+.oa-filters{display:flex;gap:8px;overflow-x:auto;padding-inline:var(--inset);scroll-padding-inline:var(--inset);scrollbar-width:none}
 .oa-filters::-webkit-scrollbar{display:none}
 .oa-filter-chip,.oa-filter-control{flex:none;display:flex;align-items:center;gap:4px;min-block-size:44px;padding-inline:14px;border-block:4px solid transparent;background-clip:padding-box;border-radius:999px;white-space:nowrap;${text("subheadline", "semibold")};color:var(--text);background-color:${SUBTLE_FILL};box-shadow:inset 0 0 0 1px var(--border)}
 .oa-filter-control{padding-inline-end:10px}
@@ -71,6 +73,7 @@ time{font-variant-numeric:tabular-nums}
 
 .oa-badge{display:inline-block;padding:3px 8px;border-radius:999px;white-space:nowrap;${text("caption", "bold")};color:var(--primary-text);background:${alpha("var(--primary-text)", 14)}}
 .oa-badge-filled{color:var(--on-primary);background:var(--primary)}
+.oa-badge-neutral{color:var(--text);background:${alpha("var(--text)", 14)}}
 
 .oa-action{display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:50px;padding-inline:16px;border-radius:min(calc(var(--radius-small) + 6px),26px);text-align:center;${text("headline")};color:var(--on-primary);background:var(--primary)}
 .oa-action-secondary{color:var(--primary-text);background:${alpha("var(--primary-text)", 10)}}

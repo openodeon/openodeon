@@ -115,10 +115,15 @@ export function scheduleTimes(ctx: AppContext): ScheduleTimes {
  * The label of a session's state (`EventTime.status`): cancelled, else postponed, else sold out,
  * else few tickets left; undefined for none.
  */
-export function statusLabel(ctx: Pick<AppContext, "t">, s: SessionItem): string | undefined {
-  if (s.cancelledAt) return ctx.t(appMessages.sessionCancelled);
-  if (s.postponedAt) return ctx.t(appMessages.sessionPostponed);
-  if (s.availability === "soldOut") return ctx.t(appMessages.sessionSoldOut);
-  if (s.availability === "fewLeft") return ctx.t(appMessages.sessionFewLeft);
+export function statusLabel(
+  ctx: Pick<AppContext, "t">,
+  s: SessionItem,
+): { text: string; selling: boolean } | undefined {
+  if (s.cancelledAt) return { text: ctx.t(appMessages.sessionCancelled), selling: false };
+  if (s.postponedAt) return { text: ctx.t(appMessages.sessionPostponed), selling: false };
+  if (s.availability === "soldOut")
+    return { text: ctx.t(appMessages.sessionSoldOut), selling: true };
+  if (s.availability === "fewLeft")
+    return { text: ctx.t(appMessages.sessionFewLeft), selling: true };
   return undefined;
 }

@@ -5,6 +5,11 @@
  * (`data-one`, `data-other`, ...) with `Intl.PluralRules` in the page's locale, shows the clock
  * and keeps it current, minute by minute. Once the target has passed it hides the block, as the
  * server renders none from then on. Without JavaScript the block's heading, text and date stand.
+ *
+ * A countdown with a `seconds` unit (the app screen's, which counts as the apps do) is written
+ * second by second in whole seconds left, and is over under one second. A value may ask for a
+ * least number of digits (`data-odeon-countdown-pad`), a unit to be left out at zero
+ * (`data-odeon-countdown-zero="hide"`).
  */
 import { all, documentOf, once, type Root } from "./dom.ts";
 import {
@@ -12,8 +17,10 @@ import {
   COUNTDOWN_ATTR,
   COUNTDOWN_CLOCK,
   COUNTDOWN_LABEL,
+  COUNTDOWN_PAD_ATTR,
   COUNTDOWN_UNIT_ATTR,
   COUNTDOWN_VALUE,
+  COUNTDOWN_ZERO_ATTR,
   LOCALE_ATTR,
 } from "./hooks.ts";
 
@@ -41,6 +48,21 @@ export function countdownParts(targetMs: number, nowMs: number): CountdownParts 
   };
 }
 
+/** Whole days, hours, minutes and seconds until `target`; over under one second. */
+export function countdownSeconds(
+  targetMs: number,
+  nowMs: number,
+): CountdownParts & { seconds: number } {
+  const s = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+  return {
+    days: Math.floor(s / 86_400),
+    hours: Math.floor((s % 86_400) / 3600),
+    minutes: Math.floor((s % 3600) / 60),
+    seconds: s % 60,
+    over: s === 0,
+  };
+}
+
 function plural(doc: Document): Intl.PluralRules | null {
   const html = doc.documentElement;
   try {
@@ -61,15 +83,23 @@ function tick(doc: Document, now: number): number {
   for (const el of all(doc, COUNTDOWN)) {
     const target = Date.parse(el.getAttribute(COUNTDOWN_ATTR) ?? "");
     if (Number.isNaN(target)) continue;
-    const parts = countdownParts(target, now);
+    const bySecond = !!el.querySelector(`[${COUNTDOWN_UNIT_ATTR}="seconds"]`);
+    const parts: CountdownParts & { seconds?: number } = bySecond
+      ? countdownSeconds(target, now)
+      : countdownParts(target, now);
     el.hidden = parts.over;
     if (parts.over) continue;
-    next = Math.min(next, (target - now) % MINUTE || MINUTE);
-    for (const cell of all(el, `[${COUNTDOWN_UNIT_ATTR}]`)) {
+    const step = bySecond ? 1000 : MINUTE;
+    next = Math.min(next, (target - now) % step || step);
+    for (const cell of all<HTMLElement>(el, `[${COUNTDOWN_UNIT_ATTR}]`)) {
       const unit = cell.getAttribute(COUNTDOWN_UNIT_ATTR);
-      if (unit !== "days" && unit !== "hours" && unit !== "minutes") continue;
+      if (unit !== "days" && unit !== "hours" && unit !== "minutes" && unit !== "seconds") continue;
       const n = parts[unit];
-      write(cell.querySelector(COUNTDOWN_VALUE), String(n));
+      if (n === undefined) continue;
+      if (cell.getAttribute(COUNTDOWN_ZERO_ATTR) === "hide") cell.hidden = n === 0;
+      const value = cell.querySelector(COUNTDOWN_VALUE);
+      const pad = Number(value?.getAttribute(COUNTDOWN_PAD_ATTR)) || 0;
+      write(value, String(n).padStart(pad, "0"));
       const label = cell.querySelector<HTMLElement>(COUNTDOWN_LABEL);
       if (!label) continue;
       rules ??= plural(doc);

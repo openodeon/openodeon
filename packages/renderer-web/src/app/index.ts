@@ -14,5 +14,6 @@ export {
 } from "./render.tsx";
 export { APP_BLOCKS, renderAppBlock } from "./blocks/index.tsx";
 export { appMorePromo, type AppMorePromo } from "./promo.tsx";
-export type { AppBlockProps, AppBlockRenderer, AppContext } from "./contract.ts";
+export type { AppBarItem, AppBlockProps, AppBlockRenderer, AppContext } from "./contract.ts";
 export { APP_DENSITY_SCALE, APP_RADII, appPalette, appTokens, type AppTokens } from "./tokens.ts";
+export { themeFontFiles, type ThemeFontFiles } from "../design/theme.ts";
