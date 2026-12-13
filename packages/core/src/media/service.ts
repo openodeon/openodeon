@@ -44,6 +44,8 @@ export interface InspectedFile {
   contentType: string;
   width?: number;
   height?: number;
+  /** An image's ThumbHash in base64. */
+  thumbhash?: string;
 }
 
 export interface MediaHost {
@@ -268,6 +270,7 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
           sha256,
           width: file.width ?? null,
           height: file.height ?? null,
+          thumbhash: file.thumbhash ?? null,
           createdBy: ctx.userId,
         });
       } catch (err) {

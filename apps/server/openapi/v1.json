@@ -98,6 +98,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "additionalProperties": {
@@ -31557,6 +31561,10 @@
             "type": "integer",
             "minimum": 1
           },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
+          },
           "alt": {
             "type": "object",
             "additionalProperties": {
@@ -31631,6 +31639,10 @@
                 "height": {
                   "type": "integer",
                   "minimum": 1
+                },
+                "thumbhash": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
                 },
                 "alt": {
                   "type": "object",
@@ -59347,6 +59359,10 @@
           "height": {
             "type": "integer",
             "minimum": 1
+          },
+          "thumbhash": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$"
           },
           "alt": {
             "type": "string",

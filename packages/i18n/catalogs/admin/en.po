@@ -23258,6 +23258,10 @@ msgid "field.media.size.label"
 msgstr "Size in bytes"
 
 #: packages/schema/src/festival.ts
+msgid "field.media.thumbhash.label"
+msgstr "Loading preview"
+
+#: packages/schema/src/festival.ts
 msgid "field.media.width.label"
 msgstr "Width in pixels"
 

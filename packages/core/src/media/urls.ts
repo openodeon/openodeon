@@ -168,6 +168,8 @@ export interface MediaUrls {
   url(m: MediaAddress): string;
   /** Path below the server's origin (`/v1/media-files/...`). */
   path(m: MediaAddress): string;
+  /** The signature of the item's URLs made now: the last segment of `path`. */
+  signature(m: MediaAddress): string;
   /** Whether `signature` is the one `m` has. Constant time. */
   verify(m: MediaAddress, signature: string): boolean;
 }
@@ -207,6 +209,7 @@ export function mediaUrls(baseUrl: string, keys: readonly DerivedKey[]): MediaUr
     `/v1/media-files/${encodeURIComponent(m.orgId)}/${m.id}/${sign(m)}`;
   return {
     path,
+    signature: sign,
     url: (m) => base + path(m),
     verify(m, signature) {
       if (signature.length !== KEY_ID_LENGTH + MAC_LENGTH) return false;

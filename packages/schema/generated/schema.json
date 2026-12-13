@@ -13148,6 +13148,18 @@
             }
           }
         },
+        "thumbhash": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$",
+          "x-field": {
+            "kind": "text",
+            "readOnly": true,
+            "label": {
+              "id": "field.media.thumbhash.label",
+              "message": "Loading preview"
+            }
+          }
+        },
         "alt": {
           "type": "object",
           "propertyNames": {
@@ -13268,6 +13280,18 @@
             "label": {
               "id": "field.media.height.label",
               "message": "Height in pixels"
+            }
+          }
+        },
+        "thumbhash": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$",
+          "x-field": {
+            "kind": "text",
+            "readOnly": true,
+            "label": {
+              "id": "field.media.thumbhash.label",
+              "message": "Loading preview"
             }
           }
         },
@@ -47847,6 +47871,18 @@
                   "label": {
                     "id": "field.media.height.label",
                     "message": "Height in pixels"
+                  }
+                }
+              },
+              "thumbhash": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9+/]{6,34}={0,2}$",
+                "x-field": {
+                  "kind": "text",
+                  "readOnly": true,
+                  "label": {
+                    "id": "field.media.thumbhash.label",
+                    "message": "Loading preview"
                   }
                 }
               },

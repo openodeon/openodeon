@@ -6,8 +6,8 @@
  *   GET  /v1/files/{id}   the file, served so that it never runs as a page of this origin
  *
  * Bytes of a type the media library holds are checked as a media upload is: the type is
- * the sniffed one, an image must decode and stay within the pixel limit, and an SVG must declare
- * no entities. Such a file needs `media:write`. Any other file is an import's: it keeps the
+ * the sniffed one, an image must decode and stay within the pixel limit (its size and ThumbHash
+ * are kept with the file), and an SVG must declare no entities. Such a file needs `media:write`. Any other file is an import's: it keeps the
  * request's `Content-Type`, unless that names a library type, and needs `import:run`. So a file
  * whose type is a library type is always one the server sniffed and inspected.
  */
@@ -98,12 +98,12 @@ export function fileRoutes(
       const body = new Uint8Array(await c.req.arrayBuffer());
       if (body.byteLength === 0) return fail(c, 400, "empty_body");
       let contentType: string;
-      let size: { width?: number; height?: number } = {};
+      let size: { width?: number; height?: number; thumbhash?: string } = {};
       if (sniff(body)) {
         requirePermission(caller, "media:write");
         const found = await inspect(body);
         contentType = found.contentType;
-        size = { width: found.width, height: found.height };
+        size = { width: found.width, height: found.height, thumbhash: found.thumbhash };
       } else {
         requirePermission(caller, "import:run");
         const claimed = c.req.header("content-type")?.split(";")[0]?.trim().toLowerCase();
@@ -131,6 +131,7 @@ export function fileRoutes(
               sha256,
               width: size.width ?? null,
               height: size.height ?? null,
+              thumbhash: size.thumbhash ?? null,
               createdBy: c.get("userId"),
             })
             .returning();

@@ -17287,6 +17287,9 @@ msgstr "Hoogte in pixels"
 msgid "field.media.size.label"
 msgstr "Grootte in bytes"
 
+msgid "field.media.thumbhash.label"
+msgstr "Laadvoorbeeld"
+
 msgid "field.media.width.label"
 msgstr "Breedte in pixels"
 

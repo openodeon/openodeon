@@ -17287,6 +17287,9 @@ msgstr "Alto en píxeles"
 msgid "field.media.size.label"
 msgstr "Tamaño en bytes"
 
+msgid "field.media.thumbhash.label"
+msgstr "Vista previa de carga"
+
 msgid "field.media.width.label"
 msgstr "Ancho en píxeles"
 

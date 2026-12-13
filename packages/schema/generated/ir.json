@@ -7236,6 +7236,21 @@
           }
         },
         {
+          "name": "thumbhash",
+          "type": {
+            "k": "string"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "text",
+            "readOnly": true,
+            "label": {
+              "id": "field.media.thumbhash.label",
+              "message": "Loading preview"
+            }
+          }
+        },
+        {
           "name": "alt",
           "type": {
             "k": "map",
@@ -7371,6 +7386,21 @@
             "label": {
               "id": "field.media.height.label",
               "message": "Height in pixels"
+            }
+          }
+        },
+        {
+          "name": "thumbhash",
+          "type": {
+            "k": "string"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "text",
+            "readOnly": true,
+            "label": {
+              "id": "field.media.thumbhash.label",
+              "message": "Loading preview"
             }
           }
         },
@@ -19963,6 +19993,21 @@
             "label": {
               "id": "field.media.height.label",
               "message": "Height in pixels"
+            }
+          }
+        },
+        {
+          "name": "thumbhash",
+          "type": {
+            "k": "string"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "text",
+            "readOnly": true,
+            "label": {
+              "id": "field.media.thumbhash.label",
+              "message": "Loading preview"
             }
           }
         },

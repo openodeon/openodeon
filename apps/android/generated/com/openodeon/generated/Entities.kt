@@ -1195,6 +1195,8 @@ public data class Media(
     @SerialName("width") val width: Int? = null,
     /** Height in pixels */
     @SerialName("height") val height: Int? = null,
+    /** Loading preview */
+    @SerialName("thumbhash") val thumbhash: String? = null,
     /** Alternative text Describes the image for people who cannot see it. Leave empty for a decorative image. Translatable: `{ locale: text }`. */
     @SerialName("alt") val alt: Map<String, String>? = null,
     /** Credit Translatable: `{ locale: text }`. */
@@ -1216,6 +1218,8 @@ public data class MediaItem(
     @SerialName("width") val width: Int? = null,
     /** Height in pixels */
     @SerialName("height") val height: Int? = null,
+    /** Loading preview */
+    @SerialName("thumbhash") val thumbhash: String? = null,
     /** Alternative text Describes the image for people who cannot see it. Leave empty for a decorative image. */
     @SerialName("alt") val alt: String? = null,
     /** Credit */

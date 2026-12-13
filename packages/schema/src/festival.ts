@@ -39,6 +39,7 @@ import { defineEntity } from "./entity.ts";
 import { field, named } from "./fields.ts";
 import { msg } from "./i18n.ts";
 import { translatable, type Flattened } from "./locale.ts";
+import { THUMBHASH } from "./media.ts";
 
 // Participants and the lineup
 
@@ -558,6 +559,12 @@ export const Media = defineEntity({
       kind: "number",
       readOnly: true,
       label: msg("field.media.height.label", "Height in pixels"),
+    }),
+    // Made by the server from the file's pixels: what stands in for an image while it loads.
+    thumbhash: field(z.string().regex(THUMBHASH).optional(), {
+      kind: "text",
+      readOnly: true,
+      label: msg("field.media.thumbhash.label", "Loading preview"),
     }),
     alt: field(translatable(text).optional(), {
       kind: "text",

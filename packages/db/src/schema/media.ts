@@ -16,6 +16,8 @@ export const files = pgTable("files", {
   /** An image's size in pixels, read from the bytes; null for any other file. */
   width: integer(),
   height: integer(),
+  /** An image's ThumbHash in base64, made from the bytes; null for any other file. */
+  thumbhash: text(),
   createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),
   createdAt: tz("created_at").notNull().defaultNow(),
 });
@@ -31,6 +33,7 @@ export const media = pgTable("media", {
   size: bigint({ mode: "number" }).notNull(),
   width: integer(),
   height: integer(),
+  thumbhash: text(),
   alt: translatableJson("alt"),
   credit: translatableJson("credit"),
   ...feedColumns(),

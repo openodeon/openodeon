@@ -1,10 +1,11 @@
 /**
  * The media library on the server: uploads and URL imports (sniffed, measured, fetched
  * safely), the public original and variant URLs, and the engine that renders variants, which are
- * kept in the file store.
+ * kept in the file store. The variants the apps ask for are rendered when a media item is made.
  */
 import {
   createMediaService,
+  hasVariants,
   mediaUrlKeys,
   mediaUrls,
   type Keyring,
@@ -12,7 +13,9 @@ import {
   type MediaUrls,
   type Services,
 } from "@openodeon/core";
-import type { Db } from "@openodeon/db";
+import { withOrg, type Db } from "@openodeon/db";
+import { APP_VARIANT_WIDTHS } from "@openodeon/schema";
+import { sql } from "drizzle-orm";
 import type { Logger } from "../log.ts";
 import type { Storage } from "../storage/index.ts";
 import { createDelivery, type Delivery } from "./delivery.ts";
@@ -41,6 +44,8 @@ export interface MediaRuntime {
   service: MediaService;
   delivery: Delivery;
   maxBytes: number;
+  /** A media item was made: its app variants are rendered once the write is committed. */
+  prerenderLater(orgId: string, id: string): void;
 }
 
 /** Media URLs on `baseUrl`, signed with keys of the secrets keyring. */
@@ -59,6 +64,64 @@ export function createMediaRuntime(deps: {
   options: MediaOptions;
 }): MediaRuntime {
   const { db, services, storage, log, urls, publicUrls, maxBytes, options } = deps;
+  const delivery = createDelivery({
+    db,
+    storage,
+    urls,
+    engine: sharpEngine(),
+    concurrency: options.concurrency ?? 2,
+    log,
+  });
+  /**
+   * Renders the app's variants of a new image, so that no app waits for a render: each width up
+   * to the first that holds the whole image, as the apps ask for no wider one. One item at a
+   * time, each render under the limit a request's render runs under, so requests are not kept
+   * waiting. Nobody waits for this, nothing of it outlives the process, and a variant it did not
+   * make is rendered when it is asked for.
+   */
+  const added: { orgId: string; id: string }[] = [];
+  let prerendering = false;
+  async function prerender(orgId: string, id: string) {
+    // The write that made the item may not be committed yet: it is looked for three times.
+    type Item = { file_id: string; content_type: string; width: number | null };
+    let item: Item | undefined;
+    for (const wait of [0, 500, 3000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      [item] = (
+        await withOrg(db, orgId, (tx) =>
+          tx.execute(sql`SELECT file_id::text AS file_id, content_type, width FROM media
+            WHERE id = ${id}::uuid AND deleted_at IS NULL`),
+        )
+      ).rows as Item[];
+      if (item) break;
+    }
+    if (!item || !hasVariants(item.content_type)) return;
+    const file = await delivery.find(
+      orgId,
+      id,
+      urls.signature({ orgId, id, fileId: item.file_id }),
+    );
+    if (!file) return;
+    const last = APP_VARIANT_WIDTHS.find((w) => w >= (item.width ?? Infinity));
+    for (const w of APP_VARIANT_WIDTHS) {
+      await delivery.variant(file, `w${w}.webp`);
+      if (w === last) break;
+    }
+  }
+  function prerenderLater(orgId: string, id: string) {
+    if (!publicUrls) return;
+    added.push({ orgId, id });
+    if (prerendering) return;
+    prerendering = true;
+    void (async () => {
+      for (let next = added.shift(); next; next = added.shift()) {
+        await prerender(next.orgId, next.id).catch((err: unknown) =>
+          log.error("media.prerender_failed", { media: next!.id, error: String(err) }),
+        );
+      }
+      prerendering = false;
+    })();
+  }
   const service = createMediaService({
     db,
     services,
@@ -73,13 +136,13 @@ export function createMediaRuntime(deps: {
       },
     },
   });
-  const delivery = createDelivery({
-    db,
-    storage,
+  return {
+    baseUrl: options.baseUrl,
     urls,
-    engine: sharpEngine(),
-    concurrency: options.concurrency ?? 2,
-    log,
-  });
-  return { baseUrl: options.baseUrl, urls, publicUrls, service, delivery, maxBytes };
+    publicUrls,
+    service,
+    delivery,
+    maxBytes,
+    prerenderLater,
+  };
 }

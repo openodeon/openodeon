@@ -394,10 +394,17 @@ public enum Capabilities {
     public static let capsHash = ${str(m.appCapsHash)}
 }
 
-/// The widths a media variant asks for (\`<url>/w<width>\`), ascending: the server's
-/// ladder, which rounds any other width up to the next of them.
+/// The widths the app asks a picture for (\`<url>/w<width>.webp\`), ascending. Every view takes
+/// one of these, so views of about the same size show one file.
 public enum MediaVariants {
-    public static let widths: [Int] = [${m.variantSizes.join(", ")}]
+    public static let widths: [Int] = [${m.appVariantWidths.join(", ")}]
+    /// How much narrower than its view a picture may be before the next width is taken.
+    public static let slack: Double = ${m.appVariantSlack}
+
+    /// The width for a view \`pixels\` wide: the smallest that covers it within the slack.
+    public static func width(covering pixels: Int) -> Int {
+        widths.first { Double($0) * slack >= Double(pixels) } ?? widths[widths.count - 1]
+    }
 }
 `;
   }

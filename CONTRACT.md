@@ -525,6 +525,8 @@ Tile files:
 
 Media items, `MediaItem` in the `media` feed and the API's media resource, carry an optional `url`. It is the public address of the original file and the base of its resized versions, and is absent when the server has no public origin.
 
+An image's item also carries `thumbhash`: a [ThumbHash](https://evanw.github.io/thumbhash/) of its pixels in base64 (at most 36 characters), which the server makes from the file and no write changes. The apps draw it where the image goes until the image has loaded. It is absent for a file that is no image.
+
 `GET <url>` is the original, with the type sniffed at upload. SVG and PDF come as attachments.
 
 `GET <url>/<variant>` is a resized image. `variant` is `w<width>[-h<height>][-cover][-q<quality>].<format>`:
@@ -538,7 +540,7 @@ Media items, `MediaItem` in the `media` feed and the API's media resource, carry
 - Five more variants serve the website, written exactly so (`SITE_VARIANTS`): `w1200-h630-cover.jpeg` for social cards, and `w32-h32-cover.png`, `w180-h180-cover.png`, `w192-h192-cover.png` and `w512-h512-cover.png` for icons. The sizes 630, 32 and 180 exist in these only.
 - Each variant has one spelling, in this order. Anything else is `400 invalid_variant`. PDFs have no variants (`400 no_variants`).
 
-A variant is always a raster image, an SVG original included. Native clients cannot decode SVG, so they read media through a variant URL, never `<url>` itself. The apps take the ladder from their generated `MediaVariants`, pick the smallest width at least the picture's size in pixels and ask for WebP (`<url>/w<width>.webp`). The website offers each image as AVIF in a `<source>` and as WebP in its `<img>`.
+A variant is always a raster image, an SVG original included. Native clients cannot decode SVG, so they read media through a variant URL, never `<url>` itself. The apps ask for four widths only (`APP_VARIANT_WIDTHS`: 288, 640, 1280 and 2560, generated into their `MediaVariants`), as WebP (`<url>/w<width>.webp`): a view takes the smallest of them that covers its size in pixels, or is at most a tenth narrower, and no wider one than the first that holds the whole image. Views of about the same size so show one file, which an app loads once, and the server renders these when an image is uploaded or imported from a URL, before any app asks. The website offers each image as AVIF in a `<source>` and as WebP in its `<img>`.
 
 The original and its variants are public and cacheable as immutable, since the URL changes when the file does. They answer `404 not_found` once the item is deleted.
 

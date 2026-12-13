@@ -2860,19 +2860,22 @@ public struct Media: Codable, Sendable, Hashable {
     public var width: Int?
     /// Height in pixels
     public var height: Int?
+    /// Loading preview
+    public var thumbhash: String?
     /// Alternative text Describes the image for people who cannot see it. Leave empty for a decorative image. Translatable: `{ locale: text }`.
     public var alt: [String: String]?
     /// Credit Translatable: `{ locale: text }`.
     public var credit: [String: String]?
     public var schemaVersion: Int
 
-    public init(id: String, fileId: String, contentType: String, size: Int, width: Int? = nil, height: Int? = nil, alt: [String: String]? = nil, credit: [String: String]? = nil, schemaVersion: Int) {
+    public init(id: String, fileId: String, contentType: String, size: Int, width: Int? = nil, height: Int? = nil, thumbhash: String? = nil, alt: [String: String]? = nil, credit: [String: String]? = nil, schemaVersion: Int) {
         self.id = id
         self.fileId = fileId
         self.contentType = contentType
         self.size = size
         self.width = width
         self.height = height
+        self.thumbhash = thumbhash
         self.alt = alt
         self.credit = credit
         self.schemaVersion = schemaVersion
@@ -2886,6 +2889,7 @@ public struct Media: Codable, Sendable, Hashable {
         self.size = try c.decode(Int.self, forKey: "size")
         self.width = try c.decodeIfPresent(Int.self, forKey: "width")
         self.height = try c.decodeIfPresent(Int.self, forKey: "height")
+        self.thumbhash = try c.decodeIfPresent(String.self, forKey: "thumbhash")
         self.alt = try c.decodeIfPresent([String: String].self, forKey: "alt")
         self.credit = try c.decodeIfPresent([String: String].self, forKey: "credit")
         self.schemaVersion = try c.decode(Int.self, forKey: "schemaVersion")
@@ -2899,6 +2903,7 @@ public struct Media: Codable, Sendable, Hashable {
         try c.encode(size, forKey: "size")
         try c.encodeIfPresent(width, forKey: "width")
         try c.encodeIfPresent(height, forKey: "height")
+        try c.encodeIfPresent(thumbhash, forKey: "thumbhash")
         try c.encodeIfPresent(alt, forKey: "alt")
         try c.encodeIfPresent(credit, forKey: "credit")
         try c.encode(schemaVersion, forKey: "schemaVersion")
@@ -2918,6 +2923,8 @@ public struct MediaItem: Codable, Sendable, Hashable {
     public var width: Int?
     /// Height in pixels
     public var height: Int?
+    /// Loading preview
+    public var thumbhash: String?
     /// Alternative text Describes the image for people who cannot see it. Leave empty for a decorative image.
     public var alt: String?
     /// Credit
@@ -2925,13 +2932,14 @@ public struct MediaItem: Codable, Sendable, Hashable {
     public var schemaVersion: Int
     public var url: String?
 
-    public init(id: String, fileId: String, contentType: String, size: Int, width: Int? = nil, height: Int? = nil, alt: String? = nil, credit: String? = nil, schemaVersion: Int, url: String? = nil) {
+    public init(id: String, fileId: String, contentType: String, size: Int, width: Int? = nil, height: Int? = nil, thumbhash: String? = nil, alt: String? = nil, credit: String? = nil, schemaVersion: Int, url: String? = nil) {
         self.id = id
         self.fileId = fileId
         self.contentType = contentType
         self.size = size
         self.width = width
         self.height = height
+        self.thumbhash = thumbhash
         self.alt = alt
         self.credit = credit
         self.schemaVersion = schemaVersion
@@ -2946,6 +2954,7 @@ public struct MediaItem: Codable, Sendable, Hashable {
         self.size = try c.decode(Int.self, forKey: "size")
         self.width = try c.decodeIfPresent(Int.self, forKey: "width")
         self.height = try c.decodeIfPresent(Int.self, forKey: "height")
+        self.thumbhash = try c.decodeIfPresent(String.self, forKey: "thumbhash")
         self.alt = try c.decodeIfPresent(String.self, forKey: "alt")
         self.credit = try c.decodeIfPresent(String.self, forKey: "credit")
         self.schemaVersion = try c.decode(Int.self, forKey: "schemaVersion")
@@ -2960,6 +2969,7 @@ public struct MediaItem: Codable, Sendable, Hashable {
         try c.encode(size, forKey: "size")
         try c.encodeIfPresent(width, forKey: "width")
         try c.encodeIfPresent(height, forKey: "height")
+        try c.encodeIfPresent(thumbhash, forKey: "thumbhash")
         try c.encodeIfPresent(alt, forKey: "alt")
         try c.encodeIfPresent(credit, forKey: "credit")
         try c.encode(schemaVersion, forKey: "schemaVersion")
