@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -71,6 +72,7 @@ import com.openodeon.app.update.ForceUpdateScreen
 import com.openodeon.app.update.Gate
 import com.openodeon.app.update.MaintenanceScreen
 import com.openodeon.app.update.RecommendUpdateDialog
+import com.openodeon.generated.HeroBlock
 import com.openodeon.generated.Moment
 import com.openodeon.generated.SnapshotEvent
 import java.time.Duration
@@ -195,6 +197,14 @@ fun AppRoot(
         val moment = rememberMoment(snapshot.event)
         val favorites = remember { FavoriteSet() }
         if (favorites.ids != state.favorites) favorites.ids = state.favorites
+        // The pictures' thumbnails, and the screens' heroes at the window's width, come to the
+        // disk ahead: lists and what a screen shows first then need no network.
+        val windowWidth = LocalWindowInfo.current.containerSize.width
+        LaunchedEffect(state.lookups.media, snapshot, windowWidth, model.syncs) {
+            if (!model.syncs || windowWidth <= 0) return@LaunchedEffect
+            val heroes = snapshot.screens.flatMap { it.blocks }.mapNotNull { (it as? HeroBlock)?.props?.imageId }
+            Pictures.fetchAhead(context, media.ahead(state.lookups.media, heroes, windowWidth))
+        }
         val env = BlockEnv(
             content = state.content,
             maps = state.maps,

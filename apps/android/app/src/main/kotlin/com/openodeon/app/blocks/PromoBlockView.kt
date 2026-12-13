@@ -96,7 +96,7 @@ fun PromoView(item: PromoItem, slot: PromoSlot, modifier: Modifier = Modifier) {
         ) {
             val px = with(LocalDensity.current) { maxWidth.roundToPx() }
             RemoteImage(
-                env.media.image(image.url, px.coerceAtLeast(64)),
+                env.media.image(image.url, px.coerceAtLeast(1), image.width),
                 null,
                 Modifier.fillMaxSize(),
                 ContentScale.Fit,
