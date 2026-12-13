@@ -1108,6 +1108,8 @@ describe("media fields", () => {
     const silent = [...found]
       .filter(([, s]) => {
         const meta = fieldMeta(s)!;
+        // A theme's font file is no image.
+        if (meta.accept?.every((type) => type.startsWith("font/"))) return false;
         // A promo's help gives its size with its safe zone and the ratios taken.
         return !meta.image && !meta.help?.message.includes("1200 × 360");
       })

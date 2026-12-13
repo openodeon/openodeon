@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { inspect } from "../../src/media/inspect.ts";
 import { sniff } from "../../src/media/sniff.ts";
@@ -98,4 +99,31 @@ describe("inspecting", () => {
       code: "image_too_large",
     });
   });
+
+  it("takes a TrueType or OpenType font by its table directory, and no file that only starts like one", async () => {
+    const ttf = new Uint8Array(readFileSync(new URL("../../../fonts/inter.ttf", import.meta.url)));
+    expect(sniff(ttf)).toBe("font/ttf");
+    expect(await inspect(ttf)).toEqual({ bytes: ttf, contentType: "font/ttf" });
+    // The same tables behind the tag of CFF outlines.
+    const otf = ttf.slice();
+    otf.set(text("OTTO"));
+    expect(sniff(otf)).toBe("font/otf");
+    // The version tag alone, a directory cut short, a table that ends past the file.
+    expect(sniff(new Uint8Array([0, 1, 0, 0, 0, 9, 1, 2, 3, 4, 5, 6]))).toBeNull();
+    expect(sniff(ttf.subarray(0, 40))).toBeNull();
+    expect(sniff(ttf.subarray(0, ttf.length - 4096))).toBeNull();
+    // The web's compressed form is not held: Android reads no woff2.
+    expect(sniff(text("wOF2....................................."))).toBeNull();
+    await expect(inspect(padded(ttf, 5 * 1024 * 1024 + 1))).rejects.toMatchObject({
+      code: "font_too_large",
+      status: 422,
+    });
+  });
 });
+
+/** A font with a last table of zeros appended, so its directory still holds at `size` bytes. */
+function padded(font: Uint8Array, size: number): Uint8Array {
+  const out = new Uint8Array(size);
+  out.set(font);
+  return out;
+}

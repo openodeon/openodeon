@@ -15872,6 +15872,44 @@
               }
             ]
           }
+        },
+        {
+          "name": "displayFileId",
+          "type": {
+            "k": "string"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "media",
+            "label": {
+              "id": "field.themeFonts.displayFileId.label",
+              "message": "Headings font file"
+            },
+            "help": {
+              "id": "field.themeFonts.file.help",
+              "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+            },
+            "accept": ["font/ttf", "font/otf"]
+          }
+        },
+        {
+          "name": "bodyFileId",
+          "type": {
+            "k": "string"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "media",
+            "label": {
+              "id": "field.themeFonts.bodyFileId.label",
+              "message": "Text font file"
+            },
+            "help": {
+              "id": "field.themeFonts.file.help",
+              "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+            },
+            "accept": ["font/ttf", "font/otf"]
+          }
         }
       ]
     },
@@ -16283,6 +16321,21 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "name": "fonts",
+          "type": {
+            "k": "named",
+            "name": "ThemeFonts"
+          },
+          "optional": true,
+          "meta": {
+            "kind": "object",
+            "label": {
+              "id": "field.theme.fonts.label",
+              "message": "Fonts"
+            }
           }
         },
         {

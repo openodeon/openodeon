@@ -126520,6 +126520,14 @@
                       "fraunces",
                       "playfairDisplay"
                     ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
                   }
                 }
               },
@@ -127254,6 +127262,14 @@
                           "fraunces",
                           "playfairDisplay"
                         ]
+                      },
+                      "displayFileId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "bodyFileId": {
+                        "type": "string",
+                        "format": "uuid"
                       }
                     }
                   },
@@ -127902,6 +127918,14 @@
                       "fraunces",
                       "playfairDisplay"
                     ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
                   }
                 }
               },
@@ -157119,6 +157143,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -162892,6 +162955,45 @@
                     "type": "string",
                     "enum": ["compact", "regular", "comfortable"]
                   },
+                  "fonts": {
+                    "type": "object",
+                    "properties": {
+                      "display": {
+                        "type": "string",
+                        "enum": [
+                          "inter",
+                          "spaceGrotesk",
+                          "dmSans",
+                          "unbounded",
+                          "archivoBlack",
+                          "bebasNeue",
+                          "fraunces",
+                          "playfairDisplay"
+                        ]
+                      },
+                      "body": {
+                        "type": "string",
+                        "enum": [
+                          "inter",
+                          "spaceGrotesk",
+                          "dmSans",
+                          "unbounded",
+                          "archivoBlack",
+                          "bebasNeue",
+                          "fraunces",
+                          "playfairDisplay"
+                        ]
+                      },
+                      "displayFileId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "bodyFileId": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
                   "fontDesign": {
                     "type": "string",
                     "enum": ["default", "rounded", "serif", "monospaced"]
@@ -168543,6 +168645,45 @@
               "density": {
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
+              },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
               },
               "fontDesign": {
                 "type": "string",
@@ -175120,6 +175261,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -180888,6 +181068,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -186633,6 +186852,45 @@
               "density": {
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
+              },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
               },
               "fontDesign": {
                 "type": "string",
@@ -192423,6 +192681,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -198208,6 +198505,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -203963,6 +204299,45 @@
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
               },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              },
               "fontDesign": {
                 "type": "string",
                 "enum": ["default", "rounded", "serif", "monospaced"]
@@ -209712,6 +210087,45 @@
               "density": {
                 "type": "string",
                 "enum": ["compact", "regular", "comfortable"]
+              },
+              "fonts": {
+                "type": "object",
+                "properties": {
+                  "display": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "body": {
+                    "type": "string",
+                    "enum": [
+                      "inter",
+                      "spaceGrotesk",
+                      "dmSans",
+                      "unbounded",
+                      "archivoBlack",
+                      "bebasNeue",
+                      "fraunces",
+                      "playfairDisplay"
+                    ]
+                  },
+                  "displayFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bodyFileId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
               },
               "fontDesign": {
                 "type": "string",

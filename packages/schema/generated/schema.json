@@ -17281,6 +17281,40 @@
                       }
                     ]
                   }
+                },
+                "displayFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.displayFileId.label",
+                      "message": "Headings font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
+                },
+                "bodyFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.bodyFileId.label",
+                      "message": "Text font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
                 }
               },
               "x-field": {
@@ -19898,6 +19932,208 @@
                     }
                   }
                 ]
+              }
+            },
+            "fonts": {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string",
+                  "enum": [
+                    "inter",
+                    "spaceGrotesk",
+                    "dmSans",
+                    "unbounded",
+                    "archivoBlack",
+                    "bebasNeue",
+                    "fraunces",
+                    "playfairDisplay"
+                  ],
+                  "x-field": {
+                    "kind": "enum",
+                    "label": {
+                      "id": "field.themeFonts.display.label",
+                      "message": "Headings"
+                    },
+                    "options": [
+                      {
+                        "value": "inter",
+                        "label": {
+                          "id": "enum.ThemeFont.inter",
+                          "message": "Inter"
+                        }
+                      },
+                      {
+                        "value": "spaceGrotesk",
+                        "label": {
+                          "id": "enum.ThemeFont.spaceGrotesk",
+                          "message": "Space Grotesk"
+                        }
+                      },
+                      {
+                        "value": "dmSans",
+                        "label": {
+                          "id": "enum.ThemeFont.dmSans",
+                          "message": "DM Sans"
+                        }
+                      },
+                      {
+                        "value": "unbounded",
+                        "label": {
+                          "id": "enum.ThemeFont.unbounded",
+                          "message": "Unbounded"
+                        }
+                      },
+                      {
+                        "value": "archivoBlack",
+                        "label": {
+                          "id": "enum.ThemeFont.archivoBlack",
+                          "message": "Archivo Black"
+                        }
+                      },
+                      {
+                        "value": "bebasNeue",
+                        "label": {
+                          "id": "enum.ThemeFont.bebasNeue",
+                          "message": "Bebas Neue"
+                        }
+                      },
+                      {
+                        "value": "fraunces",
+                        "label": {
+                          "id": "enum.ThemeFont.fraunces",
+                          "message": "Fraunces"
+                        }
+                      },
+                      {
+                        "value": "playfairDisplay",
+                        "label": {
+                          "id": "enum.ThemeFont.playfairDisplay",
+                          "message": "Playfair Display"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "body": {
+                  "type": "string",
+                  "enum": [
+                    "inter",
+                    "spaceGrotesk",
+                    "dmSans",
+                    "unbounded",
+                    "archivoBlack",
+                    "bebasNeue",
+                    "fraunces",
+                    "playfairDisplay"
+                  ],
+                  "x-field": {
+                    "kind": "enum",
+                    "label": {
+                      "id": "field.themeFonts.body.label",
+                      "message": "Text"
+                    },
+                    "options": [
+                      {
+                        "value": "inter",
+                        "label": {
+                          "id": "enum.ThemeFont.inter",
+                          "message": "Inter"
+                        }
+                      },
+                      {
+                        "value": "spaceGrotesk",
+                        "label": {
+                          "id": "enum.ThemeFont.spaceGrotesk",
+                          "message": "Space Grotesk"
+                        }
+                      },
+                      {
+                        "value": "dmSans",
+                        "label": {
+                          "id": "enum.ThemeFont.dmSans",
+                          "message": "DM Sans"
+                        }
+                      },
+                      {
+                        "value": "unbounded",
+                        "label": {
+                          "id": "enum.ThemeFont.unbounded",
+                          "message": "Unbounded"
+                        }
+                      },
+                      {
+                        "value": "archivoBlack",
+                        "label": {
+                          "id": "enum.ThemeFont.archivoBlack",
+                          "message": "Archivo Black"
+                        }
+                      },
+                      {
+                        "value": "bebasNeue",
+                        "label": {
+                          "id": "enum.ThemeFont.bebasNeue",
+                          "message": "Bebas Neue"
+                        }
+                      },
+                      {
+                        "value": "fraunces",
+                        "label": {
+                          "id": "enum.ThemeFont.fraunces",
+                          "message": "Fraunces"
+                        }
+                      },
+                      {
+                        "value": "playfairDisplay",
+                        "label": {
+                          "id": "enum.ThemeFont.playfairDisplay",
+                          "message": "Playfair Display"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "displayFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.displayFileId.label",
+                      "message": "Headings font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
+                },
+                "bodyFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.bodyFileId.label",
+                      "message": "Text font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
+                }
+              },
+              "x-field": {
+                "kind": "object",
+                "label": {
+                  "id": "field.theme.fonts.label",
+                  "message": "Fonts"
+                }
               }
             },
             "fontDesign": {
@@ -23494,6 +23730,40 @@
                           }
                         ]
                       }
+                    },
+                    "displayFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.displayFileId.label",
+                          "message": "Headings font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
+                    },
+                    "bodyFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.bodyFileId.label",
+                          "message": "Text font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
                     }
                   },
                   "x-field": {
@@ -26405,6 +26675,208 @@
                     ]
                   }
                 },
+                "fonts": {
+                  "type": "object",
+                  "properties": {
+                    "display": {
+                      "type": "string",
+                      "enum": [
+                        "inter",
+                        "spaceGrotesk",
+                        "dmSans",
+                        "unbounded",
+                        "archivoBlack",
+                        "bebasNeue",
+                        "fraunces",
+                        "playfairDisplay"
+                      ],
+                      "x-field": {
+                        "kind": "enum",
+                        "label": {
+                          "id": "field.themeFonts.display.label",
+                          "message": "Headings"
+                        },
+                        "options": [
+                          {
+                            "value": "inter",
+                            "label": {
+                              "id": "enum.ThemeFont.inter",
+                              "message": "Inter"
+                            }
+                          },
+                          {
+                            "value": "spaceGrotesk",
+                            "label": {
+                              "id": "enum.ThemeFont.spaceGrotesk",
+                              "message": "Space Grotesk"
+                            }
+                          },
+                          {
+                            "value": "dmSans",
+                            "label": {
+                              "id": "enum.ThemeFont.dmSans",
+                              "message": "DM Sans"
+                            }
+                          },
+                          {
+                            "value": "unbounded",
+                            "label": {
+                              "id": "enum.ThemeFont.unbounded",
+                              "message": "Unbounded"
+                            }
+                          },
+                          {
+                            "value": "archivoBlack",
+                            "label": {
+                              "id": "enum.ThemeFont.archivoBlack",
+                              "message": "Archivo Black"
+                            }
+                          },
+                          {
+                            "value": "bebasNeue",
+                            "label": {
+                              "id": "enum.ThemeFont.bebasNeue",
+                              "message": "Bebas Neue"
+                            }
+                          },
+                          {
+                            "value": "fraunces",
+                            "label": {
+                              "id": "enum.ThemeFont.fraunces",
+                              "message": "Fraunces"
+                            }
+                          },
+                          {
+                            "value": "playfairDisplay",
+                            "label": {
+                              "id": "enum.ThemeFont.playfairDisplay",
+                              "message": "Playfair Display"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "body": {
+                      "type": "string",
+                      "enum": [
+                        "inter",
+                        "spaceGrotesk",
+                        "dmSans",
+                        "unbounded",
+                        "archivoBlack",
+                        "bebasNeue",
+                        "fraunces",
+                        "playfairDisplay"
+                      ],
+                      "x-field": {
+                        "kind": "enum",
+                        "label": {
+                          "id": "field.themeFonts.body.label",
+                          "message": "Text"
+                        },
+                        "options": [
+                          {
+                            "value": "inter",
+                            "label": {
+                              "id": "enum.ThemeFont.inter",
+                              "message": "Inter"
+                            }
+                          },
+                          {
+                            "value": "spaceGrotesk",
+                            "label": {
+                              "id": "enum.ThemeFont.spaceGrotesk",
+                              "message": "Space Grotesk"
+                            }
+                          },
+                          {
+                            "value": "dmSans",
+                            "label": {
+                              "id": "enum.ThemeFont.dmSans",
+                              "message": "DM Sans"
+                            }
+                          },
+                          {
+                            "value": "unbounded",
+                            "label": {
+                              "id": "enum.ThemeFont.unbounded",
+                              "message": "Unbounded"
+                            }
+                          },
+                          {
+                            "value": "archivoBlack",
+                            "label": {
+                              "id": "enum.ThemeFont.archivoBlack",
+                              "message": "Archivo Black"
+                            }
+                          },
+                          {
+                            "value": "bebasNeue",
+                            "label": {
+                              "id": "enum.ThemeFont.bebasNeue",
+                              "message": "Bebas Neue"
+                            }
+                          },
+                          {
+                            "value": "fraunces",
+                            "label": {
+                              "id": "enum.ThemeFont.fraunces",
+                              "message": "Fraunces"
+                            }
+                          },
+                          {
+                            "value": "playfairDisplay",
+                            "label": {
+                              "id": "enum.ThemeFont.playfairDisplay",
+                              "message": "Playfair Display"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "displayFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.displayFileId.label",
+                          "message": "Headings font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
+                    },
+                    "bodyFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.bodyFileId.label",
+                          "message": "Text font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
+                    }
+                  },
+                  "x-field": {
+                    "kind": "object",
+                    "label": {
+                      "id": "field.theme.fonts.label",
+                      "message": "Fonts"
+                    }
+                  }
+                },
                 "fontDesign": {
                   "type": "string",
                   "enum": ["default", "rounded", "serif", "monospaced"],
@@ -28825,6 +29297,40 @@
                       }
                     ]
                   }
+                },
+                "displayFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.displayFileId.label",
+                      "message": "Headings font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
+                },
+                "bodyFileId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "x-field": {
+                    "kind": "media",
+                    "label": {
+                      "id": "field.themeFonts.bodyFileId.label",
+                      "message": "Text font file"
+                    },
+                    "help": {
+                      "id": "field.themeFonts.file.help",
+                      "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                    },
+                    "accept": ["font/ttf", "font/otf"]
+                  }
                 }
               },
               "x-field": {
@@ -29362,6 +29868,208 @@
                         }
                       }
                     ]
+                  }
+                },
+                "fonts": {
+                  "type": "object",
+                  "properties": {
+                    "display": {
+                      "type": "string",
+                      "enum": [
+                        "inter",
+                        "spaceGrotesk",
+                        "dmSans",
+                        "unbounded",
+                        "archivoBlack",
+                        "bebasNeue",
+                        "fraunces",
+                        "playfairDisplay"
+                      ],
+                      "x-field": {
+                        "kind": "enum",
+                        "label": {
+                          "id": "field.themeFonts.display.label",
+                          "message": "Headings"
+                        },
+                        "options": [
+                          {
+                            "value": "inter",
+                            "label": {
+                              "id": "enum.ThemeFont.inter",
+                              "message": "Inter"
+                            }
+                          },
+                          {
+                            "value": "spaceGrotesk",
+                            "label": {
+                              "id": "enum.ThemeFont.spaceGrotesk",
+                              "message": "Space Grotesk"
+                            }
+                          },
+                          {
+                            "value": "dmSans",
+                            "label": {
+                              "id": "enum.ThemeFont.dmSans",
+                              "message": "DM Sans"
+                            }
+                          },
+                          {
+                            "value": "unbounded",
+                            "label": {
+                              "id": "enum.ThemeFont.unbounded",
+                              "message": "Unbounded"
+                            }
+                          },
+                          {
+                            "value": "archivoBlack",
+                            "label": {
+                              "id": "enum.ThemeFont.archivoBlack",
+                              "message": "Archivo Black"
+                            }
+                          },
+                          {
+                            "value": "bebasNeue",
+                            "label": {
+                              "id": "enum.ThemeFont.bebasNeue",
+                              "message": "Bebas Neue"
+                            }
+                          },
+                          {
+                            "value": "fraunces",
+                            "label": {
+                              "id": "enum.ThemeFont.fraunces",
+                              "message": "Fraunces"
+                            }
+                          },
+                          {
+                            "value": "playfairDisplay",
+                            "label": {
+                              "id": "enum.ThemeFont.playfairDisplay",
+                              "message": "Playfair Display"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "body": {
+                      "type": "string",
+                      "enum": [
+                        "inter",
+                        "spaceGrotesk",
+                        "dmSans",
+                        "unbounded",
+                        "archivoBlack",
+                        "bebasNeue",
+                        "fraunces",
+                        "playfairDisplay"
+                      ],
+                      "x-field": {
+                        "kind": "enum",
+                        "label": {
+                          "id": "field.themeFonts.body.label",
+                          "message": "Text"
+                        },
+                        "options": [
+                          {
+                            "value": "inter",
+                            "label": {
+                              "id": "enum.ThemeFont.inter",
+                              "message": "Inter"
+                            }
+                          },
+                          {
+                            "value": "spaceGrotesk",
+                            "label": {
+                              "id": "enum.ThemeFont.spaceGrotesk",
+                              "message": "Space Grotesk"
+                            }
+                          },
+                          {
+                            "value": "dmSans",
+                            "label": {
+                              "id": "enum.ThemeFont.dmSans",
+                              "message": "DM Sans"
+                            }
+                          },
+                          {
+                            "value": "unbounded",
+                            "label": {
+                              "id": "enum.ThemeFont.unbounded",
+                              "message": "Unbounded"
+                            }
+                          },
+                          {
+                            "value": "archivoBlack",
+                            "label": {
+                              "id": "enum.ThemeFont.archivoBlack",
+                              "message": "Archivo Black"
+                            }
+                          },
+                          {
+                            "value": "bebasNeue",
+                            "label": {
+                              "id": "enum.ThemeFont.bebasNeue",
+                              "message": "Bebas Neue"
+                            }
+                          },
+                          {
+                            "value": "fraunces",
+                            "label": {
+                              "id": "enum.ThemeFont.fraunces",
+                              "message": "Fraunces"
+                            }
+                          },
+                          {
+                            "value": "playfairDisplay",
+                            "label": {
+                              "id": "enum.ThemeFont.playfairDisplay",
+                              "message": "Playfair Display"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "displayFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.displayFileId.label",
+                          "message": "Headings font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
+                    },
+                    "bodyFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "x-field": {
+                        "kind": "media",
+                        "label": {
+                          "id": "field.themeFonts.bodyFileId.label",
+                          "message": "Text font file"
+                        },
+                        "help": {
+                          "id": "field.themeFonts.file.help",
+                          "message": "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+                        },
+                        "accept": ["font/ttf", "font/otf"]
+                      }
+                    }
+                  },
+                  "x-field": {
+                    "kind": "object",
+                    "label": {
+                      "id": "field.theme.fonts.label",
+                      "message": "Fonts"
+                    }
                   }
                 },
                 "fontDesign": {

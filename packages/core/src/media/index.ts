@@ -36,8 +36,11 @@ export {
 } from "./references.ts";
 export {
   ATTACHMENT_TYPES,
+  FONT_MAX_BYTES,
+  FONT_TYPES,
   hasVariants,
   IMAGE_TYPES,
+  isFontType,
   isVideoType,
   MEDIA_TYPES,
   VIDEO_TYPES,

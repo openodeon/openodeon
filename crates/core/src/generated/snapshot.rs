@@ -461,6 +461,20 @@ pub struct ThemeFonts {
     /// Text
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub body: Option<ThemeFont>,
+    /// Headings font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included.
+    #[serde(
+        rename = "displayFileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_file_id: Option<String>,
+    /// Text font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included.
+    #[serde(
+        rename = "bodyFileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_file_id: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -819,6 +833,9 @@ pub struct AppTheme {
     pub radius: Option<ThemeRadius>,
     /// Density
     pub density: AppDensity,
+    /// Fonts
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fonts: Option<ThemeFonts>,
     /// Font style
     #[serde(rename = "fontDesign")]
     pub font_design: AppFontDesign,

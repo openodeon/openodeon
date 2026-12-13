@@ -13,6 +13,7 @@ import { hexColor, text, uuid } from "./common.ts";
 import {
   themeContrastIssues,
   themeColorsSchema,
+  themeFontsSchema,
   themeMotionField,
   themeRadiusField,
 } from "./theme.ts";
@@ -139,10 +140,12 @@ export const APP_FONT_DESIGNS = ["default", "rounded", "serif", "monospaced"] as
 
 /**
  * The app's theme: the site's colour tokens as one palette, the same on every phone whatever its
- * light or dark mode, and what native layouts need instead of web fonts. An absent colour keeps
- * the shell's own (`APP_SHELL_COLORS`). There is no font family: a shell cannot download fonts
- * at run time, and bundling the site's families in every build is not worth their size.
- * `fontDesign` is a design of the system font, which both platforms have.
+ * light or dark mode, and what native layouts need. An absent colour keeps the shell's own
+ * (`APP_SHELL_COLORS`). `fonts` is the site's: families of the list (`THEME_FONTS`), which every
+ * build of the apps carries as files (`apps/fonts`), or a font file of the media library, which
+ * an app downloads once and keeps. `display` draws the titles, `body` everything else. A role
+ * without a font is drawn in the system font, of which `fontDesign` is a design both platforms
+ * have.
  */
 export const appThemeSchema = named(
   "AppTheme",
@@ -160,6 +163,10 @@ export const appThemeSchema = named(
         { value: "regular", label: msg("enum.AppDensity.regular", "Regular") },
         { value: "comfortable", label: msg("enum.AppDensity.comfortable", "Comfortable") },
       ],
+    }),
+    fonts: field(themeFontsSchema.optional(), {
+      kind: "object",
+      label: msg("field.theme.fonts.label", "Fonts"),
     }),
     fontDesign: field(named("AppFontDesign", z.enum(APP_FONT_DESIGNS)), {
       kind: "enum",

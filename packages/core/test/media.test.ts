@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { blockRegistry, Site } from "@openodeon/schema";
+import { App, blockRegistry, Site } from "@openodeon/schema";
 import {
   blockMediaPaths,
   formatVariant,
@@ -333,7 +333,17 @@ describe("media references", () => {
 
 describe("media in the website's documents", () => {
   it("finds the media and markdown paths of the site document from its schema", () => {
-    expect(kindPaths(Site.schema, "media")).toEqual(['."logoId"', '."iconId"', '."seoImageId"']);
+    // The theme's own font files among them: a font in use is not unused media.
+    expect(kindPaths(Site.schema, "media")).toEqual([
+      '."logoId"',
+      '."iconId"',
+      '."seoImageId"',
+      '."theme"."fonts"."displayFileId"',
+      '."theme"."fonts"."bodyFileId"',
+    ]);
+    expect(kindPaths(App.schema, "media")).toEqual(
+      expect.arrayContaining(['."theme"."fonts"."displayFileId"', '."theme"."fonts"."bodyFileId"']),
+    );
     expect(kindPaths(Site.schema, "markdown")).toEqual(['."footer"."text"']);
   });
 

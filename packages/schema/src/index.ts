@@ -609,6 +609,7 @@ export {
 export {
   defaultTheme,
   THEME_COLOR_KEYS,
+  THEME_FONT_FILE_TYPES,
   THEME_FONTS,
   THEME_GROUNDS,
   THEME_MOTIONS,
@@ -616,6 +617,7 @@ export {
   THEME_TEXT_PAIRS,
   themeColorsSchema,
   themeContrastIssues,
+  themeFontsSchema,
   themeForegrounds,
   themeSchema,
   type Theme,
@@ -623,6 +625,7 @@ export {
   type ThemeColorKey,
   type ThemeContrastIssue,
   type ThemeFont,
+  type ThemeFonts,
   type ThemeForegrounds,
   type ThemeMotion,
   type ThemeRadius,

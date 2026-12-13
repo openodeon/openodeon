@@ -4,7 +4,7 @@
  * the fonts as files.
  */
 import { z } from "zod";
-import { hexColor } from "./common.ts";
+import { hexColor, uuid } from "./common.ts";
 import { contrastRatio, HEX_COLOR, MIN_NON_TEXT_CONTRAST, MIN_TEXT_CONTRAST } from "./contrast.ts";
 import { field, named } from "./fields.ts";
 import { msg } from "./i18n.ts";
@@ -113,8 +113,9 @@ export function themeForegrounds(palette: Record<ThemeColorKey, string>): ThemeF
 }
 
 /**
- * Font families a theme can name. The renderer ships each as files. The list is fixed so that a
- * page view loads its fonts from the site itself and never calls a font host.
+ * Font families a theme can name. The renderer ships each as files, and so does every build of
+ * the apps (`apps/fonts`). The list is fixed so that a page view loads its fonts from the site
+ * itself and never calls a font host, and an app has them before its first sync.
  */
 export const THEME_FONTS = [
   "inter",
@@ -195,6 +196,50 @@ export const themeColorsSchema = named(
 );
 export type ThemeColors = z.infer<typeof themeColorsSchema>;
 
+/**
+ * The types of a font file a theme can name, as the media library sniffs them: TrueType and
+ * OpenType, the two that browsers, iOS and Android all read, so one upload serves the website and
+ * both apps.
+ */
+export const THEME_FONT_FILE_TYPES = ["font/ttf", "font/otf"] as const;
+
+const fontFile = (label: ReturnType<typeof msg>) =>
+  field(uuid.optional(), {
+    kind: "media",
+    label,
+    help: msg(
+      "field.themeFonts.file.help",
+      "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included.",
+    ),
+    accept: [...THEME_FONT_FILE_TYPES],
+  });
+
+/**
+ * The fonts of a theme, shared by the site's theme and the app's, for headings (`display`) and for
+ * text (`body`): a family of the list, or a font file of the media library (`displayFileId`,
+ * `bodyFileId`), which wins over the family when both are set. A file is drawn at the weight the
+ * text asks for along its `wght` axis when it has one, and as it is otherwise: no client makes a
+ * bold of it.
+ */
+export const themeFontsSchema = named(
+  "ThemeFonts",
+  z.object({
+    display: field(themeFontSchema.optional(), {
+      kind: "enum",
+      label: msg("field.themeFonts.display.label", "Headings"),
+      options: FONT_OPTIONS,
+    }),
+    body: field(themeFontSchema.optional(), {
+      kind: "enum",
+      label: msg("field.themeFonts.body.label", "Text"),
+      options: FONT_OPTIONS,
+    }),
+    displayFileId: fontFile(msg("field.themeFonts.displayFileId.label", "Headings font file")),
+    bodyFileId: fontFile(msg("field.themeFonts.bodyFileId.label", "Text font file")),
+  }),
+);
+export type ThemeFonts = z.infer<typeof themeFontsSchema>;
+
 export const themeSchema = named(
   "Theme",
   z.object({
@@ -203,24 +248,10 @@ export const themeSchema = named(
       label: msg("field.theme.colors.label", "Colors"),
       help: msg("field.theme.colors.help", "An empty color keeps the design's own."),
     }),
-    fonts: field(
-      named(
-        "ThemeFonts",
-        z.object({
-          display: field(themeFontSchema.optional(), {
-            kind: "enum",
-            label: msg("field.themeFonts.display.label", "Headings"),
-            options: FONT_OPTIONS,
-          }),
-          body: field(themeFontSchema.optional(), {
-            kind: "enum",
-            label: msg("field.themeFonts.body.label", "Text"),
-            options: FONT_OPTIONS,
-          }),
-        }),
-      ),
-      { kind: "object", label: msg("field.theme.fonts.label", "Fonts") },
-    ),
+    fonts: field(themeFontsSchema, {
+      kind: "object",
+      label: msg("field.theme.fonts.label", "Fonts"),
+    }),
     radius: themeRadiusField(),
     motion: themeMotionField(),
   }),

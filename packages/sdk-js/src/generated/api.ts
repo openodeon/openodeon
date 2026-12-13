@@ -13459,6 +13459,8 @@ export type SiteResource = {
         | "bebasNeue"
         | "fraunces"
         | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
     };
     radius?: "none" | "small" | "medium" | "large";
     motion: "full" | "subtle" | "off";
@@ -13650,6 +13652,8 @@ export type SiteUpdated = {
         | "bebasNeue"
         | "fraunces"
         | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
     };
     radius?: "none" | "small" | "medium" | "large";
     motion: "full" | "subtle" | "off";
@@ -13871,6 +13875,8 @@ export type SiteUpdate = {
         | "bebasNeue"
         | "fraunces"
         | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
     };
     radius?: "none" | "small" | "medium" | "large";
     motion: "full" | "subtle" | "off";
@@ -15875,6 +15881,28 @@ export type AppResource = {
     };
     radius?: "none" | "small" | "medium" | "large";
     density: "compact" | "regular" | "comfortable";
+    fonts?: {
+      display?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      body?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
+    };
     fontDesign: "default" | "rounded" | "serif" | "monospaced";
     motion: "full" | "subtle" | "off";
   };
@@ -17500,6 +17528,28 @@ export type AppUpdated = {
     };
     radius?: "none" | "small" | "medium" | "large";
     density: "compact" | "regular" | "comfortable";
+    fonts?: {
+      display?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      body?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
+    };
     fontDesign: "default" | "rounded" | "serif" | "monospaced";
     motion: "full" | "subtle" | "off";
   };
@@ -19155,6 +19205,28 @@ export type AppUpdate = {
     };
     radius?: "none" | "small" | "medium" | "large";
     density: "compact" | "regular" | "comfortable";
+    fonts?: {
+      display?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      body?:
+        | "inter"
+        | "spaceGrotesk"
+        | "dmSans"
+        | "unbounded"
+        | "archivoBlack"
+        | "bebasNeue"
+        | "fraunces"
+        | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
+    };
     fontDesign: "default" | "rounded" | "serif" | "monospaced";
     motion: "full" | "subtle" | "off";
   };
@@ -22123,6 +22195,8 @@ export type LayoutSnapshot = {
         | "bebasNeue"
         | "fraunces"
         | "playfairDisplay";
+      displayFileId?: string;
+      bodyFileId?: string;
     };
     radius?: "none" | "small" | "medium" | "large";
     motion: "full" | "subtle" | "off";
@@ -23572,6 +23646,28 @@ export type LayoutSnapshot = {
       };
       radius?: "none" | "small" | "medium" | "large";
       density: "compact" | "regular" | "comfortable";
+      fonts?: {
+        display?:
+          | "inter"
+          | "spaceGrotesk"
+          | "dmSans"
+          | "unbounded"
+          | "archivoBlack"
+          | "bebasNeue"
+          | "fraunces"
+          | "playfairDisplay";
+        body?:
+          | "inter"
+          | "spaceGrotesk"
+          | "dmSans"
+          | "unbounded"
+          | "archivoBlack"
+          | "bebasNeue"
+          | "fraunces"
+          | "playfairDisplay";
+        displayFileId?: string;
+        bodyFileId?: string;
+      };
       fontDesign: "default" | "rounded" | "serif" | "monospaced";
       motion: "full" | "subtle" | "off";
     };
