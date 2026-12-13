@@ -736,22 +736,32 @@ public struct ThemeFonts: Codable, Sendable, Hashable {
     public var display: ThemeFont?
     /// Text
     public var body: ThemeFont?
+    /// Headings font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included.
+    public var displayFileId: String?
+    /// Text font file A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included.
+    public var bodyFileId: String?
 
-    public init(display: ThemeFont? = nil, body: ThemeFont? = nil) {
+    public init(display: ThemeFont? = nil, body: ThemeFont? = nil, displayFileId: String? = nil, bodyFileId: String? = nil) {
         self.display = display
         self.body = body
+        self.displayFileId = displayFileId
+        self.bodyFileId = bodyFileId
     }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: AnyCodingKey.self)
         self.display = try c.decodeIfPresent(ThemeFont.self, forKey: "display")
         self.body = try c.decodeIfPresent(ThemeFont.self, forKey: "body")
+        self.displayFileId = try c.decodeIfPresent(String.self, forKey: "displayFileId")
+        self.bodyFileId = try c.decodeIfPresent(String.self, forKey: "bodyFileId")
     }
 
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: AnyCodingKey.self)
         try c.encodeIfPresent(display, forKey: "display")
         try c.encodeIfPresent(body, forKey: "body")
+        try c.encodeIfPresent(displayFileId, forKey: "displayFileId")
+        try c.encodeIfPresent(bodyFileId, forKey: "bodyFileId")
     }
 }
 
@@ -1136,15 +1146,18 @@ public struct AppTheme: Codable, Sendable, Hashable {
     public var radius: ThemeRadius?
     /// Density
     public var density: AppDensity
+    /// Fonts
+    public var fonts: ThemeFonts?
     /// Font style
     public var fontDesign: AppFontDesign
     /// Motion
     public var motion: ThemeMotion
 
-    public init(colors: ThemeColors, radius: ThemeRadius? = nil, density: AppDensity, fontDesign: AppFontDesign, motion: ThemeMotion) {
+    public init(colors: ThemeColors, radius: ThemeRadius? = nil, density: AppDensity, fonts: ThemeFonts? = nil, fontDesign: AppFontDesign, motion: ThemeMotion) {
         self.colors = colors
         self.radius = radius
         self.density = density
+        self.fonts = fonts
         self.fontDesign = fontDesign
         self.motion = motion
     }
@@ -1154,6 +1167,7 @@ public struct AppTheme: Codable, Sendable, Hashable {
         self.colors = try c.decode(ThemeColors.self, forKey: "colors")
         self.radius = try c.decodeIfPresent(ThemeRadius.self, forKey: "radius")
         self.density = try c.decode(AppDensity.self, forKey: "density")
+        self.fonts = try c.decodeIfPresent(ThemeFonts.self, forKey: "fonts")
         self.fontDesign = try c.decode(AppFontDesign.self, forKey: "fontDesign")
         self.motion = try c.decode(ThemeMotion.self, forKey: "motion")
     }
@@ -1163,6 +1177,7 @@ public struct AppTheme: Codable, Sendable, Hashable {
         try c.encode(colors, forKey: "colors")
         try c.encodeIfPresent(radius, forKey: "radius")
         try c.encode(density, forKey: "density")
+        try c.encodeIfPresent(fonts, forKey: "fonts")
         try c.encode(fontDesign, forKey: "fontDesign")
         try c.encode(motion, forKey: "motion")
     }

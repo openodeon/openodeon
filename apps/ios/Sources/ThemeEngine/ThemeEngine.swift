@@ -31,6 +31,8 @@ struct ThemeTokens: Equatable, Sendable {
 
     var colors: Palette
     var fontDesign: Font.Design
+    /// The theme's families and the text size they are scaled to (ThemeFonts.swift).
+    var fonts = ThemeFontSet()
     /// Card and image corner radius.
     var radius: CGFloat
     /// Spacing scale: 1 is regular.
@@ -57,8 +59,8 @@ struct ThemeTokens: Equatable, Sendable {
 }
 
 /// Maps `AppTheme` to SwiftUI values: its one palette, the same in the device's light and dark
-/// mode (an absent color keeps the shell's own), radius, density, font design and motion, where the
-/// device's Reduce Motion wins.
+/// mode (an absent color keeps the shell's own), radius, density, the font families with the system
+/// font's design where the theme names none, and motion, where the device's Reduce Motion wins.
 enum ThemeEngine {
     /// The schema's `APP_SHELL_COLORS`: its light preset.
     static let shell = ThemeColors(
@@ -68,7 +70,7 @@ enum ThemeEngine {
 
     static let defaultTheme = AppTheme(colors: ThemeColors(), density: .regular, fontDesign: .default, motion: .full)
 
-    static func tokens(for theme: AppTheme, reduceMotion: Bool) -> ThemeTokens {
+    static func tokens(for theme: AppTheme, reduceMotion: Bool, textSize: DynamicTypeSize = .large, fontFiles: [String: URL] = [:]) -> ThemeTokens {
         let hex = HexPalette(theme.colors)
         let fg = hex.foregrounds
         func color(_ value: String) -> Color { Color(hex: value) ?? .accentColor }
@@ -91,6 +93,7 @@ enum ThemeEngine {
         return ThemeTokens(
             colors: palette,
             fontDesign: fontDesign(theme.fontDesign),
+            fonts: ThemeFontSet(theme.fonts, files: fontFiles, textSize: textSize),
             radius: radius(theme.radius),
             density: density(theme.density),
             motion: motion(theme.motion, reduceMotion: reduceMotion),
@@ -197,20 +200,25 @@ extension EnvironmentValues {
 }
 
 /// Applies an `AppTheme` to a view tree: its tokens, tint (the primary text foreground, as it
-/// colours button and link labels), font design, and the color scheme its
-/// palette calls for, so system controls and materials match it whatever the device's mode.
+/// colours button and link labels), fonts (text that names no font takes the text family, where
+/// the theme has one), font design, and the color scheme its palette calls for, so system controls
+/// and materials match it whatever the device's mode.
 struct ThemedModifier: ViewModifier {
     let theme: AppTheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
 
     func body(content: Content) -> some View {
-        let tokens = ThemeEngine.tokens(for: theme, reduceMotion: reduceMotion)
+        // The theme's own font files the app holds: the view draws again when one arrives.
+        let tokens = ThemeEngine.tokens(for: theme, reduceMotion: reduceMotion, textSize: textSize, fontFiles: ThemeFontFiles.shared.files)
         content
+            .font(tokens.fonts.hasFamily ? tokens.font(.body) : nil)
             .environment(\.odeonTheme, tokens)
             .environment(\.appTheme, theme)
             .environment(\.colorScheme, tokens.colorScheme)
             .tint(tokens.colors.primaryText)
-            .fontDesign(tokens.fontDesign)
+            // A design replaces a family by the system font: with a family, each font carries it.
+            .fontDesign(tokens.fonts.hasFamily ? nil : tokens.fontDesign)
     }
 }
 

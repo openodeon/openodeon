@@ -138,7 +138,7 @@ struct TimetableGrid: View {
             theme.colors.background.frame(width: plan.size.width, height: rulerHeight)
             ForEach(0...plan.hours, id: \.self) { h in
                 Text(EventTime.hour(plan.axisStart.addingTimeInterval(Double(h * 3600)), timeZone: timeZone, locale: t.locale))
-                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .font(theme.font(.caption, .semibold).monospacedDigit())
                     .foregroundStyle(theme.colors.muted)
                     .lineLimit(1)
                     .frame(width: 80, height: rulerHeight)
@@ -146,7 +146,7 @@ struct TimetableGrid: View {
             }
             if let nowX {
                 Text(EventTime.time(now, timeZone: timeZone, locale: t.locale))
-                    .font(.caption2.weight(.bold).monospacedDigit())
+                    .font(theme.font(.caption2, .bold).monospacedDigit())
                     .foregroundStyle(theme.colors.onPrimary)
                     .lineLimit(1)
                     .padding(.horizontal, 6)
@@ -179,7 +179,7 @@ struct TimetableGrid: View {
                     // The grid's lines stop at the name instead of running through it.
                     HStack(spacing: 8) {
                         Text(lane.name)
-                            .font(.subheadline.weight(.semibold))
+                            .font(theme.font(.subheadline, .semibold))
                             .foregroundStyle(theme.colors.text)
                             .lineLimit(1)
                             .accessibilityAddTraits(.isHeader)
@@ -206,7 +206,7 @@ struct TimetableGrid: View {
             HStack(spacing: 6) {
                 if nowSide < 0 { Image(systemName: "chevron.backward").imageScale(.small) }
                 Circle().fill(theme.colors.primaryIcon).frame(width: 8, height: 8)
-                Text(t("app.schedule.now")).font(.footnote.weight(.semibold))
+                Text(t("app.schedule.now")).font(theme.font(.footnote, .semibold))
                 if nowSide > 0 { Image(systemName: "chevron.forward").imageScale(.small) }
             }
             .foregroundStyle(theme.colors.text)
@@ -436,9 +436,9 @@ private struct TimetableCard: View {
         let color = session.categoryId.flatMap { content.categories[$0]?.color }.flatMap(Color.init(hex:)) ?? theme.colors.primary
         let shape = RoundedRectangle(cornerRadius: max(4, theme.smallRadius - 1), style: .continuous)
         VStack(alignment: .leading, spacing: 2) {
-            Text(session.title).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
+            Text(session.title).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
                 .strikethrough(cancelled)
-            Text(EventTime.status(session).map { "\(t($0.rawValue)) · \(range)" } ?? range).font(.footnote.monospacedDigit()).foregroundStyle(theme.colors.muted).lineLimit(1)
+            Text(EventTime.status(session).map { "\(t($0.rawValue)) · \(range)" } ?? range).font(theme.font(.footnote).monospacedDigit()).foregroundStyle(theme.colors.muted).lineLimit(1)
         }
         .padding(.leading, 12)
         .padding(.trailing, favorite ? 27 : 8)

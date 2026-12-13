@@ -61,12 +61,12 @@ struct ArticleRow: View {
                     HStack(spacing: 6) {
                         if article.pinned == true { Badge(text: t("app.news.pinned"), color: theme.colors.primaryText) }
                         if let d = article.date {
-                            Text(EventTime.date(d, timeZone: timeZone, locale: t.locale)).font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                            Text(EventTime.date(d, timeZone: timeZone, locale: t.locale)).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                         }
                     }
-                    Text(article.title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(article.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     if let b = article.body, !b.isEmpty {
-                        Text(MarkdownText.excerpt(b, limit: 140)).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(2)
+                        Text(MarkdownText.excerpt(b, limit: 140)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(2)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -101,12 +101,12 @@ struct ArticleCard: View {
                     HStack(spacing: 6) {
                         if article.pinned == true { Badge(text: t("app.news.pinned"), color: theme.colors.primaryText) }
                         if let d = article.date {
-                            Text(EventTime.date(d, timeZone: timeZone, locale: t.locale)).font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                            Text(EventTime.date(d, timeZone: timeZone, locale: t.locale)).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                         }
                     }
-                    Text(article.title).font(.headline).foregroundStyle(theme.colors.text)
+                    Text(article.title).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                     if let b = article.body, !b.isEmpty {
-                        Text(MarkdownText.excerpt(b, limit: 160)).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(3)
+                        Text(MarkdownText.excerpt(b, limit: 160)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(3)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -174,7 +174,7 @@ struct FaqBlockView: View {
                         }
                     } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
-                            Text(item.question).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                            Text(item.question).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                                 .multilineTextAlignment(.leading)
                             Spacer(minLength: 8)
                             Image(systemName: "chevron.down")
@@ -209,7 +209,7 @@ struct FaqBlockView: View {
         VStack(alignment: .leading, spacing: theme.spacing(18)) {
             ForEach(items, id: \.id) { item in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(item.question).font(.headline).foregroundStyle(theme.colors.text).accessibilityAddTraits(.isHeader)
+                    Text(item.question).font(theme.font(.headline)).foregroundStyle(theme.colors.text).accessibilityAddTraits(.isHeader)
                     MarkdownText(markdown: item.answer, color: theme.colors.muted)
                 }
             }
@@ -290,7 +290,7 @@ struct PartnerLogo: View {
         } label: {
             MediaImage(mediaId: partner.logoId, seed: partner.id, fit: .fit) {
                 Text(partner.name)
-                    .font(.subheadline.weight(.heavy))
+                    .font(theme.font(.subheadline, .heavy))
                     .foregroundStyle(theme.colors.text.opacity(0.75))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)

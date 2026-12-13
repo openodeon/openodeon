@@ -71,7 +71,7 @@ private struct MapActionLabel: View {
 
     var body: some View {
         Label(title, systemImage: symbol)
-            .font(.headline)
+            .font(theme.font(.headline))
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, minHeight: 48)

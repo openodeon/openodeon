@@ -53,7 +53,7 @@ struct FavoritesView: View {
                 if !sessions.isEmpty {
                     promoView(promo[0])
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(t("app.search.kind.sessions")).font(.title3.bold()).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
+                        Text(t("app.search.kind.sessions")).font(theme.font(.title3, .bold)).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
                         ForEach(Array(days.enumerated()), id: \.element.id) { i, g in
                             if i > 0, let card = promo[i] {
                                 PromoView(card: card, slot: .favorites, inset: theme.margin).padding(.vertical, 8)
@@ -73,7 +73,7 @@ struct FavoritesView: View {
                 if !activities.isEmpty {
                     promoView(promo[activitiesGroup])
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(event.activityNamePlural ?? t("app.activity.plural")).font(.title3.bold()).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
+                        Text(event.activityNamePlural ?? t("app.activity.plural")).font(theme.font(.title3, .bold)).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
                             ForEach(Array(activities.enumerated()), id: \.element.id) { i, a in
                                 ActivityRow(activity: a)
@@ -87,7 +87,7 @@ struct FavoritesView: View {
                 if !people.isEmpty {
                     promoView(promo[peopleGroup])
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(t("app.favorites.people")).font(.title3.bold()).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
+                        Text(t("app.favorites.people")).font(theme.font(.title3, .bold)).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
                             ForEach(Array(people.enumerated()), id: \.element.id) { i, p in
                                 ParticipantRow(participant: p)
@@ -101,7 +101,7 @@ struct FavoritesView: View {
                 if !places.isEmpty {
                     promoView(promo[placesGroup])
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(t("app.search.kind.places")).font(.title3.bold()).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
+                        Text(t("app.search.kind.places")).font(theme.font(.title3, .bold)).padding(.horizontal, theme.margin).accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
                             ForEach(Array(places.enumerated()), id: \.element.id) { i, p in
                                 PlaceRow(place: p)

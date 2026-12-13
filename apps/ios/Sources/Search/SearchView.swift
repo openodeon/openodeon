@@ -174,7 +174,7 @@ struct SearchView: View {
 
     private func section(_ group: ResultGroup) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(group.title ?? label(group.id)).font(.title3.bold()).foregroundStyle(theme.colors.text)
+            Text(group.title ?? label(group.id)).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
                 .padding(.horizontal, theme.margin)
                 .accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
@@ -216,7 +216,7 @@ struct SearchView: View {
         case .partner(let p):
             SearchThumbnailRow(title: p.name, subtitle: nil, route: .partner(p.id), id: p.id) {
                 MediaImage(mediaId: p.logoId, seed: p.id, fit: .fit) {
-                    Text(initials(p.name)).font(.headline.weight(.bold)).foregroundStyle(theme.colors.text.opacity(0.8))
+                    Text(initials(p.name)).font(theme.font(.headline, .bold)).foregroundStyle(theme.colors.text.opacity(0.8))
                 }
                 .padding(6)
                 .background(theme.colors.subtleFill)
@@ -232,8 +232,8 @@ struct SearchView: View {
             }
         case .faq(let f):
             VStack(alignment: .leading, spacing: 4) {
-                Text(f.question).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
-                Text(MarkdownText.excerpt(f.answer, limit: 160)).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(3)
+                Text(f.question).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
+                Text(MarkdownText.excerpt(f.answer, limit: 160)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(3)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
@@ -331,10 +331,10 @@ private struct SearchThumbnailRow<Thumbnail: View>: View {
                     .frame(width: 48, height: 48)
                     .clipShape(.rect(cornerRadius: theme.smallRadius, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                     if let subtitle, !subtitle.isEmpty {
-                        Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1)
+                        Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1)
                     }
                 }
                 .multilineTextAlignment(.leading)

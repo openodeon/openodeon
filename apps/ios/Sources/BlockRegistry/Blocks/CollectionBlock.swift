@@ -92,7 +92,7 @@ struct CollectionItemCard: View {
             Text(link.title).lineLimit(1)
             Image(systemName: "arrow.up.forward").accessibilityHidden(true)
         }
-        .font(.subheadline.weight(.semibold))
+        .font(theme.font(.subheadline, .semibold))
         .foregroundStyle(theme.colors.primaryText)
     }
 
@@ -123,13 +123,13 @@ struct CollectionItemCard: View {
     private func texts(fields: Int, textLines: Int) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             if !p.title.isEmpty {
-                Text(p.title).font(.headline).foregroundStyle(theme.colors.text)
+                Text(p.title).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
             }
             if let s = p.subtitle {
-                Text(s).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(s).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
             if let text = p.text {
-                Text(CollectionFormat.excerpt(text)).font(.subheadline).foregroundStyle(theme.colors.text.opacity(0.85))
+                Text(CollectionFormat.excerpt(text)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.text.opacity(0.85))
                     .lineLimit(textLines)
             }
             let flags = CollectionFormat.flags(card)
@@ -142,8 +142,8 @@ struct CollectionItemCard: View {
             let lines = CollectionFormat.lines(card, limit: fields, timeZone: timeZone, locale: t.locale)
             ForEach(lines, id: \.name) { line in
                 // The name, then the value, as one line that wraps: a card stays short.
-                Text("\(Text(line.label).fontWeight(.semibold).foregroundStyle(theme.colors.muted))  \(Text(line.value).foregroundStyle(theme.colors.text))") // i18n-ignore: two translated texts
-                    .font(.footnote)
+                Text("\(Text(line.label).font(theme.font(.footnote, .semibold)).foregroundStyle(theme.colors.muted))  \(Text(line.value).foregroundStyle(theme.colors.text))") // i18n-ignore: two translated texts
+                    .font(theme.font(.footnote))
                     .lineLimit(2)
                     .padding(.top, line.name == lines.first?.name ? 2 : 0)
             }

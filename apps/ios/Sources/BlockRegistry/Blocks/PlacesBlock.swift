@@ -134,9 +134,9 @@ struct PlaceCard: View {
                 }
                 .aspectRatio(4 / 3, contentMode: .fit)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(place.name).font(.headline).foregroundStyle(theme.colors.text).lineLimit(2)
+                    Text(place.name).font(theme.font(.headline)).foregroundStyle(theme.colors.text).lineLimit(2)
                     if let d = place.description, !d.isEmpty {
-                        Text(MarkdownText.excerpt(d, limit: 80)).font(.footnote).foregroundStyle(theme.colors.muted).lineLimit(2)
+                        Text(MarkdownText.excerpt(d, limit: 80)).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).lineLimit(2)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -167,9 +167,9 @@ struct PlaceRow: View {
                 .frame(width: 48, height: 48)
                 .clipShape(.rect(cornerRadius: theme.smallRadius, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(place.name).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(place.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     if let d = place.description, !d.isEmpty {
-                        Text(MarkdownText.excerpt(d, limit: 90)).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1)
+                        Text(MarkdownText.excerpt(d, limit: 90)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1)
                     }
                 }
                 .multilineTextAlignment(.leading)

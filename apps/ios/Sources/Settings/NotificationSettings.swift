@@ -16,7 +16,7 @@ struct NotificationsSection: View {
                 switch push.authorization {
                 case .notDetermined:
                     Button(t("app.push.turnOn")) { Task { await model.requestNotifications() } }
-                        .font(.body.weight(.semibold))
+                        .font(theme.font(.body, .semibold))
                         .foregroundStyle(theme.colors.primaryText)
                         .accessibilityIdentifier("settings.push.turnOn")
                 case .denied:
@@ -73,7 +73,7 @@ struct PrivacySection: View {
         RowGroup(header: t("app.privacy.title"), footer: footer) {
             if let measurement = model.measurement, measurement.switchShown {
                 Toggle(isOn: Binding(get: { measurement.switchOn }, set: { on in Task { await model.setMeasurement(on) } })) {
-                    Text(t("app.measurement.switch")).font(.body).foregroundStyle(theme.colors.text)
+                    Text(t("app.measurement.switch")).font(theme.font(.body)).foregroundStyle(theme.colors.text)
                 }
                 .tint(theme.colors.primary)
                 .padding(.horizontal, 16)
@@ -150,8 +150,8 @@ struct MeasurementAskSheet: View {
                 .foregroundStyle(theme.colors.primaryIcon)
                 .accessibilityHidden(true)
             VStack(spacing: 8) {
-                Text(t("app.measurement.ask.title")).font(.title2.bold()).foregroundStyle(theme.colors.text).multilineTextAlignment(.center)
-                Text(t("app.measurement.ask.body")).font(.body).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
+                Text(t("app.measurement.ask.title")).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text).multilineTextAlignment(.center)
+                Text(t("app.measurement.ask.body")).font(theme.font(.body)).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
             }
             VStack(spacing: 10) {
                 Button { answer(true) } label: {
@@ -187,8 +187,8 @@ struct PushPromptSheet: View {
                 .foregroundStyle(theme.colors.primaryIcon)
                 .accessibilityHidden(true)
             VStack(spacing: 8) {
-                Text(t("app.push.prompt.title")).font(.title2.bold()).foregroundStyle(theme.colors.text).multilineTextAlignment(.center)
-                Text(t("app.push.prompt.body")).font(.body).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
+                Text(t("app.push.prompt.title")).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text).multilineTextAlignment(.center)
+                Text(t("app.push.prompt.body")).font(theme.font(.body)).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
             }
             VStack(spacing: 10) {
                 Button(action: allow) {

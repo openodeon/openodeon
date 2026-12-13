@@ -10,7 +10,7 @@ struct BlockHeading: View {
     var body: some View {
         if let text, !text.isEmpty {
             Text(text)
-                .font(.title2.weight(.bold))
+                .font(theme.font(.title2, .bold))
                 .foregroundStyle(theme.colors.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, inset)
@@ -26,7 +26,7 @@ struct GroupHeading: View {
 
     var body: some View {
         Text(text)
-            .font(.subheadline.weight(.heavy))
+            .font(theme.font(.subheadline, .heavy))
             .foregroundStyle(theme.colors.primaryText)
             .textCase(.uppercase)
             .tracking(0.4)
@@ -200,7 +200,7 @@ struct FilterChips: View {
             withAnimation(theme.animation()) { picked = value }
         } label: {
             Text(label)
-                .font(.subheadline.weight(.semibold))
+                .font(theme.font(.subheadline, .semibold))
                 .lineLimit(1)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 36)
@@ -290,7 +290,7 @@ struct Badge: View {
 
     var body: some View {
         let label = Text(text)
-            .font(.caption.weight(.bold))
+            .font(theme.font(.caption, .bold))
             .lineLimit(1)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
@@ -326,13 +326,13 @@ struct EmptyStateView<Actions: View>: View {
             Image(systemName: systemImage).font(.title2).foregroundStyle(theme.colors.primaryIcon)
                 .padding(.bottom, 2)
                 .accessibilityHidden(true)
-            Text(title).font(.headline).foregroundStyle(theme.colors.text)
+            Text(title).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                 .accessibilityAddTraits(.isHeader)
             if let message, !message.isEmpty {
-                Text(message).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(message).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
             actions()
-                .font(.subheadline.weight(.semibold))
+                .font(theme.font(.subheadline, .semibold))
                 .foregroundStyle(theme.colors.primaryText)
                 .frame(minHeight: 44)
         }
@@ -411,7 +411,7 @@ struct RowGroup<Content: View>: View {
         VStack(alignment: .leading, spacing: 7) {
             if let header, !header.isEmpty {
                 Text(header)
-                    .font(.footnote.weight(.semibold))
+                    .font(theme.font(.footnote, .semibold))
                     .foregroundStyle(theme.colors.muted)
                     .textCase(.uppercase)
                     .tracking(0.3)
@@ -432,7 +432,7 @@ struct RowGroup<Content: View>: View {
             .padding(.horizontal, theme.margin)
             if let footer, !footer.isEmpty {
                 Text(footer)
-                    .font(.footnote)
+                    .font(theme.font(.footnote))
                     .foregroundStyle(theme.colors.muted)
                     .padding(.horizontal, theme.margin + 16)
             }
@@ -518,9 +518,9 @@ struct GroupRow<Trailing: View>: View {
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.body).foregroundStyle(titleColor ?? theme.colors.text)
+            Text(title).font(theme.font(.body)).foregroundStyle(titleColor ?? theme.colors.text)
             if let subtitle, !subtitle.isEmpty {
-                Text(subtitle).font(.footnote).foregroundStyle(theme.colors.muted)
+                Text(subtitle).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
             }
         }
         .multilineTextAlignment(.leading)
@@ -542,7 +542,7 @@ struct RowValue: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text).font(.body).foregroundStyle(theme.colors.muted)
+        Text(text).font(theme.font(.body)).foregroundStyle(theme.colors.muted)
     }
 }
 

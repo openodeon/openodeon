@@ -521,6 +521,9 @@ enum Resolver {
         add(app?.iconId)
         // openodeon Go shows the draft's launch screen.
         add(app?.splashId)
+        // The theme's own font files (`ThemeFontFiles`).
+        add(app?.theme.fonts?.displayFileId)
+        add(app?.theme.fonts?.bodyFileId)
         for block in blocks {
             switch block {
             case .hero(let b): add(b.props.imageId); add(b.props.videoId); add(b.props.logoId)

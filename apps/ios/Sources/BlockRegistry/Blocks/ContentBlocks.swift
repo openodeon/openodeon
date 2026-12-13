@@ -53,7 +53,7 @@ struct HeroBlockView: View {
 
     private func heading(_ text: String, onImage: Bool) -> some View {
         Text(text)
-            .font(.system(size: titleSize, weight: .heavy))
+            .font(theme.font(size: titleSize, weight: .heavy, .display))
             .foregroundStyle(onImage ? .white : theme.colors.text)
             .minimumScaleFactor(0.7)
             .accessibilityAddTraits(.isHeader)
@@ -62,7 +62,7 @@ struct HeroBlockView: View {
     private func texts(onImage: Bool) -> some View {
         VStack(alignment: .leading, spacing: theme.spacing(8)) {
             if let e = p.eyebrow, !e.isEmpty {
-                Text(e).font(.subheadline.weight(.semibold))
+                Text(e).font(theme.font(.subheadline, .semibold))
                     .foregroundStyle(onImage ? .white : theme.colors.primaryText)
             }
             if let logo {
@@ -72,7 +72,7 @@ struct HeroBlockView: View {
                 heading(h, onImage: onImage)
             }
             if let t = p.text, !t.isEmpty {
-                Text(t).font(.title3.weight(.medium))
+                Text(t).font(theme.font(.title3, .medium, .body))
                     .foregroundStyle(onImage ? .white : theme.colors.muted)
             }
             if let link {
@@ -81,7 +81,7 @@ struct HeroBlockView: View {
                         Text(link.title)
                         Image(systemName: "arrow.forward").font(.subheadline.weight(.bold)).accessibilityHidden(true)
                     }
-                    .font(.headline)
+                    .font(theme.font(.headline))
                     .foregroundStyle(theme.colors.onPrimary)
                     .padding(.horizontal, 18)
                     .frame(minHeight: 46)
@@ -249,7 +249,7 @@ struct RichTextBlockView: View {
         if !body.isEmpty || !(block.props.heading ?? "").isEmpty {
             VStack(alignment: centered ? .center : .leading, spacing: theme.spacing(10)) {
                 if let h = block.props.heading, !h.isEmpty {
-                    Text(h).font(.title2.weight(.bold)).foregroundStyle(theme.colors.text)
+                    Text(h).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text)
                         .multilineTextAlignment(centered ? .center : .leading)
                         .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
                         .accessibilityAddTraits(.isHeader)
@@ -309,7 +309,7 @@ struct ImageBlockView: View {
                 .clipShape(.rect(cornerRadius: theme.smallRadius, style: .continuous))
                 .opensPicture(item.imageId, among: items.map(\.imageId))
             if let c = item.caption, !c.isEmpty {
-                Text(c).font(.footnote).foregroundStyle(theme.colors.muted)
+                Text(c).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
             }
         }
     }
@@ -353,7 +353,7 @@ struct ActionLabel: View {
                 Image(systemName: "arrow.up.forward").font(.subheadline.weight(.bold)).accessibilityHidden(true)
             }
         }
-            .font(.headline)
+            .font(theme.font(.headline))
             .multilineTextAlignment(.center)
             .foregroundStyle(secondary ? theme.colors.primaryText : theme.colors.onPrimary)
             .padding(.horizontal, 16)
@@ -396,7 +396,7 @@ struct LinkListBlockView: View {
                                             Image(systemName: "globe").foregroundStyle(theme.colors.muted)
                                         }
                                     }
-                                    Text(pair.1.title).font(.body.weight(.medium)).foregroundStyle(theme.colors.text)
+                                    Text(pair.1.title).font(theme.font(.body, .medium)).foregroundStyle(theme.colors.text)
                                         .multilineTextAlignment(.leading)
                                     Spacer(minLength: 8)
                                     Image(systemName: pair.1.systemImage).font(.footnote.weight(.semibold))
@@ -488,14 +488,14 @@ struct CardsBlockView: View {
     private func texts(_ item: CardsBlockItem) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             if let h = item.heading, !h.isEmpty {
-                Text(h).font(.headline).foregroundStyle(theme.colors.text).multilineTextAlignment(.leading)
+                Text(h).font(theme.font(.headline)).foregroundStyle(theme.colors.text).multilineTextAlignment(.leading)
             }
             if let b = item.body, !b.isEmpty {
-                Text(MarkdownText.excerpt(b, limit: 220)).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(MarkdownText.excerpt(b, limit: 220)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     .multilineTextAlignment(.leading)
             }
             if let link = ResolvedLink.resolve(item.link, content: content) {
-                Text(link.title).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText).padding(.top, 2)
+                Text(link.title).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText).padding(.top, 2)
             }
         }
     }

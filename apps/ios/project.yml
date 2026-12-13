@@ -5,6 +5,8 @@
 # - crates/bindings-uniffi: the Rust core as the OpenodeonCore Swift package (UniFFI).
 # - packages/map-style/assets: the map's sprite and glyphs, copied into the app as the
 #   folder `assets`, which an `app` style's `odeon://map/` URLs name (MapAssets.swift).
+# - apps/fonts: the families a theme can name, copied into the app as the folder `fonts`
+#   (ThemeEngine/ThemeFonts.swift), each with its licence.
 # Generated inputs inside it (never edited by hand, `pnpm codegen`):
 # - Generated/: Codable decoders from the schema.
 # - Resources/Localizable.xcstrings: interface strings from packages/i18n/catalogs/app.
@@ -67,6 +69,10 @@ targets:
       - path: ../../packages/map-style/assets
         type: folder
         buildPhase: resources
+      - path: ../fonts
+        type: folder
+        buildPhase: resources
+        createIntermediateGroups: false
     dependencies:
       - package: OpenodeonCore
         product: OpenodeonCore
@@ -133,6 +139,10 @@ targets:
       - path: ../../packages/map-style/assets
         type: folder
         buildPhase: resources
+      - path: ../fonts
+        type: folder
+        buildPhase: resources
+        createIntermediateGroups: false
     dependencies:
       - package: OpenodeonCore
         product: OpenodeonCore

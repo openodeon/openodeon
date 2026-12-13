@@ -79,19 +79,19 @@ struct SaleTypeCard: View {
             mark.padding(.top, 1)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(option.name).font(.headline).foregroundStyle(theme.colors.text)
+                    Text(option.name).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(price).font(.headline.weight(.bold)).monospacedDigit()
+                    Text(price).font(theme.font(.headline, .bold)).monospacedDigit()
                         .foregroundStyle(option.closed == .soldOut ? theme.colors.muted : theme.colors.text)
                         .strikethrough(option.closed == .soldOut)
                 }
                 if !option.days.isEmpty {
                     Text(option.days.map { EventTime.shortDate($0, locale: t.locale, year: event.ticketYear(at: now)) }
                         .formatted(.list(type: .and).locale(t.locale)))
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                        .font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
                 }
                 if let d = option.description, !d.isEmpty {
-                    Text(d).font(.subheadline).foregroundStyle(theme.colors.muted)
+                    Text(d).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let state = stateText {
@@ -129,7 +129,7 @@ struct SaleTypeCard: View {
     private var stateText: AnyView? {
         switch option.closed {
         case .soldOut: return AnyView(Badge(outlined: t("app.tickets.soldOut")))
-        case .inCheckout: return AnyView(Text(t("app.tickets.inCheckout")).font(.footnote.weight(.semibold)).foregroundStyle(theme.colors.muted))
+        case .inCheckout: return AnyView(Text(t("app.tickets.inCheckout")).font(theme.font(.footnote, .semibold)).foregroundStyle(theme.colors.muted))
         case .ended: return AnyView(Badge(outlined: t("app.sale.ended")))
         case .opens(let at?):
             return AnyView(Badge(text: t("app.session.onSale", ("date", EventTime.when(at, nil, timeZone: timeZone, locale: t.locale, year: event.ticketYear(at: now)))), color: theme.colors.accentText))
@@ -162,11 +162,11 @@ struct SaleTypeCard: View {
             Rectangle().fill(theme.colors.border.opacity(0.7)).frame(height: 1)
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(money(option.price * quantity)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                    Text(money(option.price * quantity)).font(theme.font(.subheadline, .semibold)).monospacedDigit()
                         .foregroundStyle(theme.colors.text)
                         .contentTransition(.numericText())
                     if let limit = limitText {
-                        Text(limit).font(.caption).foregroundStyle(theme.colors.muted)
+                        Text(limit).font(theme.font(.caption)).foregroundStyle(theme.colors.muted)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -208,7 +208,7 @@ struct SaleStepper: View {
         HStack(spacing: 4) {
             button("minus", by: -1, enabled: quantity > 0, label: t("app.sale.less", ("name", name)), id: "\(idPrefix).minus")
             Text(quantity, format: .number)
-                .font(.title3.weight(.bold)).monospacedDigit()
+                .font(theme.font(.title3, .bold)).monospacedDigit()
                 .foregroundStyle(theme.colors.text)
                 .contentTransition(.numericText())
                 .frame(minWidth: 32)
@@ -269,7 +269,7 @@ struct SaleBar: View {
                     }
                 }
                 Text(offline ? t("app.sale.offline") : t("app.sale.code"))
-                    .font(.footnote).foregroundStyle(theme.colors.muted)
+                    .font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 if event.ticketsTest { TestModeNote() }
             }
@@ -281,13 +281,13 @@ struct SaleBar: View {
     private func summary(_ total: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(t.plural("app.sale.count", count)).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(t.plural("app.sale.count", count)).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     .contentTransition(.numericText())
                     .accessibilityLabel("\(t.plural("app.sale.count", count)), \(t("app.sale.total", ("amount", total)))")
                     .accessibilityIdentifier("sale.total")
-                Text(verbatim: "·").font(.subheadline).foregroundStyle(theme.colors.muted).accessibilityHidden(true)
+                Text(verbatim: "·").font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).accessibilityHidden(true)
                 Button(action: onClear) {
-                    Text(t("app.sale.clear")).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                    Text(t("app.sale.clear")).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
                         .lineLimit(1)
                         // A 44-point target around the word, without moving it.
                         .padding(12).contentShape(.rect).padding(-12)
@@ -295,7 +295,7 @@ struct SaleBar: View {
                 .buttonStyle(PressableStyle())
                 .accessibilityIdentifier("sale.clear")
             }
-            Text(total).font(.title3.weight(.bold)).monospacedDigit().foregroundStyle(theme.colors.text)
+            Text(total).font(theme.font(.title3, .bold)).monospacedDigit().foregroundStyle(theme.colors.text)
                 .contentTransition(.numericText())
                 .accessibilityHidden(true)
         }
@@ -305,7 +305,7 @@ struct SaleBar: View {
     private var continueButton: some View {
         Button(action: onContinue) {
             Text(t("app.sale.continue"))
-                .font(.headline)
+                .font(theme.font(.headline))
                 .lineLimit(1)
                 .foregroundStyle(offline ? theme.colors.muted : theme.colors.onPrimary)
                 .padding(.horizontal, 28)
@@ -349,10 +349,10 @@ struct SaleUndoBar: View {
     var body: some View {
         SaleBarChrome {
             HStack(spacing: 16) {
-                Text(t("app.sale.cleared")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(t("app.sale.cleared")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: undo) {
-                    Text(t("app.sale.undo")).font(.headline).foregroundStyle(theme.colors.primaryText)
+                    Text(t("app.sale.undo")).font(theme.font(.headline)).foregroundStyle(theme.colors.primaryText)
                         .padding(.horizontal, 12)
                         .frame(minHeight: 44)
                         .contentShape(.rect)
@@ -473,10 +473,10 @@ struct SessionSaleSheet: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(session.title).font(.title2.weight(.bold)).foregroundStyle(theme.colors.text)
+                        Text(session.title).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text)
                             .accessibilityAddTraits(.isHeader)
                         if let when = whenText {
-                            Text(when).font(.subheadline).foregroundStyle(theme.colors.muted)
+                            Text(when).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                         }
                         if fewLeft {
                             Badge(text: t("app.session.fewLeft"), color: theme.colors.accentText).padding(.top, 4)
@@ -538,7 +538,7 @@ struct SessionSaleSheet: View {
     private var failure: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(t(offline ? "app.sale.session.offline" : "app.sale.session.failed"))
-                .font(.subheadline).foregroundStyle(theme.colors.muted)
+                .font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             Button { Task { await load() } } label: { ActionLabel(title: t("app.retry"), secondary: true) }
                 .buttonStyle(PressableStyle())
         }

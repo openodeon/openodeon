@@ -179,8 +179,8 @@ struct AgendaRow: View {
             if showsDate {
                 VStack(spacing: 1) {
                     if let date {
-                        Text(EventTime.dayNumber(date, locale: t.locale)).font(.title3.weight(.bold)).foregroundStyle(theme.colors.text)
-                        Text(EventTime.weekday(date, locale: t.locale)).font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                        Text(EventTime.dayNumber(date, locale: t.locale)).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
+                        Text(EventTime.weekday(date, locale: t.locale)).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                             .textCase(.uppercase)
                     }
                 }
@@ -198,12 +198,12 @@ struct AgendaRow: View {
                     HStack(spacing: 8) { times; doors }
                     VStack(alignment: .leading, spacing: 3) { times; doors }
                 }
-                Text(session.title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                Text(session.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     .strikethrough(cancelled)
                     .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 let line = SessionMeta.line(session, content: content, showPlace: true, strings: t, length: false)
                 if !line.isEmpty {
-                    SessionMetaLine(parts: line).font(.subheadline).foregroundStyle(theme.colors.muted)
+                    SessionMetaLine(parts: line).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 }
                 if EventTime.isOn(session, at: now) { Badge(filled: t("app.schedule.live")).padding(.top, 2) }
                 if let status = EventTime.status(session) { SessionStatusBadge(status: status).padding(.top, 2) }
@@ -227,17 +227,17 @@ struct AgendaRow: View {
     @ViewBuilder private var times: some View {
         if let start = EventTime.parse(session.startsAt) {
             Text(Self.range(start, EventTime.parse(session.endsAt), timeZone: timeZone, locale: t.locale))
-                .font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text).monospacedDigit()
+                .font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text).monospacedDigit()
                 .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
         } else {
-            Text(verbatim: "–").font(.subheadline).foregroundStyle(theme.colors.muted)
+            Text(verbatim: "–").font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
         }
     }
 
     @ViewBuilder private var doors: some View {
         if let at = EventTime.parse(session.doorsAt) {
             Text(t("app.schedule.doors", ("time", EventTime.time(at, timeZone: timeZone, locale: t.locale))))
-                .font(.subheadline).foregroundStyle(theme.colors.muted)
+                .font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
         }
     }
@@ -337,7 +337,7 @@ struct MonthGrid: View {
                 ForEach(0..<7, id: \.self) { i in
                     // 2027-03-01 is a Monday.
                     Text(Self.narrow(String(format: "2027-03-%02d", (first - 1 + i) % 7 + 1), locale: t.locale))
-                        .font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                        .font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -365,7 +365,7 @@ struct MonthGrid: View {
         return Button { pick(day) } label: {
             VStack(spacing: 3) {
                 Text(EventTime.dayNumber(day, locale: t.locale))
-                    .font(.body.weight(sessions.isEmpty ? .regular : .semibold))
+                    .font(theme.font(.body, sessions.isEmpty ? .regular : .semibold))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -421,7 +421,7 @@ struct ScheduleCalendar: View {
                     GroupHeading(text: EventTime.monthLabel(month, locale: t.locale, year: data.labelYear))
                         .padding(.leading, inset + 4)
                     Button(t("app.schedule.today")) { go(nil) }
-                        .font(.subheadline.weight(.semibold))
+                        .font(theme.font(.subheadline, .semibold))
                         .foregroundStyle(theme.colors.primaryText)
                         .frame(minHeight: 44)
                         .padding(.horizontal, 6)
@@ -453,7 +453,7 @@ struct ScheduleCalendar: View {
                         GroupHeading(text: EventTime.dayLabel(selected, locale: t.locale, year: data.labelYear))
                             .padding(.horizontal, inset + 4)
                         if listed.isEmpty {
-                            Text(t("app.schedule.nothingOn")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                            Text(t("app.schedule.nothingOn")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                                 .padding(.horizontal, inset + 4)
                         } else {
                             VStack(spacing: 0) {
@@ -515,7 +515,7 @@ struct CompactDayPicker: View {
             Button { picking = true } label: {
                 HStack(spacing: 6) {
                     Text(selection == today ? t("app.schedule.today") : EventTime.dayLabel(selection, locale: t.locale, year: labelYear))
-                        .font(.headline)
+                        .font(theme.font(.headline))
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     Image(systemName: "chevron.down").font(.caption.weight(.bold)).foregroundStyle(theme.colors.muted)
@@ -594,6 +594,7 @@ private struct DaySheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
                         .accessibilityLabel(t("app.form.close"))
+                        .barItemFont()
                 }
             }
         }

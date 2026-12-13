@@ -152,6 +152,7 @@ private struct PictureViewer: View {
     @State private var pull: CGFloat = 0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.strings) private var t
+    @Environment(\.odeonTheme) private var theme
 
     init(ids: [String], start: String) {
         self.ids = ids
@@ -174,7 +175,7 @@ private struct PictureViewer: View {
             HStack {
                 if ids.count > 1, let index = ids.firstIndex(of: current) {
                     Text(t("app.image.position", ("index", (index + 1).formatted(.number.locale(t.locale))), ("count", ids.count.formatted(.number.locale(t.locale)))))
-                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .font(theme.font(.subheadline, .semibold).monospacedDigit())
                         .foregroundStyle(.white)
                         .padding(.horizontal, 12)
                         .frame(height: 36)

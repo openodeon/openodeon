@@ -285,6 +285,7 @@ struct MoreView: View {
                 Button { actions.navigate(.search) } label: { Image(systemName: "magnifyingglass") }
                     .accessibilityLabel(t("app.search"))
                     .accessibilityIdentifier("open.search")
+                    .barItemFont()
             }
         }
     }
@@ -333,10 +334,12 @@ private struct ScreenTitle: ViewModifier {
                     if let overHero {
                         // In place of the system's centered title, which would show over the picture.
                         ToolbarItem(placement: .principal) {
-                            Text(title).font(.headline).foregroundStyle(theme.colors.text).lineLimit(1)
-                                .opacity(overHero ? 0 : 1)
-                                .animation(theme.animation(.easeOut(duration: 0.2)), value: overHero)
-                                .accessibilityHidden(true)
+                            BarTheme { bar in
+                                Text(title).font(bar.font(.headline)).foregroundStyle(theme.colors.text).lineLimit(1)
+                                    .opacity(overHero ? 0 : 1)
+                                    .animation(theme.animation(.easeOut(duration: 0.2)), value: overHero)
+                                    .accessibilityHidden(true)
+                            }
                         }
                         .hidingSharedBackground()
                     }
@@ -473,6 +476,7 @@ struct ScreenView: View {
                         .accessibilityLabel(t("app.search"))
                         .accessibilityIdentifier("open.search")
                         .heroBarItem(clear: overHero == true)
+                        .barItemFont()
                 }
             }
             // Not on a schedule: its own heart filters it, and two hearts would read as one thing.
@@ -482,6 +486,7 @@ struct ScreenView: View {
                         .accessibilityLabel(t("app.favorites.title"))
                         .accessibilityIdentifier("open.favorites")
                         .heroBarItem(clear: overHero == true)
+                        .barItemFont()
                 }
             }
             // Without a More tab, My tickets is a button of the bar wherever More would offer it.
@@ -491,6 +496,7 @@ struct ScreenView: View {
                         .accessibilityLabel(t("app.tickets.title"))
                         .accessibilityIdentifier("open.tickets")
                         .heroBarItem(clear: overHero == true)
+                        .barItemFont()
                 }
             }
             if settingsButton {
@@ -499,6 +505,7 @@ struct ScreenView: View {
                         .accessibilityLabel(t("app.settings"))
                         .accessibilityIdentifier("open.settings")
                         .heroBarItem(clear: overHero == true)
+                        .barItemFont()
                 }
             }
         }
@@ -517,7 +524,7 @@ struct ScreenView: View {
         if model.isSyncing && model.lastSync == nil {
             VStack(spacing: 12) {
                 ProgressView()
-                Text(t("app.loading")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(t("app.loading")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
         } else if model.isOffline {
             EmptyStateView(systemImage: "wifi.slash", title: t("app.noContent"), message: t("app.noContentHint"))

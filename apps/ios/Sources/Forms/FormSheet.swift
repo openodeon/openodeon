@@ -54,6 +54,7 @@ struct FormSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(t("app.form.close")) { close() }
                         .accessibilityIdentifier("form.close")
+                        .barItemFont()
                 }
             }
         }

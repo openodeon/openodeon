@@ -45,31 +45,32 @@ struct MarkdownText: View {
     @ViewBuilder private func partView(_ part: Part) -> some View {
         switch part {
         case .heading(let level, let s):
-            Text(Self.inline(pageUrls: content.pageUrls, s))
-                .font(level <= 1 ? .title2.weight(.bold) : level == 2 ? .title3.weight(.bold) : .headline)
+            let style: Font.TextStyle = level <= 1 ? .title2 : level == 2 ? .title3 : .headline
+            Text(theme.strong(Self.inline(pageUrls: content.pageUrls, s), style))
+                .font(level <= 2 ? theme.font(style, .bold) : theme.font(style))
                 .foregroundStyle(color ?? theme.colors.text)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.top, 4)
         case .paragraph(let s):
-            Text(Self.inline(pageUrls: content.pageUrls, s)).font(.body).foregroundStyle(bodyColor).lineSpacing(3)
+            Text(theme.strong(Self.inline(pageUrls: content.pageUrls, s), .body)).font(theme.font(.body)).foregroundStyle(bodyColor).lineSpacing(3)
         case .bullets(let items), .numbered(let items):
             let numbered = if case .numbered = part { true } else { false }
             VStack(alignment: .leading, spacing: theme.spacing(6)) {
                 ForEach(Array(items.enumerated()), id: \.offset) { i, item in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         if numbered {
-                            Text(verbatim: "\(i + 1).").font(.body.monospacedDigit()).foregroundStyle(theme.colors.muted)
+                            Text(verbatim: "\(i + 1).").font(theme.font(.body).monospacedDigit()).foregroundStyle(theme.colors.muted)
                         } else {
                             Circle().fill(theme.colors.primaryIcon).frame(width: 6, height: 6)
                                 .alignmentGuide(.firstTextBaseline) { $0[.bottom] + 1 }
                                 .accessibilityHidden(true)
                         }
-                        Text(Self.inline(pageUrls: content.pageUrls, item)).font(.body).foregroundStyle(bodyColor)
+                        Text(theme.strong(Self.inline(pageUrls: content.pageUrls, item), .body)).font(theme.font(.body)).foregroundStyle(bodyColor)
                     }
                 }
             }
         case .quote(let s):
-            Text(Self.inline(pageUrls: content.pageUrls, s)).font(.body.italic()).foregroundStyle(theme.colors.muted)
+            Text(theme.strong(Self.inline(pageUrls: content.pageUrls, s), .body)).font(theme.font(.body).italic()).foregroundStyle(theme.colors.muted)
                 .padding(.leading, 12)
                 .overlay(alignment: .leading) { Capsule().fill(theme.colors.primaryIcon.opacity(0.5)).frame(width: 3) }
         case .image(let alt, let src):

@@ -42,9 +42,9 @@ struct ScheduleDayPicker: View {
         } label: {
             VStack(spacing: 1) {
                 Text(EventTime.weekday(day, locale: t.locale))
-                    .font(.headline.weight(on ? .semibold : .regular))
+                    .font(theme.font(.headline, on ? .semibold : .regular))
                 Text(day == today ? t("app.schedule.today") : EventTime.monthDay(day, locale: t.locale))
-                    .font(.footnote.weight(on ? .semibold : .regular))
+                    .font(theme.font(.footnote, on ? .semibold : .regular))
                 Capsule()
                     .fill(on ? theme.colors.primaryIcon : .clear)
                     .frame(height: 2)

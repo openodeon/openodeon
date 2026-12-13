@@ -198,7 +198,7 @@ struct LineupBlockView: View {
             ForEach(Array(items.enumerated()), id: \.element.id) { i, p in
                 // A dot before every name but the first; the layout leaves out the one a line starts with.
                 if i > 0 {
-                    Text(verbatim: "·").font(.title3.weight(.bold)).foregroundStyle(theme.colors.muted.opacity(0.6))
+                    Text(verbatim: "·").font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.muted.opacity(0.6))
                         .layoutValue(key: PosterSeparator.self, value: true)
                         .accessibilityHidden(true)
                 }
@@ -292,7 +292,7 @@ private struct PosterName: View {
         let rank = participant.rank ?? 3
         Button { actions.navigate(.participant(participant.id)) } label: {
             Text(participant.name)
-                .font(rank <= 1 ? .title.weight(.heavy) : rank == 2 ? .title3.weight(.bold) : .headline.weight(.semibold))
+                .font(rank <= 1 ? theme.font(.title, .heavy) : rank == 2 ? theme.font(.title3, .bold) : theme.font(.headline, .semibold))
                 .foregroundStyle(rank <= 1 ? theme.colors.primaryText : theme.colors.text)
                 .multilineTextAlignment(.leading)
                 .padding(.vertical, 2)
@@ -317,15 +317,15 @@ struct ParticipantCard: View {
         Button { actions.navigate(.participant(participant.id)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 MediaImage(mediaId: participant.imageId, seed: participant.id) {
-                    Text(initials(participant.name)).font(.system(size: large ? 48 : 32, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.95))
+                    Text(initials(participant.name)).font(theme.font(size: large ? 48 : 32, weight: .bold, design: .rounded, .display)).foregroundStyle(.white.opacity(0.95))
                 }
                 .aspectRatio(large ? 16 / 10 : 1, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: theme.radius, style: .continuous))
                 .overlay(alignment: .topTrailing) { FavoriteButton(itemId: FavoriteKey.participant(participant.id), onImage: true).padding(2) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(participant.name).font(large ? .title3.weight(.bold) : .headline).foregroundStyle(theme.colors.text)
+                    Text(participant.name).font(large ? theme.font(.title3, .bold) : theme.font(.headline)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? 3 : 2)
-                    if !subtitle.isEmpty { Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1) }
+                    if !subtitle.isEmpty { Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1) }
                 }
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, 2)
@@ -352,15 +352,15 @@ struct ParticipantRow: View {
         Button { actions.navigate(.participant(participant.id)) } label: {
             HStack(spacing: 14) {
                 MediaImage(mediaId: participant.imageId, seed: participant.id) {
-                    Text(initials(participant.name)).font(.headline.weight(.bold)).foregroundStyle(.white)
+                    Text(initials(participant.name)).font(theme.font(.headline, .bold)).foregroundStyle(.white)
                 }
                 .frame(width: 48, height: 48)
                 .clipShape(.circle)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(participant.name).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(participant.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     if !subtitle.isEmpty {
-                        Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                        Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     }
                 }
                 .multilineTextAlignment(.leading)

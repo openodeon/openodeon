@@ -79,14 +79,14 @@ private struct CountdownContent: View {
     /// the primary colour and its unit under it, the text.
     private func tiles(_ p: CountdownBlockView.Parts) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(heading).font(.headline).foregroundStyle(theme.colors.text).padding(.leading, 2)
+            Text(heading).font(theme.font(.headline)).foregroundStyle(theme.colors.text).padding(.leading, 2)
             HStack(spacing: 8) {
                 ForEach(Array(phrases(p).enumerated()), id: \.offset) { _, unit in
                     self.unit(unit.value, unitLabel(unit.phrase, unit.value))
                 }
             }
             if let text = block.props.text, !text.isEmpty {
-                Text(text).font(.subheadline).foregroundStyle(theme.colors.muted).padding(.leading, 2)
+                Text(text).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).padding(.leading, 2)
             }
         }
         .padding(theme.spacing(16))
@@ -108,7 +108,7 @@ private struct CountdownContent: View {
             ViewThatFits(in: .horizontal) {
                 ForEach([28, 24, 20] as [CGFloat], id: \.self) { size in
                     Text(v, format: .number.precision(.integerLength(2...)).grouping(.never))
-                        .font(.system(size: size, weight: .bold))
+                        .font(theme.font(size: size, weight: .bold, .display))
                         .tracking(-0.01 * size)
                         .monospacedDigit()
                         .foregroundStyle(theme.colors.primaryText)
@@ -118,7 +118,7 @@ private struct CountdownContent: View {
                         .contentTransition(.numericText(countsDown: true))
                 }
             }
-            Text(label).font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+            Text(label).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                 .lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
@@ -141,10 +141,10 @@ private struct CountdownContent: View {
                 .foregroundStyle(theme.colors.primaryText)
                 .frame(width: 20, height: 20)
             VStack(alignment: .leading, spacing: 0) {
-                Text(heading).font(.caption).foregroundStyle(theme.colors.muted)
-                Text(short(p)).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(theme.colors.primaryText)
+                Text(heading).font(theme.font(.caption)).foregroundStyle(theme.colors.muted)
+                Text(short(p)).font(theme.font(.subheadline, .semibold)).monospacedDigit().foregroundStyle(theme.colors.primaryText)
                 if let text = block.props.text, !text.isEmpty {
-                    Text(text).font(.caption).foregroundStyle(theme.colors.muted)
+                    Text(text).font(theme.font(.caption)).foregroundStyle(theme.colors.muted)
                 }
             }
             Spacer(minLength: 0)
@@ -213,7 +213,7 @@ struct TicketsBlockView: View {
             VStack(alignment: .leading, spacing: theme.spacing(12)) {
                 BlockHeading(text: p.heading)
                 if let text = p.text, !text.isEmpty {
-                    Text(text).font(.body).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
+                    Text(text).font(theme.font(.body)).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 switch mode {
@@ -221,7 +221,7 @@ struct TicketsBlockView: View {
                     Button { if let shopURL { actions.browse(shopURL) } } label: {
                         Label { Text(t("app.tickets.shop")) } icon: { Image(systemName: "ticket") }
                             .labelStyle(.titleAndIcon)
-                            .font(.headline)
+                            .font(theme.font(.headline))
                             .foregroundStyle(theme.colors.onPrimary)
                             .frame(maxWidth: .infinity, minHeight: 50)
                             .background(theme.colors.primary, in: .rect(cornerRadius: min(theme.smallRadius + 6, 26), style: .continuous))
@@ -258,18 +258,18 @@ struct TicketsBlockView: View {
         let link = ResolvedLink.resolve(item.link, content: content) ?? blockLink
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(item.name ?? "").font(.headline).foregroundStyle(theme.colors.text)
+                Text(item.name ?? "").font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                 Spacer(minLength: 8)
                 if let value = item.price {
-                    Text(price(value)).font(.title3.weight(.bold)).foregroundStyle(theme.colors.text)
+                    Text(price(value)).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
                 }
             }
             if let note = item.priceNote, !note.isEmpty {
-                Text(note).font(.caption).foregroundStyle(theme.colors.muted)
+                Text(note).font(theme.font(.caption)).foregroundStyle(theme.colors.muted)
                     .padding(.top, -4)
             }
             if let d = item.description, !d.isEmpty {
-                Text(d).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(d).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
             switch TicketCardOffer(item.availability) {
             case .soldOut: Badge(outlined: t("app.tickets.soldOut"))
@@ -340,7 +340,7 @@ struct SaleTicketsView: View {
             VStack(alignment: .leading, spacing: theme.spacing(12)) {
                 BlockHeading(text: block.props.heading)
                 if let text = block.props.text, !text.isEmpty {
-                    Text(text).font(.body).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
+                    Text(text).font(theme.font(.body)).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 VStack(spacing: 12) {
@@ -352,14 +352,14 @@ struct SaleTicketsView: View {
                 .padding(.horizontal, inset)
                 if sale.passChoice.isEmpty, options.contains(where: { $0.closed == nil }) {
                     Label(t("app.sale.hint"), systemImage: "hand.tap")
-                        .font(.footnote).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
+                        .font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
                 }
                 if event.ticketsTest && sale.passChoice.isEmpty { TestModeNote().padding(.horizontal, inset) }
                 let owned = TicketGroups(wallet?.tickets ?? [], now: now).current
                 if owned > 0 { ownedLine(owned) }
                 if !sale.fresh, let at = sale.checkedAt, sale.availability != nil {
                     Text(t("app.tickets.lastChecked", ("time", EventTime.when(at, nil, timeZone: timeZone, locale: t.locale))))
-                        .font(.footnote).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
+                        .font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).padding(.horizontal, inset)
                 }
             }
             // The states of the moment while the block shows: the sale keeps an answer 20 seconds.
@@ -381,9 +381,9 @@ extension SaleTicketsView {
                 Image(systemName: "ticket").font(.footnote).foregroundStyle(theme.colors.muted).accessibilityHidden(true)
                 Text(t.plural("app.sale.owned", count)).foregroundStyle(theme.colors.muted)
                 Text(verbatim: "·").foregroundStyle(theme.colors.muted).accessibilityHidden(true)
-                Text(t("app.sale.owned.view")).fontWeight(.semibold).foregroundStyle(theme.colors.primaryText)
+                Text(t("app.sale.owned.view")).font(theme.font(.footnote, .semibold)).foregroundStyle(theme.colors.primaryText)
             }
-            .font(.footnote)
+            .font(theme.font(.footnote))
             .frame(minHeight: 44, alignment: .leading)
             .contentShape(.rect)
         }

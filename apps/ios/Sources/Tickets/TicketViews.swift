@@ -115,7 +115,7 @@ struct TicketNotices: View {
                 let (text, icon, good) = Self.text(notice, t)
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: icon).foregroundStyle(good ? theme.colors.primaryIcon : theme.colors.muted).accessibilityHidden(true)
-                    Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(text).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Button { wallet.notice = nil } label: { Image(systemName: "xmark").font(.footnote.weight(.bold)) }
                         .foregroundStyle(theme.colors.muted)
@@ -137,7 +137,7 @@ struct TicketNotices: View {
     }
 
     private func line(_ icon: String, _ text: String) -> some View {
-        Label(text, systemImage: icon).font(.footnote).foregroundStyle(theme.colors.muted)
+        Label(text, systemImage: icon).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
     }
 
     static func text(_ notice: TicketWallet.Notice, _ t: Strings) -> (String, String, Bool) {
@@ -177,11 +177,11 @@ struct TicketRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(ticket.session?.name ?? ticket.name)
-                    .font(.body.weight(.semibold))
+                    .font(theme.font(.body, .semibold))
                     .foregroundStyle(theme.colors.text)
                     .strikethrough(ticket.state == "cancelled" || ticket.session?.cancelled == true)
                 ForEach(TicketText.lines(ticket, passName: passName, timeZone: timeZone, year: event.ticketYear(at: now), t), id: \.self) {
-                    Text($0).font(.subheadline).foregroundStyle(theme.colors.muted)
+                    Text($0).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 }
                 HStack(spacing: 6) {
                     if let state { Badge(outlined: state) }
@@ -369,17 +369,17 @@ struct TicketScreen: View {
     private func header(_ ticket: DeviceTicket) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             if ticket.session?.name != nil {
-                Text(ticket.name).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                Text(ticket.name).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
             }
-            Text(ticket.session?.name ?? ticket.name).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+            Text(ticket.session?.name ?? ticket.name).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                 .strikethrough(ticket.session?.cancelled == true)
                 .accessibilityAddTraits(.isHeader)
             if let start = ticket.startsAt {
                 Text(EventTime.when(start, ticket.endsAt, timeZone: timeZone, locale: t.locale, year: event.ticketYear(at: now), short: false))
-                    .font(.subheadline.weight(.bold)).foregroundStyle(theme.colors.primaryText)
+                    .font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.primaryText)
             }
             if let place = ticket.session?.placeName {
-                Text(place).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(place).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
             HStack(spacing: 6) {
                 if let state = TicketText.state(ticket, now: now, t) { Badge(outlined: state) }
@@ -391,7 +391,7 @@ struct TicketScreen: View {
 
     private func notice(_ text: String) -> some View {
         Label(text, systemImage: "exclamationmark.circle")
-            .font(.subheadline.weight(.semibold))
+            .font(theme.font(.subheadline, .semibold))
             .foregroundStyle(theme.colors.text)
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -451,13 +451,13 @@ struct TicketScreen: View {
             }
             if ticket.byEmail && ticket.bookedWith == nil {
                 Label(t("app.tickets.email.ticketNote"), systemImage: "envelope")
-                    .font(.footnote).foregroundStyle(theme.colors.muted)
+                    .font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, theme.margin + 16)
                     .accessibilityIdentifier("ticket.byEmail")
             }
             if let failure {
-                Text(failure).font(.footnote).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
+                Text(failure).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
             }
         }
     }
@@ -499,7 +499,7 @@ struct PassBookingsList: View {
                                 .accessibilityIdentifier("ticket.\(booking.id)")
                             if pass.booksSessions {
                                 Button(t("app.tickets.book.cancel"), role: .destructive) { cancel(booking) }
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(theme.font(.subheadline, .semibold))
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(.horizontal, 56)
                                     .padding(.bottom, 12)
@@ -510,7 +510,7 @@ struct PassBookingsList: View {
                     }
                 }
                 if let failure {
-                    Text(failure).font(.footnote).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
+                    Text(failure).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
                 }
             }
         }
@@ -602,11 +602,11 @@ struct SessionTicketsSection: View {
             ForEach(entries.filter { $0.entry.state == "booked" }, id: \.pass.id) { item in
                 HStack {
                     Label(t("app.tickets.bookedWith", ("pass", item.pass.name)), systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text)
+                        .font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text)
                     Spacer(minLength: 8)
                     if let bookingId = item.entry.bookingId {
                         Button(t("app.tickets.book.cancel"), role: .destructive) { cancel(item.pass, bookingId) }
-                            .font(.subheadline.weight(.semibold))
+                            .font(theme.font(.subheadline, .semibold))
                             .disabled(working)
                             .accessibilityIdentifier("booking.cancel.\(bookingId)")
                     }
@@ -620,17 +620,17 @@ struct SessionTicketsSection: View {
                     .opacity(offline || bookable.isEmpty ? 0.5 : 1)
                     .accessibilityIdentifier("session.book")
                 if offline {
-                    Text(t("app.tickets.book.offline")).font(.footnote).foregroundStyle(theme.colors.muted)
+                    Text(t("app.tickets.book.offline")).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
                 } else if bookable.isEmpty {
                     ForEach(open, id: \.pass.id) { item in
                         Text(open.count > 1 ? "\(item.pass.name): \(TicketText.passState(item.entry, passName: item.pass.name, timeZone: timeZone, year: event.ticketYear(at: now), t))"
                              : TicketText.passState(item.entry, passName: item.pass.name, timeZone: timeZone, year: event.ticketYear(at: now), t))
-                            .font(.footnote).foregroundStyle(theme.colors.muted)
+                            .font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
                     }
                 }
             }
             if let failure {
-                Text(failure).font(.footnote).foregroundStyle(theme.colors.muted)
+                Text(failure).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
             }
         }
         .padding(theme.cardPadding)
@@ -727,7 +727,7 @@ struct TestModeNote: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: "testtube.2").foregroundStyle(theme.colors.accentText).accessibilityHidden(true)
-            Text(t("app.tickets.testMode")).font(.footnote).foregroundStyle(theme.colors.text)
+            Text(t("app.tickets.testMode")).font(theme.font(.footnote)).foregroundStyle(theme.colors.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(10)
@@ -761,7 +761,7 @@ struct MoreTicketsGroup: View {
                 GroupRow(t("app.tickets.title"), systemImage: "ticket") {
                     HStack(spacing: 8) {
                         if count > 0 {
-                            Text(count, format: .number).font(.body).monospacedDigit().foregroundStyle(theme.colors.muted)
+                            Text(count, format: .number).font(theme.font(.body)).monospacedDigit().foregroundStyle(theme.colors.muted)
                         }
                         RowChevron()
                     }
@@ -784,12 +784,12 @@ struct MoreTicketsGroup: View {
 
     private func summary(_ ticket: DeviceTicket) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(when(ticket)).font(.footnote.weight(.bold)).foregroundStyle(theme.colors.primaryText)
+            Text(when(ticket)).font(theme.font(.footnote, .bold)).foregroundStyle(theme.colors.primaryText)
                 .textCase(.uppercase)
-            Text(ticket.session?.name ?? ticket.name).font(.headline).foregroundStyle(theme.colors.text)
+            Text(ticket.session?.name ?? ticket.name).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                 .fixedSize(horizontal: false, vertical: true)
             if ticket.session?.name != nil {
-                Text(ticket.name).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(ticket.name).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
         }
         .accessibilityElement(children: .combine)
@@ -810,7 +810,7 @@ struct MoreTicketsGroup: View {
     private func show(_ ticket: DeviceTicket) -> some View {
         Button { actions.navigate(.ticket(ticket.id)) } label: {
             Label(t("app.tickets.show"), systemImage: "qrcode")
-                .font(.subheadline.weight(.bold))
+                .font(theme.font(.subheadline, .bold))
                 .foregroundStyle(theme.colors.onPrimary)
                 .padding(.horizontal, 16)
                 .frame(maxWidth: .infinity, minHeight: 44)

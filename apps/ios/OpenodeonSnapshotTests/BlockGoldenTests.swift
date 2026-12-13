@@ -136,6 +136,54 @@ final class BlockGoldenTests: XCTestCase {
         return (store, base, files)
     }
 
+    /// A few blocks in a theme's families: titles in the headings family and the rest in the text
+    /// family, for a pair of variable files and for a headings family of one cut.
+    func testThemeFonts() throws {
+        let fixtures = try JSONSerialization.jsonObject(with: Data(contentsOf: resources.appending(path: "block-fixtures.json"))) as! [String: Any]
+        let types = fixtures["types"] as! [[String: Any]]
+        let paths = Dictionary(uniqueKeysWithValues: types.map { ($0["type"] as! String, $0["translatable"] as! [String]) })
+        let dir = FileManager.default.temporaryDirectory.appending(path: "golden-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let (store, base, _) = try seeded(dir)
+
+        var blocks: [[String: Any]] = []
+        var names: [String] = []
+        for type in ["hero@1", "richText@1", "countdown@1", "lineup@1", "schedule@1"] {
+            let t = try XCTUnwrap(types.first { $0["type"] as? String == type })
+            let f = try XCTUnwrap((t["fixtures"] as! [[String: Any]]).first { ($0["venue"] as? Bool ?? false) == false })
+            blocks.append(Self.flatten(f["block"] as! [String: Any], paths: paths, chain: Self.chain("en")))
+            names.append("\(type.replacingOccurrences(of: "@", with: "-"))-\(f["name"] as! String)")
+        }
+        var json = try JSONSerialization.jsonObject(with: base) as! [String: Any]
+        json["screens"] = [["id": "golden", "title": "Golden", "blocks": blocks]]
+        var eventJSON = json["event"] as! [String: Any]
+        eventJSON["ticketsUrl"] = "https://festival.example/tickets"
+        eventJSON["ticketsCurrency"] = "EUR"
+        json["event"] = eventJSON
+        let snapshot = try JSONDecoder().decode(LayoutSnapshot.self, from: JSONSerialization.data(withJSONObject: json))
+        let resolved = Resolver.resolve(snapshot: snapshot, store: store, locale: "en", now: Self.now)
+        let event = EventInfo(snapshot.event)
+        let moment = MomentState.evaluate(event, now: Self.now)
+        let pairs: [(String, ThemeFonts)] = [
+            ("unbounded-spaceGrotesk", ThemeFonts(display: .unbounded, body: .spaceGrotesk)),
+            ("archivoBlack-inter", ThemeFonts(display: .archivoBlack, body: .inter)),
+            ("playfairDisplay", ThemeFonts(display: .playfairDisplay)),
+        ]
+        for (pair, fonts) in pairs {
+            for (block, name) in zip(snapshot.screens[0].blocks, names) {
+                var theme = snapshot.app?.theme ?? ThemeEngine.defaultTheme
+                theme.fonts = fonts
+                let view = Stage(block: block, theme: theme, content: resolved, event: event, moment: moment, locale: "en")
+                withSnapshotTesting(record: Golden.record) {
+                    assertSnapshot(of: view, as: .image(precision: 0.99, perceptualPrecision: 0.98, layout: .sizeThatFits,
+                                                        traits: UITraitCollection(displayScale: 1)),
+                                   named: "\(name)-\(pair)", testName: "fonts")
+                }
+            }
+        }
+    }
+
     /// The hero's `logo` fixture once its logo has loaded (a wordmark of the fixture's 240 by 80
     /// points), in each style and palette: the logo where the heading would be, named by the
     /// heading for VoiceOver. The fixtures above draw no remote picture, so show the heading.

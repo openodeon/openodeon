@@ -73,7 +73,7 @@ struct ActivitiesBlockView: View {
     private func headingLine(_ heading: String?, seeAll: String?) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             if let heading {
-                Text(heading).font(.title2.weight(.bold)).foregroundStyle(theme.colors.text)
+                Text(heading).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text)
                     .multilineTextAlignment(.leading)
                     .accessibilityAddTraits(.isHeader)
             }
@@ -83,7 +83,7 @@ struct ActivitiesBlockView: View {
                     Text(seeAll)
                     Image(systemName: "chevron.forward").font(.footnote.weight(.bold)).accessibilityHidden(true)
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(theme.font(.subheadline, .semibold))
                 .foregroundStyle(theme.colors.primaryText)
                 .lineLimit(1)
             }
@@ -289,17 +289,17 @@ struct ActivityCard: View {
         Button { actions.navigate(.activity(activity.id)) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 MediaImage(mediaId: activity.imageId, seed: activity.id) {
-                    Text(initials(activity.title)).font(.system(size: 32, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.95))
+                    Text(initials(activity.title)).font(theme.font(size: 32, weight: .bold, design: .rounded, .display)).foregroundStyle(.white.opacity(0.95))
                 }
                 .aspectRatio(4 / 3, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: theme.radius, style: .continuous))
                 .overlay(alignment: .topTrailing) { FavoriteButton(itemId: FavoriteKey.activity(activity.id), onImage: true).padding(2) }
                 VStack(alignment: .leading, spacing: 2) {
-                    if let type { Text(type).font(.footnote.weight(.semibold)).foregroundStyle(theme.colors.accentText).lineLimit(1) }
-                    Text(activity.title).font(.headline).foregroundStyle(theme.colors.text)
+                    if let type { Text(type).font(theme.font(.footnote, .semibold)).foregroundStyle(theme.colors.accentText).lineLimit(1) }
+                    Text(activity.title).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? 3 : 2)
-                    if let when { Text(when).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1) }
-                    if times > 1 { Text(t.plural("app.session.times", times)).font(.footnote).foregroundStyle(theme.colors.muted) }
+                    if let when { Text(when).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1) }
+                    if times > 1 { Text(t.plural("app.session.times", times)).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted) }
                 }
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, 2)
@@ -331,16 +331,16 @@ struct ActivityListRow: View {
         Button { actions.navigate(.activity(activity.id)) } label: {
             HStack(spacing: 14) {
                 MediaImage(mediaId: activity.imageId, seed: activity.id) {
-                    Text(initials(activity.title)).font(.headline.weight(.bold)).foregroundStyle(.white)
+                    Text(initials(activity.title)).font(theme.font(.headline, .bold)).foregroundStyle(.white)
                 }
                 .frame(width: 56, height: 56)
                 .clipShape(.rect(cornerRadius: theme.smallRadius, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    if let type { Text(type).font(.footnote.weight(.semibold)).foregroundStyle(theme.colors.accentText).lineLimit(1) }
-                    Text(activity.title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    if let type { Text(type).font(theme.font(.footnote, .semibold)).foregroundStyle(theme.colors.accentText).lineLimit(1) }
+                    Text(activity.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                     if !line.isEmpty {
-                        Text(line).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                        Text(line).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     }
                 }
                 .multilineTextAlignment(.leading)

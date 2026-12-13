@@ -140,7 +140,7 @@ struct MapSheet: View {
                         RowDivider(leading: 64)
                     }
                     if rows.isEmpty && (matches != nil || chip != nil) {
-                        Text(t("app.filter.noMatch")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                        Text(t("app.filter.noMatch")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(16)
                     }
@@ -194,8 +194,8 @@ struct MapEntryRow: View {
             HStack(spacing: 14) {
                 MapIconBadge(item: entry.summary, size: 34)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.name).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
-                    if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1) }
+                    Text(entry.name).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
+                    if let subtitle { Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1) }
                 }
                 Spacer(minLength: 8)
             }

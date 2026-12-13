@@ -99,6 +99,8 @@ final class AppModel {
     @ObservationIgnored private var snapshotStale = false
     /// The scene is in the foreground (`setActive`).
     @ObservationIgnored private var sceneActive = false
+    /// openodeon Go left this model for another draft (`close`).
+    @ObservationIgnored private var closed = false
     @ObservationIgnored var pendingLinks: [AppLink] = []
     /// A link opened the app or reached it during this launch.
     @ObservationIgnored var receivedLink = false
@@ -387,6 +389,9 @@ final class AppModel {
         guard generation == resolveGeneration else { return }
         if !same { content = next }
         contentRevision += 1
+        // The theme's own font files: those on disk draw at once, the others are fetched. A closed
+        // model's theme is not the one shown.
+        if !closed { ThemeFontFiles.shared.use(theme.fonts, media: content.media) }
     }
 
     private func updateMoment() {
@@ -445,6 +450,13 @@ final class AppModel {
             }
         }
         updateLive()
+    }
+
+    /// openodeon Go shows this model no more: it leaves the foreground, and a round of its still
+    /// under way leaves the theme's font files, which are the open model's, as they are.
+    func close() {
+        closed = true
+        setActive(false)
     }
 
     /// A new minute: `upcoming`, `now`, `next`, `past` and the day, week and month of `today`,
@@ -614,6 +626,9 @@ final class AppModel {
             if result.changed.contains("ticket-types") { await sale.load(locale: locale) }
             await resolve()
             reminders.setNeedsReschedule()
+        } else if !pointerFailed, !closed {
+            // The content stands: a font file of the theme that could not be fetched is asked again.
+            ThemeFontFiles.shared.fetchMissing()
         }
         if !pointerFailed {
             lastSync = clock()

@@ -74,10 +74,12 @@ private struct DetailScroll<Content: View>: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text(title).font(.headline).foregroundStyle(theme.colors.text).lineLimit(1)
-                    .opacity(showsTitle ? 1 : 0)
-                    .accessibilityHidden(!showsTitle)
-                    .accessibilityAddTraits(.isHeader)
+                BarTheme { bar in
+                    Text(title).font(bar.font(.headline)).foregroundStyle(theme.colors.text).lineLimit(1)
+                        .opacity(showsTitle ? 1 : 0)
+                        .accessibilityHidden(!showsTitle)
+                        .accessibilityAddTraits(.isHeader)
+                }
             }
             .hidingSharedBackground()
             if let share {
@@ -89,6 +91,7 @@ private struct DetailScroll<Content: View>: View {
                     }
                     .accessibilityLabel(t("app.share"))
                     .accessibilityIdentifier("detail.share")
+                    .barItemFont()
                 }
             }
         }
@@ -111,7 +114,7 @@ private struct SectionTitle: View {
     @Environment(\.odeonTheme) private var theme
 
     var body: some View {
-        Text(text).font(.title3.bold()).foregroundStyle(theme.colors.text)
+        Text(text).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
             .padding(.horizontal, theme.margin)
             .accessibilityAddTraits(.isHeader)
     }
@@ -130,7 +133,7 @@ private struct FavoriteAction: View {
             let on = favorites.contains(itemId)
             Button { favorites.toggle(itemId) } label: {
                 Label(on ? t("app.favorite.remove") : t("app.favorite.add"), systemImage: on ? "heart.fill" : "heart")
-                    .font(.headline)
+                    .font(theme.font(.headline))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity, minHeight: 50)
@@ -166,7 +169,7 @@ private struct LinksAndDetails: View {
                         Spacer(minLength: 12)
                         Text(d.value).foregroundStyle(theme.colors.text).multilineTextAlignment(.trailing)
                     }
-                    .font(.subheadline)
+                    .font(theme.font(.subheadline))
                     .padding(14)
                     .accessibilityElement(children: .combine)
                     if i < details.count - 1 { RowDivider() }
@@ -235,7 +238,7 @@ private struct PhotoHeader: View {
             .frame(height: 300 + topInset)
             .background {
                 MediaImage(mediaId: mediaId, seed: seed) {
-                    Text(placeholder).font(.system(size: 64, weight: .heavy, design: .rounded)).foregroundStyle(.white.opacity(0.95))
+                    Text(placeholder).font(theme.font(size: 64, weight: .heavy, design: .rounded, .display)).foregroundStyle(.white.opacity(0.95))
                         .padding(.top, topInset)
                 }
                 .overlay {
@@ -253,12 +256,12 @@ private struct PhotoHeader: View {
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 6) {
                     if let eyebrow, !eyebrow.isEmpty {
-                        Text(eyebrow).font(.caption.weight(.heavy)).textCase(.uppercase).tracking(0.8)
+                        Text(eyebrow).font(theme.font(.caption, .heavy)).textCase(.uppercase).tracking(0.8)
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(theme.colors.primary, in: .capsule)
                             .foregroundStyle(theme.colors.onPrimary)
                     }
-                    Text(title).font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                    Text(title).font(theme.font(.largeTitle, .heavy)).foregroundStyle(.white)
                         .lineLimit(3).minimumScaleFactor(0.6)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("detail.title")
@@ -316,16 +319,16 @@ struct SessionDetailBody: View {
                 VStack(alignment: .leading, spacing: 10) {
                     if s.imageId == nil {
                         if let type = d.type?.name {
-                            Text(type).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                            Text(type).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
                         }
-                        Text(title).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+                        Text(title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                             .strikethrough(EventTime.isCancelled(s))
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("detail.title")
                             .detailHeading()
                     }
                     if !facts.isEmpty {
-                        Text(facts.joined(separator: " · ")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                        Text(facts.joined(separator: " · ")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     }
                 }
                 .padding(.horizontal, theme.margin)
@@ -390,10 +393,10 @@ struct SessionDetailBody: View {
         let line = [SessionMeta.place(s, content: content, showPlace: true), s.label.flatMap { $0.isEmpty || $0 == d.activity?.title ? nil : $0 },
                     SessionMeta.with(s, content: content, strings: t)].compactMap { $0 }
         VStack(alignment: .leading, spacing: 6) {
-            Text(when(s)).font(.subheadline.weight(.bold))
+            Text(when(s)).font(theme.font(.subheadline, .bold))
                 .foregroundStyle(EventTime.parse(s.startsAt) == nil ? theme.colors.muted : theme.colors.primaryText).monospacedDigit()
             if !line.isEmpty {
-                Text(line.joined(separator: " · ")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(line.joined(separator: " · ")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
             }
             WrapLayout(spacing: 6) {
                 // Sold out is said by the ticket button.
@@ -475,9 +478,9 @@ struct ActivityDetailBody: View {
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     if let type = d.type?.name {
-                        Text(type).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                        Text(type).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
                     }
-                    Text(a.title).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+                    Text(a.title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("detail.title")
                         .detailHeading()
@@ -488,7 +491,7 @@ struct ActivityDetailBody: View {
             if !facts.isEmpty || !tags.isEmpty {
                 WrapLayout(spacing: 6) {
                     if !facts.isEmpty {
-                        Text(facts.joined(separator: " · ")).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                        Text(facts.joined(separator: " · ")).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
                             .padding(.trailing, 4)
                     }
                     ForEach(tags, id: \.id) { Badge(text: $0.name, color: theme.colors.muted) }
@@ -597,8 +600,8 @@ struct SessionTickets: View {
                         Image(systemName: row.icon).foregroundStyle(theme.colors.primaryIcon).frame(width: 24)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(row.text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text)
-                            if let detail = row.detail { Text(detail).font(.footnote).foregroundStyle(theme.colors.muted) }
+                            Text(row.text).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text)
+                            if let detail = row.detail { Text(detail).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted) }
                         }
                         Spacer(minLength: 0)
                     }
@@ -616,7 +619,7 @@ struct SessionTickets: View {
                 if case .buy = button { choosing = true }
             } label: {
                 Label(button.title(t), systemImage: "ticket")
-                    .font(.headline)
+                    .font(theme.font(.headline))
                     .frame(maxWidth: .infinity, minHeight: 50)
                     .foregroundStyle(button.enabled ? theme.colors.onPrimary : theme.colors.muted)
                     .background(button.enabled ? theme.colors.primary : theme.colors.muted.opacity(0.14),
@@ -883,9 +886,9 @@ struct ArticleDetailView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     if let date = a.date {
-                        Text(EventTime.date(date, timeZone: timeZone, locale: t.locale)).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                        Text(EventTime.date(date, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
                     }
-                    Text(a.title).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+                    Text(a.title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("detail.title")
                         .detailHeading()
@@ -921,7 +924,7 @@ struct PartnerDetailView: View {
             let website = (p.links?.first { $0.kind == .website } ?? p.links?.first).flatMap { URL(string: $0.url) }
             DetailScroll(title: p.name) {
                 MediaImage(mediaId: p.logoId, seed: p.id, fit: .fit) {
-                    Text(p.name).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text.opacity(0.8)).multilineTextAlignment(.center)
+                    Text(p.name).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text.opacity(0.8)).multilineTextAlignment(.center)
                 }
                 .padding(28)
                 .frame(maxWidth: .infinity)
@@ -930,7 +933,7 @@ struct PartnerDetailView: View {
                 .partnerImpression(p.id)
                 .padding(.horizontal, theme.margin)
                 .padding(.top, 12)
-                Text(p.name).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+                Text(p.name).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                     .padding(.horizontal, theme.margin)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("detail.title")
@@ -995,20 +998,20 @@ struct CollectionItemScreen: View {
             if p.imageId != nil {
                 PhotoHeader(mediaId: p.imageId, seed: card.id, title: title, eyebrow: eyebrow)
                 if let subtitle = p.subtitle {
-                    Text(subtitle).font(.title3.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                    Text(subtitle).font(theme.font(.title3, .semibold)).foregroundStyle(theme.colors.muted)
                         .padding(.horizontal, theme.margin)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     if let eyebrow, !eyebrow.isEmpty {
-                        Text(eyebrow).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.primaryText)
+                        Text(eyebrow).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.primaryText)
                     }
-                    Text(title).font(.title.weight(.heavy)).foregroundStyle(theme.colors.text)
+                    Text(title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("detail.title")
                         .detailHeading()
                     if let subtitle = p.subtitle {
-                        Text(subtitle).font(.title3.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                        Text(subtitle).font(theme.font(.title3, .semibold)).foregroundStyle(theme.colors.muted)
                     }
                 }
                 .padding(.horizontal, theme.margin)
@@ -1024,7 +1027,7 @@ struct CollectionItemScreen: View {
             if let text = p.text {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(Array(CollectionFormat.paragraphs(text).enumerated()), id: \.offset) { _, paragraph in
-                        Text(paragraph).font(.body).foregroundStyle(theme.colors.text)
+                        Text(paragraph).font(theme.font(.body)).foregroundStyle(theme.colors.text)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -1100,7 +1103,7 @@ private struct CollectionFieldList: View {
                 }
             }
         }
-        .font(.subheadline)
+        .font(theme.font(.subheadline))
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
         .accessibilityElement(children: interactive || !row.pictures.isEmpty ? .contain : .combine)

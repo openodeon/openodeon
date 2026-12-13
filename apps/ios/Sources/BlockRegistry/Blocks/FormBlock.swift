@@ -32,7 +32,7 @@ struct FormBlockView: View {
         VStack(alignment: .leading, spacing: theme.spacing(12)) {
             BlockHeading(text: block.props.heading)
             if let intro = Self.nonEmpty(block.props.intro) {
-                Text(intro).font(.body).foregroundStyle(theme.colors.muted)
+                Text(intro).font(theme.font(.body)).foregroundStyle(theme.colors.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             Button { actions.navigate(.form(form.id)) } label: {

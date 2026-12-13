@@ -37,7 +37,7 @@ struct MapItemCard: View {
                         .padding(.horizontal, 16)
                 }
                 if let text = description, !text.isEmpty {
-                    Text(text).font(.subheadline).foregroundStyle(theme.colors.text.opacity(0.85))
+                    Text(text).font(theme.font(.subheadline)).foregroundStyle(theme.colors.text.opacity(0.85))
                         .lineLimit(4)
                         .padding(.horizontal, 16)
                 }
@@ -74,14 +74,14 @@ struct MapItemCard: View {
                 HStack(spacing: 12) {
                     MapIconBadge(item: item, size: 44)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(name).font(.title3.weight(.bold)).foregroundStyle(theme.colors.text)
+                        Text(name).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
                             .multilineTextAlignment(.leading)
                             .accessibilityAddTraits(.isHeader)
                         let tags = (place?.tagIds ?? []).compactMap { resolved.tags[$0]?.name }.prefix(2)
                         if !tags.isEmpty {
-                            Text(tags.joined(separator: " · ")).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(1)
+                            Text(tags.joined(separator: " · ")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(1)
                         } else if let subtitle = custom?.subtitle {
-                            Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(2)
+                            Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(2)
                         }
                     }
                     if entry?.route != nil {
@@ -164,7 +164,7 @@ struct MapItemCard: View {
 
     private func pill(_ title: String, _ symbol: String) -> some View {
         Label(title, systemImage: symbol)
-            .font(.subheadline.weight(.semibold))
+            .font(theme.font(.subheadline, .semibold))
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -174,7 +174,7 @@ struct MapItemCard: View {
 
     private func sessionRow(_ label: String, _ s: SessionUpsert) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(label).font(.caption.weight(.heavy)).textCase(.uppercase).tracking(0.5)
+            Text(label).font(theme.font(.caption, .heavy)).textCase(.uppercase).tracking(0.5)
                 .foregroundStyle(theme.colors.primaryText)
                 .padding(.horizontal, 14)
                 .padding(.top, 10)

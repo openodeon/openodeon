@@ -195,7 +195,7 @@ final class GoSession {
     }
 
     private func closeModel() {
-        model?.setActive(false)
+        model?.close()
     }
 
     nonisolated static func failure(for error: any Error) -> Failure {

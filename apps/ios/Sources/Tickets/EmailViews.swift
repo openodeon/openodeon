@@ -70,6 +70,7 @@ struct FindByEmailSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(t("app.tickets.email.cancel")) { dismiss() }
                         .accessibilityIdentifier("tickets.email.close")
+                        .barItemFont()
                 }
             }
             .tint(theme.colors.primaryText)
@@ -177,7 +178,7 @@ struct FindByEmailSheet: View {
                     let left = Int(resendAt.timeIntervalSince(context.date).rounded(.up))
                     Button(action: send) {
                         Text(left > 0 ? t("app.tickets.email.resendIn", ("time", Self.clock(left))) : t("app.tickets.email.resend"))
-                            .font(.subheadline.weight(.semibold))
+                            .font(theme.font(.subheadline, .semibold))
                             .monospacedDigit()
                             .frame(minHeight: 44)
                     }
@@ -190,7 +191,7 @@ struct FindByEmailSheet: View {
                     step = .address
                     focus = .email
                 } label: {
-                    Text(t("app.tickets.email.otherAddress")).font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                    Text(t("app.tickets.email.otherAddress")).font(theme.font(.subheadline, .semibold)).frame(minHeight: 44)
                 }
                 .foregroundStyle(theme.colors.primaryText)
                 .disabled(working)
@@ -238,7 +239,7 @@ struct FindByEmailSheet: View {
     @ViewBuilder private var errorText: some View {
         if let error {
             Label(error, systemImage: "exclamationmark.circle.fill")
-                .font(.footnote.weight(.semibold))
+                .font(theme.font(.footnote, .semibold))
                 .foregroundStyle(theme.colors.text)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("tickets.email.error")
@@ -248,14 +249,14 @@ struct FindByEmailSheet: View {
     private func heading(icon: String, title: String, text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: icon).font(.title2).foregroundStyle(theme.colors.primaryIcon).accessibilityHidden(true)
-            Text(title).font(.title2.weight(.bold)).foregroundStyle(theme.colors.text).accessibilityAddTraits(.isHeader)
-            Text(text).font(.subheadline).foregroundStyle(theme.colors.muted).fixedSize(horizontal: false, vertical: true)
+            Text(title).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text).accessibilityAddTraits(.isHeader)
+            Text(text).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func primaryLabel(_ title: String, enabled: Bool) -> some View {
         Text(title)
-            .font(.headline)
+            .font(theme.font(.headline))
             .foregroundStyle(enabled ? theme.colors.onPrimary : theme.colors.muted)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(enabled ? theme.colors.primary : theme.colors.muted.opacity(0.14), in: .capsule)
@@ -320,7 +321,7 @@ struct EmailTicketsSection: View {
                 }
             }
             if let failure {
-                Text(failure).font(.footnote).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
+                Text(failure).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted).padding(.horizontal, theme.margin + 16)
             }
         }
         .confirmationDialog(t("app.tickets.email.remove.title"), isPresented: $confirmRemove,
@@ -340,9 +341,9 @@ struct EmailTicketsSection: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "envelope.badge").foregroundStyle(theme.colors.primaryIcon).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(t("app.tickets.email.lapsed")).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(t("app.tickets.email.lapsed")).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text)
                     if let email = wallet.emailLink?.email {
-                        Text(email).font(.footnote).foregroundStyle(theme.colors.muted)
+                        Text(email).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -383,9 +384,9 @@ struct EmailTicketsLead: View {
             Image(systemName: "envelope.open").font(.system(size: 34, weight: .regular)).foregroundStyle(theme.colors.primaryIcon)
                 .accessibilityHidden(true)
             VStack(spacing: 6) {
-                Text(t("app.tickets.empty")).font(.title3.weight(.bold)).foregroundStyle(theme.colors.text)
+                Text(t("app.tickets.empty")).font(theme.font(.title3, .bold)).foregroundStyle(theme.colors.text)
                     .accessibilityAddTraits(.isHeader)
-                Text(t("app.tickets.email.lead")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(t("app.tickets.email.lead")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .multilineTextAlignment(.center)

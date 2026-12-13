@@ -89,15 +89,15 @@ struct GateScreen: View {
                 .frame(width: 96, height: 96)
                 .background(theme.colors.primary.gradient, in: .rect(cornerRadius: 28, style: .continuous))
                 .accessibilityHidden(true)
-            Text(title).font(.title2.bold()).multilineTextAlignment(.center)
+            Text(title).font(theme.font(.title2, .bold)).multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Text(message).font(.body).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
+            Text(message).font(theme.font(.body)).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
             Spacer()
             if isForce {
                 Button {
                     if let url = storeURL ?? UpdateGate.storeSearchURL { openURL(url) }
                 } label: {
-                    Text(t("app.update.button")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
+                    Text(t("app.update.button")).font(theme.font(.headline)).frame(maxWidth: .infinity).padding(.vertical, 14)
                 }
                 .primaryProminentButton()
                 .accessibilityIdentifier("gate.update")
@@ -110,7 +110,7 @@ struct GateScreen: View {
                     Group {
                         if retrying { ProgressView() } else { Text(t("app.retry")) }
                     }
-                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
+                    .font(theme.font(.headline)).frame(maxWidth: .infinity).padding(.vertical, 14)
                 }
                 .primaryProminentButton()
                 .disabled(retrying)
@@ -149,7 +149,7 @@ struct RecommendUpdateSheet: View {
                 .foregroundStyle(theme.colors.primaryIcon)
                 .padding(.top, 28)
                 .accessibilityHidden(true)
-            Text(t("app.update.available.title")).font(.title3.bold()).multilineTextAlignment(.center)
+            Text(t("app.update.available.title")).font(theme.font(.title3, .bold)).multilineTextAlignment(.center)
             Text(t("app.update.available.body")).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
             Spacer(minLength: 8)
             if let url = storeURL {
@@ -157,12 +157,12 @@ struct RecommendUpdateSheet: View {
                     openURL(url)
                     onLater()
                 } label: {
-                    Text(t("app.update.button")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    Text(t("app.update.button")).font(theme.font(.headline)).frame(maxWidth: .infinity).padding(.vertical, 12)
                 }
                 .primaryProminentButton()
             }
             Button(t("app.update.later"), action: onLater)
-                .font(.headline)
+                .font(theme.font(.headline))
                 .padding(.bottom, 12)
                 .accessibilityIdentifier("gate.later")
         }

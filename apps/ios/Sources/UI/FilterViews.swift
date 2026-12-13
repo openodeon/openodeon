@@ -70,7 +70,7 @@ struct FilterToggleChips: View {
                             if on { Image(systemName: "checkmark").font(.caption.weight(.bold)).accessibilityHidden(true) }
                             Text(option.label).lineLimit(1)
                         }
-                        .font(.subheadline.weight(.semibold))
+                        .font(theme.font(.subheadline, .semibold))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
                         .frame(minHeight: 36)
@@ -163,7 +163,7 @@ struct FilterBarButton: View {
                 Text(picked.count == 1 ? picked[0].label : filter.name).lineLimit(1)
                 if picked.count > 1 {
                     Text(verbatim: "\(picked.count)")
-                        .font(.caption.weight(.bold))
+                        .font(theme.font(.caption, .bold))
                         .monospacedDigit()
                         .foregroundStyle(theme.colors.onPrimary)
                         .padding(.horizontal, 6)
@@ -174,7 +174,7 @@ struct FilterBarButton: View {
                     .font(.caption.weight(.bold))
                     .foregroundStyle(on ? theme.colors.primaryText : theme.colors.muted)
             }
-            .font(.subheadline.weight(.semibold))
+            .font(theme.font(.subheadline, .semibold))
             .foregroundStyle(on ? theme.colors.primaryText : theme.colors.text)
             .padding(.leading, 14)
             .padding(.trailing, 11)
@@ -239,12 +239,13 @@ struct FilterSheet: View {
                     }
                     .disabled(pick.isEmpty)
                     .accessibilityIdentifier("filter.clear")
+                    .barItemFont()
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Button { dismiss() } label: {
                     Text(t.plural("app.filter.show", kept))
-                        .font(.body.weight(.semibold))
+                        .font(theme.font(.body, .semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .primaryProminentButton()
@@ -273,12 +274,12 @@ struct FilterSheet: View {
         } label: {
             HStack(spacing: 12) {
                 Text(option.label)
-                    .font(.body)
+                    .font(theme.font(.body))
                     .foregroundStyle(theme.colors.text)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(verbatim: "\(count)")
-                    .font(.subheadline)
+                    .font(theme.font(.subheadline))
                     .monospacedDigit()
                     .foregroundStyle(theme.colors.muted)
                 Image(systemName: "checkmark")
@@ -332,12 +333,12 @@ struct FilterStatusLine: View {
         let count = t.plural("app.filter.results", kept)
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(count)
-                .font(.subheadline)
+                .font(theme.font(.subheadline))
                 .foregroundStyle(theme.colors.muted)
                 .contentTransition(.numericText())
             Spacer(minLength: 8)
             Button(t("app.filter.clearAll"), action: clearAll)
-                .font(.subheadline.weight(.semibold))
+                .font(theme.font(.subheadline, .semibold))
                 .foregroundStyle(theme.colors.primaryText)
                 .frame(minHeight: 44)
                 .contentShape(.rect)
@@ -359,10 +360,10 @@ struct FilterEmptyState: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(t("app.filter.empty"))
-                .font(.subheadline)
+                .font(theme.font(.subheadline))
                 .foregroundStyle(theme.colors.muted)
             Button(t("app.filter.clearAll"), action: clearAll)
-                .font(.subheadline.weight(.semibold))
+                .font(theme.font(.subheadline, .semibold))
                 .foregroundStyle(theme.colors.primaryText)
                 .frame(minHeight: 44)
                 .contentShape(.rect)

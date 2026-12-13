@@ -36,7 +36,44 @@ Launch arguments, for development: `-OdeonApiURL <url>`, `-OdeonEvent <event id>
 | `.tenant/`, `.go/`, `Sources/Info.plist` | the tenant seam and the generated Info.plists (gitignored) | `scripts/apply-tenant.sh`, run by XcodeGen |
 | `crates/bindings-uniffi/build/` | the Rust core as an XCFramework with its Swift bindings | `crates/bindings-uniffi/scripts/build-xcframework.sh` |
 | `licenses.json` | the open-source software the app ships | `scripts/licenses/licenses.ts` |
+| `../fonts/` | the eight families a theme can name, a TTF and its licence each (SIL Open Font License 1.1), copied into every build as the folder `fonts` | the renderer's woff2 files, decompressed |
 | `local.xcconfig` | this developer's signing team, for device builds (gitignored) | by hand |
+
+## Fonts
+
+A theme names a family for headings and one for text (`AppTheme.fonts`, of the schema's
+`THEME_FONTS`). `Sources/ThemeEngine/ThemeFonts.swift` registers a family's file for the process the
+first time it is drawn and sets the weight on the file's `wght` axis; Archivo Black and Bebas Neue
+have one cut, drawn as it is. Every view takes its font from the tokens:
+`theme.font(.subheadline, .semibold)`, or `theme.font(size:weight:design:_:)` for text a view sizes
+itself. `largeTitle`, `title`, `title2` and `title3` are headings, every other style is text, and a
+view can name the role (the event's name in the home bar is a heading). A family is scaled with the
+text size (Dynamic Type) as the style it stands for. A role without a family, or with one this build
+does not know, is the system font in the theme's `fontDesign`.
+
+A role can instead have the theme's own font file (`fonts.displayFileId`, `fonts.bodyFileId`: a
+media item of type `font/ttf` or `font/otf`), which wins over its family once the app holds it.
+`Sources/ThemeEngine/ThemeFontFiles.swift` fetches the item's original once per address and keeps
+it in `Application Support/ThemeFonts/`, which the system does not purge: the theme draws offline,
+and from the first frame of the next launch. Until the file is there the role is its family or the
+system font. A file that could not be fetched is asked for again after each round of sync; one
+the system does not read as a font is not kept, and its address is not asked again until the next
+launch. A file the theme names no more is removed. Such a file is drawn from the file itself and
+never registered, so its font's name may be that of another file or of a family the app carries.
+The range of its `wght` axis is read from the file: a variable font is drawn at the weight asked,
+held to its range, and a file of one weight as it is. openodeon Go does the same for the draft it
+opens; a draft it has left changes no file.
+
+- A design in the environment (`.fontDesign`) replaces a family by the system font, so with a family
+  the environment has none and each system font carries the design itself.
+- The system never makes a family bold or italic: a weight goes through `theme.font`, strong text of
+  markdown through `theme.strong`, and emphasis stays upright. SF Symbols keep the system font.
+- A navigation bar holds its text below the largest text sizes and tells its items the size it
+  draws at. A family is scaled to the app's text size, so what sits in a bar takes the bar's
+  instead: a title through `BarTheme` (`UI/Adaptive.swift`), a button through `.barItemFont()`.
+- What the system draws keeps the system font: the tab bar's labels, the inline title and back
+  button of a pushed screen, the search field, alerts and menus. Codes set in the monospaced font
+  and openodeon Go's own screens do too.
 
 ## Tests
 

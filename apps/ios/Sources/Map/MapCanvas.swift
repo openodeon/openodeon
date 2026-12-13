@@ -440,10 +440,11 @@ func mapDistanceOutside(_ c: CLLocationCoordinate2D, _ b: MapLngLatBounds) -> Do
 /// text, as the server stores it (CONTRACT.md).
 struct MapAttribution: View {
     let text: String
+    @Environment(\.odeonTheme) private var theme
 
     var body: some View {
         Text(text)
-            .font(.caption2.weight(.medium))
+            .font(theme.font(.caption2, .medium))
             .foregroundStyle(.black.opacity(0.75))
             .padding(.horizontal, 6)
             .padding(.vertical, 2)

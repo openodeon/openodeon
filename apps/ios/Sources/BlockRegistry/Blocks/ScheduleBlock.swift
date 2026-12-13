@@ -125,8 +125,8 @@ struct ScheduleScreen: View {
         .flatScrollEdge()
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                FavoritesOnlyButton(filters: filters)
-                if data.timetable { ScheduleModeButton(filters: filters) }
+                FavoritesOnlyButton(filters: filters).barItemFont()
+                if data.timetable { ScheduleModeButton(filters: filters).barItemFont() }
             }
         }
     }
@@ -398,7 +398,7 @@ struct ScheduleBody: View {
                 list(groups, promos: promos)
             }
             Text(t("app.schedule.timezone", ("timeZone", timeZone.localizedName(for: .generic, locale: t.locale) ?? timeZone.identifier)))
-                .font(.caption)
+                .font(theme.font(.caption))
                 .foregroundStyle(theme.colors.muted)
                 .padding(.horizontal, inset + 4)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -424,7 +424,7 @@ struct ScheduleBody: View {
 
     /// The sessions without a time, under their heading.
     @ViewBuilder private func untimedList(_ sessions: [SessionUpsert]) -> some View {
-        Text(t("app.schedule.timeTba")).font(.subheadline.weight(.semibold)).foregroundStyle(theme.colors.muted)
+        Text(t("app.schedule.timeTba")).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
             .padding(.horizontal, inset + 4)
         card(sessions, showPlace: true)
     }
@@ -433,10 +433,10 @@ struct ScheduleBody: View {
         if data.favoritesOnly {
             VStack(spacing: 6) {
                 Image(systemName: "heart").font(.title2).foregroundStyle(theme.colors.primaryIcon).accessibilityHidden(true)
-                Text(t("app.schedule.favorites.empty")).font(.headline).foregroundStyle(theme.colors.text)
-                Text(t("app.schedule.favorites.hint")).font(.subheadline).foregroundStyle(theme.colors.muted)
+                Text(t("app.schedule.favorites.empty")).font(theme.font(.headline)).foregroundStyle(theme.colors.text)
+                Text(t("app.schedule.favorites.hint")).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 Button(t("app.schedule.favorites.showAll")) { withAnimation(theme.animation()) { filters.favoritesOnly = false } }
-                    .font(.subheadline.weight(.semibold))
+                    .font(theme.font(.subheadline, .semibold))
                     .foregroundStyle(theme.colors.primaryText)
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("schedule.showAll")
@@ -471,7 +471,7 @@ struct ScheduleBody: View {
                     if !g.label.isEmpty {
                         HStack(alignment: .firstTextBaseline) {
                             GroupHeading(text: g.label)
-                            Text(t.plural("app.schedule.sessions", g.sessions.count)).font(.caption).foregroundStyle(theme.colors.muted)
+                            Text(t.plural("app.schedule.sessions", g.sessions.count)).font(theme.font(.caption)).foregroundStyle(theme.colors.muted)
                                 .fixedSize()
                         }
                         .padding(.horizontal, inset + 4)
@@ -546,10 +546,10 @@ struct SessionRow: View {
             if !typeSize.isAccessibilitySize {
                 VStack(alignment: .trailing, spacing: 2) {
                     if let start {
-                        Text(EventTime.time(start, timeZone: timeZone, locale: t.locale)).font(.subheadline.weight(.bold)).foregroundStyle(theme.colors.text)
-                        if let end { Text(EventTime.time(end, timeZone: timeZone, locale: t.locale)).font(.caption).foregroundStyle(theme.colors.muted) }
+                        Text(EventTime.time(start, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.text)
+                        if let end { Text(EventTime.time(end, timeZone: timeZone, locale: t.locale)).font(theme.font(.caption)).foregroundStyle(theme.colors.muted) }
                     } else {
-                        Text(verbatim: "–").font(.subheadline).foregroundStyle(theme.colors.muted)
+                        Text(verbatim: "–").font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                     }
                 }
                 .monospacedDigit()
@@ -560,17 +560,17 @@ struct SessionRow: View {
             RoundedRectangle(cornerRadius: 2).fill(categoryColor).frame(width: 3).frame(minHeight: 36)
             VStack(alignment: .leading, spacing: 3) {
                 if typeSize.isAccessibilitySize, let start {
-                    Text(EventTime.range(start, end, timeZone: timeZone, locale: t.locale)).font(.subheadline.weight(.bold)).foregroundStyle(theme.colors.text)
+                    Text(EventTime.range(start, end, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.text)
                 }
                 if showDay, let day = event.festivalDay(of: session) {
-                    Text(EventTime.dayLabel(day, locale: t.locale, year: event.labelYear(at: now))).font(.caption.weight(.semibold)).foregroundStyle(theme.colors.muted)
+                    Text(EventTime.dayLabel(day, locale: t.locale, year: event.labelYear(at: now))).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                 }
-                Text(session.title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                Text(session.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     .strikethrough(cancelled)
                     .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 let line = SessionMeta.line(session, content: content, showPlace: showPlace, strings: t, length: true)
                 if !line.isEmpty {
-                    SessionMetaLine(parts: line).font(.subheadline).foregroundStyle(theme.colors.muted)
+                    SessionMetaLine(parts: line).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 }
                 if on { Badge(filled: t("app.schedule.live")).padding(.top, 2) }
                 if let status = EventTime.status(session) { SessionStatusBadge(status: status).padding(.top, 2) }

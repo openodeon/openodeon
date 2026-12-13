@@ -123,7 +123,7 @@ struct RowMenu<Value: Hashable, Options: View>: View {
                 .pickerStyle(.inline)
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(value).font(.body).multilineTextAlignment(.leading)
+                Text(value).font(theme.font(.body)).multilineTextAlignment(.leading)
                 Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).accessibilityHidden(true)
             }
             .foregroundStyle(theme.colors.muted)

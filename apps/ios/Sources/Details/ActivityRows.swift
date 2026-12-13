@@ -14,15 +14,15 @@ struct ActivityRow: View {
         Button { actions.navigate(.activity(activity.id)) } label: {
             HStack(spacing: 14) {
                 MediaImage(mediaId: activity.imageId, seed: activity.id) {
-                    Text(initials(activity.title)).font(.headline.weight(.bold)).foregroundStyle(.white)
+                    Text(initials(activity.title)).font(theme.font(.headline, .bold)).foregroundStyle(.white)
                 }
                 .frame(width: 48, height: 48)
                 .clipShape(.rect(cornerRadius: theme.smallRadius, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(activity.title).font(.body.weight(.semibold)).foregroundStyle(theme.colors.text)
+                    Text(activity.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                     if !subtitle.isEmpty {
-                        Text(subtitle).font(.subheadline).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                        Text(subtitle).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -91,10 +91,10 @@ struct SessionTimeRow: View {
         let over = EventTime.isOver(session, at: now)
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(when).font(.subheadline.weight(.bold)).foregroundStyle(theme.colors.text).monospacedDigit()
+                Text(when).font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.text).monospacedDigit()
                     .strikethrough(cancelled)
                 if !line.isEmpty {
-                    SessionMetaLine(parts: line).font(.subheadline).foregroundStyle(theme.colors.muted)
+                    SessionMetaLine(parts: line).font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 }
                 if EventTime.isOn(session, at: now) { Badge(filled: t("app.schedule.live")).padding(.top, 2) }
                 if let status = EventTime.status(session) { SessionStatusBadge(status: status).padding(.top, 2) }

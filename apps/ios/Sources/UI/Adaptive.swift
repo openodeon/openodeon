@@ -29,10 +29,7 @@ extension View {
             .toolbar {
                 ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
                 ToolbarItem(placement: .topBarLeading) {
-                    // Bar items get a proposed width that can be narrower than the text; keep it whole.
-                    Text(title).font(.title3.weight(.bold)).foregroundStyle(color).lineLimit(1).fixedSize()
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("screen.title")
+                    BarTitle(title: title, color: color)
                 }
                 .hidingSharedBackground()
             }
@@ -121,6 +118,49 @@ extension ToolbarContent {
     }
 }
 
+/// The theme for text in a navigation bar. The system holds a bar's text below the largest text
+/// sizes and tells the bar's items the size it draws at: a family of the theme is scaled to that
+/// size, as the system font is, where the app's own size would grow it out of the bar.
+struct BarTheme<Content: View>: View {
+    @ViewBuilder var content: (ThemeTokens) -> Content
+    @Environment(\.odeonTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    var body: some View { content(theme.scaled(to: textSize)) }
+}
+
+/// A bar's button: its label and symbol in the text family at the bar's text size, where the
+/// font the theme gives the app's text would draw them at the app's. Nothing without a family.
+private struct BarItemFont: ViewModifier {
+    @Environment(\.odeonTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    func body(content: Content) -> some View {
+        content.font(theme.fonts.hasFamily ? theme.scaled(to: textSize).font(.body) : nil)
+    }
+}
+
+extension View {
+    /// On the content of a navigation bar's item (`BarItemFont`).
+    func barItemFont() -> some View { modifier(BarItemFont()) }
+}
+
+/// A tab root's title in the bar.
+private struct BarTitle: View {
+    let title: String
+    let color: Color
+    @Environment(\.odeonTheme) private var appTheme
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    var body: some View {
+        let theme = appTheme.scaled(to: textSize)
+        // Bar items get a proposed width that can be narrower than the text; keep it whole.
+        Text(title).font(theme.font(.title3, .bold)).foregroundStyle(color).lineLimit(1).fixedSize()
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("screen.title")
+    }
+}
+
 /// The home bar's two lines. The event's name is always whole on its one line: one too long for
 /// `room`, the width the bar has for it, is drawn smaller. A bar item's proposed width can be
 /// narrower than the room there is, so the width is given.
@@ -131,10 +171,13 @@ private struct HomeBarTitle: View {
     let color: Color
     let muted: Color
     let room: CGFloat
+    @Environment(\.odeonTheme) private var appTheme
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
+        let theme = appTheme.scaled(to: textSize)
         VStack(alignment: .leading, spacing: 0) {
-            Text(name).font(.headline.weight(.bold)).foregroundStyle(color).lineLimit(1)
+            Text(name).font(theme.font(.headline, .bold, .display)).foregroundStyle(color).lineLimit(1)
                 .minimumScaleFactor(0.1)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("screen.title")
@@ -143,7 +186,7 @@ private struct HomeBarTitle: View {
                     if offline { Image(systemName: "icloud.slash").accessibilityHidden(true) }
                     Text(status).lineLimit(1)
                 }
-                .font(.caption.weight(.medium)).foregroundStyle(muted)
+                .font(theme.font(.caption, .medium)).foregroundStyle(muted)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("screen.status")
             }
