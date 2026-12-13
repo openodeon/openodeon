@@ -2299,8 +2299,17 @@ msgstr "Una sola palette, la stessa su ogni telefono, in modalità chiara o scur
 msgid "admin.app.theme.density_help"
 msgstr "Quanto spazio occupano elenchi e schede."
 
-msgid "admin.app.theme.font_help"
-msgstr "Il carattere di sistema del telefono in uno dei suoi stili. Le app non scaricano caratteri."
+msgid "admin.app.theme.font.system"
+msgstr "Il carattere del telefono"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "Lo stile del carattere del telefono, dove sopra non è scelto alcun carattere."
+
+msgid "admin.app.theme.fonts"
+msgstr "Caratteri"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Un carattere dell'elenco del sito web, che ogni app porta con sé, o un file tuo, che ogni telefono scarica una volta e conserva. I titoli sono quelli delle schermate e delle sezioni; il testo è tutto il resto."
 
 msgid "admin.app.theme.identity"
 msgstr "Nome e icona"
@@ -3573,6 +3582,9 @@ msgstr "Il file caricato non è più archiviato."
 
 msgid "admin.error.file_too_large"
 msgstr "Il file è troppo grande da importare."
+
+msgid "admin.error.font_too_large"
+msgstr "Questo file di carattere è troppo grande (5 MB al massimo)."
 
 msgid "admin.error.forbidden"
 msgstr "Il tuo ruolo non lo consente."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Caratteri"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Ogni carattere è incluso nel sito, così le pagine non chiamano mai un altro server."
+msgstr "Un carattere dell'elenco o un file tuo. Entrambi sono serviti dal sito stesso: le pagine non chiamano nessun altro server."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Sfondi"
@@ -17809,8 +17821,17 @@ msgstr "Testo"
 msgid "field.themeFonts.body.label"
 msgstr "Testo"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "File del carattere del testo"
+
 msgid "field.themeFonts.display.label"
 msgstr "Titoli"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "File del carattere dei titoli"
+
+msgid "field.themeFonts.file.help"
+msgstr "Un file TrueType o OpenType (.ttf o .otf), al posto di un carattere dell'elenco. Un carattere variabile disegna tutti i pesi. Un file di un solo peso è disegnato così com'è ovunque, anche nel testo in grassetto."
 
 msgid "field.ticket.price.label"
 msgstr "Prezzo"

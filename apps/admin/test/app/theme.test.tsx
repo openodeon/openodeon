@@ -3,7 +3,7 @@
  * colour typed into the draft, and the contrast warning beside it.
  */
 import { APP_COLOR_PRESETS } from "@openodeon/schema";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { AppThemeScreen } from "../../src/app/theme/theme.tsx";
@@ -78,5 +78,34 @@ describe("the app design screen", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Light/ }));
     await waitFor(() => expect(store.app()!.theme.colors).toEqual(APP_COLOR_PRESETS.light));
+  });
+
+  it("a font for the headings and for the text goes to the draft, and the phone's own font takes it away", async () => {
+    const { store } = await fakeApp();
+    renderAppScreen(<AppThemeScreen />, { store });
+    const headings = await screen.findByRole("group", { name: "Headings" });
+    const text = screen.getByRole("group", { name: "Text" });
+    expect(store.app()!.theme.fonts).toBeUndefined();
+    // Each role also takes a font file of the library, in place of a font of the list.
+    expect(within(headings).getByText("Headings font file")).toBeTruthy();
+    expect(within(text).getByText("Text font file")).toBeTruthy();
+    expect(within(headings).getByText(/A TrueType or OpenType file/)).toBeTruthy();
+    // No family: the design of the phone's own font is offered.
+    expect(screen.getByRole("group", { name: "Font style" })).toBeTruthy();
+
+    await userEvent.click(within(headings).getByRole("radio", { name: "Unbounded" }));
+    await waitFor(() => expect(store.app()!.theme.fonts).toEqual({ display: "unbounded" }));
+    expect(screen.getByRole("group", { name: "Font style" })).toBeTruthy();
+    await userEvent.click(within(text).getByRole("radio", { name: /DM Sans/ }));
+    await waitFor(() =>
+      expect(store.app()!.theme.fonts).toEqual({ display: "unbounded", body: "dmSans" }),
+    );
+    // Both roles have a family: the phone's own font draws nothing, and its design is not asked.
+    expect(screen.queryByRole("group", { name: "Font style" })).toBeNull();
+
+    await userEvent.click(within(headings).getByRole("radio", { name: "The phone's own font" }));
+    await waitFor(() => expect(store.app()!.theme.fonts).toEqual({ body: "dmSans" }));
+    await userEvent.click(within(text).getByRole("radio", { name: "The phone's own font" }));
+    await waitFor(() => expect(store.app()!.theme.fonts).toBeUndefined());
   });
 });

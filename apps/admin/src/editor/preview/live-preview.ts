@@ -19,6 +19,7 @@ import {
   PREVIEW_RENDER_ERROR,
   PREVIEW_RENDERED,
   PREVIEW_REVEAL,
+  PREVIEW_SCROLL,
   PREVIEW_SELECT,
   type PreviewTarget,
 } from "@openodeon/renderer-web/preview-messages";
@@ -35,6 +36,8 @@ export interface LivePreviewOptions {
   onOpen?(path: string, query: string): void;
   /** Escape that nothing in the page used. */
   onEscape?(): void;
+  /** How far the app screen in the frame is scrolled, in CSS pixels. */
+  onScroll?(y: number): void;
   /** The frame must be replaced by a fresh element (it navigated, or its morph threw once). */
   onReplace(): void;
   /** The morph threw twice in a row. */
@@ -159,6 +162,9 @@ export class LivePreview {
         return;
       case PREVIEW_ESCAPE:
         this.o.onEscape?.();
+        return;
+      case PREVIEW_SCROLL:
+        if (typeof data.y === "number") this.o.onScroll?.(data.y);
         return;
     }
   };

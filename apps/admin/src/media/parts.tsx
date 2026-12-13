@@ -7,7 +7,16 @@ import type { ImageSize } from "@openodeon/schema";
 import type { MediaResource } from "@openodeon/sdk";
 import { Button, cn, Dialog, Field, FileDrop, Input, Progress, useToast } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleAlert, CircleCheck, FileText, Film, ImageOff, Link2, Upload } from "lucide-react";
+import {
+  CircleAlert,
+  CircleCheck,
+  FileText,
+  Film,
+  ImageOff,
+  Link2,
+  Type,
+  Upload,
+} from "lucide-react";
 import { useState } from "react";
 import { api } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
@@ -90,6 +99,8 @@ export function MediaThumb({
         <FileText className="size-1/3 text-muted-foreground" aria-hidden="true" />
       ) : media && isVideo(media) ? (
         <Film className="size-1/3 text-muted-foreground" aria-hidden="true" />
+      ) : typeof media?.contentType === "string" && media.contentType.startsWith("font/") ? (
+        <Type className="size-1/3 text-muted-foreground" aria-hidden="true" />
       ) : (
         <ImageOff className="size-1/3 text-muted-foreground" aria-hidden="true" />
       )}
@@ -135,6 +146,28 @@ interface Job {
 }
 
 /**
+ * A file's type as the picker knows it. A browser names a font file in several ways or not at
+ * all, so its extension decides; the server sniffs the bytes whatever is said here.
+ */
+export function fileType(file: File): string {
+  const name = file.name.toLowerCase();
+  if (name.endsWith(".ttf")) return "font/ttf";
+  if (name.endsWith(".otf")) return "font/otf";
+  return file.type;
+}
+
+/**
+ * A field's types as a file dialog's `accept`: a font type also by its extension, since a system
+ * that names no type for `.ttf` would grey the file out.
+ */
+export const acceptAttribute = (types: readonly string[]) =>
+  types
+    .flatMap((type) =>
+      type === "font/ttf" ? [type, ".ttf"] : type === "font/otf" ? [type, ".otf"] : [type],
+    )
+    .join(",");
+
+/**
  * Drop or pick files to upload; each shows its progress, and its error mapped from the API's code.
  * `onUploaded` gets each new item.
  */
@@ -166,7 +199,7 @@ export function MediaUploader({
     // One at a time: the server measures and stores each before the next.
     for (const [i, file] of files.entries()) {
       const key = next[i]!.key;
-      if (accept && !accept.includes(file.type)) {
+      if (accept && !accept.includes(fileType(file))) {
         patch(key, { error: t(MD.onlyTypes, { types: typeNames(accept) }) });
         continue;
       }
@@ -195,7 +228,7 @@ export function MediaUploader({
     <div className="flex flex-col gap-2">
       <FileDrop
         onFiles={(f) => void start(f)}
-        accept={accept ? accept.join(",") : MEDIA_ACCEPT}
+        accept={accept ? acceptAttribute(accept) : MEDIA_ACCEPT}
         multiple={multiple}
         disabled={busy && !multiple}
         pickLabel={multiple ? t(MD.pick) : t(MD.pickOne)}

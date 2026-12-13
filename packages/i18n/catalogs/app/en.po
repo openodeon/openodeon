@@ -847,6 +847,7 @@ msgstr "No longer on sale"
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
 #: apps/ios/Sources/BlockRegistry/Blocks/CountdownTicketsBlocks.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
 msgid "app.sale.hint"
 msgstr "Tap a ticket to choose it."
 
@@ -1785,6 +1786,7 @@ msgstr "{age}+"
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
 #: apps/ios/Sources/Details/DetailViews.swift
 #: apps/ios/Sources/Tickets/SalePicker.swift
+#: packages/renderer-web/src/app/blocks/tickets.tsx
 msgid "app.session.onSale"
 msgstr "On sale {date}"
 
@@ -2444,6 +2446,7 @@ msgstr "Test ticket"
 msgid "app.tickets.testMode"
 msgstr "Test mode: pay with a test card such as 4242 4242 4242 4242. Nothing is charged, and the tickets are test tickets."
 
+#: apps/admin/src/editor/preview/app-strings.ts
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt

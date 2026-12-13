@@ -2299,8 +2299,17 @@ msgstr "Eine einzige Palette, auf jedem Handy dieselbe, ob im hellen oder dunkle
 msgid "admin.app.theme.density_help"
 msgstr "Wie viel Platz Listen und Karten einnehmen."
 
-msgid "admin.app.theme.font_help"
-msgstr "Die Systemschrift des Handys in einer ihrer Varianten. Apps laden keine Schriften herunter."
+msgid "admin.app.theme.font.system"
+msgstr "Die Schrift des Telefons"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "Der Stil der Schrift des Telefons, wo oben keine Schrift gewählt ist."
+
+msgid "admin.app.theme.fonts"
+msgstr "Schriften"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Eine Schrift aus der Liste der Website, die jede App mitbringt, oder eine eigene Datei, die jedes Telefon einmal lädt und behält. Überschriften sind die Titel von Bildschirmen und Abschnitten; Text ist alles andere."
 
 msgid "admin.app.theme.identity"
 msgstr "Name und Symbol"
@@ -3573,6 +3582,9 @@ msgstr "Die hochgeladene Datei ist nicht mehr gespeichert."
 
 msgid "admin.error.file_too_large"
 msgstr "Die Datei ist zu groß für den Import."
+
+msgid "admin.error.font_too_large"
+msgstr "Diese Schriftdatei ist zu groß (höchstens 5 MB)."
 
 msgid "admin.error.forbidden"
 msgstr "Ihre Rolle erlaubt das nicht."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Schriften"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Jede Schrift wird mit der Website ausgeliefert, Seiten rufen also nie einen anderen Server auf."
+msgstr "Eine Schrift der Liste oder eine eigene Datei. Beide liefert die Website selbst aus: Die Seiten rufen keinen anderen Server auf."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Hintergründe"
@@ -17809,8 +17821,17 @@ msgstr "Text"
 msgid "field.themeFonts.body.label"
 msgstr "Text"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Schriftdatei des Textes"
+
 msgid "field.themeFonts.display.label"
 msgstr "Überschriften"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Schriftdatei der Überschriften"
+
+msgid "field.themeFonts.file.help"
+msgstr "Eine TrueType- oder OpenType-Datei (.ttf oder .otf), anstelle einer Schrift der Liste. Eine variable Schrift zeichnet jede Stärke. Eine Datei mit nur einer Stärke wird überall so gezeichnet, wie sie ist, auch in fettem Text."
 
 msgid "field.ticket.price.label"
 msgstr "Preis"

@@ -1433,8 +1433,13 @@
       "One palette, the same on every phone whatever its light or dark mode. An empty color keeps the app's own, shown faded."
     ],
     "admin.app.theme.density_help": ["How much room lists and cards take."],
-    "admin.app.theme.font_help": [
-      "The phone's own font in one of its designs. Apps do not download fonts."
+    "admin.app.theme.font.system": ["The phone's own font"],
+    "admin.app.theme.font_design_help": [
+      "The design of the phone's own font, where no font is chosen above."
+    ],
+    "admin.app.theme.fonts": ["Fonts"],
+    "admin.app.theme.fonts_help": [
+      "A font of the website's list, which every app carries, or a file of your own, which each phone downloads once and keeps. Headings are the titles of screens and sections; text is everything else."
     ],
     "admin.app.theme.identity": ["Name and icon"],
     "admin.app.theme.identity_help": [
@@ -2081,6 +2086,7 @@
     ],
     "admin.error.file_missing": ["The uploaded file is no longer stored."],
     "admin.error.file_too_large": ["The file is too large to import."],
+    "admin.error.font_too_large": ["This font file is too large (5 MB at most)."],
     "admin.error.forbidden": ["Your role does not allow this."],
     "admin.error.forbidden_permission": [
       "Your role does not allow this (it needs ",
@@ -6717,7 +6723,7 @@
     "admin.site.settings.theme.font.sample": ["Open air, 9 pm"],
     "admin.site.settings.theme.fonts": ["Fonts"],
     "admin.site.settings.theme.fonts_help": [
-      "Each font ships with the website, so pages never call another server."
+      "A font of the list or a file of your own. Either is served by the website itself, so pages never call another server."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Backgrounds"],
     "admin.site.settings.theme.group.brand": ["Brand"],
@@ -10061,7 +10067,12 @@
     "field.themeColors.surfaceRaised.label": ["Raised surface"],
     "field.themeColors.text.label": ["Text"],
     "field.themeFonts.body.label": ["Text"],
+    "field.themeFonts.bodyFileId.label": ["Text font file"],
     "field.themeFonts.display.label": ["Headings"],
+    "field.themeFonts.displayFileId.label": ["Headings font file"],
+    "field.themeFonts.file.help": [
+      "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
+    ],
     "field.ticket.price.label": ["Price"],
     "field.ticket.saleFrom.label": ["On sale from"],
     "field.ticket.saleUntil.label": ["On sale until"],
@@ -11635,8 +11646,13 @@
       "Une seule palette, la même sur tous les téléphones, qu’ils soient en mode clair ou sombre. Une couleur vide garde celle de l’application, affichée en atténué."
     ],
     "admin.app.theme.density_help": ["La place que prennent les listes et les cartes."],
-    "admin.app.theme.font_help": [
-      "La police du téléphone, dans l’un de ses styles. Les applications ne téléchargent pas de polices."
+    "admin.app.theme.font.system": ["La police du téléphone"],
+    "admin.app.theme.font_design_help": [
+      "Le style de la police du téléphone, là où aucune police n'est choisie ci-dessus."
+    ],
+    "admin.app.theme.fonts": ["Polices"],
+    "admin.app.theme.fonts_help": [
+      "Une police de la liste du site web, que chaque application embarque, ou un fichier à vous, que chaque téléphone télécharge une fois et conserve. Les titres sont ceux des écrans et des sections ; le texte est tout le reste."
     ],
     "admin.app.theme.identity": ["Nom et icône"],
     "admin.app.theme.identity_help": [
@@ -12311,6 +12327,7 @@
     ],
     "admin.error.file_missing": ["Le fichier téléversé n’est plus conservé."],
     "admin.error.file_too_large": ["Le fichier est trop volumineux pour être importé."],
+    "admin.error.font_too_large": ["Ce fichier de police est trop volumineux (5 Mo au maximum)."],
     "admin.error.forbidden": ["Votre rôle ne permet pas cette action."],
     "admin.error.forbidden_permission": [
       "Votre rôle ne permet pas cette action (il faut ",
@@ -17169,7 +17186,7 @@
     "admin.site.settings.theme.font.sample": ["En plein air, 21 h"],
     "admin.site.settings.theme.fonts": ["Polices"],
     "admin.site.settings.theme.fonts_help": [
-      "Chaque police est livrée avec le site : les pages n’appellent jamais un autre serveur."
+      "Une police de la liste ou un fichier à vous. L'une comme l'autre est servie par le site lui-même : les pages n'appellent aucun autre serveur."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Fonds"],
     "admin.site.settings.theme.group.brand": ["Marque"],
@@ -20612,7 +20629,12 @@
     "field.themeColors.surfaceRaised.label": ["Surface surélevée"],
     "field.themeColors.text.label": ["Texte"],
     "field.themeFonts.body.label": ["Texte"],
+    "field.themeFonts.bodyFileId.label": ["Fichier de police du texte"],
     "field.themeFonts.display.label": ["Titres"],
+    "field.themeFonts.displayFileId.label": ["Fichier de police des titres"],
+    "field.themeFonts.file.help": [
+      "Un fichier TrueType ou OpenType (.ttf ou .otf), à la place d'une police de la liste. Une police variable dessine toutes les graisses. Un fichier d'une seule graisse est dessiné tel quel partout, texte en gras compris."
+    ],
     "field.ticket.price.label": ["Prix"],
     "field.ticket.saleFrom.label": ["En vente à partir du"],
     "field.ticket.saleUntil.label": ["En vente jusqu'au"],
@@ -22190,8 +22212,13 @@
       "Una sola paleta, la misma en todos los teléfonos, estén en modo claro u oscuro. Un color vacío mantiene el propio de la app, que se muestra atenuado."
     ],
     "admin.app.theme.density_help": ["Cuánto espacio ocupan las listas y las tarjetas."],
-    "admin.app.theme.font_help": [
-      "La fuente del propio teléfono en uno de sus estilos. Las apps no descargan fuentes."
+    "admin.app.theme.font.system": ["La fuente del teléfono"],
+    "admin.app.theme.font_design_help": [
+      "El estilo de la fuente del teléfono, donde no se ha elegido ninguna fuente arriba."
+    ],
+    "admin.app.theme.fonts": ["Fuentes"],
+    "admin.app.theme.fonts_help": [
+      "Una fuente de la lista del sitio web, que cada aplicación lleva consigo, o un archivo propio, que cada teléfono descarga una vez y conserva. Los títulos son los de las pantallas y las secciones; el texto es todo lo demás."
     ],
     "admin.app.theme.identity": ["Nombre e icono"],
     "admin.app.theme.identity_help": [
@@ -22858,6 +22885,9 @@
     ],
     "admin.error.file_missing": ["El archivo subido ya no está almacenado."],
     "admin.error.file_too_large": ["El archivo es demasiado grande para importarlo."],
+    "admin.error.font_too_large": [
+      "Este archivo de fuente es demasiado grande (5 MB como máximo)."
+    ],
     "admin.error.forbidden": ["Tu rol no permite esto."],
     "admin.error.forbidden_permission": ["Tu rol no permite esto (requiere ", ["permission"], ")."],
     "admin.error.generic": ["Algo salió mal (", ["code"], ")."],
@@ -27641,7 +27671,7 @@
     "admin.site.settings.theme.font.sample": ["Al aire libre, 21 h"],
     "admin.site.settings.theme.fonts": ["Fuentes"],
     "admin.site.settings.theme.fonts_help": [
-      "Cada fuente viene con el sitio, así que las páginas nunca llaman a otro servidor."
+      "Una fuente de la lista o un archivo propio. Las dos las sirve el propio sitio web: las páginas no llaman a ningún otro servidor."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Fondos"],
     "admin.site.settings.theme.group.brand": ["Marca"],
@@ -31049,7 +31079,12 @@
     "field.themeColors.surfaceRaised.label": ["Superficie elevada"],
     "field.themeColors.text.label": ["Texto"],
     "field.themeFonts.body.label": ["Texto"],
+    "field.themeFonts.bodyFileId.label": ["Archivo de fuente del texto"],
     "field.themeFonts.display.label": ["Títulos"],
+    "field.themeFonts.displayFileId.label": ["Archivo de fuente de los títulos"],
+    "field.themeFonts.file.help": [
+      "Un archivo TrueType u OpenType (.ttf u .otf), en lugar de una fuente de la lista. Una fuente variable dibuja todos los grosores. Un archivo de un solo grosor se dibuja tal cual en todas partes, también en el texto en negrita."
+    ],
     "field.ticket.price.label": ["Precio"],
     "field.ticket.saleFrom.label": ["A la venta desde"],
     "field.ticket.saleUntil.label": ["A la venta hasta"],
@@ -32601,8 +32636,13 @@
       "Eine einzige Palette, auf jedem Handy dieselbe, ob im hellen oder dunklen Modus. Eine leere Farbe behält die der App, blass angezeigt."
     ],
     "admin.app.theme.density_help": ["Wie viel Platz Listen und Karten einnehmen."],
-    "admin.app.theme.font_help": [
-      "Die Systemschrift des Handys in einer ihrer Varianten. Apps laden keine Schriften herunter."
+    "admin.app.theme.font.system": ["Die Schrift des Telefons"],
+    "admin.app.theme.font_design_help": [
+      "Der Stil der Schrift des Telefons, wo oben keine Schrift gewählt ist."
+    ],
+    "admin.app.theme.fonts": ["Schriften"],
+    "admin.app.theme.fonts_help": [
+      "Eine Schrift aus der Liste der Website, die jede App mitbringt, oder eine eigene Datei, die jedes Telefon einmal lädt und behält. Überschriften sind die Titel von Bildschirmen und Abschnitten; Text ist alles andere."
     ],
     "admin.app.theme.identity": ["Name und Symbol"],
     "admin.app.theme.identity_help": [
@@ -33279,6 +33319,7 @@
     ],
     "admin.error.file_missing": ["Die hochgeladene Datei ist nicht mehr gespeichert."],
     "admin.error.file_too_large": ["Die Datei ist zu groß für den Import."],
+    "admin.error.font_too_large": ["Diese Schriftdatei ist zu groß (höchstens 5 MB)."],
     "admin.error.forbidden": ["Ihre Rolle erlaubt das nicht."],
     "admin.error.forbidden_permission": [
       "Ihre Rolle erlaubt das nicht (erforderlich: ",
@@ -38186,7 +38227,7 @@
     "admin.site.settings.theme.font.sample": ["Open Air, 21 Uhr"],
     "admin.site.settings.theme.fonts": ["Schriften"],
     "admin.site.settings.theme.fonts_help": [
-      "Jede Schrift wird mit der Website ausgeliefert, Seiten rufen also nie einen anderen Server auf."
+      "Eine Schrift der Liste oder eine eigene Datei. Beide liefert die Website selbst aus: Die Seiten rufen keinen anderen Server auf."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Hintergründe"],
     "admin.site.settings.theme.group.brand": ["Marke"],
@@ -41638,7 +41679,12 @@
     "field.themeColors.surfaceRaised.label": ["Erhöhte Fläche"],
     "field.themeColors.text.label": ["Text"],
     "field.themeFonts.body.label": ["Text"],
+    "field.themeFonts.bodyFileId.label": ["Schriftdatei des Textes"],
     "field.themeFonts.display.label": ["Überschriften"],
+    "field.themeFonts.displayFileId.label": ["Schriftdatei der Überschriften"],
+    "field.themeFonts.file.help": [
+      "Eine TrueType- oder OpenType-Datei (.ttf oder .otf), anstelle einer Schrift der Liste. Eine variable Schrift zeichnet jede Stärke. Eine Datei mit nur einer Stärke wird überall so gezeichnet, wie sie ist, auch in fettem Text."
+    ],
     "field.ticket.price.label": ["Preis"],
     "field.ticket.saleFrom.label": ["Im Verkauf ab"],
     "field.ticket.saleUntil.label": ["Im Verkauf bis"],
@@ -43198,8 +43244,13 @@
       "Una sola palette, la stessa su ogni telefono, in modalità chiara o scura. Un colore vuoto mantiene quello dell’app, mostrato sbiadito."
     ],
     "admin.app.theme.density_help": ["Quanto spazio occupano elenchi e schede."],
-    "admin.app.theme.font_help": [
-      "Il carattere di sistema del telefono in uno dei suoi stili. Le app non scaricano caratteri."
+    "admin.app.theme.font.system": ["Il carattere del telefono"],
+    "admin.app.theme.font_design_help": [
+      "Lo stile del carattere del telefono, dove sopra non è scelto alcun carattere."
+    ],
+    "admin.app.theme.fonts": ["Caratteri"],
+    "admin.app.theme.fonts_help": [
+      "Un carattere dell'elenco del sito web, che ogni app porta con sé, o un file tuo, che ogni telefono scarica una volta e conserva. I titoli sono quelli delle schermate e delle sezioni; il testo è tutto il resto."
     ],
     "admin.app.theme.identity": ["Nome e icona"],
     "admin.app.theme.identity_help": [
@@ -43872,6 +43923,7 @@
     ],
     "admin.error.file_missing": ["Il file caricato non è più archiviato."],
     "admin.error.file_too_large": ["Il file è troppo grande da importare."],
+    "admin.error.font_too_large": ["Questo file di carattere è troppo grande (5 MB al massimo)."],
     "admin.error.forbidden": ["Il tuo ruolo non lo consente."],
     "admin.error.forbidden_permission": [
       "Il tuo ruolo non lo consente (serve ",
@@ -48681,7 +48733,7 @@
     "admin.site.settings.theme.font.sample": ["All’aperto, ore 21"],
     "admin.site.settings.theme.fonts": ["Caratteri"],
     "admin.site.settings.theme.fonts_help": [
-      "Ogni carattere è incluso nel sito, così le pagine non chiamano mai un altro server."
+      "Un carattere dell'elenco o un file tuo. Entrambi sono serviti dal sito stesso: le pagine non chiamano nessun altro server."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Sfondi"],
     "admin.site.settings.theme.group.brand": ["Marchio"],
@@ -52084,7 +52136,12 @@
     "field.themeColors.surfaceRaised.label": ["Superficie rialzata"],
     "field.themeColors.text.label": ["Testo"],
     "field.themeFonts.body.label": ["Testo"],
+    "field.themeFonts.bodyFileId.label": ["File del carattere del testo"],
     "field.themeFonts.display.label": ["Titoli"],
+    "field.themeFonts.displayFileId.label": ["File del carattere dei titoli"],
+    "field.themeFonts.file.help": [
+      "Un file TrueType o OpenType (.ttf o .otf), al posto di un carattere dell'elenco. Un carattere variabile disegna tutti i pesi. Un file di un solo peso è disegnato così com'è ovunque, anche nel testo in grassetto."
+    ],
     "field.ticket.price.label": ["Prezzo"],
     "field.ticket.saleFrom.label": ["In vendita dal"],
     "field.ticket.saleUntil.label": ["In vendita fino al"],
@@ -53630,8 +53687,13 @@
       "Eén palet, hetzelfde op elke telefoon, in lichte of donkere modus. Een lege kleur houdt die van de app zelf, vervaagd getoond."
     ],
     "admin.app.theme.density_help": ["Hoeveel ruimte lijsten en kaarten innemen."],
-    "admin.app.theme.font_help": [
-      "Het eigen lettertype van de telefoon in een van zijn stijlen. Apps downloaden geen lettertypes."
+    "admin.app.theme.font.system": ["Het lettertype van de telefoon"],
+    "admin.app.theme.font_design_help": [
+      "De stijl van het lettertype van de telefoon, waar hierboven geen lettertype is gekozen."
+    ],
+    "admin.app.theme.fonts": ["Lettertypen"],
+    "admin.app.theme.fonts_help": [
+      "Een lettertype uit de lijst van de website, dat elke app meedraagt, of een eigen bestand, dat elke telefoon één keer downloadt en bewaart. Koppen zijn de titels van schermen en secties; tekst is al het andere."
     ],
     "admin.app.theme.identity": ["Naam en pictogram"],
     "admin.app.theme.identity_help": [
@@ -54296,6 +54358,7 @@
     ],
     "admin.error.file_missing": ["Het geüploade bestand is niet meer opgeslagen."],
     "admin.error.file_too_large": ["Het bestand is te groot om te importeren."],
+    "admin.error.font_too_large": ["Dit lettertypebestand is te groot (hoogstens 5 MB)."],
     "admin.error.forbidden": ["Je rol staat dit niet toe."],
     "admin.error.forbidden_permission": [
       "Je rol staat dit niet toe (je hebt ",
@@ -59114,7 +59177,7 @@
     "admin.site.settings.theme.font.sample": ["In de open lucht, 21 uur"],
     "admin.site.settings.theme.fonts": ["Lettertypen"],
     "admin.site.settings.theme.fonts_help": [
-      "Elk lettertype wordt met de website meegeleverd, dus pagina's roepen nooit een andere server aan."
+      "Een lettertype uit de lijst of een eigen bestand. Beide levert de website zelf: pagina's roepen geen andere server aan."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Achtergronden"],
     "admin.site.settings.theme.group.brand": ["Merk"],
@@ -62534,7 +62597,12 @@
     "field.themeColors.surfaceRaised.label": ["Verhoogd vlak"],
     "field.themeColors.text.label": ["Tekst"],
     "field.themeFonts.body.label": ["Tekst"],
+    "field.themeFonts.bodyFileId.label": ["Lettertypebestand van de tekst"],
     "field.themeFonts.display.label": ["Koppen"],
+    "field.themeFonts.displayFileId.label": ["Lettertypebestand van de koppen"],
+    "field.themeFonts.file.help": [
+      "Een TrueType- of OpenType-bestand (.ttf of .otf), in plaats van een lettertype uit de lijst. Een variabel lettertype tekent elke dikte. Een bestand met één dikte wordt overal getekend zoals het is, ook in vette tekst."
+    ],
     "field.ticket.price.label": ["Prijs"],
     "field.ticket.saleFrom.label": ["Te koop vanaf"],
     "field.ticket.saleUntil.label": ["Te koop tot"],
@@ -64088,8 +64156,13 @@
       "Uma só paleta, a mesma em todos os telemóveis, em modo claro ou escuro. Uma cor vazia mantém a da própria aplicação, mostrada esbatida."
     ],
     "admin.app.theme.density_help": ["Quanto espaço ocupam as listas e os cartões."],
-    "admin.app.theme.font_help": [
-      "O tipo de letra do próprio telemóvel num dos seus estilos. As aplicações não descarregam tipos de letra."
+    "admin.app.theme.font.system": ["O tipo de letra do telefone"],
+    "admin.app.theme.font_design_help": [
+      "O estilo do tipo de letra do telefone, onde não foi escolhido nenhum tipo de letra acima."
+    ],
+    "admin.app.theme.fonts": ["Tipos de letra"],
+    "admin.app.theme.fonts_help": [
+      "Um tipo de letra da lista do site, que cada aplicação traz consigo, ou um ficheiro seu, que cada telefone descarrega uma vez e guarda. Os títulos são os dos ecrãs e das secções; o texto é tudo o resto."
     ],
     "admin.app.theme.identity": ["Nome e ícone"],
     "admin.app.theme.identity_help": [
@@ -64748,6 +64821,9 @@
     ],
     "admin.error.file_missing": ["O ficheiro carregado já não está guardado."],
     "admin.error.file_too_large": ["O ficheiro é demasiado grande para importar."],
+    "admin.error.font_too_large": [
+      "Este ficheiro de tipo de letra é demasiado grande (5 MB no máximo)."
+    ],
     "admin.error.forbidden": ["A sua função não permite isto."],
     "admin.error.forbidden_permission": [
       "A sua função não permite isto (requer ",
@@ -69509,7 +69585,7 @@
     "admin.site.settings.theme.font.sample": ["Ao ar livre, 21h"],
     "admin.site.settings.theme.fonts": ["Tipos de letra"],
     "admin.site.settings.theme.fonts_help": [
-      "Cada tipo de letra vem com o site, por isso as páginas nunca chamam outro servidor."
+      "Um tipo de letra da lista ou um ficheiro seu. Ambos são servidos pelo próprio site: as páginas não chamam nenhum outro servidor."
     ],
     "admin.site.settings.theme.group.backgrounds": ["Fundos"],
     "admin.site.settings.theme.group.brand": ["Marca"],
@@ -72911,7 +72987,12 @@
     "field.themeColors.surfaceRaised.label": ["Superfície elevada"],
     "field.themeColors.text.label": ["Texto"],
     "field.themeFonts.body.label": ["Texto"],
+    "field.themeFonts.bodyFileId.label": ["Ficheiro do tipo de letra do texto"],
     "field.themeFonts.display.label": ["Títulos"],
+    "field.themeFonts.displayFileId.label": ["Ficheiro do tipo de letra dos títulos"],
+    "field.themeFonts.file.help": [
+      "Um ficheiro TrueType ou OpenType (.ttf ou .otf), em vez de um tipo de letra da lista. Um tipo de letra variável desenha todos os pesos. Um ficheiro de um só peso é desenhado tal como é em todo o lado, incluindo no texto a negrito."
+    ],
     "field.ticket.price.label": ["Preço"],
     "field.ticket.saleFrom.label": ["À venda a partir de"],
     "field.ticket.saleUntil.label": ["À venda até"],
@@ -74582,8 +74663,13 @@
       "[Öñé þåļéţţé, ţĥé šåɱé öñ éṽéŕý þĥöñé ŵĥåţéṽéŕ îţš ļîĝĥţ öŕ ðåŕķ ɱöðé. Åñ éɱþţý çöļöŕ ķééþš ţĥé åþþ'š öŵñ, šĥöŵñ ƒåðéð. one two three four five six seven eight nine ten]"
     ],
     "admin.app.theme.density_help": ["[Ĥöŵ ɱûçĥ ŕööɱ ļîšţš åñð çåŕðš ţåķé. one two three four]"],
-    "admin.app.theme.font_help": [
-      "[Ţĥé þĥöñé'š öŵñ ƒöñţ îñ öñé öƒ îţš ðéšîĝñš. Åþþš ðö ñöţ ðöŵñļöåð ƒöñţš. one two three four five six seven]"
+    "admin.app.theme.font.system": ["[Ţĥé þĥöñé'š öŵñ ƒöñţ one two three]"],
+    "admin.app.theme.font_design_help": [
+      "[Ţĥé ðéšîĝñ öƒ ţĥé þĥöñé'š öŵñ ƒöñţ, ŵĥéŕé ñö ƒöñţ îš çĥöšéñ åƀöṽé. one two three four five six]"
+    ],
+    "admin.app.theme.fonts": ["[Ƒöñţš one]"],
+    "admin.app.theme.fonts_help": [
+      "[Å ƒöñţ öƒ ţĥé ŵéƀšîţé'š ļîšţ, ŵĥîçĥ éṽéŕý åþþ çåŕŕîéš, öŕ å ƒîļé öƒ ýöûŕ öŵñ, ŵĥîçĥ éåçĥ þĥöñé ðöŵñļöåðš öñçé åñð ķééþš. Ĥéåðîñĝš åŕé ţĥé ţîţļéš öƒ šçŕééñš åñð šéçţîöñš; ţéẋţ îš éṽéŕýţĥîñĝ éļšé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
     ],
     "admin.app.theme.identity": ["[Ñåɱé åñð îçöñ one two]"],
     "admin.app.theme.identity_help": [
@@ -75337,6 +75423,9 @@
     ],
     "admin.error.file_missing": ["[Ţĥé ûþļöåðéð ƒîļé îš ñö ļöñĝéŕ šţöŕéð. one two three four]"],
     "admin.error.file_too_large": ["[Ţĥé ƒîļé îš ţöö ļåŕĝé ţö îɱþöŕţ. one two three]"],
+    "admin.error.font_too_large": [
+      "[Ţĥîš ƒöñţ ƒîļé îš ţöö ļåŕĝé (5 ṀƁ åţ ɱöšţ). one two three four]"
+    ],
     "admin.error.forbidden": ["[Ýöûŕ ŕöļé ðöéš ñöţ åļļöŵ ţĥîš. one two three]"],
     "admin.error.forbidden_permission": [
       "[Ýöûŕ ŕöļé ðöéš ñöţ åļļöŵ ţĥîš (îţ ñééðš ",
@@ -80678,7 +80767,7 @@
     "admin.site.settings.theme.font.sample": ["[Öþéñ åîŕ, 9 þɱ one two]"],
     "admin.site.settings.theme.fonts": ["[Ƒöñţš one]"],
     "admin.site.settings.theme.fonts_help": [
-      "[Éåçĥ ƒöñţ šĥîþš ŵîţĥ ţĥé ŵéƀšîţé, šö þåĝéš ñéṽéŕ çåļļ åñöţĥéŕ šéŕṽéŕ. one two three four five six seven]"
+      "[Å ƒöñţ öƒ ţĥé ļîšţ öŕ å ƒîļé öƒ ýöûŕ öŵñ. Éîţĥéŕ îš šéŕṽéð ƀý ţĥé ŵéƀšîţé îţšéļƒ, šö þåĝéš ñéṽéŕ çåļļ åñöţĥéŕ šéŕṽéŕ. one two three four five six seven eight nine ten]"
     ],
     "admin.site.settings.theme.group.backgrounds": ["[Ɓåçķĝŕöûñðš one two]"],
     "admin.site.settings.theme.group.brand": ["[Ɓŕåñð one]"],
@@ -84384,7 +84473,12 @@
     "field.themeColors.surfaceRaised.label": ["[Ŕåîšéð šûŕƒåçé one two]"],
     "field.themeColors.text.label": ["[Ţéẋţ one]"],
     "field.themeFonts.body.label": ["[Ţéẋţ one]"],
+    "field.themeFonts.bodyFileId.label": ["[Ţéẋţ ƒöñţ ƒîļé one two]"],
     "field.themeFonts.display.label": ["[Ĥéåðîñĝš one two]"],
+    "field.themeFonts.displayFileId.label": ["[Ĥéåðîñĝš ƒöñţ ƒîļé one two three]"],
+    "field.themeFonts.file.help": [
+      "[Å ŢŕûéŢýþé öŕ ÖþéñŢýþé ƒîļé (.ţţƒ öŕ .öţƒ), îñ þļåçé öƒ å ƒöñţ öƒ ţĥé ļîšţ. Å ṽåŕîåƀļé ƒöñţ ðŕåŵš éṽéŕý ŵéîĝĥţ. Å ƒîļé öƒ öñé ŵéîĝĥţ îš ðŕåŵñ åš îţ îš éṽéŕýŵĥéŕé, ƀöļð ţéẋţ îñçļûðéð. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+    ],
     "field.ticket.price.label": ["[Þŕîçé one]"],
     "field.ticket.saleFrom.label": ["[Öñ šåļé ƒŕöɱ one two]"],
     "field.ticket.saleUntil.label": ["[Öñ šåļé ûñţîļ one two]"],

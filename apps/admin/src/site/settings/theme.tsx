@@ -17,6 +17,7 @@ import {
   HEX_COLOR,
   MIN_TEXT_CONTRAST,
   themeSchema,
+  THEME_FONT_FILE_TYPES,
   THEME_FONTS,
   THEME_RADII,
   type Theme,
@@ -27,11 +28,14 @@ import {
 import { Button, Input, Switch, cn } from "@openodeon/ui";
 import { AlertTriangle, Check, RotateCcw } from "lucide-react";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useLookup } from "../../content/context.tsx";
+import { EditorFieldRow } from "../../editor/widgets/field-row.tsx";
 import { describeZodField, type FieldDesc } from "../../forms/describe.ts";
 import { M } from "../../forms/validate.ts";
 import { useLabel } from "../../forms/widget.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
+import { ownUrl } from "../../media/variants.ts";
 import {
   useDraftActions,
   useDraftStore,
@@ -86,7 +90,7 @@ export const TH = {
   fonts: msg("admin.site.settings.theme.fonts", "Fonts"),
   fontsHelp: msg(
     "admin.site.settings.theme.fonts_help",
-    "Each font ships with the website, so pages never call another server.",
+    "A font of the list or a file of your own. Either is served by the website itself, so pages never call another server.",
   ),
   designFont: msg("admin.site.settings.theme.font.design", "The design's ({font})"),
   fontSample: msg("admin.site.settings.theme.font.sample", "Open air, 9 pm"),
@@ -239,6 +243,16 @@ function ThemeForm() {
                     if (v === null) delete fonts[role];
                     else fonts[role] = v;
                     setTheme({ ...theme, fonts });
+                  }}
+                  file={{
+                    field: fontFields.find((x) => x.name === `${role}FileId`)!,
+                    value: theme.fonts[`${role}FileId`] ?? null,
+                    onChange: (id) => {
+                      const fonts = { ...theme.fonts };
+                      if (id === null) delete fonts[`${role}FileId`];
+                      else fonts[`${role}FileId`] = id;
+                      setTheme({ ...theme, fonts });
+                    },
                   }}
                 />
               );
@@ -501,10 +515,10 @@ export function ColorRow({
 }
 
 /** The family a font is previewed under in the admin, apart from the admin's own fonts. */
-const previewFamily = (font: ThemeFont) => `odeon-preview-${font}`;
+export const previewFamily = (font: ThemeFont) => `odeon-preview-${font}`;
 
 /** Loads the eight font files of the renderer (copied to the admin's assets) for the previews. */
-function FontFaces() {
+export function FontFaces() {
   useEffect(() => {
     if (typeof FontFace === "undefined" || !document.fonts) return;
     for (const font of THEME_FONTS) {
@@ -521,36 +535,53 @@ function FontFaces() {
   return null;
 }
 
-function FontChoice({
+/**
+ * One role's family as cards, each drawn in its font. The first card is no family: the design's
+ * own font on the website, or what `none` says (the app's system font).
+ */
+export function FontChoice({
   legend,
   role,
   options,
   value,
   disabled,
+  none,
   onChange,
+  file,
 }: {
   legend: string;
   role: "display" | "body";
   options: { value: string; label: FieldDesc["label"] }[];
   value: ThemeFont | null;
   disabled: boolean;
+  /** The card of no family: its name, and the stack it is drawn in. Absent: the design's font. */
+  none?: { name: string; fontFamily: string };
   onChange: (v: ThemeFont | null) => void;
+  /** The role's own font file, under the cards: the field, its media id, and its change. */
+  file: { field: FieldDesc; value: string | null; onChange: (id: string | null) => void };
 }) {
   const t = useT();
   const label = useLabel();
   const name = useId();
+  const media = useLookup("media");
+  const own = file.value ? (media.byId.get(file.value) as OwnFontMedia | undefined) : undefined;
+  // The admin loads fonts from its own origin only: the file's path, as its images.
+  const fontUrl = own && isFontFile(own) && own.url ? ownUrl(own.url) : undefined;
   const designFont = DESIGN_FONTS[role];
   const designLabel = label(options.find((o) => o.value === designFont)?.label) || designFont;
-  const cards: { value: ThemeFont | null; font: ThemeFont; name: string; title: string }[] = [
-    {
-      value: null,
-      font: designFont,
-      name: designLabel,
-      title: t(TH.designFont, { font: designLabel }),
-    },
+  const stack = (font: ThemeFont) => `'${previewFamily(font)}', ${FONTS[font].stack}`;
+  const cards: { value: ThemeFont | null; fontFamily: string; name: string; title: string }[] = [
+    none
+      ? { value: null, fontFamily: none.fontFamily, name: none.name, title: none.name }
+      : {
+          value: null,
+          fontFamily: stack(designFont),
+          name: designLabel,
+          title: t(TH.designFont, { font: designLabel }),
+        },
     ...options.map((o) => ({
       value: o.value as ThemeFont,
-      font: o.value as ThemeFont,
+      fontFamily: stack(o.value as ThemeFont),
       name: label(o.label),
       title: label(o.label),
     })),
@@ -562,7 +593,8 @@ function FontChoice({
           the fonts' names. */}
       <div className="grid grid-cols-2 gap-2">
         {cards.map((c) => {
-          const checked = value === c.value;
+          // The role's own file draws it: no card of the list does.
+          const checked = !file.value && value === c.value;
           return (
             <label
               key={c.value ?? "design"}
@@ -584,11 +616,11 @@ function FontChoice({
               <span
                 aria-hidden="true"
                 className="truncate text-base leading-tight"
-                style={{ fontFamily: `'${previewFamily(c.font)}', ${FONTS[c.font].stack}` }}
+                style={{ fontFamily: c.fontFamily }}
               >
                 {role === "display" ? c.name : t(TH.fontSample)}
               </span>
-              {role === "body" || c.value === null ? (
+              {role === "body" || (c.value === null && !none) ? (
                 <span className="truncate text-xs text-muted-foreground">{c.title}</span>
               ) : (
                 <span className="sr-only">{c.title}</span>
@@ -597,8 +629,49 @@ function FontChoice({
           );
         })}
       </div>
+      <EditorFieldRow
+        field={file.field}
+        value={file.value ?? undefined}
+        disabled={disabled}
+        onChange={(v) => file.onChange(typeof v === "string" && v ? v : null)}
+      />
+      {fontUrl ? (
+        <p
+          className="truncate rounded-md border border-primary bg-surface px-2.5 py-2 text-base leading-tight ring-1 ring-primary"
+          style={{ fontFamily: `'${ownFontFamily(fontUrl)}', ${FONTS[value ?? designFont].stack}` }}
+          data-testid={`font-file-sample-${role}`}
+        >
+          <OwnFontFace url={fontUrl} />
+          {t(TH.fontSample)}
+        </p>
+      ) : null}
     </fieldset>
   );
+}
+
+/** A media item as a font file is read from it. */
+interface OwnFontMedia {
+  contentType?: string;
+  url?: string;
+}
+
+const isFontFile = (m: OwnFontMedia): boolean =>
+  (THEME_FONT_FILE_TYPES as readonly string[]).includes(m.contentType ?? "");
+
+/** The family a theme's own font file is drawn under in the admin, by its address. */
+export const ownFontFamily = (url: string) => `odeon-own-${url.replace(/[^A-Za-z0-9]+/g, "-")}`;
+
+/** Loads a theme's own font file for the admin's own pages: every weight is the file's. */
+export function OwnFontFace({ url }: { url: string }) {
+  useEffect(() => {
+    if (typeof FontFace === "undefined" || !document.fonts) return;
+    const family = ownFontFamily(url);
+    if ([...document.fonts].some((f) => f.family === family)) return;
+    const face = new FontFace(family, `url(${JSON.stringify(url)})`, { weight: "1 1000" });
+    document.fonts.add(face);
+    void face.load().catch(() => {});
+  }, [url]);
+  return null;
 }
 
 export function RadiusSample({ radius }: { radius: string }) {

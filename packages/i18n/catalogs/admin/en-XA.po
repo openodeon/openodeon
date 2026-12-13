@@ -2299,8 +2299,17 @@ msgstr "[Öñé þåļéţţé, ţĥé šåɱé öñ éṽéŕý þĥöñé ŵĥ
 msgid "admin.app.theme.density_help"
 msgstr "[Ĥöŵ ɱûçĥ ŕööɱ ļîšţš åñð çåŕðš ţåķé. one two three four]"
 
-msgid "admin.app.theme.font_help"
-msgstr "[Ţĥé þĥöñé''š öŵñ ƒöñţ îñ öñé öƒ îţš ðéšîĝñš. Åþþš ðö ñöţ ðöŵñļöåð ƒöñţš. one two three four five six seven]"
+msgid "admin.app.theme.font.system"
+msgstr "[Ţĥé þĥöñé''š öŵñ ƒöñţ one two three]"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "[Ţĥé ðéšîĝñ öƒ ţĥé þĥöñé''š öŵñ ƒöñţ, ŵĥéŕé ñö ƒöñţ îš çĥöšéñ åƀöṽé. one two three four five six]"
+
+msgid "admin.app.theme.fonts"
+msgstr "[Ƒöñţš one]"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "[Å ƒöñţ öƒ ţĥé ŵéƀšîţé''š ļîšţ, ŵĥîçĥ éṽéŕý åþþ çåŕŕîéš, öŕ å ƒîļé öƒ ýöûŕ öŵñ, ŵĥîçĥ éåçĥ þĥöñé ðöŵñļöåðš öñçé åñð ķééþš. Ĥéåðîñĝš åŕé ţĥé ţîţļéš öƒ šçŕééñš åñð šéçţîöñš; ţéẋţ îš éṽéŕýţĥîñĝ éļšé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
 
 msgid "admin.app.theme.identity"
 msgstr "[Ñåɱé åñð îçöñ one two]"
@@ -3573,6 +3582,9 @@ msgstr "[Ţĥé ûþļöåðéð ƒîļé îš ñö ļöñĝéŕ šţöŕéð. o
 
 msgid "admin.error.file_too_large"
 msgstr "[Ţĥé ƒîļé îš ţöö ļåŕĝé ţö îɱþöŕţ. one two three]"
+
+msgid "admin.error.font_too_large"
+msgstr "[Ţĥîš ƒöñţ ƒîļé îš ţöö ļåŕĝé (5 ṀƁ åţ ɱöšţ). one two three four]"
 
 msgid "admin.error.forbidden"
 msgstr "[Ýöûŕ ŕöļé ðöéš ñöţ åļļöŵ ţĥîš. one two three]"
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "[Ƒöñţš one]"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "[Éåçĥ ƒöñţ šĥîþš ŵîţĥ ţĥé ŵéƀšîţé, šö þåĝéš ñéṽéŕ çåļļ åñöţĥéŕ šéŕṽéŕ. one two three four five six seven]"
+msgstr "[Å ƒöñţ öƒ ţĥé ļîšţ öŕ å ƒîļé öƒ ýöûŕ öŵñ. Éîţĥéŕ îš šéŕṽéð ƀý ţĥé ŵéƀšîţé îţšéļƒ, šö þåĝéš ñéṽéŕ çåļļ åñöţĥéŕ šéŕṽéŕ. one two three four five six seven eight nine ten]"
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "[Ɓåçķĝŕöûñðš one two]"
@@ -17809,8 +17821,17 @@ msgstr "[Ţéẋţ one]"
 msgid "field.themeFonts.body.label"
 msgstr "[Ţéẋţ one]"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "[Ţéẋţ ƒöñţ ƒîļé one two]"
+
 msgid "field.themeFonts.display.label"
 msgstr "[Ĥéåðîñĝš one two]"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "[Ĥéåðîñĝš ƒöñţ ƒîļé one two three]"
+
+msgid "field.themeFonts.file.help"
+msgstr "[Å ŢŕûéŢýþé öŕ ÖþéñŢýþé ƒîļé (.ţţƒ öŕ .öţƒ), îñ þļåçé öƒ å ƒöñţ öƒ ţĥé ļîšţ. Å ṽåŕîåƀļé ƒöñţ ðŕåŵš éṽéŕý ŵéîĝĥţ. Å ƒîļé öƒ öñé ŵéîĝĥţ îš ðŕåŵñ åš îţ îš éṽéŕýŵĥéŕé, ƀöļð ţéẋţ îñçļûðéð. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
 
 msgid "field.ticket.price.label"
 msgstr "[Þŕîçé one]"

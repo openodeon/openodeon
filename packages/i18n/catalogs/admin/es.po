@@ -2299,8 +2299,17 @@ msgstr "Una sola paleta, la misma en todos los teléfonos, estén en modo claro 
 msgid "admin.app.theme.density_help"
 msgstr "Cuánto espacio ocupan las listas y las tarjetas."
 
-msgid "admin.app.theme.font_help"
-msgstr "La fuente del propio teléfono en uno de sus estilos. Las apps no descargan fuentes."
+msgid "admin.app.theme.font.system"
+msgstr "La fuente del teléfono"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "El estilo de la fuente del teléfono, donde no se ha elegido ninguna fuente arriba."
+
+msgid "admin.app.theme.fonts"
+msgstr "Fuentes"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Una fuente de la lista del sitio web, que cada aplicación lleva consigo, o un archivo propio, que cada teléfono descarga una vez y conserva. Los títulos son los de las pantallas y las secciones; el texto es todo lo demás."
 
 msgid "admin.app.theme.identity"
 msgstr "Nombre e icono"
@@ -3573,6 +3582,9 @@ msgstr "El archivo subido ya no está almacenado."
 
 msgid "admin.error.file_too_large"
 msgstr "El archivo es demasiado grande para importarlo."
+
+msgid "admin.error.font_too_large"
+msgstr "Este archivo de fuente es demasiado grande (5 MB como máximo)."
 
 msgid "admin.error.forbidden"
 msgstr "Tu rol no permite esto."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Fuentes"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Cada fuente viene con el sitio, así que las páginas nunca llaman a otro servidor."
+msgstr "Una fuente de la lista o un archivo propio. Las dos las sirve el propio sitio web: las páginas no llaman a ningún otro servidor."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Fondos"
@@ -17809,8 +17821,17 @@ msgstr "Texto"
 msgid "field.themeFonts.body.label"
 msgstr "Texto"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Archivo de fuente del texto"
+
 msgid "field.themeFonts.display.label"
 msgstr "Títulos"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Archivo de fuente de los títulos"
+
+msgid "field.themeFonts.file.help"
+msgstr "Un archivo TrueType u OpenType (.ttf u .otf), en lugar de una fuente de la lista. Una fuente variable dibuja todos los grosores. Un archivo de un solo grosor se dibuja tal cual en todas partes, también en el texto en negrita."
 
 msgid "field.ticket.price.label"
 msgstr "Precio"

@@ -2,11 +2,14 @@
  * The phone preview of the app: the app draft compiled in the browser as an app snapshot
  * for the chosen locale and moment, and one of its screens drawn in the sandboxed frame by the app
  * screen renderer (`@openodeon/renderer-web/app`), which lays blocks out as the iPhone app does.
- * Around the frame the admin draws what the system draws on a phone, in the app's palette: the
- * status bar, the title bar with its buttons, the tab bar with the More tab, and the More list
- * with its promo (the `more` slot, drawn by the engine with the screen's seed), the favorites and
- * the settings. The search and favorites screens, and their promos, are the app's own and are not
- * drawn.
+ * Over the frame the admin draws what the iPhone app's shell draws (`AppShellView.swift`), in the
+ * app's palette and fonts: the status bar, the title bar (the event's name and its edition on the
+ * home tab, a tab's title at the leading edge, a pushed screen's centred with the way back) with
+ * its buttons on glass, clear over a hero's picture until that has scrolled away, the floating tab
+ * bar with the More tab, and the More list with My tickets, its promo (the `more` slot, drawn by
+ * the engine with the screen's seed), the favorites and the settings. The screen fills the phone
+ * and scrolls under the bars, as in the app. The search and favorites screens, and their promos,
+ * are the app's own and are not drawn. Icons are Lucide's, the nearest to the system's.
  *
  * It follows the app's layout and is not the app: the browser draws it. The bar over it is one
  * line: the moment, while the home screen shows (blocks show by the moment there only), and the
@@ -19,12 +22,13 @@
  * day) draws it again with that pick.
  */
 import { msg } from "@openodeon/i18n";
-import type { AppMorePromo } from "@openodeon/renderer-web/app";
+import type { AppBarItem, AppMorePromo, AppScreenLayout } from "@openodeon/renderer-web/app";
 import { APP_SCREEN_PATH, type PreviewTarget } from "@openodeon/renderer-web/preview-messages";
 import {
   APP_SHELL_COLORS,
   type Moment,
   type ThemeColorKey,
+  type ThemeFont,
   type ThemeForegrounds,
   themeForegrounds,
 } from "@openodeon/schema";
@@ -32,9 +36,12 @@ import { Alert, Button, Spinner, cn } from "@openodeon/ui";
 import {
   ChevronLeft,
   ChevronRight,
+  Columns3,
   Heart,
+  List,
   Search,
   Settings,
+  Ticket,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -59,6 +66,12 @@ import { sameSelection, useContentLocale, useEditorStateStore } from "../../edit
 import { errorMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { PV } from "../../site/preview/pane.tsx";
+import {
+  FontFaces,
+  OwnFontFace,
+  ownFontFamily,
+  previewFamily,
+} from "../../site/settings/theme.tsx";
 import { useAppStore } from "../draft/context.tsx";
 import { appIcon } from "../icons.ts";
 import { useAppControls } from "../operations/controls.ts";
@@ -90,10 +103,25 @@ export const PH = {
 
 /**
  * The phone's logical size, in CSS pixels: an iPhone 16, as wide as the app's golden images. The
- * status bar holds the island, the title bar is the app's one line, the tab bar ends in the home
- * indicator's strip.
+ * status bar holds the island, the title bar is the app's one line, and `tabs` is what the
+ * floating tab bar and the home indicator keep of the bottom.
  */
 const PHONE = { width: 393, height: 852, status: 54, title: 44, tabs: 83 } as const;
+
+/** What the bars cover of the screen: the frame's document keeps clear of it. */
+const INSETS = { top: PHONE.status + PHONE.title, bottom: PHONE.tabs } as const;
+
+/** How far a screen scrolls before the bar over its hero turns solid (`heroScrolledAway`). */
+const HERO_SCROLLED_AWAY = 240;
+
+/** A floating control of the system's: glass over what scrolls under it. */
+const GLASS: CSSProperties = {
+  background: "color-mix(in srgb, var(--ph-bg) 62%, transparent)",
+  WebkitBackdropFilter: "blur(18px) saturate(1.7)",
+  backdropFilter: "blur(18px) saturate(1.7)",
+  boxShadow:
+    "inset 0 0 0 1px color-mix(in srgb, #fff 38%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--ph-text) 12%, transparent), 0 6px 18px rgb(0 0 0 / 0.1)",
+};
 
 /** The shell's foregrounds, for the frame before an app snapshot has compiled. */
 const SHELL_FOREGROUNDS = themeForegrounds(APP_SHELL_COLORS);
@@ -108,6 +136,23 @@ interface Chrome {
   /** Corner radius of the More list's cards, and the scale of its spacing. */
   radius: number;
   density: number;
+  /** The theme's families, and the system font where it names none. */
+  fonts: {
+    display?: ThemeFont | undefined;
+    body?: ThemeFont | undefined;
+    /** The address of a role's own font file, which wins over its family. */
+    displayFile?: string | undefined;
+    bodyFile?: string | undefined;
+    system: string;
+  };
+  /** The event's name and its edition's, which the home tab's bar shows. */
+  eventName: string;
+  editionName: string;
+  /** The event sells tickets: the app offers My tickets. */
+  sells: boolean;
+  layout: AppScreenLayout;
+  /** The buttons the screen itself puts in the bar: a schedule's favorites and its view. */
+  bar: AppBarItem[];
   tabs: { id: string; screenId: string; label: string; icon: string }[];
   more: { id: string; screenId: string; label: string; icon: string }[];
   homeScreenId: string;
@@ -124,6 +169,7 @@ interface Chrome {
     search: string;
     settings: string;
     favorites: string;
+    tickets: string;
   };
 }
 
@@ -138,6 +184,18 @@ function chromeOf(outcome: AppRenderOutcome, locale: string): Chrome {
     dark: outcome.tokens.dark,
     radius: outcome.tokens.radius,
     density: outcome.tokens.density,
+    fonts: {
+      display: app.theme.fonts?.display,
+      body: app.theme.fonts?.body,
+      displayFile: outcome.fontFiles.display?.url,
+      bodyFile: outcome.fontFiles.body?.url,
+      system: outcome.tokens.fontFamily,
+    },
+    eventName: outcome.app.event.name ?? "",
+    editionName: outcome.app.event.editionName ?? "",
+    sells: !!outcome.app.event.ticketsUrl,
+    layout: outcome.layout,
+    bar: outcome.bar,
     tabs: nav.tabs,
     more: nav.more,
     homeScreenId: app.homeScreenId,
@@ -151,6 +209,7 @@ function chromeOf(outcome: AppRenderOutcome, locale: string): Chrome {
       search: t(APP_TEXT.search),
       settings: t(APP_TEXT.settings),
       favorites: t(APP_TEXT.favorites),
+      tickets: t(APP_TEXT.tickets),
     },
   };
 }
@@ -222,6 +281,8 @@ function Phone({
   const [frameKey, setFrameKey] = useState(0);
   const [failure, setFailure] = useState<string | null>(null);
   const [chrome, setChrome] = useState<Chrome | null>(null);
+  // The screen in the frame has scrolled its hero's picture away from under the bar.
+  const [heroAway, setHeroAway] = useState(false);
 
   // What the phone shows: the screen the editor names, else the tab tapped, else home.
   const app = store.app();
@@ -264,6 +325,7 @@ function Phone({
           : {}),
         screenId: cur.shownScreen ?? doc.homeScreenId,
         ...(cur.pick ? { query: cur.pick } : {}),
+        insets: INSETS,
         locale: l,
         moment: m,
         now: new Date(),
@@ -301,6 +363,7 @@ function Phone({
           if (id !== latest.current.shownScreen) latest.current.open(id);
         },
         onEscape: () => latestEscape.current?.(),
+        onScroll: (y) => setHeroAway(y >= HERO_SCROLLED_AWAY),
         onReplace: () => setFrameKey((k) => k + 1),
         onFrameError: (message) => setFailure(message || "morph"),
         onRenderError: (error) => setFailure(String((error as Error)?.message ?? error)),
@@ -352,35 +415,74 @@ function Phone({
   const foregrounds = chrome?.foregrounds ?? SHELL_FOREGROUNDS;
   const inTabs = !!chrome && chrome.tabs.some((x) => x.screenId === shownScreen);
   const inMore = !!chrome && !!shownScreen && chrome.more.some((m) => m.screenId === shownScreen);
-  // A tab's screen has its title at the leading edge and the app's buttons; any other screen is
-  // one the app pushes, with the way back and its title centred.
+  // A tab's screen is a root, with its title at the leading edge and the app's buttons; any other
+  // screen is one the app pushes, with the way back and its title centred.
   const pushed = !!chrome && !showingMore && !inTabs;
   const activeTab = showingMore || inMore ? "more" : shownScreen;
-  const contentH = PHONE.height - PHONE.status - PHONE.title - PHONE.tabs;
   const killed = controls?.killSwitches ?? [];
   // A block shows by the moment on the home screen only: so does the moment's menu.
   const onHome = !showingMore && (!shownScreen || shownScreen === chrome?.homeScreenId);
-  const title = showingMore ? chrome?.words.more : (chrome?.title ?? "");
-  const centred = pushed || (!showingMore && !!chrome?.heroFirst);
+  const heroFirst = !showingMore && !!chrome?.heroFirst;
+  // The bar is clear while a hero's picture is under it.
+  const overHero = heroFirst && !heroAway;
+  // The home tab's root names the event; a map that is the whole screen keeps its own title.
+  const home = !!chrome && onHome && !pushed && chrome.layout !== "map";
+  const title = showingMore ? (chrome?.words.more ?? "") : (chrome?.title ?? "");
+  const leading = showingMore || (!pushed && !heroFirst);
+  const system = chrome?.fonts.system ?? "system-ui, sans-serif";
+  const family = (font: ThemeFont | undefined, file: string | undefined) =>
+    file
+      ? `'${ownFontFamily(file)}', ${system}`
+      : font
+        ? `'${previewFamily(font)}', ${system}`
+        : system;
+  // The page of a list of settings is on the theme's surface, its groups on the raised one.
+  const ground = showingMore ? colors.surface : colors.background;
+  const groupFill =
+    colors.surfaceRaised !== colors.surface ? colors.surfaceRaised : colors.background;
 
   const style = {
     "--ph-bg": colors.background,
+    "--ph-ground": ground,
     "--ph-text": colors.text,
     "--ph-muted": colors.muted,
     "--ph-line": colors.border,
     "--ph-primary-text": foregrounds.primaryText,
     "--ph-primary-icon": foregrounds.primaryIcon,
     "--ph-surface": colors.surface,
-    // The system's bar over the app's background, and its grey for what is not picked.
-    "--ph-bar": `color-mix(in srgb, ${colors.background} 96%, ${colors.text})`,
-    "--ph-idle": `color-mix(in srgb, ${colors.text} 42%, ${colors.background})`,
+    "--ph-group": groupFill,
+    "--ph-group-line":
+      groupFill === colors.surface
+        ? `color-mix(in srgb, ${colors.border} 70%, transparent)`
+        : "transparent",
     "--ph-radius": `${chrome?.radius ?? 12}px`,
     "--ph-d": String(chrome?.density ?? 1),
+    "--ph-font": family(chrome?.fonts.body, chrome?.fonts.bodyFile),
+    "--ph-font-display": family(chrome?.fonts.display, chrome?.fonts.displayFile),
+    // The status bar and the tab bar are the system's own, in its font whatever the theme's.
+    "--ph-font-system": "system-ui, -apple-system, 'SF Pro Text', sans-serif",
     colorScheme: chrome?.dark ? "dark" : "light",
   } as CSSProperties;
 
+  // The bar's buttons, as the app's roots have them: search, then the favorites (a schedule has
+  // its own heart and its view instead), and without a More tab what More would hold.
+  const noMore = !!chrome && chrome.more.length === 0;
+  const pickOnScreen = (query: string) => {
+    if (!shownScreen) return;
+    setPicks((prev) => (prev[shownScreen] === query ? prev : { ...prev, [shownScreen]: query }));
+  };
+  const barIcon: Record<AppBarItem["icon"], LucideIcon> = {
+    heart: Heart,
+    list: List,
+    grid: Columns3,
+  };
+
   return (
     <>
+      <FontFaces />
+      {[...new Set([chrome?.fonts.displayFile, chrome?.fonts.bodyFile])].map((url) =>
+        url ? <OwnFontFace key={url} url={url} /> : null,
+      )}
       <PreviewBar
         label={t(PH.region)}
         shownMoment={chrome?.moment ?? null}
@@ -413,13 +515,79 @@ function Phone({
           style={{ width: frameW, height: frameH, transform: `scale(${scale})` }}
         >
           <div
-            className="relative flex h-full w-full flex-col overflow-hidden rounded-[44px]"
-            style={{ ...style, background: "var(--ph-bg)", color: "var(--ph-text)" }}
+            className="relative h-full w-full overflow-hidden rounded-[44px]"
+            style={{
+              ...style,
+              background: "var(--ph-ground)",
+              color: "var(--ph-text)",
+              fontFamily: "var(--ph-font)",
+            }}
             lang={locale}
           >
+            {/* The screen fills the phone and scrolls under the bars. */}
+            <iframe
+              key={frameKey}
+              ref={attach}
+              title={t(PH.frame)}
+              src={`${import.meta.env.BASE_URL}app-preview.html`}
+              sandbox="allow-scripts"
+              data-testid="app-preview-frame"
+              className={cn("absolute inset-0 h-full w-full border-0", showingMore && "invisible")}
+              style={{ background: "var(--ph-bg)" }}
+            />
+            {showingMore && chrome ? (
+              <div
+                className="absolute inset-0 flex flex-col overflow-auto [scrollbar-width:none]"
+                style={{
+                  background: "var(--ph-ground)",
+                  gap: "calc(24px * var(--ph-d))",
+                  paddingTop: INSETS.top + 8,
+                  paddingBottom: INSETS.bottom + 32,
+                }}
+              >
+                {chrome.sells ? (
+                  <MoreGroup>
+                    <MoreRow label={chrome.words.tickets} icon={Ticket} hint={t(PH.settingsRow)} />
+                  </MoreGroup>
+                ) : null}
+                {chrome.morePromo ? <MorePromo promo={chrome.morePromo} /> : null}
+                {chrome.more.length ? (
+                  <MoreGroup>
+                    {chrome.more.map((m) => (
+                      <MoreRow
+                        key={m.id}
+                        label={m.label}
+                        icon={appIcon(m.icon)}
+                        onClick={() => open(m.screenId)}
+                      />
+                    ))}
+                  </MoreGroup>
+                ) : null}
+                <MoreGroup>
+                  <MoreRow label={chrome.words.favorites} icon={Heart} hint={t(PH.settingsRow)} />
+                  <MoreRow label={chrome.words.settings} icon={Settings} hint={t(PH.settingsRow)} />
+                </MoreGroup>
+              </div>
+            ) : null}
+
+            {/* What scrolls under the bars fades into the ground, as the system's edge does;
+                over a hero's picture the bar is clear. */}
             <div
-              className="relative flex shrink-0 items-center justify-between px-9 pt-2 text-[17px] font-semibold"
-              style={{ height: PHONE.status }}
+              className="pointer-events-none absolute inset-x-0 top-0 transition-opacity duration-200"
+              style={{
+                height: INSETS.top + 16,
+                opacity: overHero ? 0 : 1,
+                background:
+                  "linear-gradient(to bottom, var(--ph-ground) 0%, color-mix(in srgb, var(--ph-ground) 86%, transparent) 55%, color-mix(in srgb, var(--ph-ground) 55%, transparent) 82%, transparent 100%)",
+                WebkitBackdropFilter: "blur(14px)",
+                backdropFilter: "blur(14px)",
+                maskImage: "linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%)",
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-9 pt-2 text-[17px] font-semibold"
+              style={{ height: PHONE.status, fontFamily: "var(--ph-font-system)" }}
               aria-hidden="true"
             >
               <span>9:41</span>
@@ -440,98 +608,100 @@ function Phone({
               </span>
             </div>
             <div
-              className="relative flex shrink-0 items-center gap-2 px-4"
-              style={{ height: PHONE.title }}
+              className="pointer-events-none absolute inset-x-0 flex items-center gap-3 px-4"
+              style={{ top: PHONE.status, height: PHONE.title }}
             >
               {pushed ? (
                 <button
                   type="button"
                   onClick={inMore ? openMore : () => open(chrome?.homeScreenId ?? "")}
-                  className="z-10 flex items-center text-[17px]"
-                  style={{ color: "var(--ph-primary-text)" }}
+                  aria-label={inMore ? chrome?.words.more : chrome?.words.back}
+                  className="pointer-events-auto z-10 grid size-11 shrink-0 place-items-center rounded-full"
+                  style={{ ...GLASS, color: "var(--ph-primary-text)" }}
                 >
-                  <ChevronLeft className="-ms-2 size-7" aria-hidden="true" />
-                  {inMore ? chrome?.words.more : chrome?.words.back}
+                  <ChevronLeft
+                    className="size-6 -translate-x-px"
+                    strokeWidth={2.4}
+                    aria-hidden="true"
+                  />
                 </button>
               ) : null}
-              <span
-                className={cn(
-                  "min-w-0 truncate",
-                  centred
-                    ? "pointer-events-none absolute inset-x-24 text-center text-[17px] font-semibold"
-                    : "flex-1 text-[20px] leading-tight font-bold",
-                )}
-                data-testid="app-phone-title"
-              >
-                {title}
-              </span>
+              {home && chrome ? (
+                // The home tab: the event's name over its edition, white on the hero's shade.
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span
+                    className="truncate text-[17px] leading-[22px] font-bold"
+                    style={{
+                      fontFamily: "var(--ph-font-display)",
+                      color: overHero ? "#fff" : "var(--ph-text)",
+                    }}
+                    data-testid="app-phone-title"
+                  >
+                    {chrome.eventName || title}
+                  </span>
+                  {chrome.editionName ? (
+                    <span
+                      className="truncate text-[12px] leading-4 font-medium"
+                      style={{ color: overHero ? "rgb(255 255 255 / 0.88)" : "var(--ph-muted)" }}
+                      data-testid="app-phone-status"
+                    >
+                      {chrome.editionName}
+                    </span>
+                  ) : null}
+                </span>
+              ) : (
+                <span
+                  className={cn(
+                    "min-w-0 truncate",
+                    leading
+                      ? "flex-1 text-[20px] leading-[25px] font-bold"
+                      : "absolute inset-x-24 text-center text-[17px] font-semibold transition-opacity duration-200",
+                  )}
+                  style={{
+                    fontFamily: leading ? "var(--ph-font-display)" : "var(--ph-font)",
+                    // A centred title waits until the picture has scrolled away.
+                    opacity: !leading && overHero ? 0 : 1,
+                  }}
+                  data-testid="app-phone-title"
+                >
+                  {title}
+                </span>
+              )}
               {pushed || !chrome ? null : (
                 <span
-                  className="ms-auto flex items-center gap-4"
-                  style={{ color: "var(--ph-primary-icon)" }}
+                  className="pointer-events-auto ms-auto flex h-11 shrink-0 items-center rounded-full px-1.5"
+                  style={{ ...GLASS, color: "var(--ph-primary-text)" }}
                 >
-                  <Search className="size-[22px]" role="img" aria-label={chrome.words.search} />
-                  {chrome.more.length ? null : (
-                    <Settings
-                      className="size-[22px]"
-                      role="img"
-                      aria-label={chrome.words.settings}
-                    />
+                  <BarIcon icon={Search} label={chrome.words.search} />
+                  {showingMore ? null : chrome.layout === "schedule" ? (
+                    chrome.bar.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-label={item.label}
+                        aria-pressed={item.on === undefined ? undefined : item.on}
+                        onClick={() => pickOnScreen(item.query)}
+                        className="grid h-11 w-[42px] place-items-center"
+                        style={{ color: item.on ? "var(--ph-primary-icon)" : "var(--ph-text)" }}
+                      >
+                        <BarGlyph icon={barIcon[item.icon]} filled={!!item.on} />
+                      </button>
+                    ))
+                  ) : (
+                    <BarIcon icon={Heart} label={chrome.words.favorites} />
                   )}
+                  {noMore && chrome.sells ? (
+                    <BarIcon icon={Ticket} label={chrome.words.tickets} />
+                  ) : null}
+                  {noMore ? <BarIcon icon={Settings} label={chrome.words.settings} /> : null}
                 </span>
               )}
             </div>
-            <div className="relative min-h-0 flex-1" style={{ height: contentH }}>
-              <iframe
-                key={frameKey}
-                ref={attach}
-                title={t(PH.frame)}
-                src={`${import.meta.env.BASE_URL}app-preview.html`}
-                sandbox="allow-scripts"
-                data-testid="app-preview-frame"
-                className={cn(
-                  "absolute inset-0 h-full w-full border-0",
-                  showingMore && "invisible",
-                )}
-                style={{ background: "var(--ph-bg)" }}
-              />
-              {showingMore && chrome ? (
-                <div
-                  className="absolute inset-0 flex flex-col overflow-auto px-4 pt-2 pb-8"
-                  style={{ background: "var(--ph-bg)", gap: "calc(24px * var(--ph-d))" }}
-                >
-                  {chrome.morePromo ? <MorePromo promo={chrome.morePromo} /> : null}
-                  {chrome.more.length ? (
-                    <MoreGroup>
-                      {chrome.more.map((m) => (
-                        <MoreRow
-                          key={m.id}
-                          label={m.label}
-                          icon={appIcon(m.icon)}
-                          onClick={() => open(m.screenId)}
-                        />
-                      ))}
-                    </MoreGroup>
-                  ) : null}
-                  <MoreGroup>
-                    <MoreRow label={chrome.words.favorites} icon={Heart} hint={t(PH.settingsRow)} />
-                    <MoreRow
-                      label={chrome.words.settings}
-                      icon={Settings}
-                      hint={t(PH.settingsRow)}
-                    />
-                  </MoreGroup>
-                </div>
-              ) : null}
-            </div>
+
             <nav
               aria-label={t(PH.tabs)}
-              className="relative flex shrink-0 items-start justify-around border-t px-1 pt-[7px]"
-              style={{
-                height: PHONE.tabs,
-                borderColor: "color-mix(in srgb, var(--ph-text) 14%, transparent)",
-                background: "var(--ph-bar)",
-              }}
+              className="absolute inset-x-[21px] bottom-[21px] flex h-[62px] items-stretch rounded-full p-1"
+              style={{ ...GLASS, fontFamily: "var(--ph-font-system)" }}
             >
               {(chrome?.tabs ?? []).map((tab) => (
                 <PhoneTab
@@ -550,12 +720,12 @@ function Phone({
                   onClick={openMore}
                 />
               ) : null}
-              <span
-                className="absolute bottom-2 left-1/2 h-[5px] w-[134px] -translate-x-1/2 rounded-full"
-                style={{ background: "var(--ph-text)" }}
-                aria-hidden="true"
-              />
             </nav>
+            <span
+              className="pointer-events-none absolute bottom-2 left-1/2 h-[5px] w-[134px] -translate-x-1/2 rounded-full"
+              style={{ background: "var(--ph-text)" }}
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
@@ -563,6 +733,27 @@ function Phone({
   );
 }
 
+/** A button of the title bar that the preview only names: the app's own screen opens there. */
+function BarIcon({ icon, label }: { icon: LucideIcon; label: string }) {
+  return (
+    <span className="grid h-11 w-[42px] place-items-center" role="img" aria-label={label}>
+      <BarGlyph icon={icon} filled={false} />
+    </span>
+  );
+}
+
+function BarGlyph({ icon: Icon, filled }: { icon: LucideIcon; filled: boolean }) {
+  return (
+    <Icon
+      className="size-[22px]"
+      strokeWidth={2.2}
+      fill={filled ? "currentColor" : "none"}
+      aria-hidden="true"
+    />
+  );
+}
+
+/** A tab of the floating bar: the one shown is in the primary colour on a darker pill. */
 function PhoneTab({
   label,
   icon,
@@ -580,12 +771,15 @@ function PhoneTab({
       type="button"
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className="flex min-w-0 flex-1 flex-col items-center gap-[3px] text-[10px] font-medium"
-      style={{ color: active ? "var(--ph-primary-text)" : "var(--ph-idle)" }}
+      className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[2px] rounded-full text-[10px] leading-3 font-semibold"
+      style={{
+        color: active ? "var(--ph-primary-text)" : "var(--ph-text)",
+        background: active ? "color-mix(in srgb, var(--ph-text) 9%, transparent)" : undefined,
+      }}
     >
       {/* eslint-disable-next-line react/static-components -- a component looked up, not made here */}
-      <Icon className="size-[26px]" aria-hidden="true" />
-      <span className="max-w-full truncate">{label}</span>
+      <Icon className="size-[24px]" strokeWidth={2.2} aria-hidden="true" />
+      <span className="max-w-full truncate px-1">{label}</span>
     </button>
   );
 }
@@ -597,7 +791,7 @@ function PhoneTab({
 function MorePromo({ promo }: { promo: AppMorePromo }) {
   return (
     <div
-      className="shrink-0 overflow-hidden"
+      className="mx-4 shrink-0 overflow-hidden"
       data-testid="app-phone-more-promo"
       data-odeon-promo={promo.promoId}
       data-odeon-promo-slot="more"
@@ -621,15 +815,18 @@ function MorePromo({ promo }: { promo: AppMorePromo }) {
   );
 }
 
-/** A group of the More list: rows on the theme's surface, a separator between them. */
+/**
+ * A group of the More list (`RowGroup` on a grouped page): rows on the raised surface, which
+ * stands out from the page's surface, a separator between them from the label's edge.
+ */
 function MoreGroup({ children }: { children: ReactNode }) {
   return (
     <ul
-      className="shrink-0 overflow-hidden border [&>li+li>*]:before:absolute [&>li+li>*]:before:inset-x-0 [&>li+li>*]:before:top-0 [&>li+li>*]:before:ms-[60px] [&>li+li>*]:before:h-px [&>li+li>*]:before:bg-[var(--ph-line)]"
+      className="mx-4 shrink-0 overflow-hidden border [&>li+li>*]:before:absolute [&>li+li>*]:before:inset-x-0 [&>li+li>*]:before:top-0 [&>li+li>*]:before:ms-[58px] [&>li+li>*]:before:h-px [&>li+li>*]:before:bg-[var(--ph-line)]"
       style={{
-        background: "var(--ph-surface)",
+        background: "var(--ph-group)",
         borderRadius: "var(--ph-radius)",
-        borderColor: "color-mix(in srgb, var(--ph-line) 70%, transparent)",
+        borderColor: "var(--ph-group-line)",
       }}
     >
       {children}
@@ -638,8 +835,9 @@ function MoreGroup({ children }: { children: ReactNode }) {
 }
 
 /**
- * A row of the More list: the icon on a tile of the primary colour, the label, a chevron. Without
- * `onClick` it is a screen of the app itself (favorites, settings), which the preview only names.
+ * A row of the More list (`GroupRow`): the icon alone in the text colour, the label, a chevron.
+ * Without `onClick` it is a screen of the app itself (My tickets, favorites, settings), which the
+ * preview only names.
  */
 function MoreRow({
   label,
@@ -654,21 +852,20 @@ function MoreRow({
 }) {
   const body = (
     <>
-      <span
-        className="grid size-[30px] shrink-0 place-items-center rounded-lg"
-        style={{
-          color: "var(--ph-primary-icon)",
-          background: "color-mix(in srgb, var(--ph-primary-icon) 12%, transparent)",
-        }}
-      >
-        <Icon className="size-[17px]" strokeWidth={2.4} aria-hidden="true" />
+      <span className="grid size-7 shrink-0 place-items-center">
+        <Icon className="size-[21px]" strokeWidth={1.9} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <ChevronRight className="size-4" style={{ color: "var(--ph-muted)" }} aria-hidden="true" />
+      <ChevronRight
+        className="size-[15px]"
+        strokeWidth={2.6}
+        style={{ color: "var(--ph-muted)" }}
+        aria-hidden="true"
+      />
     </>
   );
   const row =
-    "relative flex min-h-12 w-full items-center gap-3.5 px-4 py-[11px] text-start text-[17px]";
+    "relative flex min-h-12 w-full items-center gap-3.5 px-4 py-[11px] text-start text-[17px] leading-[22px]";
   return (
     <li>
       {onClick ? (

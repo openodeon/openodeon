@@ -27,7 +27,7 @@ export const isImage = (m: MediaLike) =>
  * admin's policy allows images and connections from its own origin only. The server that
  * serves the admin serves the files.
  */
-function ownUrl(url: string): string {
+export function ownUrl(url: string): string {
   try {
     const u = new URL(url);
     return u.pathname + u.search;

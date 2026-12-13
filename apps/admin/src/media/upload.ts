@@ -8,7 +8,7 @@ import { ADMIN_CLIENT_HEADER } from "../api/client.ts";
 
 /** Types the library takes; the server sniffs the bytes anyway. */
 export const MEDIA_ACCEPT =
-  "image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml,application/pdf,video/mp4,video/webm";
+  "image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml,application/pdf,video/mp4,video/webm,font/ttf,font/otf,.ttf,.otf";
 
 function parseHeaders(raw: string): Headers {
   const h = new Headers();

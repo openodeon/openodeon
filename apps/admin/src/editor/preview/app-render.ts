@@ -8,6 +8,7 @@ export {
   appScreenFeeds,
   appTokens,
   renderAppScreen,
+  themeFontFiles,
 } from "@openodeon/renderer-web/app";
 export { compileApp } from "./app.ts";
 export { appTranslator, loadAppCatalogs } from "./app-strings.ts";

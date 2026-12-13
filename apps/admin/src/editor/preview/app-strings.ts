@@ -16,6 +16,7 @@ export const APP_TEXT = {
   search: msg("app.search", "Search"),
   settings: msg("app.settings", "Settings"),
   favorites: msg("app.favorites.title", "My schedule"),
+  tickets: msg("app.tickets.title", "My tickets"),
 };
 
 const loaded: Record<string, Messages> = {};

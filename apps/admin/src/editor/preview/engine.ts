@@ -33,7 +33,13 @@ import {
   type RenderResult,
   type WebSnapshot,
 } from "@openodeon/renderer-web";
-import type { AppMorePromo, AppScreenLayout, AppTokens } from "@openodeon/renderer-web/app";
+import type {
+  AppBarItem,
+  AppMorePromo,
+  AppScreenLayout,
+  AppTokens,
+  ThemeFontFiles,
+} from "@openodeon/renderer-web/app";
 import {
   Form,
   translatablePaths,
@@ -123,6 +129,8 @@ export interface AppRenderRequest extends AppCompileInput {
   now: Date;
   /** What was picked on the screen in the phone: a schedule's day, its view. */
   query?: string;
+  /** What the phone's bars cover of the screen, in points (`AppRenderInput.insets`). */
+  insets?: { top: number; bottom: number };
 }
 
 export interface AppRenderOutcome {
@@ -134,8 +142,12 @@ export interface AppRenderOutcome {
   layout: AppScreenLayout;
   /** The screen opens on a hero under the bar: the app centres the title over it. */
   heroFirst: boolean;
+  /** The buttons the screen has in the title bar besides the app's own: a schedule's. */
+  bar: AppBarItem[];
   /** The theme as the app draws it: the palette, the radius, the spacing scale. */
   tokens: AppTokens;
+  /** The theme's own font files that can be drawn, with their addresses. */
+  fontFiles: ThemeFontFiles;
   /** The app snapshot compiled for the locale: its screens, tabs and theme as a phone gets them. */
   app: LayoutSnapshot;
   /** The screen shown, as the snapshot holds it; null when the draft has no such screen. */
@@ -338,6 +350,7 @@ export class PreviewEngine {
       appTokens,
       appTranslator,
       compileApp,
+      themeFontFiles,
       loadAppCatalogs,
       renderAppScreen,
     } = await import("./app-render.ts");
@@ -376,12 +389,18 @@ export class PreviewEngine {
       now: req.now,
       moment,
       ...(req.query ? { query: req.query } : {}),
+      ...(req.insets ? { insets: req.insets } : {}),
       urls: this.urls,
-      assets: this.o.assets.map ? { map: this.o.assets.map } : {},
+      assets: {
+        fonts: this.o.assets.fonts,
+        ...(this.o.assets.map ? { map: this.o.assets.map } : {}),
+      },
       frames: "placeholder",
       t: appTranslator(req.locale, snapshot.strings).t,
       promos: this.promos,
     });
+    // The theme's own font files, which the phone's bars draw with as the screen does.
+    const fontFiles = themeFontFiles(snapshot.app!.theme, { data, urls: this.urls });
     const morePromo = more
       ? appMorePromo({
           data,
@@ -398,7 +417,9 @@ export class PreviewEngine {
       errors: result.errors,
       layout: result.layout,
       heroFirst: result.heroFirst,
-      tokens: appTokens(snapshot.app!.theme),
+      bar: result.bar,
+      tokens: appTokens(snapshot.app!.theme, fontFiles),
+      fontFiles,
       app: snapshot,
       screen,
       morePromo,

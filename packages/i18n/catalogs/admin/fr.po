@@ -2299,8 +2299,17 @@ msgstr "Une seule palette, la même sur tous les téléphones, qu’ils soient e
 msgid "admin.app.theme.density_help"
 msgstr "La place que prennent les listes et les cartes."
 
-msgid "admin.app.theme.font_help"
-msgstr "La police du téléphone, dans l’un de ses styles. Les applications ne téléchargent pas de polices."
+msgid "admin.app.theme.font.system"
+msgstr "La police du téléphone"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "Le style de la police du téléphone, là où aucune police n'est choisie ci-dessus."
+
+msgid "admin.app.theme.fonts"
+msgstr "Polices"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Une police de la liste du site web, que chaque application embarque, ou un fichier à vous, que chaque téléphone télécharge une fois et conserve. Les titres sont ceux des écrans et des sections ; le texte est tout le reste."
 
 msgid "admin.app.theme.identity"
 msgstr "Nom et icône"
@@ -3573,6 +3582,9 @@ msgstr "Le fichier téléversé n’est plus conservé."
 
 msgid "admin.error.file_too_large"
 msgstr "Le fichier est trop volumineux pour être importé."
+
+msgid "admin.error.font_too_large"
+msgstr "Ce fichier de police est trop volumineux (5 Mo au maximum)."
 
 msgid "admin.error.forbidden"
 msgstr "Votre rôle ne permet pas cette action."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Polices"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Chaque police est livrée avec le site : les pages n’appellent jamais un autre serveur."
+msgstr "Une police de la liste ou un fichier à vous. L'une comme l'autre est servie par le site lui-même : les pages n'appellent aucun autre serveur."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Fonds"
@@ -17809,8 +17821,17 @@ msgstr "Texte"
 msgid "field.themeFonts.body.label"
 msgstr "Texte"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Fichier de police du texte"
+
 msgid "field.themeFonts.display.label"
 msgstr "Titres"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Fichier de police des titres"
+
+msgid "field.themeFonts.file.help"
+msgstr "Un fichier TrueType ou OpenType (.ttf ou .otf), à la place d'une police de la liste. Une police variable dessine toutes les graisses. Un fichier d'une seule graisse est dessiné tel quel partout, texte en gras compris."
 
 msgid "field.ticket.price.label"
 msgstr "Prix"

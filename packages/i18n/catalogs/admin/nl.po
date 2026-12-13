@@ -2299,8 +2299,17 @@ msgstr "Eén palet, hetzelfde op elke telefoon, in lichte of donkere modus. Een 
 msgid "admin.app.theme.density_help"
 msgstr "Hoeveel ruimte lijsten en kaarten innemen."
 
-msgid "admin.app.theme.font_help"
-msgstr "Het eigen lettertype van de telefoon in een van zijn stijlen. Apps downloaden geen lettertypes."
+msgid "admin.app.theme.font.system"
+msgstr "Het lettertype van de telefoon"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "De stijl van het lettertype van de telefoon, waar hierboven geen lettertype is gekozen."
+
+msgid "admin.app.theme.fonts"
+msgstr "Lettertypen"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Een lettertype uit de lijst van de website, dat elke app meedraagt, of een eigen bestand, dat elke telefoon één keer downloadt en bewaart. Koppen zijn de titels van schermen en secties; tekst is al het andere."
 
 msgid "admin.app.theme.identity"
 msgstr "Naam en pictogram"
@@ -3573,6 +3582,9 @@ msgstr "Het geüploade bestand is niet meer opgeslagen."
 
 msgid "admin.error.file_too_large"
 msgstr "Het bestand is te groot om te importeren."
+
+msgid "admin.error.font_too_large"
+msgstr "Dit lettertypebestand is te groot (hoogstens 5 MB)."
 
 msgid "admin.error.forbidden"
 msgstr "Je rol staat dit niet toe."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Lettertypen"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Elk lettertype wordt met de website meegeleverd, dus pagina's roepen nooit een andere server aan."
+msgstr "Een lettertype uit de lijst of een eigen bestand. Beide levert de website zelf: pagina's roepen geen andere server aan."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Achtergronden"
@@ -17809,8 +17821,17 @@ msgstr "Tekst"
 msgid "field.themeFonts.body.label"
 msgstr "Tekst"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Lettertypebestand van de tekst"
+
 msgid "field.themeFonts.display.label"
 msgstr "Koppen"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Lettertypebestand van de koppen"
+
+msgid "field.themeFonts.file.help"
+msgstr "Een TrueType- of OpenType-bestand (.ttf of .otf), in plaats van een lettertype uit de lijst. Een variabel lettertype tekent elke dikte. Een bestand met één dikte wordt overal getekend zoals het is, ook in vette tekst."
 
 msgid "field.ticket.price.label"
 msgstr "Prijs"

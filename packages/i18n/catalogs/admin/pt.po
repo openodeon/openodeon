@@ -2299,8 +2299,17 @@ msgstr "Uma só paleta, a mesma em todos os telemóveis, em modo claro ou escuro
 msgid "admin.app.theme.density_help"
 msgstr "Quanto espaço ocupam as listas e os cartões."
 
-msgid "admin.app.theme.font_help"
-msgstr "O tipo de letra do próprio telemóvel num dos seus estilos. As aplicações não descarregam tipos de letra."
+msgid "admin.app.theme.font.system"
+msgstr "O tipo de letra do telefone"
+
+msgid "admin.app.theme.font_design_help"
+msgstr "O estilo do tipo de letra do telefone, onde não foi escolhido nenhum tipo de letra acima."
+
+msgid "admin.app.theme.fonts"
+msgstr "Tipos de letra"
+
+msgid "admin.app.theme.fonts_help"
+msgstr "Um tipo de letra da lista do site, que cada aplicação traz consigo, ou um ficheiro seu, que cada telefone descarrega uma vez e guarda. Os títulos são os dos ecrãs e das secções; o texto é tudo o resto."
 
 msgid "admin.app.theme.identity"
 msgstr "Nome e ícone"
@@ -3573,6 +3582,9 @@ msgstr "O ficheiro carregado já não está guardado."
 
 msgid "admin.error.file_too_large"
 msgstr "O ficheiro é demasiado grande para importar."
+
+msgid "admin.error.font_too_large"
+msgstr "Este ficheiro de tipo de letra é demasiado grande (5 MB no máximo)."
 
 msgid "admin.error.forbidden"
 msgstr "A sua função não permite isto."
@@ -11519,7 +11531,7 @@ msgid "admin.site.settings.theme.fonts"
 msgstr "Tipos de letra"
 
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Cada tipo de letra vem com o site, por isso as páginas nunca chamam outro servidor."
+msgstr "Um tipo de letra da lista ou um ficheiro seu. Ambos são servidos pelo próprio site: as páginas não chamam nenhum outro servidor."
 
 msgid "admin.site.settings.theme.group.backgrounds"
 msgstr "Fundos"
@@ -17809,8 +17821,17 @@ msgstr "Texto"
 msgid "field.themeFonts.body.label"
 msgstr "Texto"
 
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Ficheiro do tipo de letra do texto"
+
 msgid "field.themeFonts.display.label"
 msgstr "Títulos"
+
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Ficheiro do tipo de letra dos títulos"
+
+msgid "field.themeFonts.file.help"
+msgstr "Um ficheiro TrueType ou OpenType (.ttf ou .otf), em vez de um tipo de letra da lista. Um tipo de letra variável desenha todos os pesos. Um ficheiro de um só peso é desenhado tal como é em todo o lado, incluindo no texto a negrito."
 
 msgid "field.ticket.price.label"
 msgstr "Preço"

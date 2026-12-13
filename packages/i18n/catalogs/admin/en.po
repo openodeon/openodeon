@@ -3067,8 +3067,20 @@ msgid "admin.app.theme.density_help"
 msgstr "How much room lists and cards take."
 
 #: apps/admin/src/app/theme/theme.tsx
-msgid "admin.app.theme.font_help"
-msgstr "The phone's own font in one of its designs. Apps do not download fonts."
+msgid "admin.app.theme.font.system"
+msgstr "The phone's own font"
+
+#: apps/admin/src/app/theme/theme.tsx
+msgid "admin.app.theme.font_design_help"
+msgstr "The design of the phone's own font, where no font is chosen above."
+
+#: apps/admin/src/app/theme/theme.tsx
+msgid "admin.app.theme.fonts"
+msgstr "Fonts"
+
+#: apps/admin/src/app/theme/theme.tsx
+msgid "admin.app.theme.fonts_help"
+msgstr "A font of the website's list, which every app carries, or a file of your own, which each phone downloads once and keeps. Headings are the titles of screens and sections; text is everything else."
 
 #: apps/admin/src/app/theme/theme.tsx
 msgid "admin.app.theme.identity"
@@ -4793,6 +4805,10 @@ msgstr "The uploaded file is no longer stored."
 #: apps/admin/src/i18n/errors.ts
 msgid "admin.error.file_too_large"
 msgstr "The file is too large to import."
+
+#: apps/admin/src/i18n/errors.ts
+msgid "admin.error.font_too_large"
+msgstr "This font file is too large (5 MB at most)."
 
 #: apps/admin/src/i18n/errors.ts
 msgid "admin.error.forbidden"
@@ -15481,7 +15497,7 @@ msgstr "Fonts"
 
 #: apps/admin/src/site/settings/theme.tsx
 msgid "admin.site.settings.theme.fonts_help"
-msgstr "Each font ships with the website, so pages never call another server."
+msgstr "A font of the list or a file of your own. Either is served by the website itself, so pages never call another server."
 
 #: apps/admin/src/site/settings/theme.tsx
 msgid "admin.site.settings.theme.group.backgrounds"
@@ -23906,6 +23922,7 @@ msgstr "An empty color keeps the design's own."
 msgid "field.theme.colors.label"
 msgstr "Colors"
 
+#: packages/schema/src/app.ts
 #: packages/schema/src/theme.ts
 msgid "field.theme.fonts.label"
 msgstr "Fonts"
@@ -23963,8 +23980,20 @@ msgid "field.themeFonts.body.label"
 msgstr "Text"
 
 #: packages/schema/src/theme.ts
+msgid "field.themeFonts.bodyFileId.label"
+msgstr "Text font file"
+
+#: packages/schema/src/theme.ts
 msgid "field.themeFonts.display.label"
 msgstr "Headings"
+
+#: packages/schema/src/theme.ts
+msgid "field.themeFonts.displayFileId.label"
+msgstr "Headings font file"
+
+#: packages/schema/src/theme.ts
+msgid "field.themeFonts.file.help"
+msgstr "A TrueType or OpenType file (.ttf or .otf), in place of a font of the list. A variable font draws every weight. A file of one weight is drawn as it is everywhere, bold text included."
 
 #: packages/schema/src/tickets.ts
 msgid "field.ticket.price.label"

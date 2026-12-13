@@ -90,6 +90,30 @@ describe("the app preview", () => {
     expect(out.html).not.toContain("colophon");
     expect(out.layout).toBe("blocks");
     expect(out.heroFirst).toBe(false);
+    expect(out.bar).toEqual([]);
+    // No family in the theme: no font file is declared.
+    expect(out.html).not.toContain("@font-face");
+  });
+
+  it("declares the theme's families from the admin's own files, and keeps clear of the phone's bars", async () => {
+    const e = engine();
+    await e.prepare();
+    const out = await e.renderApp({
+      app: { ...app, theme: { ...app.theme, fonts: { display: "unbounded" } } } as never,
+      screenId: "home",
+      locale: "fr",
+      moment: "during",
+      now: NOW,
+      insets: { top: 98, bottom: 83 },
+    });
+    expect(out.html).toContain(
+      `@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url("/admin/assets/site/fonts/unbounded.woff2")`,
+    );
+    expect(out.html).toContain("--font-display:'Unbounded',ui-rounded");
+    // The text keeps the phone's own font, in the theme's design.
+    expect(out.html).toContain("--font:ui-rounded");
+    expect(out.html).toContain(":root{--safe-top:98px;--safe-bottom:83px}");
+    expect(out.html).toContain('data-app-screen="home"');
   });
 
   it("draws a link to a screen, and none to a screen that is gone", async () => {

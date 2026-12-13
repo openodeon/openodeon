@@ -1,8 +1,9 @@
 /**
  * The app's design: its name and icon, the launch screen (a switch, then a PNG image on a
  * background, shown while the app starts, with a small picture of it), then the theme: one palette (the
- * site's ten colour tokens), which a light or a dark preset fills to start from, corners, density,
- * the system font's design and motion. Every valid change goes to the draft at once, so the phone
+ * site's ten colour tokens), which a light or a dark preset fills to start from, the fonts (for
+ * headings and for text, a family of the site's list or a font file of the media library, else
+ * the system font in one of its designs), corners, density and motion. Every valid change goes to the draft at once, so the phone
  * beside the form follows it. Contrast is checked on every change, as the server does, and a
  * failing pair is shown in text beside the colour: a warning, never a block.
  */
@@ -17,6 +18,7 @@ import {
   type AppColorPreset,
   type AppTheme,
   type ThemeColorKey,
+  type ThemeFonts,
   type ThemeContrastIssue,
 } from "@openodeon/schema";
 import { Button, cn, Switch } from "@openodeon/ui";
@@ -35,6 +37,8 @@ import {
   COLOR_HELP,
   ColorRow,
   ContrastSummary,
+  FontChoice,
+  FontFaces,
   GROUPS,
   PairWarnings,
   RadiusSample,
@@ -87,9 +91,15 @@ export const AT = {
   designValue: msg("admin.app.theme.own_value", "The app's own: {value}"),
   look: msg("admin.app.theme.look", "Shape and motion"),
   densityHelp: msg("admin.app.theme.density_help", "How much room lists and cards take."),
-  fontHelp: msg(
-    "admin.app.theme.font_help",
-    "The phone's own font in one of its designs. Apps do not download fonts.",
+  fonts: msg("admin.app.theme.fonts", "Fonts"),
+  fontsHelp: msg(
+    "admin.app.theme.fonts_help",
+    "A font of the website's list, which every app carries, or a file of your own, which each phone downloads once and keeps. Headings are the titles of screens and sections; text is everything else.",
+  ),
+  systemFont: msg("admin.app.theme.font.system", "The phone's own font"),
+  fontDesignHelp: msg(
+    "admin.app.theme.font_design_help",
+    "The design of the phone's own font, where no font is chosen above.",
   ),
   readOnly: msg("admin.app.theme.read_only", "Your role can read the app but not change it."),
 };
@@ -156,6 +166,7 @@ export function AppThemeScreen() {
       colors: describeZodField("colors", shape.colors)?.fields ?? [],
       radius: describeZodField("radius", shape.radius)!,
       density: describeZodField("density", shape.density)!,
+      fonts: describeZodField("fonts", shape.fonts)?.fields ?? [],
       fontDesign: describeZodField("fontDesign", shape.fontDesign)!,
       motion: describeZodField("motion", shape.motion)!,
     }),
@@ -176,6 +187,19 @@ export function AppThemeScreen() {
     else colors[key] = value;
     setTheme({ ...theme, colors });
   };
+  const setFont = <K extends keyof ThemeFonts>(key: K, value: ThemeFonts[K] | null) => {
+    const fonts: ThemeFonts = { ...theme.fonts };
+    if (value === null || value === undefined) delete fonts[key];
+    else fonts[key] = value;
+    const next = { ...theme };
+    // No font at all is no `fonts`, as a theme that never named one.
+    if (Object.keys(fonts).length) next.fonts = fonts;
+    else delete next.fonts;
+    setTheme(next);
+  };
+  // A role is the phone's own font while it has neither a family nor a file.
+  const drawn = (role: "display" | "body") =>
+    !!theme.fonts?.[role] || !!theme.fonts?.[`${role}FileId`];
   const launchFallback = theme.colors.background ?? APP_SHELL_COLORS.background;
   const launchOn = app.splashEnabled !== false;
   const launchSwitch = useId();
@@ -326,6 +350,50 @@ export function AppThemeScreen() {
                 </fieldset>
               ))}
             </Section>
+            <Section title={t(AT.fonts)} description={t(AT.fontsHelp)}>
+              <FontFaces />
+              {(["display", "body"] as const).map((role) => {
+                const f = fields.fonts.find((x) => x.name === role)!;
+                return (
+                  <FontChoice
+                    key={role}
+                    legend={label(f.label)}
+                    role={role}
+                    options={f.options ?? []}
+                    value={theme.fonts?.[role] ?? null}
+                    disabled={disabled}
+                    none={{ name: t(AT.systemFont), fontFamily: FONT_SAMPLE[theme.fontDesign] }}
+                    onChange={(v) => setFont(role, v)}
+                    file={{
+                      field: fields.fonts.find((x) => x.name === `${role}FileId`)!,
+                      value: theme.fonts?.[`${role}FileId`] ?? null,
+                      onChange: (id) => setFont(`${role}FileId`, id),
+                    }}
+                  />
+                );
+              })}
+              {drawn("display") && drawn("body") ? null : (
+                <Choice
+                  legend={label(fields.fontDesign.label)}
+                  help={t(AT.fontDesignHelp)}
+                  value={theme.fontDesign}
+                  disabled={disabled}
+                  options={options(fields.fontDesign).map((o) => ({
+                    ...o,
+                    sample: (
+                      <span
+                        aria-hidden="true"
+                        className="text-base leading-none"
+                        style={{ fontFamily: FONT_SAMPLE[o.value as AppTheme["fontDesign"]] }}
+                      >
+                        {t(TH.sample)}
+                      </span>
+                    ),
+                  }))}
+                  onChange={(v) => setTheme({ ...theme, fontDesign: v as AppTheme["fontDesign"] })}
+                />
+              )}
+            </Section>
             <Section title={t(AT.look)}>
               <Choice
                 legend={label(fields.radius.label)}
@@ -357,25 +425,6 @@ export function AppThemeScreen() {
                 disabled={disabled}
                 options={options(fields.density)}
                 onChange={(v) => setTheme({ ...theme, density: v as AppTheme["density"] })}
-              />
-              <Choice
-                legend={label(fields.fontDesign.label)}
-                help={t(AT.fontHelp)}
-                value={theme.fontDesign}
-                disabled={disabled}
-                options={options(fields.fontDesign).map((o) => ({
-                  ...o,
-                  sample: (
-                    <span
-                      aria-hidden="true"
-                      className="text-base leading-none"
-                      style={{ fontFamily: FONT_SAMPLE[o.value as AppTheme["fontDesign"]] }}
-                    >
-                      {t(TH.sample)}
-                    </span>
-                  ),
-                }))}
-                onChange={(v) => setTheme({ ...theme, fontDesign: v as AppTheme["fontDesign"] })}
               />
               <Choice
                 legend={label(fields.motion.label)}

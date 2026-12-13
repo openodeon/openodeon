@@ -426,6 +426,7 @@ const API: Record<string, MessageDescriptor> = {
     "admin.error.image_too_large",
     "This image has too many pixels (100 megapixels at most).",
   ),
+  font_too_large: msg("admin.error.font_too_large", "This font file is too large (5 MB at most)."),
   too_large: msg("admin.error.too_large", "The file is larger than the server accepts."),
   empty_file: msg("admin.error.empty_file", "The file is empty."),
   url_not_allowed: msg(
