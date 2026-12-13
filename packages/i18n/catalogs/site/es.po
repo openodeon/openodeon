@@ -589,6 +589,12 @@ msgstr "Este pedido ya está pagado."
 msgid "site.tickets.attemptsExhausted"
 msgstr "El pago de este pedido se ha iniciado demasiadas veces. Elige de nuevo tus entradas."
 
+msgid "site.tickets.backToApp"
+msgstr "Volver a la app"
+
+msgid "site.tickets.backToAppNote"
+msgstr "Abre la app con tus entradas, donde se muestran sin conexión."
+
 msgid "site.tickets.backToTickets"
 msgstr "Ir a la página de entradas"
 
@@ -1119,9 +1125,6 @@ msgstr "Reservando tus entradas…"
 
 msgid "site.tickets.reservingNote"
 msgstr "Tarda unos segundos. Una vez reservadas, tus entradas se guardan 10 minutos."
-
-msgid "site.tickets.returningToApp"
-msgstr "Volviendo a la app…"
 
 msgid "site.tickets.salesClosed"
 msgstr "La venta de entradas está cerrada."

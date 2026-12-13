@@ -179,10 +179,11 @@ data class TicketsState(
     val codeSent: Pair<String, Long>? = null,
 ) {
     /**
-     * "Find my tickets by email" is offered: a server known to send mail (never while unknown), and
-     * the event's own app (Go's test orders never come by an address). The same rule as iOS's.
+     * "Find my tickets by email" is offered: a server known to send mail (never while unknown). In
+     * openodeon Go too, where the address brings the orders bought for real with it, never test
+     * orders. The same rule as iOS's.
      */
-    val offersEmail: Boolean get() = available && emailAvailable == true && !com.openodeon.app.BuildConfig.GO
+    val offersEmail: Boolean get() = available && emailAvailable == true
 }
 
 /** A call of a pass's booking that the server refused or could not get, by its error code. */
@@ -206,11 +207,12 @@ class TicketCallException(val code: String?, val offline: Boolean, cause: Throwa
  *   other one (registered again, or anew against another address) they are claimed again with
  *   their own links before a call ([adopt]); until one of those claims is taken, an answer adds to
  *   the stored tickets and removes none, so an identity that knows nothing never wipes them.
- * - **A checkout the app opened** ([openingCheckout]) carries a claim code, kept in [codes]
- *   (sealed, [SealedCheckoutCodes]). The app asks the server about it on [CheckoutClaims]'
+ * - **A checkout the app opened** ([openingCheckout]) carries the install's claim code, kept in
+ *   [codes] (sealed, [SealedCheckoutCodes]): the one still waiting is used again. The app asks the server about it on [CheckoutClaims]'
  *   schedule (while the Custom Tab is open, then in bursts back in the foreground and at launch):
  *   once its order is paid, the order is claimed under the install's identity as its link claims
- *   it, the code is dropped, and when that brought tickets the install did not hold,
+ *   it, the code is dropped, what was chosen is emptied, and when that brought tickets the install
+ *   did not hold,
  *   [onCheckoutClaimed] brings the app back over the Custom Tab and My tickets shows them
  *   ([TicketsState.landed]). When "Save to the app" claimed the order first, it brings nothing new
  *   and nothing more shows. An order that ended drops its code once the tab is closed.
@@ -279,14 +281,15 @@ class MyTickets(
     private var asking: Job? = null
 
     /**
-     * The address to open for [url]: the checkout of [ticketsUrl] gets a new claim code, kept
-     * first, and the app asks about it while the Custom Tab is open. Any other address is itself.
+     * The address to open for [url]: the checkout of [ticketsUrl] gets the claim code still
+     * waiting, its hour starting anew, else a new one, kept first, and the app asks about it while
+     * the Custom Tab is open. Any other address is itself.
      */
     fun openingCheckout(url: String, ticketsUrl: String?): String {
         if (api == null || !CheckoutClaims.isCheckout(url, ticketsUrl)) return url
         val at = now().toEpochMilli()
-        val code = CheckoutCode(CheckoutClaims.newCode(), at)
-        codes.save(CheckoutClaims.live(codes.load() + code, at))
+        val code = CheckoutCode(CheckoutClaims.live(codes.load(), at).firstOrNull()?.code ?: CheckoutClaims.newCode(), at)
+        codes.save(listOf(code))
         tabOpenedAt = at
         log("tickets: checkout opened with a claim code")
         askCodes()
@@ -353,9 +356,11 @@ class MyTickets(
                     reload()
                     val fresh = answer.claimed.any { it !in held }
                     log("tickets: checkout's order claimed${if (fresh) "" else ", already held"}")
+                    // What was chosen is bought, whichever way its tickets came.
+                    _state.update { it.copy(passChoice = emptyMap(), sessionChoices = emptyMap()) }
                     if (fresh) {
                         val front = tabOpenedAt != null
-                        _state.update { it.copy(claim = ClaimStatus.Done(answer.claimed), landed = true, passChoice = emptyMap(), sessionChoices = emptyMap()) }
+                        _state.update { it.copy(claim = ClaimStatus.Done(answer.claimed), landed = true) }
                         if (front) onCheckoutClaimed()
                     }
                 }
@@ -417,8 +422,18 @@ class MyTickets(
         }
         withContext(Dispatchers.IO) { pending.save(pending.load().filter { it != claim } + claim) }
         _state.update { it.copy(claim = ClaimStatus.Working, pending = it.pending + 1) }
+        // An order's link that brings tickets while a checkout the app opened waits is that
+        // checkout's ("Save to the app" on its order page): what was chosen is bought.
+        val fromCheckout = kind == ClaimKind.Order &&
+            (tabOpenedAt != null || withContext(Dispatchers.IO) { CheckoutClaims.live(codes.load(), now().toEpochMilli()) }.isNotEmpty())
         val status = attempt(api, claim)
-        _state.update { it.copy(claim = status) }
+        _state.update {
+            if (fromCheckout && status is ClaimStatus.Done && status.ids.isNotEmpty()) {
+                it.copy(claim = status, passChoice = emptyMap(), sessionChoices = emptyMap())
+            } else {
+                it.copy(claim = status)
+            }
+        }
     }
 
     /** A buyer's link the person opened ([AppLink.Claim], [AppLink.BadClaim]): claimed in the app's scope. */
@@ -495,15 +510,12 @@ class MyTickets(
         _state.update { it.copy(refreshing = true) }
         try {
             // The address first: what it says decides whether tickets it brought stay ([keep]).
-            val s = _state.value
-            if (!com.openodeon.app.BuildConfig.GO || s.emailLink != null || s.tickets.any { it.byEmail }) {
-                try {
-                    authed { id -> api.email(id) }?.let { applyEmail(it.answer) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    log("tickets: address not read (${(e as? DeviceException)?.status ?: e.javaClass.simpleName})")
-                }
+            try {
+                authed { id -> api.email(id) }?.let { applyEmail(it.answer) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                log("tickets: address not read (${(e as? DeviceException)?.status ?: e.javaClass.simpleName})")
             }
             val owned = authed { id -> api.tickets(id, locale()) } ?: return@withLock false
             keep(owned, keepEmail)
@@ -736,7 +748,7 @@ class MyTickets(
      * reads it again.
      */
     suspend fun readEmailOffer() {
-        if (api == null || com.openodeon.app.BuildConfig.GO || _state.value.emailAvailable != null) return
+        if (api == null || _state.value.emailAvailable != null) return
         try {
             authed { id -> api.email(id) }?.let { applyEmail(it.answer) }
         } catch (e: CancellationException) {

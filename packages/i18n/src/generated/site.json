@@ -293,6 +293,10 @@
     "site.tickets.attemptsExhausted": [
       "Payment was started too many times for this order. Choose your tickets again."
     ],
+    "site.tickets.backToApp": ["Back to the app"],
+    "site.tickets.backToAppNote": [
+      "Opens the app with your tickets, where they show without a connection."
+    ],
     "site.tickets.backToTickets": ["Go to the ticket page"],
     "site.tickets.basketBanner": [
       [
@@ -587,7 +591,6 @@
     "site.tickets.reservingNote": [
       "This takes a few seconds. Your tickets are held for 10 minutes once reserved."
     ],
-    "site.tickets.returningToApp": ["Returning to the app…"],
     "site.tickets.salesClosed": ["Ticket sales are closed."],
     "site.tickets.save": ["Save"],
     "site.tickets.saveToApp": ["Save to the app"],
@@ -957,6 +960,10 @@
     "site.tickets.attemptsExhausted": [
       "Le paiement de cette commande a été lancé trop de fois. Choisissez à nouveau vos billets."
     ],
+    "site.tickets.backToApp": ["Retour à l'app"],
+    "site.tickets.backToAppNote": [
+      "Ouvre l'app avec vos billets, où ils s'affichent sans connexion."
+    ],
     "site.tickets.backToTickets": ["Aller à la billetterie"],
     "site.tickets.basketBanner": [
       [
@@ -1271,7 +1278,6 @@
     "site.tickets.reservingNote": [
       "Cela prend quelques secondes. Une fois réservés, vos billets sont gardés 10 minutes."
     ],
-    "site.tickets.returningToApp": ["Retour à l'app…"],
     "site.tickets.salesClosed": ["La vente de billets est fermée."],
     "site.tickets.save": ["Enregistrer"],
     "site.tickets.saveToApp": ["Enregistrer dans l'app"],
@@ -1641,6 +1647,8 @@
     "site.tickets.attemptsExhausted": [
       "El pago de este pedido se ha iniciado demasiadas veces. Elige de nuevo tus entradas."
     ],
+    "site.tickets.backToApp": ["Volver a la app"],
+    "site.tickets.backToAppNote": ["Abre la app con tus entradas, donde se muestran sin conexión."],
     "site.tickets.backToTickets": ["Ir a la página de entradas"],
     "site.tickets.basketBanner": [
       [
@@ -1943,7 +1951,6 @@
     "site.tickets.reservingNote": [
       "Tarda unos segundos. Una vez reservadas, tus entradas se guardan 10 minutos."
     ],
-    "site.tickets.returningToApp": ["Volviendo a la app…"],
     "site.tickets.salesClosed": ["La venta de entradas está cerrada."],
     "site.tickets.save": ["Guardar"],
     "site.tickets.saveToApp": ["Guardar en la app"],
@@ -2312,6 +2319,10 @@
     "site.tickets.attemptsExhausted": [
       "Die Zahlung dieser Bestellung wurde zu oft gestartet. Wähle deine Tickets neu."
     ],
+    "site.tickets.backToApp": ["Zurück zur App"],
+    "site.tickets.backToAppNote": [
+      "Öffnet die App mit deinen Tickets, wo sie auch ohne Verbindung angezeigt werden."
+    ],
     "site.tickets.backToTickets": ["Zur Ticketseite"],
     "site.tickets.basketBanner": [
       [
@@ -2628,7 +2639,6 @@
     "site.tickets.reservingNote": [
       "Das dauert ein paar Sekunden. Reserviert werden deine Tickets 10 Minuten für dich gehalten."
     ],
-    "site.tickets.returningToApp": ["Zurück zur App…"],
     "site.tickets.salesClosed": ["Der Ticketverkauf ist geschlossen."],
     "site.tickets.save": ["Speichern"],
     "site.tickets.saveToApp": ["In der App speichern"],
@@ -2994,6 +3004,10 @@
     "site.tickets.attemptsExhausted": [
       "Il pagamento di questo ordine è stato avviato troppe volte. Scegli di nuovo i biglietti."
     ],
+    "site.tickets.backToApp": ["Torna all'app"],
+    "site.tickets.backToAppNote": [
+      "Apre l'app con i tuoi biglietti, dove si vedono anche senza connessione."
+    ],
     "site.tickets.backToTickets": ["Vai alla pagina dei biglietti"],
     "site.tickets.basketBanner": [
       [
@@ -3294,7 +3308,6 @@
     "site.tickets.reservingNote": [
       "Ci vogliono pochi secondi. Una volta prenotati, i tuoi biglietti restano bloccati per 10 minuti."
     ],
-    "site.tickets.returningToApp": ["Ritorno all'app…"],
     "site.tickets.salesClosed": ["La vendita dei biglietti è chiusa."],
     "site.tickets.save": ["Salva"],
     "site.tickets.saveToApp": ["Salva nell'app"],
@@ -3655,6 +3668,10 @@
     "site.tickets.attemptsExhausted": [
       "De betaling van deze bestelling is te vaak gestart. Kies je tickets opnieuw."
     ],
+    "site.tickets.backToApp": ["Terug naar de app"],
+    "site.tickets.backToAppNote": [
+      "Opent de app met je tickets, waar je ze ook zonder verbinding ziet."
+    ],
     "site.tickets.backToTickets": ["Naar de ticketpagina"],
     "site.tickets.basketBanner": [
       [
@@ -3958,7 +3975,6 @@
     "site.tickets.reservingNote": [
       "Dit duurt een paar seconden. Eenmaal gereserveerd worden je tickets 10 minuten voor je vastgehouden."
     ],
-    "site.tickets.returningToApp": ["Terug naar de app…"],
     "site.tickets.salesClosed": ["De ticketverkoop is gesloten."],
     "site.tickets.save": ["Opslaan"],
     "site.tickets.saveToApp": ["Bewaren in de app"],
@@ -4328,6 +4344,8 @@
     "site.tickets.attemptsExhausted": [
       "O pagamento desta encomenda foi iniciado demasiadas vezes. Escolha de novo os seus bilhetes."
     ],
+    "site.tickets.backToApp": ["Voltar à app"],
+    "site.tickets.backToAppNote": ["Abre a app com os seus bilhetes, onde aparecem sem ligação."],
     "site.tickets.backToTickets": ["Ir para a página de bilhetes"],
     "site.tickets.basketBanner": [
       [
@@ -4642,7 +4660,6 @@
     "site.tickets.reservingNote": [
       "Demora uns segundos. Depois de reservados, os seus bilhetes ficam guardados 10 minutos."
     ],
-    "site.tickets.returningToApp": ["A voltar à app…"],
     "site.tickets.salesClosed": ["A venda de bilhetes está fechada."],
     "site.tickets.save": ["Guardar"],
     "site.tickets.saveToApp": ["Guardar na app"],
@@ -5030,6 +5047,10 @@
     "site.tickets.alreadyPaid": ["[Ţĥîš öŕðéŕ îš åļŕéåðý þåîð. one two three]"],
     "site.tickets.attemptsExhausted": [
       "[Þåýɱéñţ ŵåš šţåŕţéð ţöö ɱåñý ţîɱéš ƒöŕ ţĥîš öŕðéŕ. Çĥööšé ýöûŕ ţîçķéţš åĝåîñ. one two three four five six seven]"
+    ],
+    "site.tickets.backToApp": ["[Ɓåçķ ţö ţĥé åþþ one two]"],
+    "site.tickets.backToAppNote": [
+      "[Öþéñš ţĥé åþþ ŵîţĥ ýöûŕ ţîçķéţš, ŵĥéŕé ţĥéý šĥöŵ ŵîţĥöûţ å çöññéçţîöñ. one two three four five six seven]"
     ],
     "site.tickets.backToTickets": ["[Ĝö ţö ţĥé ţîçķéţ þåĝé one two three]"],
     "site.tickets.basketBanner": [
@@ -5421,7 +5442,6 @@
     "site.tickets.reservingNote": [
       "[Ţĥîš ţåķéš å ƒéŵ šéçöñðš. Ýöûŕ ţîçķéţš åŕé ĥéļð ƒöŕ 10 ɱîñûţéš öñçé ŕéšéŕṽéð. one two three four five six seven]"
     ],
-    "site.tickets.returningToApp": ["[Ŕéţûŕñîñĝ ţö ţĥé åþþ… one two three]"],
     "site.tickets.salesClosed": ["[Ţîçķéţ šåļéš åŕé çļöšéð. one two three]"],
     "site.tickets.save": ["[Šåṽé one]"],
     "site.tickets.saveToApp": ["[Šåṽé ţö ţĥé åþþ one two]"],

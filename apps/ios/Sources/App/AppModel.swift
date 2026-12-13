@@ -160,6 +160,7 @@ final class AppModel {
         live?.onStop = { [weak self] answers in self?.takeAnswers(answers) }
         live?.behind = { [weak self] in self?.scheduler.isBehind() ?? false }
         wallet?.onCheckoutClaimed = { [weak self] in self?.checkoutClaimed() }
+        wallet?.onCheckoutPaid = { [weak self] in self?.checkoutPaid() }
     }
 
     /// Where map views find the maps' files and the API. Offline, files written before

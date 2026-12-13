@@ -18,10 +18,11 @@
  *   "Save to the app" (G3): the answer's `saveToApp` address for this platform, which hands the
  *   link to the installed app (the app's scheme on iOS, an intent pinned to its package on
  *   Android). With `?source=app` (back from a checkout an app opened) it is the page's first
- *   action; otherwise it follows the tickets. A computer gets none. When the checkout kept the
- *   app's claim code (`claim.ts`), the app claims a paid order by itself: the page says it is
- *   returning to the app, keeps the button as the way back should that not happen, and forgets
- *   the code.
+ *   action and reads "Back to the app"; otherwise it follows the tickets. A computer gets none.
+ *   When the checkout kept the app's claim code (`claim.ts`), the app claims a paid order by
+ *   itself and closes the browser; the page says nothing of it, forgets the code and keeps the
+ *   button. An app that cannot ask (Android freezes it behind a full-screen browser) never comes:
+ *   after five seconds, still showing, the page opens the button's address by itself.
  * - "Find my orders" sends an address, and always says the same thing.
  */
 import { formFieldError } from "../../../schema/src/form-rules.ts";
@@ -133,8 +134,14 @@ interface TicketPageAnswer {
 
 const CONFIRM_EVERY_MS = 2000;
 const CONFIRM_FOR_MS = 30_000;
+/** How long the page waits for the app to take a paid order back before opening it itself. */
+export const RETURN_AFTER_MS = 5000;
 
-export function startOrder(doc: Document): void {
+/** `open` goes to an app's address ("Save to the app" by itself); tests name their own. */
+export function startOrder(
+  doc: Document,
+  open: (href: string) => void = (href) => doc.location.assign(href),
+): void {
   const found = pageData<OrderData>(doc, "order") ?? pageData<OrderData>(doc, "ticket");
   if (!found) return;
   const data: OrderData = found;
@@ -173,8 +180,12 @@ export function startOrder(doc: Document): void {
     return h(
       "div",
       { class: "tp-save tp-noprint" },
-      h("p", { class: "tp-actions" }, h("a", { class: "cta", href }, s.saveToApp!)),
-      h("p", { class: "tp-muted" }, s.saveToAppNote!),
+      h(
+        "p",
+        { class: "tp-actions" },
+        h("a", { class: "cta", href }, fromApp ? s.backToApp! : s.saveToApp!),
+      ),
+      h("p", { class: "tp-muted" }, fromApp ? s.backToAppNote! : s.saveToAppNote!),
     );
   }
 
@@ -522,8 +533,7 @@ export function startOrder(doc: Document): void {
     );
     const save =
       order.state === "paid" || order.state === "pending" ? saveToApp(order.saveToApp) : null;
-    // The confirmation first; opened from an app, then that the app takes the order back, then
-    // the way back to it.
+    // The confirmation first; opened from an app, then the way back to it.
     if (order.state === "paid" && order.email) {
       parts.push(h("p", {}, fill(s.paidIntro!, { email: order.email })));
     }
@@ -531,10 +541,15 @@ export function startOrder(doc: Document): void {
     // The app opened the checkout with a claim code: it takes the paid order by itself.
     const returning = fromApp && order.state === "paid" && claimCode(doc, data.eventId) !== null;
     if (returning) {
-      parts.push(
-        h("p", { class: "tp-note tp-returning", "data-tp-returning": "" }, s.returningToApp!),
-      );
       forgetClaimCode(doc, data.eventId);
+      // The app closes this page once it has the order. Still here after a while, the app is
+      // not asking: the page hands it the order as the button does.
+      const href = save?.querySelector("a")?.getAttribute("href");
+      if (href) {
+        setTimeout(() => {
+          if (doc.visibilityState !== "hidden") open(href);
+        }, RETURN_AFTER_MS);
+      }
     }
     if (fromApp) parts.push(save);
     if (order.state === "paid") {

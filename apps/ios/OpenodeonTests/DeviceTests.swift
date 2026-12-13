@@ -38,6 +38,19 @@ final class DeviceTests: XCTestCase {
         try JSONDecoder().decode([FavoriteEntry].self, from: Data(try store.store.pendingFavorites(limit: 10_000).utf8))
     }
 
+    /// A build number over the server's most (a TestFlight build numbered by the clock) would have
+    /// the whole registration refused, and with it every ticket claim: it is left out.
+    func testABuildNumberTheServerRefusesIsLeftOut() {
+        var s = state()
+        XCTAssertEqual(s.registration["build"] as? Int, 10)
+        s.build = 2_612_121_426
+        XCTAssertNil(s.registration["build"])
+        XCTAssertEqual(s.registration["appVersion"] as? String, "0.1.0")
+        XCTAssertNil(s.patch(since: state())["build"])
+        s.build = 2_147_483_647
+        XCTAssertEqual(s.patch(since: state())["build"] as? Int, 2_147_483_647)
+    }
+
     /// A store with a local device id and favorites written under it, as before any registration.
     private func storeWithLocalFavorites() throws -> (ContentStore, String) {
         let store = try Fixtures.store()

@@ -17,13 +17,16 @@ import OpenodeonCore
 ///   stored tickets and removes none, so an identity that knows nothing never wipes them.
 /// - A link is first kept in the Keychain (`PendingClaimStore`) and dropped once the server
 ///   answered it, so one opened offline is claimed later. A token is never logged.
-/// - A checkout the app opens (`openCheckout`) carries a new claim code (`CheckoutClaim`, kept in
-///   the Keychain beside the links). The wallet asks `POST /v1/devices/{id}/claims` with it on
+/// - A checkout the app opens (`openCheckout`) carries the install's claim code (`CheckoutClaim`,
+///   kept in the Keychain beside the links): one code at a time, the same for every opening until
+///   an order is claimed with it, it ends or it is an hour old, so asking costs one call however
+///   often the checkout is opened. The wallet asks `POST /v1/devices/{id}/claims` with it on
 ///   `CheckoutSchedule`'s timetable: while the browser sheet is open, and in a burst after it
 ///   closes, back in the foreground and at launch. Once the order is paid the answer is `claimed`:
-///   its tickets are kept as a link's claim keeps them, and `onCheckoutClaimed` closes the sheet
-///   and shows My tickets, unless the order's tickets were all stored already ("Save to the app"
-///   came first), when nothing shows. `ended` drops the code once the sheet is closed.
+///   its tickets are kept as a link's claim keeps them, `onCheckoutPaid` empties what was chosen,
+///   and `onCheckoutClaimed` closes the sheet and shows My tickets, unless the order's tickets
+///   were all stored already ("Save to the app" came first), when nothing more shows. `ended`
+///   drops the code once the sheet is closed.
 /// - An install may verify one email address (`EmailLink`), which brings it the orders made with
 ///   it (`byEmail` tickets). Those are never claimed again with their links under a new identity:
 ///   the new identity has no address, so they stay as they are (`emailLapsed`) until the address
@@ -127,6 +130,9 @@ final class TicketWallet {
     @ObservationIgnored private let sleep: @Sendable (TimeInterval) async throws -> Void
     /// A checkout's order was claimed and showed new tickets: close the browser, show My tickets.
     @ObservationIgnored var onCheckoutClaimed: @MainActor () -> Void = {}
+    /// A checkout's order is paid and this install holds its tickets, however they came (its code,
+    /// or the order's link first): what was chosen for it is bought.
+    @ObservationIgnored var onCheckoutPaid: @MainActor () -> Void = {}
     /// When the browser sheet showing a checkout opened; nil while none shows.
     @ObservationIgnored private(set) var checkoutOpenedAt: Date?
     @ObservationIgnored private var watching: Task<Void, Never>?
@@ -241,13 +247,13 @@ final class TicketWallet {
 
     // MARK: Checkouts
 
-    /// The checkout at `url` opens in the browser sheet: a new claim code is kept, asked about
-    /// while the sheet shows, and the address to open carries it (`#claim=`).
+    /// The checkout at `url` opens in the browser sheet: the claim code still waiting is used
+    /// again, its hour starting anew, else a new one is made; it is asked about while the sheet
+    /// shows, and the address to open carries it (`#claim=`).
     func openCheckout(_ url: URL) -> URL {
-        let code = CheckoutClaim.newCode()
         let at = now()
-        let list = liveCheckouts(at) + [CheckoutClaim(code: code, openedAt: at)]
-        pending.saveCheckouts(Array(list.suffix(CheckoutClaim.kept)))
+        let code = liveCheckouts(at).last?.code ?? CheckoutClaim.newCode()
+        pending.saveCheckouts([CheckoutClaim(code: code, openedAt: at)])
         checkoutOpenedAt = at
         watch()
         // The verified address and its buyer's name fill the checkout's form (`#…&email=&name=`).
@@ -266,6 +272,9 @@ final class TicketWallet {
         guard connected, !liveCheckouts(now()).isEmpty else { return }
         watch()
     }
+
+    /// A checkout the app opened waits for its order: a link claimed meanwhile may be that order's.
+    var awaitsCheckout: Bool { checkoutOpenedAt != nil || !liveCheckouts(now()).isEmpty }
 
     /// Whether codes are being asked about now.
     var isWatchingCheckouts: Bool { watching != nil }
@@ -317,6 +326,7 @@ final class TicketWallet {
                     await keep(out.answer, owned: owned)
                     dropCheckout(checkout.code)
                     await load()
+                    onCheckoutPaid()
                     if out.claimed.contains(where: { !before.contains($0) }) {
                         notice = .claimed(out.claimed.count)
                         onCheckoutClaimed()
@@ -366,8 +376,7 @@ final class TicketWallet {
         let locale = inputs()?.locale ?? "en"
         do {
             // The address first: what it says decides whether tickets it brought stay (`keep`).
-            if Checkout.source == "app" || emailLink != nil || tickets.contains(where: \.byEmail),
-               let read = try? await call({ client, identity in try await client.email(identity) }) {
+            if let read = try? await call({ client, identity in try await client.email(identity) }) {
                 await apply(read.0)
             }
             let (answer, owned) = try await call { client, identity in try await client.tickets(identity, locale: locale) }
@@ -398,15 +407,15 @@ final class TicketWallet {
     // MARK: A verified address
 
     /// "Find my tickets by email" is offered: a server to verify with, known to send mail (never
-    /// while unknown), and the event's own app (openodeon Go's test orders never come by an
-    /// address). The same rule as Android's.
-    var offersEmail: Bool { fixedOffer ?? (connected && emailAvailable == true && Checkout.source == "app") }
+    /// while unknown). In openodeon Go too, where the address brings the orders bought for real
+    /// with it, never test orders. The same rule as Android's.
+    var offersEmail: Bool { fixedOffer ?? (connected && emailAvailable == true) }
 
     /// Whether to offer finding tickets by email, read once while unknown, when My tickets shows
     /// (registering the install when it has no identity yet); the answer is kept, and every
     /// refresh reads it again.
     func readEmailOffer() async {
-        guard connected, emailAvailable == nil, Checkout.source == "app" else { return }
+        guard connected, emailAvailable == nil else { return }
         if let read = try? await call({ client, identity in try await client.email(identity) }) { await apply(read.0) }
     }
     @ObservationIgnored private var fixedOffer: Bool?

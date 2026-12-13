@@ -589,6 +589,12 @@ msgstr "Esta encomenda já está paga."
 msgid "site.tickets.attemptsExhausted"
 msgstr "O pagamento desta encomenda foi iniciado demasiadas vezes. Escolha de novo os seus bilhetes."
 
+msgid "site.tickets.backToApp"
+msgstr "Voltar à app"
+
+msgid "site.tickets.backToAppNote"
+msgstr "Abre a app com os seus bilhetes, onde aparecem sem ligação."
+
 msgid "site.tickets.backToTickets"
 msgstr "Ir para a página de bilhetes"
 
@@ -1119,9 +1125,6 @@ msgstr "A reservar os seus bilhetes…"
 
 msgid "site.tickets.reservingNote"
 msgstr "Demora uns segundos. Depois de reservados, os seus bilhetes ficam guardados 10 minutos."
-
-msgid "site.tickets.returningToApp"
-msgstr "A voltar à app…"
 
 msgid "site.tickets.salesClosed"
 msgstr "A venda de bilhetes está fechada."

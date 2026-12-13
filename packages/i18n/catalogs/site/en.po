@@ -785,6 +785,14 @@ msgid "site.tickets.attemptsExhausted"
 msgstr "Payment was started too many times for this order. Choose your tickets again."
 
 #: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.backToApp"
+msgstr "Back to the app"
+
+#: packages/renderer-web/src/tickets-messages.ts
+msgid "site.tickets.backToAppNote"
+msgstr "Opens the app with your tickets, where they show without a connection."
+
+#: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.backToTickets"
 msgstr "Go to the ticket page"
 
@@ -1494,10 +1502,6 @@ msgstr "Reserving your tickets…"
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.reservingNote"
 msgstr "This takes a few seconds. Your tickets are held for 10 minutes once reserved."
-
-#: packages/renderer-web/src/tickets-messages.ts
-msgid "site.tickets.returningToApp"
-msgstr "Returning to the app…"
 
 #: packages/renderer-web/src/tickets-messages.ts
 msgid "site.tickets.salesClosed"

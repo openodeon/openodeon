@@ -38,21 +38,28 @@ extension AppModel {
     }
 
     /// A buyer's link: the browser sheet that handed it over closes, the claim runs (kept for later
-    /// when there is no answer), and My tickets shows what it came to.
+    /// when there is no answer), and My tickets shows what it came to. An order's link that brings
+    /// tickets while a checkout the app opened waits is that checkout's ("Save to the app" on its
+    /// order page): what was chosen is bought.
     func claimTickets(order: Bool, token: String) async {
         guard let wallet else { return }
+        let fromCheckout = order && (router.browser?.checkout == true || wallet.awaitsCheckout)
         router.browser = nil
         showMyTickets()
-        await wallet.claim(order: order, token: token)
+        if case .claimed = await wallet.claim(order: order, token: token), fromCheckout { sale.choicesBought() }
     }
 
     /// A checkout's order was claimed by its code: the browser sheet closes by itself, and My
     /// tickets shows what it came to.
     func checkoutClaimed() {
         router.browser = nil
-        // What was chosen is bought: the `sale` block and the sessions' sheets start again empty.
-        sale.choicesBought()
         showMyTickets()
+    }
+
+    /// A checkout's order is paid and its tickets are here: the `sale` block and the sessions'
+    /// sheets start again empty.
+    func checkoutPaid() {
+        sale.choicesBought()
     }
 
     /// My tickets: under More when the app has a More tab, else over the tab shown.
