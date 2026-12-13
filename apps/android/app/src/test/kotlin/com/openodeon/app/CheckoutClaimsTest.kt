@@ -248,4 +248,23 @@ class CheckoutClaimsTest {
         assertEquals(0, s.front)
         assertTrue(s.codes.load().isEmpty())
     }
+
+    @Test
+    fun theOrdersLinkEmptiesWhatWasChosenOnlyWhileACheckoutWaits() = runBlocking {
+        // A link opened with no checkout waiting (a mail's): what is chosen stays.
+        val plain = setup()
+        plain.my.setPassChoice(mapOf("t1" to 2))
+        plain.my.claim(ClaimKind.Order, order)
+        assertEquals(listOf("a", "b"), plain.my.state.value.tickets.map { it.id })
+        assertEquals(mapOf("t1" to 2), plain.my.state.value.passChoice)
+        // "Save to the app" of the checkout's order page, before the code was answered: bought.
+        val s = setup()
+        open(s)
+        s.my.setPassChoice(mapOf("t1" to 2))
+        s.my.chooseSession("s1", mapOf("t1" to 1))
+        s.my.claim(ClaimKind.Order, order)
+        assertEquals(ClaimStatus.Done(listOf("a", "b")), s.my.state.value.claim)
+        assertTrue(s.my.state.value.passChoice.isEmpty())
+        assertTrue(s.my.state.value.sessionChoices.isEmpty())
+    }
 }
