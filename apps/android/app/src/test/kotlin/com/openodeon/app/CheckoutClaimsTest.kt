@@ -86,10 +86,10 @@ class CheckoutClaimsTest {
     }
 
     @Test
-    fun codesAreKeptAnHourAndFiveAtMost() {
+    fun codesAreKeptAnHour() {
         val now = 10 * 3_600_000L
-        val codes = (0 until 7).map { CheckoutCode("c$it", now - it * 60_000L) } + CheckoutCode("old", now - 3_600_000L)
-        assertEquals(listOf("c0", "c1", "c2", "c3", "c4"), CheckoutClaims.live(codes, now).map { it.code })
+        val codes = (0 until 3).map { CheckoutCode("c$it", now - it * 60_000L) } + CheckoutCode("old", now - 3_600_000L)
+        assertEquals(listOf("c0", "c1", "c2"), CheckoutClaims.live(codes, now).map { it.code })
     }
 
     // ------------------------------------------------------------------ the answers
@@ -154,6 +154,10 @@ class CheckoutClaimsTest {
         val s = setup()
         val code = open(s)
         assertEquals(listOf(code), s.codes.load().map { it.code })
+        // Opened again, the same code: one to ask about however often the checkout opens.
+        assertEquals(code, open(s))
+        assertEquals(listOf(code), s.codes.load().map { it.code })
+        s.my.setPassChoice(mapOf("t1" to 2))
         s.my.askRound()
         assertEquals(listOf(code), s.server.asked)
         assertTrue(s.my.state.value.tickets.isEmpty())
@@ -166,6 +170,7 @@ class CheckoutClaimsTest {
         assertTrue(s.my.state.value.landed)
         assertEquals(1, s.front)
         assertTrue(s.codes.load().isEmpty())
+        assertTrue("what was chosen is bought", s.my.state.value.passChoice.isEmpty())
         s.my.consumeLanded()
         assertFalse(s.my.state.value.landed)
         // The code is spent: nothing more is asked.

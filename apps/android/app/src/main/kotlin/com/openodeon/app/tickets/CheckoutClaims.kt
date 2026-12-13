@@ -30,8 +30,9 @@ class CheckoutCode(val code: String, val openedAt: Long) {
 }
 
 /**
- * The claim codes of the checkouts the app opened, kept until their order is claimed or ended, or
- * they are too old ([CheckoutClaims.CODE_TTL_MS]). Sealed beside the pending links
+ * The claim code of the checkout the app opened, kept until its order is claimed or ended, or it
+ * is too old ([CheckoutClaims.CODE_TTL_MS]): one at a time, the same for every opening until then,
+ * so asking costs one call however often the checkout is opened. Sealed beside the pending links
  * ([SealedCheckoutCodes]), never in the store, preferences or a log.
  */
 interface CheckoutCodes {
@@ -92,11 +93,8 @@ object CheckoutClaims {
     val BURST: List<Long> = listOf(0L, 2, 4, 7, 11, 16, 22, 30, 40, 50, 60, 75, 90, 105, 120)
     const val MIN_BACKOFF_MS = 4_000L
 
-    /** A code is asked about this long after its checkout opened, then forgotten. */
+    /** A code is asked about this long after the checkout last opened with it, then forgotten. */
     const val CODE_TTL_MS = 60 * 60_000L
-
-    /** The most codes kept: the newest. */
-    const val MAX_CODES = 5
 
     private val random = SecureRandom()
 
@@ -134,9 +132,9 @@ object CheckoutClaims {
         }
     }
 
-    /** The codes worth keeping at [now]: young enough, the newest [MAX_CODES]. */
+    /** The codes worth keeping at [now]: young enough, the newest first. */
     fun live(codes: List<CheckoutCode>, now: Long): List<CheckoutCode> =
-        codes.filter { now - it.openedAt in 0 until CODE_TTL_MS }.sortedByDescending { it.openedAt }.take(MAX_CODES)
+        codes.filter { now - it.openedAt in 0 until CODE_TTL_MS }.sortedByDescending { it.openedAt }
 
     /**
      * How long from now until the next ask, or null for none until the next event.
