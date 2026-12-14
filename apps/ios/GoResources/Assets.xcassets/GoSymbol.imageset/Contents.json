@@ -1,0 +1,12 @@
+{
+  "images": [
+    { "filename": "symbol-ink.svg", "idiom": "universal" },
+    {
+      "appearances": [{ "appearance": "luminosity", "value": "dark" }],
+      "filename": "symbol-spotlight.svg",
+      "idiom": "universal"
+    }
+  ],
+  "info": { "author": "xcode", "version": 1 },
+  "properties": { "preserves-vector-representation": true }
+}

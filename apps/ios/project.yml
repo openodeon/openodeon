@@ -134,8 +134,13 @@ targets:
       - path: Generated
       - path: Resources
       - path: .go/Resources
-      # The app icon, the brand's.
+      # The app icon and the symbol, the brand's.
       - path: GoResources
+      # The brand's face, for Go's own screens.
+      - path: ../go/brand
+        type: folder
+        buildPhase: resources
+        createIntermediateGroups: false
       - path: ../../packages/map-style/assets
         type: folder
         buildPhase: resources

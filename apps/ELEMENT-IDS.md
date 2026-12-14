@@ -22,6 +22,10 @@ Maestro flow that names elements by `id:` drives either. One id a line: grep thi
 
 ## openodeon Go
 
+- `go.start`: the start screen; `go.error.<expired|invalid|offline|unsupported>` when a link did not open
+- `go.scan`, `go.paste`: the start screen's two buttons; `go.retry` when the server was not reached
+- `go.notice`: the note under them (the clipboard held no link)
+- `go.cancel`: while a link is being opened
 - `go.button`: the preview button (hidden until the person shows it; `run.sh --go` shows it)
 - `go.menu`
 - `go.reload`

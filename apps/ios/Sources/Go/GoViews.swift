@@ -37,19 +37,14 @@ struct GoRootView: View {
         Group {
             switch session.state {
             case .start:
-                GoStartView(session: session, failure: nil)
+                GoStartView(session: session, failure: nil).goBrand()
             case .opening:
-                VStack(spacing: 12) {
-                    ProgressView()
-                    Text(strings("app.go.opening")).font(.subheadline).foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityElement(children: .combine)
+                GoOpeningView(cancel: { session.close() }).goBrand()
             case .open(let model, let link):
                 GoShell(model: model, host: link.host, close: { session.close() })
                     .id(ObjectIdentifier(model))
             case .failed(let failure, _):
-                GoStartView(session: session, failure: failure)
+                GoStartView(session: session, failure: failure).goBrand()
             }
         }
         .environment(\.strings, strings)
@@ -58,84 +53,115 @@ struct GoRootView: View {
     }
 }
 
-/// No link yet, or a link that did not open: what Go is for (or what went wrong), and the two ways
-/// to give it a link.
+/// A link is being opened: that it is, and the way back to the start screen.
+struct GoOpeningView: View {
+    let cancel: () -> Void
+    @Environment(\.strings) private var t
+    @Environment(\.odeonTheme) private var theme
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ProgressView().tint(theme.colors.text)
+            Text(t("app.go.opening")).font(theme.font(.body)).multilineTextAlignment(.center)
+            Button(t("app.go.cancel"), action: cancel)
+                .font(theme.font(.headline))
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("go.cancel")
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+/// No link yet, or a link that did not open: the brand's symbol and the product's name with what
+/// Go is for (or what went wrong), and the two ways to give it a link. One centred column, the
+/// same in the Android app.
 struct GoStartView: View {
     let session: GoSession
     let failure: GoSession.Failure?
     @Environment(\.strings) private var t
+    @Environment(\.odeonTheme) private var theme
     @State private var scanning = false
     @State private var retrying = false
     @State private var notice: String?
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Image(systemName: failure == nil ? "qrcode.viewfinder" : symbol)
-                    .font(.system(size: 40, weight: .semibold))
-                    .foregroundStyle(.tint)
-                    .frame(width: 80, height: 80)
-                    .background(.tint.opacity(0.12), in: .rect(cornerRadius: 22, style: .continuous))
-                    .accessibilityHidden(true)
-                    .padding(.bottom, 8)
-                if let failure {
-                    Text(t(Self.title(failure))).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    Text(t(Self.body(failure))).foregroundStyle(.secondary)
-                } else {
-                    Text("openodeon Go").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader) // i18n-ignore: the product's name
-                    Text(t("app.go.intro")).foregroundStyle(.secondary)
-                }
-                VStack(spacing: 12) {
-                    if failure == .offline {
-                        Button {
-                            retrying = true
-                            Task { await session.retry(); retrying = false }
-                        } label: {
-                            Group { if retrying { ProgressView() } else { Text(t("app.retry")) } }
-                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    heading
+                    VStack(spacing: 12) {
+                        if failure == .offline {
+                            Button {
+                                retrying = true
+                                Task { await session.retry(); retrying = false }
+                            } label: {
+                                if retrying { ProgressView().tint(theme.colors.onPrimary) } else { Text(t("app.retry")) }
+                            }
+                            .buttonStyle(GoButtonStyle(prominent: true))
+                            .disabled(retrying)
+                            .accessibilityIdentifier("go.retry")
                         }
-                        .primaryProminentButton()
-                        .disabled(retrying)
-                        .accessibilityIdentifier("go.retry")
+                        action(t("app.go.scan"), icon: "qrcode.viewfinder", prominent: failure != .offline, id: "go.scan") {
+                            notice = nil
+                            scanning = true
+                        }
+                        action(t("app.go.paste"), icon: "doc.on.clipboard", prominent: false, id: "go.paste") { paste() }
                     }
-                    action(t("app.go.scan"), icon: "qrcode.viewfinder", prominent: failure != .offline, id: "go.scan") {
-                        notice = nil
-                        scanning = true
+                    .padding(.top, 32)
+                    if let notice {
+                        Text(notice).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
+                            .multilineTextAlignment(.center)
+                            .padding(.top, 16)
+                            .accessibilityIdentifier("go.notice")
                     }
-                    action(t("app.go.paste"), icon: "doc.on.clipboard", prominent: false, id: "go.paste") { paste() }
                 }
-                .padding(.top, 16)
-                if let notice {
-                    Text(notice).font(.footnote).foregroundStyle(.secondary)
-                        .accessibilityIdentifier("go.notice")
-                }
+                .padding(24)
+                .frame(maxWidth: 420)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            .padding(24)
-            .frame(maxWidth: 560, alignment: .leading)
-            .frame(maxWidth: .infinity)
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .scrollIndicators(.hidden)
-        .scrollBounceBehavior(.basedOnSize)
         .sheet(isPresented: $scanning) {
             GoScannerSheet { text in
                 scanning = false
                 Task { await session.open(text: text) }
             }
             .environment(\.strings, t)
+            .environment(\.odeonTheme, theme)
+            .tint(theme.colors.primaryText)
         }
         .accessibilityIdentifier(failure.map { "go.error.\($0)" } ?? "go.start")
     }
 
-    @ViewBuilder
-    private func action(_ title: String, icon: String, prominent: Bool, id: String, perform: @escaping () -> Void) -> some View {
-        let button = Button(action: perform) {
-            Label(title, systemImage: icon).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10)
-        }
-        if prominent {
-            button.primaryProminentButton().accessibilityIdentifier(id)
+    @ViewBuilder private var heading: some View {
+        if let failure {
+            Image(systemName: symbol)
+                .font(.system(size: 30, weight: .medium))
+                .frame(width: 72, height: 72)
+                .background(theme.colors.surface, in: .circle)
+                .accessibilityHidden(true)
+            Text(t(Self.title(failure))).font(theme.font(.title2, .bold))
+                .multilineTextAlignment(.center)
+                .padding(.top, 20)
+                .accessibilityAddTraits(.isHeader)
+            Text(t(Self.body(failure))).font(theme.font(.body)).foregroundStyle(theme.colors.muted)
+                .multilineTextAlignment(.center)
+                .padding(.top, 8)
         } else {
-            button.buttonStyle(.bordered).accessibilityIdentifier(id)
+            Image("GoSymbol").resizable().scaledToFit().frame(width: 96).accessibilityHidden(true)
+            GoWordmark().padding(.top, 20)
+            Text(t("app.go.intro")).font(theme.font(.body)).foregroundStyle(theme.colors.muted)
+                .multilineTextAlignment(.center)
+                .padding(.top, 8)
         }
+    }
+
+    private func action(_ title: String, icon: String, prominent: Bool, id: String, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) { Label(title, systemImage: icon) }
+            .buttonStyle(GoButtonStyle(prominent: prominent))
+            .accessibilityIdentifier(id)
     }
 
     /// Reads the clipboard once (the system may ask the person first): a URL, else text.

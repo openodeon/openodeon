@@ -73,7 +73,11 @@ opens; a draft it has left changes no file.
   instead: a title through `BarTheme` (`UI/Adaptive.swift`), a button through `.barItemFont()`.
 - What the system draws keeps the system font: the tab bar's labels, the inline title and back
   button of a pushed screen, the search field, alerts and menus. Codes set in the monospaced font
-  and openodeon Go's own screens do too.
+  do too.
+- openodeon Go's own screens (the start screen, a link being opened, why one did not open) wear
+  openodeon's look, not a theme's (`Go/GoBrand.swift`): the greys of `assets/README.md` in the
+  device's light or dark mode, the symbol (`GoResources`) and Sora (`apps/go/brand/sora.ttf`, SIL
+  Open Font License 1.1, its licence beside it), which only Go's bundle carries.
 
 ## Tests
 
