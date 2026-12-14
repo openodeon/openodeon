@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The ground of Go's own screens (go/GoBrand.kt), dark. -->
+    <color name="go_ground">#1B1C1E</color>
+    <bool name="go_ground_light">false</bool>
+</resources>

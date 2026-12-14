@@ -23,6 +23,11 @@
             </intent-filter>
         </activity>
 
+        <!-- The code scanner's own activity in this app, on the start screen's ground. -->
+        <activity
+            android:name="com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity"
+            android:theme="@style/Theme.Openodeon.GoScanner" />
+
         <receiver
             android:name=".reminders.ReminderReceiver"
             tools:node="remove" />

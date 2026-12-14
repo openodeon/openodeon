@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The ground of Go's own screens (go/GoBrand.kt), light. -->
+    <color name="go_ground">#F4F4F2</color>
+    <bool name="go_ground_light">true</bool>
+
+    <!-- The window of the activity Google's code scanner starts from, which is ours and shows
+         nothing: it is seen for a moment when the scanner closes, so it is the start screen's
+         ground instead of the theme's white. -->
+    <style name="Theme.Openodeon.GoScanner" parent="Theme.Openodeon">
+        <item name="android:windowBackground">@color/go_ground</item>
+        <item name="android:windowLightStatusBar">@bool/go_ground_light</item>
+        <item name="android:windowLightNavigationBar">@bool/go_ground_light</item>
+    </style>
+</resources>

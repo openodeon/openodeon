@@ -49,7 +49,7 @@ dependencies {
 androidComponents {
     onVariants(selector().all()) { variant ->
         variant.sources.kotlin?.addStaticSourceDirectory(file('src/go/kotlin').path)
-        // The launcher icon.
+        // The launcher icon, and the window of the scanner's activity.
         variant.sources.res?.addStaticSourceDirectory(file('src/go/res').path)
         // The brand's face for Go's own screens, as assets under brand/ (apps/go/brand).
         variant.sources.assets?.addStaticSourceDirectory(file('../../go').path)
