@@ -18,12 +18,14 @@ export function Segmented<V extends string>({
   value,
   options,
   onChange,
+  disabled = false,
   className,
 }: {
   label: string;
   value: V;
   options: readonly SegmentedOption<V>[];
   onChange: (value: V) => void;
+  disabled?: boolean;
   className?: string;
 }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -42,7 +44,7 @@ export function Segmented<V extends string>({
       End: "last",
     };
     const s = step[e.key];
-    if (s === undefined) return;
+    if (s === undefined || disabled) return;
     e.preventDefault();
     const n = options.length;
     const next = s === "first" ? 0 : s === "last" ? n - 1 : (current + s + n) % n;
@@ -71,10 +73,11 @@ export function Segmented<V extends string>({
             role="radio"
             aria-checked={on}
             tabIndex={on ? 0 : -1}
+            disabled={disabled}
             onClick={() => onChange(o.value)}
             className={cn(
               // The chosen one keeps a border, which forced colors still draw.
-              "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150",
+              "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 disabled:pointer-events-none disabled:opacity-60",
               on
                 ? "border-border-strong bg-surface font-medium text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",

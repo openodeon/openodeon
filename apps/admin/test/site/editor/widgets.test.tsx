@@ -278,6 +278,15 @@ describe("a block's form", () => {
     const group = screen.getByRole("group", { name: "Style" });
     expect(within(group).getByRole("radio", { name: "Image" })).toHaveProperty("checked", true);
     expect(screen.getByText("Photo shade")).toBeTruthy();
+    // The shade's four levels show at once; one that is not set is medium, what the hero draws.
+    const shade = screen.getByRole("radiogroup", { name: "Photo shade" });
+    expect(within(shade).getAllByRole("radio")).toHaveLength(4);
+    expect(within(shade).getByRole("radio", { name: "Medium" })).toHaveProperty(
+      "ariaChecked",
+      "true",
+    );
+    await userEvent.click(within(shade).getByRole("radio", { name: "None" }));
+    expect(store.page("home")!.blocks![0]!.props.shade).toBe("none");
     expect(screen.queryByText("Video", { selector: "label" })).toBeNull();
     // The style comes before the first field.
     const heading = screen.getByRole("textbox", { name: /Heading/ });

@@ -29,8 +29,9 @@ import type { FieldDesc } from "../forms/describe.ts";
 import { fromZonedInput } from "../forms/time.ts";
 import { validateEntity, type FieldError } from "../forms/validate.ts";
 import type { WidgetProps } from "../forms/widget.ts";
-import { W } from "../forms/widget.ts";
+import { useLabel, W } from "../forms/widget.ts";
 import { useT } from "../i18n/i18n.tsx";
+import { Segmented } from "../lists/segmented.tsx";
 import { blockForm, changedTogether } from "./block-forms.ts";
 import { useBlockActions } from "./blocks.tsx";
 import { blockFields, blockInfo } from "./catalog.ts";
@@ -143,6 +144,24 @@ function TicketShopWidget({ value, onChange, disabled }: WidgetProps) {
         </p>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * A hero's photo shade: its four levels side by side, from none to strong. One that is not set
+ * shows as medium, which is what the hero then draws.
+ */
+function ShadeWidget({ field, value, onChange, disabled }: WidgetProps) {
+  const label = useLabel();
+  const options = (field.options ?? []).map((o) => ({ value: o.value, label: label(o.label) }));
+  return (
+    <Segmented
+      label={label(field.label)}
+      value={typeof value === "string" ? value : "medium"}
+      options={options}
+      disabled={disabled}
+      onChange={onChange}
+    />
   );
 }
 
@@ -267,6 +286,7 @@ function TagFiltersWidget({ field, value, onChange, disabled }: WidgetProps) {
 function ownWidget(def: BlockDefinition, f: FieldDesc) {
   if (def.name === "form" && f.name === "formId") return FormIdWidget;
   if (def.name === "tickets" && f.name === "shop") return TicketShopWidget;
+  if (def.name === "hero" && f.name === "shade") return ShadeWidget;
   if (TAG_GROUP_FIELDS.has(f.name) && f.kind === "slug") return TagGroupWidget;
   if (f.name === "filterByTagKinds") return TagFiltersWidget;
   return undefined;
