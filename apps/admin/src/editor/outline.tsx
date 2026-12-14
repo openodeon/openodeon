@@ -85,6 +85,7 @@ import { useBlockActions } from "./blocks.tsx";
 import { PB } from "./preview-bar.tsx";
 import { useSelection } from "./state.tsx";
 import { useAnnounce } from "./announce.tsx";
+import { isMac } from "./history.tsx";
 import {
   blockInfo,
   blockSummary,
@@ -218,8 +219,6 @@ export function useBlockName() {
 const reduced = () =>
   typeof window !== "undefined" &&
   !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-const isMac = () => typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform);
 
 export interface OutlineProps {
   /** The document the blocks belong to: a page, a screen. */

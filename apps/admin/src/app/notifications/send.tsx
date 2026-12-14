@@ -13,6 +13,7 @@ import { currentZone, useEventCtx } from "../../content/context.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
+import { isUuid } from "../settings/secrets.ts";
 import { useAppPaths } from "../shell/paths.ts";
 import { credentialGaps, missingTranslations, type DraftValues } from "./model.ts";
 import { NS, useAudienceSummary } from "./strings.tsx";
@@ -109,8 +110,6 @@ export const NSend = {
   },
   close: msg("admin.app.notifications.test.close", "Close"),
 };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function SendDialog({
   open,
@@ -277,7 +276,7 @@ export function TestSendDialog({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const id = deviceId.trim();
-    if (!UUID.test(id)) return setInvalid(true);
+    if (!isUuid(id)) return setInvalid(true);
     setBusy(true);
     setResult(null);
     setError(null);

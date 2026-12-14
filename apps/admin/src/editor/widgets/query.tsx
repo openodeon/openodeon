@@ -429,6 +429,23 @@ function FilterControl({
       />
     </Row>
   );
+  // One of the schema's options, or any.
+  const optionSelect = (options: typeof WHEN_OPTIONS) => (
+    <Row label={text}>
+      <Select
+        value={typeof value === "string" ? value : ""}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">{t(QW.any)}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {label(o.label)}
+          </option>
+        ))}
+      </Select>
+    </Row>
+  );
   switch (name) {
     case "from":
     case "to":
@@ -453,38 +470,10 @@ function FilterControl({
       );
     }
     case "when":
-      return (
-        <Row label={text}>
-          <Select
-            value={typeof value === "string" ? value : ""}
-            disabled={disabled}
-            onChange={(e) => onChange(e.target.value)}
-          >
-            <option value="">{t(QW.any)}</option>
-            {WHEN_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {label(o.label)}
-              </option>
-            ))}
-          </Select>
-        </Row>
-      );
+      return optionSelect(WHEN_OPTIONS);
     case "kind":
       return source === "places" ? (
-        <Row label={text}>
-          <Select
-            value={typeof value === "string" ? value : ""}
-            disabled={disabled}
-            onChange={(e) => onChange(e.target.value)}
-          >
-            <option value="">{t(QW.any)}</option>
-            {PLACE_KINDS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {label(o.label)}
-              </option>
-            ))}
-          </Select>
-        </Row>
+        optionSelect(PLACE_KINDS)
       ) : (
         <Row label={text}>
           <Input

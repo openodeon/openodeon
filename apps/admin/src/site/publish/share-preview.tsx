@@ -8,7 +8,7 @@ import type { SitePreviewLink } from "@openodeon/sdk";
 import { Alert, Button, Dialog, Field, Input, Select } from "@openodeon/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Copy, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { api, errorCode } from "../../api/client.ts";
 import { useWrite } from "../../api/write.ts";
 import { useOrg } from "../../auth/session.tsx";
@@ -58,12 +58,91 @@ export const SP = {
   ),
 };
 
+/** The lifetimes, shortest first (a link cannot be taken back, so short ones come first). */
 const EXPIRIES = [
   { seconds: 3_600, label: SP.hour },
   { seconds: 86_400, label: SP.day },
   { seconds: 259_200, label: SP.days3 },
   { seconds: 604_800, label: SP.week },
 ] as const;
+
+/** How long a new link works, in seconds. */
+export function ExpiryField({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (seconds: number) => void;
+}) {
+  const t = useT();
+  return (
+    <Field label={t(SP.expiry)}>
+      <Select
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-auto min-w-32"
+      >
+        {EXPIRIES.map((x) => (
+          <option key={x.seconds} value={x.seconds}>
+            {t(x.label)}
+          </option>
+        ))}
+      </Select>
+    </Field>
+  );
+}
+
+/**
+ * A link to copy: its address, selected on focus, and Copy, which says it copied for two seconds.
+ * `children` go beside Copy.
+ */
+export function CopyLink({
+  label,
+  url,
+  testId,
+  children,
+}: {
+  label: string;
+  url: string;
+  testId?: string;
+  children?: ReactNode;
+}) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // The field is selectable: the person copies it themselves.
+    }
+  };
+  return (
+    <>
+      <Field label={label}>
+        <Input
+          readOnly
+          value={url}
+          className="font-mono text-xs"
+          onFocus={(e) => e.currentTarget.select()}
+          data-testid={testId}
+        />
+      </Field>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" onClick={() => void copy()}>
+          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+          {copied ? t(SP.copied) : t(SP.copy)}
+        </Button>
+        {children}
+        <span role="status" className="sr-only">
+          {copied ? t(SP.copied) : ""}
+        </span>
+      </div>
+    </>
+  );
+}
+
 const MOMENTS = ["", "before", "during", "after"] as const;
 type MomentChoice = (typeof MOMENTS)[number];
 
@@ -107,7 +186,6 @@ function ShareForm({ close }: { close: () => void }) {
   const [expiresIn, setExpiresIn] = useState<number>(86_400);
   const [moment, setMoment] = useState<MomentChoice>("");
   const [link, setLink] = useState<SitePreviewLink | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const creating = useWrite({
     run: async () => {
@@ -123,45 +201,20 @@ function ShareForm({ close }: { close: () => void }) {
   const error = creating.error;
   const create = () => creating.mutate();
   const url = link ? withMoment(link.url, moment) : "";
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // The field is selectable: the person copies it themselves.
-    }
-  };
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">{t(SP.what)}</p>
       {link ? (
         <>
-          <Field label={t(SP.link)}>
-            <Input
-              readOnly
-              value={url}
-              className="font-mono text-xs"
-              onFocus={(e) => e.currentTarget.select()}
-              data-testid="preview-link"
-            />
-          </Field>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" onClick={() => void copy()}>
-              {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-              {copied ? t(SP.copied) : t(SP.copy)}
-            </Button>
+          <CopyLink label={t(SP.link)} url={url} testId="preview-link">
             <Button size="sm" variant="outline" asChild>
               <a href={url} target="_blank" rel="noreferrer noopener">
                 <ExternalLink aria-hidden="true" />
                 {t(SP.open)}
               </a>
             </Button>
-            <span role="status" className="sr-only">
-              {copied ? t(SP.copied) : ""}
-            </span>
-          </div>
+          </CopyLink>
           <p className="text-sm">{t(SP.expires, { when: f.dateTime(link.expiresAt) })}</p>
           <Alert tone="warning">{t(SP.noRevoke)}</Alert>
           <div className="flex justify-end">
@@ -174,19 +227,7 @@ function ShareForm({ close }: { close: () => void }) {
         <>
           {/* Each select is as wide as its choices; they share a row when both fit, else stack. */}
           <div className="flex flex-wrap gap-4">
-            <Field label={t(SP.expiry)}>
-              <Select
-                value={expiresIn}
-                onChange={(e) => setExpiresIn(Number(e.target.value))}
-                className="w-auto min-w-32"
-              >
-                {EXPIRIES.map((x) => (
-                  <option key={x.seconds} value={x.seconds}>
-                    {t(x.label)}
-                  </option>
-                ))}
-              </Select>
-            </Field>
+            <ExpiryField value={expiresIn} onChange={setExpiresIn} />
             {/* A venue is always open: its link has no moment to choose. */}
             {isVenue(ctx.event) ? null : (
               <Field label={t(SP.moment)} className="min-w-56 flex-1">

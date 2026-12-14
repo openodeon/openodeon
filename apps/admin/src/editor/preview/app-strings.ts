@@ -4,10 +4,9 @@
  * language shows them. The screen's blocks are drawn with them, and so are the bars the phone
  * draws itself (`APP_TEXT`).
  */
-import type { Messages } from "@lingui/core";
-import { localeChain, msg } from "@openodeon/i18n";
-import { createTranslator, type Translator } from "@openodeon/i18n/translator";
+import { msg } from "@openodeon/i18n";
 import loaders from "virtual:odeon-app-catalogs";
+import { catalogStrings } from "./translator.ts";
 
 /** What the phone's own bars and More list say. */
 export const APP_TEXT = {
@@ -19,29 +18,10 @@ export const APP_TEXT = {
   tickets: msg("app.tickets.title", "My tickets"),
 };
 
-const loaded: Record<string, Messages> = {};
+const app = catalogStrings(loaders);
 
 /** Loads the catalogs a locale's chain reads (`fr-CA`, `fr`, `en`). */
-export async function loadAppCatalogs(locales: readonly string[]): Promise<void> {
-  const tags = new Set(locales.flatMap((l) => localeChain(l)));
-  await Promise.all(
-    [...tags].map(async (tag) => {
-      const load = loaders[tag];
-      if (load && !loaded[tag]) loaded[tag] = (await load()).default;
-    }),
-  );
-}
-
-const cache = new Map<string, Translator>();
+export const loadAppCatalogs = app.load;
 
 /** A translator of the apps' strings for `locale`, with the event's overrides for that locale. */
-export function appTranslator(locale: string, overrides: Record<string, string> = {}): Translator {
-  const key = `${locale}\n${JSON.stringify(overrides)}`;
-  let t = cache.get(key);
-  if (!t) {
-    if (cache.size > 20) cache.clear();
-    t = createTranslator(loaded, locale, overrides);
-    cache.set(key, t);
-  }
-  return t;
-}
+export const appTranslator = app.translator;

@@ -1,11 +1,10 @@
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { adminCatalogs, appCatalogs } from "./catalogs.ts";
 import { mapAssets } from "./map-assets.ts";
-import { siteAssets } from "./site-assets.ts";
+import { filesOf, siteAssets } from "./site-assets.ts";
 import { defineConfig, type Plugin } from "vite";
 
 // The admin is a static single-page app served by the server at /admin (apps/server/src/admin-static.ts).
@@ -23,12 +22,7 @@ function precompress(): Plugin {
       outDir = c.build.outDir;
     },
     closeBundle() {
-      const walk = (dir: string): string[] =>
-        readdirSync(dir).flatMap((n) => {
-          const p = join(dir, n);
-          return statSync(p).isDirectory() ? walk(p) : [p];
-        });
-      for (const file of walk(outDir)) {
+      for (const file of filesOf(outDir)) {
         if (!/\.(js|mjs|css|html|svg|json|wasm)$/.test(file)) continue;
         const data = readFileSync(file);
         if (data.length < 1024) continue;

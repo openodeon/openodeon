@@ -5,18 +5,23 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { AppLive } from "@openodeon/sdk";
-import { Alert, Badge, Button, Dialog, Field, Spinner, Textarea } from "@openodeon/ui";
+import { Alert, Button, Dialog, Field, Spinner, Textarea } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2, History } from "lucide-react";
-import { useEffect, useState } from "react";
+import { History } from "lucide-react";
+import { useState } from "react";
 import { api, errorCode } from "../../api/client.ts";
 import { findBlock } from "@openodeon/document";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
-import { PD } from "../../site/publish/publish-dialog.tsx";
+import {
+  PD,
+  PublishDone,
+  PublishVersions,
+  useFlushed,
+} from "../../site/publish/publish-dialog.tsx";
 import { useAppActions, useAppSaveState, useAppStore } from "../draft/context.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import { AppDiffChanges, AppDiffWarnings, type ScreenBlockLookup } from "./diff.tsx";
@@ -72,19 +77,10 @@ function PublishReview({ close }: { close: () => void }) {
   const save = useAppSaveState();
   const paths = useAppPaths();
   const liveMoved = useAppLiveMoved();
-  const [flushed, setFlushed] = useState(false);
+  const flushed = useFlushed(flush);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
-
-  // Pending edits go first: the diff and the publish read what the server holds.
-  useEffect(() => {
-    let live = true;
-    void flush().finally(() => live && setFlushed(true));
-    return () => {
-      live = false;
-    };
-  }, [flush]);
 
   const q = useQuery({ ...appPublishDiffQuery(org.id, ctx.event.id), enabled: flushed });
   const diff = q.data;
@@ -118,35 +114,24 @@ function PublishReview({ close }: { close: () => void }) {
     }
   };
 
+  const versions = (
+    <Button variant="ghost" asChild>
+      <Link to={paths.versions} onClick={close}>
+        <History aria-hidden="true" />
+        {t(AP.versions)}
+      </Link>
+    </Button>
+  );
   if (outcome?.kind === "done") {
-    const { live } = outcome;
     return (
-      <div className="flex flex-col gap-4" data-testid="app-publish-done">
-        <div role="status" className="flex items-start gap-3 rounded-md bg-success-soft p-3">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-          <div className="flex flex-col gap-1">
-            <p className="font-semibold">
-              {live.status === "unchanged"
-                ? t(PD.unchanged, { version: live.liveVersion ?? 0 })
-                : t(AP.done, { version: live.liveVersion ?? 0 })}
-            </p>
-            {live.status === "published" ? (
-              <p className="text-sm text-muted-foreground">{t(AP.doneHint)}</p>
-            ) : null}
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-between gap-2">
-          <Button variant="ghost" asChild>
-            <Link to={paths.versions} onClick={close}>
-              <History aria-hidden="true" />
-              {t(AP.versions)}
-            </Link>
-          </Button>
-          <Button onClick={close} autoFocus>
-            {t(PD.close)}
-          </Button>
-        </div>
-      </div>
+      <PublishDone
+        live={outcome.live}
+        done={AP.done}
+        hint={AP.doneHint}
+        versions={versions}
+        close={close}
+        testId="app-publish-done"
+      />
     );
   }
 
@@ -163,16 +148,7 @@ function PublishReview({ close }: { close: () => void }) {
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : diff ? (
         <>
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <Badge tone={diff.from ? "success" : "neutral"}>
-              {diff.from ? t(PD.live, { version: diff.from }) : t(PD.never)}
-            </Badge>
-            {diff.nextVersion && !diff.unchanged ? (
-              <span className="text-muted-foreground">
-                {t(PD.next, { version: diff.nextVersion })}
-              </span>
-            ) : null}
-          </div>
+          <PublishVersions diff={diff} />
           {unsaved ? <Alert tone="warning">{t(PD.notSaved)}</Alert> : null}
           {outcome?.kind === "changed" ? (
             <Alert tone="warning">{t(PD.changedMeanwhile)}</Alert>
@@ -210,12 +186,7 @@ function PublishReview({ close }: { close: () => void }) {
         </>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-        <Button variant="ghost" asChild>
-          <Link to={paths.versions} onClick={close}>
-            <History aria-hidden="true" />
-            {t(AP.versions)}
-          </Link>
-        </Button>
+        {versions}
         <div className="flex flex-wrap items-center gap-2">
           {diff?.unchanged ? (
             <span className="text-xs text-muted-foreground">{t(PD.unchangedHint)}</span>

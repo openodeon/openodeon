@@ -11,13 +11,12 @@ import { msg } from "@openodeon/i18n";
 import { Alert, Badge, Button, Tooltip, cn } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, CircleDashed, CircleDot } from "lucide-react";
-import { useContext, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef } from "react";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { codeMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { HeaderEndSlotContext } from "../../shell/page.tsx";
+import { HeaderEnd } from "../../shell/page.tsx";
 import { HistoryButtons } from "../../editor/history.tsx";
 import {
   useDraftStore,
@@ -27,8 +26,8 @@ import {
   useUndoState,
 } from "../draft/context.tsx";
 import type { DocKey } from "../draft/edits.ts";
-import type { SaveError } from "../../editor/doc-store.ts";
-import type { Conflict, SaveState } from "../draft/store.ts";
+import type { Conflict, SaveError } from "../../editor/doc-store.ts";
+import type { SaveState } from "../draft/store.ts";
 import { useSiteOrNull } from "../editor/site-doc.ts";
 import { siteKeys, siteStatusQuery } from "../queries.ts";
 import { SitePublishActions } from "../publish/actions.tsx";
@@ -97,15 +96,26 @@ export function SaveStatus({ className }: { className?: string }) {
   );
 }
 
-/** The conflicts of the draft, as an alert with the two ways out. */
-export function ConflictAlerts() {
+/**
+ * The conflicts of a draft, as an alert each with the two ways out. `fields` is the sentence for a
+ * conflict that touches fields, given their names.
+ */
+export function ConflictAlerts<K extends string>({
+  conflicts,
+  store,
+  fields,
+  className,
+}: {
+  conflicts: readonly Conflict<unknown, K>[];
+  store: { resolve(key: K, choice: "theirs" | "mine"): void };
+  fields: (names: string[]) => string;
+  className: string;
+}) {
   const t = useT();
-  const store = useDraftStore();
-  const { conflicts } = useSaveState();
   if (!conflicts.length) return null;
   return (
-    <div className="flex flex-col gap-2">
-      {conflicts.map((c: Conflict) => (
+    <div className={className}>
+      {conflicts.map((c) => (
         <Alert
           key={c.key}
           tone="danger"
@@ -124,9 +134,7 @@ export function ConflictAlerts() {
           {c.touches.blocks.length ? (
             <p>{t(SH.conflictBlocks, { count: c.touches.blocks.length })}</p>
           ) : null}
-          {c.touches.fields.length ? (
-            <p>{t(SH.conflictFields, { fields: c.touches.fields.join(", ") })}</p>
-          ) : null}
+          {c.touches.fields.length ? <p>{fields(c.touches.fields)}</p> : null}
         </Alert>
       ))}
     </div>
@@ -216,8 +224,8 @@ export function SiteHeader() {
   // the store after the published state is read again).
   const site = useSiteOrNull();
   const live = site?.liveVersion ?? null;
+  const store = useDraftStore();
   const { conflicts } = useSaveState();
-  const end = useContext(HeaderEndSlotContext);
   // The top bar is one line, and the screen's title in it comes first: under the desktop width
   // the save state is only announced and the published state keeps its version and an icon.
   const bar = (
@@ -240,14 +248,15 @@ export function SiteHeader() {
   return (
     <header>
       <h1 className="sr-only">{t(SH.title)}</h1>
-      {end === undefined ? (
-        <div className="mb-3 flex flex-wrap items-center justify-end gap-2">{bar}</div>
-      ) : end ? (
-        createPortal(bar, end)
-      ) : null}
+      <HeaderEnd>{bar}</HeaderEnd>
       {conflicts.length ? (
         <div className="mb-4">
-          <ConflictAlerts />
+          <ConflictAlerts
+            conflicts={conflicts}
+            store={store}
+            fields={(fields) => t(SH.conflictFields, { fields: fields.join(", ") })}
+            className="flex flex-col gap-2"
+          />
         </div>
       ) : null}
     </header>

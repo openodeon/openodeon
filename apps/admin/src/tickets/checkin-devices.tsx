@@ -32,7 +32,7 @@ import {
   Tr,
 } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
-import { Ban, Check, Copy, Pencil, Plus, RefreshCw, Smartphone, X } from "lucide-react";
+import { Ban, Pencil, Plus, RefreshCw, Smartphone, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
@@ -49,7 +49,7 @@ import {
   PrimaryActionButton,
   useDocumentTitle,
 } from "../shell/page.tsx";
-import { SP } from "../site/publish/share-preview.tsx";
+import { CopyLink, SP } from "../site/publish/share-preview.tsx";
 import { CheckInForbidden, CheckInTabs, CI, useListName, useListViews } from "./checkin.tsx";
 import { checkInDevicesQuery, checkInInvitesQuery, checkInKeys } from "./queries.ts";
 import { Radios } from "./shared.tsx";
@@ -622,36 +622,10 @@ function InviteLink({
   const t = useT();
   const f = useFormat();
   const ctx = useEventCtx();
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // The field is selectable: the person copies it themselves.
-    }
-  };
   return (
     <div className="flex flex-col gap-4" data-testid="invite-link">
       <p className="text-sm">{t(DV.inviteSend, { name })}</p>
-      <Field label={t(DV.inviteLink)}>
-        <Input
-          readOnly
-          value={link}
-          className="font-mono text-xs"
-          onFocus={(e) => e.currentTarget.select()}
-        />
-      </Field>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" onClick={() => void copy()}>
-          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          {copied ? t(SP.copied) : t(SP.copy)}
-        </Button>
-        <span role="status" className="sr-only">
-          {copied ? t(SP.copied) : ""}
-        </span>
-      </div>
+      <CopyLink label={t(DV.inviteLink)} url={link} />
       <p className="text-sm">{t(SP.expires, { when: f.dateTime(expiresAt, ctx.timeZone) })}</p>
       <Alert tone="warning">{t(DV.inviteOnce)}</Alert>
       <div className="flex justify-end">

@@ -15,7 +15,7 @@
  * edits again unless someone changed a field they change; the map's row is also written by the
  * tiles job (`tiles`), which no edit touches, so its `412` passes without a word.
  */
-import { canonicalJson, type MapGeometry, type MapTarget } from "@openodeon/schema";
+import { canonicalEqual, type MapGeometry, type MapTarget } from "@openodeon/schema";
 import type { MapFeatureResource, EventMapResource } from "@openodeon/sdk";
 import type { DocModel, StoredDoc } from "../editor/doc-store.ts";
 import type { Touches } from "../editor/edits.ts";
@@ -62,8 +62,6 @@ export class MapEditError extends Error {
   }
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 /** `value` with a merge patch applied: `null` removes a field, anything else replaces it. */
 export function applyPatch(
   value: Record<string, unknown>,
@@ -89,7 +87,7 @@ const SERVER_FIELDS = new Set(["updatedAt", "createdAt", "schemaVersion", "tiles
 
 function changedFields(a: Record<string, unknown> | null, b: Record<string, unknown> | null) {
   const keys = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})]);
-  return [...keys].filter((k) => !SERVER_FIELDS.has(k) && !same(a?.[k], b?.[k]));
+  return [...keys].filter((k) => !SERVER_FIELDS.has(k) && !canonicalEqual(a?.[k], b?.[k]));
 }
 
 /** A geometry checked against the schema's limits and stored as the API stores it. */

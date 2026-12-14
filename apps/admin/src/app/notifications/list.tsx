@@ -4,30 +4,16 @@
  * list is read again every few seconds while one is sending.
  */
 import { msg } from "@openodeon/i18n";
-import {
-  Alert,
-  Button,
-  EmptyState,
-  Input,
-  Select,
-  Spinner,
-  Table,
-  TBody,
-  Td,
-  Th,
-  THead,
-  Tr,
-} from "@openodeon/ui";
+import { EmptyState, Input, Select, Spinner, Table, TBody, Td, Th, THead, Tr } from "@openodeon/ui";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { BellRing, Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useOrg } from "../../auth/session.tsx";
 import { currentZone, pickText, useEventCtx } from "../../content/context.tsx";
-import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { DL } from "../../lists/data-list.tsx";
+import { DL, ListError, ListFooter } from "../../lists/data-list.tsx";
 import { useDebounced } from "../../lists/debounce.ts";
 import {
   FilterBar,
@@ -155,16 +141,7 @@ export function NotificationsScreen() {
         {q.isLoading ? (
           <Loading shape="table" />
         ) : q.error ? (
-          <Alert
-            tone="danger"
-            action={
-              <Button size="sm" variant="outline" onClick={() => void q.refetch()}>
-                {t(DL.retry)}
-              </Button>
-            }
-          >
-            {errorMessage(t, q.error)}
-          </Alert>
+          <ListError error={q.error} retry={() => void q.refetch()} />
         ) : items.length === 0 && (search || state) ? (
           <EmptyState
             icon={<Search />}
@@ -247,19 +224,7 @@ export function NotificationsScreen() {
                 })}
               </TBody>
             </Table>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-              <span role="status">{t(DL.shown, { count: items.length })}</span>
-              {q.hasNextPage ? (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => void q.fetchNextPage()}
-                  disabled={q.isFetchingNextPage}
-                >
-                  {t(DL.loadMore)}
-                </Button>
-              ) : null}
-            </div>
+            <ListFooter status={t(DL.shown, { count: items.length })} q={q} />
           </>
         )}
       </div>

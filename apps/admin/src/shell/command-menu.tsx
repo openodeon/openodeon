@@ -15,6 +15,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { editionDays, isVenue } from "../content/context.tsx";
 import { useFormat } from "../i18n/format.ts";
 import { useI18n, useT } from "../i18n/i18n.tsx";
+import { fold } from "../lists/fold.ts";
 import type { Nav } from "./layout.tsx";
 import { NAV_AREA_META, NAV_AREAS, NAV_GROUP_LABELS, NAV_GROUPS } from "./nav.ts";
 import { editionName, editionTarget, eventName, eventTarget } from "./scope.ts";
@@ -51,9 +52,6 @@ interface Option {
   to: string;
   current?: boolean;
 }
-
-/** Folded for matching: lower case, without accents. */
-const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
 /** The options whose label, group or hint holds every word typed, in their order. */
 function filter(options: Option[], query: string): Option[] {

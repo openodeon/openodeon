@@ -8,7 +8,7 @@
  * fields as `part:<name>` (a part of the document) and `screen:<id>` (a screen's title and
  * presence).
  */
-import type { AppIcon, AppTheme, StoredBlock } from "@openodeon/schema";
+import { canonicalEqual, type AppIcon, type AppTheme, type StoredBlock } from "@openodeon/schema";
 import type { DocModel } from "../../editor/doc-store.ts";
 import {
   applyBlockOp,
@@ -18,7 +18,6 @@ import {
   inverseBlockOp,
   isStructuralOp,
   mergeBlockPatches,
-  same,
   type BlockOp,
   type Touches,
 } from "../../editor/edits.ts";
@@ -221,7 +220,7 @@ export function appChanges(before: AppDoc, after: AppDoc): Touches {
   for (const id of new Set([...old.keys(), ...next.keys()])) {
     const a = old.get(id);
     const b = next.get(id);
-    if (!a || !b || !same(a.title, b.title)) fields.push(`screen:${id}`);
+    if (!a || !b || !canonicalEqual(a.title, b.title)) fields.push(`screen:${id}`);
     for (const block of changedBlockIds(a?.blocks, b?.blocks)) blocks.push(`${id}/${block}`);
   }
   const parts: AppPart[] = [
@@ -236,7 +235,7 @@ export function appChanges(before: AppDoc, after: AppDoc): Touches {
     "theme",
     "measurement",
   ];
-  for (const k of parts) if (!same(before[k], after[k])) fields.push(`part:${k}`);
+  for (const k of parts) if (!canonicalEqual(before[k], after[k])) fields.push(`part:${k}`);
   return { blocks, fields };
 }
 

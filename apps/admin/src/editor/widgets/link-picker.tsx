@@ -49,6 +49,7 @@ import { pickText, useLookup } from "../../content/context.tsx";
 import { W } from "../../forms/widget.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { useDebounced } from "../../lists/debounce.ts";
+import { fold } from "../../lists/fold.ts";
 import { PAGE_NOT_IN_NEXT } from "../status.ts";
 import { useEditorField } from "./context.ts";
 import { DETAIL_KEY, LK, useEntityKindLabel, useEntityOptions, usePages } from "./link-data.ts";
@@ -94,8 +95,6 @@ export function useChoiceLabel() {
   const entity = useEntityKindLabel();
   return (c: LinkChoice) => (isEntity(c) ? entity(c) : t(LK[c]));
 }
-
-const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
 /** What the picker says where a kind has nothing to list, in place of its own words. */
 export type LinkPickerEmpty = Partial<Record<LinkChoice, string>>;

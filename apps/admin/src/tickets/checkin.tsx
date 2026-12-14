@@ -46,7 +46,13 @@ import { addDays } from "@openodeon/schema";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
-import { editionDays, itemLabel, pickText, useEventCtx, useLookup } from "../content/context.tsx";
+import {
+  itemLabel,
+  pickText,
+  useEditionDays,
+  useEventCtx,
+  useLookup,
+} from "../content/context.tsx";
 import type { FieldDesc } from "../forms/describe.ts";
 import { useRecordDraft } from "../forms/record-draft.ts";
 import { fromZonedInput, toZonedInput } from "../forms/time.ts";
@@ -61,6 +67,7 @@ import {
   LoadError,
   PageHeader,
   PrimaryActionButton,
+  ScreenTabs,
   StatePanel,
   useDocumentTitle,
 } from "../shell/page.tsx";
@@ -72,7 +79,7 @@ import {
   checkInListsQuery,
   checkInOverviewQuery,
 } from "./queries.ts";
-import { FieldCheckbox, Radios, ScreenTabs } from "./shared.tsx";
+import { FieldCheckbox, Radios } from "./shared.tsx";
 
 export const CI = {
   title: msg("admin.nav.tickets_checkin", "Check-in"),
@@ -456,18 +463,6 @@ export function useAdmitsText(): (live: CheckInDeviceList) => string {
       : live.admits.kind === "day"
         ? t(CI.admitsDay, { day: f.date(live.admits.day) })
         : t(CI.admitsSession);
-}
-
-/** The edition's festival days, first to last; empty without dates. */
-function useEditionDays(): string[] {
-  const ctx = useEventCtx();
-  return useMemo(() => {
-    const days = ctx.edition ? editionDays(ctx.edition) : null;
-    if (!days) return [];
-    const out: string[] = [];
-    for (let d = days[0]; d <= days[1] && out.length < 400; d = addDays(d, 1)) out.push(d);
-    return out;
-  }, [ctx.edition]);
 }
 
 /** How many lists the screen shows at first, and more at each "Show more". */

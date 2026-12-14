@@ -58,7 +58,8 @@ export function appPreviewHtml(base: string, manifest: ClientManifest): string {
   ].join("\n");
 }
 
-function filesOf(dir: string): string[] {
+/** Every file under `dir`, at any depth. */
+export function filesOf(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     return statSync(path).isDirectory() ? filesOf(path) : [path];

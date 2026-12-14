@@ -12,7 +12,7 @@ import {
   updateBlock,
   type BlockPatch,
 } from "@openodeon/document";
-import { canonicalJson, type StoredBlock } from "@openodeon/schema";
+import { canonicalEqual, canonicalJson, type StoredBlock } from "@openodeon/schema";
 
 export type { BlockPatch };
 
@@ -64,15 +64,32 @@ export function diffMergePatch(before: unknown, after: unknown): Record<string, 
     } else if (isObject(a[k]) && isObject(b[k])) {
       const inner = diffMergePatch(a[k], b[k]);
       if (Object.keys(inner).length) out[k] = inner;
-    } else if (!same(a[k], b[k])) {
+    } else if (!canonicalEqual(a[k], b[k])) {
       out[k] = b[k];
     }
   }
   return out;
 }
 
-export const same = (a: unknown, b: unknown) =>
-  canonicalJson(a === undefined ? null : a) === canonicalJson(b === undefined ? null : b);
+/**
+ * The merge patch of a block's props that sets `props` (`undefined` removes one), empty when
+ * nothing changes. Throws when the block is not in `blocks`.
+ */
+export function propsPatch(
+  blocks: readonly StoredBlock[],
+  blockId: string,
+  props: Record<string, unknown>,
+): Record<string, unknown> {
+  const block = findBlock(blocks, blockId);
+  if (!block) throw new Error(`no block ${blockId}`);
+  const before: Record<string, unknown> = {};
+  const after: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(props)) {
+    before[k] = block.props[k];
+    after[k] = v ?? undefined;
+  }
+  return diffMergePatch(before, after);
+}
 
 /** Two pending updates of one block as one. */
 export function mergeBlockPatches(a: BlockPatch, b: BlockPatch): BlockPatch {

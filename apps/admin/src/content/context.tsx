@@ -1,4 +1,5 @@
 import {
+  addDays,
   flattenCollectionItem,
   presentCollectionItem,
   presentSession,
@@ -85,6 +86,18 @@ export function useEventCtx(): EventContextValue {
 
 export function useOptionalEventCtx(): EventContextValue | null {
   return useContext(Ctx);
+}
+
+/** The festival days of the current edition, first to last; empty for an edition without dates. */
+export function useEditionDays(): string[] {
+  const ctx = useEventCtx();
+  return useMemo(() => {
+    const days = ctx.edition ? editionDays(ctx.edition) : null;
+    if (!days) return [];
+    const out: string[] = [];
+    for (let d = days[0]; d <= days[1] && out.length < 400; d = addDays(d, 1)) out.push(d);
+    return out;
+  }, [ctx.edition]);
 }
 
 export function eventLocales(e: EventResource): string[] {

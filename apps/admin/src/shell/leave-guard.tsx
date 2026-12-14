@@ -15,11 +15,15 @@ export const LG = {
   discard: msg("admin.leave.discard", "Discard changes"),
 };
 
-/** `unsaved` is read when someone leaves, so it may look at state newer than the last render. */
-export function LeaveGuard({ unsaved }: { unsaved: () => boolean }) {
+/**
+ * `unsaved` is read when someone leaves, so it may look at state newer than the last render.
+ * `within` matches the addresses that do not count as leaving; without it, any other address does.
+ */
+export function LeaveGuard({ unsaved, within }: { unsaved: () => boolean; within?: RegExp }) {
   const t = useT();
   const blocker = useBlocker({
-    shouldBlockFn: ({ current, next }) => current.pathname !== next.pathname && unsaved(),
+    shouldBlockFn: ({ current, next }) =>
+      (within ? !within.test(next.pathname) : current.pathname !== next.pathname) && unsaved(),
     enableBeforeUnload: unsaved,
     withResolver: true,
   });

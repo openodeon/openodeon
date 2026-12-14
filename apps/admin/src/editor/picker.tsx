@@ -17,6 +17,7 @@ import { useOrg } from "../auth/session.tsx";
 import { editorFormsQuery } from "./queries.ts";
 import { pickText, useEventCtx, useLookup } from "../content/context.tsx";
 import { useT } from "../i18n/i18n.tsx";
+import { fold } from "../lists/fold.ts";
 import { useContentLocale } from "./state.tsx";
 import { StylePicker } from "./style-picker.tsx";
 import {
@@ -93,8 +94,6 @@ export function useStarter(
     [t, locale, pageId, screenId],
   );
 }
-
-const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
 export function BlockPicker({
   pageId,

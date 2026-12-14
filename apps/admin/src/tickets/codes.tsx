@@ -67,6 +67,7 @@ import {
   LoadError,
   PageHeader,
   PrimaryActionButton,
+  ScreenTabs,
   StatePanel,
   useDocumentTitle,
 } from "../shell/page.tsx";
@@ -79,7 +80,6 @@ import {
   NeedsSettings,
   Radios,
   TK,
-  ScreenTabs,
   useMoney,
   usePriceInvalid,
   useTicketSettings,

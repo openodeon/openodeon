@@ -8,13 +8,20 @@ import { msg } from "@openodeon/i18n";
 import { App, fieldMeta, type StoredBlock } from "@openodeon/schema";
 import type { AppDiff } from "@openodeon/sdk";
 import { Badge } from "@openodeon/ui";
-import { AlertTriangle, Contrast, FileMinus, FilePen, FilePlus, Languages } from "lucide-react";
+import { FileMinus, FilePen, FilePlus } from "lucide-react";
 import type { z } from "zod";
-import { useEventCtx } from "../../content/context.tsx";
-import { useLabel } from "../../forms/widget.ts";
-import { useFormat } from "../../i18n/format.ts";
-import { languageName, useI18n, useT, type T } from "../../i18n/i18n.tsx";
-import { blockLabel, D, DiffSection, FixLink, THEME_COLORS } from "../../site/publish/diff.tsx";
+import { useT, type T } from "../../i18n/i18n.tsx";
+import {
+  blockLabel,
+  ChangedItem,
+  ContrastWarnings,
+  D,
+  DiffSection,
+  FixLink,
+  StringsChanges,
+  TranslationWarnings,
+  WarningsLead,
+} from "../../site/publish/diff.tsx";
 import { appPartPath, useAppPaths } from "../shell/paths.ts";
 
 export const AD = {
@@ -103,7 +110,6 @@ export function AppDiffChanges({
   firstVersion?: boolean;
 }) {
   const t = useT();
-  const { locale: ui } = useI18n();
   const paths = useAppPaths();
   const names = (screenId: string, ids: string[]) => {
     const known = ids.map((id) => (lookup ? lookup(screenId, id) : null));
@@ -113,7 +119,6 @@ export function AppDiffChanges({
   };
   if (appDiffIsEmpty(diff)) return <p className="text-sm text-muted-foreground">{t(AD.nothing)}</p>;
   const { added, removed, changed } = diff.screens;
-  const stringLocales = [...new Set(diff.strings.map((s) => s.locale))];
   return (
     <div className="flex flex-col gap-4">
       {firstVersion ? <p className="text-sm text-muted-foreground">{t(AD.first)}</p> : null}
@@ -146,22 +151,14 @@ export function AppDiffChanges({
                 b.removed.length ? t(D.blocksRemoved, { count: b.removed.length }) : null,
               ].filter((x): x is string => x !== null);
               return (
-                <li key={s.id} className="flex flex-col gap-1 px-3 py-2">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <FilePen className="size-4 text-muted-foreground" aria-hidden="true" />
-                    <Badge tone="neutral">{t(AD.changed)}</Badge>
-                    <FixLink target={paths.screen(s.id)} onNavigate={onNavigate}>
-                      <bdi>{screenTitle(t, s.title)}</bdi>
-                    </FixLink>
-                  </span>
-                  {lines.length ? (
-                    <ul className="ms-6 list-disc ps-4 text-xs text-muted-foreground">
-                      {lines.map((l) => (
-                        <li key={l}>{l}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
+                <ChangedItem
+                  key={s.id}
+                  badge={t(AD.changed)}
+                  title={screenTitle(t, s.title)}
+                  target={paths.screen(s.id)}
+                  lines={lines}
+                  onNavigate={onNavigate}
+                />
               );
             })}
           </ul>
@@ -181,23 +178,12 @@ export function AppDiffChanges({
         </DiffSection>
       ) : null}
       {diff.strings.length ? (
-        <DiffSection icon={Languages} title={t(AD.strings)} testId="diff-strings">
-          <ul className="flex flex-col gap-1 text-sm">
-            {stringLocales.map((l) => (
-              <li key={l}>
-                {t(D.stringsCount, {
-                  language: languageName(l, ui),
-                  count: diff.strings.filter((s) => s.locale === l).length,
-                })}
-              </li>
-            ))}
-          </ul>
-          <span className="text-sm">
-            <FixLink target={paths.strings} onNavigate={onNavigate}>
-              {t(D.open)}
-            </FixLink>
-          </span>
-        </DiffSection>
+        <StringsChanges
+          title={t(AD.strings)}
+          strings={diff.strings}
+          target={paths.strings}
+          onNavigate={onNavigate}
+        />
       ) : null}
     </div>
   );
@@ -205,68 +191,22 @@ export function AppDiffChanges({
 
 /** The warnings: contrast and missing translations. A publish goes through. */
 export function AppDiffWarnings({ diff, onNavigate }: { diff: AppDiff; onNavigate?: () => void }) {
-  const t = useT();
-  const f = useFormat();
-  const ctx = useEventCtx();
-  const { locale: ui } = useI18n();
-  const label = useLabel();
   const paths = useAppPaths();
   const w = diff.warnings;
   const translations = w.translations.filter((x) => x.missing > 0);
   if (!w.contrast.length && !translations.length) return null;
-  const color = (k: string) => (THEME_COLORS[k] ? label(THEME_COLORS[k]) : k);
   return (
     <div className="flex flex-col gap-4" data-testid="diff-warnings">
-      <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-        <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
-        <span>
-          <span className="font-semibold text-foreground">{t(D.warnings)}.</span>{" "}
-          {t(D.warningsHint)}
-        </span>
-      </p>
+      <WarningsLead />
       {w.contrast.length ? (
-        <DiffSection
-          icon={Contrast}
-          tone="warning"
-          title={t(D.contrast, { count: w.contrast.length })}
-        >
-          <ul className="flex flex-col gap-1 text-sm">
-            {w.contrast.map((c) => (
-              <li key={`${c.text}:${c.on}`}>
-                {t(D.contrastPair, {
-                  text: color(c.text),
-                  on: color(c.on),
-                  ratio: f.number(Math.floor(c.ratio * 10) / 10),
-                })}
-              </li>
-            ))}
-          </ul>
-          <span className="text-sm">
-            <FixLink target={paths.theme} onNavigate={onNavigate}>
-              {t(D.fixColors)}
-            </FixLink>
-          </span>
-        </DiffSection>
+        <ContrastWarnings contrast={w.contrast} target={paths.theme} onNavigate={onNavigate} />
       ) : null}
       {translations.length ? (
-        <DiffSection icon={Languages} tone="warning" title={t(D.translations)}>
-          <p className="text-xs text-muted-foreground">
-            {t(D.translationsHint, { language: languageName(ctx.defaultLocale, ui) })}
-          </p>
-          <ul className="flex flex-col gap-1 text-sm" data-testid="diff-translations">
-            {translations.map((x) => (
-              <li key={x.locale} className="flex flex-wrap items-center gap-3">
-                <span className="font-medium">{languageName(x.locale, ui)}</span>
-                <span className="text-muted-foreground">
-                  {t(D.translationCounts, { missing: x.missing, outdated: 0 })}
-                </span>
-                <FixLink target={paths.screens} onNavigate={onNavigate}>
-                  {t(D.translate)}
-                </FixLink>
-              </li>
-            ))}
-          </ul>
-        </DiffSection>
+        <TranslationWarnings
+          translations={translations}
+          target={paths.screens}
+          onNavigate={onNavigate}
+        />
       ) : null}
     </div>
   );

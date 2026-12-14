@@ -14,7 +14,7 @@ import { useOrg } from "../auth/session.tsx";
 import { useEventCtx } from "../content/context.tsx";
 import { useFormat } from "../i18n/format.ts";
 import { useT } from "../i18n/i18n.tsx";
-import { StatePanel } from "../shell/page.tsx";
+import { ScreenTabs, StatePanel } from "../shell/page.tsx";
 import { formatMoney, inputToMinor, minorToInput } from "./money.ts";
 import { useTicketPaths } from "./paths.ts";
 import { settingsQuery } from "./queries.ts";
@@ -90,40 +90,6 @@ export function TypeTabs({ current }: { current: "types" | "pools" }) {
         { id: "pools", label: t(TK.pools), to: paths.pools },
       ]}
     />
-  );
-}
-
-/** The tabs of a screen: links, the current one marked for screen readers too. */
-export function ScreenTabs<Id extends string>({
-  label,
-  current,
-  tabs,
-}: {
-  label: string;
-  current: Id;
-  tabs: { id: Id; label: string; to: string }[];
-}) {
-  return (
-    <nav aria-label={label} className="mb-4 border-b">
-      <ul className="-mb-px flex flex-wrap gap-1">
-        {tabs.map((tab) => (
-          <li key={tab.id}>
-            <Link
-              to={tab.to}
-              aria-current={tab.id === current ? "page" : undefined}
-              className={cn(
-                "inline-flex h-9 items-center border-b-2 px-3 text-sm font-medium transition-colors",
-                tab.id === current
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
-              )}
-            >
-              {tab.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 

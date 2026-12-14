@@ -33,7 +33,7 @@ import {
 } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Cpu, Octagon, Plus, Rocket } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { AI } from "../app/settings/identity.tsx";
@@ -296,6 +296,38 @@ function Agents() {
   );
 }
 
+/** Which platforms, as a checkbox each; `invalid` says none is chosen. */
+function PlatformsField({
+  value,
+  onChange,
+  invalid,
+}: {
+  value: ("ios" | "android")[];
+  onChange: Dispatch<SetStateAction<("ios" | "android")[]>>;
+  invalid: boolean;
+}) {
+  const t = useT();
+  return (
+    <Field label={t(BA.platforms)} group error={invalid ? t(BA.platformsNone) : undefined}>
+      <div className="flex gap-4">
+        {(["ios", "android"] as const).map((p) => (
+          <label key={p} className="flex items-center gap-2 text-sm">
+            <Checkbox
+              checked={value.includes(p)}
+              onChange={(e) =>
+                onChange((x) =>
+                  e.currentTarget.checked ? [...new Set([...x, p])] : x.filter((y) => y !== p),
+                )
+              }
+            />
+            {t(p === "ios" ? AS.ios : AS.android)}
+          </label>
+        ))}
+      </div>
+    </Field>
+  );
+}
+
 function NewAgentForm({ onDone }: { onDone: (r: BuildAgentIssued) => void }) {
   const t = useT();
   const [name, setName] = useState("");
@@ -322,27 +354,11 @@ function NewAgentForm({ onDone }: { onDone: (r: BuildAgentIssued) => void }) {
       >
         <Input value={name} autoComplete="off" onChange={(e) => setName(e.target.value)} />
       </Field>
-      <Field
-        label={t(BA.platforms)}
-        group
-        error={errors.platforms ? t(BA.platformsNone) : undefined}
-      >
-        <div className="flex gap-4">
-          {(["ios", "android"] as const).map((p) => (
-            <label key={p} className="flex items-center gap-2 text-sm">
-              <Checkbox
-                checked={platforms.includes(p)}
-                onChange={(e) =>
-                  setPlatforms((x) =>
-                    e.currentTarget.checked ? [...new Set([...x, p])] : x.filter((y) => y !== p),
-                  )
-                }
-              />
-              {t(p === "ios" ? AS.ios : AS.android)}
-            </label>
-          ))}
-        </div>
-      </Field>
+      <PlatformsField
+        value={platforms}
+        onChange={setPlatforms}
+        invalid={Boolean(errors.platforms)}
+      />
       {create.error ? <Alert tone="danger">{errorMessage(t, create.error)}</Alert> : null}
       <div className="flex justify-end">
         <Button type="submit" disabled={create.isPending}>
@@ -601,27 +617,7 @@ function NewRolloutForm({ onDone }: { onDone: (r: BuildRolloutResult) => void })
           </Select>
         </Field>
       </div>
-      <Field
-        label={t(BA.platforms)}
-        group
-        error={platforms.length ? undefined : t(BA.platformsNone)}
-      >
-        <div className="flex gap-4">
-          {(["ios", "android"] as const).map((p) => (
-            <label key={p} className="flex items-center gap-2 text-sm">
-              <Checkbox
-                checked={platforms.includes(p)}
-                onChange={(e) =>
-                  setPlatforms((x) =>
-                    e.currentTarget.checked ? [...new Set([...x, p])] : x.filter((y) => y !== p),
-                  )
-                }
-              />
-              {t(p === "ios" ? AS.ios : AS.android)}
-            </label>
-          ))}
-        </div>
-      </Field>
+      <PlatformsField value={platforms} onChange={setPlatforms} invalid={platforms.length === 0} />
       {create.error ? <Alert tone="danger">{errorMessage(t, create.error)}</Alert> : null}
       <div className="flex justify-end">
         <Button type="submit" disabled={create.isPending}>

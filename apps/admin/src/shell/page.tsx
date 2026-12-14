@@ -26,6 +26,7 @@ import { createPortal } from "react-dom";
 import { errorCode } from "../api/client.ts";
 import { errorMessage } from "../i18n/errors.ts";
 import { useT } from "../i18n/i18n.tsx";
+import { Loading } from "./loading.tsx";
 import { navItemOfPath } from "./nav.ts";
 
 const P = {
@@ -229,6 +230,14 @@ export const HeaderSlotContext = createContext<HTMLElement | null | undefined>(u
  * and Publish), so they take no row of the page. `undefined` without a shell.
  */
 export const HeaderEndSlotContext = createContext<HTMLElement | null | undefined>(undefined);
+
+/** Puts a section's state and actions at the end of the shell's top bar; without a shell, in a row. */
+export function HeaderEnd({ children }: { children: ReactNode }) {
+  const end = useContext(HeaderEndSlotContext);
+  if (end === undefined)
+    return <div className="mb-3 flex flex-wrap items-center justify-end gap-2">{children}</div>;
+  return end ? createPortal(children, end) : null;
+}
 
 /**
  * Set by the shell: the two places of its top bar where a screen's actions go (`TopBarActions`),
@@ -497,6 +506,43 @@ export function PageHeader({
   );
 }
 
+/** The tabs of a screen: links, the current one marked for screen readers too. */
+export function ScreenTabs<Id extends string>({
+  label,
+  current,
+  tabs,
+  className = "mb-4 border-b",
+}: {
+  label: string;
+  current: Id;
+  tabs: { id: Id; label: string; to: string }[];
+  /** The classes of the `<nav>`. */
+  className?: string;
+}) {
+  return (
+    <nav aria-label={label} className={className}>
+      <ul className="-mb-px flex flex-wrap gap-1">
+        {tabs.map((tab) => (
+          <li key={tab.id}>
+            <Link
+              to={tab.to}
+              aria-current={tab.id === current ? "page" : undefined}
+              className={cn(
+                "inline-flex h-9 items-center border-b-2 px-3 text-sm font-medium transition-colors",
+                tab.id === current
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
+              )}
+            >
+              {tab.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export { Loading, type LoadingShape } from "./loading.tsx";
 
 /** What went wrong, as the person can act on it: a wrong address, a missing right, or the rest. */
@@ -686,4 +732,33 @@ export function LoadError({ error, retry }: { error: unknown; retry?: () => void
       {errorMessage(t, error)}
     </Alert>
   );
+}
+
+/** `children` once `store.load()` has succeeded; until then the loading state, or its error. */
+export function LoadedStore({
+  store,
+  children,
+}: {
+  store: { load(): Promise<unknown> };
+  children: ReactNode;
+}) {
+  const [state, setState] = useState<
+    { status: "loading" | "ready" } | { status: "failed"; error: unknown }
+  >({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setState({ status: "loading" });
+    store.load().then(
+      () => live && setState({ status: "ready" }),
+      (error: unknown) => live && setState({ status: "failed", error }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [store, attempt]);
+  if (state.status === "loading") return <Loading />;
+  if (state.status === "failed")
+    return <LoadError error={state.error} retry={() => setAttempt((n) => n + 1)} />;
+  return children;
 }

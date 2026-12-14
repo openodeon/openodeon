@@ -9,7 +9,6 @@ import {
   DocStore,
   RETRY_MS,
   SAVE_DELAY_MS,
-  type Conflict as DocConflict,
   type DocStoreOptions,
   type SaveState as DocSaveState,
 } from "../../editor/doc-store.ts";
@@ -37,7 +36,6 @@ export interface DraftApi {
   send(edit: Edit, ifMatch: string): Promise<PageDoc | SiteDoc>;
 }
 
-export type Conflict = DocConflict<PageDoc | SiteDoc, DocKey>;
 export type SaveState = DocSaveState<PageDoc | SiteDoc, DocKey>;
 
 export interface DraftOptions extends DocStoreOptions {

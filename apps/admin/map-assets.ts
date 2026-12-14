@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
+import { filesOf } from "./site-assets.ts";
 
 /**
  * The map's files in the admin, for the map editor: the icon sprite and the glyph
@@ -17,13 +18,6 @@ import type { Plugin } from "vite";
  */
 const ASSETS = "virtual:odeon-map-assets";
 const DIR = fileURLToPath(new URL("../../packages/map-style/assets", import.meta.url));
-
-function filesOf(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? filesOf(path) : [path];
-  });
-}
 
 const relName = (file: string) => relative(DIR, file).split(sep).join("/");
 

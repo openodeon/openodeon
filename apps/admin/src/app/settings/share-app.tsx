@@ -12,8 +12,6 @@ import {
   Badge,
   Button,
   Dialog,
-  Field,
-  Input,
   Table,
   TBody,
   Td,
@@ -24,13 +22,13 @@ import {
 } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, Copy, Share2 } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { useT } from "../../i18n/i18n.tsx";
 import { LoadError, Loading } from "../../shell/page.tsx";
-import { SP } from "../../site/publish/share-preview.tsx";
+import { CopyLink } from "../../site/publish/share-preview.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import { appIdentityQuery } from "../queries.ts";
 import { AS } from "./shared.tsx";
@@ -125,7 +123,6 @@ function ShareBody({ close }: { close: () => void }) {
 function Share({ identity, close }: { identity: AppIdentity; close: () => void }) {
   const t = useT();
   const paths = useAppPaths();
-  const [copied, setCopied] = useState(false);
   const { url, hosts, claimed } = identity.appLink;
   const toIdentity = (
     <Link to={paths.settings} onClick={close} className="text-sm ui-link">
@@ -140,15 +137,6 @@ function Share({ identity, close }: { identity: AppIdentity; close: () => void }
       </div>
     );
   }
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // The field is selectable: the person copies it themselves.
-    }
-  };
   const stores =
     identity.iosStoreListed && identity.androidStoreListed
       ? SA.storesBoth
@@ -173,24 +161,7 @@ function Share({ identity, close }: { identity: AppIdentity; close: () => void }
         </div>
         <figcaption className="text-center text-xs text-muted-foreground">{t(SA.scan)}</figcaption>
       </figure>
-      <Field label={t(SA.link)}>
-        <Input
-          readOnly
-          value={url}
-          className="font-mono text-xs"
-          onFocus={(e) => e.currentTarget.select()}
-          data-testid="app-share-link"
-        />
-      </Field>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" onClick={() => void copy()}>
-          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          {copied ? t(SP.copied) : t(SP.copy)}
-        </Button>
-        <span role="status" className="sr-only">
-          {copied ? t(SP.copied) : ""}
-        </span>
-      </div>
+      <CopyLink label={t(SA.link)} url={url} testId="app-share-link" />
 
       <section className="flex flex-col gap-1.5" data-testid="app-share-stores">
         <h3 className="text-sm font-medium">{t(SA.stores)}</h3>

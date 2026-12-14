@@ -50,7 +50,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -59,6 +58,7 @@ import { APP_TEXT, appTranslator } from "../../editor/preview/app-strings.ts";
 import { usePreviewEngine, type Engine } from "../../editor/preview/context.tsx";
 import type { AppRenderOutcome } from "../../editor/preview/engine.ts";
 import { PreviewBar } from "../../editor/preview-bar.tsx";
+import { useBoxSize } from "../../shell/box-size.ts";
 import { useLatest } from "../../shell/latest.ts";
 import { HeaderEndSlotContext } from "../../shell/page.tsx";
 import { LivePreview } from "../../editor/preview/live-preview.ts";
@@ -394,17 +394,7 @@ function Phone({
   );
 
   // The phone scaled down to the box it sits in.
-  const box = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  useEffect(() => {
-    const el = box.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(([entry]) => {
-      if (entry) setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const { box, size } = useBoxSize();
   const frameW = PHONE.width + 20;
   const frameH = PHONE.height + 20;
   const scale = size.width

@@ -3,14 +3,14 @@
  * what goes live, what stops it and what to check, takes an optional note, then publishes and says
  * which version is live. A refused publish says why and where to fix it.
  */
-import { msg } from "@openodeon/i18n";
+import { msg, type MessageDescriptor } from "@openodeon/i18n";
 import type { StoredBlock } from "@openodeon/schema";
 import type { SiteDiff, SiteLive } from "@openodeon/sdk";
 import { Alert, Badge, Button, Dialog, Field, Spinner, Textarea } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, History } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { api, errorCode, OdeonApiError } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { pickText, useEventCtx } from "../../content/context.tsx";
@@ -111,6 +111,82 @@ export function useFormNames(diff: SiteDiff | undefined) {
   return (formId: string) => q.data?.items.find((f) => f.id === formId)?.name ?? null;
 }
 
+/** Sends what waits to be saved when the dialog opens: true once that is done, or has failed. */
+export function useFlushed(flush: () => Promise<void>): boolean {
+  const [flushed, setFlushed] = useState(false);
+  // Pending edits go first: the diff and the publish read what the server holds.
+  useEffect(() => {
+    let live = true;
+    void flush().finally(() => live && setFlushed(true));
+    return () => {
+      live = false;
+    };
+  }, [flush]);
+  return flushed;
+}
+
+/** The version live now, and the one this publish makes. */
+export function PublishVersions({
+  diff,
+}: {
+  diff: { from: number | null; nextVersion: number | null; unchanged: boolean };
+}) {
+  const t = useT();
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <Badge tone={diff.from ? "success" : "neutral"}>
+        {diff.from ? t(PD.live, { version: diff.from }) : t(PD.never)}
+      </Badge>
+      {diff.nextVersion && !diff.unchanged ? (
+        <span className="text-muted-foreground">{t(PD.next, { version: diff.nextVersion })}</span>
+      ) : null}
+    </div>
+  );
+}
+
+/** What a publish ended with: the version live, the way to the versions, and Close. */
+export function PublishDone({
+  live,
+  done,
+  hint,
+  versions,
+  close,
+  testId,
+}: {
+  live: { status: string; liveVersion: number | null };
+  done: MessageDescriptor;
+  hint: MessageDescriptor;
+  /** The link to the published versions. */
+  versions: ReactNode;
+  close: () => void;
+  testId: string;
+}) {
+  const t = useT();
+  return (
+    <div className="flex flex-col gap-4" data-testid={testId}>
+      <div role="status" className="flex items-start gap-3 rounded-md bg-success-soft p-3">
+        <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
+        <div className="flex flex-col gap-1">
+          <p className="font-semibold">
+            {live.status === "unchanged"
+              ? t(PD.unchanged, { version: live.liveVersion ?? 0 })
+              : t(done, { version: live.liveVersion ?? 0 })}
+          </p>
+          {live.status === "published" ? (
+            <p className="text-sm text-muted-foreground">{t(hint)}</p>
+          ) : null}
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        {versions}
+        <Button onClick={close} autoFocus>
+          {t(PD.close)}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 type Outcome =
   | { kind: "done"; live: SiteLive }
   | { kind: "invalid_blocks"; pages: string[]; blocks: string[] }
@@ -143,19 +219,10 @@ function PublishReview({ close }: { close: () => void }) {
   const save = useSaveState();
   const paths = useSitePaths();
   const liveMoved = useLiveMoved();
-  const [flushed, setFlushed] = useState(false);
+  const flushed = useFlushed(flush);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
-
-  // Pending edits go first: the diff and the publish read what the server holds.
-  useEffect(() => {
-    let live = true;
-    void flush().finally(() => live && setFlushed(true));
-    return () => {
-      live = false;
-    };
-  }, [flush]);
 
   const q = useQuery({ ...sitePublishDiffQuery(org.id, ctx.event.id), enabled: flushed });
   const diff = q.data;
@@ -195,35 +262,24 @@ function PublishReview({ close }: { close: () => void }) {
     }
   };
 
+  const versions = (
+    <Button variant="ghost" asChild>
+      <Link to={paths.versions} onClick={close}>
+        <History aria-hidden="true" />
+        {t(PD.versions)}
+      </Link>
+    </Button>
+  );
   if (outcome?.kind === "done") {
-    const { live } = outcome;
     return (
-      <div className="flex flex-col gap-4" data-testid="publish-done">
-        <div role="status" className="flex items-start gap-3 rounded-md bg-success-soft p-3">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-          <div className="flex flex-col gap-1">
-            <p className="font-semibold">
-              {live.status === "unchanged"
-                ? t(PD.unchanged, { version: live.liveVersion ?? 0 })
-                : t(PD.done, { version: live.liveVersion ?? 0 })}
-            </p>
-            {live.status === "published" ? (
-              <p className="text-sm text-muted-foreground">{t(PD.doneHint)}</p>
-            ) : null}
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-between gap-2">
-          <Button variant="ghost" asChild>
-            <Link to={paths.versions} onClick={close}>
-              <History aria-hidden="true" />
-              {t(PD.versions)}
-            </Link>
-          </Button>
-          <Button onClick={close} autoFocus>
-            {t(PD.close)}
-          </Button>
-        </div>
-      </div>
+      <PublishDone
+        live={outcome.live}
+        done={PD.done}
+        hint={PD.doneHint}
+        versions={versions}
+        close={close}
+        testId="publish-done"
+      />
     );
   }
 
@@ -241,16 +297,7 @@ function PublishReview({ close }: { close: () => void }) {
         <Alert tone="danger">{errorMessage(t, q.error)}</Alert>
       ) : diff ? (
         <>
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <Badge tone={diff.from ? "success" : "neutral"}>
-              {diff.from ? t(PD.live, { version: diff.from }) : t(PD.never)}
-            </Badge>
-            {diff.nextVersion && !diff.unchanged ? (
-              <span className="text-muted-foreground">
-                {t(PD.next, { version: diff.nextVersion })}
-              </span>
-            ) : null}
-          </div>
+          <PublishVersions diff={diff} />
           {unsaved ? <Alert tone="warning">{t(PD.notSaved)}</Alert> : null}
           {outcome?.kind === "changed" ? (
             <Alert tone="warning">
@@ -329,12 +376,7 @@ function PublishReview({ close }: { close: () => void }) {
         </>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-        <Button variant="ghost" asChild>
-          <Link to={paths.versions} onClick={close}>
-            <History aria-hidden="true" />
-            {t(PD.versions)}
-          </Link>
-        </Button>
+        {versions}
         <div className="flex flex-wrap items-center gap-2">
           {diff && blocked ? (
             <span className="text-xs text-muted-foreground">{t(PD.blocked)}</span>

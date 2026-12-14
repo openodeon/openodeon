@@ -2,7 +2,6 @@
  * The draft store in React: one store per event, made by `SiteDraftProvider` (the site screens'
  * layout), read through hooks that re-render only what they read.
  */
-import { findBlock } from "@openodeon/document";
 import type { StoredBlock } from "@openodeon/schema";
 import {
   createContext,
@@ -18,7 +17,7 @@ import { useAnnounce } from "../../editor/announce.tsx";
 import { HI, useHistoryKeys } from "../../editor/history.tsx";
 import { useT } from "../../i18n/i18n.tsx";
 import { BlockDocsProvider, type BlockDocs } from "../../editor/blocks.tsx";
-import { diffMergePatch } from "../../editor/edits.ts";
+import { propsPatch } from "../../editor/edits.ts";
 import {
   pageKey,
   type BlockPatch,
@@ -225,15 +224,7 @@ export function useDraftActions(): DraftActions {
       applyBlockEdit: (pageId, blockId, patch) =>
         store.apply({ kind: "block.update", pageId, blockId, patch }),
       setBlockProps: (pageId, blockId, props) => {
-        const block = findBlock(store.page(pageId)?.blocks ?? [], blockId);
-        if (!block) throw new Error(`no block ${blockId}`);
-        const before: Record<string, unknown> = {};
-        const after: Record<string, unknown> = {};
-        for (const [k, v] of Object.entries(props)) {
-          before[k] = block.props[k];
-          after[k] = v ?? undefined;
-        }
-        const patch = diffMergePatch(before, after);
+        const patch = propsPatch(store.page(pageId)?.blocks ?? [], blockId, props);
         if (Object.keys(patch).length)
           store.apply({ kind: "block.update", pageId, blockId, patch: { props: patch } });
       },

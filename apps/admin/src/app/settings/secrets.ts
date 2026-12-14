@@ -3,12 +3,12 @@
  * before anything is sent: the server checks the keys themselves, these catch the wrong file. Each
  * answers an error code, or what it could read.
  */
+import { isUuidShaped } from "@openodeon/schema";
 
 /** Apple's ids of keys and teams: ten capital letters and digits. */
 export const APPLE_ID = /^[A-Z0-9]{10}$/;
 /** A bundle id or an Android application id: reverse DNS, at least two parts. */
 export const APP_ID = /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)+$/;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type SecretError =
   | "empty"
@@ -92,4 +92,4 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export const isUuid = (s: string) => UUID.test(s.trim());
+export const isUuid = (s: string) => isUuidShaped(s.trim());

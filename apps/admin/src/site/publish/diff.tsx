@@ -283,6 +283,160 @@ export function DiffSection({
   );
 }
 
+/** A changed page or screen, linked, with what changed in it. */
+export function ChangedItem({
+  badge,
+  title,
+  target,
+  lines,
+  onNavigate,
+}: {
+  badge: string;
+  title: string;
+  target: Target | string;
+  lines: string[];
+  onNavigate?: (() => void) | undefined;
+}) {
+  return (
+    <li className="flex flex-col gap-1 px-3 py-2">
+      <span className="flex flex-wrap items-center gap-2">
+        <FilePen className="size-4 text-muted-foreground" aria-hidden="true" />
+        <Badge tone="neutral">{badge}</Badge>
+        <FixLink target={target} onNavigate={onNavigate}>
+          <bdi>{title}</bdi>
+        </FixLink>
+      </span>
+      {lines.length ? (
+        <ul className="ms-6 list-disc ps-4 text-xs text-muted-foreground">
+          {lines.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
+/** The changed texts of the interface, counted by language, with a link to them. */
+export function StringsChanges({
+  title,
+  strings,
+  target,
+  onNavigate,
+}: {
+  title: string;
+  strings: readonly { locale: string }[];
+  target: Target | string;
+  onNavigate?: (() => void) | undefined;
+}) {
+  const t = useT();
+  const { locale: ui } = useI18n();
+  const stringLocales = [...new Set(strings.map((s) => s.locale))];
+  return (
+    <DiffSection icon={Languages} title={title} testId="diff-strings">
+      <ul className="flex flex-col gap-1 text-sm">
+        {stringLocales.map((l) => (
+          <li key={l}>
+            {t(D.stringsCount, {
+              language: languageName(l, ui),
+              count: strings.filter((s) => s.locale === l).length,
+            })}
+          </li>
+        ))}
+      </ul>
+      <span className="text-sm">
+        <FixLink target={target} onNavigate={onNavigate}>
+          {t(D.open)}
+        </FixLink>
+      </span>
+    </DiffSection>
+  );
+}
+
+/** What heads the warnings: that a publish goes through them. */
+export function WarningsLead() {
+  const t = useT();
+  return (
+    <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+      <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
+      <span>
+        <span className="font-semibold text-foreground">{t(D.warnings)}.</span> {t(D.warningsHint)}
+      </span>
+    </p>
+  );
+}
+
+/** The theme's color pairs that are hard to read, with a link to the theme. */
+export function ContrastWarnings({
+  contrast,
+  target,
+  onNavigate,
+}: {
+  contrast: readonly { text: string; on: string; ratio: number }[];
+  target: Target | string;
+  onNavigate?: (() => void) | undefined;
+}) {
+  const t = useT();
+  const f = useFormat();
+  const label = useLabel();
+  const color = (k: string) => (THEME_COLORS[k] ? label(THEME_COLORS[k]) : k);
+  return (
+    <DiffSection icon={Contrast} tone="warning" title={t(D.contrast, { count: contrast.length })}>
+      <ul className="flex flex-col gap-1 text-sm">
+        {contrast.map((c) => (
+          <li key={`${c.text}:${c.on}`}>
+            {t(D.contrastPair, {
+              text: color(c.text),
+              on: color(c.on),
+              ratio: f.number(Math.floor(c.ratio * 10) / 10),
+            })}
+          </li>
+        ))}
+      </ul>
+      <span className="text-sm">
+        <FixLink target={target} onNavigate={onNavigate}>
+          {t(D.fixColors)}
+        </FixLink>
+      </span>
+    </DiffSection>
+  );
+}
+
+/** The languages with texts missing or out of date, each with a link to translate them. */
+export function TranslationWarnings({
+  translations,
+  target,
+  onNavigate,
+}: {
+  translations: readonly { locale: string; missing: number; outdated?: number | undefined }[];
+  target: Target | string;
+  onNavigate?: (() => void) | undefined;
+}) {
+  const t = useT();
+  const ctx = useEventCtx();
+  const { locale: ui } = useI18n();
+  return (
+    <DiffSection icon={Languages} tone="warning" title={t(D.translations)}>
+      <p className="text-xs text-muted-foreground">
+        {t(D.translationsHint, { language: languageName(ctx.defaultLocale, ui) })}
+      </p>
+      <ul className="flex flex-col gap-1 text-sm" data-testid="diff-translations">
+        {translations.map((x) => (
+          <li key={x.locale} className="flex flex-wrap items-center gap-3">
+            <span className="font-medium">{languageName(x.locale, ui)}</span>
+            <span className="text-muted-foreground">
+              {t(D.translationCounts, { missing: x.missing, outdated: x.outdated ?? 0 })}
+            </span>
+            <FixLink target={target} onNavigate={onNavigate}>
+              {t(D.translate)}
+            </FixLink>
+          </li>
+        ))}
+      </ul>
+    </DiffSection>
+  );
+}
+
 const pageTitle = (t: T, title: string | null) => title || t(D.untitled);
 
 /** What goes live: pages, site settings, addresses and site texts. */
@@ -309,7 +463,6 @@ export function DiffChanges({
   };
   if (diffIsEmpty(diff)) return <p className="text-sm text-muted-foreground">{t(D.nothing)}</p>;
   const { added, removed, changed } = diff.pages;
-  const stringLocales = [...new Set(diff.strings.map((s) => s.locale))];
   const titleOf = (pageId: string) =>
     [...added, ...removed, ...changed].find((p) => p.id === pageId)?.title ?? null;
   return (
@@ -346,22 +499,14 @@ export function DiffChanges({
                 b.removed.length ? t(D.blocksRemoved, { count: b.removed.length }) : null,
               ].filter((x): x is string => x !== null);
               return (
-                <li key={p.id} className="flex flex-col gap-1 px-3 py-2">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <FilePen className="size-4 text-muted-foreground" aria-hidden="true" />
-                    <Badge tone="neutral">{t(D.pageChanged)}</Badge>
-                    <FixLink target={paths.page(p.id)} onNavigate={onNavigate}>
-                      <bdi>{pageTitle(t, p.title)}</bdi>
-                    </FixLink>
-                  </span>
-                  {lines.length ? (
-                    <ul className="ms-6 list-disc ps-4 text-xs text-muted-foreground">
-                      {lines.map((l) => (
-                        <li key={l}>{l}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
+                <ChangedItem
+                  key={p.id}
+                  badge={t(D.pageChanged)}
+                  title={pageTitle(t, p.title)}
+                  target={paths.page(p.id)}
+                  lines={lines}
+                  onNavigate={onNavigate}
+                />
               );
             })}
           </ul>
@@ -402,23 +547,12 @@ export function DiffChanges({
         </DiffSection>
       ) : null}
       {diff.strings.length ? (
-        <DiffSection icon={Languages} title={t(D.strings)} testId="diff-strings">
-          <ul className="flex flex-col gap-1 text-sm">
-            {stringLocales.map((l) => (
-              <li key={l}>
-                {t(D.stringsCount, {
-                  language: languageName(l, ui),
-                  count: diff.strings.filter((s) => s.locale === l).length,
-                })}
-              </li>
-            ))}
-          </ul>
-          <span className="text-sm">
-            <FixLink target={paths.strings} onNavigate={onNavigate}>
-              {t(D.open)}
-            </FixLink>
-          </span>
-        </DiffSection>
+        <StringsChanges
+          title={t(D.strings)}
+          strings={diff.strings}
+          target={paths.strings}
+          onNavigate={onNavigate}
+        />
       ) : null}
     </div>
   );
@@ -504,8 +638,6 @@ export function DiffWarnings({
   const t = useT();
   const f = useFormat();
   const ctx = useEventCtx();
-  const { locale: ui } = useI18n();
-  const label = useLabel();
   const paths = useSitePaths();
   const w = diff.warnings;
   if (!hasWarnings(diff)) return null;
@@ -518,13 +650,7 @@ export function DiffWarnings({
   const translations = w.translations.filter((x) => x.missing > 0 || (x.outdated ?? 0) > 0);
   return (
     <div className="flex flex-col gap-4" data-testid="diff-warnings">
-      <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-        <AlertTriangle className="size-4 text-warning" aria-hidden="true" />
-        <span>
-          <span className="font-semibold text-foreground">{t(D.warnings)}.</span>{" "}
-          {t(D.warningsHint)}
-        </span>
-      </p>
+      <WarningsLead />
       {w.links.length ? (
         <DiffSection icon={Link2Off} tone="warning" title={t(D.links, { count: w.links.length })}>
           <ul className="flex flex-col gap-1 text-sm">
@@ -574,28 +700,7 @@ export function DiffWarnings({
         </DiffSection>
       ) : null}
       {w.contrast.length ? (
-        <DiffSection
-          icon={Contrast}
-          tone="warning"
-          title={t(D.contrast, { count: w.contrast.length })}
-        >
-          <ul className="flex flex-col gap-1 text-sm">
-            {w.contrast.map((c) => (
-              <li key={`${c.text}:${c.on}`}>
-                {t(D.contrastPair, {
-                  text: THEME_COLORS[c.text] ? label(THEME_COLORS[c.text]) : c.text,
-                  on: THEME_COLORS[c.on] ? label(THEME_COLORS[c.on]) : c.on,
-                  ratio: f.number(Math.floor(c.ratio * 10) / 10),
-                })}
-              </li>
-            ))}
-          </ul>
-          <span className="text-sm">
-            <FixLink target={paths.theme} onNavigate={onNavigate}>
-              {t(D.fixColors)}
-            </FixLink>
-          </span>
-        </DiffSection>
+        <ContrastWarnings contrast={w.contrast} target={paths.theme} onNavigate={onNavigate} />
       ) : null}
       {w.privacy ? (
         <DiffSection icon={Cookie} tone="warning" title={t(D.privacy)}>
@@ -627,24 +732,11 @@ export function DiffWarnings({
         </DiffSection>
       ) : null}
       {translations.length ? (
-        <DiffSection icon={Languages} tone="warning" title={t(D.translations)}>
-          <p className="text-xs text-muted-foreground">
-            {t(D.translationsHint, { language: languageName(ctx.defaultLocale, ui) })}
-          </p>
-          <ul className="flex flex-col gap-1 text-sm" data-testid="diff-translations">
-            {translations.map((x) => (
-              <li key={x.locale} className="flex flex-wrap items-center gap-3">
-                <span className="font-medium">{languageName(x.locale, ui)}</span>
-                <span className="text-muted-foreground">
-                  {t(D.translationCounts, { missing: x.missing, outdated: x.outdated ?? 0 })}
-                </span>
-                <FixLink target={paths.translations} onNavigate={onNavigate}>
-                  {t(D.translate)}
-                </FixLink>
-              </li>
-            ))}
-          </ul>
-        </DiffSection>
+        <TranslationWarnings
+          translations={translations}
+          target={paths.translations}
+          onNavigate={onNavigate}
+        />
       ) : null}
     </div>
   );

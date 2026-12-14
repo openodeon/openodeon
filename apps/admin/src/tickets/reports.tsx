@@ -5,16 +5,15 @@
  * print, which the API serves under the member's session and the admin opens in a tab of its own.
  */
 import { msg } from "@openodeon/i18n";
-import { addDays } from "@openodeon/schema";
 import type { SalesReport } from "@openodeon/sdk";
 import { Alert, Button, Field, Select, Table, TBody, Td, Th, THead, Tr } from "@openodeon/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Download, ExternalLink, Printer, ShieldX } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
-import { editionDays, useEventCtx } from "../content/context.tsx";
+import { useEditionDays, useEventCtx } from "../content/context.tsx";
 import type { FieldDesc } from "../forms/describe.ts";
 import { RelationWidget } from "../forms/widgets/relations.tsx";
 import { errorMessage } from "../i18n/errors.ts";
@@ -183,25 +182,13 @@ function Exports() {
   );
 }
 
-/** The festival days of the edition, first to last; none for an edition without dates. */
-function useDays(): string[] {
-  const ctx = useEventCtx();
-  return useMemo(() => {
-    const d = ctx.edition ? editionDays(ctx.edition) : null;
-    if (!d) return [];
-    const out: string[] = [];
-    for (let x = d[0]; x <= d[1] && out.length < 400; x = addDays(x, 1)) out.push(x);
-    return out;
-  }, [ctx.edition]);
-}
-
 /** A session's or a day's list, as CSV or as a page to print. */
 export function DoorLists({ session }: { session?: string }) {
   const t = useT();
   const f = useFormat();
   const { locale } = useI18n();
   const ctx = useEventCtx();
-  const days = useDays();
+  const days = useEditionDays();
   const [of, setOf] = useState<"session" | "day">(session || days.length === 0 ? "session" : "day");
   const [sessionId, setSessionId] = useState<string | undefined>(session);
   const [day, setDay] = useState(days[0] ?? "");

@@ -410,7 +410,8 @@ function PaneHeader({
   );
 }
 
-function IconButton({
+/** A pane's icon button, named by its tooltip. */
+export function IconButton({
   label,
   onClick,
   children,

@@ -1,6 +1,4 @@
-import { canonicalJson } from "@openodeon/schema";
-
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
+import { canonicalEqual } from "@openodeon/schema";
 
 const blank = (v: unknown) => typeof v === "string" && v.trim() === "";
 
@@ -44,7 +42,7 @@ export function mergePatch(
   for (const f of fields) {
     const a = isEmpty(before[f]) ? undefined : before[f];
     const b = isEmpty(after[f]) ? undefined : after[f];
-    if (same(a, b)) continue;
+    if (canonicalEqual(a, b)) continue;
     patch[f] = b === undefined ? null : b;
   }
   return patch;

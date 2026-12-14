@@ -7,8 +7,8 @@
  */
 import { msg } from "@openodeon/i18n";
 import type { AppPreviewLink } from "@openodeon/sdk";
-import { Alert, Button, Dialog, Field, Input, Select, Tooltip, Skeleton } from "@openodeon/ui";
-import { Check, Copy, QrCode as QrIcon } from "lucide-react";
+import { Alert, Button, Dialog, Tooltip, Skeleton } from "@openodeon/ui";
+import { QrCode as QrIcon } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { api } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
@@ -17,7 +17,7 @@ import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { PD } from "../../site/publish/publish-dialog.tsx";
-import { SP } from "../../site/publish/share-preview.tsx";
+import { CopyLink, ExpiryField, SP } from "../../site/publish/share-preview.tsx";
 import { useAppStore } from "../draft/context.tsx";
 
 export const GO = {
@@ -49,16 +49,10 @@ export const GO = {
 };
 
 /**
- * The lifetimes, shortest first (a link cannot be taken back, so short ones come first).
- * The default is a day, the server's own: the person's own phone beside the laptop for a day of
- * editing, without Go saying "expired" in the middle of it. A link for someone else can be shorter.
+ * The default lifetime is a day, the server's own: the person's own phone beside the laptop for a
+ * day of editing, without Go saying "expired" in the middle of it. A link for someone else can be
+ * shorter.
  */
-const EXPIRIES = [
-  { seconds: 3_600, label: SP.hour },
-  { seconds: 86_400, label: SP.day },
-  { seconds: 259_200, label: SP.days3 },
-  { seconds: 604_800, label: SP.week },
-] as const;
 const DEFAULT_EXPIRY = 86_400;
 
 /** The encoder comes with the dialog, not with the phone: started when the dialog opens. */
@@ -121,7 +115,6 @@ function GoForm({ close }: { close: () => void }) {
   const [link, setLink] = useState<AppPreviewLink | null>(null);
   const [unsaved, setUnsaved] = useState(false);
   const [error, setError] = useState<unknown>(null);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     // Ready by the time the link is: the code shows with it, without a second wait.
@@ -144,16 +137,6 @@ function GoForm({ close }: { close: () => void }) {
       setBusy(false);
     }
   };
-  const copy = async () => {
-    if (!link) return;
-    try {
-      await navigator.clipboard.writeText(link.url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // The field is selectable: the person copies it themselves.
-    }
-  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -170,24 +153,7 @@ function GoForm({ close }: { close: () => void }) {
               {t(GO.scan)}
             </figcaption>
           </figure>
-          <Field label={t(GO.link)}>
-            <Input
-              readOnly
-              value={link.url}
-              className="font-mono text-xs"
-              onFocus={(e) => e.currentTarget.select()}
-              data-testid="go-link"
-            />
-          </Field>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" onClick={() => void copy()}>
-              {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-              {copied ? t(SP.copied) : t(SP.copy)}
-            </Button>
-            <span role="status" className="sr-only">
-              {copied ? t(SP.copied) : ""}
-            </span>
-          </div>
+          <CopyLink label={t(GO.link)} url={link.url} testId="go-link" />
           <div className="flex flex-col gap-1 text-sm">
             <p>{t(SP.expires, { when: f.dateTime(link.expiresAt) })}</p>
             <p className="text-muted-foreground">
@@ -209,19 +175,7 @@ function GoForm({ close }: { close: () => void }) {
             <p>{t(GO.live)}</p>
             <p>{t(GO.install)}</p>
           </div>
-          <Field label={t(SP.expiry)}>
-            <Select
-              value={expiresIn}
-              onChange={(e) => setExpiresIn(Number(e.target.value))}
-              className="w-auto min-w-32"
-            >
-              {EXPIRIES.map((x) => (
-                <option key={x.seconds} value={x.seconds}>
-                  {t(x.label)}
-                </option>
-              ))}
-            </Select>
-          </Field>
+          <ExpiryField value={expiresIn} onChange={setExpiresIn} />
           <p className="text-xs text-muted-foreground">{t(SP.noRevoke)}</p>
           {error ? <Alert tone="danger">{errorMessage(t, error)}</Alert> : null}
           <div className="flex flex-wrap justify-end gap-2">

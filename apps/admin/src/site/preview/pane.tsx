@@ -17,6 +17,7 @@ import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
+import { useBoxSize } from "../../shell/box-size.ts";
 import { useLatest } from "../../shell/latest.ts";
 import { useDraftStore } from "../draft/context.tsx";
 import { SharePreviewDialog } from "../publish/share-preview.tsx";
@@ -325,17 +326,7 @@ function LiveFrame({
   );
 
   // Scale the device width down to the pane.
-  const box = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  useEffect(() => {
-    const el = box.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(([entry]) => {
-      if (entry) setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const { box, size } = useBoxSize();
   // `auto` shows the widest device the pane keeps legible.
   const shownDevice = device === "auto" ? fitDevice(size.width) : device;
   const width = DEVICES[shownDevice];

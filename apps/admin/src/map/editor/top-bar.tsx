@@ -8,6 +8,7 @@ import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { resourceApi, type Resource } from "../../content/resources.ts";
 import { StatusActions } from "../../content/status.tsx";
+import { isMac } from "../../editor/history.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { HeaderEndSlotContext } from "../../shell/page.tsx";
@@ -15,7 +16,6 @@ import type { MapValue } from "../model.ts";
 import { mapKeys } from "../queries.ts";
 import type { MapStore } from "../store.ts";
 import { MS } from "../strings.ts";
-import { isMac } from "./keys.ts";
 
 /** From this width the save state and the actions fit in the shell's top bar beside the title. */
 const TOP_BAR_FROM = "(min-width: 1100px)";

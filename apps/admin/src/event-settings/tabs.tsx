@@ -5,12 +5,11 @@
  * to the event and not to the website. The Domains tab shows to roles with `settings:manage`; the
  * route still explains itself to the others.
  */
-import { msg, type MessageDescriptor } from "@openodeon/i18n";
-import { cn } from "@openodeon/ui";
-import { Link } from "@tanstack/react-router";
+import { msg } from "@openodeon/i18n";
 import { useOrg } from "../auth/session.tsx";
 import { isVenue, useEventCtx } from "../content/context.tsx";
 import { useT } from "../i18n/i18n.tsx";
+import { ScreenTabs } from "../shell/page.tsx";
 
 export const ES = {
   title: msg("admin.events.settings", "Event settings"),
@@ -34,33 +33,12 @@ export function EventSettingsTabs({ current }: { current: EventSettingsTab }) {
   const { org } = useOrg();
   const ctx = useEventCtx();
   const paths = eventSettingsPaths(org.slug, ctx.event.slug);
-  const tabs: { id: EventSettingsTab; label: MessageDescriptor; to: string }[] = [
-    { id: "general", label: ES.tabGeneral, to: paths.general },
-    { id: "activities", label: ES.tabActivities, to: paths.activities },
+  const tabs: { id: EventSettingsTab; label: string; to: string }[] = [
+    { id: "general", label: t(ES.tabGeneral), to: paths.general },
+    { id: "activities", label: t(ES.tabActivities), to: paths.activities },
     ...(isVenue(ctx.event)
-      ? [{ id: "edition" as const, label: ES.tabEdition, to: paths.edition }]
+      ? [{ id: "edition" as const, label: t(ES.tabEdition), to: paths.edition }]
       : []),
   ];
-  return (
-    <nav aria-label={t(ES.tabs)} className="mb-5 border-b">
-      <ul className="-mb-px flex flex-wrap gap-1">
-        {tabs.map((tab) => (
-          <li key={tab.id}>
-            <Link
-              to={tab.to}
-              aria-current={tab.id === current ? "page" : undefined}
-              className={cn(
-                "inline-flex h-9 items-center border-b-2 px-3 text-sm font-medium transition-colors",
-                tab.id === current
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
-              )}
-            >
-              {t(tab.label)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <ScreenTabs label={t(ES.tabs)} current={current} tabs={tabs} className="mb-5 border-b" />;
 }

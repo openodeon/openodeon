@@ -11,7 +11,7 @@
  * admission: add-ons are not sold yet, so `kind` is not asked either.
  */
 import { msg } from "@openodeon/i18n";
-import { addDays, currencyExponent as decimals, TicketType } from "@openodeon/schema";
+import { currencyExponent as decimals, TicketType } from "@openodeon/schema";
 import type { TicketTypeResource } from "@openodeon/sdk";
 import { Alert, Badge, Button, Field, Select } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,10 +23,10 @@ import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
 import { WithAuditLog } from "../audit/audit.tsx";
 import {
-  editionDays,
   invalidateLookups,
   isVenue,
   pickText,
+  useEditionDays,
   useEventCtx,
 } from "../content/context.tsx";
 import { EntityEditor } from "../content/editor.tsx";
@@ -345,18 +345,6 @@ function CopyFromEdition() {
       </ActionDialog>
     </>
   );
-}
-
-/** The festival days of the edition, first to last; empty for an edition without dates. */
-function useEditionDays(): string[] {
-  const ctx = useEventCtx();
-  return useMemo(() => {
-    const days = ctx.edition ? editionDays(ctx.edition) : null;
-    if (!days) return [];
-    const out: string[] = [];
-    for (let d = days[0]; d <= days[1] && out.length < 400; d = addDays(d, 1)) out.push(d);
-    return out;
-  }, [ctx.edition]);
 }
 
 /** What the type is valid for, and the days a day ticket lists. */

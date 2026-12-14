@@ -2,11 +2,11 @@
  * What the app's settings screens share: their tabs (identity, store accounts, push, usage
  * statistics), each a route of its own, and the notice for a role that may not see credentials.
  */
-import { msg, type MessageDescriptor } from "@openodeon/i18n";
+import { msg } from "@openodeon/i18n";
 import { Alert, cn } from "@openodeon/ui";
-import { Link } from "@tanstack/react-router";
 import { useId, type ReactNode } from "react";
 import { useT } from "../../i18n/i18n.tsx";
+import { ScreenTabs } from "../../shell/page.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 
 export const AS = {
@@ -33,34 +33,13 @@ export type SettingsTab = "identity" | "store" | "push" | "statistics";
 export function AppSettingsTabs({ current }: { current: SettingsTab }) {
   const t = useT();
   const paths = useAppPaths();
-  const tabs: { id: SettingsTab; label: MessageDescriptor; to: string }[] = [
-    { id: "identity", label: AS.tabIdentity, to: paths.settings },
-    { id: "store", label: AS.tabStore, to: paths.storeSettings },
-    { id: "push", label: AS.tabPush, to: paths.pushSettings },
-    { id: "statistics", label: AS.tabStatistics, to: paths.statisticsSettings },
+  const tabs: { id: SettingsTab; label: string; to: string }[] = [
+    { id: "identity", label: t(AS.tabIdentity), to: paths.settings },
+    { id: "store", label: t(AS.tabStore), to: paths.storeSettings },
+    { id: "push", label: t(AS.tabPush), to: paths.pushSettings },
+    { id: "statistics", label: t(AS.tabStatistics), to: paths.statisticsSettings },
   ];
-  return (
-    <nav aria-label={t(AS.tabs)} className="mb-5 border-b">
-      <ul className="-mb-px flex flex-wrap gap-1">
-        {tabs.map((tab) => (
-          <li key={tab.id}>
-            <Link
-              to={tab.to}
-              aria-current={tab.id === current ? "page" : undefined}
-              className={cn(
-                "inline-flex h-9 items-center border-b-2 px-3 text-sm font-medium transition-colors",
-                tab.id === current
-                  ? "border-primary text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
-              )}
-            >
-              {t(tab.label)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+  return <ScreenTabs label={t(AS.tabs)} current={current} tabs={tabs} className="mb-5 border-b" />;
 }
 
 /** A block of related fields or facts with its own heading. */

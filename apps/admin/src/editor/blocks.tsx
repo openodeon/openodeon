@@ -14,7 +14,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { diffMergePatch, type BlockOp, type BlockPatch } from "./edits.ts";
+import { propsPatch, type BlockOp, type BlockPatch } from "./edits.ts";
 
 export interface BlockDocs {
   subscribe(listener: () => void): () => void;
@@ -94,15 +94,7 @@ export function useBlockActions(): BlockActions {
       applyBlockEdit: (docId, blockId, patch) =>
         docs.apply(docId, { kind: "block.update", blockId, patch }),
       setBlockProps: (docId, blockId, props) => {
-        const block = findBlock(docs.blocks(docId) ?? [], blockId);
-        if (!block) throw new Error(`no block ${blockId}`);
-        const before: Record<string, unknown> = {};
-        const after: Record<string, unknown> = {};
-        for (const [k, v] of Object.entries(props)) {
-          before[k] = block.props[k];
-          after[k] = v ?? undefined;
-        }
-        const patch = diffMergePatch(before, after);
+        const patch = propsPatch(docs.blocks(docId) ?? [], blockId, props);
         if (Object.keys(patch).length)
           docs.apply(docId, { kind: "block.update", blockId, patch: { props: patch } });
       },

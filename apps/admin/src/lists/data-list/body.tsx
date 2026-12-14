@@ -45,20 +45,7 @@ export function ListBody({
   if (q.isLoading) {
     return <Loading shape="table" checkbox={withCheckbox} thumbnail={Boolean(spec.thumbnail)} />;
   }
-  if (q.error) {
-    return (
-      <Alert
-        tone="danger"
-        action={
-          <Button size="sm" variant="outline" onClick={() => void q.refetch()}>
-            {t(DL.retry)}
-          </Button>
-        }
-      >
-        {errorMessage(t, q.error)}
-      </Alert>
-    );
-  }
+  if (q.error) return <ListError error={q.error} retry={() => void q.refetch()} />;
   if (loaded.length === 0 && search) {
     return (
       <EmptyState
@@ -99,23 +86,57 @@ export function ListBody({
       ) : (
         <ListTable spec={spec} list={list} withCheckbox={withCheckbox} />
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-        <span role="status">
-          {shown.length === loaded.length
+      <ListFooter
+        status={
+          shown.length === loaded.length
             ? t(DL.shown, { count: loaded.length })
-            : t(DL.matching, { shown: shown.length, count: loaded.length })}
-        </span>
-        {q.hasNextPage ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => void q.fetchNextPage()}
-            disabled={q.isFetchingNextPage}
-          >
-            {t(DL.loadMore)}
-          </Button>
-        ) : null}
-      </div>
+            : t(DL.matching, { shown: shown.length, count: loaded.length })
+        }
+        q={q}
+      />
     </>
+  );
+}
+
+/** A list that failed to load, with a retry. */
+export function ListError({ error, retry }: { error: unknown; retry: () => void }) {
+  const t = useT();
+  return (
+    <Alert
+      tone="danger"
+      action={
+        <Button size="sm" variant="outline" onClick={retry}>
+          {t(DL.retry)}
+        </Button>
+      }
+    >
+      {errorMessage(t, error)}
+    </Alert>
+  );
+}
+
+/** Under a list: how many items it shows, and "Load more" while the server has more. */
+export function ListFooter({
+  status,
+  q,
+}: {
+  status: string;
+  q: { hasNextPage: boolean; isFetchingNextPage: boolean; fetchNextPage: () => Promise<unknown> };
+}) {
+  const t = useT();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+      <span role="status">{status}</span>
+      {q.hasNextPage ? (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => void q.fetchNextPage()}
+          disabled={q.isFetchingNextPage}
+        >
+          {t(DL.loadMore)}
+        </Button>
+      ) : null}
+    </div>
   );
 }

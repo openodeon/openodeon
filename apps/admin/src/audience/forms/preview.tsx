@@ -30,6 +30,7 @@ import {
 import { api, errorCode } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
+import { useBoxSize } from "../../shell/box-size.ts";
 import { useLatest } from "../../shell/latest.ts";
 import { formKeys, formLinkQuery } from "./queries.ts";
 import {
@@ -430,17 +431,7 @@ function Frame({
   }, [open, preview]);
 
   // Scale the drawing width down to the pane.
-  const box = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  useEffect(() => {
-    const el = box.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(([entry]) => {
-      if (entry) setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const { box, size } = useBoxSize();
   const phone = where === "phone";
   const width = WIDTHS[where];
   const outer = phone ? width + BEZEL * 2 : width;

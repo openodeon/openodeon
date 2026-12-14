@@ -19,11 +19,11 @@ import { publishPermission, writePermission } from "../auth/permissions.ts";
 import { useOrg } from "../auth/session.tsx";
 import { WithAuditLog } from "../audit/audit.tsx";
 import {
-  editionDays,
   invalidateLookups,
   isVenue,
   itemLabel,
   pickText,
+  useEditionDays,
   useEventCtx,
   useLookup,
   type EventContextValue,
@@ -449,15 +449,6 @@ function EditionPanel({ activity, name }: { activity: Resource; name: string }) 
   );
 }
 
-/** The days a session can be added on: the edition's, or none to type for a venue. */
-function editionDayList(ctx: EventContextValue): string[] {
-  const days = ctx.edition ? editionDays(ctx.edition) : null;
-  if (!days) return [];
-  const out: string[] = [];
-  for (let d = days[0]; d <= days[1] && out.length < 400; d = addDays(d, 1)) out.push(d);
-  return out;
-}
-
 /** The instant a festival day's local time is: a time before the day starts is the next date's. */
 function instantOf(day: string, time: string, ctx: EventContextValue): string | null {
   const starts = ctx.edition?.dayStartsAt ?? "00:00";
@@ -477,7 +468,7 @@ function SessionsPanel({ activity }: { activity: Resource }) {
   const placeEntries = useLookup("place-entries");
   const activities = useLookup("activity");
   const mine = byStart(sessions.items.filter((s) => activityIdsOf(s).includes(activity.id)));
-  const days = useMemo(() => editionDayList(ctx), [ctx]);
+  const days = useEditionDays();
   const [day, setDay] = useState("");
   const [time, setTime] = useState("");
   const [placeId, setPlaceId] = useState("");

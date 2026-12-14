@@ -12,13 +12,12 @@ import {
   inverseBlockOp,
   isStructuralOp,
   mergeBlockPatches,
-  same,
   type BlockOp,
   type BlockPatch,
   type Touches,
 } from "../../editor/edits.ts";
 import type { DocModel } from "../../editor/doc-store.ts";
-import type { StoredBlock } from "@openodeon/schema";
+import { canonicalEqual, type StoredBlock } from "@openodeon/schema";
 
 /** A page as the `pages` resource returns it. */
 export interface PageDoc {
@@ -139,7 +138,7 @@ export function conflictsOf(
     for (const id of t.blocks)
       if (!own.has(id) && changed?.has(id) && !out.blocks.includes(id)) out.blocks.push(id);
     for (const f of t.fields)
-      if (!same(before[f], after[f]) && !out.fields.includes(f)) out.fields.push(f);
+      if (!canonicalEqual(before[f], after[f]) && !out.fields.includes(f)) out.fields.push(f);
   }
   return out;
 }

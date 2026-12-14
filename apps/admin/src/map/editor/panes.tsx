@@ -1,8 +1,8 @@
 /** The editor's regions around the canvas: three columns, or one column of tabs. */
-import { Button, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, cn } from "@openodeon/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger, cn } from "@openodeon/ui";
 import { PanelLeftClose, PanelRightClose } from "lucide-react";
 import type { ReactNode } from "react";
-import { FoldedPane } from "../../editor/panes.tsx";
+import { FoldedPane, IconButton } from "../../editor/panes.tsx";
 import { useT } from "../../i18n/i18n.tsx";
 import { AddList, FeatureList, Library } from "../library.tsx";
 import type { MapStore } from "../store.ts";
@@ -149,22 +149,4 @@ function Pane({
 
 function PaneHeader({ children }: { children: ReactNode }) {
   return <div className="sticky top-0 z-10 -mb-8 flex shrink-0 justify-end">{children}</div>;
-}
-
-function IconButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <Tooltip content={label}>
-      <Button variant="ghost" size="icon-sm" aria-label={label} onClick={onClick}>
-        {children}
-      </Button>
-    </Tooltip>
-  );
 }

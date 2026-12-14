@@ -10,19 +10,18 @@
  * app's layout.
  */
 import { msg } from "@openodeon/i18n";
-import { Alert, Button, Tooltip } from "@openodeon/ui";
+import { Button, Tooltip } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { History, Rocket } from "lucide-react";
-import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { useAnnounce } from "../../editor/announce.tsx";
 import { HI, HistoryButtons, useHistoryKeys } from "../../editor/history.tsx";
 import { useT } from "../../i18n/i18n.tsx";
-import { HeaderEndSlotContext } from "../../shell/page.tsx";
-import { PublishStatus, SH, useSaveText } from "../../site/shell/header.tsx";
+import { HeaderEnd } from "../../shell/page.tsx";
+import { ConflictAlerts, PublishStatus, useSaveText } from "../../site/shell/header.tsx";
 import {
   useAppActions,
   useAppDraft,
@@ -156,7 +155,6 @@ export function AppHeader({ bar }: { bar: AppBar }) {
   const store = useAppStore();
   const diff = useAppPublishedState();
   const paths = useAppPaths();
-  const end = useContext(HeaderEndSlotContext);
   // Someone else published or rolled back: the diff's `from` is the live version.
   const from = diff.data && diff.data.to === null ? diff.data.from : undefined;
   useEffect(() => {
@@ -186,11 +184,7 @@ export function AppHeader({ bar }: { bar: AppBar }) {
   return (
     <header>
       <h1 className="sr-only">{t(AH.title)}</h1>
-      {!cluster ? null : end === undefined ? (
-        <div className="mb-3 flex flex-wrap items-center justify-end gap-2">{cluster}</div>
-      ) : end ? (
-        createPortal(cluster, end)
-      ) : null}
+      {cluster ? <HeaderEnd>{cluster}</HeaderEnd> : null}
       <AppConflicts />
     </header>
   );
@@ -217,31 +211,12 @@ function AppConflicts() {
   const t = useT();
   const store = useAppStore();
   const { conflicts } = useAppSaveState();
-  if (!conflicts.length) return null;
   return (
-    <div className="mb-4 flex flex-col gap-2">
-      {conflicts.map((c) => (
-        <Alert
-          key={c.key}
-          tone="danger"
-          title={t(SH.conflictTitle)}
-          action={
-            <div className="flex gap-2">
-              <Button size="sm" variant="outline" onClick={() => store.resolve(c.key, "theirs")}>
-                {t(SH.theirs)}
-              </Button>
-              <Button size="sm" onClick={() => store.resolve(c.key, "mine")}>
-                {t(SH.mine)}
-              </Button>
-            </div>
-          }
-        >
-          {c.touches.blocks.length ? (
-            <p>{t(SH.conflictBlocks, { count: c.touches.blocks.length })}</p>
-          ) : null}
-          {c.touches.fields.length ? <p>{t(AH.conflictScreens)}</p> : null}
-        </Alert>
-      ))}
-    </div>
+    <ConflictAlerts
+      conflicts={conflicts}
+      store={store}
+      fields={() => t(AH.conflictScreens)}
+      className="mb-4 flex flex-col gap-2"
+    />
   );
 }

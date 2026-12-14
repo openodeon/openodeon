@@ -25,6 +25,7 @@ import { ListToolbar } from "./data-list/toolbar.tsx";
 import type { DataListProps } from "./data-list/types.ts";
 import { useDataList } from "./data-list/use-data-list.ts";
 
+export { ListError, ListFooter } from "./data-list/body.tsx";
 export { DL } from "./data-list/strings.ts";
 export type { Column, Filter } from "./data-list/types.ts";
 export { forgetListViews } from "./data-list/use-list-address.ts";

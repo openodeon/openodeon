@@ -22,7 +22,7 @@
  * conventions.
  */
 import type { ToastInput } from "@openodeon/ui";
-import { canonicalJson } from "@openodeon/schema";
+import { canonicalEqual } from "@openodeon/schema";
 import type { QueryKey } from "@tanstack/react-query";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { errorCode, OdeonApiError } from "../api/client.ts";
@@ -93,12 +93,10 @@ export interface RecordDraft<S, D extends object, P extends object> {
   resolve: (choice: "theirs" | "mine") => Promise<SaveResult<S>>;
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 /** The fields of `now` that differ from `from`. */
 function edited<D extends object>(from: D, now: D): (keyof D)[] {
   const keys = new Set([...Object.keys(from), ...Object.keys(now)]) as Set<keyof D>;
-  return [...keys].filter((k) => !same(from[k], now[k]));
+  return [...keys].filter((k) => !canonicalEqual(from[k], now[k]));
 }
 
 /** `onto` with the fields edited between `from` and `now` as `now` has them. */
@@ -139,7 +137,7 @@ export function useRecordDraft<S, D extends object, P extends object>(
     if (stored !== base) {
       const theirs = toDraft(stored);
       const mine = dirty ? edited(from, draft) : [];
-      if (mine.every((k) => same(theirs[k], from[k]))) {
+      if (mine.every((k) => canonicalEqual(theirs[k], from[k]))) {
         const next = dirty ? carried(theirs, from, draft) : theirs;
         setBase(stored);
         setDraft(next);

@@ -17,7 +17,9 @@ export const HI = {
   redone: msg("admin.editor.history.redone", "Redone."),
 };
 
-const isMac = () => typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform);
+/** Whether the platform's shortcut modifier is ⌘ (Apple systems) rather than Ctrl. */
+export const isMac = () =>
+  typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform);
 
 /** Whether focus is in a field whose own undo applies. */
 const inTextField = (el: Element | null) =>

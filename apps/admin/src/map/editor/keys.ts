@@ -5,6 +5,7 @@
  */
 import type { MapPosition } from "@openodeon/schema";
 import type { Dispatch, RefObject, SetStateAction } from "react";
+import { isMac } from "../../editor/history.tsx";
 import type { EditAccess } from "../../editor/widgets/context.ts";
 import type { useT } from "../../i18n/i18n.tsx";
 import type { CanvasHandle, Tool } from "../canvas/types.ts";
@@ -12,9 +13,6 @@ import type { OverlayState } from "../editor-context.ts";
 import { nudge } from "../geometry.ts";
 import type { MapStore } from "../store.ts";
 import { MS } from "../strings.ts";
-
-export const isMac = () =>
-  typeof navigator !== "undefined" && /Mac|iP(hone|ad)/.test(navigator.platform);
 
 const inTextField = (el: Element | null) =>
   !!el &&
