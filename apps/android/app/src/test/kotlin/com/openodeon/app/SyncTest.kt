@@ -385,6 +385,36 @@ class SyncTest {
         assertEquals("en", model.state.value.locale)
     }
 
+    /** openodeon Go's store holds only the drafts it was sent: no bundle seeds the other languages. */
+    @Test
+    fun aLanguageTheStoreDoesNotHoldYetKeepsTheOneShownUntilItsRound() = runBlocking {
+        val store = Fixtures.store()
+        Fixtures.putBundledSnapshot(store, "en")
+        val model = AppModel(
+            bundle = null,
+            store = store,
+            syncer = Fixtures.syncer(stub, store),
+            client = Fixtures.client,
+            scope = scope,
+            preferredLanguages = { listOf("en-GB") },
+            manifest = Fixtures.manifest(),
+        )
+        model.start()
+        assertEquals("en", model.state.value.snapshot!!.locale)
+        val shown = model.state.value.content
+        // Offline: the language is picked, and what was on screen stays.
+        model.setLocaleOverride("es")
+        assertEquals("es", model.state.value.locale)
+        assertEquals("en", model.state.value.snapshot!!.locale)
+        model.refresh()
+        assertEquals("en", model.state.value.snapshot!!.locale)
+        assertTrue(model.state.value.content === shown)
+        // A snapshot is asked for by its name alone: the server here has the one language.
+        stub.handler = Fixtures.serveBundle { "es" }
+        model.refresh()
+        assertEquals("es", model.state.value.snapshot!!.locale)
+    }
+
     @Test
     fun theClockPickedInSettingsIsKept() = runBlocking {
         val store = Fixtures.store()

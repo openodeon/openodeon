@@ -478,14 +478,24 @@ class AppModel(
 
     // ------------------------------------------------------------------ reading
 
-    /** Re-reads what the store holds for the current locale. */
+    /**
+     * Re-reads what the store holds for the current locale. A language the store has no snapshot
+     * of (just picked in openodeon Go, whose store holds only the drafts it was sent) leaves the
+     * one shown, with its content, until the round that stores it reads again.
+     */
     private suspend fun reload(snapshot: Boolean, feeds: Boolean) {
         val locale = _state.value.locale
-        if (snapshot) {
+        val shown = _state.value.snapshot
+        if (snapshot || shown?.locale != locale) {
             val stored = store.run { snapshot(locale) }
             val decoded = stored?.let { s -> runCatching { decodeSnapshot(s.data) }.onFailure { log("snapshot unreadable: $it") }.getOrNull() }
             // Storing a snapshot records its `app.measurement`; the store answers what follows.
             val measurement = runCatching { store.run { measurement() } }.onFailure { log("measurement unreadable: $it") }.getOrNull()
+            if (decoded == null && shown != null) {
+                log("no snapshot of $locale yet: ${shown.locale} stays")
+                _state.update { it.copy(measurement = measurement) }
+                return
+            }
             _state.update { it.copy(snapshot = decoded, snapshotName = stored?.name, snapshotSource = stored?.source, measurement = measurement) }
         }
         val event = _state.value.snapshot?.event ?: return
