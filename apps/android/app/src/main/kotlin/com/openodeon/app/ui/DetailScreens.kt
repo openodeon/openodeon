@@ -880,16 +880,13 @@ fun ArticleDetail(id: String, bottom: PaddingValues) {
     val article = items.firstOrNull() ?: return NotFound(bottom)
     val formats = remember(env) { Formats.of(env) }
     val linksTitle = stringResource(R.string.app_detail_links)
-    DetailScaffold(article.title, bottom) {
-        if (article.coverId != null && env.lookups.media[article.coverId] != null) {
-            item("cover") {
-                MediaImage(article.coverId, Modifier.padding(horizontal = gutter()).fillMaxWidth().widthRatioCapped(16f / 9f, 360.dp).clip(RoundedCornerShape(LocalRadii.current.large)), description = "", fullScreen = true)
-            }
-        }
+    val cover = article.coverId?.takeIf { env.lookups.media[it] != null }
+    DetailScaffold(article.title, bottom, photo = cover != null) {
+        cover?.let { item("photo") { DetailPhoto(it, 1.5f, 360.dp, article.title) } }
         item("title") {
             Column(Modifier.padding(horizontal = gutter())) {
-                PageTitle(article.title)
-                Text(formats.date(article.publishedAt ?: article.updatedAt), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                if (cover == null) PageTitle(article.title)
+                Text(formats.date(article.publishedAt ?: article.updatedAt), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = if (cover == null) 6.dp else 0.dp))
             }
         }
         article.body?.takeIf { it.isNotBlank() }?.let { b -> item("body") { MarkdownText(b, Modifier.padding(horizontal = gutter())) } }
