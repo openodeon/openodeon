@@ -9,7 +9,7 @@
 <span>2 Programmpunkte</span>
 </div>
 <div class="oa-card oa-schedule-card">
-<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000006">
+<div class="oa-schedule-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000006">
 <div class="oa-schedule-row-time">
 <time class="oa-schedule-row-start" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">14:00</time>
 <span class="oa-schedule-row-end">15:30</span>
@@ -90,7 +90,7 @@
 </div>
 <i class="oa-schedule-divider">
 </i>
-<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000011">
+<div class="oa-schedule-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000011">
 <div class="oa-schedule-row-time">
 <span class="oa-schedule-row-none">–</span>
 </div>

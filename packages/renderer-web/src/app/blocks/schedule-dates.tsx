@@ -17,6 +17,7 @@
 import { firstWeekday, monthGrid, monthOf, msg, type SessionItem } from "@openodeon/schema";
 import { openingMonth, selectedDay } from "../../time.ts";
 import { mediaImage } from "../../media.ts";
+import { sessionIsLabelOnly } from "../../sessions.tsx";
 import type { AppContext } from "../contract.ts";
 import {
   Badge,
@@ -99,6 +100,7 @@ export function AgendaRow({
         "oa-agenda-row",
         over && "oa-schedule-over",
         s.cancelledAt && "oa-schedule-cancelled",
+        sessionIsLabelOnly(s) && "oa-schedule-label-only",
       )}
       data-session-id={s.id}
       data-cancelled={s.cancelledAt ? true : undefined}

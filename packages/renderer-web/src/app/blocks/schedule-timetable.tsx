@@ -15,6 +15,7 @@ import {
   type PlaceItem,
   type SessionItem,
 } from "@openodeon/schema";
+import { sessionIsLabelOnly } from "../../sessions.tsx";
 import type { AppContext } from "../contract.ts";
 import { Icon } from "../ui.tsx";
 import { instant, isOn, isOver, statusLabel, type ScheduleTimes } from "./schedule-time.tsx";
@@ -252,7 +253,7 @@ export function TimetableGrid({
             const over = isOver(s, now) && times.dayOf(s) === times.today;
             return (
               <div
-                class={`oa-schedule-slot${over ? " oa-schedule-over" : ""}${s.cancelledAt ? " oa-schedule-cancelled" : ""}${favorite ? " oa-schedule-slot-favorite" : ""}`}
+                class={`oa-schedule-slot${over ? " oa-schedule-over" : ""}${s.cancelledAt ? " oa-schedule-cancelled" : ""}${sessionIsLabelOnly(s) ? " oa-schedule-label-only" : ""}${favorite ? " oa-schedule-slot-favorite" : ""}`}
                 data-session-id={s.id}
                 data-cancelled={s.cancelledAt ? true : undefined}
                 data-odeon-now={isOn(s, now) ? "" : undefined}

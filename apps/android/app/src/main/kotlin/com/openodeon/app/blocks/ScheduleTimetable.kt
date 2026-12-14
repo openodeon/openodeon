@@ -434,7 +434,9 @@ private fun Modifier.panSideways(scroll: ScrollState, fling: FlingBehavior, rtl:
 /**
  * A session on the timetable: its title and times, its category's colour at the leading edge, a heart
  * once it is a favorite, a tint while it is on. A cancelled session is dimmed, its title struck
- * through and "Cancelled" before its times.
+ * through and "Cancelled" before its times. A session that names nothing but its label opens
+ * nothing and is drawn lighter: the page's colour in place of the fill, no category colour, a
+ * regular title, and no ripple under a tap.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -447,6 +449,7 @@ private fun TimetableCard(card: Card, height: Dp, scroll: ScrollState, formats: 
     val key = FavoriteKeys.session(s.id)
     val favorite = env.isFavorite(key)
     val cancelled = s.cancelled
+    val marker = s.isLabelOnly
     val on = !cancelled && !s.postponed && formats.isOn(s.startsAt, s.endsAt, now)
     val over = formats.isOverToday(s.startsAt, s.endsAt, s.day, now)
     val statusLabel = s.sessionStatus?.let { stringResource(it.label) }
@@ -462,12 +465,19 @@ private fun TimetableCard(card: Card, height: Dp, scroll: ScrollState, formats: 
             .size(card.width, height)
             .alpha(if (over || cancelled) 0.5f else 1f)
             .clip(shape)
-            .background(if (on) brandTint(LocalBrand.current.primaryIcon) else scheme.surfaceContainerLow)
+            // The page's colour for a label-only session, not none: the hours' lines would cross the text.
+            .background(if (on) brandTint(LocalBrand.current.primaryIcon) else if (marker) scheme.background else scheme.surfaceContainerLow)
             .border(1.dp, scheme.outlineVariant, shape)
             .testTag("session.${s.id}")
-            .combinedClickable(role = Role.Button, onLongClickLabel = toggleLabel, onLongClick = toggle) { open(s) },
+            .then(
+                if (marker) {
+                    Modifier.combinedClickable(interactionSource = null, indication = null, onLongClickLabel = toggleLabel, onLongClick = toggle) {}
+                } else {
+                    Modifier.combinedClickable(role = Role.Button, onLongClickLabel = toggleLabel, onLongClick = toggle) { open(s) }
+                },
+            ),
     ) {
-        Box(Modifier.width(3.5.dp).fillMaxHeight().background(color))
+        if (!marker) Box(Modifier.width(3.5.dp).fillMaxHeight().background(color))
         Column(
             Modifier
                 .align(Alignment.CenterStart)
@@ -475,7 +485,7 @@ private fun TimetableCard(card: Card, height: Dp, scroll: ScrollState, formats: 
                 .offset { IntOffset((scroll.value - cardX).coerceIn(0f, slideMax).toInt(), 0) }
                 .padding(start = 12.dp, end = if (favorite) 27.dp else 8.dp),
         ) {
-            Text(s.title, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
+            Text(s.title, style = if (marker) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
             val range = formats.range(s.startsAt, s.endsAt)
             Text(listOfNotNull(statusLabel, range.ifEmpty { null }).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, textAlign = TextAlign.Start)
         }

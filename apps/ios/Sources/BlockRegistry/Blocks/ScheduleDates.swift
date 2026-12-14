@@ -191,14 +191,14 @@ struct AgendaRow: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .padding(.top, 2)
             }
-            RoundedRectangle(cornerRadius: 2).fill(categoryColor).frame(width: 3).frame(minHeight: 36)
+            RoundedRectangle(cornerRadius: 2).fill(categoryColor).frame(width: 3).frame(minHeight: 36).opacity(session.isLabelOnly ? 0 : 1)
             VStack(alignment: .leading, spacing: 3) {
                 // The doors beside the time, or under it where both do not fit.
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) { times; doors }
                     VStack(alignment: .leading, spacing: 3) { times; doors }
                 }
-                Text(session.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
+                Text(session.title).font(session.isLabelOnly ? theme.font(.callout) : theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     .strikethrough(cancelled)
                     .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 let line = SessionMeta.line(session, content: content, showPlace: true, strings: t, length: false)

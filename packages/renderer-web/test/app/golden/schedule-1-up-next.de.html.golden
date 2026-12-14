@@ -5,7 +5,7 @@
 <div class="oa-schedule-groups">
 <div class="oa-schedule-group" data-group="">
 <div class="oa-card oa-schedule-card">
-<div class="oa-schedule-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<div class="oa-schedule-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000001">
 <div class="oa-schedule-row-time">
 <time class="oa-schedule-row-start" datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">16:00</time>
 <span class="oa-schedule-row-end">16:30</span>

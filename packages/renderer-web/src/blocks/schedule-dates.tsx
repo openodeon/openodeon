@@ -19,7 +19,13 @@ import {
 } from "@openodeon/schema";
 import type { Child } from "hono/jsx";
 import { messages } from "../messages.ts";
-import { sessionHref, sessionLine, StatusBadge, TicketButton } from "../sessions.tsx";
+import {
+  sessionHref,
+  sessionIsLabelOnly,
+  sessionLine,
+  StatusBadge,
+  TicketButton,
+} from "../sessions.tsx";
 import { openingMonth, selectedDay, sessionDay } from "../time.ts";
 import type { RenderContext } from "../types.ts";
 import {
@@ -202,6 +208,7 @@ export function AgendaRow({ ctx, item }: { ctx: RenderContext; item: SessionItem
       class="agenda-row"
       data-session-id={item.id}
       data-cancelled={item.cancelledAt ? true : undefined}
+      data-label-only={sessionIsLabelOnly(item) ? true : undefined}
       data-card={to ? "" : undefined}
       style={color ? `--category:${color}` : undefined}
     >

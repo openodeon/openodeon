@@ -502,7 +502,8 @@ private struct SessionStack<Content: View>: View {
 /// A session in a list: time, category color, title, then place, label, who or what else is on,
 /// length and how many times its activity is on; on now, favorite. Dimmed once it is over on the
 /// current festival day; a cancelled one is dimmed, its title struck through and marked as
-/// cancelled. A label-only session's row leads nowhere.
+/// cancelled. A label-only session's row leads nowhere and is drawn lighter: its title and start
+/// in a regular weight, the title a size down, and no category color.
 struct SessionRow: View {
     let session: SessionUpsert
     var showPlace = true
@@ -542,11 +543,12 @@ struct SessionRow: View {
         // Over, on the current festival day: dimmed, so what is left of the day stands out.
         let over = EventTime.isOver(session, at: now) && event.festivalDay(of: session) == event.festivalDay(now)
         let cancelled = EventTime.isCancelled(session)
+        let marker = session.isLabelOnly
         HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 12) {
             if !typeSize.isAccessibilitySize {
                 VStack(alignment: .trailing, spacing: 2) {
                     if let start {
-                        Text(EventTime.time(start, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.text)
+                        Text(EventTime.time(start, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, marker ? .regular : .bold)).foregroundStyle(theme.colors.text)
                         if let end { Text(EventTime.time(end, timeZone: timeZone, locale: t.locale)).font(theme.font(.caption)).foregroundStyle(theme.colors.muted) }
                     } else {
                         Text(verbatim: "–").font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
@@ -557,15 +559,15 @@ struct SessionRow: View {
                 .minimumScaleFactor(0.8)
                 .frame(width: timeWidth, alignment: .trailing)
             }
-            RoundedRectangle(cornerRadius: 2).fill(categoryColor).frame(width: 3).frame(minHeight: 36)
+            RoundedRectangle(cornerRadius: 2).fill(categoryColor).frame(width: 3).frame(minHeight: 36).opacity(marker ? 0 : 1)
             VStack(alignment: .leading, spacing: 3) {
                 if typeSize.isAccessibilitySize, let start {
-                    Text(EventTime.range(start, end, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .bold)).foregroundStyle(theme.colors.text)
+                    Text(EventTime.range(start, end, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, marker ? .regular : .bold)).foregroundStyle(theme.colors.text)
                 }
                 if showDay, let day = event.festivalDay(of: session) {
                     Text(EventTime.dayLabel(day, locale: t.locale, year: event.labelYear(at: now))).font(theme.font(.caption, .semibold)).foregroundStyle(theme.colors.muted)
                 }
-                Text(session.title).font(theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
+                Text(session.title).font(marker ? theme.font(.callout) : theme.font(.body, .semibold)).foregroundStyle(theme.colors.text)
                     .strikethrough(cancelled)
                     .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 let line = SessionMeta.line(session, content: content, showPlace: showPlace, strings: t, length: true)

@@ -50,7 +50,7 @@
 <div class="schedule-lane" style="--rows:1" data-place-id="91ace000-0000-4000-8000-000000000005">
 <h4 class="schedule-lane-name">Talks tent</h4>
 <ol class="schedule-lane-track">
-<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000006" style="--m:0;--d:90;--row:0">
+<li class="schedule-slot" data-session-id="5e550000-0000-4000-8000-000000000006" data-label-only="true" style="--m:0;--d:90;--row:0">
 <span>
 <span class="schedule-slot-name">Exhibition match</span>
 <time class="schedule-slot-time" datetime="2027-07-10T12:00:00Z" data-odeon-time-end="2027-07-10T13:30:00Z">2:00 – 3:30 PM</time>
@@ -79,7 +79,7 @@
 <div class="schedule-untimed">
 <h4 class="small-heading">[Ţîɱé ţö ƀé åññöûñçéð one two three]</h4>
 <ul>
-<li data-session-id="5e550000-0000-4000-8000-000000000011">
+<li data-session-id="5e550000-0000-4000-8000-000000000011" data-label-only="true">
 <span class="schedule-untimed-name">Secret set</span> <span class="schedule-untimed-place">Main stage</span>
 </li>
 </ul>

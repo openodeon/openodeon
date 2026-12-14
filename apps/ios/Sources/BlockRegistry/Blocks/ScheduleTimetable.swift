@@ -413,7 +413,8 @@ private struct VerticalLine: Shape {
 
 /// A session on the timetable: its title and times, its category's color at the leading edge, a heart
 /// once it is a favorite. A cancelled one is dimmed, its title struck
-/// through and its times led by "Cancelled".
+/// through and its times led by "Cancelled". A label-only session's card opens nothing and is
+/// drawn lighter: no fill, no category color, a regular title, and it does not grow under a finger.
 private struct TimetableCard: View {
     let session: SessionUpsert
     let range: String
@@ -435,8 +436,11 @@ private struct TimetableCard: View {
         let cancelled = EventTime.isCancelled(session)
         let color = session.categoryId.flatMap { content.categories[$0]?.color }.flatMap(Color.init(hex:)) ?? theme.colors.primary
         let shape = RoundedRectangle(cornerRadius: max(4, theme.smallRadius - 1), style: .continuous)
+        let marker = session.isLabelOnly
+        // The page's color, not none: the hours' lines would cross the text.
+        let fill = marker ? theme.colors.background : theme.colors.surface
         VStack(alignment: .leading, spacing: 2) {
-            Text(session.title).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
+            Text(session.title).font(theme.font(.subheadline, marker ? .regular : .semibold)).foregroundStyle(theme.colors.text).lineLimit(1)
                 .strikethrough(cancelled)
             Text(EventTime.status(session).map { "\(t($0.rawValue)) · \(range)" } ?? range).font(theme.font(.footnote).monospacedDigit()).foregroundStyle(theme.colors.muted).lineLimit(1)
         }
@@ -448,7 +452,7 @@ private struct TimetableCard: View {
             let hidden = -proxy.frame(in: .scrollView).minX
             return view.offset(x: min(max(hidden, 0), max(0, proxy.size.width - 140)))
         }
-        .background(theme.colors.surface)
+        .background(fill)
         .overlay(alignment: .trailing) {
             if favorite {
                 Image(systemName: "heart.fill")
@@ -456,16 +460,16 @@ private struct TimetableCard: View {
                     .foregroundStyle(theme.colors.primaryIcon)
                     .padding(.horizontal, 8)
                     .frame(maxHeight: .infinity)
-                    .background(theme.colors.surface)
+                    .background(fill)
                     .transition(.opacity)
                     .accessibilityHidden(true)
             }
         }
-        .overlay(alignment: .leading) { Rectangle().fill(color).frame(width: 3.5) }
+        .overlay(alignment: .leading) { if !marker { Rectangle().fill(color).frame(width: 3.5) } }
         .clipShape(shape)
         .overlay { shape.strokeBorder(theme.colors.border, lineWidth: 1) }
         .opacity(over || cancelled ? 0.5 : 1)
-        .scaleEffect(pressing && theme.motion == .full ? 1.03 : 1)
+        .scaleEffect(pressing && !marker && theme.motion == .full ? 1.03 : 1)
         .animation(theme.animation(.spring(duration: 0.25)), value: pressing)
         .animation(theme.animation(.spring(duration: 0.3)), value: favorite)
         .contentShape(.rect)

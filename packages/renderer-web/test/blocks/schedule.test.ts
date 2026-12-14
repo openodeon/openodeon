@@ -231,11 +231,22 @@ describe("schedule@1 list", () => {
     );
   });
 
+  it("marks a session that names no activity and no participant, and no other", () => {
+    const marked = [
+      ...list().matchAll(
+        /<li class="session" data-session-id="[^"]*" data-label-only="true">.*?<span class="session-title">([^<]*)</g,
+      ),
+    ].map((m) => m[1]);
+    expect(marked).toContain("Doors open");
+    expect(marked).not.toContain("Les Étoiles");
+    expect(marked).not.toContain("Making of the festival");
+  });
+
   it("puts sessions without any day last, under a heading that says so once", () => {
     const html = list();
     expect(sets(html)[""]).toEqual(["Silent disco"]);
     expect(html).toContain(
-      '<h3 class="schedule-group" data-group="">Time to be announced</h3><ol class="sessions"><li class="session" data-session-id="5e550000-0000-4000-8000-000000000012"><span class="session-title">Silent disco</span>',
+      '<h3 class="schedule-group" data-group="">Time to be announced</h3><ol class="sessions"><li class="session" data-session-id="5e550000-0000-4000-8000-000000000012" data-label-only="true"><span class="session-title">Silent disco</span>',
     );
     // Without groups, each row says it.
     expect(list({ groupBy: undefined })).toContain(

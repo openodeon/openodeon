@@ -19,6 +19,8 @@ export const scheduleCss = `
 .session-title{grid-column:2;font-weight:700}
 .session-title a{text-decoration:none}
 .session-title a:hover{text-decoration:underline}
+.session[data-label-only] .session-title,.session[data-label-only] time,.schedule-slot[data-label-only] .schedule-slot-name,.agenda-row[data-label-only] .agenda-title,.schedule-untimed [data-label-only] .schedule-untimed-name{font-weight:400}
+.session[data-label-only] time{color:var(--text)}
 .session-place{grid-column:2;margin:0;color:var(--muted)}
 .session-cancelled,.schedule-slot-cancelled,.schedule-untimed-cancelled{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
 .session-cancelled{grid-column:2;justify-self:start}
@@ -28,7 +30,8 @@ export const scheduleCss = `
 .session-buy.is-sold-out{border-color:var(--line);color:var(--muted);background:none}
 .session[data-cancelled] .session-title,.schedule-slot[data-cancelled] .schedule-slot-name,.schedule-untimed [data-cancelled] .schedule-untimed-name{text-decoration:line-through;color:var(--muted)}
 .session[data-cancelled] time,.schedule-slot[data-cancelled] .schedule-slot-time{color:var(--muted)}
-.schedule-slot[data-cancelled]>a,.schedule-slot[data-cancelled]>span{border-inline-start-color:var(--muted);opacity:.75}
+.schedule-slot[data-cancelled]>a,.schedule-slot[data-cancelled]>span{opacity:.75}
+.schedule-slot[data-cancelled]>*::before{background:var(--muted)}
 .schedule-timetable{--schedule-min:3.2px;--schedule-lane:9rem;--schedule-row:3.85rem}
 .schedule-days{display:flex;gap:.4rem;overflow:auto;padding-block:.2rem .8rem;font-family:var(--font-display);text-transform:uppercase;font-size:.85rem;letter-spacing:.06em}
 .schedule-days a{white-space:nowrap;text-decoration:none;padding-block:.6em;padding-inline:1.1em;border-radius:var(--radius);background:var(--surface);color:var(--muted)}
@@ -48,7 +51,11 @@ export const scheduleCss = `
 .schedule-lane-name a:hover,.schedule-untimed a:hover{color:var(--accent-text)}
 .schedule-lane-track{position:relative;list-style:none;margin:0;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--text) 6%,transparent) 0 1px,transparent 1px calc(60 * var(--schedule-min)))}
 .schedule-slot{position:absolute;inset-block-start:calc(.35rem + var(--row,0) * var(--schedule-row));inset-inline-start:calc(var(--m) * var(--schedule-min));inline-size:calc(var(--d) * var(--schedule-min) - 2px);block-size:3.5rem}
-.schedule-slot>a,.schedule-slot>span{display:flex;flex-direction:column;justify-content:center;gap:.1rem;block-size:100%;padding-block:.25rem;padding-inline:.5rem;background:var(--surface);border-inline-start:2px solid var(--accent-icon);border-start-end-radius:var(--radius);border-end-end-radius:var(--radius);text-decoration:none;overflow:hidden}
+.schedule-slot>a,.schedule-slot>span{display:flex;flex-direction:column;justify-content:center;gap:.1rem;block-size:100%;position:relative;padding-block:.25rem;padding-inline:calc(.5rem + 3px) .5rem;background:var(--surface);border-radius:min(var(--radius),.6rem);text-decoration:none;overflow:hidden}
+.schedule-slot>*::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:3px;background:var(--accent-icon)}
+.schedule-slot[data-label-only]>*::before{content:none}
+.schedule-slot[data-label-only]:not([data-odeon-now])>*{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.section-surface .schedule-slot[data-label-only]:not([data-odeon-now])>*{background:var(--surface)}
 .schedule-slot>a:hover{background:var(--surface-2)}
 .schedule-slot>a:focus-visible{outline-offset:-3px}
 .schedule-slot-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.85rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
@@ -104,6 +111,7 @@ span.schedule-daynav-step{background:none}
 .agenda-row[data-cancelled] time{color:var(--muted)}
 .agenda-row[data-cancelled] .agenda-thumb{opacity:.6}
 .section-surface .agenda-row{background:var(--surface-2)}
+.agenda-row.agenda-row[data-label-only]{background:none;border-inline-start-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
 .calendar-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-block-end:.75rem}
 .calendar-month{margin:0;font-size:1.4rem}
 .calendar-nav{display:flex;align-items:center;gap:.3rem}

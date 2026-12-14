@@ -4,6 +4,9 @@
  *
  * - A session has no page. It leads to its first activity's page, else its first headliner's,
  *   else nowhere (`sessionPath`): a session named by its label alone is not a link.
+ * - A session that names no activity and no participant is a marker in the day ("Doors open"),
+ *   not something on (`sessionIsLabelOnly`): every view draws it lighter than the others, with a
+ *   regular title and no fill, whether or not the others are links.
  * - Its title is derived by the server (`presentSession`): its first activity's title, else its
  *   headliners' names, else its label. A row says beside it its label when the label is not the
  *   title, what the title leaves out (`sessionWith`), and how many times its first activity is on
@@ -36,6 +39,13 @@ type LinkContext = Pick<RenderContext, "site" | "pages" | "data" | "locale" | "e
 export function sessionHref(ctx: LinkContext, item: SessionItem): string | null {
   const path = sessionPath(ctx, item);
   return path === null ? null : href(ctx, path);
+}
+
+/** Whether a session names nothing but its label: no activity and no participant (see above). */
+export function sessionIsLabelOnly(
+  item: Pick<SessionItem, "activityIds" | "participants">,
+): boolean {
+  return !item.activityIds?.length && !item.participants?.length;
 }
 
 /** The activities a session names that its edition serves, in the session's order. */

@@ -20,7 +20,7 @@
 <p class="agenda-place">The Club</p>
 </div>
 </li>
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-07-09T21:00:00Z" data-odeon-time-end="2027-07-09T23:00:00Z">11:00 PM – 1:00 AM</time>
@@ -53,7 +53,7 @@
 <p class="agenda-place">Talks tent</p>
 </div>
 </li>
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001" data-label-only="true">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-07-09T14:00:00Z" data-odeon-time-end="2027-07-09T14:30:00Z">4:00 – 4:30 PM</time>
@@ -100,7 +100,7 @@
 <span class="visually-hidden">Friday, June 11</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000103">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000103" data-label-only="true">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-06-11T17:00:00Z" data-odeon-time-end="2027-06-11T19:00:00Z">7:00 – 9:00 PM</time>
@@ -123,7 +123,7 @@
 <span class="visually-hidden">Friday, May 28</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000102" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000102" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-05-28T18:00:00Z" data-odeon-time-end="2027-05-28T19:30:00Z">8:00 – 9:30 PM</time>
@@ -142,7 +142,7 @@
 <span class="visually-hidden">Friday, May 14</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000101" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000101" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-05-14T17:30:00Z" data-odeon-time-end="2027-05-14T20:00:00Z">7:30 – 10:00 PM</time>

@@ -35,7 +35,7 @@
 </div>
 <a class="session-buy agenda-buy" href="https://tickets.example/summer-opera" rel="noopener">[Ţîçķéţš one]</a>
 </li>
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000106">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000106" data-label-only="true">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-07-16T20:45:00Z" data-odeon-time-end="2027-07-16T21:30:00Z">10:45 – 11:30 PM</time>
@@ -53,7 +53,7 @@
 <span class="visually-hidden">Friday, July 23</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000107">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000107" data-label-only="true">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-07-23T19:30:00Z" data-odeon-time-end="2027-07-23T21:30:00Z">9:30 – 11:30 PM</time>
@@ -77,7 +77,7 @@
 <span class="visually-hidden">Friday, August 6</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000108" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000108" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-08-06T18:00:00Z" data-odeon-time-end="2027-08-06T20:00:00Z">8:00 – 10:00 PM</time>
@@ -95,7 +95,7 @@
 <span class="visually-hidden">Friday, August 20</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000109" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000109" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-08-20T18:00:00Z" data-odeon-time-end="2027-08-20T21:00:00Z">8:00 – 11:00 PM</time>
@@ -118,7 +118,7 @@
 <span class="visually-hidden">Friday, September 10</span>
 </time>
 <ol class="agenda-sessions">
-<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000110" style="--category:#d33f49">
+<li class="agenda-row" data-session-id="5e550000-0000-4000-8000-000000000110" data-label-only="true" style="--category:#d33f49">
 <div class="agenda-text">
 <p class="agenda-when">
 <time datetime="2027-09-10T17:30:00Z" data-odeon-time-end="2027-09-10T20:00:00Z">7:30 – 10:00 PM</time>

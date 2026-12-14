@@ -61,7 +61,7 @@
 </div>
 <i class="oa-schedule-divider">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000106">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000106">
 <span class="oa-agenda-date" aria-hidden="true">
 </span>
 <i class="oa-schedule-row-category">
@@ -87,7 +87,7 @@
 </div>
 <i class="oa-schedule-divider oa-agenda-divider-day">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000107">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000107">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>23</b>
 <span>Fr</span>
@@ -123,7 +123,7 @@
 <h3 class="oa-group-heading">August</h3>
 </div>
 <div class="oa-card oa-schedule-card">
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000108">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000108">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>6</b>
 <span>Fr</span>
@@ -151,7 +151,7 @@
 </div>
 <i class="oa-schedule-divider oa-agenda-divider-day">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000109">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000109">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>20</b>
 <span>Fr</span>
@@ -184,7 +184,7 @@
 <h3 class="oa-group-heading">September</h3>
 </div>
 <div class="oa-card oa-schedule-card">
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000110">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000110">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>10</b>
 <span>Fr</span>
@@ -213,7 +213,7 @@
 </div>
 <i class="oa-schedule-divider oa-agenda-divider-day">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000111">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000111">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>24</b>
 <span>Fr</span>
@@ -246,7 +246,7 @@
 <h3 class="oa-group-heading">Oktober</h3>
 </div>
 <div class="oa-card oa-schedule-card">
-<div class="oa-agenda-row oa-schedule-cancelled" data-session-id="5e550000-0000-4000-8000-000000000112" data-cancelled="true">
+<div class="oa-agenda-row oa-schedule-cancelled oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000112" data-cancelled="true">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>8</b>
 <span>Fr</span>
@@ -277,7 +277,7 @@
 </div>
 <i class="oa-schedule-divider oa-agenda-divider-day">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000113">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000113">
 <span class="oa-agenda-date" aria-hidden="true">
 <b>22</b>
 <span>Fr</span>

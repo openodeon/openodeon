@@ -226,7 +226,7 @@
 <h3 class="oa-group-heading">Freitag, 9. Juli</h3>
 </div>
 <div class="oa-card oa-schedule-card">
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000001">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000001">
 <i class="oa-schedule-row-category">
 </i>
 <div class="oa-schedule-row-texts">
@@ -314,7 +314,7 @@
 </div>
 <i class="oa-schedule-divider">
 </i>
-<div class="oa-agenda-row" data-session-id="5e550000-0000-4000-8000-000000000004">
+<div class="oa-agenda-row oa-schedule-label-only" data-session-id="5e550000-0000-4000-8000-000000000004">
 <i class="oa-schedule-row-category" style="background:#d33f49">
 </i>
 <div class="oa-schedule-row-texts">

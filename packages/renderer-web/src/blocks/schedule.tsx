@@ -61,6 +61,7 @@ import { messages } from "../messages.ts";
 import { groupPromo, listParts } from "../promo-view.tsx";
 import {
   sessionHref,
+  sessionIsLabelOnly,
   sessionLine,
   sessionStatus,
   StatusBadge,
@@ -171,6 +172,7 @@ function SessionRow({
       class="session"
       data-session-id={item.id}
       data-cancelled={item.cancelledAt ? true : undefined}
+      data-label-only={sessionIsLabelOnly(item) ? true : undefined}
       {...itemAttrs(filter, item)}
     >
       {item.startsAt ? (
@@ -350,6 +352,7 @@ function Timetable({
                           class="schedule-slot"
                           data-session-id={item.id}
                           data-cancelled={item.cancelledAt ? true : undefined}
+                          data-label-only={sessionIsLabelOnly(item) ? true : undefined}
                           {...itemAttrs(filter, item)}
                           style={`--m:${minute(Date.parse(item.startsAt!))};--d:${drawnMinutes(item)};--row:${row}`}
                         >
@@ -371,6 +374,7 @@ function Timetable({
                 <li
                   data-session-id={item.id}
                   data-cancelled={item.cancelledAt ? true : undefined}
+                  data-label-only={sessionIsLabelOnly(item) ? true : undefined}
                   {...itemAttrs(filter, item)}
                 >
                   <span class="schedule-untimed-name">{name(item)}</span>{" "}

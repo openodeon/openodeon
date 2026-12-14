@@ -3,6 +3,7 @@ package com.openodeon.app.blocks
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -665,6 +667,9 @@ fun GroupHeading(label: String, modifier: Modifier = Modifier) {
 /** A cancelled session stays in the programme, marked as cancelled, and is never "on now". */
 val SessionUpsert.cancelled: Boolean get() = cancelledAt != null
 
+/** A label and nothing else, no activity and no participant: it opens nothing and is drawn lighter. */
+val SessionUpsert.isLabelOnly: Boolean get() = activityIds.isNullOrEmpty() && participants.isNullOrEmpty()
+
 /** A postponed session stays in the programme, marked as postponed, and is never "on now". */
 val SessionUpsert.postponed: Boolean get() = postponedAt != null
 
@@ -704,7 +709,9 @@ fun StatusPill(status: SessionStatus, modifier: Modifier = Modifier) {
  * label, who and what else is on, how many times its activity is on), "on now", favorite. Dimmed
  * once it is over on the current festival day, and when it is cancelled (labelled, its title struck
  * through); labelled when postponed, sold out or nearly. Shared with detail screens. Without
- * [open], and for a session that names nothing but its label, the row leads nowhere. On the screen
+ * [open], and for a session that names nothing but its label, the row leads nowhere. Such a session
+ * is drawn lighter: an outline in place of the fill, its title and start in a regular weight, and
+ * no category colour. On the screen
  * of the activity [about] the line says what the session presents it with, and a session titled by
  * that activity is headed by its place; without [countTimes]
  * it does not say how many times its activity is on.
@@ -724,6 +731,8 @@ fun SessionRow(
     val category = session.categoryId?.let { env.lookups.categories[it] }
     val accent = category?.color?.let { ThemeEngine.parseColor(it, LocalBrand.current.primaryIcon) } ?: LocalBrand.current.primaryIcon
     val cancelled = session.cancelled
+    val marker = session.isLabelOnly
+    val shape = RoundedCornerShape(LocalRadii.current.medium)
     val on = !cancelled && !session.postponed && formats.isOn(session.startsAt, session.endsAt, env.now())
     val over = formats.isOverToday(session.startsAt, session.endsAt, session.day, env.now())
     // From 1.5× text the time column would wrap: the times move above the title.
@@ -735,8 +744,14 @@ fun SessionRow(
         Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(LocalRadii.current.medium))
-            .background(if (on) scheme.primaryContainer else scheme.surfaceContainerLow)
+            .clip(shape)
+            .then(
+                when {
+                    on -> Modifier.background(scheme.primaryContainer)
+                    marker -> Modifier.border(1.dp, scheme.outlineVariant, shape)
+                    else -> Modifier.background(scheme.surfaceContainerLow)
+                },
+            )
             .testTag("session.${session.id}")
             .then(if (open != null && Destination.opening(session) != null) Modifier.clickable(role = Role.Button) { open(session) } else Modifier)
             .alpha(if (over || cancelled) 0.5f else 1f)
@@ -747,14 +762,14 @@ fun SessionRow(
             Column(Modifier.width(timeColumnWidth(env.use24h, withDay = day != null))) {
                 if (day != null) Text(day, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
                 if (start.isNotEmpty()) {
-                    Text(start, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1)
+                    Text(start, style = if (marker) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1)
                     if (end.isNotEmpty()) Text(end, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
                 } else {
                     Text("–", style = MaterialTheme.typography.titleSmall, color = scheme.onSurfaceVariant)
                 }
             }
         }
-        Box(Modifier.padding(horizontal = 10.dp).width(3.dp).fillMaxHeight().clip(CircleShape).background(accent))
+        Box(Modifier.padding(horizontal = 10.dp).width(3.dp).fillMaxHeight().clip(CircleShape).background(if (marker) Color.Transparent else accent))
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
             if (stacked) {
                 val times = listOfNotNull(day, formats.range(session.startsAt, session.endsAt).ifEmpty { null }).joinToString(" · ")
@@ -766,7 +781,7 @@ fun SessionRow(
             val placeName = session.placeId?.let { env.lookups.places[it]?.name }?.takeIf { it.isNotBlank() }
             val titledByAbout = about != null && env.lookups.activities[about]?.title?.let { LineupModel.fold(it.trim()) == LineupModel.fold(session.title.trim()) } == true
             val headline = if (showPlace && titledByAbout && placeName != null) placeName else session.title
-            Text(headline, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
+            Text(headline, style = if (marker) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
             if (start.isEmpty()) Text(stringResource(R.string.app_schedule_timeTba), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             val place = if (showPlace && headline == session.title) ScheduleModel.placeLine(session.title, placeName) else null
             // The place and the length first, then what else the line says ([SessionModel.line]).

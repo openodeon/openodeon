@@ -64,6 +64,9 @@ ${noBar(".oa-schedule-days")}
 .oa-schedule-row-texts{flex:0 1 auto;min-inline-size:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .oa-schedule-row-title{${text("body", "semibold")};color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .oa-schedule-row-meta{max-inline-size:100%;${text("subheadline")};line-height:19px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.oa-schedule-label-only .oa-schedule-row-title{${text("callout")}}
+.oa-schedule-label-only .oa-schedule-row-start{font-weight:400}
+.oa-schedule-label-only .oa-schedule-row-category{visibility:hidden}
 .oa-schedule-row-live{display:none;padding-block-start:2px}
 .oa-schedule-row[data-odeon-now] .oa-schedule-row-live{display:flex}
 .oa-schedule-row-space{flex:1;min-inline-size:4px}
@@ -89,6 +92,9 @@ ${noBar(".oa-schedule-scroll")}
 .oa-schedule-slot-favorite>.oa-schedule-slot-text{padding-inline-end:27px}
 .oa-schedule-slot-title{${ellipsis};${text("subheadline", "semibold")};color:var(--text)}
 .oa-schedule-slot-time{${ellipsis};${text("footnote")};color:var(--muted)}
+.oa-schedule-slot.oa-schedule-label-only,.oa-schedule-label-only>.oa-schedule-slot-heart{background:var(--bg)}
+.oa-schedule-slot.oa-schedule-label-only::before{content:none}
+.oa-schedule-label-only .oa-schedule-slot-title{font-weight:400}
 .oa-schedule-slot-heart{position:absolute;inset-block:0;inset-inline-end:0;display:grid;place-items:center;padding-inline:8px;font-size:12px;color:var(--primary-icon);background:var(--surface)}
 .oa-schedule-scroll>.schedule-now{position:absolute;inset-block:28px 0;inset-inline-start:calc(var(--inset) + 13px + var(--m)*4px);inline-size:2px;background:var(--primary-icon);pointer-events:none}
 .oa-schedule-now-time{position:absolute;inset-block-start:-28px;inset-inline-start:-49px;display:grid;place-items:center;inline-size:100px;block-size:28px}

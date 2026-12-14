@@ -37,6 +37,7 @@ import type { BlockPropsOf } from "../../blocks/contract.ts";
 import type { AppBarItem, AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
 import { appGroupPromo, appListParts } from "../promo.tsx";
+import { sessionIsLabelOnly } from "../../sessions.tsx";
 import { sessionMeta } from "../session-meta.ts";
 import {
   Badge,
@@ -283,6 +284,7 @@ function SessionRow({
         "oa-schedule-row",
         over && "oa-schedule-over",
         s.cancelledAt && "oa-schedule-cancelled",
+        sessionIsLabelOnly(s) && "oa-schedule-label-only",
       )}
       data-session-id={s.id}
       data-cancelled={s.cancelledAt ? true : undefined}

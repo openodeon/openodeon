@@ -203,7 +203,7 @@ fun AgendaRow(session: SessionUpsert, date: LocalDate?, showsDate: Boolean = tru
                 }
             }
         }
-        Box(Modifier.padding(horizontal = 10.dp).width(3.dp).fillMaxHeight().clip(CircleShape).background(accent))
+        Box(Modifier.padding(horizontal = 10.dp).width(3.dp).fillMaxHeight().clip(CircleShape).background(if (session.isLabelOnly) Color.Transparent else accent))
         Column(Modifier.weight(1f).padding(start = 2.dp)) {
             if (on) Pill(stringResource(R.string.app_schedule_live), container = scheme.primary, content = scheme.onPrimary, modifier = Modifier.padding(bottom = 4.dp))
             session.sessionStatus?.let { StatusPill(it, Modifier.padding(bottom = 4.dp)) }
@@ -211,7 +211,7 @@ fun AgendaRow(session: SessionUpsert, date: LocalDate?, showsDate: Boolean = tru
             // The doors under the time: beside it they are cut off next to a date and a picture.
             Text(times, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
             doors?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis) }
-            Text(session.title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
+            Text(session.title, style = if (session.isLabelOnly) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis, textDecoration = if (cancelled) TextDecoration.LineThrough else null)
             sessionLine(session, ScheduleModel.placeLine(session.title, session.placeId?.let { env.lookups.places[it]?.name }), formats)?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
