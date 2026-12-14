@@ -2,7 +2,8 @@
  * `schedule@1`. The list: sessions under a heading per day or per place. The timetable: day tabs
  * (or the compact day picker), then a ruler and one lane per place inside one sideways scroller. A
  * minute is `--schedule-min` wide; a session sits at `--m` minutes from the ruler's start, `--d`
- * minutes long, on `--row`. The agenda: months, days as a date column beside their rows, each row
+ * minutes long, on `--row`. The ruler has `--schedule-pad` of room before its first hour and after
+ * its last, so no session touches the places' names or the scroller's end. The agenda: months, days as a date column beside their rows, each row
  * edged in its category's `--category`. The calendar: a table of weeks, a day's sessions as dots
  * and, from 600 pixels, titles.
  */
@@ -11,7 +12,7 @@ export const scheduleCss = `
 .schedule-group{font-size:1.25rem;margin-block:0 .5rem}
 .session[data-odeon-now]{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .schedule-slot[data-odeon-now]>a,.schedule-slot[data-odeon-now]>span{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
-.schedule-now{position:absolute;inset-block:0;inset-inline-start:calc(var(--schedule-lane) + var(--m) * var(--schedule-min));z-index:2;inline-size:2px;background:var(--primary-icon);pointer-events:none}
+.schedule-now{position:absolute;inset-block:0;inset-inline-start:calc(var(--schedule-lane) + var(--schedule-pad) + var(--m) * var(--schedule-min));z-index:2;inline-size:2px;background:var(--primary-icon);pointer-events:none}
 .sessions{list-style:none;margin:0;padding:0;border-block-start:1px solid var(--line)}
 .session{display:grid;grid-template-columns:minmax(7rem,9.5rem) 1fr;column-gap:1rem;padding-block:.85rem;border-block-end:1px solid var(--line)}
 .session time{color:var(--accent-text);font-weight:700}
@@ -32,7 +33,7 @@ export const scheduleCss = `
 .session[data-cancelled] time,.schedule-slot[data-cancelled] .schedule-slot-time{color:var(--muted)}
 .schedule-slot[data-cancelled]>a,.schedule-slot[data-cancelled]>span{opacity:.75}
 .schedule-slot[data-cancelled]>*::before{background:var(--muted)}
-.schedule-timetable{--schedule-min:3.2px;--schedule-lane:9rem;--schedule-row:3.85rem}
+.schedule-timetable{--schedule-min:3.2px;--schedule-lane:9rem;--schedule-row:3.85rem;--schedule-pad:.75rem}
 .schedule-days{display:flex;gap:.4rem;overflow:auto;padding-block:.2rem .8rem;font-family:var(--font-display);text-transform:uppercase;font-size:.85rem;letter-spacing:.06em}
 .schedule-days a{white-space:nowrap;text-decoration:none;padding-block:.6em;padding-inline:1.1em;border-radius:var(--radius);background:var(--surface);color:var(--muted)}
 .schedule-days a:hover{color:var(--text)}
@@ -40,17 +41,17 @@ export const scheduleCss = `
 .schedule-days a[aria-current]{background:var(--primary);color:var(--on-primary)}
 .schedule-scroll{position:relative;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--surface-2) transparent;padding-block-end:.6rem}
 .schedule-scroll:focus-visible{outline-offset:-3px}
-.schedule-axis,.schedule-lane{display:grid;grid-template-columns:var(--schedule-lane) calc(var(--minutes) * var(--schedule-min));inline-size:max-content;min-inline-size:100%}
+.schedule-axis,.schedule-lane{display:grid;grid-template-columns:var(--schedule-lane) calc(var(--minutes) * var(--schedule-min) + 2 * var(--schedule-pad));inline-size:max-content;min-inline-size:100%}
 .schedule-axis{block-size:1.8rem}
 .schedule-corner,.schedule-lane-name{position:sticky;inset-inline-start:0;z-index:3;background:var(--bg)}
 .schedule-hours{position:relative;border-block-end:1px solid var(--line)}
-.schedule-hour{position:absolute;inset-block-start:.25rem;inset-inline-start:calc(var(--m) * var(--schedule-min));block-size:1.3rem;padding-inline-start:.35rem;border-inline-start:1px solid color-mix(in srgb,var(--accent-text) 35%,transparent);font-size:.75rem;font-weight:700;line-height:1.3rem;color:var(--accent-text);white-space:nowrap}
+.schedule-hour{position:absolute;inset-block-start:.25rem;inset-inline-start:calc(var(--schedule-pad) + var(--m) * var(--schedule-min));block-size:1.3rem;padding-inline-start:.35rem;border-inline-start:1px solid color-mix(in srgb,var(--accent-text) 35%,transparent);font-size:.75rem;font-weight:700;line-height:1.3rem;color:var(--accent-text);white-space:nowrap}
 .schedule-lane{min-block-size:calc(var(--rows,1) * var(--schedule-row) + .35rem);border-block-end:1px solid var(--line)}
 .schedule-lane-name{display:flex;align-items:center;margin:0;padding-block:.7rem;padding-inline:0 .6rem;border-inline-end:1px solid var(--line);font-family:var(--font-body);font-size:.85rem;font-weight:700;line-height:1.2;letter-spacing:0}
 .schedule-lane-name a,.schedule-untimed a{text-decoration:none}
 .schedule-lane-name a:hover,.schedule-untimed a:hover{color:var(--accent-text)}
-.schedule-lane-track{position:relative;list-style:none;margin:0;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--text) 6%,transparent) 0 1px,transparent 1px calc(60 * var(--schedule-min)))}
-.schedule-slot{position:absolute;inset-block-start:calc(.35rem + var(--row,0) * var(--schedule-row));inset-inline-start:calc(var(--m) * var(--schedule-min));inline-size:calc(var(--d) * var(--schedule-min) - 2px);block-size:3.5rem}
+.schedule-lane-track{position:relative;list-style:none;margin:0;padding:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--text) 6%,transparent) 0 1px,transparent 1px calc(60 * var(--schedule-min))) var(--schedule-pad) 0}
+.schedule-slot{position:absolute;inset-block-start:calc(.35rem + var(--row,0) * var(--schedule-row));inset-inline-start:calc(var(--schedule-pad) + var(--m) * var(--schedule-min));inline-size:calc(var(--d) * var(--schedule-min) - 2px);block-size:3.5rem}
 .schedule-slot>a,.schedule-slot>span{display:flex;flex-direction:column;justify-content:center;gap:.1rem;block-size:100%;position:relative;padding-block:.25rem;padding-inline:calc(.5rem + 3px) .5rem;background:var(--surface);border-radius:min(var(--radius),.6rem);text-decoration:none;overflow:hidden}
 .schedule-slot>*::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:3px;background:var(--accent-icon)}
 .schedule-slot[data-label-only]>*::before{content:none}
