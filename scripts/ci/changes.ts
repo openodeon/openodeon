@@ -43,6 +43,8 @@ const NATIVE = [
   "packages/map-style/assets/",
   "packages/i18n/catalogs/app/",
   "apps/fixtures/",
+  "apps/fonts/",
+  "apps/go/brand/",
   "scripts/bundle-content.sh",
   "scripts/licenses/",
 ];

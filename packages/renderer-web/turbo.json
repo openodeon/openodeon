@@ -3,12 +3,14 @@
   "extends": ["//"],
   "tasks": {
     // The tests compare the app screens' tokens and drawings with the iPhone app's theme and golden
-    // images, named here so that a change to them tests the renderer again.
+    // images, and the theme's font families with the files the apps carry, named here so that a
+    // change to them tests the renderer again.
     "test": {
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/ios/Sources/ThemeEngine/**",
-        "$TURBO_ROOT$/apps/ios/OpenodeonSnapshotTests/__Snapshots__/**"
+        "$TURBO_ROOT$/apps/ios/OpenodeonSnapshotTests/__Snapshots__/**",
+        "$TURBO_ROOT$/apps/fonts/**"
       ]
     }
   }
