@@ -6,8 +6,9 @@ import {
   type StripeAppConfig,
 } from "@openodeon/core";
 import { logoDevTokenSchema } from "@openodeon/schema";
-import { z } from "zod";
+import { z, ZodError } from "zod";
 import { DEFAULT_TRUSTED_PROXIES, trustedProxyList } from "./client-address.ts";
+import type { Logger } from "./log.ts";
 
 /**
  * How long a computed feed response is served again at most. A change of its feed drops it at
@@ -506,4 +507,17 @@ export function loadConfig(source: Record<string, string | undefined> = process.
           }
         : { driver: "local", dir: e.ODEON_FILES_DIR, maxBytes: e.ODEON_FILES_MAX_BYTES },
   };
+}
+
+/** The configuration of a process that starts: an invalid one is logged and ends the process. */
+export function loadConfigOrExit(log: Logger): Config {
+  try {
+    return loadConfig();
+  } catch (err) {
+    if (!(err instanceof ZodError)) throw err;
+    log.error("config.invalid", {
+      issues: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
+    });
+    process.exit(1);
+  }
 }

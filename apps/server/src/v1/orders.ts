@@ -53,7 +53,8 @@ import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors, fail } from "./errors.ts";
+import { errors, fail, retrying } from "./errors.ts";
+import { body, json } from "./openapi.ts";
 
 /** The largest body of a hold. */
 export const ORDER_BODY_MAX = 32 * 1024;
@@ -73,32 +74,11 @@ const localeQuery = z.object({
   locale: z.string().optional().describe("The locale of names; the order's when absent."),
 });
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
-const body = <T extends z.ZodType>(s: T) => ({
-  required: true,
-  content: { "application/json": { schema: s } },
-});
-
 const PRIVATE = {
   "cache-control": "private, no-store",
   "referrer-policy": "no-referrer",
   "x-robots-tag": "noindex",
 };
-
-/** `fn`'s answer; a refusal with `retryAfter` also sets `Retry-After`. */
-async function retrying<T>(c: Context, fn: () => Promise<T>): Promise<T> {
-  try {
-    return await fn();
-  } catch (err) {
-    if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-      c.header("retry-after", String(err.details.retryAfter));
-    }
-    throw err;
-  }
-}
 
 const HOLD_DOC = `Public. Takes stock and holds it for 10 minutes. Checked in this order: the event (404 \`event_not_found\`, 503 \`organization_suspended\`); a repeated \`basketId\` answers the order the first request made, taking nothing again (201); the body is at most 32 KB (413); the sender's rate limit, 60 holds per event and address prefix (/24, /48) in 10 minutes (429 \`rate_limited\`, \`Retry-After\`); the proof of work (422 \`challenge_invalid\`); then, bounded by admission control (429 \`sales_busy\`, \`Retry-After\`: try again), the catalog: 403 \`product_disabled\`; 409 \`sales_closed\`; a test order (\`test: true\`) needs the edition's test key as \`testKey\` (403 \`test_key_required\`, \`test_key_invalid\`) and a test payment account (409 \`test_mode_unavailable\`); \`code\` must take effect now (422 \`code_invalid\` on \`code\`, whatever the reason); per line (\`index\`): 422 \`ticket_type_unavailable\`, \`quantity_below_minimum\` (\`min\`), \`quantity_above_maximum\` (\`max\`), 409 \`not_on_sale\`, \`sale_ended\`, \`session_cancelled\`; 400 \`invalid_body\` for a session missing or given where the scope says otherwise, or a type and session twice; 422 \`code_required\` for a hidden type, or one that needs a code, without a code that covers it; 429 \`too_many_held\` when the sender's address prefix would hold more than 40 unpaid tickets of the event; then stock. A line with none left is left out of the order and listed in \`missing\` (\`available: 0\`). A line with fewer left than asked is never cut short: the request is refused with 409 \`stock_short\` and \`lines: [{ index, available }]\` for every line, and the buyer asks again with what they choose. Nothing left of any line: 409 \`sold_out\` with \`lines\`. Then the code, under its lock: the tickets of hidden and code-only types take it first and must all fit (409 \`code_limit\` with \`index\` and \`available\`: the lower of its \`maxPerOrder\` and its uses left), then the tickets it covers and makes cheaper, in line order, while that limit lasts; a line some of whose tickets took it answers as two lines. No use left at all: 422 \`code_invalid\`. 422 \`total_below_minimum\` for a total above zero under the provider's smallest charge. \`replaceOrderToken\` (the buyer's own held order) gives that order's stock and its code's uses back in the same transaction, so holding again with \`replaceOrderToken\` is how a buyer adds, changes or removes the code of a held order, a single-use code carrying over; a token that opens no held order of the event is ignored. A test order takes no stock and no use of a code, and pays with the edition's test payment account.`;
 

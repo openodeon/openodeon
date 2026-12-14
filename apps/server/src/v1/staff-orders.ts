@@ -55,25 +55,17 @@ import type { Context } from "hono";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors } from "./errors.ts";
+import { errors, retrying } from "./errors.ts";
+import { body, editionQuery, json } from "./openapi.ts";
 import { limitBodies } from "./operations.ts";
 import { callerOf } from "./org.ts";
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
-const body = <T extends z.ZodType>(s: T) => ({
-  required: true,
-  content: { "application/json": { schema: s } },
-});
 const optionalBody = <T extends z.ZodType>(s: T) => ({
   required: false,
   content: { "application/json": { schema: s } },
 });
 
 const idParam = z.object({ id: z.string().openapi({ description: "The order's id" }) });
-const editionQuery = z.object({ edition: z.string().describe("The edition (uuid).") });
 
 const L = {
   holder: msg("admin.tickets.doorList.holder", "Name"),
@@ -544,21 +536,12 @@ export function staffOrderRoutes(
       },
     }),
     async (c) => {
-      try {
-        return c.json(
-          await deps.staffOrders.mailHolders(
-            callerOf(c),
-            c.req.valid("param").id,
-            c.req.valid("json"),
-          ),
-          202,
-        );
-      } catch (err) {
-        if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-          c.header("retry-after", String(err.details.retryAfter));
-        }
-        throw err;
-      }
+      return c.json(
+        await retrying(c, () =>
+          deps.staffOrders.mailHolders(callerOf(c), c.req.valid("param").id, c.req.valid("json")),
+        ),
+        202,
+      );
     },
   );
 }

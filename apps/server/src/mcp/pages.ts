@@ -20,7 +20,7 @@
  * `access_denied`. Only organizations whose MCP is on (the install's switch, then the
  * organization's) are offered and accepted.
  */
-import { createI18n, LAUNCH_LOCALES, msg, type Translator } from "@openodeon/i18n";
+import { msg, type Translator } from "@openodeon/i18n";
 import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
 import { effectiveMcp, mcpSetting, RateLimitUnavailable, type TokenScope } from "@openodeon/core";
 import { schema, type Db } from "@openodeon/db";
@@ -28,6 +28,8 @@ import { isAPIError } from "better-auth/api";
 import { and, eq } from "drizzle-orm";
 import type { Context, Hono } from "hono";
 import { authHeaders, type Auth } from "../auth.ts";
+import { translator } from "../go-page.ts";
+import { esc } from "../html.ts";
 import { CONSENT_PATH, consentOrganization, SIGN_IN_PATH } from "./oauth.ts";
 import { readMcpSettings } from "./settings.ts";
 
@@ -131,21 +133,6 @@ const SCOPES: Record<TokenScope | "offline_access", ReturnType<typeof msg>> = {
   "checkin:scan": msg("admin.oauth.scope.checkinScan", "Check tickets in at the door"),
   offline_access: msg("admin.oauth.scope.offlineAccess", "Stay connected without asking again"),
 };
-
-function translator(c: Context): Translator {
-  const wanted = (c.req.header("accept-language") ?? "")
-    .split(",")
-    .map((p) => p.split(";")[0]!.trim().toLowerCase().split("-")[0]!)
-    .filter(Boolean);
-  const locale = wanted.find((l) => (LAUNCH_LOCALES as readonly string[]).includes(l)) ?? "en";
-  return createI18n("admin", locale);
-}
-
-const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
-  );
 
 function page(
   c: Context,

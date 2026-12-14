@@ -1,5 +1,5 @@
 import { z } from "@hono/zod-openapi";
-import type { ErrorDetails } from "@openodeon/core";
+import { ServiceError, type ErrorDetails } from "@openodeon/core";
 import type { Context } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 
@@ -13,6 +13,18 @@ export const fail = (
   code: string,
   details: ErrorDetails = {},
 ) => c.json({ error: { ...details, code } }, status);
+
+/** `fn`'s answer; a refusal with `retryAfter` also sets `Retry-After`. */
+export async function retrying<T>(c: Context, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
+      c.header("retry-after", String(err.details.retryAfter));
+    }
+    throw err;
+  }
+}
 
 export const errorSchema = z
   .object({

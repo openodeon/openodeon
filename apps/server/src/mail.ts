@@ -1,8 +1,10 @@
+import { PLAIN_MAIL_ADDRESS } from "@openodeon/core";
 import { createI18n, LAUNCH_LOCALES, msg } from "@openodeon/i18n";
 import nodemailer from "nodemailer";
 import type { Config } from "./config.ts";
 import type { Logger } from "./log.ts";
-import { code, esc, mailHtml, p, quiet } from "./mail-layout.ts";
+import { esc } from "./html.ts";
+import { code, mailHtml, p, quiet } from "./mail-layout.ts";
 
 export interface SignInCode {
   email: string;
@@ -49,8 +51,6 @@ export function senderAddress(from: string): string {
 
 /** No control character: nothing that could end a header line (the API refuses them already). */
 const CONTROL = /\p{Cc}/gu;
-/** One plain address, as the organization's reply address is checked when it is written. */
-const PLAIN_ADDRESS = /^[^\s\p{Cc}<>(),;:"@]+@[^\s\p{Cc}<>(),;:"@]+\.[^\s\p{Cc}<>(),;:"@]+$/u;
 
 /**
  * The `from` and `replyTo` nodemailer gets. The name is passed as a name, which nodemailer quotes
@@ -64,7 +64,7 @@ export function envelope(
   const name = m.fromName?.replace(CONTROL, " ").trim();
   return {
     from: name ? { name, address: senderAddress(from) } : from,
-    ...(m.replyTo && PLAIN_ADDRESS.test(m.replyTo) ? { replyTo: m.replyTo } : {}),
+    ...(m.replyTo && PLAIN_MAIL_ADDRESS.test(m.replyTo) ? { replyTo: m.replyTo } : {}),
   };
 }
 

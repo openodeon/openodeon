@@ -19,7 +19,7 @@
  *   DELETE /v1/devices/{id}/email                                    remove the address
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
-import { ServiceError, type DeviceAuth } from "@openodeon/core";
+import type { DeviceAuth } from "@openodeon/core";
 import {
   deviceClaimResultSchema,
   deviceClaimSchema,
@@ -37,7 +37,8 @@ import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors } from "./errors.ts";
+import { errors, retrying } from "./errors.ts";
+import { body, json } from "./openapi.ts";
 
 const idParam = z.object({ id: z.string() });
 const ticketParam = idParam.extend({
@@ -51,14 +52,6 @@ const localeQuery = z.object({
       "The locale of names and sessions; the install's (`PATCH …/devices/{id}`) when absent.",
     ),
 });
-const json = <T extends z.ZodType>(schema: T, description: string) => ({
-  description,
-  content: { "application/json": { schema } },
-});
-const body = <T extends z.ZodType>(schema: T) => ({
-  required: true,
-  content: { "application/json": { schema } },
-});
 
 const AUTH =
   "Authenticated with the install's secret (`Authorization: Bearer <secret>`, 401 `device_unauthorized`), 120 calls per install in 10 minutes (429 `rate_limited`, `Retry-After`); 503 `organization_suspended`. Works while the event lacks the `tickets` product.";
@@ -71,18 +64,6 @@ const BOOKING = `Through the install's live claim of the pass with \`manage\` (a
 const EMAIL = `An install may verify one address: a 6-digit code mailed to it, typed back in the app, links the address to the install, which then shows, at every read of its tickets, each ticket of the paid orders of its event made with that address (trimmed and lowercased; \`a+b@x\` is another address than \`a@x\`), not test orders, with \`manage\` and \`byEmail\`, beside what its links claimed. It follows the orders' current address: an order staff move to another address leaves, a later order with it comes, an anonymized or erased one leaves; revoking an order's links does not cut it off. It gives what "find my orders" gives: whoever reads the inbox.`;
 
 const PRIVATE = { "cache-control": "private, no-store", "referrer-policy": "no-referrer" };
-
-/** `fn`'s answer; a refusal with `retryAfter` also sets `Retry-After`. */
-async function retrying<T>(c: Context, fn: () => Promise<T>): Promise<T> {
-  try {
-    return await fn();
-  } catch (err) {
-    if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-      c.header("retry-after", String(err.details.retryAfter));
-    }
-    throw err;
-  }
-}
 
 export function deviceTicketRoutes(
   app: OpenAPIHono<V1Env>,

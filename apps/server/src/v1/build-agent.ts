@@ -33,15 +33,8 @@ import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors, fail } from "./errors.ts";
+import { body, json } from "./openapi.ts";
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
-const body = <T extends z.ZodType>(s: T) => ({
-  required: true,
-  content: { "application/json": { schema: s } },
-});
 const jobParams = z.object({ id: z.string() });
 const jobHeaders = z.object({
   "x-odeon-job-token": z.string().openapi({ description: "The job token the claim answered" }),

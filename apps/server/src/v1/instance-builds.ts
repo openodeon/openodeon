@@ -27,15 +27,8 @@ import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors } from "./errors.ts";
+import { body, json } from "./openapi.ts";
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
-const body = <T extends z.ZodType>(s: T) => ({
-  required: true,
-  content: { "application/json": { schema: s } },
-});
 const needs = "An instance admin, signed in.";
 const idParam = z.object({ id: z.string() });
 

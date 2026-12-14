@@ -68,18 +68,10 @@ import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors } from "./errors.ts";
+import { body, editionQuery, json } from "./openapi.ts";
 import { callerOf } from "./org.ts";
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
-const body = <T extends z.ZodType>(s: T) => ({
-  required: true,
-  content: { "application/json": { schema: s } },
-});
 const idParam = z.object({ id: z.string() });
-const editionQuery = z.object({ edition: z.string().describe("The edition (uuid).") });
 const localeQuery = z.object({
   locale: z.string().max(35).optional().describe("Names in this locale, else the event's default."),
 });

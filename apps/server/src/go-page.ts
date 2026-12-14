@@ -12,6 +12,7 @@
 import { readPreviewToken, ServiceError } from "@openodeon/core";
 import { createI18n, LAUNCH_LOCALES, msg, type Translator } from "@openodeon/i18n";
 import type { Context, Hono } from "hono";
+import { esc } from "./html.ts";
 
 /** The URL scheme openodeon Go registers on both platforms. */
 export const GO_SCHEME = "openodeon-go";
@@ -48,12 +49,6 @@ export function translator(c: Context): Translator {
   const locale = wanted.find((l) => (LAUNCH_LOCALES as readonly string[]).includes(l)) ?? "en";
   return createI18n("admin", locale);
 }
-
-export const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
-  );
 
 /** A page that hands its own address to an app: one card, no script, never kept or indexed. */
 export function page(

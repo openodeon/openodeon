@@ -17,14 +17,9 @@
  * What heads a mail says whose it is: openodeon's mark on the mails to an organization's staff,
  * the event's name on the mails to its buyers, which go out in the organization's name.
  */
+import { esc } from "./html.ts";
 import type { MailInline } from "./mail.ts";
 import { MARK_PNG_BASE64 } from "./mail-mark.ts";
-
-export const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
-  );
 
 /** One line: no line break a value could add to the mail's own lines. */
 export const line = (s: string) => s.replace(/\s+/g, " ").trim();

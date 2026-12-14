@@ -26,12 +26,12 @@ import { createI18n, msg, type Translator } from "@openodeon/i18n";
 import { currencyExponent } from "@openodeon/schema";
 import { correction, generate } from "lean-qr";
 import { toPngBuffer } from "lean-qr/extras/node_export";
+import { esc } from "./html.ts";
 import type { MailInline, MailMessage } from "./mail.ts";
 import {
   amounts,
   button,
   code,
-  esc,
   frame,
   line,
   lines,

@@ -22,15 +22,8 @@ import type pg from "pg";
 import { authAuditHooks } from "./auth-audit.ts";
 import { clientAddress } from "./client-address.ts";
 import type { Logger } from "./log.ts";
-import { oauthPlugin } from "./mcp/oauth.ts";
+import { oauthPlugin, snake } from "./mcp/oauth.ts";
 import { signInLocale, type SendSignInCode } from "./mail.ts";
-
-/** camelCase field name to the snake_case column used in the SQL migrations. */
-function snake<const K extends string>(...names: K[]): Record<K, string> {
-  return Object.fromEntries(
-    names.map((n) => [n, n.replace(/[A-Z]/g, (c) => "_" + c.toLowerCase())]),
-  ) as Record<K, string>;
-}
 
 /**
  * Better Auth's organization roles, derived from the permission matrix in @openodeon/core:

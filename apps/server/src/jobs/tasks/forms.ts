@@ -25,7 +25,8 @@ import { schema, withOrg, type Db } from "@openodeon/db";
 import { createI18n, msg } from "@openodeon/i18n";
 import { z } from "zod";
 import type { MailMessage } from "../../mail.ts";
-import { button, esc, mailHtml, p } from "../../mail-layout.ts";
+import { esc } from "../../html.ts";
+import { button, mailHtml, p } from "../../mail-layout.ts";
 import { defineTask } from "../task.ts";
 
 const M = {

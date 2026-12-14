@@ -1,7 +1,6 @@
 import { describeLicense } from "@openodeon/core";
-import { ZodError } from "zod";
 import { createApp } from "./app.ts";
-import { loadConfig, type Config } from "./config.ts";
+import { loadConfigOrExit } from "./config.ts";
 import { createContainer } from "./container.ts";
 import { startWorkerWhenReady } from "./jobs/index.ts";
 import { mediaThumbhashesTask } from "./jobs/tasks/media.ts";
@@ -15,16 +14,7 @@ import { logUnhandledRejections } from "./unhandled.ts";
 const log = createLogger();
 logUnhandledRejections(log);
 
-let config: Config;
-try {
-  config = loadConfig();
-} catch (err) {
-  if (!(err instanceof ZodError)) throw err;
-  log.error("config.invalid", {
-    issues: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
-  });
-  process.exit(1);
-}
+const config = loadConfigOrExit(log);
 
 // One Postgres connection listens for feed changes and fans them out to SSE clients.
 // The same listener keeps identical feed reads sharing one computation honest. It is the

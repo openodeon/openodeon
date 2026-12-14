@@ -30,7 +30,6 @@ import {
   formSubmitSchema,
   formSummarySchema,
   formUsageListSchema,
-  ServiceError,
   type PublicForm,
 } from "@openodeon/core";
 import type { Context } from "hono";
@@ -39,7 +38,7 @@ import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors, fail } from "./errors.ts";
+import { errors, fail, retrying } from "./errors.ts";
 import { callerOf } from "./org.ts";
 
 const idParam = z.object({ id: z.string() });
@@ -116,20 +115,15 @@ export function formRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "forms
       },
     }),
     async (c) => {
-      try {
-        const form = (c as unknown as Context<SubmitEnv>).get("form");
-        await deps.forms.submit(form, c.req.valid("json"), {
+      const form = (c as unknown as Context<SubmitEnv>).get("form");
+      await retrying(c, () =>
+        deps.forms.submit(form, c.req.valid("json"), {
           // Behind the trusted proxies. Null when nothing names an address: such posts
           // are stored without a prefix and share one rate-limit window per form.
           address: clientAddress(c),
           userAgent: c.req.header("user-agent") ?? null,
-        });
-      } catch (err) {
-        if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-          c.header("retry-after", String(err.details.retryAfter));
-        }
-        throw err;
-      }
+        }),
+      );
       return c.body(null, 204);
     },
   );

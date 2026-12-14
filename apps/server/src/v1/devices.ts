@@ -22,7 +22,6 @@ import {
   favoritesMergeSchema,
   favoritesSchema,
   formChallengeSchema,
-  ServiceError,
   type DeviceAuth,
 } from "@openodeon/core";
 import { STATS_BODY_MAX, statsBodySchema } from "@openodeon/schema";
@@ -32,28 +31,13 @@ import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors, fail } from "./errors.ts";
+import { errors, fail, retrying } from "./errors.ts";
+import { json } from "./openapi.ts";
 
 const idParam = z.object({ id: z.string() });
-const json = <T extends z.ZodType>(schema: T, description: string) => ({
-  description,
-  content: { "application/json": { schema } },
-});
 
 const AUTH_TEXT =
   "Authenticated with the install's secret: `Authorization: Bearer <secret>`. `401 device_unauthorized` when the install is unknown or the secret wrong: register again. Limited to 120 calls per install in 10 minutes (429 `rate_limited`, with `Retry-After`).";
-
-/** Runs `fn`, answering a rate limit's `Retry-After` as a header too. */
-async function guarded<T>(c: Context, fn: () => Promise<T>): Promise<T> {
-  try {
-    return await fn();
-  } catch (err) {
-    if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-      c.header("retry-after", String(err.details.retryAfter));
-    }
-    throw err;
-  }
-}
 
 /** The bearer token of a request, or null. */
 export function bearer(c: Context): string | null {
@@ -124,7 +108,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       },
     }),
     async (c) =>
-      guarded(c, async () => {
+      retrying(c, async () => {
         const out = await deps.devices.register(c.req.valid("query").event, c.req.valid("json"), {
           address: clientAddress(c),
         });
@@ -145,7 +129,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       request: { params: idParam },
       responses: { 200: json(deviceSchema, "The install"), ...errors(401, 429) },
     }),
-    async (c) => guarded(c, async () => c.json(await deps.devices.get(authed(c)), 200)),
+    async (c) => retrying(c, async () => c.json(await deps.devices.get(authed(c)), 200)),
   );
 
   app.patch(
@@ -168,7 +152,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       responses: { 200: json(deviceSchema, "The install"), ...errors(400, 401, 413, 429) },
     }),
     async (c) =>
-      guarded(c, async () => {
+      retrying(c, async () => {
         const auth = authed(c);
         return c.json(await deps.devices.update(auth, c.req.valid("json")), 200);
       }),
@@ -187,7 +171,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       responses: { 204: { description: "Deleted" }, ...errors(401, 429) },
     }),
     async (c) =>
-      guarded(c, async () => {
+      retrying(c, async () => {
         await deps.devices.remove(authed(c));
         return c.body(null, 204);
       }),
@@ -206,7 +190,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       responses: { 200: json(favoritesSchema, "The favorites"), ...errors(401, 429) },
     }),
     async (c) =>
-      guarded(c, async () => c.json({ favorites: await deps.devices.favorites(authed(c)) }, 200)),
+      retrying(c, async () => c.json({ favorites: await deps.devices.favorites(authed(c)) }, 200)),
   );
 
   app.post(
@@ -235,7 +219,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       },
     }),
     async (c) =>
-      guarded(c, async () => {
+      retrying(c, async () => {
         const auth = authed(c);
         const merged = await deps.devices.mergeFavorites(auth, c.req.valid("json").favorites);
         return c.json({ favorites: merged }, 200);
@@ -262,7 +246,7 @@ export function deviceRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "dev
       responses: { 204: { description: "Added" }, ...errors(400, 401, 413, 429) },
     }),
     async (c) =>
-      guarded(c, async () => {
+      retrying(c, async () => {
         const auth = authed(c);
         await deps.devices.addStats(auth, c.req.valid("json"));
         return c.body(null, 204);

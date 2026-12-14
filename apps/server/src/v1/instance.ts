@@ -86,7 +86,7 @@ import type { Config } from "../config.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors, fail } from "./errors.ts";
-import { withLimitDefault } from "./openapi.ts";
+import { json, withLimitDefault } from "./openapi.ts";
 
 /**
  * What the operator API reads of the container: export archives are read from `storage` for their
@@ -123,10 +123,6 @@ function withDownloadUrl(e: OrganizationExport, config: Config): OrganizationExp
   };
 }
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
 const body = <T extends z.ZodType>(s: T, required = true) => ({
   required,
   content: { "application/json": { schema: s } },

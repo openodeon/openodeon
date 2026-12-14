@@ -45,6 +45,7 @@ import { bodyLimit } from "hono/body-limit";
 import { toSvgPath } from "lean-qr/extras/svg";
 import { correction, generate } from "lean-qr/nano";
 import { clientAddress } from "./client-address.ts";
+import { esc } from "./html.ts";
 import { fail } from "./v1/errors.ts";
 
 const M = {
@@ -83,12 +84,6 @@ export function platformOf(userAgent: string): Platform {
 export const isInAppBrowser = (userAgent: string) =>
   /\b(Instagram|Barcelona|FBAN|FBAV|FB_IAB|FBIOS|Messenger|MessengerForiOS|musical_ly|BytedanceWebview|TikTok)\b/i.test(
     userAgent,
-  );
-
-const esc = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!,
   );
 
 /** A request's `Host`, as a name: lowercase, without a port or a trailing dot. */

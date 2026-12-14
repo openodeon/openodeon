@@ -105,6 +105,23 @@ export function requireOrg(auth: Auth, db: Db) {
   });
 }
 
+/** The id of the session's user when an instance admin, else the refusal (401, or 403). */
+async function sessionInstanceAdmin(
+  c: Context<V1Env>,
+  auth: Auth,
+  db: Db,
+): Promise<string | Response> {
+  const s = await auth.api.getSession({ headers: c.req.raw.headers });
+  if (!s) return fail(c, 401, "unauthenticated");
+  const [admin] = await db
+    .select({ userId: schema.instanceAdmins.userId })
+    .from(schema.instanceAdmins)
+    .where(eq(schema.instanceAdmins.userId, s.user.id))
+    .limit(1);
+  if (!admin) return fail(c, 403, "forbidden", { permission: "instance_admin" });
+  return s.user.id;
+}
+
 /**
  * Resolves a signed-in instance admin (a row in `instance_admins`). A session only: an OAuth
  * token never acts for the operator of the install, and no active organization is needed.
@@ -116,15 +133,9 @@ export function requireInstanceAdmin(auth: Auth, db: Db) {
       return fail(c, 403, "forbidden", { permission: "instance_admin" });
     }
     if (refused(c)) return fail(c, 403, "origin_not_allowed");
-    const s = await auth.api.getSession({ headers: c.req.raw.headers });
-    if (!s) return fail(c, 401, "unauthenticated");
-    const [admin] = await db
-      .select({ userId: schema.instanceAdmins.userId })
-      .from(schema.instanceAdmins)
-      .where(eq(schema.instanceAdmins.userId, s.user.id))
-      .limit(1);
-    if (!admin) return fail(c, 403, "forbidden", { permission: "instance_admin" });
-    c.set("userId", s.user.id);
+    const userId = await sessionInstanceAdmin(c, auth, db);
+    if (typeof userId !== "string") return userId;
+    c.set("userId", userId);
     await next();
   });
 }
@@ -148,16 +159,10 @@ export function requireOperator(auth: Auth, db: Db) {
       return next();
     }
     if (refused(c)) return fail(c, 403, "origin_not_allowed");
-    const s = await auth.api.getSession({ headers: c.req.raw.headers });
-    if (!s) return fail(c, 401, "unauthenticated");
-    const [admin] = await db
-      .select({ userId: schema.instanceAdmins.userId })
-      .from(schema.instanceAdmins)
-      .where(eq(schema.instanceAdmins.userId, s.user.id))
-      .limit(1);
-    if (!admin) return fail(c, 403, "forbidden", { permission: "instance_admin" });
-    c.set("userId", s.user.id);
-    c.set("operator", { kind: "session", userId: s.user.id });
+    const userId = await sessionInstanceAdmin(c, auth, db);
+    if (typeof userId !== "string") return userId;
+    c.set("userId", userId);
+    c.set("operator", { kind: "session", userId });
     await next();
   });
 }

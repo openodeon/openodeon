@@ -4,8 +4,7 @@
 // /healthz and /readyz on ODEON_PORT, so the image's health check works unchanged.
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
-import { ZodError } from "zod";
-import { loadConfig, type Config } from "./config.ts";
+import { loadConfigOrExit } from "./config.ts";
 import { createContainer } from "./container.ts";
 import { startWorkerWhenReady } from "./jobs/index.ts";
 import { startFeedListener } from "./live/listener.ts";
@@ -18,16 +17,7 @@ import { fail } from "./v1/errors.ts";
 const log = createLogger();
 logUnhandledRejections(log);
 
-let config: Config;
-try {
-  config = loadConfig();
-} catch (err) {
-  if (!(err instanceof ZodError)) throw err;
-  log.error("config.invalid", {
-    issues: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
-  });
-  process.exit(1);
-}
+const config = loadConfigOrExit(log);
 
 // The same container as the server's: the jobs work with the storage, mailer, push transport and
 // options the environment names.

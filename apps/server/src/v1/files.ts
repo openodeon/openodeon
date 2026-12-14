@@ -15,6 +15,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import { assertStorageRoom, auditIn, MEDIA_TYPES, requirePermission } from "@openodeon/core";
 import { schema, withOrg } from "@openodeon/db";
+import { isUuidShaped } from "@openodeon/schema";
 import { eq } from "drizzle-orm";
 import { bodyLimit } from "hono/body-limit";
 import { inspect } from "../media/inspect.ts";
@@ -26,7 +27,6 @@ import { errors, fail } from "./errors.ts";
 import { etagHeader } from "./openapi.ts";
 import { callerOf } from "./org.ts";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const binary = z.string().openapi({ format: "binary" });
 
 /**
@@ -184,7 +184,7 @@ export function fileRoutes(
     (async (c: any) => {
       const caller = callerOf(c);
       const id = c.req.param("id") as string;
-      if (!UUID.test(id)) return fail(c, 404, "not_found");
+      if (!isUuidShaped(id)) return fail(c, 404, "not_found");
       const [row] = await withOrg(deps.db, c.get("orgId") as string, (tx) =>
         tx.select().from(schema.files).where(eq(schema.files.id, id)).limit(1),
       );

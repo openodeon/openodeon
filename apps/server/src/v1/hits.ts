@@ -6,13 +6,13 @@
  *   POST /v1/hits?event=     one page view, impression, click, ticket click or map open
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
-import { HIT_BODY_MAX, hitSchema, ServiceError } from "@openodeon/core";
+import { HIT_BODY_MAX, hitSchema } from "@openodeon/core";
 import { bodyLimit } from "hono/body-limit";
 import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors, fail } from "./errors.ts";
+import { errors, fail, retrying } from "./errors.ts";
 
 export function hitRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "hits">) {
   app.post(
@@ -40,17 +40,12 @@ export function hitRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "hits">
     }),
     async (c) => {
       c.header("cache-control", "no-store");
-      try {
-        await deps.hits.record(c.req.valid("query").event, c.req.valid("json"), {
+      await retrying(c, () =>
+        deps.hits.record(c.req.valid("query").event, c.req.valid("json"), {
           address: clientAddress(c),
           userAgent: c.req.header("user-agent") ?? null,
-        });
-      } catch (err) {
-        if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-          c.header("retry-after", String(err.details.retryAfter));
-        }
-        throw err;
-      }
+        }),
+      );
       return c.body(null, 204);
     },
   );

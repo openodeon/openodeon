@@ -65,7 +65,8 @@ import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors } from "./errors.ts";
+import { errors, retrying } from "./errors.ts";
+import { editionQuery, json } from "./openapi.ts";
 import { limitBodies, operationRoutes } from "./operations.ts";
 import { callerOf } from "./org.ts";
 
@@ -74,11 +75,6 @@ export const AVAILABILITY_TTL_MS = 20_000;
 
 const accountParam = z.object({
   id: z.string().openapi({ description: "The payment account's id" }),
-});
-
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
 });
 
 /**
@@ -354,7 +350,6 @@ export function ticketRoutes(
 }
 
 const editionParam = z.object({ id: z.string().openapi({ description: "The edition's id" }) });
-const editionQuery = z.object({ edition: z.string().describe("The edition (uuid).") });
 
 function codeRoutes(
   app: OpenAPIHono<V1Env>,
@@ -496,17 +491,12 @@ function codeRoutes(
       },
     }),
     async (c) => {
-      try {
-        const out = await deps.orders.checkCode(c.req.valid("param").id, c.req.valid("json"), {
+      const out = await retrying(c, () =>
+        deps.orders.checkCode(c.req.valid("param").id, c.req.valid("json"), {
           address: clientAddress(c),
-        });
-        return c.json(out, 200);
-      } catch (err) {
-        if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-          c.header("retry-after", String(err.details.retryAfter));
-        }
-        throw err;
-      }
+        }),
+      );
+      return c.json(out, 200);
     },
   );
 }

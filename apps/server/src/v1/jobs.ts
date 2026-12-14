@@ -6,14 +6,14 @@
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import { ServiceError } from "@openodeon/core";
+import { isUuidShaped } from "@openodeon/schema";
 import { schema, withOrg } from "@openodeon/db";
 import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors } from "./errors.ts";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { json } from "./openapi.ts";
 
 const jobRunSchema = z
   .object({
@@ -62,7 +62,7 @@ function decodeCursor(cursor: string): [string, string] {
       typeof v[0] === "string" &&
       INSTANT.test(v[0]) &&
       typeof v[1] === "string" &&
-      UUID.test(v[1])
+      isUuidShaped(v[1])
     ) {
       return [v[0], v[1]];
     }
@@ -88,10 +88,6 @@ const resource = (r: Row): z.infer<typeof jobRunSchema> => ({
   finishedAt: iso(r.finishedAt),
 });
 
-const json = <T extends z.ZodType>(s: T, description: string) => ({
-  description,
-  content: { "application/json": { schema: s } },
-});
 export function jobRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "db">) {
   const runs = schema.jobRuns;
   app.openapi(
@@ -161,7 +157,7 @@ export function jobRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "db">) 
     }),
     async (c) => {
       const id = c.req.valid("param").id;
-      if (!UUID.test(id)) throw new ServiceError("not_found", 404);
+      if (!isUuidShaped(id)) throw new ServiceError("not_found", 404);
       const [row] = await withOrg(deps.db, c.get("orgId"), (tx) =>
         tx.select().from(schema.jobRuns).where(eq(schema.jobRuns.id, id)).limit(1),
       );

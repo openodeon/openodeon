@@ -13,7 +13,8 @@ import { PAIRING_TOKEN_PREFIX } from "@openodeon/core";
 import { msg } from "@openodeon/i18n";
 import { CHECKIN_INVITE_PATH } from "@openodeon/schema";
 import type { Hono } from "hono";
-import { esc, page, translator } from "./go-page.ts";
+import { page, translator } from "./go-page.ts";
+import { esc } from "./html.ts";
 
 /** The URL scheme openodeon Scan registers on both platforms. */
 export const SCAN_SCHEME = "openodeon-scan";

@@ -21,12 +21,12 @@
  * - `operator`: an operator token or a signed-in instance admin.
  */
 import type { OpenAPIHono } from "@hono/zod-openapi";
-import { can, recordRefusal, ServiceError, type Permission } from "@openodeon/core";
+import { can, recordRefusal, type Permission } from "@openodeon/core";
 import type { Context, MiddlewareHandler } from "hono";
 import { matchedRoutes } from "hono/route";
 import type { Container } from "../container.ts";
 import type { V1Env } from "./env.ts";
-import { fail } from "./errors.ts";
+import { fail, retrying } from "./errors.ts";
 import { callerOf } from "./org.ts";
 
 /** The extension that carries a route's declaration, in the route and in the OpenAPI document. */
@@ -149,13 +149,9 @@ export function gate(
     c.req.routeIndex = at;
     let refused: Response | null;
     try {
-      refused = await check(authenticators[a.caller === "anyMember" ? "member" : a.caller], c);
-    } catch (err) {
-      // A rate limit's `retryAfter` is a header too.
-      if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-        c.header("retry-after", String(err.details.retryAfter));
-      }
-      throw err;
+      refused = await retrying(c, () =>
+        check(authenticators[a.caller === "anyMember" ? "member" : a.caller], c),
+      );
     } finally {
       c.req.routeIndex = own;
     }

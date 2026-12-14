@@ -46,7 +46,8 @@ export function tokenHash(token: string): string {
  */
 export const consentOrganization = new AsyncLocalStorage<string>();
 
-function snake<const K extends string>(...names: K[]): Record<K, string> {
+/** camelCase field name to the snake_case column used in the SQL migrations. */
+export function snake<const K extends string>(...names: K[]): Record<K, string> {
   return Object.fromEntries(
     names.map((n) => [n, n.replace(/[A-Z]/g, (c) => "_" + c.toLowerCase())]),
   ) as Record<K, string>;

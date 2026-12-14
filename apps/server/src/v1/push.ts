@@ -29,16 +29,8 @@ import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors } from "./errors.ts";
+import { body, json } from "./openapi.ts";
 import { callerOf } from "./org.ts";
-
-const json = <T extends z.ZodType>(schema: T, description: string) => ({
-  description,
-  content: { "application/json": { schema } },
-});
-const body = <T extends z.ZodType>(schema: T) => ({
-  required: true,
-  content: { "application/json": { schema } },
-});
 
 export function pushRoutes(
   app: OpenAPIHono<V1Env>,

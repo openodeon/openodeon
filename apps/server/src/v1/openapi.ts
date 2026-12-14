@@ -29,6 +29,21 @@ export const ifNoneMatchHeader = z.object({
   }),
 });
 
+/** The `edition` query parameter of the routes that read one edition. */
+export const editionQuery = z.object({ edition: z.string().describe("The edition (uuid).") });
+
+/** A JSON response of `schema`. */
+export const json = <T extends z.ZodType>(schema: T, description: string) => ({
+  description,
+  content: { "application/json": { schema } },
+});
+
+/** A required JSON request body of `schema`. */
+export const body = <T extends z.ZodType>(schema: T) => ({
+  required: true,
+  content: { "application/json": { schema } },
+});
+
 /** A list query whose `limit` declares the server's default page size. */
 export function withLimitDefault<T extends z.ZodObject>(query: T, value: number): T {
   const limit = query.shape.limit as z.ZodType | undefined;

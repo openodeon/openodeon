@@ -6,12 +6,11 @@
  *   POST /v1/app/link-claim?event=    the target of a link tapped before the install, or null
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
-import { ServiceError } from "@openodeon/core";
 import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors } from "./errors.ts";
+import { errors, retrying } from "./errors.ts";
 
 const claimQuery = z.object({
   event: z.uuid().openapi({ description: "The event the app shows" }),
@@ -49,15 +48,10 @@ export function appLinkRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "ap
     }),
     async (c) => {
       c.header("cache-control", "no-store");
-      try {
-        const link = await deps.appLinks.claim(c.req.valid("query").event, clientAddress(c));
-        return c.json({ link }, 200);
-      } catch (err) {
-        if (err instanceof ServiceError && typeof err.details.retryAfter === "number") {
-          c.header("retry-after", String(err.details.retryAfter));
-        }
-        throw err;
-      }
+      const link = await retrying(c, () =>
+        deps.appLinks.claim(c.req.valid("query").event, clientAddress(c)),
+      );
+      return c.json({ link }, 200);
     },
   );
 }
