@@ -110,7 +110,8 @@ export function detailHref<F extends DetailFeed>(
   return path === null ? null : href(ctx, path);
 }
 
-function host(url: string): string {
+/** The host of a web address, or the address when it does not parse: an unlabelled link's label. */
+export function host(url: string): string {
   try {
     return new URL(url).host;
   } catch {

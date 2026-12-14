@@ -48,6 +48,11 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** `html` with `data-block-id` on its first element; unchanged when the block rendered nothing. */
+export function withBlockId(html: string, id: string): string {
+  return html.replace(/^(\s*<[a-zA-Z][a-zA-Z0-9-]*)/, `$1 data-block-id="${escapeHtml(id)}"`);
+}
+
 /** micromark writes attribute values with these four entities and no other. */
 function unescapeAttribute(value: string): string {
   return value

@@ -13,7 +13,7 @@ import { msg, newsBlock, type ArticleItem } from "@openodeon/schema";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
 import { alpha } from "../css.ts";
-import { TEXT_STYLES, type TextStyle, type TextWeight } from "../tokens.ts";
+import { TEXT_STYLES, tight, trim } from "../tokens.ts";
 import {
   ActionLabel,
   Badge,
@@ -24,7 +24,6 @@ import {
   queryItems,
   selfHref,
   sp,
-  text,
 } from "../ui.tsx";
 
 const messages = {
@@ -86,19 +85,6 @@ function Article({ ctx, item }: { ctx: AppContext; item: ArticleItem }) {
       </div>
     </Card>
   );
-}
-
-/**
- * A text style in a box as tall as the app's: SwiftUI gives a line of text the font's own height
- * (1.1934 of its size) and keeps the style's leading between lines only, so the box is trimmed by
- * the difference, half above and half below.
- */
-function trim(style: TextStyle): number {
-  const [size, line] = TEXT_STYLES[style];
-  return Math.round(((size * 1.1934 - line) / 2) * 100) / 100;
-}
-function tight(style: TextStyle, weight?: TextWeight): string {
-  return `${text(style, weight)};margin-block:${trim(style)}px`;
 }
 
 const css = `

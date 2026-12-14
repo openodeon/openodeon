@@ -16,6 +16,7 @@
  * event's name), the address's host, the email address or the number.
  */
 import { linkLogoUrl, type LinkTargetEntity, type LinkTargetItem } from "@openodeon/schema";
+import { host } from "../links.ts";
 import { APP_SCREEN_PATH } from "../preview-messages.ts";
 import type { FeedName } from "../types.ts";
 import type { AppContext } from "./contract.ts";
@@ -58,14 +59,6 @@ export function screenHref(
 /** This screen with `params` set over the picks it already holds: a day tab, a view switch. */
 export function selfHref(ctx: AppContext, params: Record<string, string | undefined>): string {
   return screenHref(ctx.screen?.id ?? "", { ...Object.fromEntries(ctx.query), ...params });
-}
-
-function host(url: string): string {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
 }
 
 export function resolveAppLink(

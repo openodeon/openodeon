@@ -35,7 +35,8 @@ export interface TimeFormat {
   monthLabel(month: string): string;
 }
 
-function safeLocale(locale: string): string {
+/** A locale's canonical tag, or `en` when it is not a valid tag. */
+export function safeLocale(locale: string): string {
   try {
     return Intl.getCanonicalLocales(locale)[0] ?? "en";
   } catch {
@@ -53,6 +54,28 @@ export function sessionDay(
 ): string | undefined {
   const start = session.startsAt ? Date.parse(session.startsAt) : Number.NaN;
   return Number.isNaN(start) ? session.day : format.festivalDay(start);
+}
+
+const HOUR = 3_600_000;
+
+/**
+ * The first instant the clock of the edition's time zone shows `date` (`YYYY-MM-DD`), to the
+ * second: local midnight, or the instant after a clock change that skips it. Null for a date that
+ * does not parse.
+ */
+export function dayStart(format: TimeFormat, date: string): number | null {
+  const utc = Date.parse(`${date}T00:00:00Z`);
+  if (Number.isNaN(utc)) return null;
+  const at = (seconds: number) => format.dayKey(new Date(seconds * 1000).toISOString());
+  // Zones run from UTC-12 to UTC+14, so local midnight is inside these bounds.
+  let before = (utc - 15 * HOUR) / 1000;
+  let from = (utc + 13 * HOUR) / 1000;
+  while (from - before > 1) {
+    const middle = Math.floor((before + from) / 2);
+    if (at(middle) >= date) from = middle;
+    else before = middle;
+  }
+  return from * 1000;
 }
 
 /**

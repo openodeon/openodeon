@@ -16,7 +16,7 @@ import { msg, sponsorsBlock, type PartnerItem } from "@openodeon/schema";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
 import { alpha } from "../css.ts";
-import { TEXT_STYLES, type TextStyle } from "../tokens.ts";
+import { TEXT_STYLES, trim } from "../tokens.ts";
 import {
   Card,
   cx,
@@ -48,16 +48,6 @@ function PartnerLogo({ ctx, item }: { ctx: AppContext; item: PartnerItem }) {
       </MediaFill>
     </Card>
   );
-}
-
-/**
- * What a text style's box is trimmed by, above and below, to be as tall as the app's: SwiftUI
- * gives a line of text the font's own height (1.1934 of its size) and keeps the style's leading
- * between lines only.
- */
-function trim(style: TextStyle): number {
-  const [size, line] = TEXT_STYLES[style];
-  return Math.round(((size * 1.1934 - line) / 2) * 100) / 100;
 }
 
 const css = `

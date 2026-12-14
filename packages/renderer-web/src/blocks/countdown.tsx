@@ -15,6 +15,7 @@
  * the text, `inline` sets everything on one row.
  */
 import { countdownBlock, msg, type MessageDescriptor } from "@openodeon/schema";
+import { dayStart } from "../time.ts";
 import type { RenderContext } from "../types.ts";
 import { defineBlockRenderer } from "./contract.ts";
 import { countdownCss } from "./countdown.css.ts";
@@ -25,27 +26,6 @@ const UNITS = [
   ["hours", msg("site.block.countdown.hours", "{count, plural, one {hour} other {hours}}")],
   ["minutes", msg("site.block.countdown.minutes", "{count, plural, one {minute} other {minutes}}")],
 ] as const;
-
-const HOUR = 3_600_000;
-
-/**
- * The first instant the clock of the edition's time zone shows `date` (`YYYY-MM-DD`), to the
- * second: local midnight, or the instant after a clock change that skips it.
- */
-function dayStart(ctx: RenderContext, date: string): number | null {
-  const utc = Date.parse(`${date}T00:00:00Z`);
-  if (Number.isNaN(utc)) return null;
-  const at = (seconds: number) => ctx.format.dayKey(new Date(seconds * 1000).toISOString());
-  // Zones run from UTC-12 to UTC+14, so local midnight is inside these bounds.
-  let before = (utc - 15 * HOUR) / 1000;
-  let from = (utc + 13 * HOUR) / 1000;
-  while (from - before > 1) {
-    const middle = Math.floor((before + from) / 2);
-    if (at(middle) >= date) from = middle;
-    else before = middle;
-  }
-  return from * 1000;
-}
 
 /** A unit's label in each plural form of the locale, as `data-*` attributes for the runtime. */
 function pluralForms(ctx: RenderContext, label: MessageDescriptor): Record<string, string> {
@@ -74,7 +54,7 @@ export default defineBlockRenderer({
         ? Date.parse(props.at)
         : null
       : ctx.event.startsOn
-        ? dayStart(ctx, ctx.event.startsOn)
+        ? dayStart(ctx.format, ctx.event.startsOn)
         : null;
     if (target === null || Number.isNaN(target) || target <= ctx.now.getTime()) return null;
     const instant = new Date(target).toISOString().replace(".000Z", "Z");

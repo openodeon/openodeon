@@ -92,6 +92,19 @@ interface Session {
   cancelled: boolean;
 }
 
+interface ReceiptLine {
+  description: string;
+  session?: string;
+  quantity: number;
+  total: number;
+}
+
+interface ReceiptTax {
+  rate: number;
+  gross: number;
+  tax: number;
+}
+
 interface Order {
   code: string;
   state: string;
@@ -109,8 +122,8 @@ interface Order {
     number?: number;
     issuedAt: string;
     seller: { legalName: string; streetAddress: string; taxId?: string };
-    lines: { description: string; session?: string; quantity: number; total: number }[];
-    taxes: { rate: number; gross: number; tax: number }[];
+    lines: ReceiptLine[];
+    taxes: ReceiptTax[];
     total: number;
     currency: string;
   };
@@ -119,8 +132,8 @@ interface Order {
     number?: number;
     refunds?: number;
     issuedAt: string;
-    lines: { description: string; session?: string; quantity: number; total: number }[];
-    taxes: { rate: number; gross: number; tax: number }[];
+    lines: ReceiptLine[];
+    taxes: ReceiptTax[];
     amount: number;
     currency: string;
   }[];
@@ -391,6 +404,35 @@ export function startOrder(doc: Document): void {
     ];
   }
 
+  /** A line of a receipt or of a refund's: quantity and type, its session, its total. */
+  function receiptLine(l: ReceiptLine, m: (n: number) => string): HTMLElement {
+    return h(
+      "tr",
+      {},
+      h(
+        "th",
+        { scope: "row" },
+        fill(s.line!, { quantity: l.quantity, type: l.description }),
+        l.session ? h("br") : null,
+        l.session ? h("span", { class: "tp-muted" }, l.session) : null,
+      ),
+      h("td", {}, m(l.total)),
+    );
+  }
+
+  /** The tax of one rate on a receipt or a refund's, in `message`. */
+  function receiptTax(message: string, t: ReceiptTax, m: (n: number) => string): HTMLElement {
+    return h(
+      "p",
+      { class: "tp-muted" },
+      fill(message, {
+        rate: new Intl.NumberFormat(data.locale).format(t.rate),
+        tax: m(t.tax),
+        gross: m(t.gross),
+      }),
+    );
+  }
+
   function receipt(order: Order): HTMLElement | null {
     const r = order.receipt;
     if (!r) return null;
@@ -425,20 +467,7 @@ export function startOrder(doc: Document): void {
         h(
           "tbody",
           {},
-          r.lines.map((l) =>
-            h(
-              "tr",
-              {},
-              h(
-                "th",
-                { scope: "row" },
-                fill(s.line!, { quantity: l.quantity, type: l.description }),
-                l.session ? h("br") : null,
-                l.session ? h("span", { class: "tp-muted" }, l.session) : null,
-              ),
-              h("td", {}, m(l.total)),
-            ),
-          ),
+          r.lines.map((l) => receiptLine(l, m)),
         ),
         h("tfoot", {}, h("tr", {}, h("th", { scope: "row" }, s.total!), h("td", {}, m(r.total)))),
       ),
@@ -452,19 +481,7 @@ export function startOrder(doc: Document): void {
             }),
           )
         : null,
-      r.taxes
-        .filter((t) => t.tax > 0)
-        .map((t) =>
-          h(
-            "p",
-            { class: "tp-muted" },
-            fill(s.receiptTax!, {
-              rate: new Intl.NumberFormat(data.locale).format(t.rate),
-              tax: m(t.tax),
-              gross: m(t.gross),
-            }),
-          ),
-        ),
+      r.taxes.filter((t) => t.tax > 0).map((t) => receiptTax(s.receiptTax!, t, m)),
       h("p", { class: "tp-actions" }, print),
     );
   }
@@ -492,20 +509,7 @@ export function startOrder(doc: Document): void {
             ? h(
                 "tbody",
                 {},
-                r.lines.map((l) =>
-                  h(
-                    "tr",
-                    {},
-                    h(
-                      "th",
-                      { scope: "row" },
-                      fill(s.line!, { quantity: l.quantity, type: l.description }),
-                      l.session ? h("br") : null,
-                      l.session ? h("span", { class: "tp-muted" }, l.session) : null,
-                    ),
-                    h("td", {}, m(l.total)),
-                  ),
-                ),
+                r.lines.map((l) => receiptLine(l, m)),
               )
             : null,
           h(
@@ -514,19 +518,7 @@ export function startOrder(doc: Document): void {
             h("tr", {}, h("th", { scope: "row" }, s.refundTotal!), h("td", {}, m(r.amount))),
           ),
         ),
-        r.taxes
-          .filter((t) => t.tax > 0)
-          .map((t) =>
-            h(
-              "p",
-              { class: "tp-muted" },
-              fill(s.refundTax!, {
-                rate: new Intl.NumberFormat(data.locale).format(t.rate),
-                tax: m(t.tax),
-                gross: m(t.gross),
-              }),
-            ),
-          ),
+        r.taxes.filter((t) => t.tax > 0).map((t) => receiptTax(s.refundTax!, t, m)),
       );
     });
   }

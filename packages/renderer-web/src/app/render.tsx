@@ -12,7 +12,7 @@
 import type { BlockJson, LayoutSnapshot, Moment } from "@openodeon/schema";
 import { raw } from "hono/html";
 import type { Translate } from "../context.ts";
-import { blockEdition, editionFeed } from "../editions.ts";
+import { blockFeeds } from "../editions.ts";
 import { holdsFormLink } from "../links.ts";
 import { flatBlocks, showsAt } from "../query.ts";
 import { eventTimeFormat } from "../time.ts";
@@ -263,25 +263,9 @@ export function appScreenFeeds(snapshot: LayoutSnapshot, screenId: string): stri
   const { event } = snapshot;
   // A `form` link, in a button, a link list, a card or a hero, resolves against `forms`.
   if (holdsFormLink(screen?.blocks)) feeds.add("forms");
-  for (const block of flatBlocks((screen?.blocks ?? []) as BlockJson[])) {
-    const renderer = APP_BLOCK_RENDERERS.get(block.type);
-    if (!renderer) continue;
-    const edition = blockEdition(block, event.editionId);
-    if (edition && !event.editions?.[edition]) continue;
-    const add = (feed: string) => {
-      if (edition && APP_EDITION_SKIPPED.includes(feed)) return;
-      feeds.add(editionFeed(feed, edition));
-    };
-    for (const feed of renderer.reads) add(feed);
-    // Promos are the edition shown's: a block of another edition holds no slot.
-    if (renderer.promo && !edition) feeds.add("promos");
-    const query = block.props.query as { source?: unknown; collection?: unknown } | undefined;
-    if (typeof query?.source !== "string") continue;
-    if (query.source !== "custom") add(query.source);
-    else if (typeof query.collection === "string") {
-      add(`collection:${query.collection}`);
-      feeds.add("collections");
-    }
+  const blocks = (screen?.blocks ?? []) as BlockJson[];
+  for (const feed of blockFeeds(blocks, event, APP_BLOCK_RENDERERS, APP_EDITION_SKIPPED)) {
+    feeds.add(feed);
   }
   return [...feeds].sort();
 }

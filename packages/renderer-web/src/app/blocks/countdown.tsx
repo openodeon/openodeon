@@ -13,11 +13,12 @@
  * current second by second through the `data-odeon-countdown…` hooks, as the app's clock does.
  */
 import { countdownBlock, msg, type MessageDescriptor } from "@openodeon/schema";
+import { dayStart } from "../../time.ts";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
-import { TEXT_STYLES, type TextStyle, type TextWeight } from "../tokens.ts";
+import { tight } from "../tokens.ts";
 import { alpha } from "../css.ts";
-import { Svg, sp, text } from "../ui.tsx";
+import { Svg, sp } from "../ui.tsx";
 
 const messages = {
   startsIn: msg("app.default.startsIn", "Starts in"),
@@ -26,8 +27,6 @@ const messages = {
   minutes: msg("app.countdown.minutes", "{count, plural, one {# minute} other {# minutes}}"),
   seconds: msg("app.countdown.seconds", "{count, plural, one {# second} other {# seconds}}"),
 };
-
-const HOUR = 3_600_000;
 
 interface Parts {
   days: number;
@@ -56,18 +55,7 @@ function partsBetween(now: number, target: number): Parts | null {
 function windowStart(ctx: AppContext): number | null {
   const { perpetual, startsOn, endsOn } = ctx.event;
   if (perpetual || !startsOn || !endsOn || endsOn < startsOn) return null;
-  const utc = Date.parse(`${startsOn}T00:00:00Z`);
-  if (Number.isNaN(utc)) return null;
-  const at = (seconds: number) => ctx.format.dayKey(new Date(seconds * 1000).toISOString());
-  // Zones run from UTC-12 to UTC+14, so local midnight is inside these bounds.
-  let before = (utc - 15 * HOUR) / 1000;
-  let from = (utc + 13 * HOUR) / 1000;
-  while (from - before > 1) {
-    const middle = Math.floor((before + from) / 2);
-    if (at(middle) >= startsOn) from = middle;
-    else before = middle;
-  }
-  return from * 1000;
+  return dayStart(ctx.format, startsOn);
 }
 
 function numberFormat(ctx: AppContext, options: Intl.NumberFormatOptions): Intl.NumberFormat {
@@ -220,19 +208,6 @@ function Inline({
       </div>
     </div>
   );
-}
-
-/**
- * A text style in a box as tall as the app's: SwiftUI gives a line of text the font's own height
- * (1.1934 of its size) and keeps the style's leading between lines only, so the box is trimmed by
- * the difference, half above and half below.
- */
-function trim(style: TextStyle): number {
-  const [size, line] = TEXT_STYLES[style];
-  return Math.round(((size * 1.1934 - line) / 2) * 100) / 100;
-}
-function tight(style: TextStyle, weight?: TextWeight): string {
-  return `${text(style, weight)};margin-block:${trim(style)}px`;
 }
 
 const css = `

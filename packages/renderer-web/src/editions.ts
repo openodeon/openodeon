@@ -18,8 +18,9 @@ import {
   type SnapshotEdition,
   type SnapshotEvent,
 } from "@openodeon/schema";
-import { timeFormat } from "./time.ts";
-import type { DetailFeed, FeedItems, RenderContext, SiteData } from "./types.ts";
+import { flatBlocks } from "./query.ts";
+import { timeFormat, type TimeFormat } from "./time.ts";
+import type { DetailFeed, FeedItems, FeedName, RenderContext, SiteData } from "./types.ts";
 
 /** Feeds that serve the same items whatever the edition asked. */
 export const WIDE_FEEDS: readonly string[] = [
@@ -48,6 +49,43 @@ export function blockEdition(block: BlockJson, shown: string | null): string | u
 export function splitEditionFeed(name: string): { feed: string; edition?: string } {
   const at = name.lastIndexOf("@");
   return at === -1 ? { feed: name } : { feed: name.slice(0, at), edition: name.slice(at + 1) };
+}
+
+/**
+ * The feeds a list of blocks reads, each drawn by its renderer in `renderers`: each query's source
+ * and what each renderer declares. A custom collection's query reads `collection:<key>` and
+ * `collections`, whose schema presents its items. A block whose query names another edition reads
+ * that edition's feeds (`<feed>@<id>`) but those in `skipped`, and none when the snapshot's
+ * `event` does not list it.
+ */
+export function blockFeeds(
+  blocks: readonly BlockJson[],
+  event: SnapshotEvent | undefined,
+  renderers: ReadonlyMap<string, { reads: readonly FeedName[]; promo?: unknown }>,
+  skipped: readonly string[] = [],
+): Set<string> {
+  const feeds = new Set<string>();
+  for (const block of flatBlocks(blocks)) {
+    const renderer = renderers.get(block.type);
+    if (!renderer) continue;
+    const edition = blockEdition(block, event?.editionId ?? null);
+    if (edition && !event?.editions?.[edition]) continue;
+    const add = (feed: string) => {
+      if (edition && skipped.includes(feed)) return;
+      feeds.add(editionFeed(feed, edition));
+    };
+    for (const feed of renderer.reads) add(feed);
+    // Promos are the edition shown's: a block of another edition holds no slot.
+    if (renderer.promo && !edition) feeds.add("promos");
+    const query = block.props.query as { source?: unknown; collection?: unknown } | undefined;
+    if (typeof query?.source !== "string") continue;
+    if (query.source !== "custom") add(query.source);
+    else if (typeof query.collection === "string") {
+      add(`collection:${query.collection}`);
+      feeds.add("collections");
+    }
+  }
+  return feeds;
 }
 
 /** The other editions a snapshot lists, the latest first: by first day, then by id. */
@@ -82,12 +120,26 @@ export function editionData(data: SiteData, id: string): SiteData | undefined {
   };
 }
 
+/** What `inEdition` reads and sets of a context: a page's (`RenderContext`) or a screen's. */
+interface EditionContext<C> {
+  snapshot: { event: SnapshotEvent };
+  event: SnapshotEvent;
+  data: SiteData;
+  locale: string;
+  timeZone: string;
+  format: TimeFormat;
+  shown?: C | undefined;
+}
+
 /**
  * `ctx` in edition `id`: its data, its time zone and its festival days. Without an id, or with the
  * id of the edition the snapshot shows, the context of that one. Undefined for an edition the
  * snapshot does not list or the caller does not hold.
  */
-export function inEdition(ctx: RenderContext, id: string | undefined): RenderContext | undefined {
+export function inEdition<C extends EditionContext<C>>(
+  ctx: C,
+  id: string | undefined,
+): C | undefined {
   const shown = ctx.snapshot.event;
   const base = ctx.shown ?? ctx;
   if (id === undefined || id === shown.editionId) return base;

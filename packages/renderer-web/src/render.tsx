@@ -12,10 +12,11 @@ import {
   type CustomItem,
   type LayoutSnapshot,
 } from "@openodeon/schema";
-import { blockCss, blockFeeds, blockPromoRequests, Blocks } from "./blocks/index.tsx";
+import { BLOCK_RENDERERS, blockCss, blockPromoRequests, Blocks } from "./blocks/index.tsx";
 import { collectionItems, collectionSchemas } from "./collections.tsx";
 import { designCss } from "./design/css.ts";
 import {
+  blockFeeds,
   editionData,
   editionFeed,
   findInEditions,
@@ -493,7 +494,8 @@ export function routeFeeds(snapshot: LayoutSnapshot, path: string): string[] {
       : findPage(pages, segments[0])?.page;
   if (!page) return [...feeds].sort();
   if (segments.length <= 1) {
-    for (const feed of blockFeeds(page.blocks as BlockJson[], event)) feeds.add(feed);
+    for (const feed of blockFeeds(page.blocks as BlockJson[], event, BLOCK_RENDERERS))
+      feeds.add(feed);
     if (holdsFormLink(page.blocks)) feeds.add("forms");
     // The home page names the venue and the lineup in its structured data.
     if (page.id === snapshot.site.homePageId)

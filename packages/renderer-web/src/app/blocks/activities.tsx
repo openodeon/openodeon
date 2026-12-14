@@ -26,6 +26,7 @@ import {
   type PlaceItem,
   type SessionItem,
 } from "@openodeon/schema";
+import { sessionsByActivity } from "../../sessions.tsx";
 import { sessionDay } from "../../time.ts";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
@@ -58,19 +59,6 @@ export const messages = {
   days: msg("app.activities.days", "{first} – {last}"),
   plural: msg("app.activity.plural", "Activities"),
 };
-
-/** The sessions of the edition that name each activity, by start. */
-function sessionsByActivity(ctx: AppContext): Map<string, SessionItem[]> {
-  const out = new Map<string, SessionItem[]>();
-  for (const s of ctx.data.query({ source: "sessions", sort: "start" }) as SessionItem[]) {
-    for (const id of new Set(s.activityIds ?? [])) {
-      const list = out.get(id);
-      if (list) list.push(s);
-      else out.set(id, [s]);
-    }
-  }
-  return out;
-}
 
 const ms = (instant: string | undefined) => (instant ? Date.parse(instant) : Number.NaN);
 

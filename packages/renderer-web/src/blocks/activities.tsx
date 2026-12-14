@@ -37,7 +37,7 @@ import {
 } from "@openodeon/schema";
 import { resolveLink } from "../links.ts";
 import { messages as shared } from "../messages.ts";
-import { listText } from "../sessions.tsx";
+import { listText, sessionsByActivity } from "../sessions.tsx";
 import { sessionDay } from "../time.ts";
 import type { RenderContext } from "../types.ts";
 import { activitiesCss } from "./activities.css.ts";
@@ -69,19 +69,6 @@ const messages = {
 const NAMES_MAX = 3;
 
 const initial = (title: string) => Array.from(title.trim())[0] ?? "";
-
-/** The sessions of the edition that name each activity, by start. */
-function sessionsByActivity(ctx: RenderContext): Map<string, SessionItem[]> {
-  const out = new Map<string, SessionItem[]>();
-  for (const s of ctx.data.query({ source: "sessions", sort: "start" }) as SessionItem[]) {
-    for (const id of new Set(s.activityIds ?? [])) {
-      const list = out.get(id);
-      if (list) list.push(s);
-      else out.set(id, [s]);
-    }
-  }
-  return out;
-}
 
 /** The first session that is neither over nor cancelled nor postponed, with a day. */
 function nextSession(

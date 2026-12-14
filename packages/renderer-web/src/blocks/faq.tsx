@@ -11,6 +11,7 @@
  * A query that resolves to nothing renders nothing, the heading included.
  */
 import { faqBlock, msg, type FaqItem, type Link } from "@openodeon/schema";
+import { hostOf } from "../collections.tsx";
 import { LinkLogo } from "../link-logo.tsx";
 import { messages as shared } from "../messages.ts";
 import type { RenderContext } from "../types.ts";
@@ -31,14 +32,6 @@ const LINK_LABELS = {
   other: shared.linkOther,
 } as const;
 
-function host(url: string): string {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
-
 /** The answer, then the question's links. A link without a label is named by its kind, `other` by its host. */
 function Answer({ ctx, item }: { ctx: RenderContext; item: FaqItem }) {
   const links: Link[] = item.links ?? [];
@@ -54,7 +47,7 @@ function Answer({ ctx, item }: { ctx: RenderContext; item: FaqItem }) {
                 <LinkLogo ctx={ctx} url={link.url} />
                 {link.label ||
                   (link.kind === "other"
-                    ? host(link.url)
+                    ? hostOf(link.url)
                     : ctx.t(LINK_LABELS[link.kind] ?? shared.linkOther))}
               </a>
             </li>

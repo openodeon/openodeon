@@ -5,16 +5,17 @@
  * filters, the badge, the button label and the empty state. A block imports from here, never from
  * another block. The rules are in `css.ts`.
  */
-import { filterLayout, type DataQuery } from "@openodeon/schema";
+import { filterLayout } from "@openodeon/schema";
 import type { Child } from "hono/jsx";
 import { mediaImage, type ImageOptions } from "../media.ts";
 import { Picture } from "../picture.tsx";
-import type { FeedItems, QueryFeed } from "../types.ts";
+import type { FeedItems } from "../types.ts";
 import type { AppContext } from "./contract.ts";
 import { Icon, type IconName } from "./icons.tsx";
 import { selfHref } from "./links.ts";
 import { appMessages } from "./messages.ts";
 
+export { queryItems, tagGroups } from "../data.ts";
 export { Icon, Svg, type IconName } from "./icons.tsx";
 export { resolveAppLink, selfHref, type AppLink } from "./links.ts";
 export { AppMarkdown, markdownPlain } from "./markdown.tsx";
@@ -33,21 +34,6 @@ export function Heading({ text }: { text?: string | undefined }) {
 /** A group's heading inside a block (`GroupHeading`): a day, a place, a tier. */
 export function GroupHeading({ text, class: className }: { text: string; class?: string }) {
   return <h3 class={cx("oa-group-heading", className)}>{text}</h3>;
-}
-
-/**
- * The items a data block shows: its query resolved by the caller's core. A data block whose query
- * resolves to nothing renders nothing, its heading included: return `null` when this is empty.
- */
-export function queryItems<F extends QueryFeed>(
-  ctx: AppContext,
-  source: F,
-  query: DataQuery | undefined,
-  fallback?: Omit<DataQuery, "source">,
-): FeedItems[F][] {
-  const q = query ?? { source, ...fallback };
-  if (q.source !== source) return [];
-  return ctx.data.query(q) as FeedItems[F][];
 }
 
 /** FNV-1a over the UTF-8 bytes, as the app seeds its placeholder art (`PlaceholderArt.hash`). */
@@ -311,43 +297,6 @@ export function tagOptions(
   )
     .filter((tag) => held.has(tag.id))
     .map((tag) => ({ value: tag.id, label: tag.name }));
-}
-
-/** Items under one heading: a tag's, or the rest. `key` is the tag's id, empty for the rest. */
-export interface TagGroup<T> {
-  key: string;
-  label: string;
-  items: T[];
-}
-
-/**
- * `items` under each tag of `kind` that one of them holds, in the tags' order, an item under the
- * first of its tags. Items without such a tag come last under `other`. Without a kind, or when no
- * item holds a tag of it, there is one group without a label.
- */
-export function tagGroups<T extends { tagIds?: string[] | undefined }>(
-  ctx: AppContext,
-  items: T[],
-  kind: string | undefined,
-  other: string,
-): TagGroup<T>[] {
-  const tags = kind
-    ? (ctx.data.query({
-        source: "tags",
-        filter: { kind },
-        sort: "position",
-      }) as FeedItems["tags"][])
-    : [];
-  const groups: TagGroup<T>[] = tags.map((tag) => ({ key: tag.id, label: tag.name, items: [] }));
-  const rest: T[] = [];
-  for (const item of items) {
-    const group = groups.find((g) => item.tagIds?.includes(g.key));
-    (group ? group.items : rest).push(item);
-  }
-  const filled = groups.filter((g) => g.items.length > 0);
-  if (filled.length === 0) return [{ key: "", label: "", items }];
-  if (rest.length > 0) filled.push({ key: "", label: other, items: rest });
-  return filled;
 }
 
 /** A small capsule label (`Badge`): "On now", "Pinned". Tinted, or filled in the primary colour. */

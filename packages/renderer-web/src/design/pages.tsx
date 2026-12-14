@@ -98,14 +98,6 @@ const LINK_LABELS = {
   other: messages.linkOther,
 } as const;
 
-function host(url: string): string {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
-
 /** An item's own links. A link without a label is named by its kind, and `other` by its host. */
 function Links({ ctx, links }: { ctx: RenderContext; links: Link[] | undefined }) {
   if (!links?.length) return null;
@@ -116,7 +108,9 @@ function Links({ ctx, links }: { ctx: RenderContext; links: Link[] | undefined }
           <a href={l.url} rel="noopener">
             <LinkLogo ctx={ctx} url={l.url} />
             {l.label ||
-              (l.kind === "other" ? host(l.url) : ctx.t(LINK_LABELS[l.kind] ?? messages.linkOther))}
+              (l.kind === "other"
+                ? hostOf(l.url)
+                : ctx.t(LINK_LABELS[l.kind] ?? messages.linkOther))}
           </a>
         </li>
       ))}

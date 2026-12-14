@@ -4,12 +4,11 @@
  * (`app/blocks/<name>.tsx`), never here.
  */
 import type { BlockJson } from "@openodeon/schema";
-import { escapeHtml } from "../../markdown.ts";
-import { blockEdition } from "../../editions.ts";
+import { blockEdition, inEdition } from "../../editions.ts";
+import { withBlockId } from "../../markdown.ts";
 import { showsAt } from "../../query.ts";
 import { blockHoldsSlot, type KeyedRequest } from "../../promos.ts";
 import type { AppBarItem, AppBlockRenderer, AppContext } from "../contract.ts";
-import { appInEdition } from "../editions.ts";
 import activities from "./activities.tsx";
 import button from "./button.tsx";
 import cards from "./cards.tsx";
@@ -70,11 +69,6 @@ export function appBlockCss(types?: Iterable<string>): string {
     .join("");
 }
 
-/** `html` with `data-block-id` on its first element; unchanged when the block rendered nothing. */
-function withBlockId(html: string, id: string): string {
-  return html.replace(/^(\s*<[a-zA-Z][a-zA-Z0-9-]*)/, `$1 data-block-id="${escapeHtml(id)}"`);
-}
-
 /**
  * The promo slots of a screen's blocks placed for the current moment, in reading order: what the
  * screen draws in one call before its blocks are drawn. A block of another edition holds none,
@@ -119,7 +113,7 @@ export function renderAppBlock(shown: AppContext, block: BlockJson): string {
   const renderer = APP_BLOCK_RENDERERS.get(block.type);
   if (!renderer || !showsAt(block, shown.moment)) return "";
   // A block whose query names another edition is drawn in it, or not at all.
-  const ctx = appInEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
+  const ctx = inEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
   if (!ctx) return "";
   try {
     const node = renderer.render({
@@ -143,7 +137,7 @@ export function renderAppBlock(shown: AppContext, block: BlockJson): string {
 export function renderAppBlockScreen(shown: AppContext, block: BlockJson): string | null {
   const renderer = APP_BLOCK_RENDERERS.get(block.type);
   if (!renderer?.screen) return null;
-  const ctx = appInEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
+  const ctx = inEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
   if (!ctx) return null;
   try {
     const node = renderer.screen({
@@ -164,7 +158,7 @@ export function renderAppBlockScreen(shown: AppContext, block: BlockJson): strin
 export function appBlockBar(shown: AppContext, block: BlockJson): AppBarItem[] {
   const renderer = APP_BLOCK_RENDERERS.get(block.type);
   if (!renderer?.bar) return [];
-  const ctx = appInEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
+  const ctx = inEdition(shown, blockEdition(block, shown.snapshot.event.editionId));
   if (!ctx) return [];
   try {
     return renderer.bar({ ctx, block, props: block.props, variant: variantOf(renderer, block) });

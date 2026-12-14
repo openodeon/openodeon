@@ -62,7 +62,7 @@ export interface AppContext {
   /** The favorites (`session:<id>`, `participant:<id>`). */
   favorites: ReadonlySet<string>;
   /**
-   * Set while drawing in another edition than the one the snapshot is of (`appInEdition`): the
+   * Set while drawing in another edition than the one the snapshot is of (`inEdition`): the
    * context of that one. `event`, `timeZone`, `format` and `data` are then the other edition's.
    */
   shown?: AppContext;

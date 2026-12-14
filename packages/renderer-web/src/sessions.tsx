@@ -105,6 +105,19 @@ function withNames(ctx: Pick<RenderContext, "data">, item: SessionItem): string[
   return names(people.filter((p) => !headliners.has(p)));
 }
 
+/** The sessions of the edition that name each activity, by start. */
+export function sessionsByActivity(ctx: Pick<RenderContext, "data">): Map<string, SessionItem[]> {
+  const out = new Map<string, SessionItem[]>();
+  for (const s of ctx.data.query({ source: "sessions", sort: "start" }) as SessionItem[]) {
+    for (const id of new Set(s.activityIds ?? [])) {
+      const list = out.get(id);
+      if (list) list.push(s);
+      else out.set(id, [s]);
+    }
+  }
+  return out;
+}
+
 const counts = new WeakMap<SiteData, Map<string, number>>();
 
 /** How many sessions of the edition `ctx` is in name an activity, cancelled ones included. */

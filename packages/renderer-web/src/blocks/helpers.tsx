@@ -3,7 +3,7 @@
  * visitor filters (`filters.tsx`), paging and the frame placeholder. A block imports from here and from the modules it re-exports,
  * never from another block.
  */
-import type { DataQuery, LinkTargetItem } from "@openodeon/schema";
+import type { LinkTargetItem } from "@openodeon/schema";
 import type { Child } from "hono/jsx";
 import { LinkLogo, linkLogoSrc } from "../link-logo.tsx";
 import { resolveLink } from "../links.ts";
@@ -11,9 +11,10 @@ import { markdownToHtml, type MarkdownOptions } from "../markdown.ts";
 import { imageStyle, mediaImage, type ImageOptions } from "../media.ts";
 import { Picture } from "../picture.tsx";
 import { messages } from "../messages.ts";
-import type { FeedItems, QueryFeed, RenderContext } from "../types.ts";
+import type { RenderContext } from "../types.ts";
 import { selfHref } from "../filters.tsx";
 
+export { queryItems, tagGroups, type TagGroup } from "../data.ts";
 export {
   FilterEmpty,
   Filters,
@@ -152,59 +153,6 @@ export function LinkButton({
       class={cx("cta", variant === "secondary" && "cta-secondary", className)}
     />
   );
-}
-
-/**
- * The items a data block shows: its query resolved by the caller's core. A data block whose query
- * resolves to nothing renders nothing, its heading included: return `null` when this is
- * empty. `fallback` is the block's default query, used when the props hold none.
- */
-export function queryItems<F extends QueryFeed>(
-  ctx: RenderContext,
-  source: F,
-  query: DataQuery | undefined,
-  fallback?: Omit<DataQuery, "source">,
-): FeedItems[F][] {
-  const q = query ?? { source, ...fallback };
-  if (q.source !== source) return [];
-  return ctx.data.query(q) as FeedItems[F][];
-}
-
-/** Items under one heading: a tag's, or the rest. `key` is the tag's id, empty for the rest. */
-export interface TagGroup<T> {
-  key: string;
-  label: string;
-  items: T[];
-}
-
-/**
- * `items` under each tag of `kind` that one of them holds, in the tags' order, an item under the
- * first of its tags. Items without such a tag come last under `other`. Without a kind, or when no
- * item holds a tag of it, there is one group without a label.
- */
-export function tagGroups<T extends { tagIds?: string[] | undefined }>(
-  ctx: RenderContext,
-  items: T[],
-  kind: string | undefined,
-  other: string,
-): TagGroup<T>[] {
-  const tags = kind
-    ? (ctx.data.query({
-        source: "tags",
-        filter: { kind },
-        sort: "position",
-      }) as FeedItems["tags"][])
-    : [];
-  const groups: TagGroup<T>[] = tags.map((tag) => ({ key: tag.id, label: tag.name, items: [] }));
-  const rest: T[] = [];
-  for (const item of items) {
-    const group = groups.find((g) => item.tagIds?.includes(g.key));
-    (group ? group.items : rest).push(item);
-  }
-  const filled = groups.filter((g) => g.items.length > 0);
-  if (filled.length === 0) return [{ key: "", label: "", items }];
-  if (rest.length > 0) filled.push({ key: "", label: other, items: rest });
-  return filled;
 }
 
 /**

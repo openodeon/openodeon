@@ -5,13 +5,13 @@
  * This file is the only place that names every block. A block is added or written in its own
  * file (`blocks/<name>.tsx`), never here.
  */
-import type { BlockJson, SnapshotEvent } from "@openodeon/schema";
+import type { BlockJson } from "@openodeon/schema";
 import { raw } from "hono/html";
-import { blockEdition, editionFeed, inEdition } from "../editions.ts";
-import { escapeHtml } from "../markdown.ts";
+import { blockEdition, inEdition } from "../editions.ts";
+import { withBlockId } from "../markdown.ts";
 import { blockHoldsSlot, type KeyedRequest } from "../promos.ts";
 import { flatBlocks } from "../query.ts";
-import type { FeedName, RenderContext } from "../types.ts";
+import type { RenderContext } from "../types.ts";
 import activities from "./activities.tsx";
 import button from "./button.tsx";
 import cards from "./cards.tsx";
@@ -77,34 +77,6 @@ export function blockCss(types?: Iterable<string>): string {
     .join("");
 }
 
-/**
- * The feeds a list of blocks reads: each query's source and what each renderer declares. A custom
- * collection's query reads `collection:<key>` and `collections`, whose schema presents its items.
- * A block whose query names another edition reads that edition's feeds (`<feed>@<id>`), and none
- * when the snapshot's `event` does not list it.
- */
-export function blockFeeds(blocks: readonly BlockJson[], event?: SnapshotEvent): Set<string> {
-  const feeds = new Set<string>();
-  for (const block of flatBlocks(blocks)) {
-    const renderer = BLOCK_RENDERERS.get(block.type);
-    if (!renderer) continue;
-    const edition = blockEdition(block, event?.editionId ?? null);
-    if (edition && !event?.editions?.[edition]) continue;
-    const add = (feed: string) => feeds.add(editionFeed(feed, edition));
-    for (const feed of renderer.reads) add(feed satisfies FeedName);
-    // Promos are the edition shown's: a block of another edition holds no slot.
-    if (renderer.promo && !edition) feeds.add("promos");
-    const query = block.props.query as { source?: unknown; collection?: unknown } | undefined;
-    if (typeof query?.source !== "string") continue;
-    if (query.source !== "custom") add(query.source);
-    else if (typeof query.collection === "string") {
-      add(`collection:${query.collection}`);
-      feeds.add("collections");
-    }
-  }
-  return feeds;
-}
-
 function variantOf(renderer: BlockRenderer, block: BlockJson): string {
   const { definition } = renderer;
   return block.variant !== undefined && definition.variants.includes(block.variant)
@@ -139,11 +111,6 @@ export function blockPromoRequests(
     }
   }
   return out;
-}
-
-/** `html` with `data-block-id` on its first element; unchanged when the block rendered nothing. */
-function withBlockId(html: string, id: string): string {
-  return html.replace(/^(\s*<[a-zA-Z][a-zA-Z0-9-]*)/, `$1 data-block-id="${escapeHtml(id)}"`);
 }
 
 /**

@@ -1,6 +1,8 @@
 /**
  * `createSiteData`: a `SiteData` from the two things a caller has over the core's collections,
- * resolving a query and listing a feed. Lookups by id and by slug are indexed on first use.
+ * resolving a query and listing a feed. Lookups by id and by slug are indexed on first use. And
+ * what the blocks of the website and of the app read through one: a block's query
+ * (`queryItems`), and items under their tags (`tagGroups`).
  */
 import { QUERY_SOURCES, type DataQuery } from "@openodeon/schema";
 import type { DetailFeed, FeedItems, FeedName, QueryFeed, SiteData } from "./types.ts";
@@ -71,4 +73,57 @@ export function createSiteData(source: SiteDataSource): SiteData {
     ...(source.inLocale ? { inLocale: source.inLocale } : {}),
     ...(source.edition ? { edition: source.edition } : {}),
   };
+}
+
+/**
+ * The items a data block shows: its query resolved by the caller's core. A data block whose query
+ * resolves to nothing renders nothing, its heading included: return `null` when this is
+ * empty. `fallback` is the block's default query, used when the props hold none.
+ */
+export function queryItems<F extends QueryFeed>(
+  ctx: { data: SiteData },
+  source: F,
+  query: DataQuery | undefined,
+  fallback?: Omit<DataQuery, "source">,
+): FeedItems[F][] {
+  const q = query ?? { source, ...fallback };
+  if (q.source !== source) return [];
+  return ctx.data.query(q) as FeedItems[F][];
+}
+
+/** Items under one heading: a tag's, or the rest. `key` is the tag's id, empty for the rest. */
+export interface TagGroup<T> {
+  key: string;
+  label: string;
+  items: T[];
+}
+
+/**
+ * `items` under each tag of `kind` that one of them holds, in the tags' order, an item under the
+ * first of its tags. Items without such a tag come last under `other`. Without a kind, or when no
+ * item holds a tag of it, there is one group without a label.
+ */
+export function tagGroups<T extends { tagIds?: string[] | undefined }>(
+  ctx: { data: SiteData },
+  items: T[],
+  kind: string | undefined,
+  other: string,
+): TagGroup<T>[] {
+  const tags = kind
+    ? (ctx.data.query({
+        source: "tags",
+        filter: { kind },
+        sort: "position",
+      }) as FeedItems["tags"][])
+    : [];
+  const groups: TagGroup<T>[] = tags.map((tag) => ({ key: tag.id, label: tag.name, items: [] }));
+  const rest: T[] = [];
+  for (const item of items) {
+    const group = groups.find((g) => item.tagIds?.includes(g.key));
+    (group ? group.items : rest).push(item);
+  }
+  const filled = groups.filter((g) => g.items.length > 0);
+  if (filled.length === 0) return [{ key: "", label: "", items }];
+  if (rest.length > 0) filled.push({ key: "", label: other, items: rest });
+  return filled;
 }

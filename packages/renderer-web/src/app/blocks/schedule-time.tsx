@@ -4,7 +4,7 @@
  * whether a session is on or over at an instant, and the label of its state.
  */
 import type { SessionItem } from "@openodeon/schema";
-import { sessionDay } from "../../time.ts";
+import { safeLocale, sessionDay } from "../../time.ts";
 import type { AppContext } from "../contract.ts";
 import { appMessages } from "../messages.ts";
 
@@ -53,14 +53,6 @@ export interface ScheduleTimes {
   length(minutes: number): string | undefined;
   /** The time zone's name: `Central European Time`. */
   zoneName: string;
-}
-
-function safeLocale(locale: string): string {
-  try {
-    return Intl.getCanonicalLocales(locale)[0] ?? "en";
-  } catch {
-    return "en";
-  }
 }
 
 export function scheduleTimes(ctx: AppContext): ScheduleTimes {

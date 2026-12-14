@@ -8,12 +8,10 @@ import { collectionItems, collectionSchemas } from "./collections.tsx";
 import { DESIGN_COLORS } from "./design/manifest.ts";
 import { themeColor } from "./design/theme.ts";
 import { collectionItemSegment } from "./links.ts";
+import { escapeHtml } from "./markdown.ts";
 import { iconUrl } from "./media.ts";
 import { DETAIL_FEEDS, type RenderUrls, type SiteData } from "./types.ts";
 import { localePrefix } from "./url.ts";
-
-const xml = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const trimOrigin = (origin: string) => origin.replace(/\/+$/, "");
 
@@ -21,7 +19,7 @@ const trimOrigin = (origin: string) => origin.replace(/\/+$/, "");
 export function sitemapIndex(input: { snapshot: LayoutSnapshot; origin: string }): string {
   const origin = trimOrigin(input.origin);
   const entries = input.snapshot.event.enabledLocales
-    .map((l) => `<sitemap><loc>${xml(`${origin}/sitemap-${l}.xml`)}</loc></sitemap>`)
+    .map((l) => `<sitemap><loc>${escapeHtml(`${origin}/sitemap-${l}.xml`)}</loc></sitemap>`)
     .join("");
   return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</sitemapindex>`;
 }
@@ -105,14 +103,15 @@ export function sitemap(input: {
     }
   }
   const loc = (l: string, path: string) =>
-    xml(
+    escapeHtml(
       `${origin}${localePrefix(l, event.defaultLocale)}${path === "/" && l === event.defaultLocale ? "/" : path}`,
     );
   const body = entries
     .filter((e) => e.paths[locale] !== undefined)
     .map((e) => {
       const alternates = Object.entries(e.paths).map(
-        ([l, path]) => `<xhtml:link rel="alternate" hreflang="${xml(l)}" href="${loc(l, path)}"/>`,
+        ([l, path]) =>
+          `<xhtml:link rel="alternate" hreflang="${escapeHtml(l)}" href="${loc(l, path)}"/>`,
       );
       const fallback = e.paths[event.defaultLocale];
       if (fallback !== undefined) {

@@ -29,8 +29,8 @@ import {
 } from "@openodeon/schema";
 import type { AppContext } from "../contract.ts";
 import { defineAppBlock } from "../contract.ts";
-import { TEXT_STYLES, type TextStyle, type TextWeight } from "../tokens.ts";
-import { Badge, Card, Heading, Icon, MediaFill, sp, text } from "../ui.tsx";
+import { TEXT_STYLES, tight, trim } from "../tokens.ts";
+import { Badge, Card, Heading, Icon, MediaFill, sp } from "../ui.tsx";
 
 /** Fields a card lists, by layout: the rest belong to the item's own screen. */
 const FIELDS = { tile: 2, row: 3 } as const;
@@ -222,19 +222,6 @@ function Texts({
       ) : null}
     </span>
   );
-}
-
-/**
- * A text style in a box as tall as the app's: SwiftUI gives a line of text the font's own height
- * (1.1934 of its size) and keeps the style's leading between lines only, so the box is trimmed by
- * the difference, half above and half below.
- */
-function trim(style: TextStyle): number {
-  const [size, line] = TEXT_STYLES[style];
-  return Math.round(((size * 1.1934 - line) / 2) * 100) / 100;
-}
-function tight(style: TextStyle, weight?: TextWeight): string {
-  return `${text(style, weight)};margin-block:${trim(style)}px`;
 }
 
 const css = `

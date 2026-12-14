@@ -198,6 +198,21 @@ export function text(style: TextStyle, weight?: TextWeight): string {
   return `font-family:${family};font-size:${size}px;line-height:${line}px;font-weight:${w}`;
 }
 
+/**
+ * A text style in a box as tall as the app's: SwiftUI gives a line of text the font's own height
+ * (1.1934 of its size) and keeps the style's leading between lines only, so the box is trimmed by
+ * the difference, half above and half below.
+ */
+export function trim(style: TextStyle): number {
+  const [size, line] = TEXT_STYLES[style];
+  return Math.round(((size * 1.1934 - line) / 2) * 100) / 100;
+}
+
+/** A text style as CSS declarations (`text()`) in a box trimmed as the app's (`trim()`). */
+export function tight(style: TextStyle, weight?: TextWeight): string {
+  return `${text(style, weight)};margin-block:${trim(style)}px`;
+}
+
 /** A length scaled by the theme's density, as the app's `theme.spacing(n)`: `${sp(24)}`. */
 export function sp(points: number): string {
   return `calc(${points}px*var(--d))`;
