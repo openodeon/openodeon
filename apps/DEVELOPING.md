@@ -40,7 +40,7 @@ Pick the first row that matches the change; do no more than it says.
 
 | The change | While iterating | Before the commit |
 | --- | --- | --- |
-| text, colour, spacing, size, order: layout only | `test.sh --quick` on the golden suites that draw it; look at the images that changed | the full `test.sh` of each app touched, once |
+| text, colour, spacing, size, order: layout only | `test.sh --quick` on the golden suites that draw it; look at the images that changed | nothing more: ci runs the full `test.sh` |
 | a gesture, scrolling, navigation, a sheet, the keyboard, animation, anything a still image cannot show | the row above, then `run.sh` it on the simulator or emulator, drive it with a Maestro flow and screenshot the result | the same |
 | no pixels: logic, sync, parsing | `test.sh --quick` on the test class | the same |
 
