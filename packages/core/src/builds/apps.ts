@@ -36,6 +36,7 @@ import { pgArray } from "../resources/store.ts";
 import { isoSql, trimInstant } from "../time.ts";
 import { runRead, runWrite } from "../write/path.ts";
 import { assertProduct } from "../products/index.ts";
+import { checkServiceAccount } from "../push/credentials.ts";
 import {
   androidUploadKeyInputSchema,
   appIdentityInputSchema,
@@ -379,38 +380,10 @@ function parseCredential(
   }
   const f = playServiceAccountInputSchema.safeParse(input);
   if (!f.success) throw invalidCredential("serviceAccount");
-  let v: unknown = f.data.serviceAccount;
-  if (typeof v === "string") {
-    try {
-      v = JSON.parse(v);
-    } catch {
-      throw invalidCredential("serviceAccount");
-    }
-  }
-  const sa = z
-    .object({
-      type: z.literal("service_account").optional(),
-      project_id: z.string().regex(/^[a-z][a-z0-9-]{4,61}[a-z0-9]$/),
-      client_email: z.email(),
-      private_key: z.string().min(1).max(16384),
-    })
-    .loose()
-    .safeParse(v);
-  if (!sa.success) {
-    const field = firstPath(sa.error);
-    throw invalidCredential(field ? `serviceAccount.${field}` : "serviceAccount");
-  }
-  try {
-    if (createPrivateKey(sa.data.private_key).asymmetricKeyType !== "rsa") {
-      throw invalidCredential("serviceAccount.private_key");
-    }
-  } catch (err) {
-    if (err instanceof ServiceError) throw err;
-    throw invalidCredential("serviceAccount.private_key");
-  }
+  const sa = checkServiceAccount(f.data.serviceAccount);
   return {
-    secret: JSON.stringify(sa.data),
-    pub: { projectId: sa.data.project_id, clientEmail: sa.data.client_email },
+    secret: JSON.stringify(sa),
+    pub: { projectId: sa.project_id, clientEmail: sa.client_email },
   };
 }
 

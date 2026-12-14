@@ -62,7 +62,8 @@ export const siteResourceSchema = z
   })
   .meta({ id: "SiteResource" });
 
-const contrastIssue = z.object({
+/** A text pair of a theme under 4.5:1, as `themeContrastIssues` reports it. */
+export const contrastIssue = z.object({
   text: z.enum(THEME_COLOR_KEYS),
   on: z.enum(THEME_COLOR_KEYS),
   ratio: z.number(),

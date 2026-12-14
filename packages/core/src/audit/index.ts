@@ -8,14 +8,14 @@
  * then the first locale the value holds.
  */
 import type { Db, Tx } from "@openodeon/db";
-import { localeTag, utcInstant } from "@openodeon/schema";
+import { isUuidShaped, localeTag, utcInstant } from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
 import { can } from "../access/permissions.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { readPermission } from "../resources/define.ts";
-import { sessionTitles } from "../resources/session-title.ts";
+import { pickText, sessionTitles } from "../resources/session-title.ts";
 import { resourceDefs } from "../resources/defs.ts";
 import { pgArray } from "../resources/store.ts";
 import { LIST_LIMIT_DEFAULT, LIST_LIMIT_MAX } from "../resources/schemas.ts";
@@ -191,29 +191,10 @@ function labelSpecs(): Map<string, LabelSpec> {
 
 let specs: Map<string, LabelSpec> | null = null;
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** A translatable value in one locale: `locale`, its prefixes, then the first locale it holds. */
-function pick(value: unknown, locale: string | undefined): string | null {
-  if (typeof value === "string") return value || null;
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  const v = value as Record<string, unknown>;
-  const parts = locale ? locale.split("-") : [];
-  for (let n = parts.length; n > 0; n--) {
-    const s = v[parts.slice(0, n).join("-")];
-    if (typeof s === "string" && s) return s;
-  }
-  for (const k of Object.keys(v).sort()) {
-    const s = v[k];
-    if (typeof s === "string" && s) return s;
-  }
-  return null;
-}
-
 /**
  * The current labels of entities, keyed `<type>\n<id>`, for those that are still stored: their
- * name or title (a translatable one in `locale`, see above), and whether they are deleted. Also
- * used by the usage of a media item and the import items list.
+ * name or title (a translatable one in `locale`, as `pickText` picks it), and whether they are
+ * deleted. Also used by the usage of a media item and the import items list.
  */
 export async function entityLabels(
   tx: Tx,
@@ -226,7 +207,7 @@ export async function entityLabels(
   const byType = new Map<string, Set<string>>();
   for (const r of refs) {
     const spec = specs.get(r.type);
-    if (!spec || (spec.uuid && !UUID.test(r.id))) continue;
+    if (!spec || (spec.uuid && !isUuidShaped(r.id))) continue;
     let s = byType.get(r.type);
     if (!s) byType.set(r.type, (s = new Set()));
     s.add(r.id);
@@ -258,7 +239,7 @@ export async function entityLabels(
           )
         : null;
     for (const r of rows) {
-      const label = titles ? titles.get(r.id) || null : pick(r.label, locale);
+      const label = titles ? titles.get(r.id) || null : pickText(r.label, locale) || null;
       out.set(`${type}\n${r.id}`, { label, deleted: r.deleted });
     }
   }
@@ -278,7 +259,7 @@ function decodeCursor(cursor: string): [string, string] {
       typeof v[0] === "string" &&
       utcInstant.safeParse(v[0]).success &&
       typeof v[1] === "string" &&
-      UUID.test(v[1])
+      isUuidShaped(v[1])
     ) {
       return [v[0], v[1]];
     }
@@ -313,10 +294,7 @@ export async function listAuditLog(
   o: { hidePrivate?: boolean } = {},
 ): Promise<AuditLogPage> {
   const parsed = auditLogQuerySchema.safeParse(query);
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_query", 400, field ? { field } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error, "invalid_query");
   const q = parsed.data;
   const limit = q.limit ?? LIST_LIMIT_DEFAULT;
   const where: SQL[] = [sql`a.org_id = ${ctx.orgId}`];

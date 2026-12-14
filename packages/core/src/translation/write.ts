@@ -24,14 +24,14 @@
  * the source), and the call must translate every string of it (`list_incomplete` otherwise).
  */
 import type { Tx } from "@openodeon/db";
-import { App, AppControls, canonicalJson, Site } from "@openodeon/schema";
+import { App, AppControls, canonicalEqual, Site } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { translationOrigin, type CallerContext } from "../access/context.ts";
-import { can, requirePermission } from "../access/permissions.ts";
+import { requirePermission } from "../access/permissions.ts";
 import { appOnlyTranslations, controlsOnlyTranslations } from "@openodeon/document";
 import { defaultAppOf } from "../app/default.ts";
 import { appRow, storeApp, storeControls } from "../app/store-app.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { setActivityText } from "../resources/activities.ts";
 import type { Doc, Owner, ResourceDef } from "../resources/define.ts";
 import { checkRefs, ownerOfRow, resolveParent } from "../resources/owner.ts";
@@ -40,11 +40,19 @@ import { updateRow } from "../resources/store.ts";
 import { siteOnlyTranslations } from "@openodeon/document";
 import { storeSite } from "../site/store-site.ts";
 import { valueHash } from "../write/hash.ts";
-import { auditIn, type AuditEntry, type WriteScope } from "../write/path.ts";
+import { auditIn, collectingScope, type WriteScope } from "../write/path.ts";
 import { diffSummary } from "../write/summary.ts";
-import { trackTranslations, type TranslatableValues } from "../write/translations.ts";
+import type { TranslatableValues } from "../write/translations.ts";
 import type { UnitResult } from "./schemas.ts";
-import { listKeys, parseUnitId, textIssue, type FieldSpec, type UnitAddress } from "./units.ts";
+import {
+  isItem,
+  listKeys,
+  parseUnitId,
+  textIssue,
+  type FieldSpec,
+  type Item,
+  type UnitAddress,
+} from "./units.ts";
 import {
   APP_CONTROLS_SOURCE,
   APP_SOURCE,
@@ -74,26 +82,12 @@ export interface UnitWrite {
 
 export type WriteMode = "write" | "import";
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-type Item = Record<string, unknown>;
-const isItem = (v: unknown): v is Item => typeof v === "object" && v !== null && !Array.isArray(v);
-
 /**
  * A write scope over a savepoint of `parent`: audit entries and deferred work stay local until the
  * savepoint succeeds (`commit`), so a failed entity leaves no audit entry behind.
  */
 function childScope(parent: WriteScope, tx: Tx) {
-  const entries: AuditEntry[] = [];
-  const deferred: ((tx: Tx) => Promise<void>)[] = [];
-  const scope: WriteScope = {
-    tx,
-    ctx: parent.ctx,
-    can: parent.can,
-    require: parent.require,
-    audit: (e) => void entries.push(e),
-    translations: (t) => trackTranslations(tx, parent.ctx, t),
-    defer: (f) => void deferred.push(f),
-  };
+  const { scope, entries, deferred } = collectingScope(tx, parent.ctx);
   return {
     scope,
     async finish() {
@@ -115,17 +109,8 @@ export async function inScope<T>(
   fn: (w: WriteScope) => Promise<T>,
 ): Promise<T> {
   requirePermission(ctx, "translations:write");
-  const entries: AuditEntry[] = [];
-  const deferred: ((tx: Tx) => Promise<void>)[] = [];
-  const out = await fn({
-    tx,
-    ctx,
-    can: (p) => can(ctx, p),
-    require: (p) => requirePermission(ctx, p),
-    audit: (e) => void entries.push(e),
-    translations: (t) => trackTranslations(tx, ctx, t),
-    defer: (f) => void deferred.push(f),
-  });
+  const { scope, entries, deferred } = collectingScope(tx, ctx);
+  const out = await fn(scope);
   for (const f of deferred) await f(tx);
   for (const e of entries) await auditIn(tx, ctx, e);
   return out;
@@ -169,7 +154,7 @@ async function translationOnly(
     }
     return copy;
   };
-  return same(await strip(prev), await strip(next));
+  return canonicalEqual(await strip(prev), await strip(next));
 }
 
 /** Writes an entity's new document as the resource service's update does. False if unchanged. */
@@ -185,12 +170,9 @@ async function writeDoc(
   if (def === APP_CONTROLS_SOURCE) return writeControls(w, rec, draft, event);
   const prev = rec.doc;
   const parsed = def.entity.schema.safeParse({ ...draft, schemaVersion: def.entity.schemaVersion });
-  if (!parsed.success) {
-    const path = parsed.error.issues[0]?.path ?? [];
-    throw new ServiceError("invalid_value", 400, path.length ? { field: path.join(".") } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error, "invalid_value");
   const doc = parsed.data as Doc;
-  if (same(prev, doc)) return false;
+  if (canonicalEqual(prev, doc)) return false;
   const owner = await ownerOfRow(w.tx, def, rec.row, prev);
   if (!(await translationOnly(w.tx, def, owner, prev, doc, event.defaultLocale))) {
     throw new ServiceError("forbidden", 403, { permission: def.write ?? "content:write" });
@@ -231,12 +213,9 @@ async function writeSite(
 ): Promise<boolean> {
   const prev = rec.doc as Site & Doc;
   const parsed = Site.schema.safeParse({ ...draft, schemaVersion: Site.schemaVersion });
-  if (!parsed.success) {
-    const path = parsed.error.issues[0]?.path ?? [];
-    throw new ServiceError("invalid_value", 400, path.length ? { field: path.join(".") } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error, "invalid_value");
   const doc = parsed.data as Site & Doc;
-  if (same(prev, doc)) return false;
+  if (canonicalEqual(prev, doc)) return false;
   if (!siteOnlyTranslations(prev, doc, event.defaultLocale)) {
     throw new ServiceError("forbidden", 403, { permission: "site:write" });
   }
@@ -245,11 +224,6 @@ async function writeSite(
   await storeSite(w, { eventId: event.id, owner, siteId: rec.id, prev, doc });
   return true;
 }
-
-const invalidValue = (issues: readonly { path: PropertyKey[] }[]) => {
-  const path = issues[0]?.path ?? [];
-  return new ServiceError("invalid_value", 400, path.length ? { field: path.join(".") } : {});
-};
 
 /**
  * The same for the app document of an event: validated against `App`, checked to differ
@@ -264,9 +238,9 @@ async function writeApp(
 ): Promise<boolean> {
   const prev = rec.doc as unknown as App;
   const parsed = App.schema.safeParse({ ...draft, schemaVersion: App.schemaVersion });
-  if (!parsed.success) throw invalidValue(parsed.error.issues);
+  if (!parsed.success) throw invalid(parsed.error, "invalid_value");
   const doc = parsed.data;
-  if (same(prev, doc)) return false;
+  if (canonicalEqual(prev, doc)) return false;
   if (!appOnlyTranslations(prev, doc, event.defaultLocale)) {
     throw new ServiceError("forbidden", 403, { permission: "app:write" });
   }
@@ -291,9 +265,9 @@ async function writeControls(
 ): Promise<boolean> {
   const prev = rec.doc as unknown as AppControls;
   const parsed = AppControls.safeParse(draft);
-  if (!parsed.success) throw invalidValue(parsed.error.issues);
+  if (!parsed.success) throw invalid(parsed.error, "invalid_value");
   const controls = parsed.data;
-  if (same(prev, controls)) return false;
+  if (canonicalEqual(prev, controls)) return false;
   if (!controlsOnlyTranslations(prev, controls, event.defaultLocale)) {
     throw new ServiceError("forbidden", 403, { permission: "app:publish" });
   }
@@ -494,7 +468,7 @@ async function applyEntity(
     } else {
       next = items[0]!.text ?? undefined;
     }
-    if (same(next, tv)) {
+    if (canonicalEqual(next, tv)) {
       const coversField = [...units.values()]
         .filter((u) => u.field === field)
         .every((u) => items.some((x) => x.p.w.id === u.id));

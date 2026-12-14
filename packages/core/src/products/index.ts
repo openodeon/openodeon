@@ -33,7 +33,7 @@ import { schema, withOrg, type Db, type Tx } from "@openodeon/db";
 import { uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { ServiceError } from "../errors.ts";
+import { parse, ServiceError } from "../errors.ts";
 import type { OperatorActor } from "../organizations/service.ts";
 import { listSchema } from "../page.ts";
 
@@ -200,11 +200,7 @@ export async function setEventProducts(
   eventId: string,
   input: unknown,
 ): Promise<OrganizationEventProducts> {
-  const parsed = eventProductsInputSchema.safeParse(input ?? {});
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
+  const parsed = parse(eventProductsInputSchema, input);
   return withOrg(db, orgId, async (tx) => {
     await requireOrganization(tx, orgId);
     const valid = uuid.safeParse(eventId).success;
@@ -212,7 +208,7 @@ export async function setEventProducts(
     if (!event) throw new ServiceError("event_not_found", 404);
     const changes: Partial<Record<Product, boolean | null>> = {};
     for (const product of PRODUCTS) {
-      const value = parsed.data[product];
+      const value = parsed[product];
       if (value === undefined) continue;
       changes[product] = value;
       await tx.execute(

@@ -25,7 +25,7 @@
 import { schema, withOrg, type Db, type Tx } from "@openodeon/db";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { ServiceError } from "../errors.ts";
+import { parse, ServiceError } from "../errors.ts";
 import type { OperatorActor } from "../organizations/service.ts";
 import { countedDomains } from "../site-domains/hostname.ts";
 
@@ -317,12 +317,8 @@ export async function setOrganizationLimits(
   orgId: string,
   input: unknown,
 ): Promise<void> {
-  const parsed = limitsInputSchema.safeParse(input ?? {});
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  await withOrg(db, orgId, (tx) => writeLimits(tx, actor, orgId, parsed.data));
+  const parsed = parse(limitsInputSchema, input);
+  await withOrg(db, orgId, (tx) => writeLimits(tx, actor, orgId, parsed));
 }
 
 /** Writes overrides in `tx`, the organization's withOrg, with their entry. */

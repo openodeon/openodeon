@@ -10,7 +10,7 @@
  *   the scan's insert.
  */
 import { randomBytes } from "node:crypto";
-import type { Db } from "@openodeon/db";
+import type { Db, Tx } from "@openodeon/db";
 import {
   checkInAdmitSchema,
   uuid,
@@ -23,14 +23,14 @@ import {
 import { sql } from "drizzle-orm";
 import type { CallerContext } from "../../access/context.ts";
 import { can } from "../../access/permissions.ts";
-import { ServiceError } from "../../errors.ts";
-import { trimInstant } from "../../time.ts";
+import { parse, ServiceError } from "../../errors.ts";
+import { isoSqlText, trimInstant } from "../../time.ts";
 import { runRead, runWrite } from "../../write/path.ts";
 import { answer, decide, recordScan } from "./decide.ts";
 import { deviceLabel } from "./devices.ts";
 import { editionRow, staffEdition } from "./edition.ts";
 import { countsOf, deviceList, listRows } from "./lists.ts";
-import { iso, isoSqlText, opt, parse } from "./shared.ts";
+import { iso, opt } from "./shared.ts";
 import { searchTickets } from "./ticket-info.ts";
 import type { CheckInDeps, CheckInService, ScanRecord } from "./types.ts";
 
@@ -81,6 +81,17 @@ function scanRecord(r: ScanRow, withNames: boolean): ScanRecord {
   };
 }
 
+/** The edition of the live list `listId`; 404 `list_not_found`. */
+async function listEdition(tx: Tx, listId: string): Promise<string> {
+  if (!uuid.safeParse(listId).success) throw new ServiceError("list_not_found", 404);
+  const [ed] = (
+    await tx.execute(sql`SELECT edition_id FROM checkin_lists
+      WHERE id = ${listId} AND deleted_at IS NULL`)
+  ).rows as { edition_id: string }[];
+  if (!ed) throw new ServiceError("list_not_found", 404);
+  return ed.edition_id;
+}
+
 async function overview(
   { db }: StaffScanEnv,
   ctx: CallerContext,
@@ -107,13 +118,7 @@ async function listSearch(
     db,
     ctx,
     async (tx) => {
-      if (!uuid.safeParse(listId).success) throw new ServiceError("list_not_found", 404);
-      const [ed] = (
-        await tx.execute(sql`SELECT edition_id FROM checkin_lists
-          WHERE id = ${listId} AND deleted_at IS NULL`)
-      ).rows as { edition_id: string }[];
-      if (!ed) throw new ServiceError("list_not_found", 404);
-      const e = (await editionRow(tx, ed.edition_id))!;
+      const e = (await editionRow(tx, await listEdition(tx, listId)))!;
       const [list] = await listRows(tx, e.id, listId);
       return searchTickets(tx, e, list!, q, can(ctx, "orders:read"));
     },
@@ -130,13 +135,7 @@ async function listCounts(
     db,
     ctx,
     async (tx) => {
-      if (!uuid.safeParse(listId).success) throw new ServiceError("list_not_found", 404);
-      const [ed] = (
-        await tx.execute(sql`SELECT edition_id FROM checkin_lists
-          WHERE id = ${listId} AND deleted_at IS NULL`)
-      ).rows as { edition_id: string }[];
-      if (!ed) throw new ServiceError("list_not_found", 404);
-      return countsOf(tx, (await listRows(tx, ed.edition_id, listId))[0]!);
+      return countsOf(tx, (await listRows(tx, await listEdition(tx, listId), listId))[0]!);
     },
     "checkin:scan",
   );

@@ -216,8 +216,11 @@ export async function androidFirebaseOf(
   return firebase.success ? firebase.data : null;
 }
 
-/** The parts of a service account the sender needs, checked. Its own `token_uri` is not used. */
-function parseServiceAccount(raw: string | Record<string, unknown>): FcmCredential {
+/**
+ * A Google service account's JSON key (the text or the object), checked, with all its keys: a
+ * project, a client address and an RSA private key. 422 `invalid_credential` on `serviceAccount`.
+ */
+export function checkServiceAccount(raw: unknown) {
   let v: unknown = raw;
   if (typeof raw === "string") {
     try {
@@ -233,12 +236,11 @@ function parseServiceAccount(raw: string | Record<string, unknown>): FcmCredenti
       client_email: z.email(),
       private_key: z.string().min(1).max(16384),
     })
+    .loose()
     .safeParse(v);
   if (!sa.success) {
     const field = sa.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_credential", 422, {
-      field: field ? `serviceAccount.${field}` : "serviceAccount",
-    });
+    throw invalidCredential(field ? `serviceAccount.${field}` : "serviceAccount");
   }
   try {
     if (createPrivateKey(sa.data.private_key).asymmetricKeyType !== "rsa") {
@@ -248,11 +250,17 @@ function parseServiceAccount(raw: string | Record<string, unknown>): FcmCredenti
     if (err instanceof ServiceError) throw err;
     throw invalidCredential("serviceAccount.private_key");
   }
+  return sa.data;
+}
+
+/** The parts of a service account the sender needs, checked. Its own `token_uri` is not used. */
+function parseServiceAccount(raw: string | Record<string, unknown>): FcmCredential {
+  const sa = checkServiceAccount(raw);
   return {
     platform: "android",
-    projectId: sa.data.project_id,
-    clientEmail: sa.data.client_email,
-    privateKey: sa.data.private_key,
+    projectId: sa.project_id,
+    clientEmail: sa.client_email,
+    privateKey: sa.private_key,
   };
 }
 

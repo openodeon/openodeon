@@ -56,6 +56,7 @@ export {
   MAIL_FROM_NAME_MAX,
   mailIdentityInputSchema,
   mailIdentitySchema,
+  PLAIN_MAIL_ADDRESS,
   readMailIdentity,
   setMailIdentity,
   type MailIdentity,

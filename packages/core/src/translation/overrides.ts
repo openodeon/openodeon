@@ -20,7 +20,7 @@ import { parse, type Token } from "@messageformat/parser";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { isoSql } from "../time.ts";
 import { requirePermission } from "../access/permissions.ts";
 import { assertProduct } from "../products/index.ts";
@@ -203,11 +203,6 @@ export async function stringOverridesFor(
   }
   return out;
 }
-
-const invalid = (err: z.ZodError) => {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError("invalid_body", 400, path.length ? { field: path.join(".") } : {});
-};
 
 export interface StringOverrideService {
   list(ctx: CallerContext, q: unknown): Promise<{ items: StringOverride[]; nextCursor: null }>;

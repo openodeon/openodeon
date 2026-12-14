@@ -25,15 +25,14 @@ import {
   TicketSettings,
   translatablePaths,
   uuid,
-  type SessionTicketOverride,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CoreBinding } from "../binding.ts";
 import { ServiceError } from "../errors.ts";
 import { picker, pickValue } from "../feed-items.ts";
-import { publicLookup } from "../organizations/suspension.ts";
-import { editionTypes, priceListRows, sessionTimes } from "./derive.ts";
+import { editionTypes, sessionSaleInputs } from "./derive.ts";
+import { publicEvent, ticketEdition } from "./orders/access.ts";
 import { testKeyMatches } from "./test-key.ts";
 
 export const ticketCheckoutSchema = z
@@ -94,12 +93,8 @@ export async function ticketCheckout(
   if (opts.editionId !== undefined && !uuid.safeParse(opts.editionId).success) {
     throw new ServiceError("edition_not_found", 404);
   }
-  const [owner] = await publicLookup<{ org_id: string; event_id: string }>(
-    db,
-    sql`odeon_public_event_by_id(${eventId})`,
-  );
-  if (!owner) throw new ServiceError("event_not_found", 404);
-  return withOrg(db, owner.org_id, async (tx) => {
+  const owner = await publicEvent(db, eventId);
+  return withOrg(db, owner.orgId, async (tx) => {
     const [event] = (
       await tx.execute(
         sql`SELECT default_locale, enabled_locales FROM events WHERE id = ${eventId}`,
@@ -113,20 +108,10 @@ export async function ticketCheckout(
       opts.locale && feedEvent.enabledLocales.includes(opts.locale)
         ? opts.locale
         : feedEvent.defaultLocale;
-    const [found] = (
-      await tx.execute(
-        opts.editionId === undefined
-          ? sql`SELECT odeon_current_edition(${eventId}) AS id,
-              (odeon_event_products(${eventId}) ->> 'tickets')::boolean AS tickets`
-          : sql`SELECT id, (odeon_event_products(${eventId}) ->> 'tickets')::boolean AS tickets
-              FROM editions WHERE id = ${opts.editionId} AND event_id = ${eventId}
-                AND deleted_at IS NULL`,
-      )
-    ).rows as { id: string | null; tickets: boolean }[];
-    if (!found) throw new ServiceError("edition_not_found", 404);
+    const found = await ticketEdition(tx, eventId, opts.editionId);
     const editionId = found.id;
     const closed: TicketCheckout = {
-      eventId: owner.event_id,
+      eventId: owner.eventId,
       editionId,
       open: false,
       locale,
@@ -179,46 +164,17 @@ export async function ticketCheckout(
     const types = (await editionTypes(tx, editionId)).filter(
       (t) => t.status === "published" && !t.hidden && !t.requiresCode,
     );
-    const sales = (
-      await tx.execute(sql`SELECT st.session_id, st.price_list_id, st.overrides
-        FROM session_tickets st JOIN sessions s ON s.id = st.session_id
-        WHERE st.edition_id = ${editionId} AND st.deleted_at IS NULL AND s.deleted_at IS NULL
-          AND s.status = 'published' AND (s.published_at IS NULL OR s.published_at <= now())
-          AND (coalesce(s.ends_at, s.starts_at) IS NULL
-            OR coalesce(s.ends_at, s.starts_at) > ${new Date(now).toISOString()}::timestamptz)
-        ORDER BY s.starts_at NULLS LAST, s.id`)
-    ).rows as {
-      session_id: string;
-      price_list_id: string | null;
-      overrides: SessionTicketOverride[] | null;
-    }[];
-    const lists = await priceListRows(tx, [
-      ...new Set(sales.flatMap((r) => (r.price_list_id ? [r.price_list_id] : []))),
-    ]);
-    const times = await sessionTimes(
-      tx,
-      sales.map((r) => r.session_id),
-    );
     const sessions: TicketCheckout["sessions"] = {};
-    for (const r of sales) {
+    for (const input of await sessionSaleInputs(tx, editionId, now)) {
       // Prices only: what is left is the availability's, so no pool is read.
-      const sale = sessionSales({
-        session: times.get(r.session_id)!,
-        currency: settings.currency,
-        ...(r.price_list_id && lists.has(r.price_list_id)
-          ? { prices: lists.get(r.price_list_id)! }
-          : {}),
-        ...(r.overrides ? { overrides: r.overrides } : {}),
-        types,
-        pools: [],
-      });
+      const sale = sessionSales({ ...input, currency: settings.currency, types, pools: [] });
       const priced = sale.types
         .filter((t) => t.public)
         .map((t) => ({ ticketTypeId: t.ticketTypeId, price: t.price }));
-      if (priced.length) sessions[r.session_id] = priced;
+      if (priced.length) sessions[input.session.id] = priced;
     }
     return {
-      eventId: owner.event_id,
+      eventId: owner.eventId,
       editionId,
       ...(opts.test ? { test: true } : {}),
       open: true,

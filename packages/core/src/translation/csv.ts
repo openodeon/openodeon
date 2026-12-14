@@ -18,6 +18,9 @@ function field(v: string): string {
   return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 }
 
+/** A cell a spreadsheet would run as a formula gets a leading apostrophe. */
+export const csvCell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+
 /** Writes records as CSV text. `bom` prefixes U+FEFF. */
 export function writeCsv(rows: readonly (readonly string[])[], opts: { bom?: boolean } = {}) {
   const body = rows.map((r) => r.map(field).join(",") + "\r\n").join("");

@@ -41,6 +41,28 @@ export interface WriteScope {
 }
 
 /**
+ * A write scope of `ctx` over `tx` that keeps its audit entries and deferred work for whoever runs
+ * it to finish: the deferred work first, then the entries.
+ */
+export function collectingScope(
+  tx: Tx,
+  ctx: CallerContext,
+): { scope: WriteScope; entries: AuditEntry[]; deferred: ((tx: Tx) => Promise<void>)[] } {
+  const entries: AuditEntry[] = [];
+  const deferred: ((tx: Tx) => Promise<void>)[] = [];
+  const scope: WriteScope = {
+    tx,
+    ctx,
+    can: (p) => can(ctx, p),
+    require: (p) => requirePermission(ctx, p),
+    audit: (e) => void entries.push(e),
+    translations: (t) => trackTranslations(tx, ctx, t),
+    defer: (f) => void deferred.push(f),
+  };
+  return { scope, entries, deferred };
+}
+
+/**
  * Runs `fn` as one audited write. `anyOf` lists the permissions that let the caller start it; an
  * empty list means `fn` checks for itself.
  */
@@ -66,18 +88,8 @@ async function writeIn<T>(
   fn: (w: WriteScope) => Promise<T>,
 ): Promise<T> {
   return withOrg(db, ctx.orgId, async (tx) => {
-    const entries: AuditEntry[] = [];
-    const deferred: ((tx: Tx) => Promise<void>)[] = [];
-    const w: WriteScope = {
-      tx,
-      ctx,
-      can: (p) => can(ctx, p),
-      require: (p) => requirePermission(ctx, p),
-      audit: (e) => void entries.push(e),
-      translations: (t) => trackTranslations(tx, ctx, t),
-      defer: (f) => void deferred.push(f),
-    };
-    const out = await fn(w);
+    const { scope, entries, deferred } = collectingScope(tx, ctx);
+    const out = await fn(scope);
     for (const f of deferred) await f(tx);
     if (entries.length) {
       await tx.insert(schema.auditLog).values(

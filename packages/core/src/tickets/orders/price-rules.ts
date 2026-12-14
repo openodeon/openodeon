@@ -141,6 +141,25 @@ export function saleAccount(
   return accountId!;
 }
 
+/** A ticket type's row as an order or a booking prices a session with it: its price and window. */
+export function saleTypeOf(t: {
+  id: string;
+  scope: SaleType["scope"];
+  price: number;
+  status: SaleType["status"];
+  sale_from: string | null;
+  sale_until: string | null;
+}): SaleType {
+  return {
+    id: t.id,
+    scope: t.scope,
+    price: t.price,
+    status: t.status,
+    ...(t.sale_from ? { saleFrom: trimInstant(t.sale_from) } : {}),
+    ...(t.sale_until ? { saleUntil: trimInstant(t.sale_until) } : {}),
+  };
+}
+
 /**
  * `lines` priced against `catalog` at `now`: each line once, its window open, its session on
  * sale and not cancelled, within its type's fewest and most per order.
@@ -158,14 +177,7 @@ export function priceLines(
   now: number,
 ): PricedRequestLine[] {
   const { types, sales, pools, edition } = catalog;
-  const saleTypes: SaleType[] = [...types.values()].map((t) => ({
-    id: t.id,
-    scope: t.scope,
-    price: t.price,
-    status: t.status,
-    ...(t.sale_from ? { saleFrom: trimInstant(t.sale_from) } : {}),
-    ...(t.sale_until ? { saleUntil: trimInstant(t.sale_until) } : {}),
-  }));
+  const saleTypes = [...types.values()].map(saleTypeOf);
 
   const seen = new Set<string>();
   return lines.map((l, index): PricedRequestLine => {

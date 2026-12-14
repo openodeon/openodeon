@@ -21,7 +21,7 @@ import { canonicalJson, uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { CallerContext } from "../access/context.ts";
 import { can, requirePermission } from "../access/permissions.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { assertStorageRoom } from "../limits/index.ts";
 import { summarizeValue } from "../write/summary.ts";
 import { auditIn, runRead, runWrite } from "../write/path.ts";
@@ -453,14 +453,7 @@ export function createImportService(deps: ImportDeps): ImportService {
 
     async updateMapping(ctx, id, input) {
       const parsed = importMappingSchema.safeParse(input);
-      if (!parsed.success) {
-        const path = parsed.error.issues[0]?.path ?? [];
-        throw new ServiceError(
-          "invalid_body",
-          400,
-          path.length ? { field: path.map(String).join(".") } : {},
-        );
-      }
+      if (!parsed.success) throw invalid(parsed.error);
       return runWrite(db, ctx, "import:run", async (w) => {
         const r = await loadRow(w.tx, id, true);
         // A run that resumes with another mapping would apply two different imports as one.
@@ -576,10 +569,7 @@ export function createImportService(deps: ImportDeps): ImportService {
 
     async listItems(ctx, id, query = {}) {
       const parsed = importItemsQuerySchema.safeParse(query);
-      if (!parsed.success) {
-        const field = parsed.error.issues[0]?.path.map(String).join(".");
-        throw new ServiceError("invalid_query", 400, field ? { field } : {});
-      }
+      if (!parsed.success) throw invalid(parsed.error, "invalid_query");
       return runRead(
         db,
         ctx,

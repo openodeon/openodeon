@@ -16,7 +16,7 @@ import {
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { z } from "zod";
-import { ServiceError } from "../../errors.ts";
+import { parse, ServiceError } from "../../errors.ts";
 import { validateSubmission } from "../../forms/validate.ts";
 import type { Admission } from "../admission.ts";
 import { markPaid, orderLines, type OrderRow } from "../lifecycle.ts";
@@ -33,7 +33,7 @@ import { PaymentProviderError, type CreatePaymentInput } from "../provider.ts";
 import { testKey } from "../test-key.ts";
 import { accessToken, claimCodeHash } from "../tokens.ts";
 import { attachToCheckoutDevice } from "./attach.ts";
-import { orderByToken, parse, tokenOwner, type TokenOwner } from "./access.ts";
+import { orderByToken, tokenOwner, type TokenOwner } from "./access.ts";
 import { PAYMENT_HOLD_MS, PAYMENT_STARTS_MAX } from "./limits.ts";
 import { orderPages } from "./links.ts";
 import { read } from "./order-page.ts";

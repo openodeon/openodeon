@@ -44,7 +44,7 @@ import { uuid, webhookAddressProblem, type WebhookSetup } from "@openodeon/schem
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { parse, ServiceError } from "../errors.ts";
 import type { SecretBox } from "../secrets.ts";
 import { trimInstant, isoSql } from "../time.ts";
 import { runRead, runWrite } from "../write/path.ts";
@@ -402,12 +402,7 @@ export async function automaticWebhookRemoval(
 
 /** The part of `input` given, checked against an account of `mode`. */
 function parseInput(input: unknown, mode: "live" | "test"): StoredCredentialsInput {
-  const parsed = paymentCredentialsInputSchema.safeParse(input ?? {});
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  const { restrictedKey, webhookSecret } = parsed.data;
+  const { restrictedKey, webhookSecret } = parse(paymentCredentialsInputSchema, input);
   if (restrictedKey === undefined && webhookSecret === undefined) {
     throw new ServiceError("invalid_body", 400, { field: "restrictedKey" });
   }

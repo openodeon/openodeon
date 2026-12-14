@@ -19,12 +19,11 @@
  * response's shape under the same path. Feeds serve flattened items.
  */
 import type { Db, Tx } from "@openodeon/db";
-import { canonicalJson, isPublic, uuid } from "@openodeon/schema";
+import { canonicalEqual, isPublic, uuid } from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
-import type { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
 import type { Permission } from "../access/permissions.ts";
-import { pgConstraint, pgErrorCode, ServiceError } from "../errors.ts";
+import { invalid, pgConstraint, pgErrorCode, ServiceError } from "../errors.ts";
 import { keepTombstones } from "../feed.ts";
 import type { MediaAddress } from "../media/urls.ts";
 import { runRead, runWrite, type WriteScope } from "../write/path.ts";
@@ -217,12 +216,6 @@ export interface ResourceService {
   bulkUpsert(ctx: CallerContext, input: BulkInput): Promise<BulkResult>;
 }
 
-/** The first issue of a failed parse, as `{ field }` (a top-level field name). */
-function invalid(err: z.ZodError, code = "invalid_body"): ServiceError {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError(code, 400, path.length ? { field: path.map(String).join(".") } : {});
-}
-
 /** A broken constraint becomes a code; anything else is rethrown. */
 export function mapWriteError(err: unknown): never {
   if (err instanceof ServiceError) throw err;
@@ -263,8 +256,6 @@ export function mapWriteError(err: unknown): never {
   if (code === "23514") throw new ServiceError("invalid_body", 400);
   throw err;
 }
-
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
 
 function decodeCursor(cursor: string): [string, unknown, string] {
   try {
@@ -417,7 +408,12 @@ export function createResourceService(
     const was = prev?.status === "published";
     const is = doc?.status === "published";
     if (!was && !is) return;
-    if (prev && doc && same(prev.status, doc.status) && same(prev.publishedAt, doc.publishedAt)) {
+    if (
+      prev &&
+      doc &&
+      canonicalEqual(prev.status, doc.status) &&
+      canonicalEqual(prev.publishedAt, doc.publishedAt)
+    ) {
       return;
     }
     w.require(publish);
@@ -561,7 +557,7 @@ export function createResourceService(
     }
     const patch = typeof change === "function" ? change(cur.resource) : change;
     for (const k of Object.keys(patch)) {
-      if (immutable.has(k) && !same(patch[k], cur.resource[k])) {
+      if (immutable.has(k) && !canonicalEqual(patch[k], cur.resource[k])) {
         throw new ServiceError("immutable_field", 400, { field: k });
       }
     }
@@ -580,7 +576,7 @@ export function createResourceService(
       await def.hooks.prepare({ w, owner, doc: draft });
     }
     const doc = validateDoc(draft);
-    if (same(prev, doc)) return { resource: cur.resource, changed: false };
+    if (canonicalEqual(prev, doc)) return { resource: cur.resource, changed: false };
     owner ??= await ownerOfRow(w.tx, def, cur.row, prev);
     if (!w.can(write)) {
       const custom = def.hooks?.onlyTranslations;

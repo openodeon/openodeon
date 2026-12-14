@@ -15,7 +15,7 @@
 import { withOrg, type Db, type Tx } from "@openodeon/db";
 import {
   blockRegistry,
-  canonicalJson,
+  canonicalEqual,
   contractJsonSchema,
   currentCapabilities,
   defaultTheme,
@@ -35,11 +35,11 @@ import { sql } from "drizzle-orm";
 import { ZodError } from "zod";
 import type { CallerContext } from "../access/context.ts";
 import type { CoreBinding } from "../binding.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { LAYOUT_COLLECTION } from "../live/index.ts";
 import type { Doc, Owner, Row } from "../resources/define.ts";
 import { resourceDef } from "../resources/defs.ts";
-import { resolveParent } from "../resources/owner.ts";
+import { eventOf } from "../resources/owner.ts";
 import type { Resource, ResourceService } from "../resources/service.ts";
 import { rawDocFromRow, selectList } from "../resources/store.ts";
 import { BUILDS, buildSnapshot, eventState, snapshotEventFor } from "../snapshot.ts";
@@ -60,15 +60,19 @@ import { siteDiff, titleOf, type SiteDiff } from "@openodeon/document";
 import { canonicalSiteHost } from "../site-domains/domains.ts";
 import { previewInput } from "@openodeon/document";
 import { siteOnlyTranslations } from "@openodeon/document";
-import {
-  PREVIEW_LINK_DEFAULT_SECONDS,
-  PREVIEW_LINK_MAX_SECONDS,
-  PREVIEW_LINK_MIN_SECONDS,
-  previewToken,
-  readPreviewToken,
-} from "./preview-link.ts";
+import { previewLinkSeconds, previewToken, readPreviewToken } from "./preview-link.ts";
 import { storeSite } from "./store-site.ts";
-import { catalogOverrides, loadVersionBody, snapshotKey, storeSnapshot } from "./store.ts";
+import {
+  catalogOverrides,
+  loadVersionBody,
+  nextVersion,
+  snapshotKey,
+  storeSnapshot,
+  versionCursor,
+  versionPage,
+  versionRow,
+  versionSummary,
+} from "./store.ts";
 import { publicLookup } from "../organizations/suspension.ts";
 import { assertProduct } from "../products/index.ts";
 
@@ -234,8 +238,6 @@ export function blockCatalogDocument(): { blocks: unknown[] } {
   return catalogText;
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 interface SiteRow {
   id: string;
   doc: Doc;
@@ -264,16 +266,6 @@ function resourceOf(row: SiteRow, eventId: string, doc: Site): SiteResource {
   };
 }
 
-/** The live event a call names, or `404 event_not_found`. */
-async function eventOf(tx: Tx, orgId: string, eventId: string): Promise<Owner> {
-  try {
-    return await resolveParent(tx, orgId, "event", eventId);
-  } catch (err) {
-    if (err instanceof ServiceError) throw new ServiceError("event_not_found", 404);
-    throw err;
-  }
-}
-
 /** A site document before its first write: everything that has a default. */
 const emptySite = (): Doc => ({
   theme: defaultTheme(),
@@ -298,38 +290,6 @@ async function draftPages(tx: Tx, eventId: string): Promise<Doc[]> {
 /** The event's string overrides of the `site` catalog, per locale. */
 async function overrides(tx: Tx, eventId: string): Promise<SiteVersionBody["strings"]> {
   return { site: await catalogOverrides(tx, eventId, "site") };
-}
-
-interface VersionRow {
-  version: number;
-  content_hash: string;
-  note: string | null;
-  created_by: string | null;
-  created_at: string;
-  diff_summary: Record<string, unknown>;
-}
-
-const VERSION_COLUMNS = sql`version, content_hash, note, created_by, diff_summary,
-  ${isoSql("created_at")} AS created_at`;
-
-const summaryOf = (r: VersionRow, live: number | null): SiteVersionSummary => ({
-  version: r.version,
-  contentHash: r.content_hash,
-  note: r.note,
-  createdBy: r.created_by,
-  createdAt: r.created_at,
-  live: r.version === live,
-  diffSummary: r.diff_summary,
-});
-
-async function versionRow(tx: Tx, eventId: string, version: number): Promise<VersionRow | null> {
-  const [row] = (
-    await tx.execute(
-      sql`SELECT ${VERSION_COLUMNS} FROM site_versions
-        WHERE event_id = ${eventId} AND version = ${version}`,
-    )
-  ).rows as unknown as VersionRow[];
-  return row ?? null;
 }
 
 /** Translations of the draft whose source changed since, per locale, from translation tracking. */
@@ -388,15 +348,6 @@ async function setLive(
     'xid', pg_current_xact_id()::text)::text)`);
 }
 
-const invalid = (err: ZodError) => {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError(
-    "invalid_body",
-    400,
-    path.length ? { field: path.map(String).join(".") } : {},
-  );
-};
-
 export function createSiteService(deps: SiteServiceDeps): SiteService {
   const { db, core, pages } = deps;
   const release = deps.release ?? "";
@@ -424,15 +375,6 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
     return { body, scheduled };
   }
 
-  async function nextVersion(tx: Tx, eventId: string): Promise<number> {
-    const [r] = (
-      await tx.execute(
-        sql`SELECT coalesce(max(version), 0) + 1 AS n FROM site_versions WHERE event_id = ${eventId}`,
-      )
-    ).rows as { n: number }[];
-    return Number(r!.n);
-  }
-
   async function diffIn(
     tx: Tx,
     orgId: string,
@@ -442,7 +384,7 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
     const site = await siteRow(tx, q.eventId);
     if (!site) throw new ServiceError("site_not_found", 404);
     const stored = async (version: number) => {
-      const row = await versionRow(tx, q.eventId, version);
+      const row = await versionRow(tx, "site", q.eventId, version);
       const body = row && (await loadVersionBody(tx, q.eventId, version));
       if (!row || !body) throw new ServiceError("version_not_found", 404);
       return { body, hash: row.content_hash };
@@ -475,7 +417,7 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
       to: q.to ?? null,
       hash: to.hash,
       unchanged: from !== null && from.hash === to.hash,
-      nextVersion: q.to === undefined ? await nextVersion(tx, q.eventId) : null,
+      nextVersion: q.to === undefined ? await nextVersion(tx, "site", q.eventId) : null,
       ...siteDiff(from?.body ?? null, to.body, { ...ctx, ...extra }),
     };
   }
@@ -616,7 +558,8 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
         }
         // Every pair is checked: a colour the theme leaves out shows the design's own.
         const warnings = { contrast: themeContrastIssues(doc.theme.colors, DESIGN_COLORS) };
-        if (row && same(prev, doc)) return { ...resourceOf(row, a.eventId, doc), warnings };
+        if (row && canonicalEqual(prev, doc))
+          return { ...resourceOf(row, a.eventId, doc), warnings };
         if (!w.can("site:write")) {
           const translation =
             prev !== null &&
@@ -641,14 +584,7 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
     createPreviewLink(ctx, a) {
       const links = deps.previewLinks;
       if (!links) throw new ServiceError("preview_links_unavailable", 409);
-      const expiresIn = a.expiresIn ?? PREVIEW_LINK_DEFAULT_SECONDS;
-      if (
-        !Number.isInteger(expiresIn) ||
-        expiresIn < PREVIEW_LINK_MIN_SECONDS ||
-        expiresIn > PREVIEW_LINK_MAX_SECONDS
-      ) {
-        throw new ServiceError("invalid_body", 400, { field: "expiresIn" });
-      }
+      const expiresIn = previewLinkSeconds(a.expiresIn);
       return runWrite(db, ctx, "site:write", async (w) => {
         await eventOf(w.tx, ctx.orgId, a.eventId);
         const site = await siteRow(w.tx, a.eventId);
@@ -708,7 +644,7 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
         }
         const hash = bodyHash(body);
         const current = site.live_version
-          ? await versionRow(w.tx, a.eventId, site.live_version)
+          ? await versionRow(w.tx, "site", a.eventId, site.live_version)
           : null;
         if (current?.content_hash === hash) {
           return { status: "unchanged" as const, liveVersion: site.live_version };
@@ -716,7 +652,7 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
         const before = site.live_version
           ? await loadVersionBody(w.tx, a.eventId, site.live_version)
           : null;
-        const version = await nextVersion(w.tx, a.eventId);
+        const version = await nextVersion(w.tx, "site", a.eventId);
         // The last check: the web snapshot of every enabled locale compiles. They are stored.
         const state = (await eventState(w.tx, a.eventId))!;
         const event = snapshotEventFor(state);
@@ -844,23 +780,11 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
 
     listVersions(ctx, q) {
       const limit = q.limit ?? VERSION_LIMIT_DEFAULT;
-      const before = q.cursor === undefined ? null : Number(q.cursor);
-      if (before !== null && !(Number.isInteger(before) && before > 0)) {
-        throw new ServiceError("invalid_cursor", 400);
-      }
+      const before = versionCursor(q.cursor);
       return runRead(db, ctx, async (tx) => {
         await eventOf(tx, ctx.orgId, q.eventId);
         const site = await siteRow(tx, q.eventId);
-        const rows = (
-          await tx.execute(sql`SELECT ${VERSION_COLUMNS} FROM site_versions
-            WHERE event_id = ${q.eventId} ${before === null ? sql`` : sql`AND version < ${before}`}
-            ORDER BY version DESC LIMIT ${limit + 1}`)
-        ).rows as unknown as VersionRow[];
-        const page = rows.slice(0, limit);
-        return {
-          items: page.map((r) => summaryOf(r, site?.live_version ?? null)),
-          nextCursor: rows.length > limit ? String(page.at(-1)!.version) : null,
-        };
+        return versionPage(tx, "site", q.eventId, { before, limit }, site?.live_version ?? null);
       });
     },
 
@@ -868,10 +792,10 @@ export function createSiteService(deps: SiteServiceDeps): SiteService {
       return runRead(db, ctx, async (tx) => {
         await eventOf(tx, ctx.orgId, q.eventId);
         const site = await siteRow(tx, q.eventId);
-        const row = await versionRow(tx, q.eventId, q.version);
+        const row = await versionRow(tx, "site", q.eventId, q.version);
         const body = row && (await loadVersionBody(tx, q.eventId, q.version));
         if (!row || !body) throw new ServiceError("version_not_found", 404);
-        return { ...summaryOf(row, site?.live_version ?? null), body };
+        return { ...versionSummary(row, site?.live_version ?? null), body };
       });
     },
 

@@ -14,7 +14,7 @@ import { localeTag, uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { pgErrorCode, ServiceError } from "../errors.ts";
+import { invalid, pgErrorCode, ServiceError } from "../errors.ts";
 import { pgArray } from "../resources/store.ts";
 import { runRead, runWrite } from "../write/path.ts";
 import { diffSummary } from "../write/summary.ts";
@@ -179,11 +179,6 @@ function mapTermError(err: unknown): never {
   if (pgErrorCode(err) === "23505") throw new ServiceError("term_taken", 409, { field: "term" });
   throw err;
 }
-
-const invalid = (err: z.ZodError) => {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError("invalid_body", 400, path.length ? { field: path.join(".") } : {});
-};
 
 const decodeCursor = (c: string): [string, string] => {
   try {

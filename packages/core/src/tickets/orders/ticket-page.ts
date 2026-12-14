@@ -11,11 +11,11 @@ import {
   type TicketPage,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import { ServiceError } from "../../errors.ts";
+import { parse, ServiceError } from "../../errors.ts";
 import { findOrder } from "../lifecycle.ts";
 import { passUses } from "../passes.ts";
 import { accessToken, tokenMatches } from "../tokens.ts";
-import { notFound, parse, tokenOwner } from "./access.ts";
+import { notFound, tokenOwner } from "./access.ts";
 import { orderPages, saveToApp } from "./links.ts";
 import type { OrderPageDeps } from "./order-page.ts";
 import {

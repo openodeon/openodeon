@@ -21,6 +21,7 @@ import {
   appCapabilities,
   appContrastIssues,
   AppControls,
+  canonicalEqual,
   canonicalJson,
   localeTag,
   PROTOCOL,
@@ -34,10 +35,10 @@ import { sql } from "drizzle-orm";
 import { ZodError } from "zod";
 import type { CallerContext } from "../access/context.ts";
 import type { CoreBinding } from "../binding.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import type { LiveScope } from "../live/index.ts";
 import type { Owner } from "../resources/define.ts";
-import { resolveParent } from "../resources/owner.ts";
+import { eventOf } from "../resources/owner.ts";
 import {
   addBlock,
   moveBlock,
@@ -50,14 +51,16 @@ import {
   type TicketSalesAddress,
 } from "@openodeon/document";
 import { bodyHash } from "@openodeon/document";
+import { previewLinkSeconds, previewToken, readPreviewToken } from "../site/preview-link.ts";
 import {
-  PREVIEW_LINK_DEFAULT_SECONDS,
-  PREVIEW_LINK_MAX_SECONDS,
-  PREVIEW_LINK_MIN_SECONDS,
-  previewToken,
-  readPreviewToken,
-} from "../site/preview-link.ts";
-import { catalogOverrides, loadAppVersionBody } from "../site/store.ts";
+  catalogOverrides,
+  loadAppVersionBody,
+  nextVersion,
+  versionCursor,
+  versionPage,
+  versionRow,
+  versionSummary,
+} from "../site/store.ts";
 import {
   buildSnapshot,
   eventState,
@@ -68,7 +71,6 @@ import {
   snapshotEventFor,
   type SiteAddressOptions,
 } from "../snapshot.ts";
-import { isoSql } from "../time.ts";
 import { runRead, runWrite, type WriteScope } from "../write/path.ts";
 import { appDiff, buildAppVersionBody, parseApp, type AppDiff } from "@openodeon/document";
 import { defaultAppOf } from "./default.ts";
@@ -280,16 +282,6 @@ export interface AppServiceDeps {
   };
 }
 
-/** The live event a call names, or `404 event_not_found`. */
-async function eventOf(tx: Tx, orgId: string, eventId: string): Promise<Owner> {
-  try {
-    return await resolveParent(tx, orgId, "event", eventId);
-  } catch (err) {
-    if (err instanceof ServiceError) throw new ServiceError("event_not_found", 404);
-    throw err;
-  }
-}
-
 function resourceOf(row: AppRow | null, eventId: string, doc: App): AppResource {
   return {
     ...doc,
@@ -305,17 +297,6 @@ function resourceOf(row: AppRow | null, eventId: string, doc: App): AppResource 
 const draftOf = (row: AppRow | null, owner: Owner): App =>
   row ? parseApp(row.doc) : defaultAppOf(owner);
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
-const invalid = (err: ZodError) => {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError(
-    "invalid_body",
-    400,
-    path.length ? { field: path.map(String).join(".") } : {},
-  );
-};
-
 /** JSON merge patch of top-level parts: each part replaced whole, `null` removes it. */
 function mergeTop(base: Record<string, unknown>, changes: Record<string, unknown>) {
   const out = { ...base };
@@ -324,47 +305,6 @@ function mergeTop(base: Record<string, unknown>, changes: Record<string, unknown
     else if (v !== undefined) out[k] = v;
   }
   return out;
-}
-
-interface VersionRow {
-  version: number;
-  content_hash: string;
-  note: string | null;
-  created_by: string | null;
-  created_at: string;
-  diff_summary: Record<string, unknown>;
-}
-
-const VERSION_COLUMNS = sql`version, content_hash, note, created_by, diff_summary,
-  ${isoSql("created_at")} AS created_at`;
-
-const summaryOf = (r: VersionRow, live: number | null): AppVersionSummary => ({
-  version: r.version,
-  contentHash: r.content_hash,
-  note: r.note,
-  createdBy: r.created_by,
-  createdAt: r.created_at,
-  live: r.version === live,
-  diffSummary: r.diff_summary,
-});
-
-async function versionRow(tx: Tx, eventId: string, version: number): Promise<VersionRow | null> {
-  const [row] = (
-    await tx.execute(
-      sql`SELECT ${VERSION_COLUMNS} FROM app_versions
-        WHERE event_id = ${eventId} AND version = ${version}`,
-    )
-  ).rows as unknown as VersionRow[];
-  return row ?? null;
-}
-
-async function nextVersion(tx: Tx, eventId: string): Promise<number> {
-  const [r] = (
-    await tx.execute(
-      sql`SELECT coalesce(max(version), 0) + 1 AS n FROM app_versions WHERE event_id = ${eventId}`,
-    )
-  ).rows as { n: number }[];
-  return Number(r!.n);
 }
 
 const screenNotFound = () => new ServiceError("screen_not_found", 404);
@@ -398,7 +338,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
       if (!parsed.success) throw invalid(parsed.error);
       const doc = parsed.data;
       const warnings = { contrast: appContrastIssues(doc.theme) };
-      if (row && same(prev, doc)) return { ...resourceOf(row, a.eventId, doc), warnings };
+      if (row && canonicalEqual(prev, doc)) return { ...resourceOf(row, a.eventId, doc), warnings };
       if (!w.can("app:write")) {
         // The default document has no units until the first write by someone who may edit it.
         const translation =
@@ -452,7 +392,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
     const owner = await eventOf(tx, orgId, q.eventId);
     const row = await appRow(tx, q.eventId);
     const stored = async (version: number) => {
-      const v = await versionRow(tx, q.eventId, version);
+      const v = await versionRow(tx, "app", q.eventId, version);
       const body = v && (await loadAppVersionBody(tx, q.eventId, version));
       if (!v || !body) throw new ServiceError("version_not_found", 404);
       return { body, hash: v.content_hash };
@@ -472,7 +412,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
       to: q.to ?? null,
       hash: to.hash,
       unchanged: from !== null && from.hash === to.hash,
-      nextVersion: q.to === undefined ? await nextVersion(tx, q.eventId) : null,
+      nextVersion: q.to === undefined ? await nextVersion(tx, "app", q.eventId) : null,
       ...appDiff(from?.body ?? null, to.body, {
         defaultLocale: owner.sourceLocale!,
         enabledLocales: owner.enabledLocales,
@@ -700,14 +640,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
     createPreviewLink(ctx, a) {
       const links = deps.previewLinks;
       if (!links) throw new ServiceError("preview_links_unavailable", 409);
-      const expiresIn = a.expiresIn ?? PREVIEW_LINK_DEFAULT_SECONDS;
-      if (
-        !Number.isInteger(expiresIn) ||
-        expiresIn < PREVIEW_LINK_MIN_SECONDS ||
-        expiresIn > PREVIEW_LINK_MAX_SECONDS
-      ) {
-        throw new ServiceError("invalid_body", 400, { field: "expiresIn" });
-      }
+      const expiresIn = previewLinkSeconds(a.expiresIn);
       return runWrite(db, ctx, "app:write", async (w) => {
         await eventOf(w.tx, ctx.orgId, a.eventId);
         const row = await appRow(w.tx, a.eventId);
@@ -773,7 +706,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
         );
         const hash = bodyHash(body);
         const current = row.live_version
-          ? await versionRow(w.tx, a.eventId, row.live_version)
+          ? await versionRow(w.tx, "app", a.eventId, row.live_version)
           : null;
         if (current?.content_hash === hash) {
           return {
@@ -784,7 +717,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
         const before = row.live_version
           ? await loadAppVersionBody(w.tx, a.eventId, row.live_version)
           : null;
-        const version = await nextVersion(w.tx, a.eventId);
+        const version = await nextVersion(w.tx, "app", a.eventId);
         // The last check: the app snapshot of every enabled locale compiles.
         const state = (await eventState(w.tx, a.eventId))!;
         for (const locale of owner.enabledLocales) {
@@ -870,23 +803,11 @@ export function createAppService(deps: AppServiceDeps): AppService {
 
     listVersions(ctx, q) {
       const limit = q.limit ?? APP_VERSION_LIMIT_DEFAULT;
-      const before = q.cursor === undefined ? null : Number(q.cursor);
-      if (before !== null && !(Number.isInteger(before) && before > 0)) {
-        throw new ServiceError("invalid_cursor", 400);
-      }
+      const before = versionCursor(q.cursor);
       return runRead(db, ctx, async (tx) => {
         await eventOf(tx, ctx.orgId, q.eventId);
         const row = await appRow(tx, q.eventId);
-        const rows = (
-          await tx.execute(sql`SELECT ${VERSION_COLUMNS} FROM app_versions
-            WHERE event_id = ${q.eventId} ${before === null ? sql`` : sql`AND version < ${before}`}
-            ORDER BY version DESC LIMIT ${limit + 1}`)
-        ).rows as unknown as VersionRow[];
-        const page = rows.slice(0, limit);
-        return {
-          items: page.map((r) => summaryOf(r, row?.live_version ?? null)),
-          nextCursor: rows.length > limit ? String(page.at(-1)!.version) : null,
-        };
+        return versionPage(tx, "app", q.eventId, { before, limit }, row?.live_version ?? null);
       });
     },
 
@@ -894,10 +815,10 @@ export function createAppService(deps: AppServiceDeps): AppService {
       return runRead(db, ctx, async (tx) => {
         await eventOf(tx, ctx.orgId, q.eventId);
         const row = await appRow(tx, q.eventId);
-        const v = await versionRow(tx, q.eventId, q.version);
+        const v = await versionRow(tx, "app", q.eventId, q.version);
         const body = v && (await loadAppVersionBody(tx, q.eventId, q.version));
         if (!v || !body) throw new ServiceError("version_not_found", 404);
-        return { ...summaryOf(v, row?.live_version ?? null), body };
+        return { ...versionSummary(v, row?.live_version ?? null), body };
       });
     },
 
@@ -934,7 +855,7 @@ export function createAppService(deps: AppServiceDeps): AppService {
             controlsOnlyTranslations(prev, controls, owner.sourceLocale);
           if (!translation) w.require("app:publish");
         }
-        if (row && same(prev, controls)) {
+        if (row && canonicalEqual(prev, controls)) {
           return { ...controls, eventId: a.eventId, updatedAt: row.controls_updated_at };
         }
         const stored = await storeControls(w, {

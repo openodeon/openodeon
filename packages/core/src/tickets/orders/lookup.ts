@@ -13,12 +13,12 @@ import {
   type CodeCheck,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import { ServiceError } from "../../errors.ts";
+import { parse, ServiceError } from "../../errors.ts";
 import { truncateIp } from "../../forms/limits.ts";
 import type { SharedWindowLimiter } from "../../rate-shared.ts";
 import { checkCode } from "../codes.ts";
 import type { OrderJobs } from "../lifecycle.ts";
-import { parse, publicEvent } from "./access.ts";
+import { publicEvent, ticketEdition } from "./access.ts";
 import {
   CODE_CHECK_EVENT_LIMIT,
   CODE_CHECK_SENDER_LIMIT,
@@ -57,18 +57,7 @@ export async function checkOrderCode(
     if (!d.ok) throw new ServiceError("rate_limited", 429, { retryAfter: d.retryAfter });
   }
   return withOrg(deps.db, ev.orgId, async (tx) => {
-    const [found] = (
-      await tx.execute(
-        body.editionId === undefined
-          ? sql`SELECT odeon_current_edition(${ev.eventId}) AS id,
-              (odeon_event_products(${ev.eventId}) ->> 'tickets')::boolean AS tickets`
-          : sql`SELECT id,
-              (odeon_event_products(${ev.eventId}) ->> 'tickets')::boolean AS tickets
-              FROM editions WHERE id = ${body.editionId} AND event_id = ${ev.eventId}
-                AND deleted_at IS NULL`,
-      )
-    ).rows as { id: string | null; tickets: boolean }[];
-    if (!found) throw new ServiceError("edition_not_found", 404);
+    const found = await ticketEdition(tx, ev.eventId, body.editionId);
     if (!found.tickets) throw new ServiceError("product_disabled", 403, { product: "tickets" });
     if (!found.id) return { valid: false, prices: [], unlocked: [] };
     const fallback = await defaultLocale(tx, ev.eventId);

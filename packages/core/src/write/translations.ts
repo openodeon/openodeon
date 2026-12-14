@@ -12,7 +12,7 @@
  * its values are all recorded as originals.
  */
 import type { Tx } from "@openodeon/db";
-import { canonicalJson } from "@openodeon/schema";
+import { canonicalEqual, canonicalJson } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { translationOrigin, type CallerContext } from "../access/context.ts";
 import { valueHash } from "./hash.ts";
@@ -121,7 +121,7 @@ export function onlyTranslations(
   for (const k of keys) {
     const a = before[k];
     const b = after[k];
-    if (canonicalJson(a ?? null) === canonicalJson(b ?? null)) continue;
+    if (canonicalEqual(a, b)) continue;
     if (!translatable.includes(k)) return false;
     if (sourceLocale === null) continue;
     const src = (m: unknown) => (m as Record<string, unknown> | undefined)?.[sourceLocale] ?? null;

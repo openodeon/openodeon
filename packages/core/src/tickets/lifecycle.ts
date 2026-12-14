@@ -26,7 +26,7 @@ import { randomUUID } from "node:crypto";
 import { schema, type Tx } from "@openodeon/db";
 import { sql } from "drizzle-orm";
 import { ServiceError } from "../errors.ts";
-import { trimInstant } from "../time.ts";
+import { isoSqlText, trimInstant } from "../time.ts";
 import { activeSigningKey, secretScope, signTicket, type TicketSigner } from "./signing.ts";
 import { addNeeds, releaseStock, takeStock, type PoolNeeds } from "./stock.ts";
 import { linesCodeUses, releaseCodeUses, takeCodeUses } from "./codes.ts";
@@ -83,10 +83,6 @@ const ORDER_COLUMNS = sql.raw(`id, org_id, event_id, edition_id, code, state, so
   payment_account_id, payment_starts, receipt_number::int AS receipt_number, needs_review,
   access_secret, token_version, ${isoSqlText("created_at")} AS created_at,
   ${isoSqlText("paid_at")} AS paid_at, ${isoSqlText("anonymized_at")} AS anonymized_at`);
-
-function isoSqlText(column: string): string {
-  return `to_char(${column} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
-}
 
 function readOrder(r: OrderRow): OrderRow {
   return {

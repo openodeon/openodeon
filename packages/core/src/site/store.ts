@@ -18,6 +18,8 @@ import {
 import { sql } from "drizzle-orm";
 import { parseAppVersionBody } from "@openodeon/document";
 import { parseVersionBody } from "@openodeon/document";
+import { ServiceError } from "../errors.ts";
+import { isoSql } from "../time.ts";
 
 export interface SnapshotKeyInput {
   surface: Surface;
@@ -117,6 +119,96 @@ export async function catalogOverrides(
   const out: OverridesByLocale = {};
   for (const r of rows) (out[r.locale] ??= {})[r.message_id] = r.value;
   return out;
+}
+
+/** The table of each surface's published versions. */
+const VERSIONS = { site: sql`site_versions`, app: sql`app_versions` };
+
+/** A published version of the site or the app, as its list shows it. */
+interface VersionRow {
+  version: number;
+  content_hash: string;
+  note: string | null;
+  created_by: string | null;
+  created_at: string;
+  diff_summary: Record<string, unknown>;
+}
+
+const VERSION_COLUMNS = sql`version, content_hash, note, created_by, diff_summary,
+  ${isoSql("created_at")} AS created_at`;
+
+/** A version's summary; `live` when it is the version `live`. */
+export const versionSummary = (r: VersionRow, live: number | null) => ({
+  version: r.version,
+  contentHash: r.content_hash,
+  note: r.note,
+  createdBy: r.created_by,
+  createdAt: r.created_at,
+  live: r.version === live,
+  diffSummary: r.diff_summary,
+});
+
+/** A stored version of the event's `surface`. Null when the event has no such version. */
+export async function versionRow(
+  tx: Tx,
+  surface: "site" | "app",
+  eventId: string,
+  version: number,
+): Promise<VersionRow | null> {
+  const [row] = (
+    await tx.execute(
+      sql`SELECT ${VERSION_COLUMNS} FROM ${VERSIONS[surface]}
+        WHERE event_id = ${eventId} AND version = ${version}`,
+    )
+  ).rows as unknown as VersionRow[];
+  return row ?? null;
+}
+
+/** The number the next published version of the event's `surface` gets. */
+export async function nextVersion(
+  tx: Tx,
+  surface: "site" | "app",
+  eventId: string,
+): Promise<number> {
+  const [r] = (
+    await tx.execute(
+      sql`SELECT coalesce(max(version), 0) + 1 AS n FROM ${VERSIONS[surface]} WHERE event_id = ${eventId}`,
+    )
+  ).rows as { n: number }[];
+  return Number(r!.n);
+}
+
+/** The version a page of versions starts below, from its cursor; 400 `invalid_cursor`. */
+export function versionCursor(cursor: string | undefined): number | null {
+  const before = cursor === undefined ? null : Number(cursor);
+  if (before !== null && !(Number.isInteger(before) && before > 0)) {
+    throw new ServiceError("invalid_cursor", 400);
+  }
+  return before;
+}
+
+/**
+ * A page of the versions of the event's `surface`, newest first: `limit` of those below `before`
+ * (null: from the newest), and the cursor of the next page. `live` is the live version.
+ */
+export async function versionPage(
+  tx: Tx,
+  surface: "site" | "app",
+  eventId: string,
+  q: { before: number | null; limit: number },
+  live: number | null,
+): Promise<{ items: ReturnType<typeof versionSummary>[]; nextCursor: string | null }> {
+  const { before, limit } = q;
+  const rows = (
+    await tx.execute(sql`SELECT ${VERSION_COLUMNS} FROM ${VERSIONS[surface]}
+      WHERE event_id = ${eventId} ${before === null ? sql`` : sql`AND version < ${before}`}
+      ORDER BY version DESC LIMIT ${limit + 1}`)
+  ).rows as unknown as VersionRow[];
+  const page = rows.slice(0, limit);
+  return {
+    items: page.map((r) => versionSummary(r, live)),
+    nextCursor: rows.length > limit ? String(page.at(-1)!.version) : null,
+  };
 }
 
 /** A stored version's body, checked. Null when the event has no such version. */

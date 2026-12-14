@@ -9,7 +9,6 @@ import {
   BLOCK_ID,
   MOMENTS,
   SCREEN_ID,
-  THEME_COLOR_KEYS,
   localeTag,
   utcInstant,
   uuid,
@@ -24,7 +23,7 @@ import {
   type OperationSpec,
 } from "../operation.ts";
 import { productOn } from "../preview.ts";
-import { versionOf } from "../site/catalog.ts";
+import { contrastIssue, versionOf } from "../site/catalog.ts";
 import { PREVIEW_LINK_MAX_SECONDS, PREVIEW_LINK_MIN_SECONDS } from "../site/preview-link.ts";
 import { valueHash } from "../write/hash.ts";
 import { APP_VERSION_LIMIT_MAX, type AppService } from "./service.ts";
@@ -54,12 +53,6 @@ export const appResourceSchema = z
     createdAt: utcInstant.nullable(),
   })
   .meta({ id: "AppResource" });
-
-const contrastIssue = z.object({
-  text: z.enum(THEME_COLOR_KEYS),
-  on: z.enum(THEME_COLOR_KEYS),
-  ratio: z.number(),
-});
 
 const appUpdatedSchema = appResourceSchema
   .extend({

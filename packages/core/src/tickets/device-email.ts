@@ -29,8 +29,7 @@ import {
   type DeviceTickets,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import type { z } from "zod";
-import { ServiceError } from "../errors.ts";
+import { parse, ServiceError } from "../errors.ts";
 import { truncateIp } from "../forms/limits.ts";
 import { readMailIdentity, type MailIdentity } from "../organizations/mail.ts";
 import type { DeviceAuth, DeviceSender } from "../push/devices.ts";
@@ -89,15 +88,6 @@ export interface DeviceEmailService {
 }
 
 const invalidCode = () => new ServiceError("code_invalid", 422);
-
-function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
-  const r = schema.safeParse(input ?? {});
-  if (!r.success) {
-    const field = r.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  return r.data;
-}
 
 /** The address as orders are compared by, or 400 `invalid_body` on `email`. */
 function addressOf(value: string): string {

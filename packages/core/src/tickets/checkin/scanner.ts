@@ -25,7 +25,7 @@ import {
   type CheckInSearch,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import { ServiceError } from "../../errors.ts";
+import { parse, ServiceError } from "../../errors.ts";
 import { publicLookup } from "../../organizations/suspension.ts";
 import { pgArray } from "../../resources/store.ts";
 import { isoSql } from "../../time.ts";
@@ -45,7 +45,7 @@ import {
 } from "./devices.ts";
 import { editionRow } from "./edition.ts";
 import { countsOf, listRows } from "./lists.ts";
-import { opt, parse } from "./shared.ts";
+import { opt } from "./shared.ts";
 import { readInfo, searchTickets, TICKET_INFO } from "./ticket-info.ts";
 import type { CheckInDeps, CheckInService, ScannerCaller, UploadAnswer } from "./types.ts";
 

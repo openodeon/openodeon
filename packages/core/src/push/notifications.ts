@@ -16,7 +16,7 @@ import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
 import type { CoreBinding } from "../binding.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { requireActive } from "../organizations/suspension.ts";
 import { assertProduct } from "../products/index.ts";
 import type { Resource, ResourceService } from "../resources/service.ts";
@@ -299,10 +299,7 @@ export function createPushService(deps: PushServiceDeps): PushService {
 
     audience(ctx, input) {
       const parsed = audienceQuerySchema.safeParse(input);
-      if (!parsed.success) {
-        const field = parsed.error.issues[0]?.path.map(String).join(".");
-        throw new ServiceError("invalid_body", 400, field ? { field } : {});
-      }
+      if (!parsed.success) throw invalid(parsed.error);
       const { event: eventId, audience } = parsed.data;
       return runRead(db, ctx, async (tx) => {
         const ev = (

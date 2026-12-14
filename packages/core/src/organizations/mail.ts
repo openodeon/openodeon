@@ -21,8 +21,12 @@ export const MAIL_FROM_NAME_MAX = 100;
 
 /** No control character (C0, DEL, C1): nothing that could end a header line. */
 const NO_CONTROL = /^[^\p{Cc}]*$/u;
-/** One address, `local@domain`, nothing a header could read as a second one or a comment. */
-const PLAIN_ADDRESS = /^[^\s\p{Cc}<>(),;:"@]+@[^\s\p{Cc}<>(),;:"@]+\.[^\s\p{Cc}<>(),;:"@]+$/u;
+/**
+ * One address, `local@domain`, nothing a header could read as a second one or a comment: the
+ * rule for the organization's reply address, which the mailer checks again before it sends.
+ */
+export const PLAIN_MAIL_ADDRESS =
+  /^[^\s\p{Cc}<>(),;:"@]+@[^\s\p{Cc}<>(),;:"@]+\.[^\s\p{Cc}<>(),;:"@]+$/u;
 
 export const mailIdentitySchema = z
   .object({
@@ -55,7 +59,7 @@ export const mailIdentityInputSchema = z
     replyTo: z
       .email()
       .max(254)
-      .regex(PLAIN_ADDRESS)
+      .regex(PLAIN_MAIL_ADDRESS)
       .nullable()
       .describe("One plain address (`name@example.org`); null removes it."),
   })

@@ -33,24 +33,21 @@ import {
   type CodeCheck,
   type CodeReport,
   type CodeTerms,
-  type SessionTicketOverride,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import type { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { parse, refuseInUse, ServiceError } from "../errors.ts";
 import type { ListFilterSpec, ResourceHooks } from "../resources/define.ts";
 import type { Services } from "../resources/index.ts";
 import { pgArray } from "../resources/store.ts";
 import { isoSql, trimInstant } from "../time.ts";
-import { writeCsv } from "../translation/csv.ts";
+import { csvCell, writeCsv } from "../translation/csv.ts";
 import { auditIn, runRead, runWrite } from "../write/path.ts";
 import {
   editionPools,
   editionTypes,
-  priceListRows,
   saleEdition,
-  sessionTimes,
+  sessionSaleInputs,
   withSaleEnd,
 } from "./derive.ts";
 
@@ -196,10 +193,6 @@ export const codeFilters: Record<string, ListFilterSpec> = {
   },
 };
 
-async function refuseInUse(tx: Tx, query: ReturnType<typeof sql>): Promise<void> {
-  if ((await tx.execute(query)).rows.length) throw new ServiceError("in_use", 409);
-}
-
 /**
  * `used` is the server's. A code's text is unique among the edition's live codes (409
  * `code_exists` on `code`). A code orders name is never removed for good.
@@ -247,15 +240,6 @@ export interface CodeService {
   report(ctx: CallerContext, editionId: unknown): Promise<CodeReport>;
 }
 
-function parseGenerate(input: unknown): z.output<typeof codesGenerateSchema> {
-  const r = codesGenerateSchema.safeParse(input ?? {});
-  if (!r.success) {
-    const field = r.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  return r.data;
-}
-
 /** The live edition `id`, or 404 `edition_not_found`. */
 async function edition(tx: Tx, id: unknown): Promise<string> {
   if (typeof id !== "string" || !uuid.safeParse(id).success) {
@@ -267,9 +251,6 @@ async function edition(tx: Tx, id: unknown): Promise<string> {
   if (!r) throw new ServiceError("edition_not_found", 404);
   return r.id;
 }
-
-/** A cell a spreadsheet would run as a formula gets a leading apostrophe, as forms' exports do. */
-const csvCell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 
 const CSV_HEADER = [
   "code",
@@ -288,7 +269,7 @@ export function createCodeService(deps: { db: Db; services: Services }): CodeSer
   const { db, services } = deps;
   return {
     async generate(ctx, input) {
-      const a = parseGenerate(input);
+      const a = parse(codesGenerateSchema, input);
       const { count, prefix, editionId, ...template } = a;
       return runWrite(db, ctx, "codes:write", async (w) => {
         // The first code goes through the resource, with its checks and its audit entry; the
@@ -545,43 +526,19 @@ export async function checkCode(
     }
   }
   if (types.some((t) => t.scope === "session")) {
-    const sales = (
-      await tx.execute(sql`SELECT st.session_id, st.price_list_id, st.overrides
-        FROM session_tickets st JOIN sessions s ON s.id = st.session_id
-        WHERE st.edition_id = ${o.editionId} AND st.deleted_at IS NULL AND s.deleted_at IS NULL
-          AND s.status = 'published' AND (s.published_at IS NULL OR s.published_at <= now())
-          AND (coalesce(s.ends_at, s.starts_at) IS NULL
-            OR coalesce(s.ends_at, s.starts_at) > ${new Date(o.now).toISOString()}::timestamptz)
-          ${terms.appliesTo === "session" ? sql`AND st.session_id = ${terms.sessionId!}` : sql``}
-        ORDER BY s.starts_at NULLS LAST, s.id`)
-    ).rows as {
-      session_id: string;
-      price_list_id: string | null;
-      overrides: SessionTicketOverride[] | null;
-    }[];
-    const lists = await priceListRows(tx, [
-      ...new Set(sales.flatMap((r) => (r.price_list_id ? [r.price_list_id] : []))),
-    ]);
-    const times = await sessionTimes(
+    const inputs = await sessionSaleInputs(
       tx,
-      sales.map((r) => r.session_id),
+      o.editionId,
+      o.now,
+      terms.appliesTo === "session" ? terms.sessionId! : undefined,
     );
     const byId = new Map(types.map((t) => [t.id, t]));
-    for (const r of sales) {
-      const session = times.get(r.session_id)!;
-      const sale = sessionSales({
-        session,
-        currency: settings.currency,
-        ...(r.price_list_id && lists.has(r.price_list_id)
-          ? { prices: lists.get(r.price_list_id)! }
-          : {}),
-        ...(r.overrides ? { overrides: r.overrides } : {}),
-        types,
-        pools,
-      });
+    for (const input of inputs) {
+      const sale = sessionSales({ ...input, currency: settings.currency, types, pools });
+      const { session } = input;
       const states = sessionAvailabilityAt(sale, session.cancelledAt !== undefined, o.now).types;
       for (const st of sale.types) {
-        consider(byId.get(st.ticketTypeId)!, st.price, states[st.ticketTypeId]!, r.session_id);
+        consider(byId.get(st.ticketTypeId)!, st.price, states[st.ticketTypeId]!, session.id);
       }
     }
   }

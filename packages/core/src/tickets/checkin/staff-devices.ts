@@ -23,7 +23,7 @@ import {
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { CallerContext } from "../../access/context.ts";
-import { ServiceError } from "../../errors.ts";
+import { parse, ServiceError } from "../../errors.ts";
 import { pgArray } from "../../resources/store.ts";
 import { isoSql, trimInstant } from "../../time.ts";
 import { runRead, runWrite } from "../../write/path.ts";
@@ -36,7 +36,7 @@ import {
   type DeviceRow,
 } from "./devices.ts";
 import { editionRow, staffEdition } from "./edition.ts";
-import { opt, parse } from "./shared.ts";
+import { opt } from "./shared.ts";
 import type { CheckInService } from "./types.ts";
 
 interface StaffDeviceEnv {

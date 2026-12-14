@@ -4,14 +4,13 @@ import {
   applyCode,
   type FormField,
   type PriceListRow,
-  type SalePool,
   type SessionTicketOverride,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { ServiceError } from "../../errors.ts";
 import { isoSql, trimInstant } from "../../time.ts";
 import { codeTerms, usableCode, type CodeRow } from "../codes.ts";
-import { saleEdition } from "../derive.ts";
+import { saleEdition, salePools } from "../derive.ts";
 import { testKeyMatches } from "../test-key.ts";
 import {
   codeLines,
@@ -169,34 +168,4 @@ async function sessionSalesOf(
     }
   }
   return sales;
-}
-
-/** The edition's pools: its own and those of `sessionIds`. */
-async function salePools(
-  tx: Tx,
-  editionId: string,
-  sessionIds: readonly string[],
-): Promise<SalePool[]> {
-  return (
-    (
-      await tx.execute(sql`SELECT id, session_id, size, taken, all_types,
-          to_jsonb(ticket_type_ids) AS ticket_type_ids
-        FROM allocations WHERE edition_id = ${editionId} AND deleted_at IS NULL
-          AND (session_id IS NULL OR session_id = ANY(${`{${sessionIds.join(",")}}`}::uuid[]))`)
-    ).rows as {
-      id: string;
-      session_id: string | null;
-      size: number | null;
-      taken: number;
-      all_types: boolean | null;
-      ticket_type_ids: string[];
-    }[]
-  ).map((r): SalePool => ({
-    id: r.id,
-    ...(r.session_id ? { sessionId: r.session_id } : {}),
-    size: r.size,
-    taken: r.taken,
-    ...(r.all_types ? { allTypes: true } : {}),
-    ...(r.ticket_type_ids.length ? { ticketTypeIds: r.ticket_type_ids } : {}),
-  }));
 }

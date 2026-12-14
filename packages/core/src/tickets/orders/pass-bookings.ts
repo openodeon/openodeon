@@ -6,14 +6,14 @@
 import { withOrg, type Db, type Tx } from "@openodeon/db";
 import { passBookSchema, uuid, type PassSessions, type TicketPage } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import { ServiceError, pgErrorCode } from "../../errors.ts";
+import { parse, ServiceError, pgErrorCode } from "../../errors.ts";
 import { truncateIp } from "../../forms/limits.ts";
 import type { WindowLimiter } from "../../rate.ts";
 import type { Admission } from "../admission.ts";
 import { bookSession, cancelBooking, passSessions } from "../passes.ts";
 import type { TicketSigner } from "../signing.ts";
 import { tokenMatches } from "../tokens.ts";
-import { notFound, parse, tokenOwner, type TokenOwner } from "./access.ts";
+import { notFound, tokenOwner, type TokenOwner } from "./access.ts";
 import {
   BOOKING_PASS_LIMIT,
   BOOKING_SENDER_LIMIT,

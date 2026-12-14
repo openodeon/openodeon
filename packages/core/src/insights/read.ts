@@ -12,6 +12,7 @@
  */
 import type { Db, Tx } from "@openodeon/db";
 import {
+  isUuidShaped,
   PROMO_SLOTS,
   STAT_BROWSERS,
   STAT_DEVICES,
@@ -25,8 +26,8 @@ import {
 import { sql, type SQL } from "drizzle-orm";
 import type { CallerContext } from "../access/context.ts";
 import { defaultApp } from "../app/default.ts";
-import { ServiceError } from "../errors.ts";
-import { sessionTitles } from "../resources/session-title.ts";
+import { invalid, ServiceError } from "../errors.ts";
+import { pickText, sessionTitles } from "../resources/session-title.ts";
 import { runRead } from "../write/path.ts";
 import {
   INSIGHTS_CONTENT_KINDS,
@@ -68,10 +69,7 @@ export async function readInsights(
   query: InsightsQuery,
 ): Promise<Insights> {
   const parsed = insightsQuerySchema.safeParse(query);
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_query", 400, field ? { field } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error, "invalid_query");
   const q = parsed.data;
   return runRead(
     db,
@@ -154,27 +152,8 @@ function daysOf(from: string, to: string): string[] {
   return out;
 }
 
-/** Ref ids are text: only a uuid can name a row. */
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const num = (v: unknown) => (v === null || v === undefined ? 0 : Number(v));
 const ratio = (a: number, b: number) => (b > 0 ? a / b : null);
-
-/** A translatable value in `locale`, its prefixes, then the first locale that has one. */
-function textIn(value: unknown, locale: string): string | null {
-  if (typeof value === "string") return value || null;
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  const v = value as Record<string, unknown>;
-  const parts = locale.split("-");
-  for (let n = parts.length; n > 0; n--) {
-    const s = v[parts.slice(0, n).join("-")];
-    if (typeof s === "string" && s) return s;
-  }
-  for (const k of Object.keys(v).sort()) {
-    const s = v[k];
-    if (typeof s === "string" && s) return s;
-  }
-  return null;
-}
 
 type Row = Record<string, unknown>;
 const rowsOf = async (tx: Tx, q: SQL) => (await tx.execute(q)).rows as Row[];
@@ -361,7 +340,7 @@ async function entities(
   defaultLocale: string,
 ): Promise<Map<string, unknown>> {
   if (ids.length === 0) return new Map();
-  const uuids = ids.filter((id) => UUID.test(id));
+  const uuids = ids.filter((id) => isUuidShaped(id));
   if (uuids.length === 0) return new Map();
   const spec = {
     session: ["sessions", "id", true],
@@ -442,7 +421,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
     );
     for (const i of mine) {
       if (!live.has(i.id)) continue;
-      i.title = textIn(live.get(i.id), r.event.defaultLocale);
+      i.title = pickText(live.get(i.id), r.event.defaultLocale) || null;
       kept.push(i);
     }
   }
@@ -470,7 +449,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
     .filter(([id]) => screenTitles.has(id))
     .map(([id, views]) => ({
       id,
-      title: textIn(screenTitles.get(id), r.event.defaultLocale),
+      title: pickText(screenTitles.get(id), r.event.defaultLocale) || null,
       views,
     }));
   screens.sort((a, b) => b.views - a.views || byTitle(a, b));
@@ -481,7 +460,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
     sql`surface = 'web' AND metric = 'page_view' AND kind = 'page'`,
   );
   const byPage = sumByRef(pageViews);
-  const pageIds = byPage.map(([id]) => id).filter((id) => UUID.test(id));
+  const pageIds = byPage.map(([id]) => id).filter((id) => isUuidShaped(id));
   const pageTitles = new Map(
     pageIds.length
       ? (
@@ -499,7 +478,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
     .filter(([id]) => pageTitles.has(id))
     .map(([id, views]) => ({
       id,
-      title: textIn(pageTitles.get(id), r.event.defaultLocale),
+      title: pickText(pageTitles.get(id), r.event.defaultLocale) || null,
       views,
     }));
   pages.sort((a, b) => b.views - a.views || byTitle(a, b));
@@ -578,7 +557,7 @@ async function partners(tx: Tx, r: Range, only: string | undefined): Promise<Ins
       p.id as string,
       {
         id: p.id as string,
-        name: textIn(p.name, r.event.defaultLocale),
+        name: pickText(p.name, r.event.defaultLocale) || null,
         total: emptyCounts(0),
         app: emptyCounts(0),
         web: emptyCounts(null),
@@ -804,7 +783,7 @@ async function push(tx: Tx, r: Range): Promise<InsightsPush> {
     const hour = n.hour as string;
     return {
       id: n.id as string,
-      title: textIn(n.title, r.event.defaultLocale),
+      title: pickText(n.title, r.event.defaultLocale) || null,
       state: n.state as "sending" | "sent" | "failed",
       startedAt: n.started as string,
       recipients,
@@ -915,8 +894,12 @@ async function pathTitles(tx: Tx, r: Range, paths: string[]): Promise<Map<string
   }
   for (const x of routes) {
     if (!x.page) out.set(x.path, null);
-    else if (x.item === undefined) out.set(x.path, textIn(x.page.title, x.locale));
-    else out.set(x.path, textIn(labels.get(`${x.page.id}\n${x.locale}\n${x.item}`), x.locale));
+    else if (x.item === undefined) out.set(x.path, pickText(x.page.title, x.locale) || null);
+    else
+      out.set(
+        x.path,
+        pickText(labels.get(`${x.page.id}\n${x.locale}\n${x.item}`), x.locale) || null,
+      );
   }
   return out;
 }

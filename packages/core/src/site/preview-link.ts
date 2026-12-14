@@ -25,6 +25,22 @@ export const PREVIEW_LINK_MAX_SECONDS = 7 * 24 * 60 * 60;
 /** The shortest: a minute. */
 export const PREVIEW_LINK_MIN_SECONDS = 60;
 
+/**
+ * How long a new link lasts: `expiresIn` seconds, else the default. 400 `invalid_body` on
+ * `expiresIn` outside the shortest and the longest.
+ */
+export function previewLinkSeconds(expiresIn: number | undefined): number {
+  const seconds = expiresIn ?? PREVIEW_LINK_DEFAULT_SECONDS;
+  if (
+    !Number.isInteger(seconds) ||
+    seconds < PREVIEW_LINK_MIN_SECONDS ||
+    seconds > PREVIEW_LINK_MAX_SECONDS
+  ) {
+    throw new ServiceError("invalid_body", 400, { field: "expiresIn" });
+  }
+  return seconds;
+}
+
 /** What a preview link opens: the draft website or the draft app. */
 export type PreviewKind = "site" | "app";
 

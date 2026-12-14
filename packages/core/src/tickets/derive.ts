@@ -28,6 +28,7 @@ import {
   type SalePool,
   type SaleType,
   type SessionAvailability,
+  type SessionSaleInput,
   type SessionTicketOverride,
   type StockState,
 } from "@openodeon/schema";
@@ -199,6 +200,39 @@ export async function editionPools(tx: Tx, editionId: string): Promise<SalePool[
   }));
 }
 
+/**
+ * The edition's live pools of its own and of `sessionIds`, with what is taken, without what held
+ * orders keep: what an order or a booking prices and draws stock against.
+ */
+export async function salePools(
+  tx: Tx,
+  editionId: string,
+  sessionIds: readonly string[],
+): Promise<SalePool[]> {
+  return (
+    (
+      await tx.execute(sql`SELECT id, session_id, size, taken, all_types,
+          to_jsonb(ticket_type_ids) AS ticket_type_ids
+        FROM allocations WHERE edition_id = ${editionId} AND deleted_at IS NULL
+          AND (session_id IS NULL OR session_id = ANY(${`{${sessionIds.join(",")}}`}::uuid[]))`)
+    ).rows as {
+      id: string;
+      session_id: string | null;
+      size: number | null;
+      taken: number;
+      all_types: boolean | null;
+      ticket_type_ids: string[];
+    }[]
+  ).map((r): SalePool => ({
+    id: r.id,
+    ...(r.session_id ? { sessionId: r.session_id } : {}),
+    size: r.size,
+    taken: r.taken,
+    ...(r.all_types ? { allTypes: true } : {}),
+    ...(r.ticket_type_ids.length ? { ticketTypeIds: r.ticket_type_ids } : {}),
+  }));
+}
+
 /** The prices of the live price lists `ids`, by list. */
 export async function priceListRows(
   tx: Tx,
@@ -243,6 +277,48 @@ export async function sessionTimes(
       },
     ]),
   );
+}
+
+/**
+ * What `sessionSales` reads of each session of the edition (or only `sessionId`) that sells
+ * natively and has not ended at `now` (its end, else its start, is to come, or it has neither):
+ * the session's times, its price list's rows and its overrides. Published sessions only, in the
+ * order they start.
+ */
+export async function sessionSaleInputs(
+  tx: Tx,
+  editionId: string,
+  now: number,
+  sessionId?: string,
+): Promise<Pick<SessionSaleInput, "session" | "prices" | "overrides">[]> {
+  const sales = (
+    await tx.execute(sql`SELECT st.session_id, st.price_list_id, st.overrides
+      FROM session_tickets st JOIN sessions s ON s.id = st.session_id
+      WHERE st.edition_id = ${editionId} AND st.deleted_at IS NULL AND s.deleted_at IS NULL
+        AND s.status = 'published' AND (s.published_at IS NULL OR s.published_at <= now())
+        AND (coalesce(s.ends_at, s.starts_at) IS NULL
+          OR coalesce(s.ends_at, s.starts_at) > ${new Date(now).toISOString()}::timestamptz)
+        ${sessionId !== undefined ? sql`AND st.session_id = ${sessionId}` : sql``}
+      ORDER BY s.starts_at NULLS LAST, s.id`)
+  ).rows as {
+    session_id: string;
+    price_list_id: string | null;
+    overrides: SessionTicketOverride[] | null;
+  }[];
+  const lists = await priceListRows(tx, [
+    ...new Set(sales.flatMap((r) => (r.price_list_id ? [r.price_list_id] : []))),
+  ]);
+  const times = await sessionTimes(
+    tx,
+    sales.map((r) => r.session_id),
+  );
+  return sales.map((r) => ({
+    session: times.get(r.session_id)!,
+    ...(r.price_list_id && lists.has(r.price_list_id)
+      ? { prices: lists.get(r.price_list_id)! }
+      : {}),
+    ...(r.overrides ? { overrides: r.overrides } : {}),
+  }));
 }
 
 const instant = (v: string | null) => (v ? trimInstant(v) : null);

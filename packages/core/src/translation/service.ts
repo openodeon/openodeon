@@ -12,7 +12,7 @@ import { uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { pgArray } from "../resources/store.ts";
 import { isoSql } from "../time.ts";
 import { runRead, runWrite } from "../write/path.ts";
@@ -80,12 +80,11 @@ export interface TranslationService {
   getImport(ctx: CallerContext, id: string): Promise<ImportStatus>;
 }
 
-const invalid = (err: z.ZodError, code = "invalid_query") => {
-  const path = err.issues[0]?.path ?? [];
-  return new ServiceError(code, 400, path.length ? { field: path.join(".") } : {});
-};
-
-function parseWith<T extends z.ZodType>(schema: T, input: unknown, code?: string): z.output<T> {
+function parseWith<T extends z.ZodType>(
+  schema: T,
+  input: unknown,
+  code = "invalid_query",
+): z.output<T> {
   const r = schema.safeParse(input);
   if (!r.success) throw invalid(r.error, code);
   return r.data;

@@ -168,8 +168,9 @@ export interface FieldUnit {
   link?: { kind: string; url: string };
 }
 
-type Item = Record<string, unknown>;
-const isItem = (v: unknown): v is Item => typeof v === "object" && v !== null && !Array.isArray(v);
+export type Item = Record<string, unknown>;
+export const isItem = (v: unknown): v is Item =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown) => (typeof v === "string" ? v : null);
 
 /** The keys of a list item that hold translatable text. */

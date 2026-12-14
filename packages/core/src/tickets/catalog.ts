@@ -13,7 +13,7 @@ import { PLACE_CAPACITY_MAX, uuid } from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { defineOperations, type Operation, type Preview } from "../operation.ts";
 import { assertProduct } from "../products/index.ts";
 import type { Doc, ResourceDef, Row } from "../resources/define.ts";
@@ -151,10 +151,7 @@ async function matchingSessions(tx: Tx, a: TicketsBulkApply): Promise<string[]> 
 
 function parseBulk(input: unknown): TicketsBulkApply {
   const parsed = ticketsBulkApplySchema.safeParse(input);
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error);
   if (parsed.data.priceListId === undefined && parsed.data.capacity === undefined) {
     throw new ServiceError("invalid_body", 400, { field: "priceListId" });
   }
@@ -315,10 +312,7 @@ export async function copyCatalog(
   input: unknown,
 ): Promise<z.infer<typeof ticketsCopyResultSchema>> {
   const parsed = ticketsCopySchema.safeParse(input);
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error);
   const { from, to } = parsed.data;
   return runWrite(db, ctx, "tickets:write", async (w: WriteScope) => {
     const source = await edition(w.tx, from);

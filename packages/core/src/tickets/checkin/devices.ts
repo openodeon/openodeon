@@ -10,10 +10,10 @@ import {
 import { sql } from "drizzle-orm";
 import type { CallerContext } from "../../access/context.ts";
 import { ServiceError } from "../../errors.ts";
-import { trimInstant } from "../../time.ts";
+import { isoSqlText, trimInstant } from "../../time.ts";
 import { editionEnd, editionRow, type EditionRow } from "./edition.ts";
 import { listRows, type ListRow } from "./lists.ts";
-import { iso, isoSqlText, opt } from "./shared.ts";
+import { iso, opt } from "./shared.ts";
 
 export const PAIRING_TOKEN_PREFIX = "odeon_cp_";
 export const DEVICE_TOKEN_PREFIX = "odeon_cd_";

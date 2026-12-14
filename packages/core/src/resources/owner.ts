@@ -35,6 +35,16 @@ async function one<T>(tx: Tx, q: SQL): Promise<T | undefined> {
   return (await tx.execute(q)).rows[0] as T | undefined;
 }
 
+/** The live event a call names, or `404 event_not_found`. */
+export async function eventOf(tx: Tx, orgId: string, eventId: string): Promise<Owner> {
+  try {
+    return await resolveParent(tx, orgId, "event", eventId);
+  } catch (err) {
+    if (err instanceof ServiceError) throw new ServiceError("event_not_found", 404);
+    throw err;
+  }
+}
+
 /**
  * The live owner named by a parent id, or a 422 `<kind>_not_found` with the input `field` that
  * names it: the owner's own code, otherwise the same rule as any reference (`checkIds`).

@@ -2,22 +2,12 @@
 import type { Db, Tx } from "@openodeon/db";
 import { parseAccessToken, uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import type { z } from "zod";
 import { ServiceError } from "../../errors.ts";
 import { publicLookup } from "../../organizations/suspension.ts";
 import { findOrder, lockOrder, type OrderRow } from "../lifecycle.ts";
 import { tokenMatches } from "../tokens.ts";
 
 export const notFound = () => new ServiceError("order_not_found", 404);
-
-export function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
-  const r = schema.safeParse(input ?? {});
-  if (!r.success) {
-    const field = r.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  return r.data;
-}
 
 /** The event `eventId` names and its organization; 404 `event_not_found`. */
 export async function publicEvent(
@@ -31,6 +21,30 @@ export async function publicEvent(
   );
   if (!owner) throw new ServiceError("event_not_found", 404);
   return { orgId: owner.org_id, eventId: owner.event_id };
+}
+
+/**
+ * The edition of `eventId` a buyer's request is about: `editionId` when given (an edition of the
+ * event), else the event's current one (null for none), and whether the event has the `tickets`
+ * product. 404 `edition_not_found` for an edition not of it. Runs in the event's organization.
+ */
+export async function ticketEdition(
+  tx: Tx,
+  eventId: string,
+  editionId: string | undefined,
+): Promise<{ id: string | null; tickets: boolean }> {
+  const [found] = (
+    await tx.execute(
+      editionId === undefined
+        ? sql`SELECT odeon_current_edition(${eventId}) AS id,
+            (odeon_event_products(${eventId}) ->> 'tickets')::boolean AS tickets`
+        : sql`SELECT id, (odeon_event_products(${eventId}) ->> 'tickets')::boolean AS tickets
+            FROM editions WHERE id = ${editionId} AND event_id = ${eventId}
+              AND deleted_at IS NULL`,
+    )
+  ).rows as { id: string | null; tickets: boolean }[];
+  if (!found) throw new ServiceError("edition_not_found", 404);
+  return found;
 }
 
 /** What an access token names, with its organization. */

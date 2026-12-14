@@ -20,7 +20,7 @@ import { uuid, type MapTarget } from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { invalid, ServiceError } from "../errors.ts";
 import { loadMapForTiles } from "../map-tiles/state.ts";
 import { defineOperations, type Operation } from "../operation.ts";
 import { runWrite } from "../write/path.ts";
@@ -210,10 +210,7 @@ export async function copyMap(
   if (!uuid.safeParse((input as { id?: unknown } | null)?.id).success) {
     throw new ServiceError("not_found", 404);
   }
-  if (!parsed.success) {
-    const path = parsed.error.issues[0]?.path ?? [];
-    throw new ServiceError("invalid_body", 400, path.length ? { field: path.join(".") } : {});
-  }
+  if (!parsed.success) throw invalid(parsed.error);
   const { id, editionId } = parsed.data;
   const maps = services.resource("maps");
   const features = services.resource("map-features");

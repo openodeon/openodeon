@@ -4,7 +4,7 @@
  * The touches that keep sessions served with what they name are triggers (baseline migration).
  */
 import type { Tx } from "@openodeon/db";
-import { ActivityEntry, canonicalJson, LineupEntry, PlaceEntry } from "@openodeon/schema";
+import { ActivityEntry, canonicalEqual, LineupEntry, PlaceEntry } from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
 import { ServiceError } from "../errors.ts";
 import { slugify } from "../import/convert.ts";
@@ -18,8 +18,7 @@ import { checkPromoImageAlt, checkPromoImageDelete } from "./promos.ts";
 import { pgArray } from "./store.ts";
 import { refreshLater } from "../tickets/derive.ts";
 
-export const changed = (a: unknown, b: unknown) =>
-  canonicalJson(a ?? null) !== canonicalJson(b ?? null);
+export const changed = (a: unknown, b: unknown) => !canonicalEqual(a, b);
 
 /** Throws 422 `cycle` when following `column` up from `start` reaches `self`. */
 export async function checkCycle(

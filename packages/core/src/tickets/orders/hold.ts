@@ -19,7 +19,7 @@ import {
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import type { z } from "zod";
-import { ServiceError, pgConstraint, pgErrorCode } from "../../errors.ts";
+import { parse, ServiceError, pgConstraint, pgErrorCode } from "../../errors.ts";
 import {
   checkFormChallenge,
   FORM_CHALLENGE_TTL_MS,
@@ -41,7 +41,7 @@ import {
 } from "../stock.ts";
 import { claimCodeHash, newAccessSecret, newOrderCode, tokenMatches } from "../tokens.ts";
 import { attachToCheckoutDevice } from "./attach.ts";
-import { orderByToken, parse, publicEvent, tokenOwner } from "./access.ts";
+import { orderByToken, publicEvent, tokenOwner } from "./access.ts";
 import {
   HOLD_MS,
   LOCK_TIMEOUT,

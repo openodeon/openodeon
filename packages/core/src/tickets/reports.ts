@@ -16,12 +16,10 @@ import { sql, type SQL } from "drizzle-orm";
 import type { CallerContext } from "../access/context.ts";
 import { ServiceError } from "../errors.ts";
 import { isoSql, trimInstant } from "../time.ts";
-import { writeCsv } from "../translation/csv.ts";
+import { csvCell, writeCsv } from "../translation/csv.ts";
 import { auditIn, runRead } from "../write/path.ts";
 import { pickText } from "./orders.ts";
 
-/** A cell a spreadsheet would run as a formula gets a leading apostrophe. */
-export const csvCell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 const cell = (v: string | number | boolean | null | undefined) =>
   v === null || v === undefined
     ? ""

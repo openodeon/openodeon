@@ -34,8 +34,6 @@ import {
   type PassSessions,
   type PassUses,
   type PriceListRow,
-  type SalePool,
-  type SaleType,
   type SessionTicketOverride,
   type StockState,
 } from "@openodeon/schema";
@@ -43,8 +41,10 @@ import { sql } from "drizzle-orm";
 import { ServiceError } from "../errors.ts";
 import { isoSql, trimInstant } from "../time.ts";
 import { ticketCheckedIn } from "./checkin.ts";
+import { salePools } from "./derive.ts";
 import { cancelTicketsOf, lockOrder } from "./lifecycle.ts";
 import { sessionViews } from "./orders.ts";
+import { saleTypeOf } from "./orders/price-rules.ts";
 import { activeSigningKey, secretScope, signTicket, type TicketSigner } from "./signing.ts";
 import { addNeeds, knownSoldOut, takeStock } from "./stock.ts";
 import { newAccessSecret, newSeed } from "./tokens.ts";
@@ -166,36 +166,12 @@ async function bookingSessions(
     duration: number;
   }[];
   if (!sessions.length) return [];
-  const pools = (
-    (
-      await tx.execute(sql`SELECT id, session_id, size, taken, all_types,
-          to_jsonb(ticket_type_ids) AS ticket_type_ids
-        FROM allocations WHERE edition_id = ${editionId} AND deleted_at IS NULL
-          AND (session_id IS NULL OR session_id = ANY(${ids(sessions.map((s) => s.id))}::uuid[]))`)
-    ).rows as {
-      id: string;
-      session_id: string | null;
-      size: number | null;
-      taken: number;
-      all_types: boolean | null;
-      ticket_type_ids: string[];
-    }[]
-  ).map((r): SalePool => ({
-    id: r.id,
-    ...(r.session_id ? { sessionId: r.session_id } : {}),
-    size: r.size,
-    taken: r.taken,
-    ...(r.all_types ? { allTypes: true } : {}),
-    ...(r.ticket_type_ids.length ? { ticketTypeIds: r.ticket_type_ids } : {}),
-  }));
-  const saleTypes: SaleType[] = types.map((t) => ({
-    id: t.id,
-    scope: t.scope,
-    price: t.price,
-    status: t.status,
-    ...(t.sale_from ? { saleFrom: trimInstant(t.sale_from) } : {}),
-    ...(t.sale_until ? { saleUntil: trimInstant(t.sale_until) } : {}),
-  }));
+  const pools = await salePools(
+    tx,
+    editionId,
+    sessions.map((s) => s.id),
+  );
+  const saleTypes = types.map(saleTypeOf);
   const byId = new Map(types.map((t) => [t.id, t]));
   const out: BookingSession[] = [];
   for (const s of sessions) {

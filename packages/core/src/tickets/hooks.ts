@@ -20,7 +20,7 @@
 import type { Tx } from "@openodeon/db";
 import { sql } from "drizzle-orm";
 import { notifyDraft } from "../app/store-app.ts";
-import { ServiceError } from "../errors.ts";
+import { refuseInUse, ServiceError } from "../errors.ts";
 import type { FeedSpec, ListFilterSpec, ResourceHooks } from "../resources/define.ts";
 import { pgArray } from "../resources/store.ts";
 import { changed } from "../resources/festival.ts";
@@ -132,11 +132,6 @@ export const sessionTicketsFilters: Record<string, ListFilterSpec> = {
     where: (v) => sql`t.price_list_id = ${v}`,
   },
 };
-
-/** 409 `in_use` when `query` finds a row. */
-async function refuseInUse(tx: Tx, query: ReturnType<typeof sql>): Promise<void> {
-  if ((await tx.execute(query)).rows.length) throw new ServiceError("in_use", 409);
-}
 
 /**
  * `allTypes` is the server's: the session's own pool is made with its sales and deleted with

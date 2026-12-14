@@ -15,10 +15,9 @@
  */
 import { randomBytes } from "node:crypto";
 import { schema, withOrg, type Db, type Tx } from "@openodeon/db";
-import { normalizeApiAddress } from "@openodeon/schema";
+import { isUuidShaped, normalizeApiAddress } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
-import type { z } from "zod";
-import { pgConstraint, pgErrorCode, ServiceError } from "../errors.ts";
+import { parse, pgConstraint, pgErrorCode, ServiceError } from "../errors.ts";
 import { SUPPORT_ROLE } from "../access/permissions.ts";
 import { writeLimits } from "../limits/index.ts";
 import {
@@ -172,14 +171,6 @@ export function slugify(name: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 63)
     .replace(/-+$/, "");
-}
-
-/** Parses with a schema, failing as the HTTP layer does: `invalid_body` with the field. */
-function parse<S extends z.ZodType>(s: S, input: unknown): z.infer<S> {
-  const r = s.safeParse(input ?? {});
-  if (r.success) return r.data;
-  const field = r.error.issues[0]?.path.map(String).join(".");
-  throw new ServiceError("invalid_body", 400, field ? { field } : {});
 }
 
 const IS_OWNER = (role: string) => sql.raw(`'owner' = ANY (string_to_array(${role}, ','))`);
@@ -804,8 +795,7 @@ async function readExport(
   orgId: string,
   exportId: string,
 ): Promise<OrganizationExport & { storageKey: string | null }> {
-  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  if (!uuid.test(exportId)) throw new ServiceError("export_not_found", 404);
+  if (!isUuidShaped(exportId)) throw new ServiceError("export_not_found", 404);
   const [row] = (
     await db.execute(sql`SELECT id::text AS id, organization_id, status, done, total,
         bytes::float8 AS bytes, sha256, storage_key, error, requested_by,

@@ -55,10 +55,11 @@ import {
 import { sql, type SQL } from "drizzle-orm";
 import type { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
-import { ServiceError } from "../errors.ts";
+import { parse, ServiceError } from "../errors.ts";
 import type { SharedWindowLimiter } from "../rate-shared.ts";
 import { isoSql, trimInstant } from "../time.ts";
 import { auditIn, runRead, runWrite, type WriteScope } from "../write/path.ts";
+import { iso, opt } from "./checkin/shared.ts";
 import { codeTerms, lockCodes, takeCodeUses, usableCode, usesLeft } from "./codes.ts";
 import {
   cancelOrder,
@@ -176,21 +177,8 @@ export interface StaffOrderService {
 
 const notFound = () => new ServiceError("not_found", 404);
 
-function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
-  const r = schema.safeParse(input ?? {});
-  if (!r.success) {
-    const field = r.error.issues[0]?.path.map(String).join(".");
-    throw new ServiceError("invalid_body", 400, field ? { field } : {});
-  }
-  return r.data;
-}
-
 const isUuid = (v: unknown): v is string => typeof v === "string" && uuid.safeParse(v).success;
 const pgUuids = (ids: readonly string[]) => `{${ids.join(",")}}`;
-/** `{ [k]: v }` unless `v` is null or undefined. */
-const opt = <K extends string, V>(k: K, v: V | null | undefined) =>
-  (v === null || v === undefined ? {} : { [k]: v }) as Partial<Record<K, V>>;
-const instant = (v: string | null | undefined) => (v ? trimInstant(v) : undefined);
 
 interface RecordRow {
   id: string;
@@ -261,7 +249,7 @@ function recordOf(r: RecordRow): OrderRecord {
     paid: r.confirmed,
     refunded: r.refunded,
     refundable: Math.max(0, r.confirmed - r.refunded - r.pending),
-    ...opt("heldUntil", instant(r.held_until)),
+    ...opt("heldUntil", iso(r.held_until)),
     ...opt("paymentAccountId", r.payment_account_id),
     ...opt("receiptNumber", r.receipt_number),
     tokenVersion: r.token_version,
@@ -269,8 +257,8 @@ function recordOf(r: RecordRow): OrderRecord {
     ...opt("dispute", r.dispute),
     tickets: r.valid,
     createdAt: trimInstant(r.created_at),
-    ...opt("paidAt", instant(r.paid_at)),
-    ...opt("anonymizedAt", instant(r.anonymized_at)),
+    ...opt("paidAt", iso(r.paid_at)),
+    ...opt("anonymizedAt", iso(r.anonymized_at)),
   };
 }
 
@@ -447,7 +435,7 @@ export async function orderDetail(tx: Tx, id: string): Promise<OrderDetail> {
       test: t.test,
       tokenVersion: t.token_version,
       createdAt: trimInstant(t.created_at),
-      ...opt("cancelledAt", instant(t.cancelled_at)),
+      ...opt("cancelledAt", iso(t.cancelled_at)),
     })),
     sessions: sessionIds.flatMap((sid) => {
       const v = sessions.get(sid);
@@ -464,7 +452,7 @@ export async function orderDetail(tx: Tx, id: string): Promise<OrderDetail> {
       ...opt("paymentIntentId", p.payment_intent_id as string | null),
       ...opt("chargeId", p.charge_id as string | null),
       createdAt: trimInstant(p.created_at),
-      ...opt("confirmedAt", instant(p.confirmed_at)),
+      ...opt("confirmedAt", iso(p.confirmed_at)),
     })),
     refunds,
     attempts: attempts.map((a) => ({
@@ -487,7 +475,7 @@ export async function orderDetail(tx: Tx, id: string): Promise<OrderDetail> {
       status: d.status,
       ...opt("reason", d.reason as string | null),
       createdAt: trimInstant(d.created_at),
-      ...opt("closedAt", instant(d.closed_at)),
+      ...opt("closedAt", iso(d.closed_at)),
     })),
     ledger: ledger.map((l) => ({
       id: l.id,
