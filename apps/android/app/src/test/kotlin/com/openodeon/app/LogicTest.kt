@@ -658,6 +658,29 @@ class LogicTest {
     }
 
     @Test
+    fun afterBackIsThePageBackBringsToTheFront() {
+        val tabs = Tabs.of(bundled)
+        val nav = Navigator(tabs, Tabs.homeIndex(bundled, tabs))
+        assertNull(nav.afterBack)
+        // Another tab's root: back leads to the home tab, as it stands.
+        nav.push(Route.Session("s1"))
+        nav.selectTab(1)
+        assertEquals(Route.Session("s1"), nav.afterBack?.route)
+        assertEquals(0 to 2, nav.afterBack?.let { it.tab to it.depth })
+        // A pushed route: the one under it. A sheet in front: no page changes.
+        nav.push(Route.Place("p"))
+        val under = nav.afterBack
+        assertEquals(Route.Screen("schedule"), under?.route)
+        assertEquals(1 to 1, under?.let { it.tab to it.depth })
+        nav.push(Route.Form("f"))
+        assertNull(nav.afterBack)
+        nav.pop()
+        nav.pop()
+        assertEquals(under?.entry, nav.baseEntry)
+        assertEquals(under?.route, nav.base)
+    }
+
+    @Test
     fun myTicketsOpenUnderMore() {
         val tabs = Tabs.of(bundled)
         val nav = Navigator(tabs, Tabs.homeIndex(bundled, tabs))

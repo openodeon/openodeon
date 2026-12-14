@@ -2,7 +2,13 @@ package com.openodeon.app.ui
 
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -30,11 +36,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,14 +47,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.openodeon.app.R
@@ -89,29 +91,45 @@ data class SettingsModel(
 
 /**
  * The navigation host: a bottom bar from the snapshot's tabs (and More), one back stack per tab,
- * predictive back (the page follows the gesture, then pops), transitions scaled by the theme's
- * motion and the system's animator setting.
+ * predictive back (the page follows the finger off to the right over the one it came from, then
+ * pops), transitions scaled by the theme's motion and the system's animator setting.
  */
 @Composable
 fun Shell(snapshot: LayoutSnapshot, navigator: Navigator, more: List<MoreEntry>, settings: SettingsModel) {
     val tabs = navigator.tabs
     val motion = LocalMotion.current
-    // How far the back gesture has gone, and the entry of the page it moves. A page that leaves
-    // keeps where the gesture left it while it goes out; a gesture let go of brings it back.
-    val backProgress = remember { Animatable(0f) }
-    var backEntry by remember { mutableIntStateOf(NO_ENTRY) }
+    val shown = Shown(navigator.currentTab, navigator.baseDepth, navigator.base, navigator.showing, navigator.baseEntry)
+    // The transition between two pages is run by time, or sought by the back gesture: the page in
+    // front goes as far as the finger, over the page back leads to.
+    val pages = remember { SeekableTransitionState(shown) }
+    var byGesture by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     PredictiveBackHandler(enabled = navigator.canGoBack) { events ->
-        backEntry = navigator.baseEntry
-        backProgress.snapTo(0f)
+        // Null: back changes no page (it closes a sheet), or nothing moves.
+        val next = navigator.afterBack?.takeIf { motion.enabled }?.let { Shown(it.tab, it.depth, it.route, navigator.showing + 1, it.entry) }
         try {
-            events.collect { backProgress.snapTo(it.progress) }
+            events.collect {
+                if (next != null) {
+                    byGesture = true
+                    pages.seekTo(it.progress, next)
+                }
+            }
             navigator.pop()
         } catch (e: CancellationException) {
-            scope.launch { backProgress.animateTo(0f, tween(motion.ms(160))) }
+            // Let go of, the gesture brings the page back from where it left it.
+            scope.launch {
+                animate(pages.fraction, 0f, animationSpec = tween(motion.ms((pages.fraction * GESTURE_MS).toInt()))) { fraction, _ ->
+                    launch { pages.seekTo(fraction) }
+                }
+                pages.snapTo(pages.currentState)
+            }
             throw e
+        } finally {
+            byGesture = false
         }
     }
+    // A pop the gesture started goes on from where the finger left the page.
+    LaunchedEffect(shown) { if (pages.currentState != shown) pages.animateTo(shown) }
     val holder = rememberSaveableStateHolder()
     // What a route held is dropped once its entry leaves every stack: opened again, it starts empty.
     val entries = navigator.entries
@@ -145,12 +163,7 @@ fun Shell(snapshot: LayoutSnapshot, navigator: Navigator, more: List<MoreEntry>,
             }
         },
     ) { padding ->
-        val tab = navigator.currentTab
-        // A sheet in front leaves the route under it drawn, as it was.
-        val depth = navigator.baseDepth
-        val route = navigator.base
-        AnimatedContent(
-            targetState = Shown(tab, depth, route, navigator.showing, navigator.baseEntry),
+        rememberTransition(pages, label = "route").AnimatedContent(
             transitionSpec = {
                 val (fromTab, fromDepth) = initialState
                 val (toTab, toDepth) = targetState
@@ -158,36 +171,25 @@ fun Shell(snapshot: LayoutSnapshot, navigator: Navigator, more: List<MoreEntry>,
                 // Every page fills the host, so there is no size to animate between two of them: the
                 // host's own height follows the keyboard at once. Animated, it lags behind a keyboard
                 // that opens or closes during the transition, and the page jumps to stay centered in it.
-                val pages = when {
+                val transform = when {
                     !motion.enabled -> fadeIn(tween(0)) togetherWith fadeOut(tween(0))
                     fromTab != toTab -> fadeIn(tween(d(160))) togetherWith fadeOut(tween(d(120)))
                     toDepth > fromDepth -> (slideInHorizontally(tween(d(260))) { it / 3 } + fadeIn(tween(d(200)))) togetherWith fadeOut(tween(d(160)))
-                    else -> fadeIn(tween(d(200))) togetherWith (slideOutHorizontally(tween(d(240))) { it / 3 } + fadeOut(tween(d(160))))
+                    // Linear, so the page stays under the finger.
+                    byGesture -> backTransform(tween(d(GESTURE_MS), easing = LinearEasing))
+                    else -> backTransform(tween(d(280), easing = FastOutSlowInEasing))
                 }
-                pages using null
+                transform using null
             },
             // A route that comes back is composed under the same keys, so the holder finds what it saved.
             contentKey = { it.entry },
-            label = "route",
             // Edge to edge, the window keeps its size under the keyboard: the page ends at the top of
             // it, so what is typed in, its error and the button after it scroll into view. The page
             // runs behind the tab bar, which the keyboard covers, so the whole height is taken.
             modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(WindowInsets.ime.only(WindowInsetsSides.Bottom).asPaddingValues()),
         ) { (_, d, r, showing, entry) ->
-            // Gone from the screen, the page is itself again when its tab shows it next.
-            DisposableEffect(entry) { onDispose { if (backEntry == entry) backEntry = NO_ENTRY } }
-            Box(
-                Modifier.fillMaxSize().graphicsLayer {
-                    // The page follows the back gesture: it shrinks and slides toward the edge.
-                    val p = if (entry == backEntry) backProgress.value else 0f
-                    scaleX = 1f - 0.08f * p
-                    scaleY = 1f - 0.08f * p
-                    translationX = size.width * 0.08f * p
-                    transformOrigin = TransformOrigin(1f, 0.5f)
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape((32 * p).dp)
-                    clip = p > 0f
-                },
-            ) {
+            // A page is opaque: one slides over another.
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 RouteContent(r, showing, entry, holder, snapshot, isRoot = d == 1, bottom = padding, more = more, settings = settings)
             }
         }
@@ -202,8 +204,12 @@ fun Shell(snapshot: LayoutSnapshot, navigator: Navigator, more: List<MoreEntry>,
     }
 }
 
-/** No page: stack entries start at 1 ([Navigator.entry]). */
-private const val NO_ENTRY = -1
+/** How long the back gesture's transition is, sought from its start to its end by the finger. */
+private const val GESTURE_MS = 300
+
+/** Back: the page in front slides off to the right over the one it came from, which comes in from a third to the left. */
+private fun backTransform(spec: FiniteAnimationSpec<IntOffset>): ContentTransform =
+    (slideInHorizontally(spec) { -it / 3 } togetherWith slideOutHorizontally(spec) { it }).apply { targetContentZIndex = -1f }
 
 /** A tab label stops growing at 1.3× text: TalkBack still reads it whole. */
 @Composable

@@ -242,6 +242,30 @@ class Navigator(tabs: List<Tab>, home: Int = 0) {
 
     val canGoBack: Boolean get() = stack.size > 1 || (tabs.getOrNull(currentTab)?.id != homeId && tabs.any { it.id == homeId })
 
+    /** The page drawn full screen once [pop] ran. */
+    data class Page(val tab: Int, val depth: Int, val route: Route, val entry: Int)
+
+    /**
+     * What [pop] brings to the front, without popping: the route under the one in front, else the
+     * home tab's. Null when [pop] changes no page: it closes a sheet, or there is nothing to go back to.
+     */
+    val afterBack: Page?
+        get() {
+            val s = stacks[tabId(currentTab)] ?: return null
+            if (s.size > 1) {
+                if (s.last().route.isSheet) return null
+                return pageOf(currentTab, s.subList(0, s.lastIndex))
+            }
+            val home = tabs.indexOfFirst { it.id == homeId }
+            if (home < 0 || tabs[home].id == currentTabId) return null
+            return stacks[homeId]?.let { pageOf(home, it) }
+        }
+
+    private fun pageOf(tab: Int, stack: List<Entry>): Page? {
+        val i = stack.indexOfLast { !it.route.isSheet }
+        return if (i < 0) null else Page(tab, i + 1, stack[i].route, stack[i].id)
+    }
+
     private fun tabId(index: Int): String = tabs.getOrNull(index)?.id ?: NO_TAB
 
     private fun rootOf(tabId: String): Route = tabs.firstOrNull { it.id == tabId }?.root ?: Route.Settings
