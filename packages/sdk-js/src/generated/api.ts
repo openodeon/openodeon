@@ -65,6 +65,21 @@ export type ErrorSchema = {
   };
 };
 
+export type MediaUploadLink = {
+  /**
+   * Where to send the file: `PUT` its bytes as the request's body. Anyone holding it adds files to the library until it expires.
+   */
+  url: string;
+  /**
+   * When the link stops working. It cannot be revoked before.
+   */
+  expiresAt: string;
+  /**
+   * The largest file it takes, in bytes.
+   */
+  maxBytes: number;
+};
+
 export type MediaImportUrl = {
   /**
    * An http(s) URL of a JPEG, PNG, WebP, AVIF, GIF, SVG or PDF. The server fetches it; private and local addresses are refused.
@@ -25761,6 +25776,45 @@ export interface Api {
      */
     upload(
       body: NonNullable<RequestInit["body"]>,
+      options?: RequestOptions,
+    ): Promise<MediaResource>;
+    /**
+     * Make an address that takes a file into the media library
+     *
+     * Needs `media:write`. For a client that cannot send a file with its own credentials, an MCP agent above all: it sends the file to `url` itself (`PUT /v1/media/upload-links/file`). The link lasts 15 minutes, takes any number of files until then and cannot be revoked before; whoever holds it uploads as the member who made it. Audited as `media.upload_link`, without the token.
+     *
+     * `POST /v1/media/upload-links`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     * - 409: Conflict
+     */
+    createUploadLink(options?: RequestOptions): Promise<MediaUploadLink>;
+    /**
+     * Upload a file to the media library, for the holder of an upload link
+     *
+     * Public: the token is the caller's right to upload. The request's body is the file, checked as `POST /v1/media/upload` checks it (the type is sniffed from the bytes, images are measured, the same bytes reuse the stored file), and the answer is the new media item; its alt text and credit are set with `PATCH /v1/media/{id}`. The upload is the member's who made the link, with the role they hold now: `403 not_a_member` once they left the organization, `403 forbidden` once their role lost `media:write`. `401 upload_link_invalid` for a token this install did not sign, `410 upload_link_expired` once its time has passed.
+     *
+     * `PUT /v1/media/upload-links/file`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 400: Invalid request
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     * - 410: Gone: what the request names has expired
+     * - 413: Body too large
+     * - 422: A referenced resource does not exist, or what was sent failed a check
+     * - 503: The organization is suspended (`organization_suspended`)
+     */
+    uploadWithLink(
+      body: NonNullable<RequestInit["body"]>,
+      params: {
+        /**
+         * `{payload}.{expiry}.{signature}`, from an upload link's `url`
+         */
+        token: string;
+      },
       options?: RequestOptions,
     ): Promise<MediaResource>;
     /**

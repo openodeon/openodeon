@@ -515,6 +515,23 @@ describe("tools", () => {
     ).toEqual(["draft", "draft"]);
   });
 
+  it("gets an upload link and sends a file to it", async () => {
+    const link = await call(client, "media_create_upload_link", {});
+    expect(link.ok, JSON.stringify(link.body)).toBe(true);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20"/></svg>`;
+    // The link is on the server's public address; the test reaches it on its own.
+    const url = new URL(link.body.url);
+    const res = await fetch(`${s.base}${url.pathname}${url.search}`, { method: "PUT", body: svg });
+    expect(res.status, await res.clone().text()).toBe(201);
+    const m = (await res.json()) as { id: string; contentType: string };
+    expect(m.contentType).toBe("image/svg+xml");
+    const named = await call(client, "media_update", {
+      id: m.id,
+      changes: { alt: { en: "Mark" } },
+    });
+    expect(named.body).toMatchObject({ id: m.id, alt: { en: "Mark" } });
+  });
+
   it("uploads media from a URL, finds it unused and deletes it after confirmation", async () => {
     const m = await call(client, "media_import_url", {
       url: `http://images.test:${webPort}/poster.jpg`,

@@ -18,6 +18,13 @@ export interface OperationSpec {
 export const OPERATIONS: Record<string, Record<string, OperationSpec>> = {
   media: {
     upload: { m: "POST", p: "/media/upload", b: "multipart/form-data" },
+    createUploadLink: { m: "POST", p: "/media/upload-links" },
+    uploadWithLink: {
+      m: "PUT",
+      p: "/media/upload-links/file",
+      b: "application/octet-stream",
+      q: 1,
+    },
     import: { m: "POST", p: "/media/import", b: "json" },
     unused: { m: "GET", p: "/media/unused", q: 1 },
     unusedDelete: { m: "POST", p: "/media/unused/delete", b: "json" },

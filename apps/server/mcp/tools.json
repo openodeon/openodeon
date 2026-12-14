@@ -97585,6 +97585,47 @@
       }
     },
     {
+      "name": "media_create_upload_link",
+      "title": "Get an address to upload a file to",
+      "description": "Returns `{ url, expiresAt, maxBytes }`: an address that takes a file from disk into the media library, since a tool call cannot carry one. Send the file yourself as the body of a `PUT` to `url` (`curl -sS -T picture.jpg \"<url>\"`): the answer is the new media item, JSON with its `id`. The type is sniffed from the bytes (JPEG, PNG, WebP, AVIF, GIF, SVG, PDF, MP4, WebM; `unsupported_type` otherwise), at most `maxBytes`. The link lasts 15 minutes and takes several files, one request each; anyone holding it uploads as you, so it goes nowhere but that command. Then set `alt` and `credit` with `media_update`. For a file already on the web, `media_import_url` needs no link. Needs `media:write`.",
+      "operation": {
+        "kind": "resource",
+        "resource": "media",
+        "name": "createUploadLink"
+      },
+      "permission": "media:write",
+      "alsoAllowed": [],
+      "confirm": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the file: `PUT` its bytes as the request's body. Anyone holding it adds files to the library until it expires."
+          },
+          "expiresAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+            "description": "When the link stops working. It cannot be revoked before."
+          },
+          "maxBytes": {
+            "type": "integer",
+            "description": "The largest file it takes, in bytes."
+          }
+        },
+        "required": ["url", "expiresAt", "maxBytes"]
+      }
+    },
+    {
       "name": "media_import_url",
       "title": "Upload media from a URL",
       "description": "The server downloads a JPEG, PNG, WebP, AVIF, GIF, SVG or PDF from a public `http(s)` URL into the media library and returns the new media item (with its public `url` when the server has one). Private and local addresses are refused (`url_not_allowed`), as are other types (`unsupported_type`). `alt` and `credit` are `{locale: text}`. Refer to it from content by its `id` (`imageId`, ...) or in markdown as `media:<id>`. Needs `media:write`.",

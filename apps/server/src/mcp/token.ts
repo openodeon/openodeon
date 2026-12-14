@@ -55,6 +55,32 @@ export function bearerToken(header: string | null | undefined): string | null {
   return m ? m[1]! : null;
 }
 
+/**
+ * A user's membership of an organization, read now: null for someone who is not a member, or
+ * whose support access ran out.
+ */
+export async function membership(db: Db, orgId: string, userId: string) {
+  const [member] = await db
+    .select({
+      role: schema.members.role,
+      suspendedAt: schema.organizations.suspendedAt,
+      mcpEnabled: schema.organizations.mcpEnabled,
+      mcpScopes: schema.organizations.mcpScopes,
+      supportEnded: sql<boolean>`coalesce(${schema.members.supportExpiresAt} <= now(), false)`,
+    })
+    .from(schema.members)
+    .innerJoin(schema.organizations, eq(schema.organizations.id, schema.members.organizationId))
+    .where(and(eq(schema.members.organizationId, orgId), eq(schema.members.userId, userId)))
+    .limit(1);
+  if (!member) return null;
+  // Support access that ran out grants nothing, whether or not the job removed it yet.
+  if (member.supportEnded) {
+    await endExpiredSupport(db, userId);
+    return null;
+  }
+  return member;
+}
+
 export async function checkAccessToken(
   db: Db,
   token: string,
@@ -88,24 +114,8 @@ export async function checkAccessToken(
   const resources = Array.isArray(row.resources) ? row.resources : [];
   if (resources.length > 0 && !resources.includes(resource)) return invalid;
   if (!row.orgId) return { ok: false, status: 403, code: "no_organization" };
-  const [member] = await db
-    .select({
-      role: schema.members.role,
-      suspendedAt: schema.organizations.suspendedAt,
-      mcpEnabled: schema.organizations.mcpEnabled,
-      mcpScopes: schema.organizations.mcpScopes,
-      supportEnded: sql<boolean>`coalesce(${schema.members.supportExpiresAt} <= now(), false)`,
-    })
-    .from(schema.members)
-    .innerJoin(schema.organizations, eq(schema.organizations.id, schema.members.organizationId))
-    .where(and(eq(schema.members.organizationId, row.orgId), eq(schema.members.userId, row.userId)))
-    .limit(1);
+  const member = await membership(db, row.orgId, row.userId);
   if (!member) return { ok: false, status: 403, code: "not_a_member" };
-  // Support access that ran out grants nothing, whether or not the job removed it yet.
-  if (member.supportEnded) {
-    await endExpiredSupport(db, row.userId);
-    return { ok: false, status: 403, code: "not_a_member" };
-  }
   // A suspended organization takes no API or MCP call.
   if (member.suspendedAt) return { ok: false, status: 503, code: "organization_suspended" };
   // The organization's switch under the install's. The provider's token

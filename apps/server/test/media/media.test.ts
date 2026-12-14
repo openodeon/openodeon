@@ -14,6 +14,7 @@ import type { FetchPolicy } from "../../src/media/fetch.ts";
 import { BASE_URL, localFiles, s3Files, testServer } from "../helpers.ts";
 import { mediaThumbhashesTask } from "../../src/jobs/tasks/media.ts";
 import { rgbaToThumbHash, thumbhashOf } from "../../src/media/thumbhash.ts";
+import { UPLOAD_LINK_SECONDS, uploadLinkToken } from "@openodeon/core";
 import { createDb } from "@openodeon/db";
 import { APP_VARIANT_WIDTHS, SITE_VARIANT_WIDTHS, THUMBHASH } from "@openodeon/schema";
 import * as img from "./images.ts";
@@ -847,6 +848,117 @@ describe("public files and variants", () => {
       if (!item) await new Promise((r) => setTimeout(r, 50));
     }
     expect(item).toMatchObject({ id: photo.id, url: photo.url, width: 800 });
+  });
+});
+
+describe("upload links", () => {
+  const SECRET = "test-secret-test-secret-test-secret-0123456789";
+  type Link = { url: string; expiresAt: string; maxBytes: number };
+  const link = async (cookie = owner) => created<Link>("/v1/media/upload-links", {}, cookie);
+  /** A PUT of `bytes` to an upload link's address, without a session. */
+  const put = (url: string, bytes: Uint8Array) =>
+    s.request(url.slice(BASE_URL.length), { method: "PUT", body: bytes });
+
+  it("takes a file without a session, as the member who made the link", async () => {
+    const l = await link(editor);
+    expect(l.url).toMatch(new RegExp(`^${BASE_URL}/v1/media/upload-links/file\\?token=[\\w.-]+$`));
+    expect(l.maxBytes).toBe(MAX);
+    const left = (Date.parse(l.expiresAt) - Date.now()) / 1000;
+    expect(left).toBeGreaterThan(UPLOAD_LINK_SECONDS - 60);
+    expect(left).toBeLessThanOrEqual(UPLOAD_LINK_SECONDS);
+
+    const bytes = await img.png(300, 200);
+    const res = await put(l.url, bytes);
+    expect(res.status, await res.clone().text()).toBe(201);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    const m = await json<Media>(res);
+    expect(m).toMatchObject({ contentType: "image/png", size: bytes.byteLength, width: 300 });
+    expect(res.headers.get("etag")).toBe(`"${m.updatedAt}"`);
+    const read = await s.request(`/v1/media/${m.id}`, { cookie: owner });
+    expect((await json<Media>(read)).fileId).toBe(m.fileId);
+    // The link takes another file until it expires.
+    expect((await put(l.url, await img.png(20, 20))).status).toBe(201);
+
+    const audit = await ownerQuery<{ action: string; email: string; summary: unknown }>(
+      `SELECT a.action, u.email, a.summary FROM audit_log a JOIN users u ON u.id = a.actor_user_id
+       WHERE a.entity_id = $1 OR (a.action = 'media.upload_link' AND a.summary->>'expiresAt' = $2)
+       ORDER BY a.created_at`,
+      [m.id, l.expiresAt],
+    );
+    expect(audit).toEqual([
+      {
+        action: "media.upload_link",
+        email: "editor@media.test",
+        summary: { expiresAt: l.expiresAt },
+      },
+      expect.objectContaining({ action: "media.create", email: "editor@media.test" }),
+    ]);
+    expect(JSON.stringify(audit)).not.toContain(l.url.split(".").at(-1));
+  });
+
+  it("checks the file as an upload is checked", async () => {
+    const { url } = await link();
+    const text = await put(url, new TextEncoder().encode("not a picture"));
+    expect(text.status).toBe(422);
+    expect((await json(text)).error.code).toBe("unsupported_type");
+    const empty = await put(url, new Uint8Array(0));
+    expect(await json(empty)).toEqual({ error: { code: "empty_body" } });
+    const large = await put(url, new Uint8Array(MAX + 1));
+    expect(large.status).toBe(413);
+    expect(await json(large)).toEqual({ error: { code: "payload_too_large", max: MAX } });
+  });
+
+  it("refuses a token it did not sign, an expired one and a missing one", async () => {
+    const { url } = await link();
+    const bytes = await img.png(10, 10);
+    const [base, token] = url.split("?token=") as [string, string];
+    const [who, expiry, signature] = token.split(".") as [string, string, string];
+    const forged = Buffer.from(JSON.stringify({ o: otherOrgId, u: "someone" })).toString(
+      "base64url",
+    );
+    for (const t of [
+      `${forged}.${expiry}.${signature}`,
+      `${who}.${Number(expiry) + 60}.${signature}`,
+      `${who}.${expiry}.${signature.slice(0, -2)}AA`,
+      `${who}.${expiry}`,
+      "x",
+    ]) {
+      const res = await put(`${base}?token=${t}`, bytes);
+      expect(res.status, t).toBe(401);
+      expect(await json(res)).toEqual({ error: { code: "upload_link_invalid" } });
+    }
+    const users = await ownerQuery<{ id: string }>("SELECT id FROM users WHERE email = $1", [
+      "owner@media.test",
+    ]);
+    const past = Math.floor(Date.now() / 1000) - 1;
+    const old = uploadLinkToken(SECRET, { orgId, userId: users[0]!.id }, past);
+    const expired = await put(`${base}?token=${old}`, bytes);
+    expect(expired.status).toBe(410);
+    expect(await json(expired)).toEqual({ error: { code: "upload_link_expired" } });
+    expect((await put(base, bytes)).status).toBe(400);
+  });
+
+  it("needs media:write to make, and still when the file comes", async () => {
+    for (const cookie of [viewer, translator]) {
+      const res = await post("/v1/media/upload-links", {}, cookie);
+      expect(await json(res)).toEqual({ error: { code: "forbidden", permission: "media:write" } });
+    }
+    expect((await s.request("/v1/media/upload-links", { method: "POST" })).status).toBe(401);
+
+    const cookie = await s.memberWithRole("leaver@media.test", orgId, "editor");
+    const { url } = await link(cookie);
+    const bytes = await img.png(12, 12);
+    const member = `organization_id = $1 AND user_id = (SELECT id FROM users WHERE email = 'leaver@media.test')`;
+    await ownerQuery(`UPDATE members SET role = 'viewer' WHERE ${member}`, [orgId]);
+    const demoted = await put(url, bytes);
+    expect(demoted.status).toBe(403);
+    expect(await json(demoted)).toEqual({
+      error: { code: "forbidden", permission: "media:write" },
+    });
+    await ownerQuery(`DELETE FROM members WHERE ${member}`, [orgId]);
+    const gone = await put(url, bytes);
+    expect(gone.status).toBe(403);
+    expect(await json(gone)).toEqual({ error: { code: "not_a_member" } });
   });
 });
 

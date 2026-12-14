@@ -10,14 +10,22 @@ export {
   type MediaServiceDeps,
   type MediaText,
   type MediaUsage,
+  type UploadLink,
   type UsageQuery,
 } from "./service.ts";
+export {
+  readUploadLinkToken,
+  UPLOAD_LINK_SECONDS,
+  uploadLinkToken,
+  type UploadLinkHolder,
+} from "./upload-link.ts";
 export {
   deleteUnusedResultSchema,
   deleteUnusedSchema,
   importUrlSchema,
   mediaOperations,
   unusedQuerySchema,
+  uploadLinkSchema,
   usagePageSchema,
   usageQuerySchema,
   usageSchema,

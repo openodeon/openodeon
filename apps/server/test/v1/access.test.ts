@@ -64,6 +64,8 @@ const PUBLIC = [
   "GET /forms/{id}/challenge",
   "POST /forms/{id}/submissions",
   "POST /hits",
+  // The token in the query is the credential.
+  "PUT /media/upload-links/file",
   // The signature in the query is the credential.
   "GET /instance/exports/{exportId}/archive",
   "GET /live",

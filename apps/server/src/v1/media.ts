@@ -3,6 +3,8 @@
  * `/media/unused` is not read as `/media/{id}`.
  *
  *   POST /v1/media/upload                  multipart upload (`file`, optional `alt`, `credit`)
+ *   POST /v1/media/upload-links            an address that takes a file, for a client that cannot upload
+ *   PUT  /v1/media/upload-links/file       the file, for the holder of such an address (`token`)
  *   POST /v1/media/import                  the server fetches a URL into the library
  *   GET  /v1/media/unused                  live media nothing refers to
  *   POST /v1/media/unused/delete           delete those of `ids` still unused
@@ -134,6 +136,12 @@ export function mediaRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "medi
       onError: (cc) => fail(cc, 413, "payload_too_large", { max: deps.media.maxBytes }),
     })(c, next);
   app.use("/media/upload", uploadLimit);
+  app.use("/media/upload-links/file", (c, next) =>
+    bodyLimit({
+      maxSize: deps.media.maxBytes,
+      onError: (cc) => fail(cc, 413, "payload_too_large", { max: deps.media.maxBytes }),
+    })(c, next),
+  );
   app.use("/media/import", jsonLimit);
   app.use("/media/unused/delete", jsonLimit);
 
@@ -182,6 +190,79 @@ export function mediaRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "medi
       const text = { alt: parseText(form.alt, "alt"), credit: parseText(form.credit, "credit") };
       const bytes = new Uint8Array(await file.arrayBuffer());
       const r = await deps.media.service.upload(callerOf(c), bytes, text);
+      c.header("etag", `"${r.updatedAt}"`);
+      return c.json(r, 201);
+    }) as never,
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/media/upload-links",
+      operationId: "media.createUploadLink",
+      tags: ["media"],
+      summary: "Make an address that takes a file into the media library",
+      description:
+        "Needs `media:write`. For a client that cannot send a file with its own credentials, an MCP agent above all: it sends the file to `url` itself (`PUT /v1/media/upload-links/file`). The link lasts 15 minutes, takes any number of files until then and cannot be revoked before; whoever holds it uploads as the member who made it. Audited as `media.upload_link`, without the token.",
+      ...access.member(ops.createUploadLink!.permission),
+      responses: {
+        201: {
+          description: "The upload link",
+          content: { "application/json": { schema: ops.createUploadLink!.output! } },
+        },
+        ...errors(401, 403, 409),
+      },
+    }),
+    (async (c: Context<V1Env>) => {
+      c.header("cache-control", "private, no-store");
+      return c.json(await deps.media.service.createUploadLink(callerOf(c)), 201);
+    }) as never,
+  );
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/media/upload-links/file",
+      operationId: "media.uploadWithLink",
+      tags: ["media"],
+      summary: "Upload a file to the media library, for the holder of an upload link",
+      description:
+        "Public: the token is the caller's right to upload. The request's body is the file, checked as `POST /v1/media/upload` checks it (the type is sniffed from the bytes, images are measured, the same bytes reuse the stored file), and the answer is the new media item; its alt text and credit are set with `PATCH /v1/media/{id}`. The upload is the member's who made the link, with the role they hold now: `403 not_a_member` once they left the organization, `403 forbidden` once their role lost `media:write`. `401 upload_link_invalid` for a token this install did not sign, `410 upload_link_expired` once its time has passed.",
+      ...access.public,
+      request: {
+        query: z.object({
+          token: z.string().openapi({
+            description: "`{payload}.{expiry}.{signature}`, from an upload link's `url`",
+          }),
+        }),
+        body: {
+          required: true,
+          content: {
+            "application/octet-stream": {
+              schema: z.string().openapi({ format: "binary" }),
+            },
+          },
+        },
+      },
+      responses: {
+        201: {
+          description: "The new media item",
+          headers: etagHeader,
+          content: { "application/json": { schema: ops.importUrl!.output! } },
+        },
+        ...errors(400, 401, 403, 410, 413, 422, 503),
+      },
+    }),
+    (async (c: any) => {
+      // Before the token is read: a refusal says nothing a cache should keep.
+      c.header("cache-control", "private, no-store");
+      const caller = await deps.media.uploadLinkCaller(c.req.valid("query").token);
+      const bytes = new Uint8Array(await c.req.arrayBuffer());
+      if (bytes.byteLength === 0) return fail(c, 400, "empty_body");
+      const r = await deps.media.service.upload(
+        { ...caller, requestId: c.get("requestId") },
+        bytes,
+      );
       c.header("etag", `"${r.updatedAt}"`);
       return c.json(r, 201);
     }) as never,

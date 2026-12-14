@@ -92,7 +92,7 @@ export interface ResourceInfo {
   hasStatus: boolean;
   hasPosition: boolean;
   /**
-   * The generic operations its definition gives it, then its own: media's (`importUrl`,
+   * The generic operations its definition gives it, then its own: media's (`createUploadLink`, `importUrl`,
    * `listUnused`, `deleteUnused`, `listUsage`), maps' (`copy`, `rebuildTiles`) and sessions'
    * (`duplicate`).
    */

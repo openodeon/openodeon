@@ -36,6 +36,7 @@ import {
   usageQuery,
   type ReferenceKind,
 } from "./references.ts";
+import { UPLOAD_LINK_SECONDS, uploadLinkToken } from "./upload-link.ts";
 import type { MediaAddress } from "./urls.ts";
 
 /** A file the host has read and checked: its type sniffed from the bytes, its size measured. */
@@ -120,9 +121,22 @@ export interface UsageQuery {
   limit?: number;
 }
 
+/** An address that takes a file into the library until it expires. */
+export interface UploadLink {
+  url: string;
+  expiresAt: string;
+  /** The largest file it takes, in bytes. */
+  maxBytes: number;
+}
+
 export interface MediaService {
   /** Adds an uploaded file to the library. */
   upload(ctx: CallerContext, bytes: Uint8Array, text?: MediaText): Promise<Resource>;
+  /**
+   * Makes an upload link for the caller (`media:write`, audited as `media.upload_link`).
+   * `409 upload_links_unavailable` on a server that signs none.
+   */
+  createUploadLink(ctx: CallerContext): Promise<UploadLink>;
   /** Fetches `url` and adds what it holds to the library. */
   importUrl(ctx: CallerContext, url: string, text?: MediaText): Promise<Resource>;
   /** Live media that no live row refers to, oldest first. */
@@ -150,6 +164,11 @@ export interface MediaServiceDeps {
   host: MediaHost;
   /** The public URL of an item, as the media resource serves it. */
   mediaUrl?: (m: MediaAddress) => string;
+  /**
+   * Signs upload links: the install's auth secret, the address of the route that takes the file
+   * (the token is added as its `token` query parameter) and the largest file it takes.
+   */
+  uploadLinks?: { secret: string; url: string; maxBytes: number; now?: () => Date };
 }
 
 const def = resourceDef("media");
@@ -328,6 +347,34 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
     async upload(ctx, bytes, text) {
       requirePermission(ctx, "media:write");
       return add(ctx, await host.inspect(bytes), text);
+    },
+
+    createUploadLink(ctx) {
+      const links = deps.uploadLinks;
+      if (!links) throw new ServiceError("upload_links_unavailable", 409);
+      return runWrite(db, ctx, "media:write", async (w) => {
+        const expiresAt =
+          Math.floor((links.now?.() ?? new Date()).getTime() / 1000) + UPLOAD_LINK_SECONDS;
+        const token = uploadLinkToken(
+          links.secret,
+          {
+            orgId: ctx.orgId,
+            userId: ctx.userId!,
+            ...(ctx.clientName ? { clientName: ctx.clientName } : {}),
+          },
+          expiresAt,
+        );
+        // The token adds files to the library: it is never written to the log.
+        w.audit({
+          action: "media.upload_link",
+          summary: { expiresAt: new Date(expiresAt * 1000).toISOString() },
+        });
+        return {
+          url: `${links.url}?token=${token}`,
+          expiresAt: new Date(expiresAt * 1000).toISOString(),
+          maxBytes: links.maxBytes,
+        };
+      });
     },
 
     async importUrl(ctx, url, text) {

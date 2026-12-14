@@ -414,6 +414,12 @@ function resourceText(r: Resource, op: CatalogOperation): { title: string; descr
         title: `Create or update many ${many}`,
         description: `Creates or updates up to 500 ${many} in one transaction: each item is matched by \`id\`, or by \`ref\` (its id in an external system named by \`source\`), and otherwise created. An item with neither is created. Fields follow \`${toolName(r.name, "create")}\`; for an existing item, fields given replace the stored ones (translatable fields whole). Returns per item \`created\`, \`updated\` or \`unchanged\` with its id. One failing item fails all, with its \`index\`.${translatable}`,
       };
+    case "createUploadLink":
+      return {
+        title: "Get an address to upload a file to",
+        description:
+          'Returns `{ url, expiresAt, maxBytes }`: an address that takes a file from disk into the media library, since a tool call cannot carry one. Send the file yourself as the body of a `PUT` to `url` (`curl -sS -T picture.jpg "<url>"`): the answer is the new media item, JSON with its `id`. The type is sniffed from the bytes (JPEG, PNG, WebP, AVIF, GIF, SVG, PDF, MP4, WebM; `unsupported_type` otherwise), at most `maxBytes`. The link lasts 15 minutes and takes several files, one request each; anyone holding it uploads as you, so it goes nowhere but that command. Then set `alt` and `credit` with `media_update`. For a file already on the web, `media_import_url` needs no link.',
+      };
     case "importUrl":
       return {
         title: "Upload media from a URL",

@@ -2,16 +2,18 @@
  * The media operations beyond the generic ones, in the resource catalog's shape, so
  * MCP tools, the SDK and the admin find them next to `media`'s list, get, update and delete:
  *
+ * - `createUploadLink`: an address the caller sends a file to itself (`upload-link.ts`);
  * - `importUrl`: the server fetches an image or PDF from a URL into the library;
  * - `listUnused`: live media nothing refers to;
  * - `listUsage`: where one item is used, the other side of `listUnused`;
  * - `deleteUnused`: deletes those of the given ids that are still unused (an MCP tool confirms).
  *
  * Setting alt text and credits is the generic `update`. Multipart upload is an HTTP route only
- * (`POST /v1/media/upload`): a tool call cannot carry the bytes. The server writes the routes of
- * these four beside it, with the limits of an install's media.
+ * (`POST /v1/media/upload`): a tool call cannot carry the bytes, so an MCP client asks for an
+ * upload link and sends the file to it. The server writes the routes of these five beside it,
+ * with the limits of an install's media.
  */
-import { localeTag, Media, uuid } from "@openodeon/schema";
+import { localeTag, Media, utcInstant, uuid } from "@openodeon/schema";
 import { z } from "zod";
 import { defineOperations, type Operation } from "../operation.ts";
 import { itemSummary } from "../preview.ts";
@@ -23,6 +25,18 @@ import { LIST_LIMIT_MAX, pageSchema, resourceSchema } from "../resources/schemas
 import { DELETE_UNUSED_MAX, UNUSED_LIMIT_MAX, type MediaService } from "./service.ts";
 
 const shape = Media.schema.shape;
+
+export const uploadLinkSchema = z
+  .object({
+    url: z
+      .string()
+      .describe(
+        "Where to send the file: `PUT` its bytes as the request's body. Anyone holding it adds files to the library until it expires.",
+      ),
+    expiresAt: utcInstant.describe("When the link stops working. It cannot be revoked before."),
+    maxBytes: z.int().describe("The largest file it takes, in bytes."),
+  })
+  .meta({ id: "MediaUploadLink" });
 
 export const importUrlSchema = z
   .object({
@@ -136,6 +150,15 @@ export const usagePageSchema = z
 export function mediaOperations(): Operation<{ media: MediaService; services: Services }>[] {
   const def = resourceDef("media");
   return defineOperations("resource", [
+    {
+      resource: "media",
+      name: "createUploadLink",
+      permission: "media:write",
+      input: z.object({}),
+      output: uploadLinkSchema,
+      http: { method: "post", path: "/media/upload-links", status: 201, custom: true },
+      run: ({ media }, ctx) => media.createUploadLink(ctx),
+    },
     {
       resource: "media",
       name: "importUrl",

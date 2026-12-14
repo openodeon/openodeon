@@ -204,6 +204,25 @@
         },
         "required": ["error"]
       },
+      "MediaUploadLink": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the file: `PUT` its bytes as the request's body. Anyone holding it adds files to the library until it expires."
+          },
+          "expiresAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+            "description": "When the link stops working. It cannot be revoked before."
+          },
+          "maxBytes": {
+            "type": "integer",
+            "description": "The largest file it takes, in bytes."
+          }
+        },
+        "required": ["url", "expiresAt", "maxBytes"]
+      },
       "MediaImportUrl": {
         "type": "object",
         "properties": {
@@ -75721,6 +75740,283 @@
           },
           "422": {
             "description": "A referenced resource does not exist, or what was sent failed a check",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/upload-links": {
+      "post": {
+        "operationId": "media.createUploadLink",
+        "tags": ["media"],
+        "summary": "Make an address that takes a file into the media library",
+        "description": "Needs `media:write`. For a client that cannot send a file with its own credentials, an MCP agent above all: it sends the file to `url` itself (`PUT /v1/media/upload-links/file`). The link lasts 15 minutes, takes any number of files until then and cannot be revoked before; whoever holds it uploads as the member who made it. Audited as `media.upload_link`, without the token.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "x-odeon-access": {
+          "caller": "member",
+          "anyOf": ["media:write"]
+        },
+        "responses": {
+          "201": {
+            "description": "The upload link",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaUploadLink"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/upload-links/file": {
+      "put": {
+        "operationId": "media.uploadWithLink",
+        "tags": ["media"],
+        "summary": "Upload a file to the media library, for the holder of an upload link",
+        "description": "Public: the token is the caller's right to upload. The request's body is the file, checked as `POST /v1/media/upload` checks it (the type is sniffed from the bytes, images are measured, the same bytes reuse the stored file), and the answer is the new media item; its alt text and credit are set with `PATCH /v1/media/{id}`. The upload is the member's who made the link, with the role they hold now: `403 not_a_member` once they left the organization, `403 forbidden` once their role lost `media:write`. `401 upload_link_invalid` for a token this install did not sign, `410 upload_link_expired` once its time has passed.",
+        "x-odeon-access": {
+          "caller": "public"
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "`{payload}.{expiry}.{signature}`, from an upload link's `url`"
+            },
+            "required": true,
+            "description": "`{payload}.{expiry}.{signature}`, from an upload link's `url`",
+            "name": "token",
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new media item",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone: what the request names has expired",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A referenced resource does not exist, or what was sent failed a check",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The organization is suspended (`organization_suspended`)",
             "headers": {
               "X-Request-Id": {
                 "$ref": "#/components/headers/X-Request-Id"

@@ -458,6 +458,8 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     publicUrls: publicMedia,
     maxBytes: config.files.maxBytes,
     options: mediaOptions,
+    // Upload links are signed with the auth secret, as preview links are.
+    uploadLinks: { secret: config.authSecret, baseUrl },
   });
   // Devices and push. Registration challenges are signed with the auth secret.
   const devices = createDeviceService(db, {

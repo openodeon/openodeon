@@ -9,6 +9,9 @@ import {
   hasVariants,
   mediaUrlKeys,
   mediaUrls,
+  readUploadLinkToken,
+  ServiceError,
+  type CallerContext,
   type Keyring,
   type MediaService,
   type MediaUrls,
@@ -23,6 +26,7 @@ import { createDelivery, type Delivery } from "./delivery.ts";
 import { sharpEngine } from "./engines.ts";
 import { safeFetch, type FetchPolicy } from "./fetch.ts";
 import { inspect } from "./inspect.ts";
+import { membership } from "../mcp/token.ts";
 
 export interface MediaOptions {
   /**
@@ -47,6 +51,11 @@ export interface MediaRuntime {
   maxBytes: number;
   /** A media item was made: its variants are rendered once the write is committed. */
   prerenderLater(orgId: string, id: string): void;
+  /**
+   * The caller an upload link's token stands for, with the role its user holds now: someone
+   * removed from the organization since the link was made uploads nothing with it.
+   */
+  uploadLinkCaller(token: unknown): Promise<CallerContext>;
 }
 
 /** Media URLs on `baseUrl`, signed with keys of the secrets keyring. */
@@ -63,8 +72,10 @@ export function createMediaRuntime(deps: {
   publicUrls: boolean;
   maxBytes: number;
   options: MediaOptions;
+  /** Upload links: the auth secret that signs them and this server's own address. */
+  uploadLinks: { secret: string; baseUrl: string };
 }): MediaRuntime {
-  const { db, services, storage, log, urls, publicUrls, maxBytes, options } = deps;
+  const { db, services, storage, log, urls, publicUrls, maxBytes, options, uploadLinks } = deps;
   const delivery = createDelivery({
     db,
     storage,
@@ -131,6 +142,11 @@ export function createMediaRuntime(deps: {
     db,
     services,
     ...(publicUrls ? { mediaUrl: urls.url } : {}),
+    uploadLinks: {
+      secret: uploadLinks.secret,
+      url: `${uploadLinks.baseUrl.replace(/\/+$/, "")}/v1/media/upload-links/file`,
+      maxBytes,
+    },
     host: {
       put: (key, bytes, contentType) => storage.put(key, bytes, contentType),
       delete: (key) => storage.delete(key),
@@ -149,5 +165,18 @@ export function createMediaRuntime(deps: {
     delivery,
     maxBytes,
     prerenderLater,
+    async uploadLinkCaller(token) {
+      const holder = readUploadLinkToken(uploadLinks.secret, token);
+      const member = await membership(db, holder.orgId, holder.userId);
+      if (!member) throw new ServiceError("not_a_member", 403);
+      if (member.suspendedAt) throw new ServiceError("organization_suspended", 503);
+      return {
+        orgId: holder.orgId,
+        userId: holder.userId,
+        role: member.role,
+        source: "api",
+        ...(holder.clientName !== undefined ? { clientName: holder.clientName } : {}),
+      };
+    },
   };
 }
