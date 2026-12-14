@@ -113,7 +113,7 @@ class AppModel(
         val favorites: Set<String> = emptySet(),
         val syncing: Boolean = false,
         val sync: SyncStatus = SyncStatus.Never,
-        /** The last round reached nothing (the core's `RoundResult.offline`). */
+        /** The last round got no answer from the server (the core's `RoundResult.offline`). */
         val offline: Boolean = false,
         val pointer: SnapshotPointer? = null,
         /** The language the attendee picked in settings; null follows the device. */

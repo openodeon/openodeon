@@ -89,8 +89,20 @@ class SyncTest {
         model.refresh()
         val state = model.state.value
         assertTrue(state.sync is SyncStatus.Failed)
+        assertTrue(state.offline)
         assertNotNull(state.snapshot)
         assertTrue(sessions(model).isNotEmpty())
+    }
+
+    @Test
+    fun aServerThatAnswersWithAnErrorIsNotOffline() = runBlocking {
+        stub.handler = { Stub.Reply(500, """{"error":{"code":"internal"}}""".toByteArray()) }
+        val model = Fixtures.model(stub, Fixtures.store(), scope)
+        model.start()
+        model.refresh()
+        val state = model.state.value
+        assertTrue(state.sync is SyncStatus.Failed)
+        assertFalse("the server answered", state.offline)
     }
 
     @Test
