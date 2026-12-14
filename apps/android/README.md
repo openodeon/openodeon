@@ -65,8 +65,12 @@ Latin, SIL Open Font License 1.1, each licence beside its file): `display` draws
 `display*`, `headline*` and `titleLarge`), `body` every other style (`ThemeEngine.typography`). A
 role without a family is the system font in the theme's `fontDesign`. A variable file is drawn at
 the weight asked for, held inside its axis; Archivo Black and Bebas Neue have one cut, drawn as it
-is. Characters a file lacks are the system font's. Code set in a monospaced font stays so, and
-openodeon Go's own screens keep the system font.
+is. Characters a file lacks are the system font's. Code set in a monospaced font stays so.
+
+openodeon Go's own screens (the start screen, a link being opened, why one did not open) wear
+openodeon's look, not a theme's (`go/GoBrand.kt`): the greys of `assets/README.md` in the device's
+light or dark mode, the symbol and Sora (`apps/go/brand/sora.ttf`, SIL Open Font License 1.1, its
+licence beside it), which only Go carries, as the asset `brand/sora.ttf` (`app/go.gradle`).
 
 A role can also name a font file of the organizer's own (`fonts.displayFileId`, `fonts.bodyFileId`:
 a media item of type `font/ttf` or `font/otf`), which wins over its family. `ThemeFontFiles` keeps

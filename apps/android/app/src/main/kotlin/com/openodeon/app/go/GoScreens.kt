@@ -49,6 +49,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -85,7 +92,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -109,7 +115,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import com.openodeon.app.R
 import com.openodeon.app.theme.LocalIsDark
-import com.openodeon.app.theme.LocalRadii
 import com.openodeon.app.theme.OpenodeonTheme
 import coil3.compose.AsyncImage
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -122,31 +127,28 @@ import com.openodeon.app.ui.LaunchScreen
 import com.openodeon.app.ui.elementIds
 import com.openodeon.app.theme.BrandDefaults
 import com.openodeon.app.theme.LocalBrand
-import com.openodeon.app.theme.brandTint
 
 /**
  * openodeon Go's UI: the start screen without a link, the error screens, and with a
  * link the event's shell, unchanged and on the whole screen, with a preview button floating over
  * it. The button opens a menu that says it is a draft, names the host, asks for the draft again
  * and closes the preview; the button is hidden until the person shows it, and a shake opens the menu either way. Go's
- * own screens wear the default theme; the shell wears the event's.
+ * own screens wear openodeon's look ([GoBrandTheme]); the shell wears the event's.
  */
 @Composable
 fun GoRoot(go: GoController, scanner: CodeScanner? = CodeScanner.current) {
     val state by go.state.collectAsStateWithLifecycle()
-    OpenodeonTheme(null) {
-        when (val s = state) {
-            GoState.Start -> StartScreen(go, scanner, error = null)
-            is GoState.Opening -> {
-                BackHandler(onBack = go::close)
-                OpeningScreen(onCancel = go::close)
-            }
-            is GoState.Failed -> {
-                BackHandler(onBack = go::close)
-                StartScreen(go, scanner, error = s.error)
-            }
-            is GoState.Open -> PreviewScreen(go, s.session)
+    when (val s = state) {
+        GoState.Start -> GoBrandTheme { StartScreen(go, scanner, error = null) }
+        is GoState.Opening -> GoBrandTheme {
+            BackHandler(onBack = go::close)
+            OpeningScreen(onCancel = go::close)
         }
+        is GoState.Failed -> GoBrandTheme {
+            BackHandler(onBack = go::close)
+            StartScreen(go, scanner, error = s.error)
+        }
+        is GoState.Open -> OpenodeonTheme(null) { PreviewScreen(go, s.session) }
     }
 }
 
@@ -425,7 +427,10 @@ private fun rememberShake(onShake: () -> Unit): Boolean {
     return accelerometer != null
 }
 
-/** No link (or one that did not open): what Go is for, then scan and paste. */
+/**
+ * No link yet, or one that did not open: the brand's symbol and the product's name with what Go
+ * is for (or what went wrong), then scan and paste. One centred column, the same in the iOS app.
+ */
 @Composable
 private fun StartScreen(go: GoController, scanner: CodeScanner?, error: GoError?) {
     val context = LocalContext.current
@@ -433,73 +438,111 @@ private fun StartScreen(go: GoController, scanner: CodeScanner?, error: GoError?
     val canScan = remember(scanner, context) { scanner?.available(context) == true }
     // A note under the buttons: the clipboard held no link, or the scanner failed.
     var note by rememberSaveable { mutableStateOf<Int?>(null) }
+    val colors = MaterialTheme.colorScheme
     StatusBarIconsFor(lightBackground = !LocalIsDark.current)
-    Surface(Modifier.fillMaxSize().testTag(error?.let { "go.error.${it.name.lowercase()}" } ?: "go.start"), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.safeDrawingPadding().padding(32.dp), contentAlignment = Alignment.Center) {
+    Surface(Modifier.fillMaxSize().testTag(error?.let { "go.error.${it.name.lowercase()}" } ?: "go.start"), color = colors.background) {
+        Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.Center) {
             Column(
-                Modifier.widthIn(max = 420.dp),
+                Modifier.verticalScroll(rememberScrollState()).widthIn(max = 420.dp).padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 if (error == null) {
-                    Badge(Icons.Rounded.QrCodeScanner)
-                    Text("openodeon Go", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() }) // i18n-ignore
-                    Text(stringResource(R.string.app_go_intro), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    OdeonSymbol(Modifier.width(96.dp))
+                    GoWordmark(Modifier.padding(top = 20.dp))
+                    Text(
+                        stringResource(R.string.app_go_intro),
+                        Modifier.padding(top = 8.dp),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
                 } else {
                     val (icon, title, body) = error.texts()
-                    Badge(icon)
-                    Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
-                    Text(stringResource(body), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    Box(Modifier.size(72.dp).background(colors.surfaceContainer, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(icon, null, Modifier.size(32.dp), tint = colors.onBackground)
+                    }
+                    Text(
+                        stringResource(title),
+                        Modifier.padding(top = 20.dp).semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        stringResource(body),
+                        Modifier.padding(top = 8.dp),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
                 }
-                val pill = LocalRadii.current.pill
-                if (error == GoError.Offline) {
-                    Button(onClick = go::retry, shape = pill, modifier = Modifier.padding(top = 8.dp).testTag("go.retry")) { Text(stringResource(R.string.app_retry)) }
-                    TextButton(onClick = go::close, colors = BrandDefaults.textButtonColors()) { Text(stringResource(R.string.app_go_close)) }
-                } else {
-                    Button(
-                        onClick = {
-                            note = null
-                            scope.launch {
-                                try {
-                                    scanner?.scan(context)?.let(go::openText)
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (e: Exception) {
-                                    note = R.string.app_go_scan_unavailable
-                                }
-                            }
-                        },
+                Column(Modifier.padding(top = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (error == GoError.Offline) {
+                        GoButton(stringResource(R.string.app_retry), icon = null, prominent = true, tag = "go.retry", onClick = go::retry)
+                    }
+                    GoButton(
+                        stringResource(R.string.app_go_scan),
+                        Icons.Rounded.QrCodeScanner,
+                        prominent = error != GoError.Offline,
+                        tag = "go.scan",
                         enabled = canScan,
-                        shape = pill,
-                        modifier = Modifier.padding(top = 8.dp).testTag("go.scan"),
                     ) {
-                        Icon(Icons.Rounded.QrCodeScanner, null, Modifier.size(18.dp))
-                        Text(stringResource(R.string.app_go_scan), Modifier.padding(start = 8.dp))
+                        note = null
+                        scope.launch {
+                            try {
+                                scanner?.scan(context)?.let(go::openText)
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                note = R.string.app_go_scan_unavailable
+                            }
+                        }
                     }
-                    OutlinedButton(
-                        onClick = {
-                            val text = clipboardText(context)
-                            if (text.isNullOrBlank()) note = R.string.app_go_clipboard_empty else go.openText(text)
-                        },
-                        shape = pill,
-                        modifier = Modifier.testTag("go.paste"),
-                    ) {
-                        Icon(Icons.Rounded.ContentPaste, null, Modifier.size(18.dp))
-                        Text(stringResource(R.string.app_go_paste), Modifier.padding(start = 8.dp))
+                    GoButton(stringResource(R.string.app_go_paste), Icons.Rounded.ContentPaste, prominent = false, tag = "go.paste") {
+                        val text = clipboardText(context)
+                        if (text.isNullOrBlank()) note = R.string.app_go_clipboard_empty else go.openText(text)
                     }
-                    val shown = note ?: R.string.app_go_scan_unavailable.takeIf { !canScan }
-                    if (shown != null) {
-                        Text(
-                            stringResource(shown),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag(if (shown == R.string.app_go_scan_unavailable) "go.scan.unavailable" else "go.notice"),
-                        )
-                    }
+                }
+                val shown = note ?: R.string.app_go_scan_unavailable.takeIf { !canScan }
+                if (shown != null) {
+                    Text(
+                        stringResource(shown),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .padding(top = 16.dp)
+                            .semantics { liveRegion = LiveRegionMode.Polite }
+                            .testTag(if (shown == R.string.app_go_scan_unavailable) "go.scan.unavailable" else "go.notice"),
+                    )
                 }
             }
         }
+    }
+}
+
+/**
+ * A button of Go's own screens, as wide as the column: filled in the primary tone for the one
+ * thing to do, outlined for the others.
+ */
+@Composable
+private fun GoButton(text: String, icon: ImageVector?, prominent: Boolean, tag: String, enabled: Boolean = true, onClick: () -> Unit) {
+    val modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(tag)
+    val label: @Composable RowScope.() -> Unit = {
+        if (icon != null) Icon(icon, null, Modifier.padding(end = 8.dp).size(20.dp))
+        Text(text, style = MaterialTheme.typography.titleMedium)
+    }
+    if (prominent) {
+        Button(onClick = onClick, modifier = modifier, enabled = enabled, shape = GoBrand.buttonShape, content = label)
+    } else {
+        OutlinedButton(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            shape = GoBrand.buttonShape,
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onBackground),
+            border = BorderStroke(1.dp, LocalBrand.current.border),
+            content = label,
+        )
     }
 }
 
@@ -507,20 +550,15 @@ private fun StartScreen(go: GoController, scanner: CodeScanner?, error: GoError?
 private fun OpeningScreen(onCancel: () -> Unit) {
     StatusBarIconsFor(lightBackground = !LocalIsDark.current)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Box(Modifier.safeDrawingPadding().padding(32.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.safeDrawingPadding().padding(24.dp), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                CircularProgressIndicator(color = BrandDefaults.progress)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.onBackground)
                 Text(stringResource(R.string.app_go_opening), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                TextButton(onClick = onCancel, colors = BrandDefaults.textButtonColors()) { Text(stringResource(R.string.app_go_cancel)) }
+                TextButton(onClick = onCancel, colors = BrandDefaults.textButtonColors(), modifier = Modifier.testTag("go.cancel")) {
+                    Text(stringResource(R.string.app_go_cancel), style = MaterialTheme.typography.titleMedium)
+                }
             }
         }
-    }
-}
-
-@Composable
-private fun Badge(icon: ImageVector) {
-    Box(Modifier.size(72.dp).clip(CircleShape).background(brandTint(LocalBrand.current.primaryIcon)), contentAlignment = Alignment.Center) {
-        Icon(icon, null, tint = LocalBrand.current.primaryIcon, modifier = Modifier.size(36.dp))
     }
 }
 
