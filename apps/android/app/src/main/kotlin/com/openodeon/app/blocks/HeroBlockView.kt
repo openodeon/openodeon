@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -86,25 +87,29 @@ fun HeroBlockView(block: HeroBlock) {
     }
 }
 
-/** Over a picture every line is the on-picture white (CONTRACT.md, Colours as foregrounds). */
+/**
+ * Over a picture every line is the on-picture white (CONTRACT.md, Colours as foregrounds). With
+ * [soft] the lines carry a soft shadow: what a bright picture shaded less than `medium` leaves them.
+ */
 @Composable
-private fun HeroText(block: HeroBlock, onImage: Boolean) {
+private fun HeroText(block: HeroBlock, onImage: Boolean, soft: Boolean = false) {
     val p = block.props
+    val shadow = if (soft) Shadow(Color.Black.copy(alpha = 0.5f), Offset(0f, with(LocalDensity.current) { 1.dp.toPx() }), with(LocalDensity.current) { 8.dp.toPx() }) else null
     val color = if (onImage) Color.White else MaterialTheme.colorScheme.onBackground
     val muted = if (onImage) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
     val eyebrow = p.eyebrow?.takeIf { it.isNotBlank() }
     eyebrow?.let {
-        Text(it, style = MaterialTheme.typography.labelLarge, color = if (onImage) Color.White else LocalBrand.current.primaryText)
+        Text(it, style = MaterialTheme.typography.labelLarge.copy(shadow = shadow), color = if (onImage) Color.White else LocalBrand.current.primaryText)
     }
     val logo = heroLogo(p.logoId)
     val heading: @Composable () -> Unit = {
         p.heading?.takeIf { it.isNotBlank() }?.let {
-            Text(it, style = MaterialTheme.typography.displaySmall, color = color, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+            Text(it, style = MaterialTheme.typography.displaySmall.copy(shadow = shadow), color = color, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
         }
     }
-    if (logo == null) heading() else HeroLogo(logo, p.heading, color, Modifier.padding(top = if (eyebrow != null) 12.dp else 0.dp))
+    if (logo == null) heading() else HeroLogo(logo, p.heading, color, Modifier.padding(top = if (eyebrow != null) 12.dp else 0.dp), shadow)
     p.text?.takeIf { it.isNotBlank() }?.let {
-        Text(it, style = MaterialTheme.typography.titleMedium.copy(fontWeight = null), color = muted, modifier = Modifier.padding(top = if (logo != null) 12.dp else 8.dp))
+        Text(it, style = MaterialTheme.typography.titleMedium.copy(fontWeight = null, shadow = shadow), color = muted, modifier = Modifier.padding(top = if (logo != null) 12.dp else 8.dp))
     }
 }
 
@@ -125,12 +130,12 @@ private val LOGO_MAX_HEIGHT = 140.dp
  * in [color].
  */
 @Composable
-private fun HeroLogo(item: MediaUpsert, heading: String?, color: Color, modifier: Modifier = Modifier) {
+private fun HeroLogo(item: MediaUpsert, heading: String?, color: Color, modifier: Modifier = Modifier, shadow: Shadow? = null) {
     val env = LocalBlockEnv.current
     val name = heading?.takeIf { it.isNotBlank() } ?: env.event?.name.orEmpty()
     val fallback: @Composable () -> Unit = {
         if (name.isNotBlank()) {
-            Text(name, style = MaterialTheme.typography.displaySmall, color = color, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
+            Text(name, style = MaterialTheme.typography.displaySmall.copy(shadow = shadow), color = color, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
         }
     }
     val px = with(LocalDensity.current) { LOGO_MAX_WIDTH.roundToPx() }
@@ -177,11 +182,11 @@ private fun ImageHero(block: HeroBlock, link: com.openodeon.app.navigation.Resol
     val env = LocalBlockEnv.current
     val leading = LocalLeading.current
     val p = block.props
-    // Behind the text, never lighter than TEXT_SCRIM whatever `shade` asks.
     val shade = when (p.shade) {
-        HeroShade.Light -> TEXT_SCRIM
-        HeroShade.Strong -> 0.9f
-        else -> 0.72f
+        HeroShade.None -> 0f
+        HeroShade.Light -> 0.3f
+        HeroShade.Strong -> 0.8f
+        else -> TEXT_SCRIM
     }
     val videoItem = p.videoId?.let { env.lookups.media[it] }?.takeIf { it.contentType.startsWith("video/") }
     val videoUrl = env.media.original(videoItem)
@@ -202,20 +207,18 @@ private fun ImageHero(block: HeroBlock, link: com.openodeon.app.navigation.Resol
                 .padding(horizontal = gutter())
                 .padding(bottom = LocalSpacing.current.gutter + 4.dp),
         ) {
-            HeroText(block, onImage = true)
+            HeroText(block, onImage = true, soft = shade < TEXT_SCRIM)
             link?.let { LinkButton(it, secondary = false, modifier = Modifier.padding(top = 18.dp).testTag("hero.link.${block.id}")) { d -> env.onOpen(d) } }
         }
     }
 }
 
 /**
- * Black at [alpha] behind the whole text block, eased in over 96 dp above it, so the photo above
- * the text keeps its light. At [TEXT_SCRIM] a white pixel of the photo under it composites to
- * sRGB 0.36 (relative luminance 0.11): the white text on it is 6.7:1, past WCAG AA for small
- * text whatever the photo. Draws above the element's
- * top, so the hero clips to its bounds.
+ * Black at [alpha] behind the whole text block, a little more at its bottom edge, eased in over
+ * 96 dp above it, so the photo above the text keeps its light. Nothing at 0. Draws above the
+ * element's top, so the hero clips to its bounds.
  */
-private fun Modifier.textScrim(alpha: Float): Modifier = drawBehind {
+private fun Modifier.textScrim(alpha: Float): Modifier = if (alpha <= 0f) this else drawBehind {
     val fade = 96.dp.toPx()
     val f = fade / (size.height + fade)
     val black = Color.Black
@@ -225,7 +228,7 @@ private fun Modifier.textScrim(alpha: Float): Modifier = drawBehind {
             f * 0.3f to black.copy(alpha = alpha * 0.2f),
             f * 0.65f to black.copy(alpha = alpha * 0.6f),
             f to black.copy(alpha = alpha),
-            1f to black.copy(alpha = alpha),
+            1f to black.copy(alpha = alpha + 0.1f),
             startY = -fade,
             endY = size.height,
         ),
@@ -234,8 +237,11 @@ private fun Modifier.textScrim(alpha: Float): Modifier = drawBehind {
     )
 }
 
-/** The least darkening behind a hero's text on its photo (see [textScrim]). */
-private const val TEXT_SCRIM = 0.64f
+/**
+ * The black behind a hero's text on its photo when `shade` is `medium` or not set: the least that
+ * keeps white text at 4.5:1 over a white photo (0.55 black over white is #737373, 4.7:1 with white).
+ */
+private const val TEXT_SCRIM = 0.55f
 
 @Composable
 private fun PosterHero(block: HeroBlock, link: com.openodeon.app.navigation.ResolvedLink?) {
