@@ -29,6 +29,13 @@ export interface Field {
   meta?: FieldMeta;
 }
 
+/** A field's doc text: its label and help, and how a translatable value is shaped. */
+export function fieldDoc(f: Field): string | undefined {
+  if (!f.meta) return undefined;
+  const parts = [f.meta.label.message, f.meta.help?.message].filter(Boolean).join(" ");
+  return f.meta.translatable ? `${parts} Translatable: \`{ locale: text }\`.` : parts;
+}
+
 export interface StructDecl {
   kind: "struct";
   name: string;

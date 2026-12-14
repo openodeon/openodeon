@@ -10,7 +10,14 @@
  *   object as sent, and encodes back unchanged;
  * - a block with an unknown type, or whose props fail to decode, is skipped.
  */
-import type { Decl, EnumDecl, Field, StructDecl, TypeRef, UnionDecl } from "./ir.ts";
+import {
+  fieldDoc,
+  type Decl,
+  type EnumDecl,
+  type StructDecl,
+  type TypeRef,
+  type UnionDecl,
+} from "./ir.ts";
 import type { Model } from "./model.ts";
 
 export const KOTLIN_PACKAGE = "com.openodeon.generated";
@@ -45,12 +52,6 @@ function doc(text: string | undefined, indent = ""): string[] {
   const lines = safeDoc(text).split("\n");
   if (lines.length === 1) return [`${indent}/** ${lines[0]} */`];
   return [`${indent}/**`, ...lines.map((l) => `${indent} * ${l}`.trimEnd()), `${indent} */`];
-}
-
-function fieldDoc(f: Field): string | undefined {
-  if (!f.meta) return undefined;
-  const parts = [f.meta.label.message, f.meta.help?.message].filter(Boolean).join(" ");
-  return f.meta.translatable ? `${parts} Translatable: \`{ locale: text }\`.` : parts;
 }
 
 function imports(names: string[]): string {

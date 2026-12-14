@@ -13,7 +13,14 @@
  * The block catalog (`BLOCKS`) carries each block's fallback and down-converter target, so the
  * core can compile a layout for a capability set.
  */
-import type { Decl, EnumDecl, Field, StructDecl, TypeRef, UnionDecl } from "./ir.ts";
+import {
+  fieldDoc,
+  type Decl,
+  type EnumDecl,
+  type StructDecl,
+  type TypeRef,
+  type UnionDecl,
+} from "./ir.ts";
 import type { Model } from "./model.ts";
 
 const HEADER =
@@ -47,12 +54,6 @@ const str = (s: string) => JSON.stringify(s);
 function doc(text: string | undefined, indent = ""): string[] {
   if (!text) return [];
   return text.split("\n").map((l) => `${indent}/// ${l}`.trimEnd());
-}
-
-function fieldDoc(f: Field): string | undefined {
-  if (!f.meta) return undefined;
-  const parts = [f.meta.label.message, f.meta.help?.message].filter(Boolean).join(" ");
-  return f.meta.translatable ? `${parts} Translatable: \`{ locale: text }\`.` : parts;
 }
 
 class RustEmitter {
