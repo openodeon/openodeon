@@ -44,6 +44,16 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(model.gate, .open)
     }
 
+    func testAServerThatAnswersWithAnErrorIsNotOffline() async throws {
+        StubProtocol.handler = { _ in .init(status: 500, body: Fixtures.json(["error": ["code": "internal"]])) }
+        let store = try Fixtures.store()
+        let model = try Fixtures.model(store, syncer: Fixtures.syncer(store))
+        await model.start()
+        await model.sync()
+        XCTAssertFalse(model.isOffline, "the server answered")
+        XCTAssertTrue(model.scheduler.isBehind(), "the round did not succeed")
+    }
+
     func testAnUnknownCapsHashIsRetriedWithTheBlockList() async throws {
         let store = try Fixtures.store()
         let model = try Fixtures.model(store, syncer: Fixtures.syncer(store))

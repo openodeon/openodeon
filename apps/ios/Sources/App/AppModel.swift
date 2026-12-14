@@ -34,7 +34,7 @@ final class AppModel {
     private(set) var now: Date
     /// A sync round runs, or another is about to.
     private(set) var isSyncing = false
-    /// The last sync round reached nothing (the core's `RoundResult.offline`).
+    /// The last sync round got no answer from the server (the core's `RoundResult.offline`).
     private(set) var isOffline = false
     private(set) var lastSync: Date?
     /// The `proto` of the last pointer the server answered; 0 before any.
