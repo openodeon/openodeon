@@ -23,6 +23,15 @@ import { translatable } from "./locale.ts";
 
 export const uuid = z.uuid();
 
+const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Whether `s` is a uuid in its hyphenated text form, of any version and in either case: the shape
+ * check for an id read from a path, a cursor or storage, before it goes into a `uuid` parameter of
+ * SQL or a URL. `uuid` is stricter: it also checks the version and variant.
+ */
+export const isUuidShaped = (s: string) => UUID_SHAPE.test(s);
+
 /** UTC instant in ISO 8601, always ending in `Z`: `2027-07-09T21:00:00Z`, `2027-07-09T21:00:00.5Z`. */
 export const utcInstant = z
   .string()

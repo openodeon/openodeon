@@ -47,6 +47,7 @@ export {
   PUBLICATION_STATUSES,
   publicationStatusSchema,
   currencyCode,
+  isUuidShaped,
   slug,
   utcInstant,
   uuid,
@@ -931,7 +932,7 @@ export {
   THUMBHASH,
   VARIANT_SIZES,
 } from "./media.ts";
-export { canonicalJson, contentName } from "./canonical.ts";
+export { canonicalEqual, canonicalJson, contentName } from "./canonical.ts";
 export { sha256Hex } from "./sha256.ts";
 export {
   LAYOUT_SNAPSHOT_SCHEMA_VERSION,

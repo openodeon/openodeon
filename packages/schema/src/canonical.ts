@@ -24,6 +24,13 @@ export function canonicalJson(value: unknown): string {
   throw new Error(`canonical JSON: unsupported value of type ${typeof value}`);
 }
 
+/**
+ * Whether two values are equal as canonical JSON, an absent one counting as `null`: the test
+ * for "unchanged" that the writes, the document diffs and the admin's editor share.
+ */
+export const canonicalEqual = (a: unknown, b: unknown) =>
+  canonicalJson(a ?? null) === canonicalJson(b ?? null);
+
 /** Lowercase hex sha256 of the canonical JSON of `value`. */
 export function contentName(value: unknown): string {
   return sha256Hex(canonicalJson(value));
