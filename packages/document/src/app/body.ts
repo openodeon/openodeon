@@ -7,7 +7,7 @@ import {
   APP_VERSION_BODY_SCHEMA_VERSION,
   appContrastIssues,
   blockRegistry,
-  canonicalJson,
+  canonicalEqual,
   type ThemeContrastIssue,
   type AppVersionBody,
   type BlockRegistry,
@@ -118,8 +118,6 @@ export interface AppDiffContext {
   registry?: BlockRegistry;
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 /** The diff from `from` (null: nothing was published) to `to`. */
 export function appDiff(
   from: AppVersionBody | null,
@@ -141,7 +139,7 @@ export function appDiff(
       screens.added.push(ref(s));
       continue;
     }
-    const fields = same(old.title, s.title) ? [] : ["title"];
+    const fields = canonicalEqual(old.title, s.title) ? [] : ["title"];
     const blocks = diffBlocks(old.blocks, s.blocks);
     if (fields.length || Object.values(blocks).some((l) => l.length)) {
       screens.changed.push({ ...ref(s), fields, blocks });
@@ -158,7 +156,7 @@ export function appDiff(
     ).length;
   return {
     screens,
-    app: [...keys].filter((k) => !same(prev[k], next[k])).toSorted(),
+    app: [...keys].filter((k) => !canonicalEqual(prev[k], next[k])).toSorted(),
     strings: stringChanges("app", from?.strings, to.strings),
     blockers: [],
     warnings: {

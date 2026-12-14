@@ -10,7 +10,7 @@
  */
 import {
   blockRegistry,
-  canonicalJson,
+  canonicalEqual,
   consentCategories,
   Site,
   themeContrastIssues,
@@ -118,8 +118,6 @@ export interface DiffContext {
   registry?: BlockRegistry;
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 /** A label for a translatable title: the default locale's text, else the first one. */
 export function titleOf(title: Record<string, string> | undefined, locale: string): string | null {
   if (!title) return null;
@@ -192,7 +190,7 @@ export function diffBlocks(
       out.added.push(id);
       continue;
     }
-    if (!same(own(x.block), own(y.block))) out.changed.push(id);
+    if (!canonicalEqual(own(x.block), own(y.block))) out.changed.push(id);
     if (x.parent !== y.parent) moved.add(id);
     else group(y.parent).to.push(id);
   }
@@ -305,7 +303,7 @@ export function siteDiff(
       pages.added.push(ref(p));
       continue;
     }
-    const fields = PAGE_FIELDS.filter((f) => !same(old[f], p[f]));
+    const fields = PAGE_FIELDS.filter((f) => !canonicalEqual(old[f], p[f]));
     const blocks = diffBlocks(
       old.blocks as StoredBlock[] | undefined,
       p.blocks as StoredBlock[] | undefined,
@@ -328,7 +326,11 @@ export function siteDiff(
   siteKeys.delete("schemaVersion");
   const site = [...siteKeys]
     .filter(
-      (k) => !same((from?.site as Record<string, unknown> | undefined)?.[k], to.site[k as "title"]),
+      (k) =>
+        !canonicalEqual(
+          (from?.site as Record<string, unknown> | undefined)?.[k],
+          to.site[k as "title"],
+        ),
     )
     .toSorted();
   return {

@@ -11,7 +11,7 @@ import {
   App,
   AppControls,
   blockRegistry,
-  canonicalJson,
+  canonicalEqual,
   translatablePaths,
   type BlockRegistry,
   type StoredBlock,
@@ -30,7 +30,6 @@ import {
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json =>
   typeof v === "object" && v !== null && !Array.isArray(v);
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
 
 /** The document's own translatable values besides its screens' blocks. */
 const NAVIGATION = ["tabs.*.label", "more.*.label"] as const;
@@ -119,7 +118,7 @@ export function appOnlyTranslations(
     }));
     return copy;
   };
-  return same(strip(prev), strip(next));
+  return canonicalEqual(strip(prev), strip(next));
 }
 
 /** Where the controls' translatable values are: the maintenance message. */
@@ -151,7 +150,7 @@ export function setControlsLeaf(
 
 /** Whether two controls differ only in the maintenance message's locales other than `source`. */
 export function controlsOnlyTranslations(prev: Json, next: Json, source: string): boolean {
-  return same(
+  return canonicalEqual(
     sourceOnly(prev, CONTROLS_TRANSLATABLE, source),
     sourceOnly(next, CONTROLS_TRANSLATABLE, source),
   );

@@ -10,7 +10,7 @@
  */
 import {
   blockRegistry,
-  canonicalJson,
+  canonicalEqual,
   defOf,
   fieldMeta,
   Form,
@@ -318,14 +318,12 @@ export function sourceOnly<T>(value: T, paths: readonly string[], source: string
   return copy;
 }
 
-const same = (a: unknown, b: unknown) => canonicalJson(a ?? null) === canonicalJson(b ?? null);
-
 /**
  * Whether two site documents differ only in translatable leaves of locales other than `source`:
  * what a caller with `translations:write` alone may change.
  */
 export function siteOnlyTranslations(prev: Json, next: Json, source: string): boolean {
-  return same(
+  return canonicalEqual(
     sourceOnly(prev, SITE_TRANSLATABLE, source),
     sourceOnly(next, SITE_TRANSLATABLE, source),
   );
@@ -348,7 +346,7 @@ export function pageOnlyTranslations(
     const blocks = copy.blocks as StoredBlock[] | undefined;
     return { ...copy, blocks: (blocks ?? []).map(block) };
   };
-  return same(strip(prev), strip(next));
+  return canonicalEqual(strip(prev), strip(next));
 }
 
 /** What a link, a media field, a markdown destination, a page field or a `form` block names. */
