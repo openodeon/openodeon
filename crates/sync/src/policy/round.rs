@@ -325,8 +325,8 @@ pub struct RoundResult {
     pub edition_moved: bool,
     /// Nothing failed: the snapshot check (when asked) and every feed.
     pub succeeded: bool,
-    /// The round reached nothing: the snapshot check failed, or every feed it read did, with
-    /// something other than the suspension.
+    /// No answer arrived: the snapshot check got none, or none of the feeds the round read did.
+    /// A call the server answered, with whatever status, is not offline.
     pub offline: bool,
     /// What the round's answers change ([`answers::after_round`]).
     pub answers: AnswerUpdate,
@@ -345,7 +345,7 @@ pub fn fold_round(
     let mut r = RoundResult::default();
     let mut failures: Vec<&Failure> = Vec::new();
     let mut read = 0;
-    let mut unreachable = 0;
+    let mut unanswered = 0;
     for report in feeds {
         match &report.outcome {
             FeedOutcome::Changed => r.changed.push(report.feed.clone()),
@@ -358,17 +358,17 @@ pub fn fold_round(
                 }
                 failures.push(f);
                 r.failed.push(report.feed.clone());
-                if !answers::is_answer(f) {
-                    unreachable += 1;
+                if f.status.is_none() {
+                    unanswered += 1;
                 }
             }
         }
         read += 1;
     }
-    let pointer_failed = match pointer {
+    let pointer_unanswered = match pointer {
         PointerReport::Failed(f) => {
             failures.push(f);
-            Some(!answers::is_answer(f))
+            Some(f.status.is_none())
         }
         _ => None,
     };
@@ -376,8 +376,8 @@ pub fn fold_round(
         matches!(pointer, PointerReport::Checked { .. }),
         failures.iter().copied(),
     );
-    r.succeeded = pointer_failed.is_none() && r.failed.is_empty();
-    r.offline = pointer_failed.unwrap_or(read > 0 && unreachable == read);
+    r.succeeded = pointer_unanswered.is_none() && r.failed.is_empty();
+    r.offline = pointer_unanswered.unwrap_or(read > 0 && unanswered == read);
     r
 }
 
