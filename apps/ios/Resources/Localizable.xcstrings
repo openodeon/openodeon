@@ -6461,59 +6461,6 @@
         }
       }
     },
-    "app.offline": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offline: gespeicherte Inhalte auf diesem Gerät"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offline: showing what is saved on this device"
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Öƒƒļîñé: šĥöŵîñĝ ŵĥåţ îš šåṽéð öñ ţĥîš ðéṽîçé one two three four]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin conexión: se muestra lo guardado en este dispositivo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hors ligne : contenu enregistré sur cet appareil"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offline: contenuti salvati su questo dispositivo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offline: opgeslagen inhoud op dit apparaat"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offline: a mostrar o que está guardado neste dispositivo"
-          }
-        }
-      }
-    },
     "app.person.about": {
       "extractionState": "manual",
       "localizations": {

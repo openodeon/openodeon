@@ -131,7 +131,6 @@
     <string name="app_noContent">Ancora niente da mostrare</string>
     <string name="app_noContentHint">Connettiti a Internet per caricare l’evento.</string>
     <string name="app_not_found">Questa pagina non è più disponibile.</string>
-    <string name="app_offline">Offline: contenuti salvati su questo dispositivo</string>
     <string name="app_person_about">Informazioni</string>
     <string name="app_person_sessions">Esibizioni</string>
     <string name="app_place_sessions">Eventi qui</string>

@@ -334,9 +334,6 @@ msgstr "Connettiti a Internet per caricare l’evento."
 msgid "app.not.found"
 msgstr "Questa pagina non è più disponibile."
 
-msgid "app.offline"
-msgstr "Offline: contenuti salvati su questo dispositivo"
-
 msgid "app.person.about"
 msgstr "Informazioni"
 

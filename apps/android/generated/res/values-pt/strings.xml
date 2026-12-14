@@ -131,7 +131,6 @@
     <string name="app_noContent">Ainda nada para mostrar</string>
     <string name="app_noContentHint">Ligue-se à internet para carregar o evento.</string>
     <string name="app_not_found">Esta página já não está disponível.</string>
-    <string name="app_offline">Offline: a mostrar o que está guardado neste dispositivo</string>
     <string name="app_person_about">Sobre</string>
     <string name="app_person_sessions">Atuações</string>
     <string name="app_place_sessions">Sessões aqui</string>

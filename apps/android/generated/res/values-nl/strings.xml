@@ -131,7 +131,6 @@
     <string name="app_noContent">Nog niets te zien</string>
     <string name="app_noContentHint">Maak verbinding met internet om het evenement te laden.</string>
     <string name="app_not_found">Deze pagina is niet meer beschikbaar.</string>
-    <string name="app_offline">Offline: opgeslagen inhoud op dit apparaat</string>
     <string name="app_person_about">Over</string>
     <string name="app_person_sessions">Optredens</string>
     <string name="app_place_sessions">Programma hier</string>

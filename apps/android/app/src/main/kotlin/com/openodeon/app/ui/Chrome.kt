@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -159,7 +158,7 @@ private val HOME_TITLE_GAP = 12.dp
 /**
  * The title of the home tab's bar: the event's name ([fallback], the screen's title, without one)
  * over a line naming its edition (where the event stands, for an edition without a name), or
- * saying that the content shown is what the device holds while the server cannot be reached. The name is always whole on its one line: one too long for
+ * saying that the content shown is what the device holds while no answer comes from the server. The name is always whole on its one line: one too long for
  * the bar at the title's size is drawn smaller.
  */
 @Composable
@@ -210,23 +209,6 @@ private fun eventStatus(env: BlockEnv, formats: Formats): String? {
         stringResource(R.string.app_bar_day, formats.number(today), formats.number(days))
     } else {
         formats.dayRange(start, end)
-    }
-}
-
-/** A line saying the content shown is what the device holds, while the server cannot be reached. */
-@Composable
-fun OfflineBanner(modifier: Modifier = Modifier) {
-    if (LocalShell.current?.offline != true) return
-    Row(
-        modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.app_offline), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

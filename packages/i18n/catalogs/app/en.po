@@ -602,10 +602,6 @@ msgstr "Connect to the internet to load the event."
 msgid "app.not.found"
 msgstr "This page is no longer available."
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Chrome.kt
-msgid "app.offline"
-msgstr "Offline: showing what is saved on this device"
-
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/DetailScreens.kt
 msgid "app.person.about"
 msgstr "About"

@@ -131,7 +131,6 @@
     <string name="app_noContent">Rien à afficher pour l’instant</string>
     <string name="app_noContentHint">Connectez-vous à Internet pour charger l’événement.</string>
     <string name="app_not_found">Cette page n’est plus disponible.</string>
-    <string name="app_offline">Hors ligne : contenu enregistré sur cet appareil</string>
     <string name="app_person_about">À propos</string>
     <string name="app_person_sessions">Représentations</string>
     <string name="app_place_sessions">Programme ici</string>

@@ -110,8 +110,6 @@ fun ScreenPage(screen: Screen, isRoot: Boolean, bottom: PaddingValues, isHome: B
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = top.calculateTopPadding(), bottom = bottom.calculateBottomPadding() + 32.dp + barHeight),
             ) {
-                // The home bar says it is offline itself.
-                if (hero == null && !isHome) item("offline") { OfflineBanner() }
                 if (blocks.isEmpty()) {
                     item("empty") {
                         EmptyState(Icons.Rounded.Inbox, stringResource(R.string.app_screen_empty), stringResource(R.string.app_screen_emptyHint), Modifier.padding(top = 24.dp))
@@ -209,7 +207,6 @@ private fun ScreenBody(
             },
         ) { inner ->
             Column(Modifier.padding(top = inner.calculateTopPadding())) {
-                if (!isHome) OfflineBanner()
                 BlockRegistry.InEdition(schedule) { ScheduleScreen(schedule, bottom, filters) }
             }
         }

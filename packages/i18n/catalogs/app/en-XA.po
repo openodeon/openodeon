@@ -334,9 +334,6 @@ msgstr "[Çöññéçţ ţö ţĥé îñţéŕñéţ ţö ļöåð ţĥé éṽ�
 msgid "app.not.found"
 msgstr "[Ţĥîš þåĝé îš ñö ļöñĝéŕ åṽåîļåƀļé. one two three four]"
 
-msgid "app.offline"
-msgstr "[Öƒƒļîñé: šĥöŵîñĝ ŵĥåţ îš šåṽéð öñ ţĥîš ðéṽîçé one two three four]"
-
 msgid "app.person.about"
 msgstr "[Åƀöûţ one]"
 

@@ -334,9 +334,6 @@ msgstr "Maak verbinding met internet om het evenement te laden."
 msgid "app.not.found"
 msgstr "Deze pagina is niet meer beschikbaar."
 
-msgid "app.offline"
-msgstr "Offline: opgeslagen inhoud op dit apparaat"
-
 msgid "app.person.about"
 msgstr "Over"
 
