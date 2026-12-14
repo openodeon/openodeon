@@ -15646,6 +15646,9 @@ msgstr "Ligero"
 msgid "enum.HeroShade.medium"
 msgstr "Medio"
 
+msgid "enum.HeroShade.none"
+msgstr "Ninguno"
+
 msgid "enum.HeroShade.strong"
 msgstr "Fuerte"
 
@@ -16994,7 +16997,7 @@ msgid "field.hero.logoId.label"
 msgstr "Logotipo"
 
 msgid "field.hero.shade.help"
-msgstr "Cuánto se oscurece la foto detrás del texto."
+msgstr "Cuánto se oscurece la foto detrás del texto. Medio mantiene el texto legible sobre cualquier foto; elige menos solo si la foto es oscura donde va el texto."
 
 msgid "field.hero.shade.label"
 msgstr "Oscurecimiento de la foto"

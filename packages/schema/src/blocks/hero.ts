@@ -5,7 +5,7 @@ import { msg } from "../i18n.ts";
 import { defineBlock } from "./define.ts";
 import { headingField, mediaField, optionalLinkField, textField } from "./shared.ts";
 
-export const HERO_SHADES = ["light", "medium", "strong"] as const;
+export const HERO_SHADES = ["none", "light", "medium", "strong"] as const;
 export type HeroShade = (typeof HERO_SHADES)[number];
 
 /**
@@ -16,6 +16,9 @@ export type HeroShade = (typeof HERO_SHADES)[number];
  * website: at most 28rem wide and between 7.5rem and 12rem high as the screen widens).
  * The `video` style plays `videoId`, a silent loop, over the image, which stays what shows first,
  * what shows without a script, and what a visitor who asked for less motion sees.
+ * `shade` is the black behind the texts over the picture: `medium` when it is not set, the least
+ * that keeps white text readable over a white picture. `none` leaves the picture as it is, and the
+ * texts then carry a soft shadow.
  */
 export const heroBlock = defineBlock({
   type: "hero@1",
@@ -51,8 +54,12 @@ export const heroBlock = defineBlock({
     shade: field(named("HeroShade", z.enum(HERO_SHADES)).optional(), {
       kind: "enum",
       label: msg("field.hero.shade.label", "Photo shade"),
-      help: msg("field.hero.shade.help", "How much the photo is darkened behind the text."),
+      help: msg(
+        "field.hero.shade.help",
+        "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits.",
+      ),
       options: [
+        { value: "none", label: msg("enum.HeroShade.none", "None") },
         { value: "light", label: msg("enum.HeroShade.light", "Light") },
         { value: "medium", label: msg("enum.HeroShade.medium", "Medium") },
         { value: "strong", label: msg("enum.HeroShade.strong", "Strong") },

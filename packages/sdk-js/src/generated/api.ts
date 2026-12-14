@@ -5159,7 +5159,7 @@ export type PageResource = {
           };
           imageId?: string;
           videoId?: string;
-          shade?: "light" | "medium" | "strong";
+          shade?: "none" | "light" | "medium" | "strong";
           link?: {
             kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
             pageId?: string;
@@ -5793,7 +5793,7 @@ export type PageResource = {
                 };
                 imageId?: string;
                 videoId?: string;
-                shade?: "light" | "medium" | "strong";
+                shade?: "none" | "light" | "medium" | "strong";
                 link?: {
                   kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                   pageId?: string;
@@ -6704,7 +6704,7 @@ export type PageCreate = {
           };
           imageId?: string;
           videoId?: string;
-          shade?: "light" | "medium" | "strong";
+          shade?: "none" | "light" | "medium" | "strong";
           link?: {
             kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
             pageId?: string;
@@ -7338,7 +7338,7 @@ export type PageCreate = {
                 };
                 imageId?: string;
                 videoId?: string;
-                shade?: "light" | "medium" | "strong";
+                shade?: "none" | "light" | "medium" | "strong";
                 link?: {
                   kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                   pageId?: string;
@@ -8246,7 +8246,7 @@ export type PageUpdate = {
           };
           imageId?: string;
           videoId?: string;
-          shade?: "light" | "medium" | "strong";
+          shade?: "none" | "light" | "medium" | "strong";
           link?: {
             kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
             pageId?: string;
@@ -8880,7 +8880,7 @@ export type PageUpdate = {
                 };
                 imageId?: string;
                 videoId?: string;
-                shade?: "light" | "medium" | "strong";
+                shade?: "none" | "light" | "medium" | "strong";
                 link?: {
                   kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                   pageId?: string;
@@ -9793,7 +9793,7 @@ export type PageBulk = {
             };
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -10427,7 +10427,7 @@ export type PageBulk = {
                   };
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;
@@ -14598,7 +14598,7 @@ export type AppResource = {
             };
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -15232,7 +15232,7 @@ export type AppResource = {
                   };
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;
@@ -16245,7 +16245,7 @@ export type AppUpdated = {
             };
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -16879,7 +16879,7 @@ export type AppUpdated = {
                   };
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;
@@ -17922,7 +17922,7 @@ export type AppUpdate = {
             };
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -18556,7 +18556,7 @@ export type AppUpdate = {
                   };
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;
@@ -20951,7 +20951,7 @@ export type LayoutSnapshot = {
             text?: string;
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -21521,7 +21521,7 @@ export type LayoutSnapshot = {
                   text?: string;
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;
@@ -22486,7 +22486,7 @@ export type LayoutSnapshot = {
             text?: string;
             imageId?: string;
             videoId?: string;
-            shade?: "light" | "medium" | "strong";
+            shade?: "none" | "light" | "medium" | "strong";
             link?: {
               kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
               pageId?: string;
@@ -23056,7 +23056,7 @@ export type LayoutSnapshot = {
                   text?: string;
                   imageId?: string;
                   videoId?: string;
-                  shade?: "light" | "medium" | "strong";
+                  shade?: "none" | "light" | "medium" | "strong";
                   link?: {
                     kind: "page" | "screen" | "entity" | "form" | "url" | "email" | "phone";
                     pageId?: string;

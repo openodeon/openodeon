@@ -26227,7 +26227,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -28466,7 +28466,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -31718,7 +31718,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -33949,7 +33949,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -37177,7 +37177,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -39408,7 +39408,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -42605,7 +42605,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -44836,7 +44836,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -48132,7 +48132,7 @@
                                 },
                                 "shade": {
                                   "type": "string",
-                                  "enum": ["light", "medium", "strong"]
+                                  "enum": ["none", "light", "medium", "strong"]
                                 },
                                 "link": {
                                   "type": "object",
@@ -50377,7 +50377,7 @@
                                           },
                                           "shade": {
                                             "type": "string",
-                                            "enum": ["light", "medium", "strong"]
+                                            "enum": ["none", "light", "medium", "strong"]
                                           },
                                           "link": {
                                             "type": "object",
@@ -53591,7 +53591,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -55822,7 +55822,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -59125,7 +59125,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -61356,7 +61356,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -64644,7 +64644,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -66883,7 +66883,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -70177,7 +70177,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -72416,7 +72416,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -75711,7 +75711,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -77950,7 +77950,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -81249,7 +81249,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -83488,7 +83488,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -86819,7 +86819,7 @@
                             },
                             "shade": {
                               "type": "string",
-                              "enum": ["light", "medium", "strong"]
+                              "enum": ["none", "light", "medium", "strong"]
                             },
                             "link": {
                               "type": "object",
@@ -89058,7 +89058,7 @@
                                       },
                                       "shade": {
                                         "type": "string",
-                                        "enum": ["light", "medium", "strong"]
+                                        "enum": ["none", "light", "medium", "strong"]
                                       },
                                       "link": {
                                         "type": "object",
@@ -92337,7 +92337,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -94582,7 +94582,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -130710,7 +130710,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -132941,7 +132941,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -136225,7 +136225,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -138456,7 +138456,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -141722,7 +141722,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -143953,7 +143953,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -147202,7 +147202,7 @@
                         },
                         "shade": {
                           "type": "string",
-                          "enum": ["light", "medium", "strong"]
+                          "enum": ["none", "light", "medium", "strong"]
                         },
                         "link": {
                           "type": "object",
@@ -149433,7 +149433,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -152700,7 +152700,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -154945,7 +154945,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -158512,7 +158512,7 @@
                                   },
                                   "shade": {
                                     "type": "string",
-                                    "enum": ["light", "medium", "strong"]
+                                    "enum": ["none", "light", "medium", "strong"]
                                   },
                                   "link": {
                                     "type": "object",
@@ -160757,7 +160757,7 @@
                                             },
                                             "shade": {
                                               "type": "string",
-                                              "enum": ["light", "medium", "strong"]
+                                              "enum": ["none", "light", "medium", "strong"]
                                             },
                                             "link": {
                                               "type": "object",
@@ -164203,7 +164203,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -166448,7 +166448,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -170818,7 +170818,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -173063,7 +173063,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -176625,7 +176625,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -178870,7 +178870,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -182410,7 +182410,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -184655,7 +184655,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -188238,7 +188238,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -190483,7 +190483,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -194062,7 +194062,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -196307,7 +196307,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -199856,7 +199856,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -202101,7 +202101,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",
@@ -205645,7 +205645,7 @@
                               },
                               "shade": {
                                 "type": "string",
-                                "enum": ["light", "medium", "strong"]
+                                "enum": ["none", "light", "medium", "strong"]
                               },
                               "link": {
                                 "type": "object",
@@ -207890,7 +207890,7 @@
                                         },
                                         "shade": {
                                           "type": "string",
-                                          "enum": ["light", "medium", "strong"]
+                                          "enum": ["none", "light", "medium", "strong"]
                                         },
                                         "link": {
                                           "type": "object",

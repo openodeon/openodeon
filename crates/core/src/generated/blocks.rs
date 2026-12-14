@@ -257,6 +257,7 @@ pub struct FormProps {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum HeroShade {
+    None,
     Light,
     Medium,
     Strong,
@@ -266,10 +267,11 @@ pub enum HeroShade {
 
 impl HeroShade {
     /// Every value this build knows.
-    pub const KNOWN: &[HeroShade] = &[Self::Light, Self::Medium, Self::Strong];
+    pub const KNOWN: &[HeroShade] = &[Self::None, Self::Light, Self::Medium, Self::Strong];
 
     pub fn from_wire(value: &str) -> Self {
         match value {
+            "none" => Self::None,
             "light" => Self::Light,
             "medium" => Self::Medium,
             "strong" => Self::Strong,
@@ -279,6 +281,7 @@ impl HeroShade {
 
     pub fn as_str(&self) -> &str {
         match self {
+            Self::None => "none",
             Self::Light => "light",
             Self::Medium => "medium",
             Self::Strong => "strong",
@@ -321,7 +324,7 @@ pub struct HeroProps {
     /// Video For the video style: a short MP4 or WebM file. It plays without sound, in a loop, over the image.
     #[serde(rename = "videoId", default, skip_serializing_if = "Option::is_none")]
     pub video_id: Option<String>,
-    /// Photo shade How much the photo is darkened behind the text.
+    /// Photo shade How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub shade: Option<HeroShade>,
     /// Button

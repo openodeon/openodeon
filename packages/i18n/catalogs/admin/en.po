@@ -21028,6 +21028,10 @@ msgid "enum.HeroShade.medium"
 msgstr "Medium"
 
 #: packages/schema/src/blocks/hero.ts
+msgid "enum.HeroShade.none"
+msgstr "None"
+
+#: packages/schema/src/blocks/hero.ts
 msgid "enum.HeroShade.strong"
 msgstr "Strong"
 
@@ -22866,7 +22870,7 @@ msgstr "Logo"
 
 #: packages/schema/src/blocks/hero.ts
 msgid "field.hero.shade.help"
-msgstr "How much the photo is darkened behind the text."
+msgstr "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits."
 
 #: packages/schema/src/blocks/hero.ts
 msgid "field.hero.shade.label"

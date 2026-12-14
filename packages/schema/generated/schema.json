@@ -2889,7 +2889,7 @@
           },
           "shade": {
             "type": "string",
-            "enum": ["light", "medium", "strong"],
+            "enum": ["none", "light", "medium", "strong"],
             "x-field": {
               "kind": "enum",
               "label": {
@@ -2898,9 +2898,16 @@
               },
               "help": {
                 "id": "field.hero.shade.help",
-                "message": "How much the photo is darkened behind the text."
+                "message": "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits."
               },
               "options": [
+                {
+                  "value": "none",
+                  "label": {
+                    "id": "enum.HeroShade.none",
+                    "message": "None"
+                  }
+                },
                 {
                   "value": "light",
                   "label": {
@@ -32990,7 +32997,7 @@
             },
             "shade": {
               "type": "string",
-              "enum": ["light", "medium", "strong"],
+              "enum": ["none", "light", "medium", "strong"],
               "x-field": {
                 "kind": "enum",
                 "label": {
@@ -32999,9 +33006,16 @@
                 },
                 "help": {
                   "id": "field.hero.shade.help",
-                  "message": "How much the photo is darkened behind the text."
+                  "message": "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits."
                 },
                 "options": [
+                  {
+                    "value": "none",
+                    "label": {
+                      "id": "enum.HeroShade.none",
+                      "message": "None"
+                    }
+                  },
                   {
                     "value": "light",
                     "label": {
@@ -40437,7 +40451,7 @@
             },
             "shade": {
               "type": "string",
-              "enum": ["light", "medium", "strong"],
+              "enum": ["none", "light", "medium", "strong"],
               "x-field": {
                 "kind": "enum",
                 "label": {
@@ -40446,9 +40460,16 @@
                 },
                 "help": {
                   "id": "field.hero.shade.help",
-                  "message": "How much the photo is darkened behind the text."
+                  "message": "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits."
                 },
                 "options": [
+                  {
+                    "value": "none",
+                    "label": {
+                      "id": "enum.HeroShade.none",
+                      "message": "None"
+                    }
+                  },
                   {
                     "value": "light",
                     "label": {

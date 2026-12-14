@@ -17,8 +17,11 @@ import { Picture } from "../../picture.tsx";
 import { defineAppBlock, type AppContext } from "../contract.ts";
 import { Icon, MediaFill, resolveAppLink, sp, text, type AppLink } from "../ui.tsx";
 
-/** The black behind the texts on a picture (`shade`). */
-const SHADES: Record<string, number> = { light: 0.55, medium: 0.65, strong: 0.8 };
+/**
+ * The black behind the texts on a picture (`shade`). `medium` is the least that keeps white text
+ * at 4.5:1 over a white picture (0.55 black over white is #737373, 4.7:1 with white).
+ */
+const SHADES: Record<string, number> = { none: 0, light: 0.3, medium: 0.55, strong: 0.8 };
 /** The points over which the shade eases out above the texts (`HeroScrim.fade`). */
 const FADE = 140;
 
@@ -28,7 +31,7 @@ function scrim(shade: number): string {
   const ramp = [0, 0.25, 0.5, 0.75, 1].map(
     (x) => `${black(shade * x * x * (3 - 2 * x))} ${x * FADE}px`,
   );
-  return `linear-gradient(to bottom,${ramp.join(",")},${black(Math.min(shade + 0.1, 0.9))} 100%)`;
+  return `linear-gradient(to bottom,${ramp.join(",")},${black(shade + 0.1)} 100%)`;
 }
 
 /** The highest a poster's picture is, in points: it keeps its ratio within the column. */
@@ -66,6 +69,9 @@ const css = `
 .oa-hero-over::before{content:"";position:absolute;inset-inline:0;inset-block:-${FADE}px 0;background:var(--hero-scrim);pointer-events:none}
 .oa-hero-over>.oa-hero-texts{position:relative}
 .oa-hero-over :is(.oa-hero-eyebrow,.oa-hero-heading,.oa-hero-text){color:#fff}
+/* Under \`medium\` the texts carry a soft shadow, which is what a bright picture leaves them. */
+.oa-hero-soft :is(.oa-hero-eyebrow,.oa-hero-heading,.oa-hero-text){text-shadow:0 1px 8px rgb(0 0 0/.5)}
+.oa-hero-soft .oa-hero-logo{filter:drop-shadow(0 1px 8px rgb(0 0 0/.5))}
 `;
 
 interface HeroTexts {
@@ -185,7 +191,10 @@ export default defineAppBlock({
               aria-hidden="true"
             />
           ) : null}
-          <div class="oa-hero-over" style={`--hero-scrim:${scrim(shade)}`}>
+          <div
+            class={shade < SHADES.medium! ? "oa-hero-over oa-hero-soft" : "oa-hero-over"}
+            style={shade > 0 ? `--hero-scrim:${scrim(shade)}` : undefined}
+          >
             {texts}
           </div>
         </div>

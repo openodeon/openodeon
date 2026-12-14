@@ -9,6 +9,7 @@
  */
 export const heroCss = `
 .hero{position:relative;overflow:hidden;--hero-shade:.75;--hero-scrim:#0a0a0a;--hero-on-photo:#fff;--hero-logo-h:clamp(7.5rem,30vw,12rem)}
+.hero-shade-none{--hero-shade:0}
 .hero-shade-light{--hero-shade:.5}
 .hero-shade-strong{--hero-shade:1}
 .hero-eyebrow{color:var(--accent-text);font-weight:700;margin-block:0 .8em;letter-spacing:.04em}

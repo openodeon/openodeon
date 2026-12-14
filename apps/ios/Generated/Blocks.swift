@@ -395,16 +395,18 @@ public struct FormProps: Codable, Sendable, Hashable {
 }
 
 public enum HeroShade: Codable, Sendable, Hashable {
+    case none
     case light
     case medium
     case strong
     /// A value this build doesn't know. Kept as sent.
     case unknown(String)
 
-    public static let known: [HeroShade] = [.light, .medium, .strong]
+    public static let known: [HeroShade] = [.none, .light, .medium, .strong]
 
     public init(rawValue: String) {
         switch rawValue {
+        case "none": self = .none
         case "light": self = .light
         case "medium": self = .medium
         case "strong": self = .strong
@@ -414,6 +416,7 @@ public enum HeroShade: Codable, Sendable, Hashable {
 
     public var rawValue: String {
         switch self {
+        case .none: return "none"
         case .light: return "light"
         case .medium: return "medium"
         case .strong: return "strong"
@@ -445,7 +448,7 @@ public struct HeroProps: Codable, Sendable, Hashable {
     public var imageId: String?
     /// Video For the video style: a short MP4 or WebM file. It plays without sound, in a loop, over the image.
     public var videoId: String?
-    /// Photo shade How much the photo is darkened behind the text.
+    /// Photo shade How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits.
     public var shade: HeroShade?
     /// Button
     public var link: LinkTarget?

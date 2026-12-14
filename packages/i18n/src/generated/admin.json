@@ -9202,6 +9202,7 @@
     "enum.FormSubmissionSource.web": ["A page of the website"],
     "enum.HeroShade.light": ["Light"],
     "enum.HeroShade.medium": ["Medium"],
+    "enum.HeroShade.none": ["None"],
     "enum.HeroShade.strong": ["Strong"],
     "enum.LinkKind.music": ["Music"],
     "enum.LinkKind.other": ["Other"],
@@ -9737,7 +9738,9 @@
       "Shown in place of the heading, which screen readers still read. Best with a transparent background."
     ],
     "field.hero.logoId.label": ["Logo"],
-    "field.hero.shade.help": ["How much the photo is darkened behind the text."],
+    "field.hero.shade.help": [
+      "How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits."
+    ],
     "field.hero.shade.label": ["Photo shade"],
     "field.hero.text.label": ["Text"],
     "field.hero.videoId.help": [
@@ -19738,6 +19741,7 @@
     "enum.FormSubmissionSource.web": ["Une page du site"],
     "enum.HeroShade.light": ["Léger"],
     "enum.HeroShade.medium": ["Moyen"],
+    "enum.HeroShade.none": ["Aucun"],
     "enum.HeroShade.strong": ["Fort"],
     "enum.LinkKind.music": ["Musique"],
     "enum.LinkKind.other": ["Autre"],
@@ -20283,7 +20287,9 @@
       "Affiché à la place du titre, que les lecteurs d’écran lisent toujours. Idéal sur fond transparent."
     ],
     "field.hero.logoId.label": ["Logo"],
-    "field.hero.shade.help": ["Degré d'assombrissement de la photo derrière le texte."],
+    "field.hero.shade.help": [
+      "Degré d'assombrissement de la photo derrière le texte. Moyen garde le texte lisible sur toute photo ; choisissez moins seulement si la photo est sombre là où se trouve le texte."
+    ],
     "field.hero.shade.label": ["Assombrissement de la photo"],
     "field.hero.text.label": ["Texte"],
     "field.hero.videoId.help": [
@@ -30194,6 +30200,7 @@
     "enum.FormSubmissionSource.web": ["Una página del sitio web"],
     "enum.HeroShade.light": ["Ligero"],
     "enum.HeroShade.medium": ["Medio"],
+    "enum.HeroShade.none": ["Ninguno"],
     "enum.HeroShade.strong": ["Fuerte"],
     "enum.LinkKind.music": ["Música"],
     "enum.LinkKind.other": ["Otro"],
@@ -30739,7 +30746,9 @@
       "Se muestra en lugar del título, que los lectores de pantalla siguen leyendo. Mejor con fondo transparente."
     ],
     "field.hero.logoId.label": ["Logotipo"],
-    "field.hero.shade.help": ["Cuánto se oscurece la foto detrás del texto."],
+    "field.hero.shade.help": [
+      "Cuánto se oscurece la foto detrás del texto. Medio mantiene el texto legible sobre cualquier foto; elige menos solo si la foto es oscura donde va el texto."
+    ],
     "field.hero.shade.label": ["Oscurecimiento de la foto"],
     "field.hero.text.label": ["Texto"],
     "field.hero.videoId.help": [
@@ -40788,6 +40797,7 @@
     "enum.FormSubmissionSource.web": ["Eine Seite der Website"],
     "enum.HeroShade.light": ["Leicht"],
     "enum.HeroShade.medium": ["Mittel"],
+    "enum.HeroShade.none": ["Keine"],
     "enum.HeroShade.strong": ["Stark"],
     "enum.LinkKind.music": ["Musik"],
     "enum.LinkKind.other": ["Sonstiges"],
@@ -41337,7 +41347,9 @@
       "Wird anstelle der Überschrift gezeigt, die Screenreader weiterhin vorlesen. Am besten mit transparentem Hintergrund."
     ],
     "field.hero.logoId.label": ["Logo"],
-    "field.hero.shade.help": ["Wie stark das Foto hinter dem Text abgedunkelt wird."],
+    "field.hero.shade.help": [
+      "Wie stark das Foto hinter dem Text abgedunkelt wird. Mittel hält den Text auf jedem Foto lesbar; wählen Sie weniger nur, wenn das Foto an der Stelle des Textes dunkel ist."
+    ],
     "field.hero.shade.label": ["Abdunklung des Fotos"],
     "field.hero.text.label": ["Text"],
     "field.hero.videoId.help": [
@@ -51257,6 +51269,7 @@
     "enum.FormSubmissionSource.web": ["Una pagina del sito"],
     "enum.HeroShade.light": ["Leggera"],
     "enum.HeroShade.medium": ["Media"],
+    "enum.HeroShade.none": ["Nessuna"],
     "enum.HeroShade.strong": ["Forte"],
     "enum.LinkKind.music": ["Musica"],
     "enum.LinkKind.other": ["Altro"],
@@ -51796,7 +51809,9 @@
       "Mostrato al posto del titolo, che i lettori di schermo continuano a leggere. Meglio con sfondo trasparente."
     ],
     "field.hero.logoId.label": ["Logo"],
-    "field.hero.shade.help": ["Quanto viene scurita la foto dietro il testo."],
+    "field.hero.shade.help": [
+      "Quanto viene scurita la foto dietro il testo. Media mantiene il testo leggibile su qualsiasi foto; scegli meno solo se la foto è scura dove si trova il testo."
+    ],
     "field.hero.shade.label": ["Oscuramento della foto"],
     "field.hero.text.label": ["Testo"],
     "field.hero.videoId.help": [
@@ -61716,6 +61731,7 @@
     "enum.FormSubmissionSource.web": ["Een pagina van de website"],
     "enum.HeroShade.light": ["Licht"],
     "enum.HeroShade.medium": ["Gemiddeld"],
+    "enum.HeroShade.none": ["Geen"],
     "enum.HeroShade.strong": ["Sterk"],
     "enum.LinkKind.music": ["Muziek"],
     "enum.LinkKind.other": ["Overig"],
@@ -62255,7 +62271,9 @@
       "Getoond in plaats van de kop, die schermlezers nog steeds voorlezen. Het best met een transparante achtergrond."
     ],
     "field.hero.logoId.label": ["Logo"],
-    "field.hero.shade.help": ["Hoe sterk de foto achter de tekst wordt verdonkerd."],
+    "field.hero.shade.help": [
+      "Hoe sterk de foto achter de tekst wordt verdonkerd. Gemiddeld houdt de tekst op elke foto leesbaar; kies minder alleen als de foto donker is waar de tekst staat."
+    ],
     "field.hero.shade.label": ["Verdonkering van de foto"],
     "field.hero.text.label": ["Tekst"],
     "field.hero.videoId.help": [
@@ -72108,6 +72126,7 @@
     "enum.FormSubmissionSource.web": ["Uma página do site"],
     "enum.HeroShade.light": ["Ligeiro"],
     "enum.HeroShade.medium": ["Médio"],
+    "enum.HeroShade.none": ["Nenhum"],
     "enum.HeroShade.strong": ["Forte"],
     "enum.LinkKind.music": ["Música"],
     "enum.LinkKind.other": ["Outro"],
@@ -72647,7 +72666,9 @@
       "Mostrado em vez do título, que os leitores de ecrã continuam a ler. Melhor com fundo transparente."
     ],
     "field.hero.logoId.label": ["Logótipo"],
-    "field.hero.shade.help": ["Quanto a fotografia é escurecida por trás do texto."],
+    "field.hero.shade.help": [
+      "Quanto a fotografia é escurecida por trás do texto. Médio mantém o texto legível em qualquer fotografia; escolha menos apenas se a fotografia for escura onde fica o texto."
+    ],
     "field.hero.shade.label": ["Escurecimento da fotografia"],
     "field.hero.text.label": ["Texto"],
     "field.hero.videoId.help": [
@@ -83536,6 +83557,7 @@
     "enum.FormSubmissionSource.web": ["[Å þåĝé öƒ ţĥé ŵéƀšîţé one two three]"],
     "enum.HeroShade.light": ["[Ļîĝĥţ one]"],
     "enum.HeroShade.medium": ["[Ṁéðîûɱ one]"],
+    "enum.HeroShade.none": ["[Ñöñé one]"],
     "enum.HeroShade.strong": ["[Šţŕöñĝ one]"],
     "enum.LinkKind.music": ["[Ṁûšîç one]"],
     "enum.LinkKind.other": ["[Öţĥéŕ one]"],
@@ -84102,7 +84124,7 @@
     ],
     "field.hero.logoId.label": ["[Ļöĝö one]"],
     "field.hero.shade.help": [
-      "[Ĥöŵ ɱûçĥ ţĥé þĥöţö îš ðåŕķéñéð ƀéĥîñð ţĥé ţéẋţ. one two three four five]"
+      "[Ĥöŵ ɱûçĥ ţĥé þĥöţö îš ðåŕķéñéð ƀéĥîñð ţĥé ţéẋţ. Ṁéðîûɱ ķééþš ţĥé ţéẋţ ŕéåðåƀļé öñ åñý þĥöţö; þîçķ ļéšš öñļý ƒöŕ å þĥöţö ţĥåţ îš ðåŕķ ŵĥéŕé ţĥé ţéẋţ šîţš. one two three four five six seven eight nine ten eleven twelve]"
     ],
     "field.hero.shade.label": ["[Þĥöţö šĥåðé one two]"],
     "field.hero.text.label": ["[Ţéẋţ one]"],

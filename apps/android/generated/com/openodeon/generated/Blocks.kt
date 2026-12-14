@@ -192,6 +192,7 @@ public data class FormProps(
 
 @Serializable(with = HeroShadeSerializer::class)
 public sealed class HeroShade(public val wire: String) {
+    public data object None : HeroShade("none")
     public data object Light : HeroShade("light")
     public data object Medium : HeroShade("medium")
     public data object Strong : HeroShade("strong")
@@ -200,9 +201,10 @@ public sealed class HeroShade(public val wire: String) {
     public data class Unknown(val value: String) : HeroShade(value)
 
     public companion object {
-        public val known: List<HeroShade> get() = listOf(Light, Medium, Strong)
+        public val known: List<HeroShade> get() = listOf(None, Light, Medium, Strong)
 
         public fun fromWire(value: String): HeroShade = when (value) {
+            "none" -> None
             "light" -> Light
             "medium" -> Medium
             "strong" -> Strong
@@ -232,7 +234,7 @@ public data class HeroProps(
     @SerialName("imageId") val imageId: String? = null,
     /** Video For the video style: a short MP4 or WebM file. It plays without sound, in a loop, over the image. */
     @SerialName("videoId") val videoId: String? = null,
-    /** Photo shade How much the photo is darkened behind the text. */
+    /** Photo shade How much the photo is darkened behind the text. Medium keeps the text readable on any photo; pick less only for a photo that is dark where the text sits. */
     @SerialName("shade") val shade: HeroShade? = null,
     /** Button */
     @SerialName("link") val link: LinkTarget? = null,

@@ -15646,6 +15646,9 @@ msgstr "Leggera"
 msgid "enum.HeroShade.medium"
 msgstr "Media"
 
+msgid "enum.HeroShade.none"
+msgstr "Nessuna"
+
 msgid "enum.HeroShade.strong"
 msgstr "Forte"
 
@@ -16994,7 +16997,7 @@ msgid "field.hero.logoId.label"
 msgstr "Logo"
 
 msgid "field.hero.shade.help"
-msgstr "Quanto viene scurita la foto dietro il testo."
+msgstr "Quanto viene scurita la foto dietro il testo. Media mantiene il testo leggibile su qualsiasi foto; scegli meno solo se la foto è scura dove si trova il testo."
 
 msgid "field.hero.shade.label"
 msgstr "Oscuramento della foto"

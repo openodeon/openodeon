@@ -15646,6 +15646,9 @@ msgstr "[Ļîĝĥţ one]"
 msgid "enum.HeroShade.medium"
 msgstr "[Ṁéðîûɱ one]"
 
+msgid "enum.HeroShade.none"
+msgstr "[Ñöñé one]"
+
 msgid "enum.HeroShade.strong"
 msgstr "[Šţŕöñĝ one]"
 
@@ -16994,7 +16997,7 @@ msgid "field.hero.logoId.label"
 msgstr "[Ļöĝö one]"
 
 msgid "field.hero.shade.help"
-msgstr "[Ĥöŵ ɱûçĥ ţĥé þĥöţö îš ðåŕķéñéð ƀéĥîñð ţĥé ţéẋţ. one two three four five]"
+msgstr "[Ĥöŵ ɱûçĥ ţĥé þĥöţö îš ðåŕķéñéð ƀéĥîñð ţĥé ţéẋţ. Ṁéðîûɱ ķééþš ţĥé ţéẋţ ŕéåðåƀļé öñ åñý þĥöţö; þîçķ ļéšš öñļý ƒöŕ å þĥöţö ţĥåţ îš ðåŕķ ŵĥéŕé ţĥé ţéẋţ šîţš. one two three four five six seven eight nine ten eleven twelve]"
 
 msgid "field.hero.shade.label"
 msgstr "[Þĥöţö šĥåðé one two]"

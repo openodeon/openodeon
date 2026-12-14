@@ -15646,6 +15646,9 @@ msgstr "Licht"
 msgid "enum.HeroShade.medium"
 msgstr "Gemiddeld"
 
+msgid "enum.HeroShade.none"
+msgstr "Geen"
+
 msgid "enum.HeroShade.strong"
 msgstr "Sterk"
 
@@ -16994,7 +16997,7 @@ msgid "field.hero.logoId.label"
 msgstr "Logo"
 
 msgid "field.hero.shade.help"
-msgstr "Hoe sterk de foto achter de tekst wordt verdonkerd."
+msgstr "Hoe sterk de foto achter de tekst wordt verdonkerd. Gemiddeld houdt de tekst op elke foto leesbaar; kies minder alleen als de foto donker is waar de tekst staat."
 
 msgid "field.hero.shade.label"
 msgstr "Verdonkering van de foto"
