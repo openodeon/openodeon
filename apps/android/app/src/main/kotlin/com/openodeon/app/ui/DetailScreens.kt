@@ -126,7 +126,6 @@ import com.openodeon.app.content.ItemTypes
 import com.openodeon.app.navigation.AppLinks
 import com.openodeon.app.navigation.Destination
 import com.openodeon.app.tickets.TicketRules
-import com.openodeon.app.navigation.LinkConfig
 import com.openodeon.app.navigation.Links
 import com.openodeon.app.promos.PromoScope
 import com.openodeon.app.promos.PromoSlots
@@ -172,7 +171,7 @@ private fun rememberParticipantSessions(participantId: String): List<SessionUpse
 
 /**
  * A detail page: back in a bar whose title shows once the page's own title has scrolled away, and
- * Share at the bar's end when the item has something to send ([share]). With [photo], the page
+ * Share at the bar's end when the item has an app link ([share], which is all Share sends). With [photo], the page
  * opens on a full-width picture with its title over it ([DetailPhoto], its first item) that
  * reaches the top of the screen: the bar over it is clear, its content white on a shade of the
  * picture, and it takes its background and the title together once the picture has gone under it.
@@ -183,7 +182,7 @@ fun DetailScaffold(title: String, bottom: PaddingValues, photo: Boolean = false,
     val shell = LocalShell.current
     val actions: @Composable () -> Unit = {
         if (share != null && shell != null) {
-            IconButton(onClick = { shell.share(share) }, modifier = Modifier.testTag("detail.share")) { Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.app_share)) }
+            IconButton(onClick = { shell.share(share, title) }, modifier = Modifier.testTag("detail.share")) { Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.app_share)) }
         }
     }
     val scheme = MaterialTheme.colorScheme
@@ -414,10 +413,6 @@ private fun InfoRow(icon: ImageVector, title: String, subtitle: String?, actionI
     }
 }
 
-/** What Share sends for an item: [text], then its app link when [links] has an address for one. */
-private fun shareWithLink(links: LinkConfig, text: String, destination: Destination): String =
-    listOfNotNull(text, AppLinks.webUri(links, destination)).joinToString("\n")
-
 /**
  * An item's actions under its title: the favorite ([itemId]) across the whole width, then what
  * else the item offers ([extra]: calendar, directions, a website) as buttons in a row that wraps.
@@ -553,8 +548,7 @@ fun SessionDetail(id: String, bottom: PaddingValues) {
     }
     val held = ticketsState?.tickets.orEmpty().any { it.sessionKey == session.id }
     val booking = rememberSessionBooking(session.id)
-    val shareText = listOfNotNull(title, day?.let(formats::shortDay), formats.range(session.startsAt, session.endsAt).ifEmpty { null }, place?.name).joinToString(" · ")
-    DetailScaffold(title, bottom, photo = photo != null, share = shareWithLink(env.links, shareText, Destination.Session(session.id))) {
+    DetailScaffold(title, bottom, photo = photo != null, share = AppLinks.webUri(env.links, Destination.Session(session.id))) {
         // Its picture, when it has one, as a participant's screen has theirs.
         photo?.let { item("photo") { DetailPhoto(it, 1.5f, 360.dp, title, struck = session.cancelled) } }
         item("title") {
@@ -671,7 +665,7 @@ fun ParticipantDetail(id: String, bottom: PaddingValues) {
     val promo = shownPromo(PromoSlots.DETAIL)
     val photo = person.imageId?.takeIf { env.lookups.media[it] != null }
     val group = person.memberOfId?.let { env.lookups.participants[it] }
-    DetailScaffold(person.name, bottom, photo = photo != null, share = shareWithLink(env.links, person.name, Destination.Participant(person.id))) {
+    DetailScaffold(person.name, bottom, photo = photo != null, share = AppLinks.webUri(env.links, Destination.Participant(person.id))) {
         photo?.let { item("photo") { DetailPhoto(it, 1.2f, 420.dp, person.name) } }
         if (photo == null || group != null) item("header") {
             Column(Modifier.padding(horizontal = gutter())) {
@@ -757,7 +751,7 @@ fun ActivityDetail(id: String, bottom: PaddingValues) {
     val promo = shownPromo(PromoSlots.DETAIL)
     val photo = activity.imageId?.takeIf { env.lookups.media[it] != null }
     val typeName = type?.name?.takeIf { it.isNotBlank() }
-    DetailScaffold(activity.title, bottom, photo = photo != null, share = shareWithLink(env.links, activity.title, Destination.Activity(activity.id))) {
+    DetailScaffold(activity.title, bottom, photo = photo != null, share = AppLinks.webUri(env.links, Destination.Activity(activity.id))) {
         photo?.let { item("photo") { DetailPhoto(it, 1.5f, 360.dp, activity.title, eyebrow = typeName) } }
         if (photo == null || facts.isNotEmpty()) item("header") {
             Column(Modifier.padding(horizontal = gutter())) {
@@ -818,7 +812,7 @@ fun PlaceDetail(id: String, bottom: PaddingValues) {
     val photo = place.imageId?.takeIf { env.lookups.media[it] != null }
     val lat = place.latitude
     val lng = place.longitude
-    DetailScaffold(place.name, bottom, photo = photo != null, share = shareWithLink(env.links, place.name, Destination.Place(place.id))) {
+    DetailScaffold(place.name, bottom, photo = photo != null, share = AppLinks.webUri(env.links, Destination.Place(place.id))) {
         photo?.let { item("photo") { DetailPhoto(it, 1.5f, 360.dp, place.name, eyebrow = placeKindLabel(place.kind)) } }
         if (photo == null || parent != null) item("header") {
             Column(Modifier.padding(horizontal = gutter())) {
@@ -905,7 +899,7 @@ fun PartnerDetail(id: String, bottom: PaddingValues) {
     val website = com.openodeon.app.blocks.partnerWebsite(partner)
     val tiers = partner.tagIds.orEmpty().mapNotNull { env.lookups.tags[it]?.name }
     val linksTitle = stringResource(R.string.app_detail_links)
-    DetailScaffold(partner.name, bottom, share = website?.let { "${partner.name} $it" } ?: partner.name) {
+    DetailScaffold(partner.name, bottom) {
         item("logo") {
             PartnerLogo(
                 partner,
@@ -963,7 +957,7 @@ fun CollectionItemDetail(key: String, id: String, bottom: PaddingValues) {
     val photo = p.imageId?.takeIf { env.lookups.media[it] != null }
     // The collection names the kind of item, as a place's kind does; not twice for an item titled by it.
     val kind = item.collectionName?.takeIf { p.title.isNotBlank() }
-    DetailScaffold(item.title, bottom, photo = photo != null, share = shareWithLink(env.links, item.title, Destination.CollectionItem(key, id))) {
+    DetailScaffold(item.title, bottom, photo = photo != null, share = AppLinks.webUri(env.links, Destination.CollectionItem(key, id))) {
         photo?.let { item("photo") { DetailPhoto(it, 1.5f, 360.dp, item.title, eyebrow = kind) } }
         if (photo == null || p.subtitle != null) item("header") {
             Column(Modifier.padding(horizontal = gutter())) {

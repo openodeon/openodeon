@@ -73,7 +73,7 @@ import java.time.temporal.ChronoUnit
 data class ShellActions(
     val navigator: Navigator,
     val open: (Destination) -> Unit,
-    val share: (String) -> Unit = {},
+    val share: (link: String, subject: String?) -> Unit = { _, _ -> },
     val addToCalendar: (title: String, start: java.time.Instant, end: java.time.Instant?, location: String?) -> Unit = { _, _, _, _ -> },
     /** The last sync failed: content may be older than the server's. */
     val offline: Boolean = false,

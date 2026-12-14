@@ -123,7 +123,6 @@ import com.openodeon.app.content.CollectionCard
 import com.openodeon.app.content.ItemTypes
 import com.openodeon.app.navigation.AppLinks
 import com.openodeon.app.navigation.Destination
-import com.openodeon.app.navigation.LinkConfig
 import com.openodeon.app.navigation.Links
 import com.openodeon.app.theme.LocalIsDark
 import com.openodeon.app.theme.LocalMotion
@@ -572,8 +571,9 @@ private fun Detail(item: MapFeatureSummary, data: MapData, subtitle: String?, ca
                         Text(Links.host(link), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                if (shell != null) {
-                    OutlinedButton(onClick = { shell.share(shareText(name, data.mapId, item, env.links)) }, shape = radii.pill) {
+                val shared = AppLinks.mapUri(env.links, data.mapId, item.id)
+                if (shell != null && shared != null) {
+                    OutlinedButton(onClick = { shell.share(shared, name) }, shape = radii.pill) {
                         Icon(Icons.Rounded.Share, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.app_map_share))
@@ -662,9 +662,3 @@ private fun SmallHeading(text: String) {
     Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp).semantics { heading() })
 }
 
-/** What Share sends: the name, then the app's link to the feature, or a map address without one. */
-internal fun shareText(name: String, mapId: String?, item: MapFeatureSummary, links: LinkConfig = LinkConfig.build): String {
-    val link = AppLinks.mapUri(links, mapId, item.id)
-        ?: item.center?.let { "https://www.openstreetmap.org/?mlat=${it.latitude}&mlon=${it.longitude}#map=18/${it.latitude}/${it.longitude}" }
-    return listOfNotNull(name, link).joinToString("\n")
-}

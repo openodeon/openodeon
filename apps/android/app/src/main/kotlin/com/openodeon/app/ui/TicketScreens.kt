@@ -359,7 +359,7 @@ fun TicketDetail(id: String, bottom: PaddingValues) {
         item("actions") {
             Column(Modifier.padding(horizontal = gutter()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ticket.shareUrl?.let { url ->
-                    OutlinedButton(onClick = { shell?.share(url) }, shape = LocalRadii.current.pill, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("ticket.share")) {
+                    OutlinedButton(onClick = { shell?.share(url, null) }, shape = LocalRadii.current.pill, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("ticket.share")) {
                         Icon(Icons.Rounded.Share, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.app_tickets_share))

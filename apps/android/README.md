@@ -202,9 +202,10 @@ and performs what the core answers.
   in any case and unknown query parameters are accepted. Any listed host in any case answers,
   `<linkPath>` alone opens the app on its home. Android opens the app without
   asking only once the host's `assetlinks.json` names the app's signing certificate; until then the
-  link opens the browser. Share on a place, a session, a participant, a custom item and a map feature
-  adds the item's app link on the first host; without link hosts the map feature shares the scheme's
-  address and the others their text alone. openodeon Go claims no host and shares on the address
+  link opens the browser. Share on a place, a session, an activity, a participant, a custom item and
+  a map feature sends the item's app link on the first host and nothing else (the title is the
+  subject); without link hosts the map feature shares the scheme's address and the others have no
+  Share. openodeon Go claims no host and shares on the address
   its draft gives (the snapshot's `event.appLinkUrl`, `LinkConfig.sharing`): the link the event's
   app shares, which opens that app and never Go.
 - **The link through a Play install**: a build with link hosts, and only that build, has the
@@ -475,7 +476,7 @@ is public, its key, its title and its button's label.
 - **An item's screen** (`CollectionItemDetail`, `Route.CollectionItem`, `Destination.CollectionItem`):
   the picture, the collection's name, the title (the collection's name when the item has none), the
   subtitle, the link, "See on map" when a feature of the edition's map stands for the item, share
-  (the title, as a place shares its name), the text as paragraphs and every field as a labelled list
+  (its app link), the text as paragraphs and every field as a labelled list
   in the schema's order (`CollectionValues.entries`). A ref to an item the store holds opens its
   screen, a media ref is a picture, a web address opens in a Custom Tab, a yes/no value is a check or
   a cross that TalkBack reads as checked or not. No favourite: favourites name sessions, participants

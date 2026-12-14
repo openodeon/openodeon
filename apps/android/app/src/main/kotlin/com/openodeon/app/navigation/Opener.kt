@@ -83,8 +83,11 @@ class Opener(
         )
     }
 
-    fun share(text: String) {
-        start(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
+    /** The system's share sheet on [link], an address, with [subject] for what takes one (a mail). */
+    fun share(link: String, subject: String?) {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+        subject?.let { send.putExtra(Intent.EXTRA_SUBJECT, it) }
+        start(Intent.createChooser(send, null))
     }
 
     /** The store page of this app, for the update screens. */
