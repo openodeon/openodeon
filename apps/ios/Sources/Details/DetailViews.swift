@@ -868,6 +868,8 @@ private struct PlaceDetailBody: View {
 
 // MARK: Article
 
+/// An article's screen: its cover with the title over it (the title alone without one), its date,
+/// its body and its links.
 struct ArticleDetailView: View {
     let articleId: String
     @Environment(\.odeonTheme) private var theme
@@ -880,21 +882,26 @@ struct ArticleDetailView: View {
         DetailLoader(route: .article(articleId)) { (d: DetailData.Article) in
             let a = d.article
             DetailScroll(title: a.title) {
+                let date = a.date.map { EventTime.date($0, timeZone: timeZone, locale: t.locale) }
                 if a.coverId != nil {
-                    MediaImage(mediaId: a.coverId, seed: a.id).aspectRatio(16 / 9, contentMode: .fit)
-                        .opensPicture(a.coverId)
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    if let date = a.date {
-                        Text(EventTime.date(date, timeZone: timeZone, locale: t.locale)).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
+                    PhotoHeader(mediaId: a.coverId, seed: a.id, title: a.title)
+                    if let date {
+                        Text(date).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
+                            .padding(.horizontal, theme.margin)
                     }
-                    Text(a.title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("detail.title")
-                        .detailHeading()
+                } else {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let date {
+                            Text(date).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.muted)
+                        }
+                        Text(a.title).font(theme.font(.title, .heavy)).foregroundStyle(theme.colors.text)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("detail.title")
+                            .detailHeading()
+                    }
+                    .padding(.horizontal, theme.margin)
+                    .padding(.top, 8)
                 }
-                .padding(.horizontal, theme.margin)
-                .padding(.top, a.coverId == nil ? 8 : 0)
                 if let body = a.body, !body.isEmpty {
                     MarkdownText(markdown: body).padding(.horizontal, theme.margin)
                 }
