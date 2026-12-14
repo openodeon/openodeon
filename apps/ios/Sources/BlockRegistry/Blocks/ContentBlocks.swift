@@ -30,15 +30,20 @@ struct HeroBlockView: View {
         }
     }
 
-    /// The black behind the texts on a picture. Even `light` keeps white text at 4.5:1 over a white
-    /// picture: 0.55 black over white is #737373, 4.7:1 with white.
+    /// The black behind the texts on a picture. `medium` is the least that keeps white text at
+    /// 4.5:1 over a white picture: 0.55 black over white is #737373, 4.7:1 with white.
     private var shade: Double {
         switch p.shade {
-        case .light?: 0.55
+        case .none?: 0
+        case .light?: 0.3
         case .strong?: 0.8
-        default: 0.65
+        default: 0.55
         }
     }
+
+    /// Under `medium` the texts over a picture carry a soft shadow, which is what a bright picture
+    /// leaves them.
+    private var softShadow: Bool { shade < 0.55 }
 
     /// The logo drawn in place of the heading: a media item that is a picture.
     private var logo: MediaUpsert? {
@@ -59,21 +64,26 @@ struct HeroBlockView: View {
             .accessibilityAddTraits(.isHeader)
     }
 
+    /// The shadow of a text or a logo over a picture that is shaded less than `medium`.
+    private func soft(_ view: some View, onImage: Bool) -> some View {
+        view.shadow(color: .black.opacity(onImage && softShadow ? 0.5 : 0), radius: 4, y: 1)
+    }
+
     private func texts(onImage: Bool) -> some View {
         VStack(alignment: .leading, spacing: theme.spacing(8)) {
             if let e = p.eyebrow, !e.isEmpty {
-                Text(e).font(theme.font(.subheadline, .semibold))
-                    .foregroundStyle(onImage ? .white : theme.colors.primaryText)
+                soft(Text(e).font(theme.font(.subheadline, .semibold))
+                    .foregroundStyle(onImage ? .white : theme.colors.primaryText), onImage: onImage)
             }
             if let logo {
-                HeroLogo(media: logo, label: logoLabel) { heading(logoLabel, onImage: onImage) }
+                soft(HeroLogo(media: logo, label: logoLabel) { heading(logoLabel, onImage: onImage) }, onImage: onImage)
                     .padding(.vertical, theme.spacing(4))
             } else if let h = p.heading, !h.isEmpty {
-                heading(h, onImage: onImage)
+                soft(heading(h, onImage: onImage), onImage: onImage)
             }
             if let t = p.text, !t.isEmpty {
-                Text(t).font(theme.font(.title3, .medium, .body))
-                    .foregroundStyle(onImage ? .white : theme.colors.muted)
+                soft(Text(t).font(theme.font(.title3, .medium, .body))
+                    .foregroundStyle(onImage ? .white : theme.colors.muted), onImage: onImage)
             }
             if let link {
                 Button { actions.perform(link) } label: {
@@ -99,7 +109,7 @@ struct HeroBlockView: View {
         texts(onImage: true)
             .padding(.horizontal, theme.margin + 4)
             .padding(.bottom, 28)
-            .background(alignment: .bottom) { HeroScrim(shade: shade) }
+            .background(alignment: .bottom) { if shade > 0 { HeroScrim(shade: shade) } }
             .padding(.top, 80 + topInset)
         .frame(maxWidth: .infinity, minHeight: 420 + topInset, alignment: .bottomLeading)
         .clipped()
@@ -228,7 +238,7 @@ private struct HeroScrim: View {
                 .init(color: .black.opacity(shade * x * x * (3 - 2 * x)), location: x)
             }, startPoint: .top, endPoint: .bottom)
                 .frame(height: Self.fade)
-            LinearGradient(colors: [.black.opacity(shade), .black.opacity(min(shade + 0.1, 0.9))], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [.black.opacity(shade), .black.opacity(shade + 0.1)], startPoint: .top, endPoint: .bottom)
         }
         .padding(.top, -Self.fade)
         .allowsHitTesting(false)
