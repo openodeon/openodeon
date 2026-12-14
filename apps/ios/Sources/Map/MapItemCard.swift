@@ -118,7 +118,7 @@ struct MapItemCard: View {
                 directions(latitude: c.latitude, longitude: c.longitude)
             }
             if let url = MapLink.url(scheme: AppModel.urlScheme, web: resolved.shareLinks, mapId: content.mapId, feature: item.id) {
-                ShareLink(item: url, subject: Text(name), message: Text(name)) {
+                ShareLink(item: url, subject: Text(name)) {
                     pill(t("app.map.share"), "square.and.arrow.up")
                 }
                 .buttonStyle(PressableStyle())

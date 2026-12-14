@@ -267,6 +267,8 @@ final class AppLinkTests: XCTestCase {
         s.event.appLinkUrl = "https://fest.odeon.example/app"
         let content = Resolver.resolve(snapshot: s, store: store, locale: "en", now: Fixtures.beforeFestival)
         XCTAssertEqual(content.shareLinks?.url(.entity(entity: "participant", id: "p1"))?.absoluteString, "https://fest.odeon.example/app/participant/p1")
+        XCTAssertEqual(content.shareLinks?.url(.entity(entity: "place", id: "pl1"))?.absoluteString, "https://fest.odeon.example/app/place/pl1")
+        XCTAssertEqual(content.shareLinks?.url(.collection(key: "trucks", id: "c1"))?.absoluteString, "https://fest.odeon.example/app/collection/trucks/c1")
     }
 
     func testAClaimedTarget() {

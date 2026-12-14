@@ -28,12 +28,12 @@ private struct DetailHeading: ViewModifier {
 
 /// A detail screen's scrolling column on the theme's background. The bar is clear and its title
 /// empty while the page's own heading is in view; the title and the bar's background fade in
-/// together once that heading has scrolled under the bar, as a large title does. `share`: what the
-/// item sends, from a button at the bar's trailing end. `promo`: the screen's promo slot, which
+/// together once that heading has scrolled under the bar, as a large title does. `share`: the
+/// item's app link, all that the button at the bar's trailing end sends; none, no button. `promo`: the screen's promo slot, which
 /// `DetailPromo` shows.
 private struct DetailScroll<Content: View>: View {
     let title: String
-    var share: DetailShare?
+    var share: URL?
     var promo: PromoRequest?
     @ViewBuilder let content: () -> Content
     @Environment(\.odeonTheme) private var theme
@@ -84,11 +84,7 @@ private struct DetailScroll<Content: View>: View {
             .hidingSharedBackground()
             if let share {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Group {
-                        if let link = share.appLink { ShareLink(item: link, subject: Text(share.text), message: Text(share.text)) { shareIcon } }
-                        else if let url = share.url { ShareLink(item: url, subject: Text(share.text)) { shareIcon } }
-                        else { ShareLink(item: share.text) { shareIcon } }
-                    }
+                    ShareLink(item: share, subject: Text(title)) { Image(systemName: "square.and.arrow.up") }
                     .accessibilityLabel(t("app.share"))
                     .accessibilityIdentifier("detail.share")
                     .barItemFont()
@@ -97,16 +93,6 @@ private struct DetailScroll<Content: View>: View {
         }
     }
 
-    private var shareIcon: some View { Image(systemName: "square.and.arrow.up") }
-}
-
-/// What a detail screen's share button sends: the item's app link when the build has link hosts
-/// or the draft gives one, else `url`, else the text alone.
-private struct DetailShare {
-    var text: String
-    var url: URL?
-    /// The item's app link: `WebLinks.url` of the item's target (`ResolvedContent.shareLinks`).
-    var appLink: URL?
 }
 
 private struct SectionTitle: View {
@@ -314,7 +300,7 @@ struct SessionDetailBody: View {
         // What is on names the screen: its first activity, else the session's derived title.
         let title = d.activity?.title ?? s.title
         let facts = self.facts
-        DetailScroll(title: title, share: DetailShare(text: "\(title) · \(when(s))", appLink: content.shareLinks?.url(.entity(entity: "session", id: s.id))), promo: d.promo) {
+        DetailScroll(title: title, share: content.shareLinks?.url(.entity(entity: "session", id: s.id)), promo: d.promo) {
                 if s.imageId != nil { PhotoHeader(mediaId: s.imageId, seed: s.id, title: title, eyebrow: d.type?.name) }
                 VStack(alignment: .leading, spacing: 10) {
                     if s.imageId == nil {
@@ -472,7 +458,7 @@ struct ActivityDetailBody: View {
         let facts = [a.durationMinutes.flatMap { EventTime.length(minutes: $0, locale: t.locale) },
                      a.minimumAge.map { t("app.session.minimumAge", ("age", $0.formatted(.number.locale(t.locale)))) }].compactMap { $0 }
         let tags = a.tagIds?.compactMap { content.tags[$0] } ?? []
-        DetailScroll(title: a.title, share: DetailShare(text: a.title, appLink: content.shareLinks?.url(.entity(entity: "activity", id: a.id))), promo: d.promo) {
+        DetailScroll(title: a.title, share: content.shareLinks?.url(.entity(entity: "activity", id: a.id)), promo: d.promo) {
             if a.imageId != nil {
                 PhotoHeader(mediaId: a.imageId, seed: a.id, title: a.title, eyebrow: d.type?.name)
             } else {
@@ -801,8 +787,7 @@ struct ParticipantDetailBody: View {
 
     var body: some View {
             let p = d.participant
-            DetailScroll(title: p.name, share: DetailShare(text: p.name, url: p.links?.first.flatMap { URL(string: $0.url) },
-                                                           appLink: content.shareLinks?.url(.entity(entity: "participant", id: p.id))), promo: d.promo) {
+            DetailScroll(title: p.name, share: content.shareLinks?.url(.entity(entity: "participant", id: p.id)), promo: d.promo) {
                 PhotoHeader(mediaId: p.imageId, seed: p.id, title: p.name, placeholder: initials(p.name),
                             eyebrow: p.tagIds?.compactMap { content.tags[$0]?.name }.first)
                 FavoriteAction(itemId: FavoriteKey.participant(p.id))
@@ -852,7 +837,7 @@ private struct PlaceDetailBody: View {
 
     var body: some View {
             let p = d.place
-            DetailScroll(title: p.name, promo: d.promo) {
+            DetailScroll(title: p.name, share: content.shareLinks?.url(.entity(entity: "place", id: p.id)), promo: d.promo) {
                 PhotoHeader(mediaId: p.imageId, seed: p.id, title: p.name)
                 DetailPromo(slot: .place)
                 if let desc = p.description, !desc.isEmpty {
@@ -979,8 +964,8 @@ struct CollectionItemDetailView: View {
 /// What the core presents of an item, whole: its picture with the title over it (the
 /// collection's name when it has no title), the subtitle, its true booleans as badges, the text
 /// as paragraphs, the link out, the map when a feature of the edition's map stands for it, and
-/// its other fields, label and value, in the schema's order. No favorite and no share: an item
-/// has neither a favorite key nor a known web address.
+/// its other fields, label and value, in the schema's order, with share in the bar (its app
+/// link). No favorite: an item has no favorite key.
 struct CollectionItemScreen: View {
     let item: DetailData.CollectionItem
     @Environment(\.odeonTheme) private var theme
@@ -1001,7 +986,7 @@ struct CollectionItemScreen: View {
         // The collection's name over the title, unless it is the title.
         let eyebrow = p.title.isEmpty ? nil : card.collectionName
         let feature = edition.content.feature(targeting: "collection:\(card.key)", id: card.id)
-        DetailScroll(title: title) {
+        DetailScroll(title: title, share: content.shareLinks?.url(.collection(key: card.key, id: card.id))) {
             if p.imageId != nil {
                 PhotoHeader(mediaId: p.imageId, seed: card.id, title: title, eyebrow: eyebrow)
                 if let subtitle = p.subtitle {
