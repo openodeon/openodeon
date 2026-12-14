@@ -188,6 +188,26 @@ function pageAssets(deps: PageDeps) {
   };
 }
 
+/** What every ticket page is drawn with beside its own data: addresses, assets, strings, look. */
+function pageInput(
+  deps: PageDeps,
+  snapshot: LayoutSnapshot,
+  req: { place: TicketsPlace; whiteLabel?: boolean },
+  app: AppLook | null,
+  now: Date,
+) {
+  const prefix = snapshot.locale === snapshot.event.defaultLocale ? "" : `/${snapshot.locale}`;
+  return {
+    ...addresses(snapshot.event.id, req.place, prefix),
+    now,
+    urls: URLS,
+    assets: pageAssets(deps),
+    t: translatorOf(snapshot),
+    ...(app ? { fromApp: { theme: app.theme } } : {}),
+    ...(req.whiteLabel ? { whiteLabel: true } : {}),
+  };
+}
+
 export interface CheckoutPageRequest {
   /** The snapshot of a locale: the live web snapshot, else the app snapshot. */
   snapshotOf: (locale?: string) => Promise<LayoutSnapshot>;
@@ -232,7 +252,6 @@ export async function serveCheckoutPage(
   const { catalog, version } = await req.catalogs.of(snapshot);
   const view = await deps.store.view(snapshot, ["ticket-types", "sessions", "places", "media"]);
   const now = deps.now();
-  const prefix = snapshot.locale === snapshot.event.defaultLocale ? "" : `/${snapshot.locale}`;
   const name = deps.store.nameOf(snapshot);
   const key =
     name === undefined
@@ -265,13 +284,7 @@ export async function serveCheckoutPage(
     snapshot,
     data: view.at(now),
     catalog,
-    ...addresses(snapshot.event.id, req.place, prefix),
-    now,
-    urls: URLS,
-    assets: pageAssets(deps),
-    t: translatorOf(snapshot),
-    ...(app ? { fromApp: { theme: app.theme } } : {}),
-    ...(req.whiteLabel ? { whiteLabel: true } : {}),
+    ...pageInput(deps, snapshot, req, app, now),
   });
   const body = Buffer.from(result.html);
   const etag = etagOf(body);
@@ -318,18 +331,11 @@ async function renderTestCheckout(
 ): Promise<PageOutcome> {
   const view = await deps.store.view(snapshot, ["ticket-types", "sessions", "places", "media"]);
   const now = deps.now();
-  const prefix = snapshot.locale === snapshot.event.defaultLocale ? "" : `/${snapshot.locale}`;
   const result = renderCheckoutPage({
     snapshot,
     data: view.at(now),
     catalog,
-    ...addresses(snapshot.event.id, req.place, prefix),
-    now,
-    urls: URLS,
-    assets: pageAssets(deps),
-    t: translatorOf(snapshot),
-    ...(app ? { fromApp: { theme: app.theme } } : {}),
-    ...(req.whiteLabel ? { whiteLabel: true } : {}),
+    ...pageInput(deps, snapshot, req, app, now),
   });
   const body = Buffer.from(result.html);
   return {
@@ -373,19 +379,12 @@ export async function serveOrderPage(deps: PageDeps, req: OrderPageRequest): Pro
   const app = req.fromApp ? await appLookOf(deps, req.appSnapshotOf, snapshot.locale) : null;
   const view = await deps.store.view(snapshot, ["media"]);
   const now = deps.now();
-  const prefix = snapshot.locale === snapshot.event.defaultLocale ? "" : `/${snapshot.locale}`;
   const input = {
     snapshot,
     data: view.at(now),
     token: req.token,
     eventId: snapshot.event.id,
-    ...addresses(snapshot.event.id, req.place, prefix),
-    now,
-    urls: URLS,
-    assets: pageAssets(deps),
-    t: translatorOf(snapshot),
-    ...(app ? { fromApp: { theme: app.theme } } : {}),
-    ...(req.whiteLabel ? { whiteLabel: true } : {}),
+    ...pageInput(deps, snapshot, req, app, now),
   };
   const result = req.kind === "order" ? renderOrderPage(input) : renderTicketPage(input);
   return {

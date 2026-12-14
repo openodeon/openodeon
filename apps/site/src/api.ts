@@ -148,6 +148,30 @@ export function apiClient(apiUrl: string, fetchFn: Fetch = fetch) {
   const get = async <T>(path: string, params: Record<string, string | undefined>): Promise<T> =>
     (await read<T>(path, params)).value;
 
+  /**
+   * Posts JSON for a visitor, with the address and user agent they came with. Throws an
+   * `ApiError` unless the server answers with a success.
+   */
+  const postFor = async (
+    visitor: { forwardedFor?: string; userAgent?: string },
+    path: string,
+    query: string,
+    body: unknown,
+  ): Promise<void> => {
+    const res = await send(`${path}${query}`, {
+      method: "POST",
+      headers: {
+        ...headers,
+        "content-type": "application/json",
+        ...(visitor.forwardedFor ? { "x-forwarded-for": visitor.forwardedFor } : {}),
+        ...(visitor.userAgent ? { "user-agent": visitor.userAgent } : {}),
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) throw await failure(res, path);
+  };
+
   return {
     /** The event a hostname serves, or null when no event answers at it. */
     async host(name: string): Promise<SiteHost | null> {
@@ -242,19 +266,7 @@ export function apiClient(apiUrl: string, fetchFn: Fetch = fetch) {
       },
       visitor: { forwardedFor?: string; userAgent?: string },
     ): Promise<void> {
-      const path = `/v1/forms/${encodeURIComponent(formId)}/submissions`;
-      const res = await send(path, {
-        method: "POST",
-        headers: {
-          ...headers,
-          "content-type": "application/json",
-          ...(visitor.forwardedFor ? { "x-forwarded-for": visitor.forwardedFor } : {}),
-          ...(visitor.userAgent ? { "user-agent": visitor.userAgent } : {}),
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      if (!res.ok) throw await failure(res, path);
+      await postFor(visitor, `/v1/forms/${encodeURIComponent(formId)}/submissions`, "", body);
     },
     /** Passes a hit of the website to the server. Throws an `ApiError` unless counted. */
     async hit(
@@ -262,19 +274,7 @@ export function apiClient(apiUrl: string, fetchFn: Fetch = fetch) {
       body: Record<string, unknown>,
       visitor: { forwardedFor?: string; userAgent?: string },
     ): Promise<void> {
-      const path = "/v1/hits";
-      const res = await send(`${path}?event=${encodeURIComponent(eventId)}`, {
-        method: "POST",
-        headers: {
-          ...headers,
-          "content-type": "application/json",
-          ...(visitor.forwardedFor ? { "x-forwarded-for": visitor.forwardedFor } : {}),
-          ...(visitor.userAgent ? { "user-agent": visitor.userAgent } : {}),
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      if (!res.ok) throw await failure(res, path);
+      await postFor(visitor, "/v1/hits", `?event=${encodeURIComponent(eventId)}`, body);
     },
     /** A map's tile file as the server answers it, whatever the status. `path` starts with `/`. */
     mapTiles: (path: string, requestHeaders: Record<string, string>, method = "GET") =>
