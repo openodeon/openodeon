@@ -8,11 +8,12 @@
  *
  * - Single-flight: a request that arrives while the same response is being computed waits for that
  *   computation and shares its result (the JSON text, its entity tag and its gzip bytes). When the
- *   result cannot be given to it (a change was heard since the computation started, or it was not
- *   settled), the request joins the next computation of the key, started after the first one ended
+ *   result cannot be given to it (a change was heard since the computation started, it was not
+ *   settled, or it failed), the request joins the next computation of the key, started after the first one ended
  *   and so after every request waiting on it arrived: such a computation is valid for each of
  *   them as it would be for a request of its own. A key runs one computation at a time, a herd
- *   included, plus requests whose shared computation failed (each computes its own).
+ *   included, plus requests whose next computation could not be given to them either (each
+ *   computes its own).
  * - A cache: a computed response is served again until a change of its feed is heard, and for at
  *   most `ttlMs` after its computation started (default 30 s), bounded by entries and bytes,
  *   least recently used first out. While gates are open the same first syncs and deltas are asked
@@ -205,16 +206,17 @@ export class FeedResponses {
    * comment), else computed for this request alone. `keep: false` shares a computation with the
    * requests in flight and stores nothing: for a response that also depends on what no
    * notification announces and must not be late, as the snapshot pointer does on the date.
+   * `joining` is called before the request waits for a computation another request started.
    */
   async read(
     key: string,
     compute: () => Promise<ComputedFeed>,
-    o: { keep?: boolean } = {},
+    o: { keep?: boolean; joining?: () => void } = {},
   ): Promise<FeedResponseBody> {
     const arrived = this.#o.now();
     const tick = ++this.#ticks;
     if (!(await this.#o.sync())) return this.#alone(compute);
-    return this.#shared(key, compute, arrived, tick, o.keep !== false);
+    return this.#shared(key, compute, arrived, tick, o.keep !== false, o.joining);
   }
 
   async #shared(
@@ -223,6 +225,7 @@ export class FeedResponses {
     arrived: number,
     tick: number,
     keep: boolean,
+    joining?: () => void,
   ): Promise<FeedResponseBody> {
     const hit = this.#entries.get(key);
     if (hit) {
@@ -240,9 +243,11 @@ export class FeedResponses {
     for (let round = 0; round < 2; round++) {
       const flight = this.#flights.get(key);
       if (!flight || flight.startSeq < this.#floor) return this.#start(key, compute, keep);
+      joining?.();
       const entry = await flight.promise.catch(() => null);
-      // Errors are shared with no one: the request computes its own.
-      if (!entry) return this.#alone(compute);
+      // Errors are shared with no one. The requests that waited on a failed computation go to the
+      // next one of the key, which one of them starts: a herd stays one computation.
+      if (!entry) continue;
       // Checked once the scope is known. A change heard since the flight started (even after this
       // request arrived), or a response that was not settled, sends the request to the next
       // computation of the key.

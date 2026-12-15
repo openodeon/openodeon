@@ -321,7 +321,7 @@ describe("FeedResponses", () => {
     expect((await t.cache.read("j", t.instant("j2"))).text).toBe("j2");
   });
 
-  it("shares errors with no one: each request computes its own", async () => {
+  it("shares errors with no one: the requests that waited share the next computation", async () => {
     const t = setup();
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
@@ -330,11 +330,14 @@ describe("FeedResponses", () => {
       throw new Error("boom");
     };
     const first = t.cache.read("k", failing);
-    const joiner = t.cache.read("k", t.instant("fine"));
+    const fine = t.computation("fine");
+    const joiners = Array.from({ length: 5 }, () => t.cache.read("k", fine.compute));
     await tick();
     release();
     await expect(first).rejects.toThrow("boom");
-    expect((await joiner).text).toBe("fine");
+    fine.release();
+    expect((await Promise.all(joiners)).map((j) => j.text)).toEqual(Array(5).fill("fine"));
+    expect(t.calls()).toBe(1);
   });
 
   it("keeps at most maxEntries, least recently used out", async () => {

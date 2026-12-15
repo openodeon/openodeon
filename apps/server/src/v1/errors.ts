@@ -47,7 +47,7 @@ export const errorSchema = z
           .number()
           .int()
           .optional()
-          .describe("Seconds until a rate limit lets the caller in again (429 `rate_limited`)"),
+          .describe("Seconds until the caller may ask again (429 `rate_limited`, 503 `sync_busy`)"),
       })
       .catchall(z.unknown()),
   })
@@ -74,7 +74,7 @@ export function errors(...statuses: ErrorStatus[]) {
     422: "A referenced resource does not exist, or what was sent failed a check",
     429: "Too many requests (`rate_limited`, with `Retry-After`)",
     502: "A service the server called failed (`payment_provider_unavailable`)",
-    503: "The organization is suspended (`organization_suspended`)",
+    503: "The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)",
   };
   return Object.fromEntries(statuses.map((s) => [s, errorResponse(text[s]!)]));
 }

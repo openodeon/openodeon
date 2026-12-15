@@ -27,12 +27,14 @@ import {
 } from "@openodeon/schema";
 import type { Context } from "hono";
 import { parseAccept } from "hono/utils/accept";
+import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { boundedCompress } from "./compress.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
-import { errors } from "./errors.ts";
+import { errors, retrying } from "./errors.ts";
 import { etagHeader, ifNoneMatchHeader } from "./openapi.ts";
+import { turns, TurnsFull } from "./turns.ts";
 
 const IMMUTABLE = "public, max-age=31536000, immutable";
 const REVALIDATE = "public, no-cache";
@@ -77,6 +79,48 @@ function picksGzip(c: Context<V1Env>): boolean {
 
 /** Route namespaces: responses of two registrations (other media URLs) never mix. */
 let namespaces = 0;
+
+/**
+ * Feed and pointer computations running at once in this process, and how they wait (`turns`).
+ * Feeds are public and a request chooses its cursor and limit, so a caller can ask for responses
+ * nobody shares; each costs a transaction and several milliseconds of the process's one thread.
+ * With two at a time the thread's queue stays short, so every other request is answered between
+ * them. A change of a festival's feeds is some sixty computations (each feed in each locale,
+ * whatever the number of apps), which two slots finish within a second or two.
+ *
+ * Callers take turns by address prefix (/24, /48), so the responses one address asks for delay
+ * another's by one computation, not by its whole queue. A computation requests share waits at
+ * the turn of each address that waits for it, and runs at the first. A computation that has waited 5 seconds
+ * is refused with 503 `sync_busy` and a `Retry-After` of 1 to 5 seconds; so is a prefix with 1,000
+ * waiting and anyone while 10,000 wait, which bounds memory. A website's server is one address:
+ * it asks for every feed of its events at once and gets what two slots compute in 5 seconds.
+ * Feeds and pointers queue apart, so a flood of one does not refuse the other.
+ *
+ * Not covered: a flood from more prefixes than a legitimate caller can wait behind. That is for
+ * what stands in front of the server.
+ */
+const COMPUTATIONS = { max: 2, waitMs: 5_000, perCaller: 1_000, waiting: 10_000 };
+
+function computations() {
+  const t = turns(COMPUTATIONS);
+  const caller = (c: Context<V1Env>) => core.truncateIp(clientAddress(c)) ?? "";
+  return {
+    /** `task` at the caller's turn. `id` names a computation other requests may wait for. */
+    async run<T>(c: Context<V1Env>, task: () => Promise<T>, id?: string): Promise<T> {
+      try {
+        return await t.run(caller(c), task, id);
+      } catch (err) {
+        if (!(err instanceof TurnsFull)) throw err;
+        // `retrying` at the call makes the header of it.
+        throw new core.ServiceError("sync_busy", 503, {
+          retryAfter: 1 + Math.floor(Math.random() * 5),
+        });
+      }
+    },
+    /** The caller waits for the computation `id`: it takes the first of their turns. */
+    join: (c: Context<V1Env>, id: string) => t.join(id, caller(c)),
+  };
+}
 
 const weakTag = (text: string) =>
   `W/"${createHash("sha256").update(text).digest("base64url").slice(0, 27)}"`;
@@ -144,6 +188,8 @@ type SyncDeps = Pick<
 
 export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
   const namespace = ++namespaces;
+  const feedTurn = computations();
+  const pointerTurn = computations();
   // Gzip with bounded memory: a herd's responses do not each hold a zlib state.
   app.use("/feeds/*", boundedCompress());
   app.use("/snapshots/*", boundedCompress());
@@ -231,7 +277,9 @@ export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
           vary: `${CLIENT_HEADER}, Accept-Encoding`,
         };
         if (!feeds) {
-          const text = JSON.stringify(await core.collectionFeed(db, binding, req));
+          const text = JSON.stringify(
+            await retrying(c, () => feedTurn.run(c, () => core.collectionFeed(db, binding, req))),
+          );
           return conditionalJson(c, text, weakTag(text), headers);
         }
         // Everything the response depends on. The edition fixes the organization and
@@ -245,17 +293,27 @@ export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
           limit ?? core.FEED_LIMIT_DEFAULT,
           req.proto,
         ]);
-        const body = await feeds.read(shareKey, async () => {
-          const page = await core.collectionFeedPage(db, binding, req);
-          const text = JSON.stringify(page.feed);
-          return {
-            text,
-            etag: weakTag(text),
-            scope: page.scope,
-            collection: name,
-            settled: page.settled,
-          };
-        });
+        const body = await retrying(c, () =>
+          feeds.read(
+            shareKey,
+            async () => {
+              const page = await feedTurn.run(
+                c,
+                () => core.collectionFeedPage(db, binding, req),
+                shareKey,
+              );
+              const text = JSON.stringify(page.feed);
+              return {
+                text,
+                etag: weakTag(text),
+                scope: page.scope,
+                collection: name,
+                settled: page.settled,
+              };
+            },
+            { joining: () => feedTurn.join(c, shareKey) },
+          ),
+        );
         if (!body.gzip || matches(c.req.header("if-none-match"), body.etag) || !picksGzip(c)) {
           return conditionalJson(c, body.text, body.etag, headers);
         }
@@ -350,26 +408,32 @@ export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
           req.surface ?? "app",
           req.platform ?? null,
         ]);
-        const shared = await feeds.read(
-          key,
-          async () => {
-            const s = await core.scopedSnapshot(db, binding, req);
-            return {
-              text: JSON.stringify(s.pointer),
-              etag: "",
-              settled: s.settled,
-              scopes: [
-                { kind: "org", id: s.scope.orgId },
-                { kind: "event", id: s.scope.eventId },
-                ...(s.scope.editionId ? [{ kind: "edition" as const, id: s.scope.editionId }] : []),
-              ],
-            };
-          },
-          { keep: false },
+        const shared = await retrying(c, () =>
+          feeds.read(
+            key,
+            async () => {
+              const s = await pointerTurn.run(c, () => core.scopedSnapshot(db, binding, req), key);
+              return {
+                text: JSON.stringify(s.pointer),
+                etag: "",
+                settled: s.settled,
+                scopes: [
+                  { kind: "org", id: s.scope.orgId },
+                  { kind: "event", id: s.scope.eventId },
+                  ...(s.scope.editionId
+                    ? [{ kind: "edition" as const, id: s.scope.editionId }]
+                    : []),
+                ],
+              };
+            },
+            { keep: false, joining: () => pointerTurn.join(c, key) },
+          ),
         );
         text = shared.text;
       } else {
-        text = JSON.stringify(await core.currentSnapshot(db, binding, req));
+        text = JSON.stringify(
+          await retrying(c, () => pointerTurn.run(c, () => core.currentSnapshot(db, binding, req))),
+        );
       }
       c.header("cache-control", "no-cache");
       c.header("vary", CLIENT_HEADER);

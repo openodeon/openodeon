@@ -245,6 +245,45 @@ describe("shared feed responses", () => {
     expect(after.joined + after.hits - before.joined - before.hits).toBe(49);
   });
 
+  it("refuse an address the responses nobody shares past its queue, and no other address", async () => {
+    const shared = sharingApp({ ttlMs: 300 });
+    await shared.live.listener.ready;
+    const from = (address: string) => ({ ...appClient(1), "x-forwarded-for": address });
+    // Each limit and locale is a response of its own: two compute, 1,000 of the address wait,
+    // the others are refused. Another address asks meanwhile.
+    const flood = Array.from({ length: 1100 }, (_, i) =>
+      shared.get(
+        feedPath(editions.a, { limit: (i % 1000) + 1, locale: i < 1000 ? "en" : "fr" }),
+        from("203.0.113.7"),
+      ),
+    );
+    // The last response the flood asked for, which waits behind all of its others: for another
+    // address it is computed at that address's turn.
+    const sharedWithFlood = shared.get(
+      feedPath(editions.a, { limit: 1000, locale: "en" }),
+      from("198.51.100.1"),
+    );
+    const other = shared.get(feedPath(editions.b, { limit: 800 }), from("198.51.100.1"));
+    let halfway = false;
+    void flood[500]!.then(() => (halfway = true));
+    expect((await other).status).toBe(200);
+    expect((await sharedWithFlood).status).toBe(200);
+    expect(halfway).toBe(false);
+    const answers = await Promise.all(flood);
+    const refused = answers.filter((r) => r.status === 503);
+    expect(refused.length).toBeGreaterThan(0);
+    expect(answers.filter((r) => r.status === 200)).toHaveLength(1100 - refused.length);
+    expect(await json<unknown>(refused[0]!)).toEqual({
+      error: { code: "sync_busy", retryAfter: expect.any(Number) },
+    });
+    expect(Number(refused[0]!.headers.get("retry-after"))).toBeGreaterThanOrEqual(1);
+    // A herd of one request is one computation, whatever its size.
+    const same = await Promise.all(
+      Array.from({ length: 400 }, () => shared.get(feedPath(editions.a), from("203.0.113.7"))),
+    );
+    expect(same.every((r) => r.status === 200)).toBe(true);
+  });
+
   it("answer If-None-Match from the shared entity tag", async () => {
     const shared = sharingApp({ ttlMs: 300 });
     await shared.live.listener.ready;

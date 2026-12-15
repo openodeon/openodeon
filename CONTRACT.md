@@ -342,6 +342,7 @@ Rules for particular feeds:
 - `full` is true when the response reads the feed from the start: the request had no `since`, or one of another epoch.
 - Clients keep their state and merge it by `updatedAt`. The offline store replaces a feed when a `full` response arrives in a newer `epoch`. It keeps a locale's feeds for the edition of its stored snapshot and for the editions that snapshot lists (`event.editions`), those as `<feed>@<edition id>`. It drops the feeds of an edition the stored snapshot no longer names, ignores a page requested for any other, and refuses a response or a snapshot whose `proto` is not the one it asked in. A refill swaps the new records in on the page that does not say `more`.
 - Responses carry a weak `ETag`, answer `If-None-Match` with 304, and are gzipped when the client accepts it.
+- A server process computes two feed responses at a time, and two snapshot pointers, however many requests share each one. Computations take turns by the address prefix (/24, /48) of the requests that wait for them, one per prefix in rotation. One that has waited 5 seconds is answered `503 sync_busy` with `Retry-After` between 1 and 5 seconds, as is a prefix with 1,000 waiting and anyone while 10,000 wait. Clients treat it as any failed read.
 
 ### Slugs
 

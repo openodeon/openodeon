@@ -58,7 +58,7 @@ export type ErrorSchema = {
       code: string;
     }>;
     /**
-     * Seconds until a rate limit lets the caller in again (429 `rate_limited`)
+     * Seconds until the caller may ask again (429 `rate_limited`, 503 `sync_busy`)
      */
     retryAfter?: number;
     [key: string]: unknown;
@@ -25805,7 +25805,7 @@ export interface Api {
      * - 410: Gone: what the request names has expired
      * - 413: Body too large
      * - 422: A referenced resource does not exist, or what was sent failed a check
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     uploadWithLink(
       body: NonNullable<RequestInit["body"]>,
@@ -26720,7 +26720,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     orderChallenge(id: string, options?: RequestOptions): Promise<FormChallenge>;
     /**
@@ -26734,7 +26734,7 @@ export interface Api {
      * - 400: Invalid request
      * - 404: Not found
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     lookupOrders(id: string, body: OrderLookup, options?: RequestOptions): Promise<void>;
     /**
@@ -26752,7 +26752,7 @@ export interface Api {
      * - 413: Body too large
      * - 422: A referenced resource does not exist, or what was sent failed a check
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     createOrder(id: string, body: OrderCreate, options?: RequestOptions): Promise<HeldOrder>;
     /**
@@ -26764,7 +26764,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     getOrder(
       id: string,
@@ -26788,7 +26788,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     releaseOrder(id: string, token: string, options?: RequestOptions): Promise<void>;
     /**
@@ -26803,7 +26803,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 422: A referenced resource does not exist, or what was sent failed a check
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     updateOrder(
       id: string,
@@ -26825,7 +26825,7 @@ export interface Api {
      * - 422: A referenced resource does not exist, or what was sent failed a check
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
      * - 502: A service the server called failed (`payment_provider_unavailable`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     payOrder(
       id: string,
@@ -26843,7 +26843,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 404: Not found
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     confirmOrder(
       id: string,
@@ -26865,7 +26865,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     orderCalendar(
       id: string,
@@ -26887,7 +26887,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     getTicket(
       id: string,
@@ -26913,7 +26913,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 422: A referenced resource does not exist, or what was sent failed a check
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     updateTicket(
       id: string,
@@ -26932,7 +26932,7 @@ export interface Api {
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
      * - 409: Conflict
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     passSessions(
       id: string,
@@ -26959,7 +26959,7 @@ export interface Api {
      * - 409: Conflict
      * - 422: A referenced resource does not exist, or what was sent failed a check
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     bookSession(
       id: string,
@@ -26985,7 +26985,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     cancelBooking(
       id: string,
@@ -27011,7 +27011,7 @@ export interface Api {
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     checkCode(id: string, body: CodeCheckInput, options?: RequestOptions): Promise<CodeCheck>;
     /**
@@ -27024,7 +27024,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     availability(
       id: string,
@@ -27048,7 +27048,7 @@ export interface Api {
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
      * - 409: Conflict
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     checkout(
       id: string,
@@ -28754,7 +28754,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 400: Invalid request
      * - 401: Not signed in
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     pair(body: CheckInPair, options?: RequestOptions): Promise<CheckInPaired>;
     /**
@@ -28766,7 +28766,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 401: Not signed in
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     device(options?: RequestOptions): Promise<CheckInDeviceSelf>;
     /**
@@ -28778,7 +28778,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 401: Not signed in
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     sync(
       params?: {
@@ -28802,7 +28802,7 @@ export interface Api {
      * - 401: Not signed in
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     scan(
       body: CheckInScanInput,
@@ -28824,7 +28824,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 400: Invalid request
      * - 401: Not signed in
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     upload(body: CheckInUpload, options?: RequestOptions): Promise<CheckInUploadResult>;
     /**
@@ -28837,7 +28837,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 400: Invalid request
      * - 401: Not signed in
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     undo(
       body: CheckInUndo,
@@ -28871,7 +28871,7 @@ export interface Api {
      * - 401: Not signed in
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     search(
       params?: {
@@ -28895,7 +28895,7 @@ export interface Api {
      * - 401: Not signed in
      * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     deviceCounts(id: string, options?: RequestOptions): Promise<CheckInCounts>;
     /**
@@ -29338,7 +29338,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     claimOrder(
       id: string,
@@ -29362,7 +29362,7 @@ export interface Api {
      * - 400: Invalid request
      * - 401: Not signed in
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     claimCode(
       id: string,
@@ -29387,7 +29387,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     dropOrder(id: string, orderId: string, options?: RequestOptions): Promise<void>;
     /**
@@ -29400,7 +29400,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 401: Not signed in
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     tickets(
       id: string,
@@ -29425,7 +29425,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     claimTicket(
       id: string,
@@ -29450,7 +29450,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     dropTicket(id: string, ticketId: string, options?: RequestOptions): Promise<void>;
     /**
@@ -29466,7 +29466,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     passSessions(
       id: string,
@@ -29494,7 +29494,7 @@ export interface Api {
      * - 409: Conflict
      * - 422: A referenced resource does not exist, or what was sent failed a check
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     bookSession(
       id: string,
@@ -29521,7 +29521,7 @@ export interface Api {
      * - 404: Not found
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     cancelBooking(
       id: string,
@@ -29545,7 +29545,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 401: Not signed in
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     email(id: string, options?: RequestOptions): Promise<DeviceEmail>;
     /**
@@ -29561,7 +29561,7 @@ export interface Api {
      * - 409: Conflict
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
      * - 502: A service the server called failed (`payment_provider_unavailable`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     requestEmailCode(id: string, body: DeviceEmailRequest, options?: RequestOptions): Promise<void>;
     /**
@@ -29574,7 +29574,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 401: Not signed in
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     removeEmail(id: string, options?: RequestOptions): Promise<void>;
     /**
@@ -29589,7 +29589,7 @@ export interface Api {
      * - 401: Not signed in
      * - 422: A referenced resource does not exist, or what was sent failed a check
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     verifyEmail(
       id: string,
@@ -29616,7 +29616,7 @@ export interface Api {
      * - 404: Not found
      * - 413: Body too large
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     record(
       body: Hit,
@@ -36545,7 +36545,7 @@ export interface Api {
      *
      * Fails with an `OdeonApiError`:
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     host(
       params: {
@@ -37104,7 +37104,7 @@ export interface Api {
      * - 400: Invalid request
      * - 404: Not found
      * - 429: Too many requests (`rate_limited`, with `Retry-After`)
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     linkClaim(
       params: {
@@ -38012,7 +38012,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     sessions(
       params: {
@@ -38041,7 +38041,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     participants(
       params: {
@@ -38070,7 +38070,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     activities(
       params: {
@@ -38099,7 +38099,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     activityTypes(
       params: {
@@ -38128,7 +38128,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     places(
       params: {
@@ -38157,7 +38157,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     categories(
       params: {
@@ -38186,7 +38186,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     seasons(
       params: {
@@ -38215,7 +38215,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     tags(
       params: {
@@ -38244,7 +38244,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     partners(
       params: {
@@ -38273,7 +38273,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     articles(
       params: {
@@ -38302,7 +38302,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     faqs(
       params: {
@@ -38331,7 +38331,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     pages(
       params: {
@@ -38360,7 +38360,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     media(
       params: {
@@ -38389,7 +38389,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     forms(
       params: {
@@ -38418,7 +38418,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     promos(
       params: {
@@ -38447,7 +38447,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     maps(
       params: {
@@ -38476,7 +38476,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     mapFeatures(
       params: {
@@ -38505,7 +38505,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     collections(
       params: {
@@ -38534,7 +38534,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     ticketTypes(
       params: {
@@ -38563,7 +38563,7 @@ export interface Api {
      * - 304: Not modified (If-None-Match)
      * - 400: Invalid request
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     collection(
       key: string,
@@ -38594,7 +38594,7 @@ export interface Api {
      * - 400: Invalid request
      * - 404: Not found
      * - 409: Conflict
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     current(
       params?: {
@@ -38628,7 +38628,7 @@ export interface Api {
      * Fails with an `OdeonApiError`:
      * - 304: Not modified (If-None-Match)
      * - 404: Not found
-     * - 503: The organization is suspended (`organization_suspended`)
+     * - 503: The organization is suspended (`organization_suspended`), or the server has too many feed or pointer responses to compute (`sync_busy`, with `Retry-After`)
      */
     get(
       name: string,
