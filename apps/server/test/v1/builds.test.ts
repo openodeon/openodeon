@@ -3,7 +3,11 @@
  * starting a build as a person, the agent protocol from claim to upload, leases, cancelling,
  * rollouts with their stop, and what never shows: secrets in answers, logs and the audit log.
  */
+import { execFileSync } from "node:child_process";
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { seedFixtures, type Build } from "@openodeon/core";
 import { BUNDLED_FEEDS, buildManifestSchema, contentName } from "@openodeon/schema";
 import pg from "pg";
@@ -20,6 +24,8 @@ let editor: string;
 let orgId: string;
 let eventId: string;
 let iconId: string;
+/** The platforms the server asked a build runner for, in order. */
+const woken: string[] = [];
 
 const ADMIN = { "x-odeon-client": "admin/0.0.0" };
 const P8 = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
@@ -33,6 +39,38 @@ const STORE_PASSWORD = "store-pass-0123456789";
 const KEY_PASSWORD = "key-pass-0123456789";
 /** A line of the RSA key, as a tool might print it. */
 const RSA_LINE = RSA.split("\n")[3]!;
+
+/** A certificate and its key as a build lane makes them: the key in PEM, the certificate in DER. */
+function distCert(): { privateKey: string; certificate: string } {
+  const dir = mkdtempSync(join(tmpdir(), "odeon-cert-"));
+  const key = join(dir, "key.pem");
+  const cer = join(dir, "cert.cer");
+  execFileSync(
+    "openssl",
+    [
+      "req",
+      "-x509",
+      "-newkey",
+      "rsa:2048",
+      "-nodes",
+      "-days",
+      "30",
+      "-subj",
+      "/CN=Apple Distribution: Fest (TEAM123456)",
+      "-keyout",
+      key,
+      "-outform",
+      "DER",
+      "-out",
+      cer,
+    ],
+    { stdio: "ignore" },
+  );
+  return {
+    privateKey: readFileSync(key, "utf8"),
+    certificate: readFileSync(cer).toString("base64"),
+  };
+}
 
 async function req(path: string, init: Parameters<Server["request"]>[1] = {}) {
   return s.request(path, { cookie, ...init, headers: { ...ADMIN, ...init.headers } });
@@ -87,7 +125,12 @@ const start = (id: string, as = cookie) =>
   s.request(`/v1/builds/${id}/start`, { method: "POST", cookie: as, headers: ADMIN });
 
 beforeAll(async () => {
-  s = await testServer(undefined, {});
+  s = await testServer(undefined, {
+    buildWake: async (platform) => {
+      woken.push(platform);
+      return true;
+    },
+  });
   owner = new pg.Pool({ connectionString: s.ownerUrl });
   cookie = await s.signIn("owner@builds.test");
   orgId = await s.createOrg(cookie, "builds");
@@ -230,6 +273,14 @@ describe("builds", () => {
     await feedSettled(s.pool);
     const started = await ok<Build>(await start(d.id));
     expect(started).toMatchObject({ state: "requested", version: "1.0.0", buildNumber: 1 });
+    // A started build asks for a runner at once. The sweep asks again for one that has waited
+    // long enough (here: at all) and not too long.
+    expect(woken).toEqual(["ios"]);
+    const waiting = async (min: number, max: number) =>
+      (await s.pool.query("SELECT platform FROM odeon_builds_waiting($1, $2)", [min, max])).rows;
+    expect(await waiting(0, 7200)).toEqual([{ platform: "ios" }]);
+    expect(await waiting(300, 7200)).toEqual([]);
+    expect(await waiting(0, 0)).toEqual([]);
     const m = await ok<{ sha256: string; manifest: Record<string, unknown> }>(
       await req(`/v1/builds/${d.id}/manifest`),
     );
@@ -292,6 +343,60 @@ describe("builds", () => {
       await job(agentToken, c, "/credentials"),
     );
     expect(creds.credentials[0]).toMatchObject({ kind: "asc_api_key", values: { p8: P8 } });
+    // The event has no distribution certificate yet: the build makes one and stores it, checked
+    // against its key, and the builds that follow are given it.
+    expect(creds.credentials.map((x) => x.kind)).toEqual(["asc_api_key"]);
+    const made = distCert();
+    const storeCert = (body: unknown) =>
+      job(agentToken, c, "/credentials/apple_dist_cert", { method: "PUT", json: body });
+    const mismatch = await storeCert({ ...made, privateKey: distCert().privateKey });
+    expect(mismatch.status).toBe(422);
+    expect(await json(mismatch)).toEqual({
+      error: { code: "invalid_credential", field: "privateKey" },
+    });
+    await ok(await storeCert(made));
+    const again = await ok<typeof creds>(await job(agentToken, c, "/credentials"));
+    expect(again.credentials.find((x) => x.kind === "apple_dist_cert")?.values).toMatchObject({
+      source: "agent",
+      privateKey: made.privateKey,
+      certificate: made.certificate,
+    });
+    const shown = await req(`/v1/app-identity/credentials?event=${eventId}`);
+    const shownText = await shown.clone().text();
+    expect(shownText).not.toContain(made.privateKey.split("\n")[2]);
+    expect((await json<{ appleDistCert: unknown }>(shown)).appleDistCert).toMatchObject({
+      source: "agent",
+      name: "Apple Distribution: Fest (TEAM123456)",
+      serial: expect.stringMatching(/^[0-9A-F]+$/),
+      expiresAt: expect.stringMatching(/^\d{4}-\d\d-\d\dT[\d:]+Z$/),
+      fileSha256: null,
+      readable: true,
+    });
+    // A person may store their own instead, as a .p12: only what recognizes the file is shown.
+    const p12 = Buffer.concat([Buffer.from([0x30, 0x82]), randomBytes(64)]);
+    const own = await ok<{ appleDistCert: Record<string, unknown> }>(
+      await req(`/v1/app-identity/credentials/apple_dist_cert?event=${eventId}`, {
+        method: "PUT",
+        json: { p12: p12.toString("base64"), password: "p12-pass-0123456789" },
+      }),
+    );
+    expect(own.appleDistCert).toMatchObject({
+      source: "upload",
+      serial: null,
+      fileSha256: createHash("sha256").update(p12).digest("hex"),
+    });
+    expect(
+      (
+        await req(`/v1/app-identity/credentials/apple_dist_cert?event=${eventId}`, {
+          method: "PUT",
+          json: {
+            p12: Buffer.from("not a p12 file, just some text here").toString("base64"),
+            password: "",
+          },
+        })
+      ).status,
+    ).toBe(422);
+    await ok(await storeCert(made));
     await ok(await job(agentToken, c, "/status", { method: "POST", json: { state: "building" } }));
     await ok(
       await job(agentToken, c, "/logs", {
@@ -370,13 +475,118 @@ describe("builds", () => {
     expect(await json(stopped)).toEqual({ error: { code: "build_cancelled" } });
   });
 
-  it("fail what an agent held when it claims again", async () => {
+  it("are built by several machines on one token at once", async () => {
+    const a = await draft({ platform: "ios", dryRun: true });
+    const b = await draft({ platform: "ios", dryRun: true });
+    await ok(await start(a.id));
+    await ok(await start(b.id));
+    const c1 = (await claim(agentToken))!;
+    const c2 = (await claim(agentToken))!;
+    expect([c1.buildId, c2.buildId].sort()).toEqual([a.id, b.id].sort());
+    // Each holds its own: the second claim took nothing from the first.
+    for (const c of [c1, c2]) {
+      await ok(
+        await job(agentToken, c, "/status", { method: "POST", json: { state: "building" } }),
+      );
+      await ok(await job(agentToken, c, "/status", { method: "POST", json: { state: "built" } }));
+    }
+    expect(await ok<Build>(await req(`/v1/builds/${a.id}`))).toMatchObject({ state: "built" });
+    expect(await ok<Build>(await req(`/v1/builds/${b.id}`))).toMatchObject({ state: "built" });
+  });
+
+  it("sign with the certificate another event on the same Apple team has", async () => {
+    const other = await ok<{ id: string }>(
+      await req("/v1/events", {
+        method: "POST",
+        json: {
+          name: { en: "Second" },
+          slug: "second-fest",
+          perpetual: false,
+          locales: { defaultLocale: "en", enabledLocales: ["en"] },
+        },
+      }),
+      201,
+    );
+    const certOf = async (event: string) =>
+      (
+        await ok<{ appleDistCert: { serial: string | null; source: string } | null }>(
+          await req(`/v1/app-identity/credentials?event=${event}`),
+        )
+      ).appleDistCert;
+    const first = await certOf(eventId);
+    expect(first?.source).toBe("agent");
+    const rows = async () =>
+      (
+        await owner.query(
+          "SELECT event_id FROM app_store_credentials WHERE kind = 'apple_dist_cert'",
+        )
+      ).rows.map((r: { event_id: string }) => r.event_id);
+    expect(await rows()).toEqual([eventId]);
+    // The same team: the event takes the certificate. Another team, or none: it does not.
+    const { createDb, withOrg } = await import("@openodeon/db");
+    const { adoptTeamDistCert, createSecretBox } = await import("@openodeon/core");
+    const box = createSecretBox(s.secrets);
+    const adopt = () =>
+      withOrg(createDb(s.pool), orgId, (tx) => adoptTeamDistCert(tx, box, orgId, other.id));
+    expect(await adopt()).toBeNull();
+    const team = (
+      await owner.query("SELECT apple_team_id FROM app_identities WHERE event_id = $1", [eventId])
+    ).rows[0].apple_team_id as string;
+    await ok(
+      await req(`/v1/app-identity?event=${other.id}`, {
+        method: "PATCH",
+        json: { iosBundleId: "org.example.second", appleTeamId: team },
+      }),
+    );
+    expect(await adopt()).toBe(eventId);
+    expect(await certOf(other.id)).toEqual({ ...first, updatedAt: expect.any(String) });
+    // It has one now: nothing more to take.
+    expect(await adopt()).toBeNull();
+  });
+
+  it("are queued again when the machine failed, and never when the build did", async () => {
+    const fail = async (c: Claim, error: string) =>
+      ok<{ state: string }>(
+        await job(agentToken, c, "/status", { method: "POST", json: { state: "failed", error } }),
+      );
+    // The build's own failure ends it.
+    const own = await draft({ platform: "ios", dryRun: true });
+    await ok(await start(own.id));
+    expect((await fail((await claim(agentToken))!, "lane_build_failed")).state).toBe("failed");
+    expect(await claim(agentToken)).toBeNull();
+
+    // The machine's queues it again, with a machine started for it, three attempts in all. Each
+    // attempt's log goes on after the one before.
     const d = await draft({ platform: "ios", dryRun: true });
     await ok(await start(d.id));
-    expect((await claim(agentToken))!.buildId).toBe(d.id);
-    expect(await claim(agentToken)).toBeNull();
-    const b = await ok<Build>(await req(`/v1/builds/${d.id}`));
-    expect(b).toMatchObject({ state: "failed", error: "agent_restarted" });
+    woken.length = 0;
+    const first = (await claim(agentToken))!;
+    expect(first).toMatchObject({ buildId: d.id, attempt: 1, logFrom: 0 });
+    await ok(
+      await job(agentToken, first, "/logs", {
+        method: "POST",
+        json: { from: 0, lines: ["a", "b"] },
+      }),
+    );
+    expect((await fail(first, "agent_error")).state).toBe("requested");
+    expect(woken).toEqual(["ios"]);
+    expect(await ok<Build>(await req(`/v1/builds/${d.id}`))).toMatchObject({
+      state: "requested",
+      error: null,
+    });
+    // The first machine's job token is over.
+    expect((await job(agentToken, first, "/heartbeat", { method: "POST" })).status).toBe(409);
+    const second = (await claim(agentToken))!;
+    expect(second).toMatchObject({ buildId: d.id, attempt: 2, logFrom: 2 });
+    expect((await fail(second, "http_error")).state).toBe("requested");
+    const third = (await claim(agentToken))!;
+    expect(third.attempt).toBe(3);
+    expect((await fail(third, "agent_error")).state).toBe("failed");
+    expect(await ok<Build>(await req(`/v1/builds/${d.id}`))).toMatchObject({
+      state: "failed",
+      error: "agent_error",
+      attempts: 3,
+    });
   });
 
   it("are rolled out to a ring, and a stopped rollout is not claimed", async () => {

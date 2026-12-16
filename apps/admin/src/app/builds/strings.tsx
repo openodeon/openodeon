@@ -66,9 +66,17 @@ export function BuildStateBadge({ state }: { state: BuildState }) {
 
 /** Why a build failed, as the server and the agent name it, said to the person with what to do. */
 export const BUILD_FAILURES: Record<string, MessageDescriptor> = {
-  agent_restarted: msg(
-    "admin.app.builds.failure.agent_restarted",
-    "The agent building it restarted, so the build was dropped. Start a new build.",
+  dist_cert_not_stored: msg(
+    "admin.app.builds.failure.dist_cert_not_stored",
+    "The build made a new Apple distribution certificate and could not store it. Revoke that certificate in the Apple developer account, then start a new build.",
+  ),
+  agent_stopped: msg(
+    "admin.app.builds.failure.agent_stopped",
+    "The build machine was stopped while building it. Start a new build.",
+  ),
+  uploaded_not_recorded: msg(
+    "admin.app.builds.failure.uploaded_not_recorded",
+    "The build reached the store, but this could not be recorded here. Check it in the store account before starting another build.",
   ),
   claim_expired: msg(
     "admin.app.builds.failure.claim_expired",

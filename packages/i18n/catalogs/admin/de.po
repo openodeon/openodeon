@@ -349,8 +349,8 @@ msgstr "Warum er fehlgeschlagen ist"
 msgid "admin.app.builds.failure.agent_error"
 msgstr "Der Agent ist auf einen unerwarteten Fehler gestoßen. Die Meldung steht im Log."
 
-msgid "admin.app.builds.failure.agent_restarted"
-msgstr "Der Agent, der ihn gebaut hat, wurde neu gestartet, daher wurde der Build verworfen. Starten Sie einen neuen Build."
+msgid "admin.app.builds.failure.agent_stopped"
+msgstr "Die Build-Maschine wurde während des Builds gestoppt. Starten Sie einen neuen Build."
 
 msgid "admin.app.builds.failure.claim_expired"
 msgstr "Die Build-Rechner haben während des Builds dreimal nicht mehr geantwortet. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
@@ -360,6 +360,9 @@ msgstr "Store-Zugangsdaten wurden nach dem Start des Builds entfernt. Richten Si
 
 msgid "admin.app.builds.failure.credentials_unreadable"
 msgstr "Store-Zugangsdaten müssen neu eingegeben werden (der Geheimschlüssel der Installation hat sich geändert). Ersetzen Sie sie unter Store-Konten."
+
+msgid "admin.app.builds.failure.dist_cert_not_stored"
+msgstr "Der Build hat ein neues Apple-Verteilungszertifikat erstellt und konnte es nicht speichern. Widerrufen Sie dieses Zertifikat im Apple-Entwicklerkonto und starten Sie dann einen neuen Build."
 
 msgid "admin.app.builds.failure.lane_build_failed"
 msgstr "Signieren oder Kompilieren ist fehlgeschlagen. Das Log nennt den Grund: oft ein Zertifikat, ein Profil oder die App-ID im Store-Konto."
@@ -381,6 +384,9 @@ msgstr "Das Rollout, zu dem er gehörte, wurde gestoppt, bevor ein Agent ihn üb
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "Auf dem Build-Rechner sind andere Versionen von Xcode, JDK, Node oder fastlane installiert, als der Build verlangt. Das Log nennt sie."
+
+msgid "admin.app.builds.failure.uploaded_not_recorded"
+msgstr "Der Build hat den Store erreicht, das konnte hier aber nicht vermerkt werden. Prüfen Sie ihn im Store-Konto, bevor Sie einen weiteren Build starten."
 
 msgid "admin.app.builds.failure_code"
 msgstr "Code: {code}"
@@ -2242,6 +2248,42 @@ msgstr "App-Store-Connect-API-Schlüssel"
 msgid "admin.app.store_credentials.asc_help"
 msgstr "Ein Team-Schlüssel mit der Rolle App Manager, aus App Store Connect > Users and Access > Integrations. Damit wird die App signiert und zu TestFlight oder zur Prüfung hochgeladen."
 
+msgid "admin.app.store_credentials.cert"
+msgstr "Apple-Verteilungszertifikat"
+
+msgid "admin.app.store_credentials.cert_auto"
+msgstr "Wird beim ersten Build erstellt"
+
+msgid "admin.app.store_credentials.cert_expired"
+msgstr "{when}, abgelaufen: Der nächste Build erstellt ein neues"
+
+msgid "admin.app.store_credentials.cert_expires"
+msgstr "Läuft ab"
+
+msgid "admin.app.store_credentials.cert_file_sha"
+msgstr "Datei-SHA-256"
+
+msgid "admin.app.store_credentials.cert_from_build"
+msgstr "Von einem Build erstellt"
+
+msgid "admin.app.store_credentials.cert_from_upload"
+msgstr "Von Hand hinterlegt"
+
+msgid "admin.app.store_credentials.cert_help"
+msgstr "Signiert die iOS-App. Der erste Build erstellt eines mit dem App Store Connect API-Schlüssel und bewahrt es hier für die folgenden Builds auf. Apple erlaubt einem Team nur wenige: Wenn Ihres bereits alle hat, hinterlegen Sie ein eigenes. Das Entfernen hier widerruft es bei Apple nicht."
+
+msgid "admin.app.store_credentials.cert_name"
+msgstr "Zertifikat"
+
+msgid "admin.app.store_credentials.cert_own"
+msgstr "Eigenes verwenden"
+
+msgid "admin.app.store_credentials.cert_serial"
+msgstr "Seriennummer"
+
+msgid "admin.app.store_credentials.cert_source"
+msgstr "Herkunft"
+
 msgid "admin.app.store_credentials.issuer_help"
 msgstr "Wird in App Store Connect über der Liste der Schlüssel angezeigt."
 
@@ -2274,6 +2316,24 @@ msgstr "{file}, {size}. SHA-256 {sha}…"
 
 msgid "admin.app.store_credentials.keystore_sha"
 msgstr "Keystore-SHA-256"
+
+msgid "admin.app.store_credentials.p12"
+msgstr "Zertifikatsdatei (.p12)"
+
+msgid "admin.app.store_credentials.p12_help"
+msgstr "Ein Apple-Distribution-Zertifikat, mit seinem privaten Schlüssel aus der Schlüsselbundverwaltung exportiert."
+
+msgid "admin.app.store_credentials.p12_invalid"
+msgstr "Diese Datei ist kein .p12-Zertifikatsexport."
+
+msgid "admin.app.store_credentials.p12_password"
+msgstr "Exportpasswort"
+
+msgid "admin.app.store_credentials.p12_password_help"
+msgstr "Das Passwort, das Sie beim Export gewählt haben. Leer lassen, wenn Sie keines gesetzt haben."
+
+msgid "admin.app.store_credentials.p12_pick"
+msgstr ".p12-Datei wählen"
 
 msgid "admin.app.store_credentials.play"
 msgstr "Play-Dienstkonto"

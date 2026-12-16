@@ -1,4 +1,5 @@
 export {
+  adoptTeamDistCert,
   createAppIdentityService,
   credentialContext,
   eventOrg,
@@ -20,6 +21,7 @@ export {
   LOG_LINES_MAX,
   logInputSchema,
   MAX_ATTEMPTS,
+  RETRYABLE_ERRORS,
   reviewInputSchema,
   statusInputSchema,
   type AgentCaller,
@@ -39,8 +41,10 @@ export {
   type RolloutService,
 } from "./rollouts.ts";
 export {
+  agentDistCertInputSchema,
   androidUploadKeyInputSchema,
   appIdentityInputSchema,
+  appleDistCertInputSchema,
   appIdentitySchema,
   ascApiKeyInputSchema,
   buildDraftBodySchema,

@@ -464,8 +464,8 @@ msgid "admin.app.builds.failure.agent_error"
 msgstr "The agent hit an error it did not expect. The log has its message."
 
 #: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.agent_restarted"
-msgstr "The agent building it restarted, so the build was dropped. Start a new build."
+msgid "admin.app.builds.failure.agent_stopped"
+msgstr "The build machine was stopped while building it. Start a new build."
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.failure.claim_expired"
@@ -478,6 +478,10 @@ msgstr "A store credential was removed after the build started. Set it up again 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.failure.credentials_unreadable"
 msgstr "A store credential must be entered again (the install's secrets key changed). Replace it in Store accounts."
+
+#: apps/admin/src/app/builds/strings.tsx
+msgid "admin.app.builds.failure.dist_cert_not_stored"
+msgstr "The build made a new Apple distribution certificate and could not store it. Revoke that certificate in the Apple developer account, then start a new build."
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.failure.lane_build_failed"
@@ -506,6 +510,10 @@ msgstr "The rollout it belonged to was stopped before an agent took it."
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "The build machine has other versions of Xcode, the JDK, Node or fastlane than the build asks for. The log names them."
+
+#: apps/admin/src/app/builds/strings.tsx
+msgid "admin.app.builds.failure.uploaded_not_recorded"
+msgstr "The build reached the store, but this could not be recorded here. Check it in the store account before starting another build."
 
 #: apps/admin/src/app/builds/build.tsx
 msgid "admin.app.builds.failure_code"
@@ -2991,6 +2999,54 @@ msgid "admin.app.store_credentials.asc_help"
 msgstr "A team key with the App Manager role, from App Store Connect > Users and Access > Integrations. It signs the app and uploads it to TestFlight or for review."
 
 #: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert"
+msgstr "Apple distribution certificate"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_auto"
+msgstr "Made by the first build"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_expired"
+msgstr "{when}, expired: the next build makes a new one"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_expires"
+msgstr "Expires"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_file_sha"
+msgstr "File SHA-256"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_from_build"
+msgstr "Made by a build"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_from_upload"
+msgstr "Stored by hand"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_help"
+msgstr "Signs the iOS app. The first build makes one with the App Store Connect API key and keeps it here for the builds that follow. Apple allows a team only a few: if yours already has them all, store one of your own. Removing it here does not revoke it at Apple."
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_name"
+msgstr "Certificate"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_own"
+msgstr "Use my own"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_serial"
+msgstr "Serial number"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.cert_source"
+msgstr "Origin"
+
+#: apps/admin/src/app/settings/store.tsx
 msgid "admin.app.store_credentials.issuer_help"
 msgstr "Shown above the list of keys in App Store Connect."
 
@@ -3033,6 +3089,30 @@ msgstr "{file}, {size}. SHA-256 {sha}…"
 #: apps/admin/src/app/settings/store.tsx
 msgid "admin.app.store_credentials.keystore_sha"
 msgstr "Keystore SHA-256"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12"
+msgstr "Certificate file (.p12)"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12_help"
+msgstr "An Apple Distribution certificate exported with its private key from Keychain Access."
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12_invalid"
+msgstr "This file is not a .p12 certificate export."
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12_password"
+msgstr "Export password"
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12_password_help"
+msgstr "The password you chose when you exported it. Leave empty if you set none."
+
+#: apps/admin/src/app/settings/store.tsx
+msgid "admin.app.store_credentials.p12_pick"
+msgstr "Choose the .p12 file"
 
 #: apps/admin/src/app/settings/store.tsx
 msgid "admin.app.store_credentials.play"

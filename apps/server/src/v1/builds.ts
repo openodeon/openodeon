@@ -23,6 +23,7 @@ import {
   androidUploadKeyInputSchema,
   appIdentityInputSchema,
   appIdentitySchema,
+  appleDistCertInputSchema,
   ascApiKeyInputSchema,
   buildDraftBodySchema,
   buildDraftUpdateSchema,
@@ -54,7 +55,12 @@ const manifestResponseSchema = z
   .openapi("BuildManifestResponse");
 
 const credentialInputSchema = z
-  .union([ascApiKeyInputSchema, androidUploadKeyInputSchema, playServiceAccountInputSchema])
+  .union([
+    ascApiKeyInputSchema,
+    androidUploadKeyInputSchema,
+    playServiceAccountInputSchema,
+    appleDistCertInputSchema,
+  ])
   .openapi("StoreCredentialInput");
 
 export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "builds">) {
@@ -127,7 +133,7 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
       tags: ["builds"],
       summary: "Store a store credential of an event's apps",
       description:
-        "Needs `credentials:manage`. `asc_api_key`: an App Store Connect API key (`issuerId`, `keyId`, `p8`). `android_upload_key`: the upload keystore (`keystore` base64, `storePassword`, `keyAlias`, `keyPassword`). `play_service_account`: a service account with access to the Play Console (`serviceAccount`). Sealed at rest, never returned, never logged; `422 invalid_credential` names the field that is wrong.",
+        "Needs `credentials:manage`. `asc_api_key`: an App Store Connect API key (`issuerId`, `keyId`, `p8`). `android_upload_key`: the upload keystore (`keystore` base64, `storePassword`, `keyAlias`, `keyPassword`). `play_service_account`: a service account with access to the Play Console (`serviceAccount`). `apple_dist_cert`: an Apple Distribution certificate with its key (`p12` base64, `password`), only for an organizer who brings their own: without one the first real iOS build makes it and stores it. Sealed at rest, never returned, never logged; `422 invalid_credential` names the field that is wrong.",
       ...access.member("credentials:manage"),
       request: { params: kindParam, query: eventQuery, body: body(credentialInputSchema) },
       responses: {

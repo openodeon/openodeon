@@ -1,36 +1,54 @@
 # odeon-build-agent
 
-Builds the native apps of an openodeon install on a Mac you control, for the organizers' own App Store and Play accounts. The agent pulls work: it needs no inbound connection, so the Mac can sit outside the server's network, behind NAT, on a desk.
+Builds one native app of an openodeon install, for the organizer's own App Store or Play account, on a machine started for that build: a CI runner. The server starts the machine when a build needs one; the agent claims the build, builds it, and the machine goes away. It pulls its work and needs no inbound connection.
 
 ## What it does
 
-1. Claims the oldest build a person started in the admin, for a platform it builds.
+1. Claims the oldest build a person started in the admin, for a platform it builds. With nothing to build it exits.
 2. Checks the frozen manifest against its sha256 and its schema, and the toolchain against the manifest's pins (Node, Xcode, JDK, fastlane majors).
 3. Downloads every file the manifest names (bundled content, icon, launch image), checks each against its sha256 and writes the tenant directory in its workspace.
-4. For a real build only, fetches the build's store credentials. They stay in memory and in the environment of fastlane; the Android upload keystore is the one file written (mode 0600, in the workspace's `secrets/`). iOS signing uses an ephemeral keychain named after the build.
-5. Runs `fastlane <ios|android> dry_run`, or `build` then `upload` (`fastlane/Fastfile`).
+4. For a real build only, fetches the build's store credentials. They stay in memory and in the environment of fastlane; the files written are the Android upload keystore and, while it is imported, the iOS distribution certificate (mode 0600, in the workspace's `secrets/`). iOS signing uses an ephemeral keychain named after the build.
+5. Runs `fastlane <ios|android> dry_run`, or `build` then `upload` (`fastlane/Fastfile`). When the iOS `build` lane had to make a distribution certificate, the agent stores it on the server before the upload (Store accounts, below).
 6. Sends its log lines with every credential masked (the server masks them again), its state, and what it built (names, sizes, sha256).
 7. Removes the workspace, the secret files and the keychain, whatever happened.
 
-A heartbeat renews the build's lease every few minutes. If the agent dies, the lease runs out and another agent (or the same one, restarted) takes the build again, up to three attempts. If a person cancels the build, the running lane is stopped. An agent builds one app at a time.
+A heartbeat renews the build's lease every few minutes. If a person cancels the build, the running lane is stopped. Any number of machines build at once on one token, each the build it claimed.
+
+A build is started again by itself only when the machine failed, never when the build did:
+
+| What happened | Then |
+|---|---|
+| The machine died: its lease ran out | queued again, and the server starts another machine within ten minutes |
+| The agent broke or lost the server (`agent_error`, `http_error`, `internal`) | queued again, with a machine started at once |
+| A lane failed (`lane_build_failed`, `lane_upload_failed`), a credential is missing, the manifest or a file does not match, the toolchain differs, the certificate could not be stored | failed: another attempt would fail the same way. A person starts a new build |
+| The machine was stopped by a person (`agent_stopped`: its run was cancelled or timed out) | failed. The lane is stopped and the workspace, the secret files and the keychain are removed first |
+| The upload went through and the server could not be told (`uploaded_not_recorded`, after five tries) | failed, and never built again: the store has the build, and a second upload of its number would be refused |
+
+Three attempts at most, then the build fails (`claim_expired`, or the agent's code). Each attempt's log follows the one before in the build's log.
 
 ## Set it up
 
-On the Mac:
+The machine, when it starts, needs:
 
-- Xcode (the major the server pins, `BUILD_TOOLCHAIN` in `packages/core/src/builds/service.ts`), `xcodegen`, `jq`
-- JDK 17 and the Android SDK (`ANDROID_HOME`)
-- Rust with the iOS and Android targets (the Rust core's XCFramework and AAR are built on first use, see `crates/bindings-uniffi`)
+- for iOS, a Mac with Xcode (the major the server pins, `BUILD_TOOLCHAIN` in `packages/core/src/builds/service.ts`), `xcodegen`, `jq`
+- for Android, JDK 17 and the Android SDK (`ANDROID_HOME`); Linux will do
+- Rust with the platform's targets, or the Rust core already built (the XCFramework or the AAR, see `crates/bindings-uniffi`)
 - Node 24 and pnpm, fastlane 2
-- a checkout of the openodeon release the server runs, `pnpm install` at its root
+- a checkout of the openodeon release the server runs, `pnpm install --filter '@openodeon/build-agent...'` at its root
 
-On the server, an instance admin issues the agent's token, shown once:
+On the server:
 
-```sh
-curl -X POST https://api.example.org/v1/instance/build-agents \
-  -H 'content-type: application/json' --cookie "$SESSION" \
-  -d '{ "name": "mac-mini-1", "platforms": ["ios", "android"] }'
-```
+1. An instance admin issues the agent's token, shown once:
+
+   ```sh
+   curl -X POST https://api.example.org/v1/instance/build-agents \
+     -H 'content-type: application/json' --cookie "$SESSION" \
+     -d '{ "name": "runners", "platforms": ["ios", "android"] }'
+   ```
+
+2. `ODEON_BUILD_HOOK_URL` names what starts a machine, with `ODEON_BUILD_HOOK_TOKEN` and `ODEON_BUILD_HOOK_BODY` if it needs them (`apps/server/src/build-wake.ts`). The server posts there once for each build that needs a machine: when a person starts it, when it is queued again, and every ten minutes for a build no machine came for (fifteen minutes after it was requested, for an hour). The call names the platform and nothing of the build. A machine started for a build another one took finds nothing and stops.
+
+Nothing is kept on the machine between builds, which is why the iOS distribution certificate lives on the server (Store accounts, below).
 
 `POST /v1/instance/build-agents/{id}/revoke` stops a token at once.
 
@@ -38,23 +56,22 @@ curl -X POST https://api.example.org/v1/instance/build-agents \
 
 ```sh
 export ODEON_BUILD_AGENT_TOKEN=odeon_ba_...
-export ANDROID_HOME=~/Library/Android/sdk
-node apps/build-agent/src/main.ts run --server https://api.example.org
+node apps/build-agent/src/main.ts run --server https://api.example.org --platform ios
 ```
+
+It claims one build, builds it and exits: 0 when it built or there was nothing to build, 1 when the build failed, 2 when the server refused the token.
 
 | Option | |
 |---|---|
-| `--platform ios,android` | what this Mac builds (default: both, narrowed to what the token allows) |
+| `--platform ios,android` | what this machine builds (default: both, narrowed to what the token allows) |
 | `--dry-run` | builds unsigned (an iOS simulator app, an Android debug APK), uploads nothing and asks for no credentials, whatever the manifest says. No store account needed |
-| `--once` | claims one build, or none, and exits; the exit code is 1 when it failed |
-| `--keep` | keeps each workspace for debugging (secret files are removed regardless) |
-| `--work-dir <dir>` | where workspaces go (default: the system's temporary directory) |
+| `--keep` | keeps the workspace for debugging (secret files are removed regardless) |
+| `--work-dir <dir>` | where the workspace goes (default: the system's temporary directory) |
+| `--fastlane <path>` | the fastlane executable (default: `fastlane` on `PATH`) |
 | `--skip-toolchain-check` | builds when the tools differ from the manifest's pins |
 | `--insecure` | allows plain http to another machine (only http to this machine is allowed otherwise) |
 
-The token is read from the environment only, so it never shows in `ps`, and it is removed from the environment fastlane and Gradle see.
-
-Run it under `launchd` to keep it going. Logs go to stdout and to the build's log in the admin.
+The token is read from the environment only, so it never shows in `ps`, and it is removed from the environment fastlane and Gradle see. Logs go to stdout and to the build's log in the admin.
 
 `node apps/build-agent/src/main.ts bundle ios <api-url> <event-id|event-slug> [out-dir]` fetches an event's bundled content with the shared `scripts/bundle-content.sh`, for building an app by hand. The event's id names it on every request; a slug, the form typed by hand, names it for the first one only, and the manifest holds the event's id.
 
@@ -78,7 +95,8 @@ Build one by hand: `ODEON_TENANT_DIR=<dir> xcodegen generate` in `apps/ios`, or 
 
 The organizer owns the accounts. Their credentials are entered in the admin (`PUT /v1/app-identity/credentials/{kind}?event=`), sealed in the database and sent only to the agent holding a real build of that event:
 
-- `asc_api_key`: an App Store Connect API key with the App Manager role (issuer id, key id, `.p8`). The `build` lane fetches or creates the distribution certificate and the App Store profile through the API.
+- `asc_api_key`: an App Store Connect API key with the App Manager role (issuer id, key id, `.p8`). The `build` lane fetches or creates the App Store profile through the API.
+- `apple_dist_cert`: the Apple Distribution certificate the iOS app is signed with, and its private key. Nobody has to enter it. The first real iOS build finds none, makes one with the API key, and the agent stores it (`PUT /v1/build-agent/jobs/{id}/credentials/apple_dist_cert`); the builds that follow sign with it. A build whose stored certificate expired or was revoked makes a new one and stores that. Apple allows a team only a few distribution certificates: an organizer whose team already holds them all stores one of their own in the admin instead, as a `.p12` with its export password. A build that made a certificate and could not store it fails with `dist_cert_not_stored`, and that certificate is to be revoked in the Apple developer account. The certificate is the Apple team's: an event's first build takes the one another event of the organization on the same team already has, and each event's card shows it. A certificate the lane made is stored even when the lane then fails.
 - `android_upload_key`: the upload keystore with its passwords and alias. Play App Signing holds the app signing key.
 - `play_service_account`: a Google Cloud service account invited to the Play Console with release rights.
 

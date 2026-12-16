@@ -1,7 +1,12 @@
 /**
  * Store accounts, a tab of the app's settings for `credentials:manage`: the App Store
- * Connect API key, the Android upload keystore with its passwords, and the Play service account,
- * each a write-only card like the push credentials. Only a real build's agent ever receives them.
+ * Connect API key, the Apple distribution certificate, the Android upload keystore with its
+ * passwords, and the Play service account, each a write-only card like the push credentials. Only
+ * a real build's agent ever receives them.
+ *
+ * The distribution certificate is the one nobody has to enter: the first real iOS build makes
+ * it and stores it, and its card then shows which one the builds sign with. A person may store
+ * their own instead, or remove it so that the next build makes another.
  */
 import { msg } from "@openodeon/i18n";
 import type { StoreCredentials } from "@openodeon/sdk";
@@ -53,6 +58,39 @@ export const SC = {
     "admin.app.store_credentials.issuer_invalid",
     "An issuer id looks like 57246542-96fe-1a63-e053-0824d011072a.",
   ),
+  certName: msg("admin.app.store_credentials.cert", "Apple distribution certificate"),
+  certHelp: msg(
+    "admin.app.store_credentials.cert_help",
+    "Signs the iOS app. The first build makes one with the App Store Connect API key and keeps it here for the builds that follow. Apple allows a team only a few: if yours already has them all, store one of your own. Removing it here does not revoke it at Apple.",
+  ),
+  certAuto: msg("admin.app.store_credentials.cert_auto", "Made by the first build"),
+  certOwn: msg("admin.app.store_credentials.cert_own", "Use my own"),
+  certLabel: msg("admin.app.store_credentials.cert_name", "Certificate"),
+  certSerial: msg("admin.app.store_credentials.cert_serial", "Serial number"),
+  certExpires: msg("admin.app.store_credentials.cert_expires", "Expires"),
+  certExpired: msg(
+    "admin.app.store_credentials.cert_expired",
+    "{when}, expired: the next build makes a new one",
+  ),
+  certSource: msg("admin.app.store_credentials.cert_source", "Origin"),
+  certFromBuild: msg("admin.app.store_credentials.cert_from_build", "Made by a build"),
+  certFromUpload: msg("admin.app.store_credentials.cert_from_upload", "Stored by hand"),
+  certFileSha: msg("admin.app.store_credentials.cert_file_sha", "File SHA-256"),
+  p12: msg("admin.app.store_credentials.p12", "Certificate file (.p12)"),
+  p12Help: msg(
+    "admin.app.store_credentials.p12_help",
+    "An Apple Distribution certificate exported with its private key from Keychain Access.",
+  ),
+  p12Pick: msg("admin.app.store_credentials.p12_pick", "Choose the .p12 file"),
+  p12Invalid: msg(
+    "admin.app.store_credentials.p12_invalid",
+    "This file is not a .p12 certificate export.",
+  ),
+  p12Password: msg("admin.app.store_credentials.p12_password", "Export password"),
+  p12PasswordHelp: msg(
+    "admin.app.store_credentials.p12_password_help",
+    "The password you chose when you exported it. Leave empty if you set none.",
+  ),
   uploadName: msg("admin.app.store_credentials.upload_key", "Android upload key"),
   uploadHelp: msg(
     "admin.app.store_credentials.upload_key_help",
@@ -92,9 +130,12 @@ export function StoreCredentialsScreen() {
 
 function StoreCredentialCards() {
   const t = useT();
+  const f = useFormat();
   const { org } = useOrg();
   const { event } = useEventCtx();
   const qc = useQueryClient();
+  // When the page opened: what an expiry date is compared with.
+  const [now] = useState(() => Date.now());
   const q = useQuery(storeCredentialsQuery(org.id, event.id));
   if (q.isLoading) return <Loading shape="cards" count={3} />;
   if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
@@ -133,6 +174,52 @@ function StoreCredentialCards() {
           />
         )}
         onRemove={() => remove("asc_api_key")}
+      />
+      <CredentialCard
+        testId="store-credential-dist-cert"
+        name={t(SC.certName)}
+        icon={<PlatformMark platform="ios" />}
+        description={t(SC.certHelp)}
+        canManage
+        optional={{ badge: t(SC.certAuto), setUp: t(SC.certOwn) }}
+        state={
+          c.appleDistCert
+            ? {
+                updatedAt: c.appleDistCert.updatedAt,
+                readable: c.appleDistCert.readable,
+                parts: [
+                  {
+                    label: t(SC.certSource),
+                    value: t(
+                      c.appleDistCert.source === "agent" ? SC.certFromBuild : SC.certFromUpload,
+                    ),
+                  },
+                  ...(c.appleDistCert.name
+                    ? [{ label: t(SC.certLabel), value: c.appleDistCert.name }]
+                    : []),
+                  ...(c.appleDistCert.serial
+                    ? [{ label: t(SC.certSerial), value: c.appleDistCert.serial }]
+                    : []),
+                  ...(c.appleDistCert.expiresAt
+                    ? [
+                        {
+                          label: t(SC.certExpires),
+                          value:
+                            Date.parse(c.appleDistCert.expiresAt) < now
+                              ? t(SC.certExpired, { when: f.date(c.appleDistCert.expiresAt) })
+                              : f.date(c.appleDistCert.expiresAt),
+                        },
+                      ]
+                    : []),
+                  ...(c.appleDistCert.fileSha256
+                    ? [{ label: t(SC.certFileSha), value: c.appleDistCert.fileSha256 }]
+                    : []),
+                ],
+              }
+            : null
+        }
+        renderForm={(done) => <DistCertForm onSaved={set} done={done} />}
+        onRemove={() => remove("apple_dist_cert")}
       />
       <CredentialCard
         testId="store-credential-upload-key"
@@ -273,6 +360,93 @@ function AscForm({
           setV((x) => ({ ...x, p8, ...(id && !x.keyId ? { keyId: id } : {}) }));
         }}
       />
+    </CredentialForm>
+  );
+}
+
+function DistCertForm({
+  onSaved,
+  done,
+}: {
+  onSaved: (c: StoreCredentials) => void;
+  done: () => void;
+}) {
+  const t = useT();
+  const f = useFormat();
+  const { event } = useEventCtx();
+  const input = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<{ name: string; bytes: Uint8Array; sha: string } | null>(null);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | undefined>();
+  return (
+    <CredentialForm
+      name={t(SC.certName)}
+      onDone={done}
+      submit={async () => {
+        // A .p12 is a DER sequence; what it holds is checked by the build that imports it.
+        const bad = !file
+          ? t(SECRET_ERRORS.empty)
+          : file.bytes.length < 32 || file.bytes[0] !== 0x30
+            ? t(SC.p12Invalid)
+            : undefined;
+        setError(bad);
+        if (bad || !file) return false;
+        onSaved(
+          await identityApi.putCredential(event.id, "apple_dist_cert", {
+            p12: toBase64(file.bytes),
+            password,
+          }),
+        );
+        return true;
+      }}
+    >
+      <Field
+        label={t(SC.p12)}
+        help={t(SC.p12Help)}
+        error={error}
+        requiredLabel={t(F.required)}
+        group
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="button" variant="outline" onClick={() => input.current?.click()}>
+            <FileUp aria-hidden="true" />
+            {t(SC.p12Pick)}
+          </Button>
+          <span className="min-w-0 text-sm text-muted-foreground break-all" role="status">
+            {file
+              ? t(SC.keystoreRead, {
+                  file: file.name,
+                  size: f.bytes(file.bytes.length),
+                  sha: file.sha.slice(0, 12),
+                })
+              : t(SC.keystoreNone)}
+          </span>
+          <input
+            ref={input}
+            type="file"
+            accept=".p12,.pfx,application/x-pkcs12"
+            className="sr-only"
+            tabIndex={-1}
+            aria-label={t(SC.p12)}
+            onChange={async (e) => {
+              const picked = e.target.files?.[0];
+              e.target.value = "";
+              if (!picked) return;
+              const bytes = new Uint8Array(await picked.arrayBuffer());
+              setFile({ name: picked.name, bytes, sha: await sha256Hex(bytes) });
+              setError(undefined);
+            }}
+          />
+        </div>
+      </Field>
+      <Field label={t(SC.p12Password)} help={t(SC.p12PasswordHelp)} className="max-w-sm">
+        <Input
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </Field>
     </CredentialForm>
   );
 }

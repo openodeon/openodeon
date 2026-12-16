@@ -13,6 +13,7 @@ import type {
 } from "@openodeon/core";
 import type { Db, Tx } from "@openodeon/db";
 import type { z } from "zod";
+import type { BuildWake } from "../build-wake.ts";
 import type { Logger } from "../log.ts";
 import type { Mailer } from "../mail.ts";
 import type { Storage } from "../storage/index.ts";
@@ -78,6 +79,8 @@ export interface TaskDeps {
   /** What a custom domain's DNS is checked against. */
   siteDomains: SiteDomainOptions;
   mapTiles: MapTilesOptions;
+  /** Native app builds: what starts a build machine, null on an install without one. */
+  builds: { wake: BuildWake | null };
   /** The most rows an import applies. */
   imports: Pick<ImportLimits, "maxRows">;
   /**

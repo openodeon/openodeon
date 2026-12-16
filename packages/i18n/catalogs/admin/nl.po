@@ -349,8 +349,8 @@ msgstr "Waarom het mislukte"
 msgid "admin.app.builds.failure.agent_error"
 msgstr "De agent kreeg een onverwachte fout. De log bevat de foutmelding."
 
-msgid "admin.app.builds.failure.agent_restarted"
-msgstr "De agent die de build maakte is opnieuw gestart, dus de build is afgebroken. Start een nieuwe build."
+msgid "admin.app.builds.failure.agent_stopped"
+msgstr "De buildmachine is tijdens het bouwen gestopt. Start een nieuwe build."
 
 msgid "admin.app.builds.failure.claim_expired"
 msgstr "De buildmachines reageerden drie keer niet meer tijdens het bouwen. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
@@ -360,6 +360,9 @@ msgstr "Toegangsgegevens voor een store zijn verwijderd nadat de build was gesta
 
 msgid "admin.app.builds.failure.credentials_unreadable"
 msgstr "Toegangsgegevens voor een store moeten opnieuw worden ingevoerd (de geheime sleutel van de installatie is gewijzigd). Vervang ze bij Store-accounts."
+
+msgid "admin.app.builds.failure.dist_cert_not_stored"
+msgstr "De build heeft een nieuw Apple-distributiecertificaat gemaakt en kon het niet opslaan. Trek dat certificaat in het Apple-ontwikkelaarsaccount in en start daarna een nieuwe build."
 
 msgid "admin.app.builds.failure.lane_build_failed"
 msgstr "Ondertekenen of compileren is mislukt. De log zegt waarom: vaak een certificaat, een profiel of de app-id in het store-account."
@@ -381,6 +384,9 @@ msgstr "De uitrol waar de build bij hoorde, is gestopt voordat een agent hem opp
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "De buildmachine heeft andere versies van Xcode, de JDK, Node of fastlane dan de build vraagt. De log noemt ze."
+
+msgid "admin.app.builds.failure.uploaded_not_recorded"
+msgstr "De build heeft de store bereikt, maar dat kon hier niet worden vastgelegd. Controleer hem in het store-account voordat je nog een build start."
 
 msgid "admin.app.builds.failure_code"
 msgstr "Code: {code}"
@@ -2242,6 +2248,42 @@ msgstr "API-sleutel voor App Store Connect"
 msgid "admin.app.store_credentials.asc_help"
 msgstr "Een teamsleutel met de rol App Manager, uit App Store Connect > Users and Access > Integrations. Hiermee wordt de app ondertekend en geüpload naar TestFlight of ter beoordeling."
 
+msgid "admin.app.store_credentials.cert"
+msgstr "Apple-distributiecertificaat"
+
+msgid "admin.app.store_credentials.cert_auto"
+msgstr "Wordt gemaakt bij de eerste build"
+
+msgid "admin.app.store_credentials.cert_expired"
+msgstr "{when}, verlopen: de volgende build maakt een nieuw"
+
+msgid "admin.app.store_credentials.cert_expires"
+msgstr "Verloopt"
+
+msgid "admin.app.store_credentials.cert_file_sha"
+msgstr "SHA-256 van het bestand"
+
+msgid "admin.app.store_credentials.cert_from_build"
+msgstr "Gemaakt door een build"
+
+msgid "admin.app.store_credentials.cert_from_upload"
+msgstr "Met de hand opgeslagen"
+
+msgid "admin.app.store_credentials.cert_help"
+msgstr "Ondertekent de iOS-app. De eerste build maakt er een met de App Store Connect API-sleutel en bewaart het hier voor de volgende builds. Apple staat een team er maar een paar toe: heeft het jouwe ze al allemaal, sla dan een eigen certificaat op. Hier verwijderen trekt het bij Apple niet in."
+
+msgid "admin.app.store_credentials.cert_name"
+msgstr "Certificaat"
+
+msgid "admin.app.store_credentials.cert_own"
+msgstr "Mijn eigen gebruiken"
+
+msgid "admin.app.store_credentials.cert_serial"
+msgstr "Serienummer"
+
+msgid "admin.app.store_credentials.cert_source"
+msgstr "Herkomst"
+
 msgid "admin.app.store_credentials.issuer_help"
 msgstr "Getoond boven de lijst met sleutels in App Store Connect."
 
@@ -2274,6 +2316,24 @@ msgstr "{file}, {size}. SHA-256 {sha}…"
 
 msgid "admin.app.store_credentials.keystore_sha"
 msgstr "SHA-256 van de keystore"
+
+msgid "admin.app.store_credentials.p12"
+msgstr "Certificaatbestand (.p12)"
+
+msgid "admin.app.store_credentials.p12_help"
+msgstr "Een Apple Distribution-certificaat dat met zijn privésleutel uit Sleutelhangertoegang is geëxporteerd."
+
+msgid "admin.app.store_credentials.p12_invalid"
+msgstr "Dit bestand is geen .p12-certificaatexport."
+
+msgid "admin.app.store_credentials.p12_password"
+msgstr "Exportwachtwoord"
+
+msgid "admin.app.store_credentials.p12_password_help"
+msgstr "Het wachtwoord dat je bij het exporteren hebt gekozen. Laat leeg als je er geen hebt ingesteld."
+
+msgid "admin.app.store_credentials.p12_pick"
+msgstr ".p12-bestand kiezen"
 
 msgid "admin.app.store_credentials.play"
 msgstr "Play-serviceaccount"

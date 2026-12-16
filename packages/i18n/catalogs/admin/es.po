@@ -349,8 +349,8 @@ msgstr "Por qué falló"
 msgid "admin.app.builds.failure.agent_error"
 msgstr "El agente encontró un error inesperado. El registro muestra su mensaje."
 
-msgid "admin.app.builds.failure.agent_restarted"
-msgstr "El agente que la compilaba se reinició, así que la build se descartó. Inicia una build nueva."
+msgid "admin.app.builds.failure.agent_stopped"
+msgstr "La máquina de builds se detuvo mientras la creaba. Inicia una nueva build."
 
 msgid "admin.app.builds.failure.claim_expired"
 msgstr "Las máquinas de build dejaron de responder tres veces mientras la compilaban. Inicia una build nueva; si vuelve a pasar, avisa al operador."
@@ -360,6 +360,9 @@ msgstr "Se eliminó una credencial de tienda después de iniciar la build. Vuelv
 
 msgid "admin.app.builds.failure.credentials_unreadable"
 msgstr "Hay que volver a introducir una credencial de tienda (cambió la clave de secretos de la instalación). Reemplázala en Cuentas de tienda."
+
+msgid "admin.app.builds.failure.dist_cert_not_stored"
+msgstr "La build creó un nuevo certificado de distribución de Apple y no pudo guardarlo. Revoca ese certificado en la cuenta de desarrollador de Apple y luego inicia una nueva build."
 
 msgid "admin.app.builds.failure.lane_build_failed"
 msgstr "Falló la firma o la compilación. El registro dice por qué: a menudo es un certificado, un perfil o el ID de la app en la cuenta de tienda."
@@ -381,6 +384,9 @@ msgstr "El despliegue al que pertenecía se detuvo antes de que un agente la tom
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "La máquina de build tiene otras versiones de Xcode, el JDK, Node o fastlane que las que pide la build. El registro las indica."
+
+msgid "admin.app.builds.failure.uploaded_not_recorded"
+msgstr "La build llegó a la tienda, pero no se pudo registrar aquí. Compruébala en la cuenta de la tienda antes de iniciar otra build."
 
 msgid "admin.app.builds.failure_code"
 msgstr "Código: {code}"
@@ -2242,6 +2248,42 @@ msgstr "Clave de API de App Store Connect"
 msgid "admin.app.store_credentials.asc_help"
 msgstr "Una clave de equipo con el rol App Manager, de App Store Connect > Users and Access > Integrations. Firma la app y la sube a TestFlight o a revisión."
 
+msgid "admin.app.store_credentials.cert"
+msgstr "Certificado de distribución de Apple"
+
+msgid "admin.app.store_credentials.cert_auto"
+msgstr "Lo crea la primera build"
+
+msgid "admin.app.store_credentials.cert_expired"
+msgstr "{when}, caducado: la próxima build crea uno nuevo"
+
+msgid "admin.app.store_credentials.cert_expires"
+msgstr "Caduca"
+
+msgid "admin.app.store_credentials.cert_file_sha"
+msgstr "SHA-256 del archivo"
+
+msgid "admin.app.store_credentials.cert_from_build"
+msgstr "Creado por una build"
+
+msgid "admin.app.store_credentials.cert_from_upload"
+msgstr "Guardado a mano"
+
+msgid "admin.app.store_credentials.cert_help"
+msgstr "Firma la app de iOS. La primera build crea uno con la clave de API de App Store Connect y lo guarda aquí para las siguientes. Apple solo permite unos pocos por equipo: si el tuyo ya los tiene todos, guarda uno propio. Quitarlo aquí no lo revoca en Apple."
+
+msgid "admin.app.store_credentials.cert_name"
+msgstr "Certificado"
+
+msgid "admin.app.store_credentials.cert_own"
+msgstr "Usar el mío"
+
+msgid "admin.app.store_credentials.cert_serial"
+msgstr "Número de serie"
+
+msgid "admin.app.store_credentials.cert_source"
+msgstr "Origen"
+
 msgid "admin.app.store_credentials.issuer_help"
 msgstr "Aparece encima de la lista de claves en App Store Connect."
 
@@ -2274,6 +2316,24 @@ msgstr "{file}, {size}. SHA-256 {sha}…"
 
 msgid "admin.app.store_credentials.keystore_sha"
 msgstr "SHA-256 del keystore"
+
+msgid "admin.app.store_credentials.p12"
+msgstr "Archivo del certificado (.p12)"
+
+msgid "admin.app.store_credentials.p12_help"
+msgstr "Un certificado Apple Distribution exportado con su clave privada desde Acceso a Llaveros."
+
+msgid "admin.app.store_credentials.p12_invalid"
+msgstr "Este archivo no es una exportación de certificado .p12."
+
+msgid "admin.app.store_credentials.p12_password"
+msgstr "Contraseña de exportación"
+
+msgid "admin.app.store_credentials.p12_password_help"
+msgstr "La contraseña que elegiste al exportarlo. Déjala vacía si no pusiste ninguna."
+
+msgid "admin.app.store_credentials.p12_pick"
+msgstr "Elegir el archivo .p12"
 
 msgid "admin.app.store_credentials.play"
 msgstr "Cuenta de servicio de Play"

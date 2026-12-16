@@ -1,18 +1,23 @@
 /**
- * Build agents and their protocol. An agent runs on a Mac the operator controls, possibly
- * outside the server's network, and pulls work:
+ * Build agents and their protocol. An agent runs on a machine started for one build (a CI
+ * runner), possibly outside the server's network, and pulls work:
  *
  * 1. It authenticates every call with its agent token, which an instance admin issued (`odeon_ba_`
- *    and 43 characters; the server keeps its sha256).
+ *    and 43 characters; the server keeps its sha256). Any number of machines run on one token at
+ *    once, each with the build it claimed.
  * 2. `claim` gives it the oldest build it can build: the frozen manifest and a job token
- *    (`odeon_bj_...`) valid while it holds the build. Claiming first fails whatever build the same
- *    agent still held, so an agent holds one build at a time and a restarted one starts clean.
+ *    (`odeon_bj_...`) valid while it holds the build.
  * 3. With the job token it fetches the files the manifest names, the build's credentials (only for
- *    a real build, only the kinds the manifest references), sends its log lines and its state, and
- *    reports what it built. Every call renews the lease (ten minutes). A lease that runs out puts
- *    the build back in the queue for any agent, up to three attempts; then it fails with
- *    `claim_expired`.
- * 4. After an upload, the store's review status is reported with the agent token alone (a store
+ *    a real build, only the kinds the manifest references, and for iOS the event's distribution
+ *    certificate when it has one), stores the distribution certificate the build made when it had
+ *    none, sends its log lines and its state, and reports what it built. Every call renews the
+ *    lease (ten minutes).
+ * 4. A build is queued again by itself only when what failed was the machine, never the build:
+ *    its lease ran out (the machine died), or the agent failed with one of `RETRYABLE_ERRORS`
+ *    (it crashed, or lost the server). Three attempts at most; then it fails, with
+ *    `claim_expired` or the agent's code. A lane that failed, a credential that is missing or a
+ *    toolchain that differs fails the build at once: the next attempt would fail the same way.
+ * 5. After an upload, the store's review status is reported with the agent token alone (a store
  *    poller's hook).
  *
  * Agents act in a build's organization as `source: "job"` with the client name
@@ -38,13 +43,21 @@ import { pgArray } from "../resources/store.ts";
 import type { SecretBox } from "../secrets.ts";
 import { isoSql, trimInstant } from "../time.ts";
 import { runWrite, type WriteScope } from "../write/path.ts";
-import { openStoreCredentials } from "./apps.ts";
+import { adoptTeamDistCert, openStoreCredentials, storeAgentDistCert } from "./apps.ts";
 import { auditBuild, readBuildRow, type BuildRow } from "./service.ts";
 
 export const AGENT_TOKEN_PREFIX = "odeon_ba_";
 export const JOB_TOKEN_PREFIX = "odeon_bj_";
 export const LEASE_SECONDS = 600;
 export const MAX_ATTEMPTS = 3;
+/** Times a claim reads the queue again after losing every candidate to another machine. */
+const CLAIM_ROUNDS_MAX = 50;
+/**
+ * The failures an agent reports that queue the build again: the agent itself broke (`agent_error`)
+ * or the server did not answer it properly (`http_error`, `internal`). Every other code says the
+ * build cannot be built as it is.
+ */
+export const RETRYABLE_ERRORS: readonly string[] = ["agent_error", "http_error", "internal"];
 /** Lines one call may send, and the longest line kept. */
 export const LOG_LINES_MAX = 500;
 export const LOG_LINE_BYTES = 8000;
@@ -94,6 +107,11 @@ export const claimSchema = z
     jobToken: z.string(),
     leaseSeconds: z.int(),
     attempt: z.int(),
+    logFrom: z
+      .int()
+      .describe(
+        "The `seq` this attempt's first log line takes: after the earlier attempts' lines.",
+      ),
   })
   .meta({ id: "BuildClaim" });
 export type BuildClaim = z.infer<typeof claimSchema>;
@@ -181,7 +199,20 @@ function secretsOf(creds: { values: Record<string, string> }[]): string[] {
   for (const c of creds) {
     for (const [k, v] of Object.entries(c.values)) {
       if (
-        ["issuerId", "keyId", "keyAlias", "keystoreSha256", "projectId", "clientEmail"].includes(k)
+        [
+          "issuerId",
+          "keyId",
+          "keyAlias",
+          "keystoreSha256",
+          "projectId",
+          "clientEmail",
+          "source",
+          "name",
+          "serial",
+          "expiresAt",
+          "fileSha256",
+          "certificate",
+        ].includes(k)
       ) {
         continue;
       }
@@ -223,6 +254,16 @@ export interface BuildAgentService {
     buildId: string,
     jobToken: string | undefined,
   ): Promise<{ kind: StoreCredentialKind; values: Record<string, string> }[]>;
+  /**
+   * Stores the distribution certificate the held build made as the event's: a real iOS build
+   * only (`409 build_takes_no_certificate`).
+   */
+  storeDistCert(
+    agent: AgentCaller,
+    buildId: string,
+    jobToken: string | undefined,
+    input: unknown,
+  ): Promise<void>;
   logs(
     agent: AgentCaller,
     buildId: string,
@@ -248,6 +289,8 @@ export interface BuildAgentService {
 interface BuildAgentServiceDeps {
   db: Db;
   box: SecretBox;
+  /** Told once a build is queued again after a failure of its machine, after the transaction. */
+  onRequested?: (platform: BuildPlatform) => void;
   /** A file of the file driver as a stream, or null when it is not there (a frozen tile file). */
   openFile?: (key: string) => Promise<{ body: ReadableStream<Uint8Array>; size: number } | null>;
 }
@@ -306,25 +349,6 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
     return row!.manifest;
   }
 
-  /** Fails what this agent still holds: it claims only when it is idle. */
-  async function releaseHeld(agent: AgentCaller): Promise<void> {
-    const rows = (
-      await db.execute(sql`SELECT org_id, build_id FROM odeon_agent_builds(${agent.id})`)
-    ).rows as { org_id: string; build_id: string }[];
-    for (const r of rows) {
-      await runWrite(db, agentContext(agent, r.org_id), [], async (w) => {
-        const row = await readBuildRow(w.tx, r.build_id, true);
-        if (!row || row.agent_id !== agent.id || !["claimed", "building"].includes(row.state))
-          return;
-        await w.tx.execute(sql`
-          UPDATE builds SET state = 'failed', error = 'agent_restarted', job_token_hash = NULL,
-            lease_until = NULL, finished_at = now(), updated_at = now()
-          WHERE id = ${r.build_id}`);
-        auditBuild(w, "failed", row, { error: "agent_restarted", agent: agent.name });
-      });
-    }
-  }
-
   return {
     async createAgent(createdBy, input) {
       const a = buildAgentInputSchema.parse(input);
@@ -375,8 +399,9 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
       const c = claimInputSchema.parse(input ?? {});
       const platforms = (c.platforms ?? agent.platforms).filter((p) => agent.platforms.includes(p));
       if (!platforms.length) throw new ServiceError("platform_not_allowed", 403);
-      await releaseHeld(agent);
-      for (let round = 0; round < 3; round++) {
+      // Until the queue is empty: machines claim in bursts and stop when told there is nothing,
+      // so a machine that lost its candidates to others asks again rather than give up.
+      for (let round = 0; round < CLAIM_ROUNDS_MAX; round++) {
         const candidates = (
           await db.execute(
             sql`SELECT org_id, build_id FROM odeon_build_queue(${pgArray(platforms)}::text[], 5)`,
@@ -416,6 +441,11 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
               ...(row.state !== "requested" ? { from: row.state, leaseExpired: true } : {}),
             });
             const manifest = await manifestOf(w.tx, cand.build_id);
+            const [logs] = (
+              await w.tx.execute(sql`
+                SELECT coalesce(max(seq) + 1, 0)::int AS next FROM build_logs
+                WHERE build_id = ${cand.build_id}`)
+            ).rows as { next: number }[];
             return {
               buildId: row.id,
               platform: row.platform,
@@ -424,6 +454,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
               jobToken: token,
               leaseSeconds: LEASE_SECONDS,
               attempt: row.attempts + 1,
+              logFrom: logs?.next ?? 0,
             };
           });
           if (got) return got;
@@ -465,10 +496,49 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
         const m = buildManifestSchema.parse(await manifestOf(w.tx, buildId));
         if (m.dryRun) throw new ServiceError("dry_run_has_no_credentials", 409);
         const kinds = m.credentials.map((c) => c.kind);
-        const opened = await openStoreCredentials(w.tx, box, orgId, row.event_id, kinds);
+        // A certificate is the Apple team's: an event without one takes the one another event
+        // of the organization on the same team has, before a build makes yet another.
+        if (m.platform === "ios") {
+          const from = await adoptTeamDistCert(w.tx, box, orgId, row.event_id);
+          if (from) {
+            w.audit({
+              action: "store_credentials.update",
+              entityType: "event",
+              entityId: row.event_id,
+              summary: { kind: "apple_dist_cert", fromEvent: from, build: buildId },
+            });
+          }
+        }
+        const opened = await openStoreCredentials(
+          w.tx,
+          box,
+          orgId,
+          row.event_id,
+          kinds,
+          m.platform === "ios" ? ["apple_dist_cert"] : [],
+        );
         // Which credentials went to which agent; never a value.
-        auditBuild(w, "credentials", row, { kinds, agent: agent.name });
+        auditBuild(w, "credentials", row, {
+          kinds: opened.map((c) => c.kind),
+          agent: agent.name,
+        });
         return opened;
+      });
+    },
+
+    async storeDistCert(agent, buildId, jobToken, input) {
+      await onJob(agent, buildId, jobToken, async (w, row, orgId) => {
+        const m = buildManifestSchema.parse(await manifestOf(w.tx, buildId));
+        if (m.dryRun || m.platform !== "ios") {
+          throw new ServiceError("build_takes_no_certificate", 409);
+        }
+        const pub = await storeAgentDistCert(w.tx, box, orgId, row.event_id, input);
+        w.audit({
+          action: "store_credentials.update",
+          entityType: "event",
+          entityId: row.event_id,
+          summary: { kind: "apple_dist_cert", ...pub, build: buildId, agent: agent.name },
+        });
       });
     },
 
@@ -487,6 +557,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
                 orgId,
                 row.event_id,
                 m.credentials.map((c) => c.kind),
+                m.platform === "ios" ? ["apple_dist_cert"] : [],
               ).catch(() => []),
             );
         const lines = l.lines.slice(0, LOG_KEPT_MAX - l.from).map((raw) => {
@@ -509,7 +580,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
 
     async status(agent, buildId, jobToken, input) {
       const s = statusInputSchema.parse(input);
-      return onJob(agent, buildId, jobToken, async (w, row) => {
+      const out = await onJob(agent, buildId, jobToken, async (w, row) => {
         if (s.state === "building") {
           if (row.state === "building") return { state: row.state };
           await w.tx.execute(sql`
@@ -524,6 +595,15 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
           throw new ServiceError("build_not_building", 409);
         }
         const error = s.state === "failed" ? (s.error ?? "agent_failed") : null;
+        // The machine failed, not the build: back in the queue for another one.
+        if (error && RETRYABLE_ERRORS.includes(error) && row.attempts < MAX_ATTEMPTS) {
+          await w.tx.execute(sql`
+            UPDATE builds SET state = 'requested', error = NULL, job_token_hash = NULL,
+              lease_until = NULL, requested_at = now(), updated_at = now()
+            WHERE id = ${buildId}`);
+          auditBuild(w, "retry", row, { agent: agent.name, error, attempt: row.attempts });
+          return { state: "requested", platform: row.platform };
+        }
         await w.tx.execute(sql`
           UPDATE builds SET state = ${s.state}, error = ${error}, job_token_hash = NULL,
             lease_until = NULL, finished_at = now(), updated_at = now(),
@@ -533,6 +613,8 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
         auditBuild(w, s.state, row, { agent: agent.name, ...(error ? { error } : {}) });
         return { state: s.state };
       });
+      if ("platform" in out && out.platform) deps.onRequested?.(out.platform);
+      return { state: out.state };
     },
 
     async artifacts(agent, buildId, jobToken, input) {

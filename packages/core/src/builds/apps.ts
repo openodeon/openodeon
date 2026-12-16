@@ -11,12 +11,19 @@
  * log gets a secret part. They need `settings:manage`, which no token holds, so MCP and API
  * clients never reach them. The same mechanism and shape as push credentials.
  *
+ * One of them is not entered by a person unless they want to: the Apple distribution certificate
+ * (`apple_dist_cert`). The agent of the first real iOS build makes it with the App Store Connect
+ * key and stores it (`storeAgentDistCert`), and later builds sign with it. Apple allows a team
+ * only a few, and a build machine that keeps nothing would otherwise make one per build. For the
+ * same reason an event's first build takes the certificate another event of the organization on
+ * the same Apple team already has (`adoptTeamDistCert`).
+ *
  * The identity also says where the app's https links live (`appLink`): the link to
  * share, the hosts and path a build started now would claim, and those the latest uploaded build
  * of each platform claims. A store is marked listed only while the id that store knows the app by
  * is set: clearing the id clears the mark.
  */
-import { createHash, createPrivateKey } from "node:crypto";
+import { createHash, createPrivateKey, X509Certificate } from "node:crypto";
 import type { Db, Tx } from "@openodeon/db";
 import {
   PLATFORM_CREDENTIALS,
@@ -38,8 +45,10 @@ import { runRead, runWrite } from "../write/path.ts";
 import { assertProduct } from "../products/index.ts";
 import { checkServiceAccount } from "../push/credentials.ts";
 import {
+  agentDistCertInputSchema,
   androidUploadKeyInputSchema,
   appIdentityInputSchema,
+  appleDistCertInputSchema,
   ascApiKeyInputSchema,
   playServiceAccountInputSchema,
   type AppIdentity,
@@ -314,6 +323,7 @@ function readCredentials(rows: CredentialRow[], box: SecretBox, eventId: string)
     ascApiKey: null,
     androidUploadKey: null,
     playServiceAccount: null,
+    appleDistCert: null,
   };
   for (const r of rows) {
     const common = { updatedAt: trimInstant(r.updated_at), readable: box.opens(r.key_id) };
@@ -325,11 +335,20 @@ function readCredentials(rows: CredentialRow[], box: SecretBox, eventId: string)
         keyAlias: r.public.keyAlias ?? "",
         keystoreSha256: r.public.keystoreSha256 ?? "",
       };
-    } else {
+    } else if (r.kind === "play_service_account") {
       out.playServiceAccount = {
         ...common,
         projectId: r.public.projectId ?? "",
         clientEmail: r.public.clientEmail ?? "",
+      };
+    } else {
+      out.appleDistCert = {
+        ...common,
+        source: r.public.source === "agent" ? "agent" : "upload",
+        name: r.public.name ?? null,
+        serial: r.public.serial ?? null,
+        expiresAt: r.public.expiresAt ?? null,
+        fileSha256: r.public.fileSha256 ?? null,
       };
     }
   }
@@ -378,6 +397,18 @@ function parseCredential(
       },
     };
   }
+  if (kind === "apple_dist_cert") {
+    const a = appleDistCertInputSchema.safeParse(input);
+    if (!a.success) throw invalidCredential(firstPath(a.error));
+    const bytes = Buffer.from(a.data.p12, "base64");
+    // A PKCS#12 file is a DER sequence. What it holds is not read here: the build that imports
+    // it into its keychain is what says whether the password opens it.
+    if (bytes.length < 32 || bytes[0] !== 0x30) throw invalidCredential("p12");
+    return {
+      secret: JSON.stringify({ p12: a.data.p12, password: a.data.password }),
+      pub: { source: "upload", fileSha256: createHash("sha256").update(bytes).digest("hex") },
+    };
+  }
   const f = playServiceAccountInputSchema.safeParse(input);
   if (!f.success) throw invalidCredential("serviceAccount");
   const sa = checkServiceAccount(f.data.serviceAccount);
@@ -385,6 +416,112 @@ function parseCredential(
     secret: JSON.stringify(sa),
     pub: { projectId: sa.project_id, clientEmail: sa.client_email },
   };
+}
+
+/** Seals a credential and stores it in place of the event's one of that kind. */
+async function writeCredential(
+  tx: Tx,
+  box: SecretBox,
+  at: { orgId: string; eventId: string; userId: string | null },
+  kind: StoreCredentialKind,
+  secret: string,
+  pub: Record<string, string>,
+): Promise<void> {
+  const sealed = box.seal(secret, credentialContext(at.orgId, at.eventId, kind));
+  await tx.execute(sql`
+    INSERT INTO app_store_credentials (org_id, event_id, kind, sealed, key_id, public,
+      updated_by)
+    VALUES (${at.orgId}, ${at.eventId}, ${kind}, ${sealed}, ${box.keyId},
+      ${JSON.stringify(pub)}::jsonb, ${at.userId})
+    ON CONFLICT (org_id, event_id, kind) DO UPDATE SET sealed = excluded.sealed,
+      key_id = excluded.key_id, public = excluded.public, updated_by = excluded.updated_by,
+      updated_at = now()`);
+}
+
+/**
+ * Stores the distribution certificate a build made, in place of the event's: the certificate
+ * and the private key it was made for (`422 invalid_credential` when they do not go together).
+ * Answers what identifies it, for the audit log.
+ */
+export async function storeAgentDistCert(
+  tx: Tx,
+  box: SecretBox,
+  orgId: string,
+  eventId: string,
+  input: unknown,
+): Promise<Record<string, string>> {
+  const a = agentDistCertInputSchema.safeParse(input);
+  if (!a.success) throw invalidCredential(firstPath(a.error));
+  let cert: X509Certificate;
+  try {
+    cert = new X509Certificate(Buffer.from(a.data.certificate, "base64"));
+  } catch {
+    throw invalidCredential("certificate");
+  }
+  try {
+    if (!cert.checkPrivateKey(createPrivateKey(a.data.privateKey))) {
+      throw invalidCredential("privateKey");
+    }
+  } catch (err) {
+    if (err instanceof ServiceError) throw err;
+    throw invalidCredential("privateKey");
+  }
+  const pub = {
+    source: "agent",
+    name: /(?:^|\n)CN=([^\n]+)/.exec(cert.subject)?.[1] ?? "",
+    serial: cert.serialNumber,
+    expiresAt: new Date(cert.validTo).toISOString().replace(/\.\d{3}Z$/, "Z"),
+  };
+  await writeCredential(
+    tx,
+    box,
+    { orgId, eventId, userId: null },
+    "apple_dist_cert",
+    JSON.stringify({ privateKey: a.data.privateKey, certificate: a.data.certificate }),
+    pub,
+  );
+  return pub;
+}
+
+/**
+ * Gives an event without a distribution certificate the one another event of its organization
+ * holds for the same Apple team, sealed again for this event: the most recently stored one that
+ * can still be opened. Apple counts certificates per team, so events of one team share one
+ * rather than each make their own. Answers the event it came from, or null when the event has
+ * one already, names no team, or no other event has one.
+ */
+export async function adoptTeamDistCert(
+  tx: Tx,
+  box: SecretBox,
+  orgId: string,
+  eventId: string,
+): Promise<string | null> {
+  const rows = (
+    await tx.execute(sql`
+      SELECT c.event_id, c.sealed, c.key_id, c.public
+      FROM app_identities mine
+      JOIN app_identities other ON other.org_id = mine.org_id
+        AND other.apple_team_id = mine.apple_team_id AND other.event_id <> mine.event_id
+      JOIN app_store_credentials c ON c.event_id = other.event_id AND c.kind = 'apple_dist_cert'
+      WHERE mine.event_id = ${eventId} AND mine.apple_team_id IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM app_store_credentials own
+          WHERE own.event_id = mine.event_id AND own.kind = 'apple_dist_cert')
+      ORDER BY c.updated_at DESC`)
+  ).rows as { event_id: string; sealed: string; key_id: string; public: Record<string, string> }[];
+  for (const r of rows) {
+    const secret = box.open(r.sealed, credentialContext(orgId, r.event_id, "apple_dist_cert"));
+    if (secret === null) continue;
+    await writeCredential(
+      tx,
+      box,
+      { orgId, eventId, userId: null },
+      "apple_dist_cert",
+      secret,
+      r.public,
+    );
+    return r.event_id;
+  }
+  return null;
 }
 
 export interface AppIdentityService {
@@ -486,15 +623,14 @@ export function createAppIdentityService(
         await requireEvent(w.tx, eventId);
         // Removing a credential stays allowed while the app is off: it may have leaked.
         await assertProduct(w.tx, eventId, "app");
-        const sealed = box.seal(secret, credentialContext(ctx.orgId, eventId, kind));
-        await w.tx.execute(sql`
-          INSERT INTO app_store_credentials (org_id, event_id, kind, sealed, key_id, public,
-            updated_by)
-          VALUES (${ctx.orgId}, ${eventId}, ${kind}, ${sealed}, ${box.keyId},
-            ${JSON.stringify(pub)}::jsonb, ${ctx.userId})
-          ON CONFLICT (org_id, event_id, kind) DO UPDATE SET sealed = excluded.sealed,
-            key_id = excluded.key_id, public = excluded.public, updated_by = excluded.updated_by,
-            updated_at = now()`);
+        await writeCredential(
+          w.tx,
+          box,
+          { orgId: ctx.orgId, eventId, userId: ctx.userId },
+          kind,
+          secret,
+          pub,
+        );
         // What identifies the credential, never the secret.
         w.audit({
           action: "store_credentials.update",
@@ -523,21 +659,25 @@ export function createAppIdentityService(
   };
 }
 
-/** Opened credentials of an event, for the agent of one build. Never logged. */
+/**
+ * Opened credentials of an event, for the agent of one build. Never logged. Every kind of `kinds`
+ * must be there; those of `optional` are opened when they are.
+ */
 export async function openStoreCredentials(
   tx: Tx,
   box: SecretBox,
   orgId: string,
   eventId: string,
   kinds: readonly StoreCredentialKind[],
+  optional: readonly StoreCredentialKind[] = [],
 ): Promise<{ kind: StoreCredentialKind; values: Record<string, string> }[]> {
   const out: { kind: StoreCredentialKind; values: Record<string, string> }[] = [];
   for (const r of await credentialRows(tx, eventId)) {
-    if (!kinds.includes(r.kind)) continue;
+    if (!kinds.includes(r.kind) && !optional.includes(r.kind)) continue;
     const secret = box.open(r.sealed, credentialContext(orgId, eventId, r.kind));
     if (secret === null) throw new ServiceError("credentials_unreadable", 409, { kind: r.kind });
     if (r.kind === "asc_api_key") out.push({ kind: r.kind, values: { ...r.public, p8: secret } });
-    else if (r.kind === "android_upload_key") {
+    else if (r.kind === "android_upload_key" || r.kind === "apple_dist_cert") {
       out.push({ kind: r.kind, values: { ...r.public, ...JSON.parse(secret) } });
     } else {
       out.push({ kind: r.kind, values: { ...r.public, serviceAccount: secret } });

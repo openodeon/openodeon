@@ -6,6 +6,8 @@
  *   POST /v1/build-agent/claim                         the next build, or 204
  *   GET  /v1/build-agent/jobs/{id}/files/{sha256}      a file the manifest names
  *   GET  /v1/build-agent/jobs/{id}/credentials         the build's store credentials (real builds)
+ *   PUT  /v1/build-agent/jobs/{id}/credentials/apple_dist_cert
+ *                                                      the distribution certificate the build made
  *   POST /v1/build-agent/jobs/{id}/logs                log lines, redacted
  *   POST /v1/build-agent/jobs/{id}/heartbeat           renews the lease
  *   POST /v1/build-agent/jobs/{id}/status              building, built, uploaded or failed
@@ -17,6 +19,7 @@
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import {
+  agentDistCertInputSchema,
   artifactsInputSchema,
   claimInputSchema,
   claimSchema,
@@ -67,7 +70,7 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       tags: ["build-agent"],
       summary: "Claim the next build",
       description:
-        "The oldest requested build of a platform the agent builds, or a claimed one whose lease ran out. Claiming first fails any build this agent still held (`agent_restarted`): an agent builds one at a time. The answer holds the frozen manifest and the job token for the other calls. 204 when there is nothing to build.",
+        "The oldest requested build of a platform the agent builds, or a claimed one whose lease ran out (at most three attempts, then `claim_expired`). Machines on one token each hold the build they claimed. `logFrom` is where this attempt's log lines go on from. The answer holds the frozen manifest and the job token for the other calls. 204 when there is nothing to build.",
       ...access.buildAgent,
       request: {
         body: { required: false, content: { "application/json": { schema: claimInputSchema } } },
@@ -130,7 +133,7 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       tags: ["build-agent"],
       summary: "The store credentials of the build the agent holds",
       description:
-        "Only the kinds the manifest references, opened, for a real build (`409 dry_run_has_no_credentials`). Keep them in memory, on disk only where a tool needs a file, and never log them. Each read is in the organization's audit log.",
+        "The kinds the manifest references, opened, for a real build (`409 dry_run_has_no_credentials`), and for an iOS build the event's distribution certificate (`apple_dist_cert`) when it has one: `privateKey` (PEM) and `certificate` (DER, base64) for one an agent made, `p12` (base64) and `password` for one a person stored. Keep them in memory, on disk only where a tool needs a file, and never log them. Each read is in the organization's audit log.",
       ...access.buildAgent,
       request: { params: jobParams, headers: jobHeaders },
       responses: {
@@ -156,6 +159,31 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       );
       c.header("cache-control", NO_STORE);
       return c.json({ credentials }, 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/build-agent/jobs/{id}/credentials/apple_dist_cert",
+      operationId: "buildAgent.storeDistCert",
+      tags: ["build-agent"],
+      summary: "Store the distribution certificate the build made",
+      description:
+        "A real iOS build whose event had no usable distribution certificate makes one with the App Store Connect key, and stores it here with its private key so the builds that follow sign with the same one: Apple allows a team only a few. It replaces the event's. `422 invalid_credential` when the key is not the certificate's; `409 build_takes_no_certificate` for a dry run or an Android build. In the organization's audit log, without the key.",
+      ...access.buildAgent,
+      request: { params: jobParams, headers: jobHeaders, body: body(agentDistCertInputSchema) },
+      responses: { 200: json(ok, "Stored"), ...errors(400, 401, 404, 409, 422) },
+    }),
+    async (c) => {
+      const agent = caller(c);
+      await deps.builds.agents.storeDistCert(
+        agent,
+        c.req.valid("param").id,
+        jobToken(c),
+        c.req.valid("json"),
+      );
+      return c.json({ ok: true as const }, 200);
     },
   );
 
@@ -225,7 +253,7 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       tags: ["build-agent"],
       summary: "Report the build's state",
       description:
-        "`building` once the agent starts; then `built` (a dry run), `uploaded` (a real build, handed to the store) or `failed` with an `error` code. A final state ends the job token.",
+        "`building` once the agent starts; then `built` (a dry run), `uploaded` (a real build, handed to the store) or `failed` with an `error` code. Any of them ends the job token. A failure of the machine and not of the build (`agent_error`, `http_error`, `internal`) queues the build again, up to three attempts: the answer's state is then `requested`.",
       ...access.buildAgent,
       request: { params: jobParams, headers: jobHeaders, body: body(statusInputSchema) },
       responses: {

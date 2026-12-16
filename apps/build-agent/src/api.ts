@@ -12,6 +12,8 @@ export interface Claim {
   jobToken: string;
   leaseSeconds: number;
   attempt: number;
+  /** The `seq` this attempt's first log line takes. */
+  logFrom?: number;
 }
 
 export interface Credential {
@@ -43,6 +45,8 @@ export interface AgentApi {
   claim(platforms: BuildPlatform[]): Promise<Claim | null>;
   file(job: Claim, sha256: string): Promise<Uint8Array>;
   credentials(job: Claim): Promise<Credential[]>;
+  /** Stores the distribution certificate the build made, with its key, as the event's. */
+  storeDistCert(job: Claim, cert: { privateKey: string; certificate: string }): Promise<void>;
   logs(job: Claim, from: number, lines: string[]): Promise<void>;
   heartbeat(job: Claim): Promise<void>;
   status(job: Claim, state: "building" | FinalState, error?: string): Promise<void>;
@@ -98,6 +102,9 @@ export function httpApi(baseUrl: string, token: string, fetchFn: typeof fetch = 
     async credentials(j) {
       const res = await call(job(j, "/credentials"), { job: j });
       return ((await res.json()) as { credentials: Credential[] }).credentials;
+    },
+    async storeDistCert(j, cert) {
+      await call(job(j, "/credentials/apple_dist_cert"), { method: "PUT", job: j, json: cert });
     },
     async logs(j, from, lines) {
       await call(job(j, "/logs"), { method: "POST", job: j, json: { from, lines } });

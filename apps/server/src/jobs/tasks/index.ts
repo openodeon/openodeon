@@ -6,6 +6,7 @@
 import type { AnyTask } from "../task.ts";
 import { appLinksCleanupTask } from "./app-links.ts";
 import { authCleanupTask } from "./auth.ts";
+import { buildsWakeTask } from "./builds.ts";
 import { publishScheduledTask } from "./content.ts";
 import { formsCleanupTask, formsNotifyTask, formsPurgeTask } from "./forms.ts";
 import { importApplyTask } from "./import.ts";
@@ -48,6 +49,7 @@ export const tasks: readonly AnyTask[] = [
   pushCleanupTask,
   insightsCleanupTask,
   appLinksCleanupTask,
+  buildsWakeTask,
   mapTilesTask,
   mapTilesCleanupTask,
   mediaThumbhashesTask,

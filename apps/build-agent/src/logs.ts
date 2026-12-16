@@ -15,14 +15,15 @@ export class LogStream {
   private timer: ReturnType<typeof setInterval> | undefined;
   private flushing: Promise<void> = Promise.resolve();
   private readonly sink: (from: number, lines: string[]) => Promise<void>;
-  private readonly options: { flushMs?: number; echo?: (line: string) => void };
+  private readonly options: { flushMs?: number; echo?: (line: string) => void; from?: number };
 
   constructor(
     sink: (from: number, lines: string[]) => Promise<void>,
-    options: { flushMs?: number; echo?: (line: string) => void } = {},
+    options: { flushMs?: number; echo?: (line: string) => void; from?: number } = {},
   ) {
     this.sink = sink;
     this.options = options;
+    this.next = options.from ?? 0;
     if (options.flushMs !== 0) {
       this.timer = setInterval(() => void this.flush(), options.flushMs ?? 2000);
       this.timer.unref?.();

@@ -6,7 +6,10 @@
 # agent (src/agent.ts). Paths of what a lane built go to ODEON_RESULT_PATH as JSON.
 #
 #   dry_run  unsigned: an iOS simulator build or an Android debug APK. No account, no upload.
-#   build    signed: an App Store .ipa, or a Play .aab signed with the upload key.
+#   build    signed: an App Store .ipa, or a Play .aab signed with the upload key. The .ipa is
+#            signed with the distribution certificate given (ODEON_DIST_CERT_KEY and
+#            ODEON_DIST_CERT_CER, or ODEON_DIST_CERT_P12); given none, or one Apple no longer
+#            knows, the lane makes one and names it in the result for the agent to store.
 #   upload   TestFlight internal testing or App Store review; a Play track.
 #
 # Both apps are built for the tenant in ODEON_TENANT_DIR through their tenant seams
@@ -17,7 +20,9 @@
 # event's app, so there is no tenant directory and ODEON_TENANT_DIR must not be set. The agent
 # never sets ODEON_GO; .github/workflows/openodeon-go.yml does.
 
+require "fileutils"
 require "json"
+require "openssl"
 require "shellwords"
 
 opt_out_usage
@@ -94,23 +99,47 @@ platform :ios do
     keychain_path = File.expand_path("~/Library/Keychains/#{name}-db")
     team_id = ENV.fetch("ODEON_TEAM_ID")
     bundle_id = ENV.fetch("ODEON_APP_ID")
-    # A distribution certificate with its key (ODEON_DIST_CERT_P12, base64), for a machine that
-    # keeps no keychain between builds: get_certificates then finds it in the keychain. Without
-    # it get_certificates makes a new certificate, and Apple allows a team only a few.
-    p12 = ENV["ODEON_DIST_CERT_P12"].to_s
-    unless p12.empty?
-      p12_path = File.join(WORKDIR, "distribution.p12")
-      File.binwrite(p12_path, p12.unpack1("m"), perm: 0o600)
+    # The distribution certificate to sign with, for a machine that keeps no keychain between
+    # builds: get_certificates then finds it in the keychain. Either its private key (PEM) and
+    # the certificate (DER, base64), or a .p12 (base64) with its password.
+    secrets_dir = ENV.fetch("ODEON_SECRETS_DIR", WORKDIR)
+    import = lambda do |name, bytes, cert_password|
+      path = File.join(secrets_dir, name)
+      File.binwrite(path, bytes, perm: 0o600)
       begin
-        import_certificate(certificate_path: p12_path,
-                           certificate_password: ENV.fetch("ODEON_DIST_CERT_PASSWORD", ""),
+        import_certificate(certificate_path: path, certificate_password: cert_password,
                            keychain_path: keychain_path, keychain_password: password, log_output: false)
       ensure
-        File.delete(p12_path)
+        File.delete(path)
       end
     end
-    get_certificates(api_key: key, development: false, output_path: File.join(WORKDIR, "certs"),
+    pem = ENV["ODEON_DIST_CERT_KEY"].to_s
+    p12 = ENV["ODEON_DIST_CERT_P12"].to_s
+    if !pem.empty?
+      # The key goes in as fastlane's own does: PEM in a file named .p12.
+      import.call("distribution-key.p12", pem, "")
+      import.call("distribution.cer", ENV.fetch("ODEON_DIST_CERT_CER").unpack1("m"), "")
+    elsif !p12.empty?
+      import.call("distribution.p12", p12.unpack1("m"), ENV.fetch("ODEON_DIST_CERT_PASSWORD", ""))
+    end
+    # Finds that certificate, or makes one when the keychain holds none Apple knows: none was
+    # given, or the one given expired or was revoked. Apple allows a team only a few, so one made
+    # here is handed to the agent, which stores it for the builds that follow.
+    certs_dir = File.join(secrets_dir, "certs")
+    FileUtils.mkdir_p(certs_dir, mode: 0o700)
+    get_certificates(api_key: key, development: false, output_path: certs_dir,
                      keychain_path: keychain_path, keychain_password: password)
+    made_key = File.join(certs_dir, "#{lane_context[SharedValues::CERT_CERTIFICATE_ID]}.p12")
+    if File.exist?(made_key)
+      key_out = File.join(secrets_dir, "made-distribution-key.pem")
+      cer_out = File.join(secrets_dir, "made-distribution.cer")
+      File.write(key_out, OpenSSL::PKey.read(File.read(made_key)).to_pem, perm: 0o600)
+      File.binwrite(cer_out, OpenSSL::X509::Certificate.new(
+        File.binread(lane_context[SharedValues::CERT_FILE_PATH])
+      ).to_der)
+      write_result(distCertKey: key_out, distCertCer: cer_out)
+      UI.important("Made a new distribution certificate: Apple allows a team only a few. Keep it for the next builds.")
+    end
     get_provisioning_profile(api_key: key, app_identifier: bundle_id, readonly: false,
                              output_path: WORKDIR, filename: "AppStore.mobileprovision")
     profile = lane_context[SharedValues::SIGH_NAME]

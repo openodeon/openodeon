@@ -223,6 +223,32 @@ export const playServiceAccountInputSchema = z
   .strict()
   .meta({ id: "PlayServiceAccountInput" });
 
+export const appleDistCertInputSchema = z
+  .object({
+    p12: z
+      .base64()
+      .min(1)
+      .max(87_400)
+      .describe(
+        "An Apple Distribution certificate with its private key, as a `.p12` file, base64. Stored sealed, never returned.",
+      ),
+    password: z
+      .string()
+      .max(512)
+      .describe("The password the `.p12` was exported with; empty for none. Stored sealed."),
+  })
+  .strict()
+  .meta({ id: "AppleDistCertInput" });
+
+/** What an agent stores of the certificate a build made: the build's own, checked against its key. */
+export const agentDistCertInputSchema = z
+  .object({
+    privateKey: z.string().min(1).max(16_384).describe("The certificate's private key, PEM."),
+    certificate: z.base64().min(1).max(16_384).describe("The certificate, DER, base64."),
+  })
+  .strict()
+  .meta({ id: "AgentDistCertInput" });
+
 const configured = z.object({
   updatedAt: z.string(),
   readable: z
@@ -245,6 +271,30 @@ export const storeCredentialsSchema = z
     playServiceAccount: configured
       .extend({ projectId: z.string(), clientEmail: z.string() })
       .nullable(),
+    appleDistCert: configured
+      .extend({
+        source: z
+          .enum(["agent", "upload"])
+          .describe(
+            "`agent`: a build made it and stored it. `upload`: a person stored their own `.p12`.",
+          ),
+        name: z.string().nullable().describe("The certificate's name; null for an upload."),
+        serial: z.string().nullable().describe("Its serial number; null for an upload."),
+        expiresAt: z
+          .string()
+          .nullable()
+          .describe(
+            "When it expires; null for an upload. A build past it makes a new one and stores that.",
+          ),
+        fileSha256: z
+          .string()
+          .nullable()
+          .describe("The sha256 of an uploaded `.p12`, to recognize it; null for an agent's."),
+      })
+      .nullable()
+      .describe(
+        "The Apple distribution certificate iOS builds sign with. Null until the first real iOS build, which makes one.",
+      ),
   })
   .meta({ id: "StoreCredentials" });
 export type StoreCredentials = z.infer<typeof storeCredentialsSchema>;

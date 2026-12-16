@@ -966,6 +966,13 @@ export const OPERATIONS: Record<string, Record<string, OperationSpec>> = {
       h: { xOdeonJobToken: "x-odeon-job-token" },
       q: 1,
     },
+    storeDistCert: {
+      m: "PUT",
+      p: "/build-agent/jobs/{id}/credentials/apple_dist_cert",
+      b: "json",
+      h: { xOdeonJobToken: "x-odeon-job-token" },
+      q: 1,
+    },
     logs: {
       m: "POST",
       p: "/build-agent/jobs/{id}/logs",

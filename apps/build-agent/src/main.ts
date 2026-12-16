@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* oxlint-disable no-console -- CLI output */
-// odeon-build-agent: builds an install's native apps on this Mac. See apps/build-agent/README.md.
+// odeon-build-agent: builds an install's native apps on this machine. See apps/build-agent/README.md.
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -10,7 +10,7 @@ import { checkServerUrl, httpApi } from "./api.ts";
 import { run } from "./exec.ts";
 
 const USAGE = `Usage:
-  odeon-build-agent run [options]          claim and build until stopped
+  odeon-build-agent run [options]          claim one build (or none), build it, and exit
   odeon-build-agent bundle <ios|android> <api-url> <event-id|event-slug> [out-dir]
                                            fetch an event's bundled content (scripts/bundle-content.sh)
 
@@ -18,15 +18,14 @@ run options:
   --server <url>          the install (ODEON_BUILD_SERVER); https unless on this machine
   --platform <p,...>      ios, android or both (default: what the agent token allows)
   --dry-run               build unsigned, upload nothing, ask for no credentials
-  --once                  claim one build (or none) and exit
   --keep                  keep each job's workspace (secret files are removed regardless)
   --work-dir <dir>        where workspaces go (default: the system's temporary directory)
   --fastlane <path>       the fastlane executable (default: fastlane on PATH)
-  --poll <seconds>        wait between claims when idle (default 15)
   --insecure              allow plain http to another machine
   --skip-toolchain-check  build even when Node, Xcode, the JDK or fastlane differ from the manifest
 
 The agent token is read from ODEON_BUILD_AGENT_TOKEN, never from the command line.
+Exit code: 0 built or nothing to build, 1 the build failed, 2 the server refused the token.
 `;
 
 const agentDir = resolve(import.meta.dirname, "..");
@@ -58,11 +57,9 @@ async function main(argv: string[]): Promise<number> {
       server: { type: "string" },
       platform: { type: "string" },
       "dry-run": { type: "boolean", default: false },
-      once: { type: "boolean", default: false },
       keep: { type: "boolean", default: false },
       "work-dir": { type: "string" },
       fastlane: { type: "string", default: "fastlane" },
-      poll: { type: "string", default: "15" },
       insecure: { type: "boolean", default: false },
       "skip-toolchain-check": { type: "boolean", default: false },
     },
@@ -84,6 +81,7 @@ async function main(argv: string[]): Promise<number> {
     console.error("odeon-build-agent: --platform takes ios and android");
     return 2;
   }
+  // A stopped machine (a cancelled run) stops its lane and cleans up before it exits.
   const controller = new AbortController();
   for (const s of ["SIGINT", "SIGTERM"] as const) process.once(s, () => controller.abort());
   // The token stays out of the environment fastlane and Gradle see.
@@ -93,21 +91,19 @@ async function main(argv: string[]): Promise<number> {
     {
       platforms: platforms as BuildPlatform[],
       dryRun: values["dry-run"],
-      once: values.once,
       keep: values.keep,
       repoRoot,
       agentDir,
       workRoot: resolve(values["work-dir"] ?? join(tmpdir(), "odeon-build-agent")),
       fastlane: values.fastlane,
       skipToolchainCheck: values["skip-toolchain-check"],
-      pollMs: Number(values.poll) * 1000,
-      signal: controller.signal,
     },
     {
       api: httpApi(url.toString(), token),
       runner: run,
       echo: (l) => console.log(l),
       env,
+      signal: controller.signal,
     },
   );
 }

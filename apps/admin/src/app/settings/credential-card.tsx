@@ -100,10 +100,27 @@ export interface CredentialState {
   readable: boolean;
 }
 
+/**
+ * A credential nobody has to enter, because something makes it when it is missing: what the card
+ * says while there is none, and what its button offers.
+ */
+export interface OptionalCredential {
+  /** The badge while there is none ("Made by the first build"). */
+  badge: string;
+  /** The button that enters one by hand ("Use my own"). */
+  setUp: string;
+}
+
 /** The badge of a credential's state. */
-export function CredentialBadge({ state }: { state: CredentialState | null }) {
+export function CredentialBadge({
+  state,
+  optional,
+}: {
+  state: CredentialState | null;
+  optional?: OptionalCredential;
+}) {
   const t = useT();
-  if (!state) return <Badge tone="neutral">{t(CC.notConfigured)}</Badge>;
+  if (!state) return <Badge tone="neutral">{optional?.badge ?? t(CC.notConfigured)}</Badge>;
   if (!state.readable) return <Badge tone="warning">{t(CC.unreadable)}</Badge>;
   return <Badge tone="success">{t(CC.configured)}</Badge>;
 }
@@ -114,6 +131,7 @@ export function CredentialCard({
   description,
   state,
   canManage,
+  optional,
   renderForm,
   onRemove,
   testId,
@@ -124,6 +142,8 @@ export function CredentialCard({
   description: ReactNode;
   state: CredentialState | null;
   canManage: boolean;
+  /** Set for a credential that is made when missing: the card then asks for nothing. */
+  optional?: OptionalCredential;
   /** The form of a new value; `done` closes the dialog after a save. */
   renderForm: (done: () => void) => ReactNode;
   onRemove: () => Promise<unknown>;
@@ -153,7 +173,7 @@ export function CredentialCard({
             <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           </div>
         </div>
-        <CredentialBadge state={state} />
+        <CredentialBadge state={state} optional={optional} />
       </div>
       {state ? (
         <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
@@ -187,10 +207,10 @@ export function CredentialCard({
             ) : null}
             <Button
               size="sm"
-              variant={state && state.readable ? "outline" : "primary"}
+              variant={(state ? state.readable : optional) ? "outline" : "primary"}
               onClick={() => setEditing(true)}
             >
-              {state ? t(CC.replace) : t(CC.setUp)}
+              {state ? t(CC.replace) : (optional?.setUp ?? t(CC.setUp))}
             </Button>
           </div>
         ) : null}

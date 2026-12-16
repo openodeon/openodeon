@@ -286,7 +286,6 @@ async function main() {
         base,
         "--platform",
         platform,
-        "--once",
         "--dry-run",
         "--keep",
         "--work-dir",

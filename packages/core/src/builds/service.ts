@@ -107,6 +107,11 @@ export interface BuildServiceDeps {
     signature: string,
     variant: string,
   ) => Promise<{ bytes: Uint8Array; contentType: string } | null>;
+  /**
+   * Told once a build is queued, after its transaction: the install starts a build machine for
+   * it here. A rollout tells it of each build it starts.
+   */
+  onRequested?: (platform: BuildPlatform) => void;
   /** The server release, part of what names a stored snapshot build. */
   release?: string;
   /** The install's logo.dev publishable key (`ODEON_LOGO_DEV_TOKEN`): bundled snapshots carry it. */
@@ -730,7 +735,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       // A suspended organization starts no build; a rollout skips its apps.
       await requireActive(db, ctx.orgId);
       const p = await prepare(ctx, id);
-      return runWrite(db, ctx, "builds:start", async (w) => {
+      const started = await runWrite(db, ctx, "builds:start", async (w) => {
         const row = await readBuildRow(w.tx, id, true);
         if (!row) throw new ServiceError("not_found", 404);
         if (row.state !== "draft") throw new ServiceError("build_not_draft", 409);
@@ -848,6 +853,8 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         });
         return readBuild(w.tx, id);
       });
+      deps.onRequested?.(started.platform);
+      return started;
     },
 
     async cancel(ctx, id) {

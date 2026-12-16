@@ -8,7 +8,7 @@ One host runs everything. That is the right shape for trying openodeon, for a sm
 
 - **Size.** In the event-day load test this install, on 2 vCPU and 4 GB, held 10,000 apps and passed every release check, over HTTP/1.1 without TLS. With Caddy and TLS on a small machine the limit is the proxy's memory: a 2 GB edge held 5,000 live streams and was killed above that. Size the host for the streams you expect and cap them with `odeon limits set live_streams`.
 - **No failover.** If the host or its disk fails, the websites, the API and the apps' sync are down until you bring it back. Nothing here restarts on another machine.
-- **What you bring.** A mail provider for sign-in codes and ticket mails (`ODEON_SMTP_URL`), somewhere off the host for what `odeon backup` writes, a street tile archive if maps should show streets (`ODEON_MAP_TILES_SOURCE`), a logo.dev token for link logos, and a Mac with Xcode to build the iOS and Android apps ([apps/build-agent](../../apps/build-agent/README.md)).
+- **What you bring.** A mail provider for sign-in codes and ticket mails (`ODEON_SMTP_URL`), somewhere off the host for what `odeon backup` writes, a street tile archive if maps should show streets (`ODEON_MAP_TILES_SOURCE`), a logo.dev token for link logos, and CI runners to build the iOS and Android apps, a Mac with Xcode for iOS ([apps/build-agent](../../apps/build-agent/README.md)).
 - **What you watch.** The host on event day, the disk, the certificates' rate limits (below) and the upgrades.
 
 openodeon also runs installs for organizers and agencies, with the app builds, mail, maps, backups and event-day scaling done for them: openodeon Cloud, at [openodeon.com](https://openodeon.com), not open yet.

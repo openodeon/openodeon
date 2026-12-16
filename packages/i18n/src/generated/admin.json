@@ -223,8 +223,8 @@
     "admin.app.builds.failure.agent_error": [
       "The agent hit an error it did not expect. The log has its message."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "The agent building it restarted, so the build was dropped. Start a new build."
+    "admin.app.builds.failure.agent_stopped": [
+      "The build machine was stopped while building it. Start a new build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "The build machines stopped answering three times while building it. Start a new build; if it happens again, tell the operator."
@@ -234,6 +234,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "A store credential must be entered again (the install's secrets key changed). Replace it in Store accounts."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "The build made a new Apple distribution certificate and could not store it. Revoke that certificate in the Apple developer account, then start a new build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "Signing or compiling failed. The log says why: often a certificate, a profile or the app id in the store account."
@@ -255,6 +258,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "The build machine has other versions of Xcode, the JDK, Node or fastlane than the build asks for. The log names them."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "The build reached the store, but this could not be recorded here. Check it in the store account before starting another build."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -1397,6 +1403,23 @@
     "admin.app.store_credentials.asc_help": [
       "A team key with the App Manager role, from App Store Connect > Users and Access > Integrations. It signs the app and uploads it to TestFlight or for review."
     ],
+    "admin.app.store_credentials.cert": ["Apple distribution certificate"],
+    "admin.app.store_credentials.cert_auto": ["Made by the first build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", expired: the next build makes a new one"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Expires"],
+    "admin.app.store_credentials.cert_file_sha": ["File SHA-256"],
+    "admin.app.store_credentials.cert_from_build": ["Made by a build"],
+    "admin.app.store_credentials.cert_from_upload": ["Stored by hand"],
+    "admin.app.store_credentials.cert_help": [
+      "Signs the iOS app. The first build makes one with the App Store Connect API key and keeps it here for the builds that follow. Apple allows a team only a few: if yours already has them all, store one of your own. Removing it here does not revoke it at Apple."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificate"],
+    "admin.app.store_credentials.cert_own": ["Use my own"],
+    "admin.app.store_credentials.cert_serial": ["Serial number"],
+    "admin.app.store_credentials.cert_source": ["Origin"],
     "admin.app.store_credentials.issuer_help": [
       "Shown above the list of keys in App Store Connect."
     ],
@@ -1419,6 +1442,16 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["Keystore SHA-256"],
+    "admin.app.store_credentials.p12": ["Certificate file (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "An Apple Distribution certificate exported with its private key from Keychain Access."
+    ],
+    "admin.app.store_credentials.p12_invalid": ["This file is not a .p12 certificate export."],
+    "admin.app.store_credentials.p12_password": ["Export password"],
+    "admin.app.store_credentials.p12_password_help": [
+      "The password you chose when you exported it. Leave empty if you set none."
+    ],
+    "admin.app.store_credentials.p12_pick": ["Choose the .p12 file"],
     "admin.app.store_credentials.play": ["Play service account"],
     "admin.app.store_credentials.play_help": [
       "A Google Cloud service account invited to the Play Console with release rights. The first upload of a new app is made by hand in the Play Console."
@@ -10374,8 +10407,8 @@
     "admin.app.builds.failure.agent_error": [
       "L’agent a rencontré une erreur inattendue. Le journal contient son message."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "L’agent qui le compilait a redémarré, le build a donc été abandonné. Démarrez un nouveau build."
+    "admin.app.builds.failure.agent_stopped": [
+      "La machine de build a été arrêtée pendant le build. Lancez un nouveau build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "Les machines de build ont cessé de répondre trois fois pendant le build. Démarrez un nouveau build ; si cela se reproduit, prévenez l’opérateur."
@@ -10385,6 +10418,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Un identifiant de store doit être saisi de nouveau (la clé des secrets de l’instance a changé). Remplacez-le dans Comptes de store."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "Le build a créé un nouveau certificat de distribution Apple et n’a pas pu l’enregistrer. Révoquez ce certificat dans le compte développeur Apple, puis lancez un nouveau build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "La signature ou la compilation a échoué. Le journal indique pourquoi : souvent un certificat, un profil ou l’identifiant de l’application dans le compte de store."
@@ -10406,6 +10442,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La machine de build a d’autres versions de Xcode, du JDK, de Node ou de fastlane que celles demandées par le build. Le journal les indique."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "Le build est arrivé sur le store, mais cela n’a pas pu être enregistré ici. Vérifiez-le dans le compte du store avant de lancer un autre build."
     ],
     "admin.app.builds.failure_code": ["Code : ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -11613,6 +11652,23 @@
     "admin.app.store_credentials.asc_help": [
       "Une clé d’équipe avec le rôle App Manager, depuis App Store Connect > Users and Access > Integrations. Elle signe l’application et l’envoie vers TestFlight ou en validation."
     ],
+    "admin.app.store_credentials.cert": ["Certificat de distribution Apple"],
+    "admin.app.store_credentials.cert_auto": ["Créé par le premier build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", expiré : le prochain build en crée un nouveau"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Expire le"],
+    "admin.app.store_credentials.cert_file_sha": ["SHA-256 du fichier"],
+    "admin.app.store_credentials.cert_from_build": ["Créé par un build"],
+    "admin.app.store_credentials.cert_from_upload": ["Enregistré à la main"],
+    "admin.app.store_credentials.cert_help": [
+      "Signe l’application iOS. Le premier build en crée un avec la clé API App Store Connect et le conserve ici pour les builds suivants. Apple n’en autorise que quelques-uns par équipe : si la vôtre les a déjà tous, enregistrez le vôtre. Le retirer ici ne le révoque pas chez Apple."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificat"],
+    "admin.app.store_credentials.cert_own": ["Utiliser le mien"],
+    "admin.app.store_credentials.cert_serial": ["Numéro de série"],
+    "admin.app.store_credentials.cert_source": ["Origine"],
     "admin.app.store_credentials.issuer_help": [
       "Affiché au-dessus de la liste des clés dans App Store Connect."
     ],
@@ -11635,6 +11691,18 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["SHA-256 du keystore"],
+    "admin.app.store_credentials.p12": ["Fichier du certificat (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Un certificat Apple Distribution exporté avec sa clé privée depuis Trousseaux d’accès."
+    ],
+    "admin.app.store_credentials.p12_invalid": [
+      "Ce fichier n’est pas un export de certificat .p12."
+    ],
+    "admin.app.store_credentials.p12_password": ["Mot de passe d’export"],
+    "admin.app.store_credentials.p12_password_help": [
+      "Le mot de passe choisi lors de l’export. Laissez vide si vous n’en avez pas défini."
+    ],
+    "admin.app.store_credentials.p12_pick": ["Choisir le fichier .p12"],
     "admin.app.store_credentials.play": ["Compte de service Play"],
     "admin.app.store_credentials.play_help": [
       "Un compte de service Google Cloud invité dans la Play Console avec des droits de publication. Le premier envoi d’une nouvelle application se fait à la main dans la Play Console."
@@ -20943,8 +21011,8 @@
     "admin.app.builds.failure.agent_error": [
       "El agente encontró un error inesperado. El registro muestra su mensaje."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "El agente que la compilaba se reinició, así que la build se descartó. Inicia una build nueva."
+    "admin.app.builds.failure.agent_stopped": [
+      "La máquina de builds se detuvo mientras la creaba. Inicia una nueva build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "Las máquinas de build dejaron de responder tres veces mientras la compilaban. Inicia una build nueva; si vuelve a pasar, avisa al operador."
@@ -20954,6 +21022,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Hay que volver a introducir una credencial de tienda (cambió la clave de secretos de la instalación). Reemplázala en Cuentas de tienda."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "La build creó un nuevo certificado de distribución de Apple y no pudo guardarlo. Revoca ese certificado en la cuenta de desarrollador de Apple y luego inicia una nueva build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "Falló la firma o la compilación. El registro dice por qué: a menudo es un certificado, un perfil o el ID de la app en la cuenta de tienda."
@@ -20975,6 +21046,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La máquina de build tiene otras versiones de Xcode, el JDK, Node o fastlane que las que pide la build. El registro las indica."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "La build llegó a la tienda, pero no se pudo registrar aquí. Compruébala en la cuenta de la tienda antes de iniciar otra build."
     ],
     "admin.app.builds.failure_code": ["Código: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -22182,6 +22256,23 @@
     "admin.app.store_credentials.asc_help": [
       "Una clave de equipo con el rol App Manager, de App Store Connect > Users and Access > Integrations. Firma la app y la sube a TestFlight o a revisión."
     ],
+    "admin.app.store_credentials.cert": ["Certificado de distribución de Apple"],
+    "admin.app.store_credentials.cert_auto": ["Lo crea la primera build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", caducado: la próxima build crea uno nuevo"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Caduca"],
+    "admin.app.store_credentials.cert_file_sha": ["SHA-256 del archivo"],
+    "admin.app.store_credentials.cert_from_build": ["Creado por una build"],
+    "admin.app.store_credentials.cert_from_upload": ["Guardado a mano"],
+    "admin.app.store_credentials.cert_help": [
+      "Firma la app de iOS. La primera build crea uno con la clave de API de App Store Connect y lo guarda aquí para las siguientes. Apple solo permite unos pocos por equipo: si el tuyo ya los tiene todos, guarda uno propio. Quitarlo aquí no lo revoca en Apple."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificado"],
+    "admin.app.store_credentials.cert_own": ["Usar el mío"],
+    "admin.app.store_credentials.cert_serial": ["Número de serie"],
+    "admin.app.store_credentials.cert_source": ["Origen"],
     "admin.app.store_credentials.issuer_help": [
       "Aparece encima de la lista de claves en App Store Connect."
     ],
@@ -22204,6 +22295,18 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["SHA-256 del keystore"],
+    "admin.app.store_credentials.p12": ["Archivo del certificado (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Un certificado Apple Distribution exportado con su clave privada desde Acceso a Llaveros."
+    ],
+    "admin.app.store_credentials.p12_invalid": [
+      "Este archivo no es una exportación de certificado .p12."
+    ],
+    "admin.app.store_credentials.p12_password": ["Contraseña de exportación"],
+    "admin.app.store_credentials.p12_password_help": [
+      "La contraseña que elegiste al exportarlo. Déjala vacía si no pusiste ninguna."
+    ],
+    "admin.app.store_credentials.p12_pick": ["Elegir el archivo .p12"],
     "admin.app.store_credentials.play": ["Cuenta de servicio de Play"],
     "admin.app.store_credentials.play_help": [
       "Una cuenta de servicio de Google Cloud invitada a Play Console con permisos de publicación. La primera subida de una app nueva se hace a mano en Play Console."
@@ -31390,8 +31493,8 @@
     "admin.app.builds.failure.agent_error": [
       "Der Agent ist auf einen unerwarteten Fehler gestoßen. Die Meldung steht im Log."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "Der Agent, der ihn gebaut hat, wurde neu gestartet, daher wurde der Build verworfen. Starten Sie einen neuen Build."
+    "admin.app.builds.failure.agent_stopped": [
+      "Die Build-Maschine wurde während des Builds gestoppt. Starten Sie einen neuen Build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "Die Build-Rechner haben während des Builds dreimal nicht mehr geantwortet. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
@@ -31401,6 +31504,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Store-Zugangsdaten müssen neu eingegeben werden (der Geheimschlüssel der Installation hat sich geändert). Ersetzen Sie sie unter Store-Konten."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "Der Build hat ein neues Apple-Verteilungszertifikat erstellt und konnte es nicht speichern. Widerrufen Sie dieses Zertifikat im Apple-Entwicklerkonto und starten Sie dann einen neuen Build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "Signieren oder Kompilieren ist fehlgeschlagen. Das Log nennt den Grund: oft ein Zertifikat, ein Profil oder die App-ID im Store-Konto."
@@ -31422,6 +31528,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "Auf dem Build-Rechner sind andere Versionen von Xcode, JDK, Node oder fastlane installiert, als der Build verlangt. Das Log nennt sie."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "Der Build hat den Store erreicht, das konnte hier aber nicht vermerkt werden. Prüfen Sie ihn im Store-Konto, bevor Sie einen weiteren Build starten."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -32609,6 +32718,23 @@
     "admin.app.store_credentials.asc_help": [
       "Ein Team-Schlüssel mit der Rolle App Manager, aus App Store Connect > Users and Access > Integrations. Damit wird die App signiert und zu TestFlight oder zur Prüfung hochgeladen."
     ],
+    "admin.app.store_credentials.cert": ["Apple-Verteilungszertifikat"],
+    "admin.app.store_credentials.cert_auto": ["Wird beim ersten Build erstellt"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", abgelaufen: Der nächste Build erstellt ein neues"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Läuft ab"],
+    "admin.app.store_credentials.cert_file_sha": ["Datei-SHA-256"],
+    "admin.app.store_credentials.cert_from_build": ["Von einem Build erstellt"],
+    "admin.app.store_credentials.cert_from_upload": ["Von Hand hinterlegt"],
+    "admin.app.store_credentials.cert_help": [
+      "Signiert die iOS-App. Der erste Build erstellt eines mit dem App Store Connect API-Schlüssel und bewahrt es hier für die folgenden Builds auf. Apple erlaubt einem Team nur wenige: Wenn Ihres bereits alle hat, hinterlegen Sie ein eigenes. Das Entfernen hier widerruft es bei Apple nicht."
+    ],
+    "admin.app.store_credentials.cert_name": ["Zertifikat"],
+    "admin.app.store_credentials.cert_own": ["Eigenes verwenden"],
+    "admin.app.store_credentials.cert_serial": ["Seriennummer"],
+    "admin.app.store_credentials.cert_source": ["Herkunft"],
     "admin.app.store_credentials.issuer_help": [
       "Wird in App Store Connect über der Liste der Schlüssel angezeigt."
     ],
@@ -32631,6 +32757,16 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["Keystore-SHA-256"],
+    "admin.app.store_credentials.p12": ["Zertifikatsdatei (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Ein Apple-Distribution-Zertifikat, mit seinem privaten Schlüssel aus der Schlüsselbundverwaltung exportiert."
+    ],
+    "admin.app.store_credentials.p12_invalid": ["Diese Datei ist kein .p12-Zertifikatsexport."],
+    "admin.app.store_credentials.p12_password": ["Exportpasswort"],
+    "admin.app.store_credentials.p12_password_help": [
+      "Das Passwort, das Sie beim Export gewählt haben. Leer lassen, wenn Sie keines gesetzt haben."
+    ],
+    "admin.app.store_credentials.p12_pick": [".p12-Datei wählen"],
     "admin.app.store_credentials.play": ["Play-Dienstkonto"],
     "admin.app.store_credentials.play_help": [
       "Ein Google-Cloud-Dienstkonto, das mit Release-Rechten in die Play Console eingeladen ist. Der erste Upload einer neuen App erfolgt von Hand in der Play Console."
@@ -41995,8 +42131,8 @@
     "admin.app.builds.failure.agent_error": [
       "L’agente ha incontrato un errore imprevisto. Il log riporta il messaggio."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "L’agente che la stava compilando si è riavviato, quindi la build è stata abbandonata. Avvia una nuova build."
+    "admin.app.builds.failure.agent_stopped": [
+      "La macchina di build è stata fermata durante la build. Avvia una nuova build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "Le macchine di build hanno smesso di rispondere tre volte durante la build. Avvia una nuova build; se succede di nuovo, avvisa l’amministratore dell’installazione."
@@ -42006,6 +42142,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Una credenziale dello store va inserita di nuovo (la chiave dei segreti dell’installazione è cambiata). Sostituiscila in Account degli store."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "La build ha creato un nuovo certificato di distribuzione Apple e non è riuscita a salvarlo. Revoca quel certificato nell’account sviluppatore Apple, poi avvia una nuova build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "La firma o la compilazione non è riuscita. Il log dice perché: spesso un certificato, un profilo o l’id dell’app nell’account store."
@@ -42027,6 +42166,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La macchina di build ha versioni di Xcode, JDK, Node o fastlane diverse da quelle richieste dalla build. Il log le indica."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "La build è arrivata allo store, ma non è stato possibile registrarlo qui. Controllala nell’account dello store prima di avviare un’altra build."
     ],
     "admin.app.builds.failure_code": ["Codice: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -43220,6 +43362,23 @@
     "admin.app.store_credentials.asc_help": [
       "Una chiave del team con il ruolo App Manager, da App Store Connect > Users and Access > Integrations. Firma l’app e la carica su TestFlight o per la revisione."
     ],
+    "admin.app.store_credentials.cert": ["Certificato di distribuzione Apple"],
+    "admin.app.store_credentials.cert_auto": ["Creato dalla prima build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", scaduto: la prossima build ne crea uno nuovo"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Scade"],
+    "admin.app.store_credentials.cert_file_sha": ["SHA-256 del file"],
+    "admin.app.store_credentials.cert_from_build": ["Creato da una build"],
+    "admin.app.store_credentials.cert_from_upload": ["Salvato a mano"],
+    "admin.app.store_credentials.cert_help": [
+      "Firma l’app iOS. La prima build ne crea uno con la chiave API di App Store Connect e lo conserva qui per le build successive. Apple ne consente solo pochi per team: se il tuo li ha già tutti, salva il tuo. Rimuoverlo qui non lo revoca presso Apple."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificato"],
+    "admin.app.store_credentials.cert_own": ["Usa il mio"],
+    "admin.app.store_credentials.cert_serial": ["Numero di serie"],
+    "admin.app.store_credentials.cert_source": ["Origine"],
     "admin.app.store_credentials.issuer_help": [
       "Mostrato sopra l’elenco delle chiavi in App Store Connect."
     ],
@@ -43242,6 +43401,18 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["SHA-256 del keystore"],
+    "admin.app.store_credentials.p12": ["File del certificato (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Un certificato Apple Distribution esportato con la sua chiave privata da Accesso Portachiavi."
+    ],
+    "admin.app.store_credentials.p12_invalid": [
+      "Questo file non è un’esportazione di certificato .p12."
+    ],
+    "admin.app.store_credentials.p12_password": ["Password di esportazione"],
+    "admin.app.store_credentials.p12_password_help": [
+      "La password scelta durante l’esportazione. Lascia vuoto se non ne hai impostata una."
+    ],
+    "admin.app.store_credentials.p12_pick": ["Scegli il file .p12"],
     "admin.app.store_credentials.play": ["Service account Play"],
     "admin.app.store_credentials.play_help": [
       "Un service account di Google Cloud invitato nella Play Console con i diritti di rilascio. Il primo caricamento di una nuova app si fa a mano nella Play Console."
@@ -52455,8 +52626,8 @@
     "admin.app.builds.failure.agent_error": [
       "De agent kreeg een onverwachte fout. De log bevat de foutmelding."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "De agent die de build maakte is opnieuw gestart, dus de build is afgebroken. Start een nieuwe build."
+    "admin.app.builds.failure.agent_stopped": [
+      "De buildmachine is tijdens het bouwen gestopt. Start een nieuwe build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "De buildmachines reageerden drie keer niet meer tijdens het bouwen. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
@@ -52466,6 +52637,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Toegangsgegevens voor een store moeten opnieuw worden ingevoerd (de geheime sleutel van de installatie is gewijzigd). Vervang ze bij Store-accounts."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "De build heeft een nieuw Apple-distributiecertificaat gemaakt en kon het niet opslaan. Trek dat certificaat in het Apple-ontwikkelaarsaccount in en start daarna een nieuwe build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "Ondertekenen of compileren is mislukt. De log zegt waarom: vaak een certificaat, een profiel of de app-id in het store-account."
@@ -52487,6 +52661,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "De buildmachine heeft andere versies van Xcode, de JDK, Node of fastlane dan de build vraagt. De log noemt ze."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "De build heeft de store bereikt, maar dat kon hier niet worden vastgelegd. Controleer hem in het store-account voordat je nog een build start."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -53666,6 +53843,23 @@
     "admin.app.store_credentials.asc_help": [
       "Een teamsleutel met de rol App Manager, uit App Store Connect > Users and Access > Integrations. Hiermee wordt de app ondertekend en geüpload naar TestFlight of ter beoordeling."
     ],
+    "admin.app.store_credentials.cert": ["Apple-distributiecertificaat"],
+    "admin.app.store_credentials.cert_auto": ["Wordt gemaakt bij de eerste build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", verlopen: de volgende build maakt een nieuw"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Verloopt"],
+    "admin.app.store_credentials.cert_file_sha": ["SHA-256 van het bestand"],
+    "admin.app.store_credentials.cert_from_build": ["Gemaakt door een build"],
+    "admin.app.store_credentials.cert_from_upload": ["Met de hand opgeslagen"],
+    "admin.app.store_credentials.cert_help": [
+      "Ondertekent de iOS-app. De eerste build maakt er een met de App Store Connect API-sleutel en bewaart het hier voor de volgende builds. Apple staat een team er maar een paar toe: heeft het jouwe ze al allemaal, sla dan een eigen certificaat op. Hier verwijderen trekt het bij Apple niet in."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificaat"],
+    "admin.app.store_credentials.cert_own": ["Mijn eigen gebruiken"],
+    "admin.app.store_credentials.cert_serial": ["Serienummer"],
+    "admin.app.store_credentials.cert_source": ["Herkomst"],
     "admin.app.store_credentials.issuer_help": [
       "Getoond boven de lijst met sleutels in App Store Connect."
     ],
@@ -53688,6 +53882,16 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["SHA-256 van de keystore"],
+    "admin.app.store_credentials.p12": ["Certificaatbestand (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Een Apple Distribution-certificaat dat met zijn privésleutel uit Sleutelhangertoegang is geëxporteerd."
+    ],
+    "admin.app.store_credentials.p12_invalid": ["Dit bestand is geen .p12-certificaatexport."],
+    "admin.app.store_credentials.p12_password": ["Exportwachtwoord"],
+    "admin.app.store_credentials.p12_password_help": [
+      "Het wachtwoord dat je bij het exporteren hebt gekozen. Laat leeg als je er geen hebt ingesteld."
+    ],
+    "admin.app.store_credentials.p12_pick": [".p12-bestand kiezen"],
     "admin.app.store_credentials.play": ["Play-serviceaccount"],
     "admin.app.store_credentials.play_help": [
       "Een serviceaccount van Google Cloud dat met releaserechten is uitgenodigd in de Play Console. De eerste upload van een nieuwe app gebeurt met de hand in de Play Console."
@@ -62917,8 +63121,8 @@
     "admin.app.builds.failure.agent_error": [
       "O agente encontrou um erro inesperado. O registo tem a mensagem."
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "O agente que a estava a gerar reiniciou, por isso a build foi abandonada. Inicie uma nova build."
+    "admin.app.builds.failure.agent_stopped": [
+      "A máquina de builds foi parada durante a build. Inicie uma nova build."
     ],
     "admin.app.builds.failure.claim_expired": [
       "As máquinas de build deixaram de responder três vezes durante a build. Inicie uma nova build; se voltar a acontecer, avise o operador."
@@ -62928,6 +63132,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "Uma credencial de loja tem de ser introduzida de novo (a chave de segredos da instalação mudou). Substitua-a em Contas das lojas."
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "A build criou um novo certificado de distribuição da Apple e não conseguiu guardá-lo. Revogue esse certificado na conta de programador da Apple e depois inicie uma nova build."
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "A assinatura ou a compilação falhou. O registo diz porquê: muitas vezes um certificado, um perfil ou o ID da aplicação na conta de loja."
@@ -62949,6 +63156,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "A máquina de build tem versões de Xcode, do JDK, do Node ou de fastlane diferentes das que a build pede. O registo indica-as."
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "A build chegou à loja, mas não foi possível registá-lo aqui. Verifique-a na conta da loja antes de iniciar outra build."
     ],
     "admin.app.builds.failure_code": ["Código: ", ["code"]],
     "admin.app.builds.from_agent": [
@@ -64138,6 +64348,23 @@
     "admin.app.store_credentials.asc_help": [
       "Uma chave de equipa com a função App Manager, de App Store Connect > Users and Access > Integrations. Assina a aplicação e carrega-a para o TestFlight ou para revisão."
     ],
+    "admin.app.store_credentials.cert": ["Certificado de distribuição da Apple"],
+    "admin.app.store_credentials.cert_auto": ["Criado pela primeira build"],
+    "admin.app.store_credentials.cert_expired": [
+      ["when"],
+      ", expirado: a próxima build cria um novo"
+    ],
+    "admin.app.store_credentials.cert_expires": ["Expira"],
+    "admin.app.store_credentials.cert_file_sha": ["SHA-256 do ficheiro"],
+    "admin.app.store_credentials.cert_from_build": ["Criado por uma build"],
+    "admin.app.store_credentials.cert_from_upload": ["Guardado à mão"],
+    "admin.app.store_credentials.cert_help": [
+      "Assina a aplicação iOS. A primeira build cria um com a chave de API do App Store Connect e guarda-o aqui para as seguintes. A Apple só permite alguns por equipa: se a sua já os tem todos, guarde um seu. Removê-lo aqui não o revoga na Apple."
+    ],
+    "admin.app.store_credentials.cert_name": ["Certificado"],
+    "admin.app.store_credentials.cert_own": ["Usar o meu"],
+    "admin.app.store_credentials.cert_serial": ["Número de série"],
+    "admin.app.store_credentials.cert_source": ["Origem"],
     "admin.app.store_credentials.issuer_help": [
       "Mostrado acima da lista de chaves no App Store Connect."
     ],
@@ -64160,6 +64387,18 @@
       "…"
     ],
     "admin.app.store_credentials.keystore_sha": ["SHA-256 da keystore"],
+    "admin.app.store_credentials.p12": ["Ficheiro do certificado (.p12)"],
+    "admin.app.store_credentials.p12_help": [
+      "Um certificado Apple Distribution exportado com a sua chave privada a partir do Acesso a Porta-chaves."
+    ],
+    "admin.app.store_credentials.p12_invalid": [
+      "Este ficheiro não é uma exportação de certificado .p12."
+    ],
+    "admin.app.store_credentials.p12_password": ["Palavra-passe de exportação"],
+    "admin.app.store_credentials.p12_password_help": [
+      "A palavra-passe que escolheu ao exportar. Deixe vazio se não definiu nenhuma."
+    ],
+    "admin.app.store_credentials.p12_pick": ["Escolher o ficheiro .p12"],
     "admin.app.store_credentials.play": ["Conta de serviço do Play"],
     "admin.app.store_credentials.play_help": [
       "Uma conta de serviço Google Cloud convidada para a Play Console com direitos de publicação. O primeiro carregamento de uma aplicação nova é feito à mão na Play Console."
@@ -73324,8 +73563,8 @@
     "admin.app.builds.failure.agent_error": [
       "[Ţĥé åĝéñţ ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six]"
     ],
-    "admin.app.builds.failure.agent_restarted": [
-      "[Ţĥé åĝéñţ ƀûîļðîñĝ îţ ŕéšţåŕţéð, šö ţĥé ƀûîļð ŵåš ðŕöþþéð. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven]"
+    "admin.app.builds.failure.agent_stopped": [
+      "[Ţĥé ƀûîļð ɱåçĥîñé ŵåš šţöþþéð ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six]"
     ],
     "admin.app.builds.failure.claim_expired": [
       "[Ţĥé ƀûîļð ɱåçĥîñéš šţöþþéð åñšŵéŕîñĝ ţĥŕéé ţîɱéš ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
@@ -73335,6 +73574,9 @@
     ],
     "admin.app.builds.failure.credentials_unreadable": [
       "[Å šţöŕé çŕéðéñţîåļ ɱûšţ ƀé éñţéŕéð åĝåîñ (ţĥé îñšţåļļ'š šéçŕéţš ķéý çĥåñĝéð). Ŕéþļåçé îţ îñ Šţöŕé åççöûñţš. one two three four five six seven eight nine]"
+    ],
+    "admin.app.builds.failure.dist_cert_not_stored": [
+      "[Ţĥé ƀûîļð ɱåðé å ñéŵ Åþþļé ðîšţŕîƀûţîöñ çéŕţîƒîçåţé åñð çöûļð ñöţ šţöŕé îţ. Ŕéṽöķé ţĥåţ çéŕţîƒîçåţé îñ ţĥé Åþþļé ðéṽéļöþéŕ åççöûñţ, ţĥéñ šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven eight nine ten eleven twelve]"
     ],
     "admin.app.builds.failure.lane_build_failed": [
       "[Šîĝñîñĝ öŕ çöɱþîļîñĝ ƒåîļéð. Ţĥé ļöĝ šåýš ŵĥý: öƒţéñ å çéŕţîƒîçåţé, å þŕöƒîļé öŕ ţĥé åþþ îð îñ ţĥé šţöŕé åççöûñţ. one two three four five six seven eight nine ten]"
@@ -73356,6 +73598,9 @@
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "[Ţĥé ƀûîļð ɱåçĥîñé ĥåš öţĥéŕ ṽéŕšîöñš öƒ Ẋçöðé, ţĥé ĴÐĶ, Ñöðé öŕ ƒåšţļåñé ţĥåñ ţĥé ƀûîļð åšķš ƒöŕ. Ţĥé ļöĝ ñåɱéš ţĥéɱ. one two three four five six seven eight nine ten]"
+    ],
+    "admin.app.builds.failure.uploaded_not_recorded": [
+      "[Ţĥé ƀûîļð ŕéåçĥéð ţĥé šţöŕé, ƀûţ ţĥîš çöûļð ñöţ ƀé ŕéçöŕðéð ĥéŕé. Çĥéçķ îţ îñ ţĥé šţöŕé åççöûñţ ƀéƒöŕé šţåŕţîñĝ åñöţĥéŕ ƀûîļð. one two three four five six seven eight nine ten eleven]"
     ],
     "admin.app.builds.failure_code": ["[Çöðé: ", ["code"], " one]"],
     "admin.app.builds.from_agent": [
@@ -74645,6 +74890,24 @@
     "admin.app.store_credentials.asc_help": [
       "[Å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé, ƒŕöɱ Åþþ Šţöŕé Çöññéçţ > Ûšéŕš åñð Åççéšš > Îñţéĝŕåţîöñš. Îţ šîĝñš ţĥé åþþ åñð ûþļöåðš îţ ţö ŢéšţƑļîĝĥţ öŕ ƒöŕ ŕéṽîéŵ. one two three four five six seven eight nine ten eleven twelve thirteen]"
     ],
+    "admin.app.store_credentials.cert": ["[Åþþļé ðîšţŕîƀûţîöñ çéŕţîƒîçåţé one two three]"],
+    "admin.app.store_credentials.cert_auto": ["[Ṁåðé ƀý ţĥé ƒîŕšţ ƀûîļð one two three]"],
+    "admin.app.store_credentials.cert_expired": [
+      "[",
+      ["when"],
+      ", éẋþîŕéð: ţĥé ñéẋţ ƀûîļð ɱåķéš å ñéŵ öñé one two three four]"
+    ],
+    "admin.app.store_credentials.cert_expires": ["[Éẋþîŕéš one]"],
+    "admin.app.store_credentials.cert_file_sha": ["[Ƒîļé ŠĤÅ-256 one two]"],
+    "admin.app.store_credentials.cert_from_build": ["[Ṁåðé ƀý å ƀûîļð one two]"],
+    "admin.app.store_credentials.cert_from_upload": ["[Šţöŕéð ƀý ĥåñð one two]"],
+    "admin.app.store_credentials.cert_help": [
+      "[Šîĝñš ţĥé îÖŠ åþþ. Ţĥé ƒîŕšţ ƀûîļð ɱåķéš öñé ŵîţĥ ţĥé Åþþ Šţöŕé Çöññéçţ ÅÞÎ ķéý åñð ķééþš îţ ĥéŕé ƒöŕ ţĥé ƀûîļðš ţĥåţ ƒöļļöŵ. Åþþļé åļļöŵš å ţéåɱ öñļý å ƒéŵ: îƒ ýöûŕš åļŕéåðý ĥåš ţĥéɱ åļļ, šţöŕé öñé öƒ ýöûŕ öŵñ. Ŕéɱöṽîñĝ îţ ĥéŕé ðöéš ñöţ ŕéṽöķé îţ åţ Åþþļé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+    ],
+    "admin.app.store_credentials.cert_name": ["[Çéŕţîƒîçåţé one two]"],
+    "admin.app.store_credentials.cert_own": ["[Ûšé ɱý öŵñ one two]"],
+    "admin.app.store_credentials.cert_serial": ["[Šéŕîåļ ñûɱƀéŕ one two]"],
+    "admin.app.store_credentials.cert_source": ["[Öŕîĝîñ one]"],
     "admin.app.store_credentials.issuer_help": [
       "[Šĥöŵñ åƀöṽé ţĥé ļîšţ öƒ ķéýš îñ Åþþ Šţöŕé Çöññéçţ. one two three four five]"
     ],
@@ -74670,6 +74933,18 @@
       "… one two]"
     ],
     "admin.app.store_credentials.keystore_sha": ["[Ķéýšţöŕé ŠĤÅ-256 one two]"],
+    "admin.app.store_credentials.p12": ["[Çéŕţîƒîçåţé ƒîļé (.þ12) one two three]"],
+    "admin.app.store_credentials.p12_help": [
+      "[Åñ Åþþļé Ðîšţŕîƀûţîöñ çéŕţîƒîçåţé éẋþöŕţéð ŵîţĥ îţš þŕîṽåţé ķéý ƒŕöɱ Ķéýçĥåîñ Åççéšš. one two three four five six seven eight]"
+    ],
+    "admin.app.store_credentials.p12_invalid": [
+      "[Ţĥîš ƒîļé îš ñöţ å .þ12 çéŕţîƒîçåţé éẋþöŕţ. one two three four]"
+    ],
+    "admin.app.store_credentials.p12_password": ["[Éẋþöŕţ þåššŵöŕð one two]"],
+    "admin.app.store_credentials.p12_password_help": [
+      "[Ţĥé þåššŵöŕð ýöû çĥöšé ŵĥéñ ýöû éẋþöŕţéð îţ. Ļéåṽé éɱþţý îƒ ýöû šéţ ñöñé. one two three four five six seven]"
+    ],
+    "admin.app.store_credentials.p12_pick": ["[Çĥööšé ţĥé .þ12 ƒîļé one two three]"],
     "admin.app.store_credentials.play": ["[Þļåý šéŕṽîçé åççöûñţ one two three]"],
     "admin.app.store_credentials.play_help": [
       "[Å Ĝööĝļé Çļöûð šéŕṽîçé åççöûñţ îñṽîţéð ţö ţĥé Þļåý Çöñšöļé ŵîţĥ ŕéļéåšé ŕîĝĥţš. Ţĥé ƒîŕšţ ûþļöåð öƒ å ñéŵ åþþ îš ɱåðé ƀý ĥåñð îñ ţĥé Þļåý Çöñšöļé. one two three four five six seven eight nine ten eleven twelve]"

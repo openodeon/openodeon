@@ -7,9 +7,22 @@
  *   into 0600 files only where a tool needs one → fastlane <platform> dry_run | build then upload →
  *   artifacts → status built | uploaded, or failed with a code.
  *
+ * An iOS build signs with the event's distribution certificate when the server holds one. When
+ * it holds none, or one Apple no longer knows, the build lane makes a new one, and the agent
+ * stores it on the server before it uploads: this machine may keep nothing, and Apple allows a
+ * team only a few certificates. A certificate that could not be stored fails the build
+ * (`dist_cert_not_stored`), so that nobody finds out at the team's limit.
+ *
  * The workspace (tenant directory, secret files, derived data) is removed whatever happens. A
  * heartbeat renews the lease; when the server says the build was cancelled, the running lane is
  * stopped.
+ *
+ * A failure is reported with a code that says whose it is. The build's own (a lane that failed,
+ * a manifest or a file that does not match, a toolchain that differs, a missing credential) ends
+ * the build. The machine's (`agent_error`: anything unexpected here; the server's `http_error`
+ * or `internal`) has the server queue the build again for another machine. Two never do: a
+ * machine that was stopped (`agent_stopped`, a person cancelled its run), and anything after the
+ * upload (`uploaded_not_recorded`), since the store already has the build.
  */
 import { randomBytes } from "node:crypto";
 import { chmod, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -40,7 +53,6 @@ export interface AgentOptions {
   /** Keep each job's workspace (debugging). Secret files are removed regardless. */
   keep: boolean;
   skipToolchainCheck: boolean;
-  pollMs?: number;
   logFlushMs?: number;
 }
 
@@ -49,6 +61,10 @@ export interface AgentDeps {
   runner: Runner;
   echo: (line: string) => void;
   env: Record<string, string | undefined>;
+  /** Aborts when the process is told to stop: the lane is stopped and the workspace cleaned. */
+  signal?: AbortSignal;
+  /** Waits between tries of the last status call; real time by default. */
+  sleep?: (ms: number) => Promise<void>;
 }
 
 /** An error with the code the build fails with. */
@@ -61,7 +77,16 @@ export class JobError extends Error {
 }
 
 /** The fields of credentials that are secret, masked in every log line. */
-const SECRET_FIELDS = ["p8", "keystore", "storePassword", "keyPassword", "serviceAccount"];
+const SECRET_FIELDS = [
+  "p8",
+  "keystore",
+  "storePassword",
+  "keyPassword",
+  "serviceAccount",
+  "p12",
+  "password",
+  "privateKey",
+];
 
 /** What a lane wrote to its result file: paths of what it built. */
 interface LaneResult {
@@ -71,6 +96,9 @@ interface LaneResult {
   apk?: string;
   dsym?: string;
   mapping?: string;
+  /** A distribution certificate the lane made (DER) and its private key (PEM): to store. */
+  distCertKey?: string;
+  distCertCer?: string;
 }
 
 const major = (s: string) => /(\d+)/.exec(s)?.[1] ?? "";
@@ -123,6 +151,19 @@ async function signingEnv(m: BuildManifest, creds: Credential[], secrets: string
     // An ephemeral keychain for the build's certificate, deleted by the lane and by cleanup.
     env.ODEON_KEYCHAIN_NAME = `odeon-build-${m.buildId}`;
     env.ODEON_KEYCHAIN_PASSWORD = randomBytes(24).toString("base64url");
+    // Where the lane keeps the certificate's key while it runs: removed with the secrets.
+    await mkdir(secrets, { recursive: true, mode: 0o700 });
+    env.ODEON_SECRETS_DIR = secrets;
+    // The event's distribution certificate, as an agent stored it (key and certificate) or as
+    // a person did (a .p12 with its password). Without one the lane makes one.
+    const cert = creds.find((x) => x.kind === "apple_dist_cert")?.values;
+    if (cert?.privateKey && cert.certificate) {
+      env.ODEON_DIST_CERT_KEY = cert.privateKey;
+      env.ODEON_DIST_CERT_CER = cert.certificate;
+    } else if (cert?.p12) {
+      env.ODEON_DIST_CERT_P12 = cert.p12;
+      env.ODEON_DIST_CERT_PASSWORD = cert.password ?? "";
+    }
     return env;
   }
   const key = by("android_upload_key");
@@ -181,15 +222,26 @@ export type JobResult = "built" | "uploaded" | "failed" | "cancelled";
 
 export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): Promise<JobResult> {
   const { api, runner } = deps;
+  // An earlier attempt's lines stay: this one's go on after them.
   const logs = new LogStream((from, lines) => api.logs(job, from, lines), {
     flushMs: opts.logFlushMs,
     echo: deps.echo,
+    from: job.logFrom,
   });
   const log = (l: string) => logs.log(l);
   const work = join(opts.workRoot, job.buildId);
   const secrets = join(work, "secrets");
   const cancel = new AbortController();
   let cancelled = false;
+  // The machine is being stopped (a cancelled or timed-out run): the lane stops, the build fails
+  // with a code that does not queue it again, and the cleanup below still runs.
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    cancel.abort();
+  };
+  if (deps.signal?.aborted) stop();
+  else deps.signal?.addEventListener("abort", stop, { once: true });
   const beat = setInterval(
     () => {
       api.heartbeat(job).catch((e: unknown) => {
@@ -271,6 +323,7 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
         signal: cancel.signal,
       });
       if (cancelled) throw new JobError("cancelled", "the build was cancelled");
+      if (stopped) throw new JobError("agent_stopped", "the machine was stopped during the build");
       if (code !== 0)
         throw new JobError(`lane_${name}_failed`, `fastlane ${name} exited with ${code}`);
     };
@@ -288,12 +341,54 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
       log("built");
       return "built";
     }
-    await lane("build");
+    // The build lane names a certificate it made as soon as it has it. It is stored whether
+    // the lane then succeeds or not: a certificate nobody kept is one fewer the team may make,
+    // and a build that fails after making one would otherwise make another at each try.
+    const storeMadeCert = async () => {
+      const made = await result();
+      if (!made.distCertKey || !made.distCertCer) return;
+      try {
+        await api.storeDistCert(job, {
+          privateKey: await readFile(made.distCertKey, "utf8"),
+          certificate: (await readFile(made.distCertCer)).toString("base64"),
+        });
+      } catch (e) {
+        throw new JobError(
+          "dist_cert_not_stored",
+          `the build made a distribution certificate and could not store it (${e instanceof Error ? e.message : String(e)}): revoke it in the Apple developer account before the next build`,
+        );
+      }
+      log("distribution certificate: made by this build and stored for the next ones");
+    };
+    try {
+      await lane("build");
+    } catch (e) {
+      await storeMadeCert();
+      throw e;
+    }
+    await storeMadeCert();
     const artifacts = await artifactsOf(await result());
     if (artifacts.length) await api.artifacts(job, artifacts);
     await lane("upload");
     await logs.flush();
-    await api.status(job, "uploaded");
+    // The store has the build. From here nothing may queue it again: a second machine would
+    // upload the same build number. The status is tried again, then reported with a final code.
+    const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await api.status(job, "uploaded");
+        break;
+      } catch (e) {
+        const gone = e instanceof ApiError && ["build_cancelled", "job_not_held"].includes(e.code);
+        if (gone || attempt === 5) {
+          throw new JobError(
+            "uploaded_not_recorded",
+            `the build was uploaded to the store, and the server did not record it (${e instanceof Error ? e.message : String(e)})`,
+          );
+        }
+        await sleep(attempt * 5000);
+      }
+    }
     log("uploaded");
     return "uploaded";
   } catch (e) {
@@ -315,6 +410,7 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
     return "failed";
   } finally {
     clearInterval(beat);
+    deps.signal?.removeEventListener("abort", stop);
     if (keychain && manifest?.platform === "ios") {
       await runner("security", ["delete-keychain", `${keychain}.keychain-db`]).catch(() => 1);
     }
@@ -325,33 +421,25 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
   }
 }
 
-/** Claims and builds until stopped (or once). Returns the process exit code. */
-export async function runAgent(
-  opts: AgentOptions & { once: boolean; signal?: AbortSignal },
-  deps: AgentDeps,
-): Promise<number> {
-  let last: JobResult | undefined;
-  while (!opts.signal?.aborted) {
-    let job: Claim | null = null;
-    try {
-      job = await deps.api.claim(opts.platforms);
-    } catch (e) {
-      deps.echo(`claim failed: ${e instanceof Error ? e.message : String(e)}`);
-      if (e instanceof ApiError && e.status === 401) return 2;
-      if (opts.once) return 1;
-    }
-    if (job) {
-      deps.echo(`claimed ${job.buildId} (${job.platform})`);
-      last = await runJob(job, opts, deps);
-      deps.echo(`${job.buildId}: ${last}`);
-      if (opts.once) break;
-      continue;
-    }
-    if (opts.once) {
-      deps.echo("nothing to build");
-      break;
-    }
-    await new Promise((r) => setTimeout(r, opts.pollMs ?? 15_000));
+/**
+ * Claims one build and builds it: the agent runs on a machine started for a build, and stops
+ * with it. Returns the process exit code: 0 when it built or there was nothing to build, 1 when
+ * the build failed or the claim did, 2 when the server refused the token.
+ */
+export async function runAgent(opts: AgentOptions, deps: AgentDeps): Promise<number> {
+  let job: Claim | null;
+  try {
+    job = await deps.api.claim(opts.platforms);
+  } catch (e) {
+    deps.echo(`claim failed: ${e instanceof Error ? e.message : String(e)}`);
+    return e instanceof ApiError && e.status === 401 ? 2 : 1;
   }
-  return last === "failed" ? 1 : 0;
+  if (!job) {
+    deps.echo("nothing to build");
+    return 0;
+  }
+  deps.echo(`claimed ${job.buildId} (${job.platform})`);
+  const result = await runJob(job, opts, deps);
+  deps.echo(`${job.buildId}: ${result}`);
+  return result === "failed" ? 1 : 0;
 }

@@ -145,6 +145,27 @@ const env = z
         .refine((v) => !/^https:\/\//i.test(v) || URL.canParse(v), { message: "invalid URL" })
         .optional(),
     ),
+    // Build machines (build-wake.ts): the address the server posts to for each build that needs
+    // one, the bearer token it sends, and the JSON body, in which `{platform}` becomes `ios` or
+    // `android`. Unset, nothing is called and builds wait for an agent started by hand.
+    ODEON_BUILD_HOOK_URL: optional.pipe(z.url({ protocol: /^https?$/ }).optional()),
+    ODEON_BUILD_HOOK_TOKEN: optional.pipe(z.string().min(1).optional()),
+    ODEON_BUILD_HOOK_BODY: optional.pipe(
+      z
+        .string()
+        .refine(
+          (v) => {
+            try {
+              JSON.parse(v.replaceAll("{platform}", "ios"));
+              return true;
+            } catch {
+              return false;
+            }
+          },
+          { message: "must be JSON once {platform} is replaced" },
+        )
+        .optional(),
+    ),
     // CSV and ICS imports: the largest file read, and the most rows (or VEVENTs) in it.
     ODEON_IMPORT_MAX_BYTES: z.coerce
       .number()
@@ -274,6 +295,8 @@ const env = z
     for (const [set, other] of [
       ["ODEON_REPLAY_POSTHOG_KEY", "ODEON_REPLAY_POSTHOG_HOST"],
       ["ODEON_REPLAY_POSTHOG_HOST", "ODEON_REPLAY_POSTHOG_KEY"],
+      ["ODEON_BUILD_HOOK_TOKEN", "ODEON_BUILD_HOOK_URL"],
+      ["ODEON_BUILD_HOOK_BODY", "ODEON_BUILD_HOOK_URL"],
     ] as const) {
       if (e[set] && !e[other]) {
         ctx.addIssue({ code: "custom", path: [other], message: `required with ${set}` });
@@ -347,6 +370,8 @@ export interface Config {
   countryDb: string | null;
   /** Map tiles: the source maps' tile files are cut from, null without one. */
   mapTiles: { source: string | null };
+  /** What starts a build machine (`ODEON_BUILD_HOOK_*`), null when nothing does. */
+  buildHook: { url: string; token: string | null; body: string | null } | null;
   /** `ODEON_LICENSE`: the install's commercial license token, unchecked. */
   license: string | undefined;
   live: { maxSubscribers: number; debounceMs: number };
@@ -457,6 +482,13 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     imports: { maxBytes: e.ODEON_IMPORT_MAX_BYTES, maxRows: e.ODEON_IMPORT_MAX_ROWS },
     countryDb: e.ODEON_COUNTRY_DB ?? null,
     mapTiles: { source: e.ODEON_MAP_TILES_SOURCE ?? null },
+    buildHook: e.ODEON_BUILD_HOOK_URL
+      ? {
+          url: e.ODEON_BUILD_HOOK_URL,
+          token: e.ODEON_BUILD_HOOK_TOKEN ?? null,
+          body: e.ODEON_BUILD_HOOK_BODY ?? null,
+        }
+      : null,
     license: e.ODEON_LICENSE,
     live: { maxSubscribers: e.ODEON_LIVE_MAX_SUBSCRIBERS, debounceMs: e.ODEON_LIVE_DEBOUNCE_MS },
     feedCache:

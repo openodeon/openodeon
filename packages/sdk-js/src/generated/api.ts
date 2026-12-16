@@ -24700,9 +24700,43 @@ export type StoreCredentials = {
     projectId: string;
     clientEmail: string;
   } | null;
+  /**
+   * The Apple distribution certificate iOS builds sign with. Null until the first real iOS build, which makes one.
+   */
+  appleDistCert: {
+    updatedAt: string;
+    /**
+     * False when it was sealed under a key no longer in the install's secrets keyring (`ODEON_SECRETS_KEY`, `ODEON_SECRETS_KEY_PREVIOUS`): enter it again.
+     */
+    readable: boolean;
+    /**
+     * `agent`: a build made it and stored it. `upload`: a person stored their own `.p12`.
+     */
+    source: "agent" | "upload";
+    /**
+     * The certificate's name; null for an upload.
+     */
+    name: string | null;
+    /**
+     * Its serial number; null for an upload.
+     */
+    serial: string | null;
+    /**
+     * When it expires; null for an upload. A build past it makes a new one and stores that.
+     */
+    expiresAt: string | null;
+    /**
+     * The sha256 of an uploaded `.p12`, to recognize it; null for an agent's.
+     */
+    fileSha256: string | null;
+  } | null;
 };
 
-export type StoreCredentialInput = AscApiKeyInput | AndroidUploadKeyInput | PlayServiceAccountInput;
+export type StoreCredentialInput =
+  | AscApiKeyInput
+  | AndroidUploadKeyInput
+  | PlayServiceAccountInput
+  | AppleDistCertInput;
 
 export type AscApiKeyInput = {
   /**
@@ -24744,6 +24778,17 @@ export type PlayServiceAccountInput = {
     | {
         [key: string]: unknown;
       };
+};
+
+export type AppleDistCertInput = {
+  /**
+   * An Apple Distribution certificate with its private key, as a `.p12` file, base64. Stored sealed, never returned.
+   */
+  p12: string;
+  /**
+   * The password the `.p12` was exported with; empty for none. Stored sealed.
+   */
+  password: string;
 };
 
 export type BuildPage = {
@@ -24935,7 +24980,7 @@ export type BuildManifest = {
     [key: string]: string;
   };
   credentials: Array<{
-    kind: "asc_api_key" | "android_upload_key" | "play_service_account";
+    kind: "asc_api_key" | "android_upload_key" | "play_service_account" | "apple_dist_cert";
     updatedAt: string;
   }>;
   store: {
@@ -24990,6 +25035,10 @@ export type BuildClaim = {
   jobToken: string;
   leaseSeconds: number;
   attempt: number;
+  /**
+   * The `seq` this attempt's first log line takes: after the earlier attempts' lines.
+   */
+  logFrom: number;
 };
 
 export type BuildCredentials = {
@@ -25001,13 +25050,24 @@ export type BuildCredentials = {
   }>;
 };
 
+export type BuildAgentOk = {
+  ok: true;
+};
+
+export type AgentDistCertInput = {
+  /**
+   * The certificate's private key, PEM.
+   */
+  privateKey: string;
+  /**
+   * The certificate, DER, base64.
+   */
+  certificate: string;
+};
+
 export type BuildLogAck = {
   next: number;
   kept: boolean;
-};
-
-export type BuildAgentOk = {
-  ok: true;
 };
 
 export type BuildStateAck = {
@@ -39371,7 +39431,7 @@ export interface Api {
     /**
      * Store a store credential of an event's apps
      *
-     * Needs `credentials:manage`. `asc_api_key`: an App Store Connect API key (`issuerId`, `keyId`, `p8`). `android_upload_key`: the upload keystore (`keystore` base64, `storePassword`, `keyAlias`, `keyPassword`). `play_service_account`: a service account with access to the Play Console (`serviceAccount`). Sealed at rest, never returned, never logged; `422 invalid_credential` names the field that is wrong.
+     * Needs `credentials:manage`. `asc_api_key`: an App Store Connect API key (`issuerId`, `keyId`, `p8`). `android_upload_key`: the upload keystore (`keystore` base64, `storePassword`, `keyAlias`, `keyPassword`). `play_service_account`: a service account with access to the Play Console (`serviceAccount`). `apple_dist_cert`: an Apple Distribution certificate with its key (`p12` base64, `password`), only for an organizer who brings their own: without one the first real iOS build makes it and stores it. Sealed at rest, never returned, never logged; `422 invalid_credential` names the field that is wrong.
      *
      * `PUT /v1/app-identity/credentials/{kind}`
      *
@@ -39383,7 +39443,7 @@ export interface Api {
      * - 422: A referenced resource does not exist, or what was sent failed a check
      */
     putCredential(
-      kind: "asc_api_key" | "android_upload_key" | "play_service_account",
+      kind: "asc_api_key" | "android_upload_key" | "play_service_account" | "apple_dist_cert",
       body: StoreCredentialInput,
       params: {
         /**
@@ -39406,7 +39466,7 @@ export interface Api {
      * - 404: Not found
      */
     deleteCredential(
-      kind: "asc_api_key" | "android_upload_key" | "play_service_account",
+      kind: "asc_api_key" | "android_upload_key" | "play_service_account" | "apple_dist_cert",
       params: {
         /**
          * The event whose apps these are.
@@ -39587,7 +39647,7 @@ export interface Api {
     /**
      * Claim the next build
      *
-     * The oldest requested build of a platform the agent builds, or a claimed one whose lease ran out. Claiming first fails any build this agent still held (`agent_restarted`): an agent builds one at a time. The answer holds the frozen manifest and the job token for the other calls. 204 when there is nothing to build.
+     * The oldest requested build of a platform the agent builds, or a claimed one whose lease ran out (at most three attempts, then `claim_expired`). Machines on one token each hold the build they claimed. `logFrom` is where this attempt's log lines go on from. The answer holds the frozen manifest and the job token for the other calls. 204 when there is nothing to build.
      *
      * `POST /v1/build-agent/claim`
      *
@@ -39631,7 +39691,7 @@ export interface Api {
     /**
      * The store credentials of the build the agent holds
      *
-     * Only the kinds the manifest references, opened, for a real build (`409 dry_run_has_no_credentials`). Keep them in memory, on disk only where a tool needs a file, and never log them. Each read is in the organization's audit log.
+     * The kinds the manifest references, opened, for a real build (`409 dry_run_has_no_credentials`), and for an iOS build the event's distribution certificate (`apple_dist_cert`) when it has one: `privateKey` (PEM) and `certificate` (DER, base64) for one an agent made, `p12` (base64) and `password` for one a person stored. Keep them in memory, on disk only where a tool needs a file, and never log them. Each read is in the organization's audit log.
      *
      * `GET /v1/build-agent/jobs/{id}/credentials`
      *
@@ -39650,6 +39710,31 @@ export interface Api {
       },
       options?: RequestOptions,
     ): Promise<BuildCredentials>;
+    /**
+     * Store the distribution certificate the build made
+     *
+     * A real iOS build whose event had no usable distribution certificate makes one with the App Store Connect key, and stores it here with its private key so the builds that follow sign with the same one: Apple allows a team only a few. It replaces the event's. `422 invalid_credential` when the key is not the certificate's; `409 build_takes_no_certificate` for a dry run or an Android build. In the organization's audit log, without the key.
+     *
+     * `PUT /v1/build-agent/jobs/{id}/credentials/apple_dist_cert`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 400: Invalid request
+     * - 401: Not signed in
+     * - 404: Not found
+     * - 409: Conflict
+     * - 422: A referenced resource does not exist, or what was sent failed a check
+     */
+    storeDistCert(
+      id: string,
+      body: AgentDistCertInput,
+      params: {
+        /**
+         * The job token the claim answered
+         */
+        xOdeonJobToken: string;
+      },
+      options?: RequestOptions,
+    ): Promise<BuildAgentOk>;
     /**
      * Append log lines
      *
@@ -39706,7 +39791,7 @@ export interface Api {
     /**
      * Report the build's state
      *
-     * `building` once the agent starts; then `built` (a dry run), `uploaded` (a real build, handed to the store) or `failed` with an `error` code. A final state ends the job token.
+     * `building` once the agent starts; then `built` (a dry run), `uploaded` (a real build, handed to the store) or `failed` with an `error` code. Any of them ends the job token. A failure of the machine and not of the build (`agent_error`, `http_error`, `internal`) queues the build again, up to three attempts: the answer's state is then `requested`.
      *
      * `POST /v1/build-agent/jobs/{id}/status`
      *

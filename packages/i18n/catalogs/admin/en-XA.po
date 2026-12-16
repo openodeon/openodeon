@@ -349,8 +349,8 @@ msgstr "[Ŵĥý îţ ƒåîļéð one two]"
 msgid "admin.app.builds.failure.agent_error"
 msgstr "[Ţĥé åĝéñţ ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six]"
 
-msgid "admin.app.builds.failure.agent_restarted"
-msgstr "[Ţĥé åĝéñţ ƀûîļðîñĝ îţ ŕéšţåŕţéð, šö ţĥé ƀûîļð ŵåš ðŕöþþéð. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven]"
+msgid "admin.app.builds.failure.agent_stopped"
+msgstr "[Ţĥé ƀûîļð ɱåçĥîñé ŵåš šţöþþéð ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six]"
 
 msgid "admin.app.builds.failure.claim_expired"
 msgstr "[Ţĥé ƀûîļð ɱåçĥîñéš šţöþþéð åñšŵéŕîñĝ ţĥŕéé ţîɱéš ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
@@ -360,6 +360,9 @@ msgstr "[Å šţöŕé çŕéðéñţîåļ ŵåš ŕéɱöṽéð åƒţéŕ ţ
 
 msgid "admin.app.builds.failure.credentials_unreadable"
 msgstr "[Å šţöŕé çŕéðéñţîåļ ɱûšţ ƀé éñţéŕéð åĝåîñ (ţĥé îñšţåļļ''š šéçŕéţš ķéý çĥåñĝéð). Ŕéþļåçé îţ îñ Šţöŕé åççöûñţš. one two three four five six seven eight nine]"
+
+msgid "admin.app.builds.failure.dist_cert_not_stored"
+msgstr "[Ţĥé ƀûîļð ɱåðé å ñéŵ Åþþļé ðîšţŕîƀûţîöñ çéŕţîƒîçåţé åñð çöûļð ñöţ šţöŕé îţ. Ŕéṽöķé ţĥåţ çéŕţîƒîçåţé îñ ţĥé Åþþļé ðéṽéļöþéŕ åççöûñţ, ţĥéñ šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven eight nine ten eleven twelve]"
 
 msgid "admin.app.builds.failure.lane_build_failed"
 msgstr "[Šîĝñîñĝ öŕ çöɱþîļîñĝ ƒåîļéð. Ţĥé ļöĝ šåýš ŵĥý: öƒţéñ å çéŕţîƒîçåţé, å þŕöƒîļé öŕ ţĥé åþþ îð îñ ţĥé šţöŕé åççöûñţ. one two three four five six seven eight nine ten]"
@@ -381,6 +384,9 @@ msgstr "[Ţĥé ŕöļļöûţ îţ ƀéļöñĝéð ţö ŵåš šţöþþéð 
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "[Ţĥé ƀûîļð ɱåçĥîñé ĥåš öţĥéŕ ṽéŕšîöñš öƒ Ẋçöðé, ţĥé ĴÐĶ, Ñöðé öŕ ƒåšţļåñé ţĥåñ ţĥé ƀûîļð åšķš ƒöŕ. Ţĥé ļöĝ ñåɱéš ţĥéɱ. one two three four five six seven eight nine ten]"
+
+msgid "admin.app.builds.failure.uploaded_not_recorded"
+msgstr "[Ţĥé ƀûîļð ŕéåçĥéð ţĥé šţöŕé, ƀûţ ţĥîš çöûļð ñöţ ƀé ŕéçöŕðéð ĥéŕé. Çĥéçķ îţ îñ ţĥé šţöŕé åççöûñţ ƀéƒöŕé šţåŕţîñĝ åñöţĥéŕ ƀûîļð. one two three four five six seven eight nine ten eleven]"
 
 msgid "admin.app.builds.failure_code"
 msgstr "[Çöðé: {code} one]"
@@ -2242,6 +2248,42 @@ msgstr "[Åþþ Šţöŕé Çöññéçţ ÅÞÎ ķéý one two three]"
 msgid "admin.app.store_credentials.asc_help"
 msgstr "[Å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé, ƒŕöɱ Åþþ Šţöŕé Çöññéçţ > Ûšéŕš åñð Åççéšš > Îñţéĝŕåţîöñš. Îţ šîĝñš ţĥé åþþ åñð ûþļöåðš îţ ţö ŢéšţƑļîĝĥţ öŕ ƒöŕ ŕéṽîéŵ. one two three four five six seven eight nine ten eleven twelve thirteen]"
 
+msgid "admin.app.store_credentials.cert"
+msgstr "[Åþþļé ðîšţŕîƀûţîöñ çéŕţîƒîçåţé one two three]"
+
+msgid "admin.app.store_credentials.cert_auto"
+msgstr "[Ṁåðé ƀý ţĥé ƒîŕšţ ƀûîļð one two three]"
+
+msgid "admin.app.store_credentials.cert_expired"
+msgstr "[{when}, éẋþîŕéð: ţĥé ñéẋţ ƀûîļð ɱåķéš å ñéŵ öñé one two three four]"
+
+msgid "admin.app.store_credentials.cert_expires"
+msgstr "[Éẋþîŕéš one]"
+
+msgid "admin.app.store_credentials.cert_file_sha"
+msgstr "[Ƒîļé ŠĤÅ-256 one two]"
+
+msgid "admin.app.store_credentials.cert_from_build"
+msgstr "[Ṁåðé ƀý å ƀûîļð one two]"
+
+msgid "admin.app.store_credentials.cert_from_upload"
+msgstr "[Šţöŕéð ƀý ĥåñð one two]"
+
+msgid "admin.app.store_credentials.cert_help"
+msgstr "[Šîĝñš ţĥé îÖŠ åþþ. Ţĥé ƒîŕšţ ƀûîļð ɱåķéš öñé ŵîţĥ ţĥé Åþþ Šţöŕé Çöññéçţ ÅÞÎ ķéý åñð ķééþš îţ ĥéŕé ƒöŕ ţĥé ƀûîļðš ţĥåţ ƒöļļöŵ. Åþþļé åļļöŵš å ţéåɱ öñļý å ƒéŵ: îƒ ýöûŕš åļŕéåðý ĥåš ţĥéɱ åļļ, šţöŕé öñé öƒ ýöûŕ öŵñ. Ŕéɱöṽîñĝ îţ ĥéŕé ðöéš ñöţ ŕéṽöķé îţ åţ Åþþļé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+
+msgid "admin.app.store_credentials.cert_name"
+msgstr "[Çéŕţîƒîçåţé one two]"
+
+msgid "admin.app.store_credentials.cert_own"
+msgstr "[Ûšé ɱý öŵñ one two]"
+
+msgid "admin.app.store_credentials.cert_serial"
+msgstr "[Šéŕîåļ ñûɱƀéŕ one two]"
+
+msgid "admin.app.store_credentials.cert_source"
+msgstr "[Öŕîĝîñ one]"
+
 msgid "admin.app.store_credentials.issuer_help"
 msgstr "[Šĥöŵñ åƀöṽé ţĥé ļîšţ öƒ ķéýš îñ Åþþ Šţöŕé Çöññéçţ. one two three four five]"
 
@@ -2274,6 +2316,24 @@ msgstr "[{file}, {size}. ŠĤÅ-256 {sha}… one two]"
 
 msgid "admin.app.store_credentials.keystore_sha"
 msgstr "[Ķéýšţöŕé ŠĤÅ-256 one two]"
+
+msgid "admin.app.store_credentials.p12"
+msgstr "[Çéŕţîƒîçåţé ƒîļé (.þ12) one two three]"
+
+msgid "admin.app.store_credentials.p12_help"
+msgstr "[Åñ Åþþļé Ðîšţŕîƀûţîöñ çéŕţîƒîçåţé éẋþöŕţéð ŵîţĥ îţš þŕîṽåţé ķéý ƒŕöɱ Ķéýçĥåîñ Åççéšš. one two three four five six seven eight]"
+
+msgid "admin.app.store_credentials.p12_invalid"
+msgstr "[Ţĥîš ƒîļé îš ñöţ å .þ12 çéŕţîƒîçåţé éẋþöŕţ. one two three four]"
+
+msgid "admin.app.store_credentials.p12_password"
+msgstr "[Éẋþöŕţ þåššŵöŕð one two]"
+
+msgid "admin.app.store_credentials.p12_password_help"
+msgstr "[Ţĥé þåššŵöŕð ýöû çĥöšé ŵĥéñ ýöû éẋþöŕţéð îţ. Ļéåṽé éɱþţý îƒ ýöû šéţ ñöñé. one two three four five six seven]"
+
+msgid "admin.app.store_credentials.p12_pick"
+msgstr "[Çĥööšé ţĥé .þ12 ƒîļé one two three]"
 
 msgid "admin.app.store_credentials.play"
 msgstr "[Þļåý šéŕṽîçé åççöûñţ one two three]"

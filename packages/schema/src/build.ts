@@ -58,10 +58,14 @@ export const STORE_CREDENTIAL_KINDS = [
   "asc_api_key",
   "android_upload_key",
   "play_service_account",
+  "apple_dist_cert",
 ] as const;
 export type StoreCredentialKind = (typeof STORE_CREDENTIAL_KINDS)[number];
 
-/** The credentials a real build of a platform needs. A dry run needs none. */
+/**
+ * The credentials a real build of a platform needs. A dry run needs none. An iOS build also signs
+ * with `apple_dist_cert` when the event has one, and stores the one it makes when it has none.
+ */
 export const PLATFORM_CREDENTIALS: Record<BuildPlatform, readonly StoreCredentialKind[]> = {
   ios: ["asc_api_key"],
   android: ["android_upload_key", "play_service_account"],

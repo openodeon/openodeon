@@ -107,6 +107,7 @@ import { MAP_TILES_TYPE, mapTilesKey } from "./jobs/tasks/map.ts";
 import { scheduleSiteDomainCheck } from "./jobs/tasks/site.ts";
 import { translationImportTask } from "./jobs/tasks/translation.ts";
 import type { LiveHub } from "./live/hub.ts";
+import { createBuildWake, type BuildWake } from "./build-wake.ts";
 import { createLogger, type Logger } from "./log.ts";
 import { createMailer, type Mailer } from "./mail.ts";
 import { deviceEmailCodeMail } from "./tickets-mail.ts";
@@ -248,6 +249,8 @@ export interface ContainerOverrides {
   media?: MediaOptions | null;
   /** Maps' tile files: the source and, for tests, the delays, the size limit and the fetch. */
   mapTiles?: MapTilesOptions;
+  /** What starts a build machine; the configuration's `ODEON_BUILD_HOOK_*` by default. */
+  buildWake?: BuildWake | null;
   /** How a build start asks an event's domain for its pointer; `fetch` by default. */
   apiFetch?: (url: string, init: RequestInit) => Promise<Response>;
   /** The payment providers; Stripe's API by default. */
@@ -321,6 +324,12 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
   const license = overrides.license ?? createLicenseGate(config.license);
   const siteOptions = { license, ...(overrides.site ?? siteDomainOptions(config)) };
   const mapTiles = overrides.mapTiles ?? { source: config.mapTiles.source };
+  const buildWake =
+    overrides.buildWake !== undefined
+      ? overrides.buildWake
+      : config.buildHook
+        ? createBuildWake(config.buildHook, log)
+        : null;
 
   // Ticketing: one set of providers, the signer of tickets' secrets, the jobs an order's
   // transitions enqueue (the queue is made just below; these run only once it exists).
@@ -367,6 +376,7 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     push: { transport: pushTransport, box, core },
     siteDomains: siteOptions,
     mapTiles,
+    builds: { wake: buildWake },
     imports: config.imports,
     tickets: { payments: jobsPayments, site: siteLinks },
   };
@@ -494,6 +504,8 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     release,
     source: sourceOffer(),
     site: siteAddress,
+    // A started build gets a machine at once; the job builds.wake starts another if none came.
+    ...(buildWake ? { onRequested: (platform) => void buildWake(platform) } : {}),
     ...logos,
     ...(overrides.apiFetch ? { apiFetch: overrides.apiFetch } : {}),
     ...(publicMedia ? { mediaUrl: mediaUrls.url } : {}),
@@ -527,7 +539,12 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
   const builds: BuildServices = {
     apps: createAppIdentityService(db, box, linkOptions),
     builds: buildService,
-    agents: createBuildAgentService({ db, box, openFile: (key) => storage.get(key) }),
+    agents: createBuildAgentService({
+      db,
+      box,
+      openFile: (key) => storage.get(key),
+      ...(buildWake ? { onRequested: (platform) => void buildWake(platform) } : {}),
+    }),
     rollouts: createRolloutService({ db, builds: buildService }),
   };
   // Website forms: proof-of-work challenges are signed with the auth secret.

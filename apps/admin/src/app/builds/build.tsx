@@ -923,6 +923,7 @@ const CREDENTIAL_NAMES = {
   asc_api_key: SC.ascName,
   android_upload_key: SC.uploadName,
   play_service_account: SC.playName,
+  apple_dist_cert: SC.certName,
 };
 
 export function ManifestSummary({ m, sha }: { m: BuildManifest; sha: string }) {

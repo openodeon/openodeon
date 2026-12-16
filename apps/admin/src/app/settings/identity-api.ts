@@ -5,7 +5,11 @@
 import type { AppIdentity, AppIdentityInput, StoreCredentialInput } from "@openodeon/sdk";
 import { api } from "../../api/client.ts";
 
-export type StoreCredentialKind = "asc_api_key" | "android_upload_key" | "play_service_account";
+export type StoreCredentialKind =
+  | "asc_api_key"
+  | "android_upload_key"
+  | "play_service_account"
+  | "apple_dist_cert";
 
 export const identityApi = {
   get: (eventId: string): Promise<AppIdentity> => api.appIdentity.get({ event: eventId }),
