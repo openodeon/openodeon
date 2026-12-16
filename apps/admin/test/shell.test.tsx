@@ -127,16 +127,16 @@ afterEach(() => {
 
 describe("the sidebar's entries", () => {
   it("marks the screen opened by its address, and not the list its address starts with", async () => {
-    renderShell(`/o/${org.slug}/build-agents`);
+    renderShell(`/o/${org.slug}/app-rollouts`);
     const nav = await screen.findByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getByRole("link", { name: "Build machines" })).toHaveProperty(
+    expect(within(nav).getByRole("link", { name: "App rollouts" })).toHaveProperty(
       "ariaCurrent",
       "page",
     );
     expect(
       within(nav).getByRole("link", { name: "Events" }).getAttribute("aria-current"),
     ).toBeNull();
-    expect(document.title).toBe("Build machines · openodeon");
+    expect(document.title).toBe("App rollouts · openodeon");
   });
 });
 

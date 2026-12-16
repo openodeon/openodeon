@@ -15,7 +15,6 @@ import {
   Receipt,
   ScanLine,
   ChartColumn,
-  Cpu,
   FileUp,
   FormInput,
   GalleryThumbnails,
@@ -29,6 +28,7 @@ import {
   MessageSquareText,
   Palette,
   PlugZap,
+  Rocket,
   Settings2,
   Hammer,
   Siren,
@@ -348,12 +348,12 @@ registerNav({
   order: 188,
 });
 registerNav({
-  id: "build-agents",
-  label: msg("admin.nav.build_agents", "Build machines"),
-  icon: Cpu,
+  id: "app-rollouts",
+  label: msg("admin.nav.app_rollouts", "App rollouts"),
+  icon: Rocket,
   level: "organization",
   area: "organization",
-  to: (p) => `/o/${p.org}/build-agents`,
+  to: (p) => `/o/${p.org}/app-rollouts`,
   instanceAdmin: true,
   order: 45,
 });

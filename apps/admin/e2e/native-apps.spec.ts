@@ -208,24 +208,3 @@ test("a dry-run build is drafted, started after a confirmation and waits for an 
   await expect(page.getByTestId("manifest-summary")).toContainText("org.e2e.app");
   await expect(page.getByTestId("build-cancel")).toBeVisible();
 });
-
-test("a build machine's token is shown once with its command, and the machine can be revoked", async ({
-  page,
-}) => {
-  const org = process.env.ADMIN_E2E_ORG ?? "e2e-fest";
-  await page.goto(url(`/o/${org}/build-agents`));
-  await page.getByTestId("build-agent-add").click();
-  const add = page.getByRole("dialog", { name: "Add an agent" });
-  const name = `mac-${Date.now().toString(36)}`;
-  await add.getByRole("textbox", { name: "Name" }).fill(name);
-  await add.getByRole("button", { name: "Create the token" }).click();
-  const shown = page.getByRole("dialog", { name: `The token of ${name}` });
-  await expect(shown.getByTestId("build-agent-token")).toHaveValue(/^odeon_ba_/);
-  await expect(shown).toContainText("node apps/build-agent/src/main.ts run --server");
-  await shown.getByRole("button", { name: "I copied it" }).click();
-  const row = page.getByTestId("build-agents").getByRole("row").filter({ hasText: name });
-  await expect(row).toContainText("Never");
-  await row.getByRole("button", { name: "Revoke" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Revoke" }).click();
-  await expect(row).toContainText("Revoked");
-});

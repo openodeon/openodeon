@@ -3592,221 +3592,109 @@ msgstr "User"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.add"
-msgstr "Add an agent"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.agents"
-msgstr "Agents"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.agents_help"
-msgstr "Each agent has its own token. A revoked token stops working at once; the agent's builds go back to the queue."
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.cancel"
 msgstr "Cancel"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.col.created"
-msgstr "Added"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.col.name"
-msgstr "Name"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.col.platforms"
-msgstr "Builds"
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.ring"
 msgstr "Ring"
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.col.seen"
-msgstr "Last seen"
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.shell"
 msgstr "Shell"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.state"
 msgstr "State"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.target"
 msgstr "For"
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.command"
-msgstr "On the Mac, in a checkout of the release this server runs"
+#: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Only the install's instance admins start and stop rollouts."
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.command_help"
-msgstr "Add --dry-run to build without signing or uploading. apps/build-agent/README.md lists what the Mac needs."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.copied"
-msgstr "Copied."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.copy"
-msgstr "Copy"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.create"
-msgstr "Create the token"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.creating"
-msgstr "Creating…"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.done"
-msgstr "I copied it"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.forbidden"
-msgstr "Only the install's instance admins manage build machines and rollouts."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.job_note"
-msgstr "What an agent is building shows on the build's page in its organization."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.name"
-msgstr "Name"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.name_help"
-msgstr "Which machine it is, like mac-mini-1."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.never"
-msgstr "Never"
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.new_rollout"
 msgstr "Start a rollout"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.no_rollouts"
 msgstr "No rollout yet."
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.none"
-msgstr "No build machine yet."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.online"
-msgstr "Online"
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.platforms"
 msgstr "Platforms it builds"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.platforms_none"
 msgstr "Choose at least one."
 
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.revoke"
-msgstr "Revoke"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.revoke_body"
-msgstr "Its token stops working at once. A build it holds goes back to the queue when its lease runs out. This cannot be undone: add a new agent to use the machine again."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.revoke_title"
-msgstr "Revoke {name}?"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.revoked"
-msgstr "Revoked {when}"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} revoked."
-
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.ring"
 msgstr "Ring"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollout_body"
 msgstr "Every app of the ring with an id for a chosen platform gets a real build, started in its organization with you as the person who started it."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollout_confirm"
 msgstr "Start the rollout"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollout_result"
 msgstr "{started, plural, one {# build started} other {# builds started}}, {skipped, plural, one {# app skipped} other {# apps skipped}}."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollouts"
 msgstr "Rollouts"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollouts_help"
 msgstr "A rollout starts a build of one shell version for every app of a ring. Stop ends it: builds no agent has taken are cancelled, builds in progress finish."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.running"
 msgstr "Running"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.shell"
 msgstr "Shell version"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.shell_invalid"
 msgstr "Three numbers, like 0.4.0."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stop"
 msgstr "Stop"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stop_body"
 msgstr "Builds no agent has taken yet are cancelled and never handed out. Builds in progress finish. A stopped rollout cannot be resumed."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stop_title"
 msgstr "Stop the rollout of {shell} to the {ring} ring?"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stopped"
 msgstr "Rollout stopped."
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stopped_at"
 msgstr "Stopped {when}"
 
-#: apps/admin/src/routes/build-agents.tsx
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.target"
 msgstr "Upload to"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.token_once"
-msgstr "Copy it now: it is shown this once and cannot be read again. Whoever has it can take builds, with every organization's store credentials for real builds."
-
-#: apps/admin/src/routes/build-agents.tsx
-msgid "admin.build_agents.token_title"
-msgstr "The token of {name}"
 
 #: apps/admin/src/calendar/strings.ts
 msgid "admin.calendar.all_day"
@@ -11470,6 +11358,11 @@ msgstr "Notifications"
 msgid "admin.nav.app_operations"
 msgstr "Operations"
 
+#: apps/admin/src/routes/app-rollouts.tsx
+#: apps/admin/src/shell/areas.ts
+msgid "admin.nav.app_rollouts"
+msgstr "App rollouts"
+
 #: apps/admin/src/shell/areas.ts
 msgid "admin.nav.app_screens"
 msgstr "Screens"
@@ -11495,11 +11388,6 @@ msgstr "Published versions"
 #: apps/admin/src/shell/areas.ts
 msgid "admin.nav.audit"
 msgstr "Audit log"
-
-#: apps/admin/src/routes/build-agents.tsx
-#: apps/admin/src/shell/areas.ts
-msgid "admin.nav.build_agents"
-msgstr "Build machines"
 
 #: apps/admin/src/routes/collections.tsx
 #: apps/admin/src/shell/nav.ts

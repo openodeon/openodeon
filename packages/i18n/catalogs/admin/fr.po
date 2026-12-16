@@ -2692,35 +2692,14 @@ msgstr "Utilisateur"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Ajouter un agent"
-
-msgid "admin.build_agents.agents"
-msgstr "Agents"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Chaque agent a son propre jeton. Un jeton révoqué cesse immédiatement de fonctionner ; les builds de l’agent retournent dans la file d’attente."
-
 msgid "admin.build_agents.cancel"
 msgstr "Annuler"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-msgid "admin.build_agents.col.created"
-msgstr "Ajouté"
-
-msgid "admin.build_agents.col.name"
-msgstr "Nom"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Compile"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Cercle"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Vu pour la dernière fois"
 
 msgid "admin.build_agents.col.shell"
 msgstr "Coque"
@@ -2731,41 +2710,8 @@ msgstr "État"
 msgid "admin.build_agents.col.target"
 msgstr "Pour"
 
-msgid "admin.build_agents.command"
-msgstr "Sur le Mac, dans une copie de la version qu’exécute ce serveur"
-
-msgid "admin.build_agents.command_help"
-msgstr "Ajoutez --dry-run pour compiler sans signer ni envoyer. apps/build-agent/README.md liste ce dont le Mac a besoin."
-
-msgid "admin.build_agents.copied"
-msgstr "Copié."
-
-msgid "admin.build_agents.copy"
-msgstr "Copier"
-
-msgid "admin.build_agents.create"
-msgstr "Créer le jeton"
-
-msgid "admin.build_agents.creating"
-msgstr "Création…"
-
-msgid "admin.build_agents.done"
-msgstr "Je l’ai copié"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Seuls les administrateurs de l’instance gèrent les machines de build et les déploiements."
-
-msgid "admin.build_agents.job_note"
-msgstr "Ce qu’un agent est en train de compiler s’affiche sur la page du build, dans son organisation."
-
-msgid "admin.build_agents.name"
-msgstr "Nom"
-
-msgid "admin.build_agents.name_help"
-msgstr "De quelle machine il s’agit, comme mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Jamais"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Seuls les administrateurs de l’instance lancent et arrêtent les déploiements."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Lancer un déploiement"
@@ -2773,32 +2719,11 @@ msgstr "Lancer un déploiement"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Aucun déploiement pour l’instant."
 
-msgid "admin.build_agents.none"
-msgstr "Aucune machine de build pour l’instant."
-
-msgid "admin.build_agents.online"
-msgstr "En ligne"
-
 msgid "admin.build_agents.platforms"
 msgstr "Plateformes compilées"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Choisissez-en au moins une."
-
-msgid "admin.build_agents.revoke"
-msgstr "Révoquer"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "Son jeton cesse immédiatement de fonctionner. Un build qu’il détient retourne dans la file d’attente à l’expiration de son bail. Cette action est irréversible : ajoutez un nouvel agent pour réutiliser la machine."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "Révoquer {name} ?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Révoqué {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} révoqué."
 
 msgid "admin.build_agents.ring"
 msgstr "Cercle"
@@ -2844,15 +2769,6 @@ msgstr "Arrêté {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Envoyer vers"
-
-msgid "admin.build_agents.token"
-msgstr "Jeton"
-
-msgid "admin.build_agents.token_once"
-msgstr "Copiez-le maintenant : il n’est affiché qu’une fois et ne pourra plus être lu. Quiconque le détient peut prendre des builds, avec les identifiants de store de toutes les organisations pour les vrais builds."
-
-msgid "admin.build_agents.token_title"
-msgstr "Le jeton de {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Pas encore d’heure"
@@ -8545,6 +8461,9 @@ msgstr "Notifications"
 msgid "admin.nav.app_operations"
 msgstr "Opérations"
 
+msgid "admin.nav.app_rollouts"
+msgstr "Déploiements d’apps"
+
 msgid "admin.nav.app_screens"
 msgstr "Écrans"
 
@@ -8562,9 +8481,6 @@ msgstr "Versions publiées"
 
 msgid "admin.nav.audit"
 msgstr "Journal d’audit"
-
-msgid "admin.nav.build_agents"
-msgstr "Machines de build"
 
 msgid "admin.nav.collections"
 msgstr "Collections personnalisées"

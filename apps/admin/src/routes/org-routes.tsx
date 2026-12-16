@@ -17,7 +17,7 @@ const PaymentAccountsScreen = page(
   "PaymentAccountsScreen",
 );
 const PaymentAccountScreen = page(() => import("../tickets/accounts.tsx"), "PaymentAccountScreen");
-const BuildAgentsPage = page(() => import("./build-agents.tsx"), "BuildAgentsPage");
+const AppRolloutsPage = page(() => import("./app-rollouts.tsx"), "AppRolloutsPage");
 
 const orgIndexRoute = createRoute({
   getParentRoute: () => orgShellRoute,
@@ -79,10 +79,10 @@ const paymentAccountRoute = createRoute({
     return <PaymentAccountScreen key={account} accountId={account} />;
   },
 });
-const buildAgentsRoute = createRoute({
+const appRolloutsRoute = createRoute({
   getParentRoute: () => orgShellRoute,
-  path: "/build-agents",
-  component: BuildAgentsPage,
+  path: "/app-rollouts",
+  component: AppRolloutsPage,
 });
 /** Opens an entity's page from its type and id (links of the audit log). */
 const goRoute = createRoute({
@@ -105,6 +105,6 @@ export const orgRoutes = [
   mailRoute,
   paymentAccountsRoute,
   paymentAccountRoute,
-  buildAgentsRoute,
+  appRolloutsRoute,
   goRoute,
 ] as const;

@@ -2692,35 +2692,14 @@ msgstr "Nutzer:in"
 msgid "admin.audit.via"
 msgstr "über {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Agent hinzufügen"
-
-msgid "admin.build_agents.agents"
-msgstr "Agents"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Jeder Agent hat ein eigenes Token. Ein widerrufenes Token funktioniert sofort nicht mehr; die Builds des Agents kehren in die Warteschlange zurück."
-
 msgid "admin.build_agents.cancel"
 msgstr "Abbrechen"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-msgid "admin.build_agents.col.created"
-msgstr "Hinzugefügt"
-
-msgid "admin.build_agents.col.name"
-msgstr "Name"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Baut"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Ring"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Zuletzt gesehen"
 
 msgid "admin.build_agents.col.shell"
 msgstr "App-Shell"
@@ -2731,41 +2710,8 @@ msgstr "Status"
 msgid "admin.build_agents.col.target"
 msgstr "Für"
 
-msgid "admin.build_agents.command"
-msgstr "Auf dem Mac, in einem Checkout des Releases, das dieser Server ausführt"
-
-msgid "admin.build_agents.command_help"
-msgstr "Fügen Sie --dry-run hinzu, um ohne Signieren und Hochladen zu bauen. apps/build-agent/README.md listet auf, was der Mac braucht."
-
-msgid "admin.build_agents.copied"
-msgstr "Kopiert."
-
-msgid "admin.build_agents.copy"
-msgstr "Kopieren"
-
-msgid "admin.build_agents.create"
-msgstr "Token erstellen"
-
-msgid "admin.build_agents.creating"
-msgstr "Wird erstellt…"
-
-msgid "admin.build_agents.done"
-msgstr "Ich habe es kopiert"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Nur die Instanz-Admins der Installation verwalten Build-Rechner und Rollouts."
-
-msgid "admin.build_agents.job_note"
-msgstr "Was ein Agent gerade baut, steht auf der Seite des Builds in dessen Organisation."
-
-msgid "admin.build_agents.name"
-msgstr "Name"
-
-msgid "admin.build_agents.name_help"
-msgstr "Welcher Rechner es ist, z. B. mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Nie"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Nur die Instanz-Admins der Installation starten und stoppen Rollouts."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Rollout starten"
@@ -2773,32 +2719,11 @@ msgstr "Rollout starten"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Noch kein Rollout."
 
-msgid "admin.build_agents.none"
-msgstr "Noch kein Build-Rechner."
-
-msgid "admin.build_agents.online"
-msgstr "Online"
-
 msgid "admin.build_agents.platforms"
 msgstr "Plattformen, die er baut"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Wählen Sie mindestens eine."
-
-msgid "admin.build_agents.revoke"
-msgstr "Widerrufen"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "Sein Token funktioniert sofort nicht mehr. Ein Build, den er hält, kehrt in die Warteschlange zurück, wenn seine Reservierung abläuft. Das kann nicht rückgängig gemacht werden: Fügen Sie einen neuen Agent hinzu, um den Rechner wieder zu nutzen."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "{name} widerrufen?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Widerrufen {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} widerrufen."
 
 msgid "admin.build_agents.ring"
 msgstr "Ring"
@@ -2844,15 +2769,6 @@ msgstr "Gestoppt {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Hochladen zu"
-
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-msgid "admin.build_agents.token_once"
-msgstr "Kopieren Sie es jetzt: Es wird nur dieses eine Mal angezeigt und kann nicht erneut gelesen werden. Wer es hat, kann Builds übernehmen, bei echten Builds mit den Store-Zugangsdaten aller Organisationen."
-
-msgid "admin.build_agents.token_title"
-msgstr "Das Token von {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Noch ohne Uhrzeit"
@@ -8545,6 +8461,9 @@ msgstr "Benachrichtigungen"
 msgid "admin.nav.app_operations"
 msgstr "Betrieb"
 
+msgid "admin.nav.app_rollouts"
+msgstr "App-Rollouts"
+
 msgid "admin.nav.app_screens"
 msgstr "Ansichten"
 
@@ -8562,9 +8481,6 @@ msgstr "Veröffentlichte Versionen"
 
 msgid "admin.nav.audit"
 msgstr "Prüfprotokoll"
-
-msgid "admin.nav.build_agents"
-msgstr "Build-Rechner"
 
 msgid "admin.nav.collections"
 msgstr "Eigene Sammlungen"

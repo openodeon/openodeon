@@ -1,6 +1,6 @@
 # odeon
 
-The operator CLI for an openodeon Compose install: `init`, `migrate`, `backup`, `restore`, `doctor`, `upgrade`, `mcp`, `site`, `limits`, `products`, and the operator's `admin`, `operator token` and `org`. `freeze` and `config migrate` come later.
+The operator CLI for an openodeon Compose install: `init`, `migrate`, `backup`, `restore`, `doctor`, `upgrade`, `mcp`, `site`, `limits`, `products`, and the operator's `admin`, `operator token`, `build-agents` and `org`. `freeze` and `config migrate` come later.
 
 Node 24 runs the TypeScript directly, as in the other packages. From a checkout:
 
@@ -289,6 +289,10 @@ The install's instance admins: who may create organizations and call the operato
 
 Tokens of the operator API (`/v1/instance`), for a console that manages the install's organizations. `create` prints the token once (`odeon_op_` and 43 url-safe characters); the database keeps its sha256. `list` shows each token's creation, last use (to the minute) and revocation; `revoke` stops one at once. Written with owner rights: the server's role only reads tokens and records their last use. Issuing and revoking write `operator.token_create` and `operator.token_revoke` in every organization's log.
 
+### `odeon build-agents add --name <name> [--platform ios,android]`, `list`, `revoke <id|name>`
+
+Tokens of the machines that build the install's native apps (`apps/build-agent`). `add` prints the token once (`odeon_ba_` and 43 url-safe characters); the database keeps its sha256. Without `--platform` the token builds both. `list` shows each agent's platforms, when a machine last used it (to the minute) and its revocation; `revoke` stops one at once, and agents are never deleted, since builds name the one that built them. The machine that holds a token is handed the store credentials and signing keys of every organization's real builds, so this is the operator's alone: the admin does not show or issue these tokens, and issuing and revoking write `operator.build_agent_add` and `operator.build_agent_revoke` in every organization's log.
+
 ### `odeon org create --name <name> --owner-email <email> [--slug <slug>]`, `list [--q <text>]`, `suspend <slug> [--reason <text>]`, `resume <slug>`
 
 The organization lifecycle, run inside a fresh container of the install's server image (`apps/server/src/operator-cli.ts`) with the same service as the operator API, the server's database role and its job queue. `create` invites the owner: the invitation is mailed by the `organizations.invite_mail` job when SMTP is set; either way the owner signs in with that address by email code (which makes their account) and accepts it in the admin. `suspend` makes the organization dark on every public surface (see the ADR), and `resume` brings it back. Each writes its entries (`organization.create`, `invitation.create`, `organization.suspend`, `organization.resume`) with client `odeon` in the organization's log. An image older than these commands answers `image_too_old`.
@@ -328,7 +332,7 @@ Time-boxed support access for a staff address: a membership with the role `suppo
 
 ## Operator entries in the audit log
 
-`odeon init`, `backup`, `restore`, `upgrade`, `mcp enable|disable`, `admin`, `operator token` and `org` (`organization.export`, `organization.delete`, `organization.import`, `support_access.grant`) act on the organizations' data or access with owner rights, so each writes an entry with source `operator` and client `odeon` in the audit log of every organization it touched: `organization.create` for the organization `init` creates, `operator.backup` (before the dump, so the backup holds it; the backup is refused if it cannot be written), `operator.restore` and `operator.upgrade` (after the data is in place; a failure only warns), `operator.mcp_enable` and `operator.mcp_disable` (in the same transaction as the change). The `org` and `operator token` commands write the entries listed with them above. The summary names the command, the operating-system user and the release. Organizations see them in `GET /v1/audit`. `migrate` and `doctor` write none.
+`odeon init`, `backup`, `restore`, `upgrade`, `mcp enable|disable`, `admin`, `operator token`, `build-agents` and `org` (`organization.export`, `organization.delete`, `organization.import`, `support_access.grant`) act on the organizations' data or access with owner rights, so each writes an entry with source `operator` and client `odeon` in the audit log of every organization it touched: `organization.create` for the organization `init` creates, `operator.backup` (before the dump, so the backup holds it; the backup is refused if it cannot be written), `operator.restore` and `operator.upgrade` (after the data is in place; a failure only warns), `operator.mcp_enable` and `operator.mcp_disable` (in the same transaction as the change). The `org` and `operator token` commands write the entries listed with them above. The summary names the command, the operating-system user and the release. Organizations see them in `GET /v1/audit`. `migrate` and `doctor` write none.
 
 ## Instance admins and creating organizations
 

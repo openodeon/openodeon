@@ -2692,35 +2692,14 @@ msgstr "Gebruiker"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Agent toevoegen"
-
-msgid "admin.build_agents.agents"
-msgstr "Agents"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Elke agent heeft een eigen token. Een ingetrokken token werkt meteen niet meer; de builds van de agent gaan terug in de wachtrij."
-
 msgid "admin.build_agents.cancel"
 msgstr "Annuleren"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-msgid "admin.build_agents.col.created"
-msgstr "Toegevoegd"
-
-msgid "admin.build_agents.col.name"
-msgstr "Naam"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Bouwt"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Ring"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Laatst gezien"
 
 msgid "admin.build_agents.col.shell"
 msgstr "Shell"
@@ -2731,41 +2710,8 @@ msgstr "Status"
 msgid "admin.build_agents.col.target"
 msgstr "Voor"
 
-msgid "admin.build_agents.command"
-msgstr "Op de Mac, in een checkout van de release die deze server draait"
-
-msgid "admin.build_agents.command_help"
-msgstr "Voeg --dry-run toe om te bouwen zonder te ondertekenen of te uploaden. In apps/build-agent/README.md staat wat de Mac nodig heeft."
-
-msgid "admin.build_agents.copied"
-msgstr "Gekopieerd."
-
-msgid "admin.build_agents.copy"
-msgstr "Kopiëren"
-
-msgid "admin.build_agents.create"
-msgstr "Token aanmaken"
-
-msgid "admin.build_agents.creating"
-msgstr "Aanmaken…"
-
-msgid "admin.build_agents.done"
-msgstr "Ik heb het gekopieerd"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Alleen de instantiebeheerders van de installatie beheren buildmachines en uitrollen."
-
-msgid "admin.build_agents.job_note"
-msgstr "Wat een agent bouwt, staat op de pagina van de build in de betreffende organisatie."
-
-msgid "admin.build_agents.name"
-msgstr "Naam"
-
-msgid "admin.build_agents.name_help"
-msgstr "Welke machine het is, zoals mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Nooit"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Alleen de instance-beheerders van de installatie starten en stoppen uitrollen."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Uitrol starten"
@@ -2773,32 +2719,11 @@ msgstr "Uitrol starten"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Nog geen uitrol."
 
-msgid "admin.build_agents.none"
-msgstr "Nog geen buildmachine."
-
-msgid "admin.build_agents.online"
-msgstr "Online"
-
 msgid "admin.build_agents.platforms"
 msgstr "Platforms die hij bouwt"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Kies er minstens één."
-
-msgid "admin.build_agents.revoke"
-msgstr "Intrekken"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "Het token werkt meteen niet meer. Een build die de agent vasthoudt, gaat terug in de wachtrij als de lease afloopt. Dit kan niet ongedaan worden gemaakt: voeg een nieuwe agent toe om de machine weer te gebruiken."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "{name} intrekken?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Ingetrokken {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} ingetrokken."
 
 msgid "admin.build_agents.ring"
 msgstr "Ring"
@@ -2844,15 +2769,6 @@ msgstr "Gestopt {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Uploaden naar"
-
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-msgid "admin.build_agents.token_once"
-msgstr "Kopieer het nu: het wordt maar één keer getoond en kan daarna niet meer worden gelezen. Wie het heeft, kan builds oppakken, met de store-toegangsgegevens van elke organisatie voor echte builds."
-
-msgid "admin.build_agents.token_title"
-msgstr "Het token van {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Nog zonder tijd"
@@ -8545,6 +8461,9 @@ msgstr "Meldingen"
 msgid "admin.nav.app_operations"
 msgstr "Noodmaatregelen"
 
+msgid "admin.nav.app_rollouts"
+msgstr "App-uitrollen"
+
 msgid "admin.nav.app_screens"
 msgstr "Schermen"
 
@@ -8562,9 +8481,6 @@ msgstr "Gepubliceerde versies"
 
 msgid "admin.nav.audit"
 msgstr "Auditlogboek"
-
-msgid "admin.nav.build_agents"
-msgstr "Buildmachines"
 
 msgid "admin.nav.collections"
 msgstr "Eigen collecties"

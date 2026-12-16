@@ -488,6 +488,7 @@ async function main(argv: string[]): Promise<number> {
     }
     case "admin":
     case "operator":
+    case "build-agents":
     case "org":
       return runOperatorCommand(cmd, inst, parsed.positionals, v, out);
     case "upgrade": {

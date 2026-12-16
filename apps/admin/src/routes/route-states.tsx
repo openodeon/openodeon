@@ -30,7 +30,7 @@ const SHAPE_OF_SCREEN: Record<string, LoadingShape> = {
   report: "table",
   devices: "table",
   duplicates: "table",
-  "build-agents": "table",
+  "app-rollouts": "table",
 };
 
 /**

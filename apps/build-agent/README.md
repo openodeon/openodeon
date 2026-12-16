@@ -38,19 +38,17 @@ The machine, when it starts, needs:
 
 On the server:
 
-1. An instance admin issues the agent's token, shown once:
+1. The operator issues the agent's token, shown once (`deploy/cli/README.md`):
 
    ```sh
-   curl -X POST https://api.example.org/v1/instance/build-agents \
-     -H 'content-type: application/json' --cookie "$SESSION" \
-     -d '{ "name": "runners", "platforms": ["ios", "android"] }'
+   odeon build-agents add --name runners
    ```
+
+   `odeon build-agents revoke runners` stops it at once. The admin neither shows nor issues these tokens: the machine that holds one is handed every organization's signing credentials.
 
 2. `ODEON_BUILD_HOOK_URL` names what starts a machine, with `ODEON_BUILD_HOOK_TOKEN` and `ODEON_BUILD_HOOK_BODY` if it needs them (`apps/server/src/build-wake.ts`). The server posts there once for each build that needs a machine: when a person starts it, when it is queued again, and every ten minutes for a build no machine came for (fifteen minutes after it was requested, for an hour). The call names the platform and nothing of the build. A machine started for a build another one took finds nothing and stops.
 
 Nothing is kept on the machine between builds, which is why the iOS distribution certificate lives on the server (Store accounts, below).
-
-`POST /v1/instance/build-agents/{id}/revoke` stops a token at once.
 
 ## Run it
 

@@ -2692,35 +2692,14 @@ msgstr "Utilizador"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Adicionar um agente"
-
-msgid "admin.build_agents.agents"
-msgstr "Agentes"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Cada agente tem o seu próprio token. Um token revogado deixa de funcionar de imediato; as builds do agente voltam para a fila."
-
 msgid "admin.build_agents.cancel"
 msgstr "Cancelar"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-msgid "admin.build_agents.col.created"
-msgstr "Adicionado"
-
-msgid "admin.build_agents.col.name"
-msgstr "Nome"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Gera"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Anel"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Visto pela última vez"
 
 msgid "admin.build_agents.col.shell"
 msgstr "Shell"
@@ -2731,41 +2710,8 @@ msgstr "Estado"
 msgid "admin.build_agents.col.target"
 msgstr "Para"
 
-msgid "admin.build_agents.command"
-msgstr "No Mac, numa cópia da versão que este servidor executa"
-
-msgid "admin.build_agents.command_help"
-msgstr "Acrescente --dry-run para gerar sem assinar nem carregar. apps/build-agent/README.md indica o que o Mac precisa."
-
-msgid "admin.build_agents.copied"
-msgstr "Copiado."
-
-msgid "admin.build_agents.copy"
-msgstr "Copiar"
-
-msgid "admin.build_agents.create"
-msgstr "Criar o token"
-
-msgid "admin.build_agents.creating"
-msgstr "A criar…"
-
-msgid "admin.build_agents.done"
-msgstr "Já o copiei"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Só os administradores da instância gerem as máquinas de build e as distribuições."
-
-msgid "admin.build_agents.job_note"
-msgstr "O que um agente está a gerar aparece na página da build, na respetiva organização."
-
-msgid "admin.build_agents.name"
-msgstr "Nome"
-
-msgid "admin.build_agents.name_help"
-msgstr "Que máquina é, como mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Nunca"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Só os administradores da instância iniciam e param as distribuições."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Iniciar uma distribuição"
@@ -2773,32 +2719,11 @@ msgstr "Iniciar uma distribuição"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Ainda não há distribuições."
 
-msgid "admin.build_agents.none"
-msgstr "Ainda não há máquinas de build."
-
-msgid "admin.build_agents.online"
-msgstr "Online"
-
 msgid "admin.build_agents.platforms"
 msgstr "Plataformas que gera"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Escolha pelo menos uma."
-
-msgid "admin.build_agents.revoke"
-msgstr "Revogar"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "O seu token deixa de funcionar de imediato. Uma build que tenha em mãos volta para a fila quando a concessão expirar. Esta ação não pode ser desfeita: adicione um novo agente para voltar a usar a máquina."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "Revogar {name}?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Revogado {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} revogado."
 
 msgid "admin.build_agents.ring"
 msgstr "Anel"
@@ -2844,15 +2769,6 @@ msgstr "Parada {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Carregar para"
-
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-msgid "admin.build_agents.token_once"
-msgstr "Copie-o agora: é mostrado apenas esta vez e não pode voltar a ser lido. Quem o tiver pode assumir builds, com as credenciais de loja de todas as organizações para builds reais."
-
-msgid "admin.build_agents.token_title"
-msgstr "O token de {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Ainda sem hora"
@@ -8545,6 +8461,9 @@ msgstr "Notificações"
 msgid "admin.nav.app_operations"
 msgstr "Operações"
 
+msgid "admin.nav.app_rollouts"
+msgstr "Distribuições de apps"
+
 msgid "admin.nav.app_screens"
 msgstr "Ecrãs"
 
@@ -8562,9 +8481,6 @@ msgstr "Versões publicadas"
 
 msgid "admin.nav.audit"
 msgstr "Registo de auditoria"
-
-msgid "admin.nav.build_agents"
-msgstr "Máquinas de build"
 
 msgid "admin.nav.collections"
 msgstr "Coleções personalizadas"

@@ -8,10 +8,9 @@ export const orgKeys = {
   jobRuns: (orgId: string) => [orgId, "job-runs"] as const,
 };
 
-/** What the instance's operator reads and runs: the MCP endpoint, build agents and rollouts. */
+/** What the instance's operator reads and runs: the MCP endpoint and rollouts. */
 export const instanceKeys = {
   mcp: (orgId: string) => [orgId, "instance", "mcp"] as const,
-  buildAgents: (orgId: string) => [orgId, "instance", "build-agents"] as const,
   buildRollouts: (orgId: string) => [orgId, "instance", "build-rollouts"] as const,
 };
 
@@ -40,14 +39,6 @@ export const instanceMcpQuery = (orgId: string) =>
   queryOptions({
     queryKey: instanceKeys.mcp(orgId),
     queryFn: () => api.instance.mcp(),
-  });
-
-/** The build agents, read again every half minute for who is online. */
-export const buildAgentsQuery = (orgId: string) =>
-  queryOptions({
-    queryKey: instanceKeys.buildAgents(orgId),
-    queryFn: () => api.instance.listBuildAgents(),
-    refetchInterval: 30_000,
   });
 
 /** The build rollouts, read again every half minute for their progress. */

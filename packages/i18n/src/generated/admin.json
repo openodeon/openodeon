@@ -1598,52 +1598,19 @@
     "admin.audit.type.site_domain": ["Website domain"],
     "admin.audit.type.user": ["User"],
     "admin.audit.via": ["via ", ["client"]],
-    "admin.build_agents.add": ["Add an agent"],
-    "admin.build_agents.agents": ["Agents"],
-    "admin.build_agents.agents_help": [
-      "Each agent has its own token. A revoked token stops working at once; the agent's builds go back to the queue."
-    ],
     "admin.build_agents.cancel": ["Cancel"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Added"],
-    "admin.build_agents.col.name": ["Name"],
-    "admin.build_agents.col.platforms": ["Builds"],
     "admin.build_agents.col.ring": ["Ring"],
-    "admin.build_agents.col.seen": ["Last seen"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["State"],
     "admin.build_agents.col.target": ["For"],
-    "admin.build_agents.command": ["On the Mac, in a checkout of the release this server runs"],
-    "admin.build_agents.command_help": [
-      "Add --dry-run to build without signing or uploading. apps/build-agent/README.md lists what the Mac needs."
+    "admin.build_agents.forbidden_rollouts": [
+      "Only the install's instance admins start and stop rollouts."
     ],
-    "admin.build_agents.copied": ["Copied."],
-    "admin.build_agents.copy": ["Copy"],
-    "admin.build_agents.create": ["Create the token"],
-    "admin.build_agents.creating": ["Creating…"],
-    "admin.build_agents.done": ["I copied it"],
-    "admin.build_agents.forbidden": [
-      "Only the install's instance admins manage build machines and rollouts."
-    ],
-    "admin.build_agents.job_note": [
-      "What an agent is building shows on the build's page in its organization."
-    ],
-    "admin.build_agents.name": ["Name"],
-    "admin.build_agents.name_help": ["Which machine it is, like mac-mini-1."],
-    "admin.build_agents.never": ["Never"],
     "admin.build_agents.new_rollout": ["Start a rollout"],
     "admin.build_agents.no_rollouts": ["No rollout yet."],
-    "admin.build_agents.none": ["No build machine yet."],
-    "admin.build_agents.online": ["Online"],
     "admin.build_agents.platforms": ["Platforms it builds"],
     "admin.build_agents.platforms_none": ["Choose at least one."],
-    "admin.build_agents.revoke": ["Revoke"],
-    "admin.build_agents.revoke_body": [
-      "Its token stops working at once. A build it holds goes back to the queue when its lease runs out. This cannot be undone: add a new agent to use the machine again."
-    ],
-    "admin.build_agents.revoke_title": ["Revoke ", ["name"], "?"],
-    "admin.build_agents.revoked": ["Revoked ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " revoked."],
     "admin.build_agents.ring": ["Ring"],
     "admin.build_agents.rollout_body": [
       "Every app of the ring with an id for a chosen platform gets a real build, started in its organization with you as the person who started it."
@@ -1690,11 +1657,6 @@
     "admin.build_agents.stopped": ["Rollout stopped."],
     "admin.build_agents.stopped_at": ["Stopped ", ["when"]],
     "admin.build_agents.target": ["Upload to"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Copy it now: it is shown this once and cannot be read again. Whoever has it can take builds, with every organization's store credentials for real builds."
-    ],
-    "admin.build_agents.token_title": ["The token of ", ["name"]],
     "admin.calendar.all_day": ["No time yet"],
     "admin.calendar.clash": ["Overlaps ", ["names"], " at the same place"],
     "admin.calendar.clash_row": [["first"], " and ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -4981,13 +4943,13 @@
     "admin.nav.app_navigation": ["Navigation"],
     "admin.nav.app_notifications": ["Notifications"],
     "admin.nav.app_operations": ["Operations"],
+    "admin.nav.app_rollouts": ["App rollouts"],
     "admin.nav.app_screens": ["Screens"],
     "admin.nav.app_settings": ["Settings"],
     "admin.nav.app_strings": ["App texts"],
     "admin.nav.app_theme": ["Design"],
     "admin.nav.app_versions": ["Published versions"],
     "admin.nav.audit": ["Audit log"],
-    "admin.nav.build_agents": ["Build machines"],
     "admin.nav.collections": ["Custom collections"],
     "admin.nav.edition_settings": ["Edition settings"],
     "admin.nav.event_settings": ["Event settings"],
@@ -11851,54 +11813,19 @@
     "admin.audit.type.site_domain": ["Domaine du site web"],
     "admin.audit.type.user": ["Utilisateur"],
     "admin.audit.via": ["via ", ["client"]],
-    "admin.build_agents.add": ["Ajouter un agent"],
-    "admin.build_agents.agents": ["Agents"],
-    "admin.build_agents.agents_help": [
-      "Chaque agent a son propre jeton. Un jeton révoqué cesse immédiatement de fonctionner ; les builds de l’agent retournent dans la file d’attente."
-    ],
     "admin.build_agents.cancel": ["Annuler"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Ajouté"],
-    "admin.build_agents.col.name": ["Nom"],
-    "admin.build_agents.col.platforms": ["Compile"],
     "admin.build_agents.col.ring": ["Cercle"],
-    "admin.build_agents.col.seen": ["Vu pour la dernière fois"],
     "admin.build_agents.col.shell": ["Coque"],
     "admin.build_agents.col.state": ["État"],
     "admin.build_agents.col.target": ["Pour"],
-    "admin.build_agents.command": [
-      "Sur le Mac, dans une copie de la version qu’exécute ce serveur"
+    "admin.build_agents.forbidden_rollouts": [
+      "Seuls les administrateurs de l’instance lancent et arrêtent les déploiements."
     ],
-    "admin.build_agents.command_help": [
-      "Ajoutez --dry-run pour compiler sans signer ni envoyer. apps/build-agent/README.md liste ce dont le Mac a besoin."
-    ],
-    "admin.build_agents.copied": ["Copié."],
-    "admin.build_agents.copy": ["Copier"],
-    "admin.build_agents.create": ["Créer le jeton"],
-    "admin.build_agents.creating": ["Création…"],
-    "admin.build_agents.done": ["Je l’ai copié"],
-    "admin.build_agents.forbidden": [
-      "Seuls les administrateurs de l’instance gèrent les machines de build et les déploiements."
-    ],
-    "admin.build_agents.job_note": [
-      "Ce qu’un agent est en train de compiler s’affiche sur la page du build, dans son organisation."
-    ],
-    "admin.build_agents.name": ["Nom"],
-    "admin.build_agents.name_help": ["De quelle machine il s’agit, comme mac-mini-1."],
-    "admin.build_agents.never": ["Jamais"],
     "admin.build_agents.new_rollout": ["Lancer un déploiement"],
     "admin.build_agents.no_rollouts": ["Aucun déploiement pour l’instant."],
-    "admin.build_agents.none": ["Aucune machine de build pour l’instant."],
-    "admin.build_agents.online": ["En ligne"],
     "admin.build_agents.platforms": ["Plateformes compilées"],
     "admin.build_agents.platforms_none": ["Choisissez-en au moins une."],
-    "admin.build_agents.revoke": ["Révoquer"],
-    "admin.build_agents.revoke_body": [
-      "Son jeton cesse immédiatement de fonctionner. Un build qu’il détient retourne dans la file d’attente à l’expiration de son bail. Cette action est irréversible : ajoutez un nouvel agent pour réutiliser la machine."
-    ],
-    "admin.build_agents.revoke_title": ["Révoquer ", ["name"], " ?"],
-    "admin.build_agents.revoked": ["Révoqué ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " révoqué."],
     "admin.build_agents.ring": ["Cercle"],
     "admin.build_agents.rollout_body": [
       "Chaque application du cercle ayant un identifiant pour une plateforme choisie reçoit un vrai build, démarré dans son organisation, avec vous comme personne qui l’a démarré."
@@ -11945,11 +11872,6 @@
     "admin.build_agents.stopped": ["Déploiement arrêté."],
     "admin.build_agents.stopped_at": ["Arrêté ", ["when"]],
     "admin.build_agents.target": ["Envoyer vers"],
-    "admin.build_agents.token": ["Jeton"],
-    "admin.build_agents.token_once": [
-      "Copiez-le maintenant : il n’est affiché qu’une fois et ne pourra plus être lu. Quiconque le détient peut prendre des builds, avec les identifiants de store de toutes les organisations pour les vrais builds."
-    ],
-    "admin.build_agents.token_title": ["Le jeton de ", ["name"]],
     "admin.calendar.all_day": ["Pas encore d’heure"],
     "admin.calendar.clash": ["Chevauche ", ["names"], " au même lieu"],
     "admin.calendar.clash_row": [["first"], " et ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -15422,13 +15344,13 @@
     "admin.nav.app_navigation": ["Navigation"],
     "admin.nav.app_notifications": ["Notifications"],
     "admin.nav.app_operations": ["Opérations"],
+    "admin.nav.app_rollouts": ["Déploiements d’apps"],
     "admin.nav.app_screens": ["Écrans"],
     "admin.nav.app_settings": ["Réglages"],
     "admin.nav.app_strings": ["Textes des applications"],
     "admin.nav.app_theme": ["Design"],
     "admin.nav.app_versions": ["Versions publiées"],
     "admin.nav.audit": ["Journal d’audit"],
-    "admin.nav.build_agents": ["Machines de build"],
     "admin.nav.collections": ["Collections personnalisées"],
     "admin.nav.edition_settings": ["Réglages de l’édition"],
     "admin.nav.event_settings": ["Réglages de l’événement"],
@@ -22455,54 +22377,19 @@
     "admin.audit.type.site_domain": ["Dominio del sitio web"],
     "admin.audit.type.user": ["Usuario"],
     "admin.audit.via": ["mediante ", ["client"]],
-    "admin.build_agents.add": ["Añadir un agente"],
-    "admin.build_agents.agents": ["Agentes"],
-    "admin.build_agents.agents_help": [
-      "Cada agente tiene su propio token. Un token revocado deja de funcionar al instante; las builds del agente vuelven a la cola."
-    ],
     "admin.build_agents.cancel": ["Cancelar"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Añadido"],
-    "admin.build_agents.col.name": ["Nombre"],
-    "admin.build_agents.col.platforms": ["Compila"],
     "admin.build_agents.col.ring": ["Anillo"],
-    "admin.build_agents.col.seen": ["Última conexión"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Estado"],
     "admin.build_agents.col.target": ["Destino"],
-    "admin.build_agents.command": [
-      "En el Mac, en una copia de la versión que ejecuta este servidor"
+    "admin.build_agents.forbidden_rollouts": [
+      "Solo los administradores de la instancia inician y detienen los despliegues."
     ],
-    "admin.build_agents.command_help": [
-      "Añade --dry-run para compilar sin firmar ni subir. apps/build-agent/README.md indica lo que necesita el Mac."
-    ],
-    "admin.build_agents.copied": ["Copiado."],
-    "admin.build_agents.copy": ["Copiar"],
-    "admin.build_agents.create": ["Crear el token"],
-    "admin.build_agents.creating": ["Creando…"],
-    "admin.build_agents.done": ["Ya lo he copiado"],
-    "admin.build_agents.forbidden": [
-      "Solo los administradores de la instancia gestionan las máquinas de build y los despliegues."
-    ],
-    "admin.build_agents.job_note": [
-      "Lo que está compilando un agente aparece en la página de la build, en su organización."
-    ],
-    "admin.build_agents.name": ["Nombre"],
-    "admin.build_agents.name_help": ["Qué máquina es, como mac-mini-1."],
-    "admin.build_agents.never": ["Nunca"],
     "admin.build_agents.new_rollout": ["Iniciar un despliegue"],
     "admin.build_agents.no_rollouts": ["Aún no hay ningún despliegue."],
-    "admin.build_agents.none": ["Aún no hay ninguna máquina de build."],
-    "admin.build_agents.online": ["Conectado"],
     "admin.build_agents.platforms": ["Plataformas que compila"],
     "admin.build_agents.platforms_none": ["Elige al menos una."],
-    "admin.build_agents.revoke": ["Revocar"],
-    "admin.build_agents.revoke_body": [
-      "Su token deja de funcionar al instante. Una build que tenga vuelve a la cola cuando caduque su reserva. No se puede deshacer: añade un agente nuevo para volver a usar la máquina."
-    ],
-    "admin.build_agents.revoke_title": ["¿Revocar ", ["name"], "?"],
-    "admin.build_agents.revoked": ["Revocado ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " revocado."],
     "admin.build_agents.ring": ["Anillo"],
     "admin.build_agents.rollout_body": [
       "Cada app del anillo con un ID para una plataforma elegida recibe una build real, iniciada en su organización contigo como la persona que la inició."
@@ -22549,11 +22436,6 @@
     "admin.build_agents.stopped": ["Despliegue detenido."],
     "admin.build_agents.stopped_at": ["Detenido ", ["when"]],
     "admin.build_agents.target": ["Subir a"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Cópialo ahora: solo se muestra esta vez y no se puede volver a leer. Quien lo tenga puede tomar builds, con las credenciales de tienda de todas las organizaciones para las builds reales."
-    ],
-    "admin.build_agents.token_title": ["El token de ", ["name"]],
     "admin.calendar.all_day": ["Aún sin hora"],
     "admin.calendar.clash": ["Se solapa con ", ["names"], " en el mismo lugar"],
     "admin.calendar.clash_row": [["first"], " y ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -25972,13 +25854,13 @@
     "admin.nav.app_navigation": ["Navegación"],
     "admin.nav.app_notifications": ["Notificaciones"],
     "admin.nav.app_operations": ["Operaciones"],
+    "admin.nav.app_rollouts": ["Despliegues de apps"],
     "admin.nav.app_screens": ["Pantallas"],
     "admin.nav.app_settings": ["Ajustes"],
     "admin.nav.app_strings": ["Textos de las apps"],
     "admin.nav.app_theme": ["Diseño"],
     "admin.nav.app_versions": ["Versiones publicadas"],
     "admin.nav.audit": ["Registro de auditoría"],
-    "admin.nav.build_agents": ["Máquinas de build"],
     "admin.nav.collections": ["Colecciones personalizadas"],
     "admin.nav.edition_settings": ["Ajustes de la edición"],
     "admin.nav.event_settings": ["Ajustes del evento"],
@@ -32913,54 +32795,19 @@
     "admin.audit.type.site_domain": ["Website-Domain"],
     "admin.audit.type.user": ["Nutzer:in"],
     "admin.audit.via": ["über ", ["client"]],
-    "admin.build_agents.add": ["Agent hinzufügen"],
-    "admin.build_agents.agents": ["Agents"],
-    "admin.build_agents.agents_help": [
-      "Jeder Agent hat ein eigenes Token. Ein widerrufenes Token funktioniert sofort nicht mehr; die Builds des Agents kehren in die Warteschlange zurück."
-    ],
     "admin.build_agents.cancel": ["Abbrechen"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Hinzugefügt"],
-    "admin.build_agents.col.name": ["Name"],
-    "admin.build_agents.col.platforms": ["Baut"],
     "admin.build_agents.col.ring": ["Ring"],
-    "admin.build_agents.col.seen": ["Zuletzt gesehen"],
     "admin.build_agents.col.shell": ["App-Shell"],
     "admin.build_agents.col.state": ["Status"],
     "admin.build_agents.col.target": ["Für"],
-    "admin.build_agents.command": [
-      "Auf dem Mac, in einem Checkout des Releases, das dieser Server ausführt"
+    "admin.build_agents.forbidden_rollouts": [
+      "Nur die Instanz-Admins der Installation starten und stoppen Rollouts."
     ],
-    "admin.build_agents.command_help": [
-      "Fügen Sie --dry-run hinzu, um ohne Signieren und Hochladen zu bauen. apps/build-agent/README.md listet auf, was der Mac braucht."
-    ],
-    "admin.build_agents.copied": ["Kopiert."],
-    "admin.build_agents.copy": ["Kopieren"],
-    "admin.build_agents.create": ["Token erstellen"],
-    "admin.build_agents.creating": ["Wird erstellt…"],
-    "admin.build_agents.done": ["Ich habe es kopiert"],
-    "admin.build_agents.forbidden": [
-      "Nur die Instanz-Admins der Installation verwalten Build-Rechner und Rollouts."
-    ],
-    "admin.build_agents.job_note": [
-      "Was ein Agent gerade baut, steht auf der Seite des Builds in dessen Organisation."
-    ],
-    "admin.build_agents.name": ["Name"],
-    "admin.build_agents.name_help": ["Welcher Rechner es ist, z. B. mac-mini-1."],
-    "admin.build_agents.never": ["Nie"],
     "admin.build_agents.new_rollout": ["Rollout starten"],
     "admin.build_agents.no_rollouts": ["Noch kein Rollout."],
-    "admin.build_agents.none": ["Noch kein Build-Rechner."],
-    "admin.build_agents.online": ["Online"],
     "admin.build_agents.platforms": ["Plattformen, die er baut"],
     "admin.build_agents.platforms_none": ["Wählen Sie mindestens eine."],
-    "admin.build_agents.revoke": ["Widerrufen"],
-    "admin.build_agents.revoke_body": [
-      "Sein Token funktioniert sofort nicht mehr. Ein Build, den er hält, kehrt in die Warteschlange zurück, wenn seine Reservierung abläuft. Das kann nicht rückgängig gemacht werden: Fügen Sie einen neuen Agent hinzu, um den Rechner wieder zu nutzen."
-    ],
-    "admin.build_agents.revoke_title": [["name"], " widerrufen?"],
-    "admin.build_agents.revoked": ["Widerrufen ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " widerrufen."],
     "admin.build_agents.ring": ["Ring"],
     "admin.build_agents.rollout_body": [
       "Jede App des Rings mit einer ID für eine gewählte Plattform erhält einen echten Build, gestartet in ihrer Organisation mit Ihnen als startender Person."
@@ -33007,11 +32854,6 @@
     "admin.build_agents.stopped": ["Rollout gestoppt."],
     "admin.build_agents.stopped_at": ["Gestoppt ", ["when"]],
     "admin.build_agents.target": ["Hochladen zu"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Kopieren Sie es jetzt: Es wird nur dieses eine Mal angezeigt und kann nicht erneut gelesen werden. Wer es hat, kann Builds übernehmen, bei echten Builds mit den Store-Zugangsdaten aller Organisationen."
-    ],
-    "admin.build_agents.token_title": ["Das Token von ", ["name"]],
     "admin.calendar.all_day": ["Noch ohne Uhrzeit"],
     "admin.calendar.clash": ["Überschneidet sich am selben Ort mit ", ["names"]],
     "admin.calendar.clash_row": [["first"], " und ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -36518,13 +36360,13 @@
     "admin.nav.app_navigation": ["Navigation"],
     "admin.nav.app_notifications": ["Benachrichtigungen"],
     "admin.nav.app_operations": ["Betrieb"],
+    "admin.nav.app_rollouts": ["App-Rollouts"],
     "admin.nav.app_screens": ["Ansichten"],
     "admin.nav.app_settings": ["Einstellungen"],
     "admin.nav.app_strings": ["App-Texte"],
     "admin.nav.app_theme": ["Design"],
     "admin.nav.app_versions": ["Veröffentlichte Versionen"],
     "admin.nav.audit": ["Prüfprotokoll"],
-    "admin.nav.build_agents": ["Build-Rechner"],
     "admin.nav.collections": ["Eigene Sammlungen"],
     "admin.nav.edition_settings": ["Ausgabe-Einstellungen"],
     "admin.nav.event_settings": ["Veranstaltungseinstellungen"],
@@ -43559,54 +43401,19 @@
     "admin.audit.type.site_domain": ["Dominio del sito web"],
     "admin.audit.type.user": ["Utente"],
     "admin.audit.via": ["tramite ", ["client"]],
-    "admin.build_agents.add": ["Aggiungi un agente"],
-    "admin.build_agents.agents": ["Agenti"],
-    "admin.build_agents.agents_help": [
-      "Ogni agente ha il suo token. Un token revocato smette subito di funzionare; le build dell’agente tornano in coda."
-    ],
     "admin.build_agents.cancel": ["Annulla"],
     "admin.build_agents.col.builds": ["Build"],
-    "admin.build_agents.col.created": ["Aggiunto"],
-    "admin.build_agents.col.name": ["Nome"],
-    "admin.build_agents.col.platforms": ["Compila"],
     "admin.build_agents.col.ring": ["Anello"],
-    "admin.build_agents.col.seen": ["Ultimo contatto"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Stato"],
     "admin.build_agents.col.target": ["Per"],
-    "admin.build_agents.command": [
-      "Sul Mac, in un checkout della release che esegue questo server"
+    "admin.build_agents.forbidden_rollouts": [
+      "Solo gli amministratori dell’istanza avviano e fermano i rilasci."
     ],
-    "admin.build_agents.command_help": [
-      "Aggiungi --dry-run per compilare senza firmare né caricare. apps/build-agent/README.md elenca cosa serve al Mac."
-    ],
-    "admin.build_agents.copied": ["Copiato."],
-    "admin.build_agents.copy": ["Copia"],
-    "admin.build_agents.create": ["Crea il token"],
-    "admin.build_agents.creating": ["Creazione…"],
-    "admin.build_agents.done": ["L’ho copiato"],
-    "admin.build_agents.forbidden": [
-      "Solo gli amministratori dell’istanza gestiscono le macchine di build e i rilasci."
-    ],
-    "admin.build_agents.job_note": [
-      "Ciò che un agente sta compilando compare nella pagina della build, nella sua organizzazione."
-    ],
-    "admin.build_agents.name": ["Nome"],
-    "admin.build_agents.name_help": ["Quale macchina è, come mac-mini-1."],
-    "admin.build_agents.never": ["Mai"],
     "admin.build_agents.new_rollout": ["Avvia un rilascio"],
     "admin.build_agents.no_rollouts": ["Ancora nessun rilascio."],
-    "admin.build_agents.none": ["Ancora nessuna macchina di build."],
-    "admin.build_agents.online": ["Online"],
     "admin.build_agents.platforms": ["Piattaforme che compila"],
     "admin.build_agents.platforms_none": ["Scegline almeno una."],
-    "admin.build_agents.revoke": ["Revoca"],
-    "admin.build_agents.revoke_body": [
-      "Il suo token smette subito di funzionare. Una build che ha in carico torna in coda allo scadere della sua assegnazione. Non si può annullare: aggiungi un nuovo agente per usare di nuovo la macchina."
-    ],
-    "admin.build_agents.revoke_title": ["Revocare ", ["name"], "?"],
-    "admin.build_agents.revoked": ["Revocato ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " revocato."],
     "admin.build_agents.ring": ["Anello"],
     "admin.build_agents.rollout_body": [
       "Ogni app dell’anello con un id per una piattaforma scelta riceve una build reale, avviata nella sua organizzazione con te come persona che l’ha avviata."
@@ -43653,11 +43460,6 @@
     "admin.build_agents.stopped": ["Rilascio fermato."],
     "admin.build_agents.stopped_at": ["Fermato ", ["when"]],
     "admin.build_agents.target": ["Carica su"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Copialo ora: viene mostrato solo questa volta e non si potrà più leggere. Chi lo possiede può prendere build, con le credenziali store di ogni organizzazione per le build reali."
-    ],
-    "admin.build_agents.token_title": ["Il token di ", ["name"]],
     "admin.calendar.all_day": ["Ancora senza orario"],
     "admin.calendar.clash": ["Si sovrappone a ", ["names"], " nello stesso luogo"],
     "admin.calendar.clash_row": [["first"], " e ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -47095,13 +46897,13 @@
     "admin.nav.app_navigation": ["Navigazione"],
     "admin.nav.app_notifications": ["Notifiche"],
     "admin.nav.app_operations": ["Operazioni"],
+    "admin.nav.app_rollouts": ["Rilasci delle app"],
     "admin.nav.app_screens": ["Schermate"],
     "admin.nav.app_settings": ["Impostazioni"],
     "admin.nav.app_strings": ["Testi delle app"],
     "admin.nav.app_theme": ["Tema"],
     "admin.nav.app_versions": ["Versioni pubblicate"],
     "admin.nav.audit": ["Registro di audit"],
-    "admin.nav.build_agents": ["Macchine di build"],
     "admin.nav.collections": ["Raccolte personalizzate"],
     "admin.nav.edition_settings": ["Impostazioni dell’edizione"],
     "admin.nav.event_settings": ["Impostazioni dell’evento"],
@@ -54038,54 +53840,19 @@
     "admin.audit.type.site_domain": ["Websitedomein"],
     "admin.audit.type.user": ["Gebruiker"],
     "admin.audit.via": ["via ", ["client"]],
-    "admin.build_agents.add": ["Agent toevoegen"],
-    "admin.build_agents.agents": ["Agents"],
-    "admin.build_agents.agents_help": [
-      "Elke agent heeft een eigen token. Een ingetrokken token werkt meteen niet meer; de builds van de agent gaan terug in de wachtrij."
-    ],
     "admin.build_agents.cancel": ["Annuleren"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Toegevoegd"],
-    "admin.build_agents.col.name": ["Naam"],
-    "admin.build_agents.col.platforms": ["Bouwt"],
     "admin.build_agents.col.ring": ["Ring"],
-    "admin.build_agents.col.seen": ["Laatst gezien"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Status"],
     "admin.build_agents.col.target": ["Voor"],
-    "admin.build_agents.command": [
-      "Op de Mac, in een checkout van de release die deze server draait"
+    "admin.build_agents.forbidden_rollouts": [
+      "Alleen de instance-beheerders van de installatie starten en stoppen uitrollen."
     ],
-    "admin.build_agents.command_help": [
-      "Voeg --dry-run toe om te bouwen zonder te ondertekenen of te uploaden. In apps/build-agent/README.md staat wat de Mac nodig heeft."
-    ],
-    "admin.build_agents.copied": ["Gekopieerd."],
-    "admin.build_agents.copy": ["Kopiëren"],
-    "admin.build_agents.create": ["Token aanmaken"],
-    "admin.build_agents.creating": ["Aanmaken…"],
-    "admin.build_agents.done": ["Ik heb het gekopieerd"],
-    "admin.build_agents.forbidden": [
-      "Alleen de instantiebeheerders van de installatie beheren buildmachines en uitrollen."
-    ],
-    "admin.build_agents.job_note": [
-      "Wat een agent bouwt, staat op de pagina van de build in de betreffende organisatie."
-    ],
-    "admin.build_agents.name": ["Naam"],
-    "admin.build_agents.name_help": ["Welke machine het is, zoals mac-mini-1."],
-    "admin.build_agents.never": ["Nooit"],
     "admin.build_agents.new_rollout": ["Uitrol starten"],
     "admin.build_agents.no_rollouts": ["Nog geen uitrol."],
-    "admin.build_agents.none": ["Nog geen buildmachine."],
-    "admin.build_agents.online": ["Online"],
     "admin.build_agents.platforms": ["Platforms die hij bouwt"],
     "admin.build_agents.platforms_none": ["Kies er minstens één."],
-    "admin.build_agents.revoke": ["Intrekken"],
-    "admin.build_agents.revoke_body": [
-      "Het token werkt meteen niet meer. Een build die de agent vasthoudt, gaat terug in de wachtrij als de lease afloopt. Dit kan niet ongedaan worden gemaakt: voeg een nieuwe agent toe om de machine weer te gebruiken."
-    ],
-    "admin.build_agents.revoke_title": [["name"], " intrekken?"],
-    "admin.build_agents.revoked": ["Ingetrokken ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " ingetrokken."],
     "admin.build_agents.ring": ["Ring"],
     "admin.build_agents.rollout_body": [
       "Elke app in de ring met een id voor een gekozen platform krijgt een echte build, gestart in de eigen organisatie met jou als degene die hem startte."
@@ -54132,11 +53899,6 @@
     "admin.build_agents.stopped": ["Uitrol gestopt."],
     "admin.build_agents.stopped_at": ["Gestopt ", ["when"]],
     "admin.build_agents.target": ["Uploaden naar"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Kopieer het nu: het wordt maar één keer getoond en kan daarna niet meer worden gelezen. Wie het heeft, kan builds oppakken, met de store-toegangsgegevens van elke organisatie voor echte builds."
-    ],
-    "admin.build_agents.token_title": ["Het token van ", ["name"]],
     "admin.calendar.all_day": ["Nog zonder tijd"],
     "admin.calendar.clash": ["Overlapt met ", ["names"], " op dezelfde locatie"],
     "admin.calendar.clash_row": [["first"], " en ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -57568,13 +57330,13 @@
     "admin.nav.app_navigation": ["Navigatie"],
     "admin.nav.app_notifications": ["Meldingen"],
     "admin.nav.app_operations": ["Noodmaatregelen"],
+    "admin.nav.app_rollouts": ["App-uitrollen"],
     "admin.nav.app_screens": ["Schermen"],
     "admin.nav.app_settings": ["Instellingen"],
     "admin.nav.app_strings": ["App-teksten"],
     "admin.nav.app_theme": ["Vormgeving"],
     "admin.nav.app_versions": ["Gepubliceerde versies"],
     "admin.nav.audit": ["Auditlogboek"],
-    "admin.nav.build_agents": ["Buildmachines"],
     "admin.nav.collections": ["Eigen collecties"],
     "admin.nav.edition_settings": ["Editie-instellingen"],
     "admin.nav.event_settings": ["Evenementinstellingen"],
@@ -64545,52 +64307,19 @@
     "admin.audit.type.site_domain": ["Domínio do site"],
     "admin.audit.type.user": ["Utilizador"],
     "admin.audit.via": ["via ", ["client"]],
-    "admin.build_agents.add": ["Adicionar um agente"],
-    "admin.build_agents.agents": ["Agentes"],
-    "admin.build_agents.agents_help": [
-      "Cada agente tem o seu próprio token. Um token revogado deixa de funcionar de imediato; as builds do agente voltam para a fila."
-    ],
     "admin.build_agents.cancel": ["Cancelar"],
     "admin.build_agents.col.builds": ["Builds"],
-    "admin.build_agents.col.created": ["Adicionado"],
-    "admin.build_agents.col.name": ["Nome"],
-    "admin.build_agents.col.platforms": ["Gera"],
     "admin.build_agents.col.ring": ["Anel"],
-    "admin.build_agents.col.seen": ["Visto pela última vez"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Estado"],
     "admin.build_agents.col.target": ["Para"],
-    "admin.build_agents.command": ["No Mac, numa cópia da versão que este servidor executa"],
-    "admin.build_agents.command_help": [
-      "Acrescente --dry-run para gerar sem assinar nem carregar. apps/build-agent/README.md indica o que o Mac precisa."
+    "admin.build_agents.forbidden_rollouts": [
+      "Só os administradores da instância iniciam e param as distribuições."
     ],
-    "admin.build_agents.copied": ["Copiado."],
-    "admin.build_agents.copy": ["Copiar"],
-    "admin.build_agents.create": ["Criar o token"],
-    "admin.build_agents.creating": ["A criar…"],
-    "admin.build_agents.done": ["Já o copiei"],
-    "admin.build_agents.forbidden": [
-      "Só os administradores da instância gerem as máquinas de build e as distribuições."
-    ],
-    "admin.build_agents.job_note": [
-      "O que um agente está a gerar aparece na página da build, na respetiva organização."
-    ],
-    "admin.build_agents.name": ["Nome"],
-    "admin.build_agents.name_help": ["Que máquina é, como mac-mini-1."],
-    "admin.build_agents.never": ["Nunca"],
     "admin.build_agents.new_rollout": ["Iniciar uma distribuição"],
     "admin.build_agents.no_rollouts": ["Ainda não há distribuições."],
-    "admin.build_agents.none": ["Ainda não há máquinas de build."],
-    "admin.build_agents.online": ["Online"],
     "admin.build_agents.platforms": ["Plataformas que gera"],
     "admin.build_agents.platforms_none": ["Escolha pelo menos uma."],
-    "admin.build_agents.revoke": ["Revogar"],
-    "admin.build_agents.revoke_body": [
-      "O seu token deixa de funcionar de imediato. Uma build que tenha em mãos volta para a fila quando a concessão expirar. Esta ação não pode ser desfeita: adicione um novo agente para voltar a usar a máquina."
-    ],
-    "admin.build_agents.revoke_title": ["Revogar ", ["name"], "?"],
-    "admin.build_agents.revoked": ["Revogado ", ["when"]],
-    "admin.build_agents.revoked_toast": [["name"], " revogado."],
     "admin.build_agents.ring": ["Anel"],
     "admin.build_agents.rollout_body": [
       "Cada aplicação do anel com um ID para uma plataforma escolhida recebe uma build real, iniciada na sua organização, com o seu nome como pessoa que a iniciou."
@@ -64637,11 +64366,6 @@
     "admin.build_agents.stopped": ["Distribuição parada."],
     "admin.build_agents.stopped_at": ["Parada ", ["when"]],
     "admin.build_agents.target": ["Carregar para"],
-    "admin.build_agents.token": ["Token"],
-    "admin.build_agents.token_once": [
-      "Copie-o agora: é mostrado apenas esta vez e não pode voltar a ser lido. Quem o tiver pode assumir builds, com as credenciais de loja de todas as organizações para builds reais."
-    ],
-    "admin.build_agents.token_title": ["O token de ", ["name"]],
     "admin.calendar.all_day": ["Ainda sem hora"],
     "admin.calendar.clash": ["Sobrepõe-se a ", ["names"], " no mesmo local"],
     "admin.calendar.clash_row": [["first"], " e ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -68036,13 +67760,13 @@
     "admin.nav.app_navigation": ["Navegação"],
     "admin.nav.app_notifications": ["Notificações"],
     "admin.nav.app_operations": ["Operações"],
+    "admin.nav.app_rollouts": ["Distribuições de apps"],
     "admin.nav.app_screens": ["Ecrãs"],
     "admin.nav.app_settings": ["Definições"],
     "admin.nav.app_strings": ["Textos das aplicações"],
     "admin.nav.app_theme": ["Design"],
     "admin.nav.app_versions": ["Versões publicadas"],
     "admin.nav.audit": ["Registo de auditoria"],
-    "admin.nav.build_agents": ["Máquinas de build"],
     "admin.nav.collections": ["Coleções personalizadas"],
     "admin.nav.edition_settings": ["Definições da edição"],
     "admin.nav.event_settings": ["Definições do evento"],
@@ -75093,54 +74817,19 @@
     "admin.audit.type.site_domain": ["[Ŵéƀšîţé ðöɱåîñ one two]"],
     "admin.audit.type.user": ["[Ûšéŕ one]"],
     "admin.audit.via": ["[ṽîå ", ["client"], " one]"],
-    "admin.build_agents.add": ["[Åðð åñ åĝéñţ one two]"],
-    "admin.build_agents.agents": ["[Åĝéñţš one]"],
-    "admin.build_agents.agents_help": [
-      "[Éåçĥ åĝéñţ ĥåš îţš öŵñ ţöķéñ. Å ŕéṽöķéð ţöķéñ šţöþš ŵöŕķîñĝ åţ öñçé; ţĥé åĝéñţ'š ƀûîļðš ĝö ƀåçķ ţö ţĥé ǫûéûé. one two three four five six seven eight nine]"
-    ],
     "admin.build_agents.cancel": ["[Çåñçéļ one]"],
     "admin.build_agents.col.builds": ["[Ɓûîļðš one]"],
-    "admin.build_agents.col.created": ["[Åððéð one]"],
-    "admin.build_agents.col.name": ["[Ñåɱé one]"],
-    "admin.build_agents.col.platforms": ["[Ɓûîļðš one]"],
     "admin.build_agents.col.ring": ["[Ŕîñĝ one]"],
-    "admin.build_agents.col.seen": ["[Ļåšţ šééñ one two]"],
     "admin.build_agents.col.shell": ["[Šĥéļļ one]"],
     "admin.build_agents.col.state": ["[Šţåţé one]"],
     "admin.build_agents.col.target": ["[Ƒöŕ one]"],
-    "admin.build_agents.command": [
-      "[Öñ ţĥé Ṁåç, îñ å çĥéçķöûţ öƒ ţĥé ŕéļéåšé ţĥîš šéŕṽéŕ ŕûñš one two three four five]"
+    "admin.build_agents.forbidden_rollouts": [
+      "[Öñļý ţĥé îñšţåļļ'š îñšţåñçé åðɱîñš šţåŕţ åñð šţöþ ŕöļļöûţš. one two three four five six]"
     ],
-    "admin.build_agents.command_help": [
-      "[Åðð --ðŕý-ŕûñ ţö ƀûîļð ŵîţĥöûţ šîĝñîñĝ öŕ ûþļöåðîñĝ. åþþš/ƀûîļð-åĝéñţ/ŔÉÅÐṀÉ.ɱð ļîšţš ŵĥåţ ţĥé Ṁåç ñééðš. one two three four five six seven eight nine]"
-    ],
-    "admin.build_agents.copied": ["[Çöþîéð. one]"],
-    "admin.build_agents.copy": ["[Çöþý one]"],
-    "admin.build_agents.create": ["[Çŕéåţé ţĥé ţöķéñ one two]"],
-    "admin.build_agents.creating": ["[Çŕéåţîñĝ… one two]"],
-    "admin.build_agents.done": ["[Î çöþîéð îţ one two]"],
-    "admin.build_agents.forbidden": [
-      "[Öñļý ţĥé îñšţåļļ'š îñšţåñçé åðɱîñš ɱåñåĝé ƀûîļð ɱåçĥîñéš åñð ŕöļļöûţš. one two three four five six seven]"
-    ],
-    "admin.build_agents.job_note": [
-      "[Ŵĥåţ åñ åĝéñţ îš ƀûîļðîñĝ šĥöŵš öñ ţĥé ƀûîļð'š þåĝé îñ îţš öŕĝåñîžåţîöñ. one two three four five six seven]"
-    ],
-    "admin.build_agents.name": ["[Ñåɱé one]"],
-    "admin.build_agents.name_help": ["[Ŵĥîçĥ ɱåçĥîñé îţ îš, ļîķé ɱåç-ɱîñî-1. one two three four]"],
-    "admin.build_agents.never": ["[Ñéṽéŕ one]"],
     "admin.build_agents.new_rollout": ["[Šţåŕţ å ŕöļļöûţ one two]"],
     "admin.build_agents.no_rollouts": ["[Ñö ŕöļļöûţ ýéţ. one two]"],
-    "admin.build_agents.none": ["[Ñö ƀûîļð ɱåçĥîñé ýéţ. one two three]"],
-    "admin.build_agents.online": ["[Öñļîñé one]"],
     "admin.build_agents.platforms": ["[Þļåţƒöŕɱš îţ ƀûîļðš one two three]"],
     "admin.build_agents.platforms_none": ["[Çĥööšé åţ ļéåšţ öñé. one two three]"],
-    "admin.build_agents.revoke": ["[Ŕéṽöķé one]"],
-    "admin.build_agents.revoke_body": [
-      "[Îţš ţöķéñ šţöþš ŵöŕķîñĝ åţ öñçé. Å ƀûîļð îţ ĥöļðš ĝöéš ƀåçķ ţö ţĥé ǫûéûé ŵĥéñ îţš ļéåšé ŕûñš öûţ. Ţĥîš çåññöţ ƀé ûñðöñé: åðð å ñéŵ åĝéñţ ţö ûšé ţĥé ɱåçĥîñé åĝåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
-    ],
-    "admin.build_agents.revoke_title": ["[Ŕéṽöķé ", ["name"], "? one two]"],
-    "admin.build_agents.revoked": ["[Ŕéṽöķéð ", ["when"], " one two]"],
-    "admin.build_agents.revoked_toast": ["[", ["name"], " ŕéṽöķéð. one two]"],
     "admin.build_agents.ring": ["[Ŕîñĝ one]"],
     "admin.build_agents.rollout_body": [
       "[Éṽéŕý åþþ öƒ ţĥé ŕîñĝ ŵîţĥ åñ îð ƒöŕ å çĥöšéñ þļåţƒöŕɱ ĝéţš å ŕéåļ ƀûîļð, šţåŕţéð îñ îţš öŕĝåñîžåţîöñ ŵîţĥ ýöû åš ţĥé þéŕšöñ ŵĥö šţåŕţéð îţ. one two three four five six seven eight nine ten eleven twelve]"
@@ -75188,11 +74877,6 @@
     "admin.build_agents.stopped": ["[Ŕöļļöûţ šţöþþéð. one two]"],
     "admin.build_agents.stopped_at": ["[Šţöþþéð ", ["when"], " one two]"],
     "admin.build_agents.target": ["[Ûþļöåð ţö one two]"],
-    "admin.build_agents.token": ["[Ţöķéñ one]"],
-    "admin.build_agents.token_once": [
-      "[Çöþý îţ ñöŵ: îţ îš šĥöŵñ ţĥîš öñçé åñð çåññöţ ƀé ŕéåð åĝåîñ. Ŵĥöéṽéŕ ĥåš îţ çåñ ţåķé ƀûîļðš, ŵîţĥ éṽéŕý öŕĝåñîžåţîöñ'š šţöŕé çŕéðéñţîåļš ƒöŕ ŕéåļ ƀûîļðš. one two three four five six seven eight nine ten eleven twelve]"
-    ],
-    "admin.build_agents.token_title": ["[Ţĥé ţöķéñ öƒ ", ["name"], " one two]"],
     "admin.calendar.all_day": ["[Ñö ţîɱé ýéţ one two]"],
     "admin.calendar.clash": ["[Öṽéŕļåþš ", ["names"], " åţ ţĥé šåɱé þļåçé one two three]"],
     "admin.calendar.clash_row": [
@@ -79057,13 +78741,13 @@
     "admin.nav.app_navigation": ["[Ñåṽîĝåţîöñ one two]"],
     "admin.nav.app_notifications": ["[Ñöţîƒîçåţîöñš one two]"],
     "admin.nav.app_operations": ["[Öþéŕåţîöñš one two]"],
+    "admin.nav.app_rollouts": ["[Åþþ ŕöļļöûţš one two]"],
     "admin.nav.app_screens": ["[Šçŕééñš one]"],
     "admin.nav.app_settings": ["[Šéţţîñĝš one two]"],
     "admin.nav.app_strings": ["[Åþþ ţéẋţš one two]"],
     "admin.nav.app_theme": ["[Ðéšîĝñ one]"],
     "admin.nav.app_versions": ["[Þûƀļîšĥéð ṽéŕšîöñš one two three]"],
     "admin.nav.audit": ["[Åûðîţ ļöĝ one two]"],
-    "admin.nav.build_agents": ["[Ɓûîļð ɱåçĥîñéš one two]"],
     "admin.nav.collections": ["[Çûšţöɱ çöļļéçţîöñš one two three]"],
     "admin.nav.edition_settings": ["[Éðîţîöñ šéţţîñĝš one two]"],
     "admin.nav.event_settings": ["[Éṽéñţ šéţţîñĝš one two]"],

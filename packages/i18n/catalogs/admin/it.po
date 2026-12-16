@@ -2692,35 +2692,14 @@ msgstr "Utente"
 msgid "admin.audit.via"
 msgstr "tramite {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Aggiungi un agente"
-
-msgid "admin.build_agents.agents"
-msgstr "Agenti"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Ogni agente ha il suo token. Un token revocato smette subito di funzionare; le build dell’agente tornano in coda."
-
 msgid "admin.build_agents.cancel"
 msgstr "Annulla"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Build"
 
-msgid "admin.build_agents.col.created"
-msgstr "Aggiunto"
-
-msgid "admin.build_agents.col.name"
-msgstr "Nome"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Compila"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Anello"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Ultimo contatto"
 
 msgid "admin.build_agents.col.shell"
 msgstr "Shell"
@@ -2731,41 +2710,8 @@ msgstr "Stato"
 msgid "admin.build_agents.col.target"
 msgstr "Per"
 
-msgid "admin.build_agents.command"
-msgstr "Sul Mac, in un checkout della release che esegue questo server"
-
-msgid "admin.build_agents.command_help"
-msgstr "Aggiungi --dry-run per compilare senza firmare né caricare. apps/build-agent/README.md elenca cosa serve al Mac."
-
-msgid "admin.build_agents.copied"
-msgstr "Copiato."
-
-msgid "admin.build_agents.copy"
-msgstr "Copia"
-
-msgid "admin.build_agents.create"
-msgstr "Crea il token"
-
-msgid "admin.build_agents.creating"
-msgstr "Creazione…"
-
-msgid "admin.build_agents.done"
-msgstr "L’ho copiato"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Solo gli amministratori dell’istanza gestiscono le macchine di build e i rilasci."
-
-msgid "admin.build_agents.job_note"
-msgstr "Ciò che un agente sta compilando compare nella pagina della build, nella sua organizzazione."
-
-msgid "admin.build_agents.name"
-msgstr "Nome"
-
-msgid "admin.build_agents.name_help"
-msgstr "Quale macchina è, come mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Mai"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Solo gli amministratori dell’istanza avviano e fermano i rilasci."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Avvia un rilascio"
@@ -2773,32 +2719,11 @@ msgstr "Avvia un rilascio"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Ancora nessun rilascio."
 
-msgid "admin.build_agents.none"
-msgstr "Ancora nessuna macchina di build."
-
-msgid "admin.build_agents.online"
-msgstr "Online"
-
 msgid "admin.build_agents.platforms"
 msgstr "Piattaforme che compila"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Scegline almeno una."
-
-msgid "admin.build_agents.revoke"
-msgstr "Revoca"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "Il suo token smette subito di funzionare. Una build che ha in carico torna in coda allo scadere della sua assegnazione. Non si può annullare: aggiungi un nuovo agente per usare di nuovo la macchina."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "Revocare {name}?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Revocato {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} revocato."
 
 msgid "admin.build_agents.ring"
 msgstr "Anello"
@@ -2844,15 +2769,6 @@ msgstr "Fermato {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Carica su"
-
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-msgid "admin.build_agents.token_once"
-msgstr "Copialo ora: viene mostrato solo questa volta e non si potrà più leggere. Chi lo possiede può prendere build, con le credenziali store di ogni organizzazione per le build reali."
-
-msgid "admin.build_agents.token_title"
-msgstr "Il token di {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Ancora senza orario"
@@ -8545,6 +8461,9 @@ msgstr "Notifiche"
 msgid "admin.nav.app_operations"
 msgstr "Operazioni"
 
+msgid "admin.nav.app_rollouts"
+msgstr "Rilasci delle app"
+
 msgid "admin.nav.app_screens"
 msgstr "Schermate"
 
@@ -8562,9 +8481,6 @@ msgstr "Versioni pubblicate"
 
 msgid "admin.nav.audit"
 msgstr "Registro di audit"
-
-msgid "admin.nav.build_agents"
-msgstr "Macchine di build"
 
 msgid "admin.nav.collections"
 msgstr "Raccolte personalizzate"

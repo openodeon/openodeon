@@ -180,6 +180,41 @@ describe("the operator's commands on a Compose install", () => {
     expect(odeon("operator", "token", "revoke", "spare").json.error?.code).toBe("token_not_found");
   });
 
+  it("build-agents add prints a token a build machine claims with, and revoke ends it", async () => {
+    const claim = (t: string) =>
+      fetch(`${base}/v1/build-agent/claim`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${t}`, "content-type": "application/json" },
+        body: "{}",
+      });
+    const added = odeon("build-agents", "add", "--name", "runners");
+    expect(added.json.ok, JSON.stringify(added.json) + added.stderr).toBe(true);
+    expect(added.json).toMatchObject({ name: "runners", platforms: ["ios", "android"] });
+    const agentToken = added.json.token as string;
+    expect(agentToken).toMatch(/^odeon_ba_/);
+    // Nothing waits to be built: the server knows the token and answers 204.
+    expect((await claim(agentToken)).status).toBe(204);
+    const listed = odeon("build-agents", "list").json.agents as {
+      name: string;
+      platforms: string[];
+      lastSeenAt: string | null;
+    }[];
+    expect(listed).toHaveLength(1);
+    expect(listed[0]).toMatchObject({ name: "runners", platforms: ["ios", "android"] });
+    expect(listed[0]!.lastSeenAt).not.toBeNull();
+
+    const ios = odeon("build-agents", "add", "--name", "ios only", "--platform", "ios");
+    expect(ios.json.platforms).toEqual(["ios"]);
+    expect(odeon("build-agents", "revoke", "ios only").json.ok).toBe(true);
+    expect((await claim(ios.json.token as string)).status).toBe(401);
+    expect(odeon("build-agents", "revoke", "ios only").json.error?.code).toBe("agent_not_found");
+    expect(
+      psql(
+        "SELECT DISTINCT action FROM audit_log WHERE action LIKE 'operator.build_agent%' ORDER BY action",
+      ),
+    ).toBe(["operator.build_agent_add", "operator.build_agent_revoke"].join("\n"));
+  });
+
   let secondId = "";
   it("org create invites the owner, and list finds the organizations", () => {
     const c = odeon(

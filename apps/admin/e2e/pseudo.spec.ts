@@ -258,7 +258,7 @@ test.describe(`in ${locale}`, () => {
       `${ed}/app/settings`,
       `${ed}/app/settings/store`,
       `${ed}/app/settings/push`,
-      `/o/${org}/build-agents`,
+      `/o/${org}/app-rollouts`,
     ];
     // Four pages of the one session at once: each width, and each half of the screens.
     const half = Math.ceil(screens.length / 2);

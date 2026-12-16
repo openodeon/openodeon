@@ -2692,35 +2692,14 @@ msgstr "[Ûšéŕ one]"
 msgid "admin.audit.via"
 msgstr "[ṽîå {client} one]"
 
-msgid "admin.build_agents.add"
-msgstr "[Åðð åñ åĝéñţ one two]"
-
-msgid "admin.build_agents.agents"
-msgstr "[Åĝéñţš one]"
-
-msgid "admin.build_agents.agents_help"
-msgstr "[Éåçĥ åĝéñţ ĥåš îţš öŵñ ţöķéñ. Å ŕéṽöķéð ţöķéñ šţöþš ŵöŕķîñĝ åţ öñçé; ţĥé åĝéñţ''š ƀûîļðš ĝö ƀåçķ ţö ţĥé ǫûéûé. one two three four five six seven eight nine]"
-
 msgid "admin.build_agents.cancel"
 msgstr "[Çåñçéļ one]"
 
 msgid "admin.build_agents.col.builds"
 msgstr "[Ɓûîļðš one]"
 
-msgid "admin.build_agents.col.created"
-msgstr "[Åððéð one]"
-
-msgid "admin.build_agents.col.name"
-msgstr "[Ñåɱé one]"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "[Ɓûîļðš one]"
-
 msgid "admin.build_agents.col.ring"
 msgstr "[Ŕîñĝ one]"
-
-msgid "admin.build_agents.col.seen"
-msgstr "[Ļåšţ šééñ one two]"
 
 msgid "admin.build_agents.col.shell"
 msgstr "[Šĥéļļ one]"
@@ -2731,41 +2710,8 @@ msgstr "[Šţåţé one]"
 msgid "admin.build_agents.col.target"
 msgstr "[Ƒöŕ one]"
 
-msgid "admin.build_agents.command"
-msgstr "[Öñ ţĥé Ṁåç, îñ å çĥéçķöûţ öƒ ţĥé ŕéļéåšé ţĥîš šéŕṽéŕ ŕûñš one two three four five]"
-
-msgid "admin.build_agents.command_help"
-msgstr "[Åðð --ðŕý-ŕûñ ţö ƀûîļð ŵîţĥöûţ šîĝñîñĝ öŕ ûþļöåðîñĝ. åþþš/ƀûîļð-åĝéñţ/ŔÉÅÐṀÉ.ɱð ļîšţš ŵĥåţ ţĥé Ṁåç ñééðš. one two three four five six seven eight nine]"
-
-msgid "admin.build_agents.copied"
-msgstr "[Çöþîéð. one]"
-
-msgid "admin.build_agents.copy"
-msgstr "[Çöþý one]"
-
-msgid "admin.build_agents.create"
-msgstr "[Çŕéåţé ţĥé ţöķéñ one two]"
-
-msgid "admin.build_agents.creating"
-msgstr "[Çŕéåţîñĝ… one two]"
-
-msgid "admin.build_agents.done"
-msgstr "[Î çöþîéð îţ one two]"
-
-msgid "admin.build_agents.forbidden"
-msgstr "[Öñļý ţĥé îñšţåļļ''š îñšţåñçé åðɱîñš ɱåñåĝé ƀûîļð ɱåçĥîñéš åñð ŕöļļöûţš. one two three four five six seven]"
-
-msgid "admin.build_agents.job_note"
-msgstr "[Ŵĥåţ åñ åĝéñţ îš ƀûîļðîñĝ šĥöŵš öñ ţĥé ƀûîļð''š þåĝé îñ îţš öŕĝåñîžåţîöñ. one two three four five six seven]"
-
-msgid "admin.build_agents.name"
-msgstr "[Ñåɱé one]"
-
-msgid "admin.build_agents.name_help"
-msgstr "[Ŵĥîçĥ ɱåçĥîñé îţ îš, ļîķé ɱåç-ɱîñî-1. one two three four]"
-
-msgid "admin.build_agents.never"
-msgstr "[Ñéṽéŕ one]"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "[Öñļý ţĥé îñšţåļļ''š îñšţåñçé åðɱîñš šţåŕţ åñð šţöþ ŕöļļöûţš. one two three four five six]"
 
 msgid "admin.build_agents.new_rollout"
 msgstr "[Šţåŕţ å ŕöļļöûţ one two]"
@@ -2773,32 +2719,11 @@ msgstr "[Šţåŕţ å ŕöļļöûţ one two]"
 msgid "admin.build_agents.no_rollouts"
 msgstr "[Ñö ŕöļļöûţ ýéţ. one two]"
 
-msgid "admin.build_agents.none"
-msgstr "[Ñö ƀûîļð ɱåçĥîñé ýéţ. one two three]"
-
-msgid "admin.build_agents.online"
-msgstr "[Öñļîñé one]"
-
 msgid "admin.build_agents.platforms"
 msgstr "[Þļåţƒöŕɱš îţ ƀûîļðš one two three]"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "[Çĥööšé åţ ļéåšţ öñé. one two three]"
-
-msgid "admin.build_agents.revoke"
-msgstr "[Ŕéṽöķé one]"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "[Îţš ţöķéñ šţöþš ŵöŕķîñĝ åţ öñçé. Å ƀûîļð îţ ĥöļðš ĝöéš ƀåçķ ţö ţĥé ǫûéûé ŵĥéñ îţš ļéåšé ŕûñš öûţ. Ţĥîš çåññöţ ƀé ûñðöñé: åðð å ñéŵ åĝéñţ ţö ûšé ţĥé ɱåçĥîñé åĝåîñ. one two three four five six seven eight nine ten eleven twelve thirteen]"
-
-msgid "admin.build_agents.revoke_title"
-msgstr "[Ŕéṽöķé {name}? one two]"
-
-msgid "admin.build_agents.revoked"
-msgstr "[Ŕéṽöķéð {when} one two]"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "[{name} ŕéṽöķéð. one two]"
 
 msgid "admin.build_agents.ring"
 msgstr "[Ŕîñĝ one]"
@@ -2844,15 +2769,6 @@ msgstr "[Šţöþþéð {when} one two]"
 
 msgid "admin.build_agents.target"
 msgstr "[Ûþļöåð ţö one two]"
-
-msgid "admin.build_agents.token"
-msgstr "[Ţöķéñ one]"
-
-msgid "admin.build_agents.token_once"
-msgstr "[Çöþý îţ ñöŵ: îţ îš šĥöŵñ ţĥîš öñçé åñð çåññöţ ƀé ŕéåð åĝåîñ. Ŵĥöéṽéŕ ĥåš îţ çåñ ţåķé ƀûîļðš, ŵîţĥ éṽéŕý öŕĝåñîžåţîöñ''š šţöŕé çŕéðéñţîåļš ƒöŕ ŕéåļ ƀûîļðš. one two three four five six seven eight nine ten eleven twelve]"
-
-msgid "admin.build_agents.token_title"
-msgstr "[Ţĥé ţöķéñ öƒ {name} one two]"
 
 msgid "admin.calendar.all_day"
 msgstr "[Ñö ţîɱé ýéţ one two]"
@@ -8545,6 +8461,9 @@ msgstr "[Ñöţîƒîçåţîöñš one two]"
 msgid "admin.nav.app_operations"
 msgstr "[Öþéŕåţîöñš one two]"
 
+msgid "admin.nav.app_rollouts"
+msgstr "[Åþþ ŕöļļöûţš one two]"
+
 msgid "admin.nav.app_screens"
 msgstr "[Šçŕééñš one]"
 
@@ -8562,9 +8481,6 @@ msgstr "[Þûƀļîšĥéð ṽéŕšîöñš one two three]"
 
 msgid "admin.nav.audit"
 msgstr "[Åûðîţ ļöĝ one two]"
-
-msgid "admin.nav.build_agents"
-msgstr "[Ɓûîļð ɱåçĥîñéš one two]"
 
 msgid "admin.nav.collections"
 msgstr "[Çûšţöɱ çöļļéçţîöñš one two three]"

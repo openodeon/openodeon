@@ -11,6 +11,13 @@ import {
   tokenName,
   type OperatorToken,
 } from "../src/commands/operator.ts";
+import {
+  buildAgentAddSql,
+  buildAgentName,
+  buildAgentPlatforms,
+  pickBuildAgent,
+  type BuildAgentRow,
+} from "../src/commands/build-agents.ts";
 import { orgCreateInput } from "../src/commands/org.ts";
 import { CliError, UsageError } from "../src/errors.ts";
 import { Install } from "../src/install.ts";
@@ -174,5 +181,57 @@ describe("odeon org export, import, delete and support", () => {
     await expect(orgSupport(install(), "acme", "nope", undefined)).rejects.toThrow(UsageError);
     await expect(orgSupport(install(), "acme", "a@b.test", "481")).rejects.toThrow(UsageError);
     await expect(orgSupport(install(), "acme", "a@b.test", "1.5")).rejects.toThrow(UsageError);
+  });
+});
+
+describe("odeon build-agents", () => {
+  it("takes a name, and the platforms it builds: both unless told", () => {
+    expect(buildAgentName("runners")).toBe("runners");
+    expect(() => buildAgentName(undefined)).toThrow(UsageError);
+    expect(() => buildAgentName("no/slash")).toThrow(UsageError);
+    expect(buildAgentPlatforms(undefined)).toEqual(["ios", "android"]);
+    expect(buildAgentPlatforms("android, ios,ios")).toEqual(["ios", "android"]);
+    expect(buildAgentPlatforms("ios")).toEqual(["ios"]);
+    expect(() => buildAgentPlatforms("windows")).toThrow(UsageError);
+    expect(() => buildAgentPlatforms("")).toThrow(UsageError);
+  });
+
+  it("stores the sha256 of a token the server takes, with an entry in every log", () => {
+    const r = buildAgentAddSql(install(), "runners", ["ios", "android"]);
+    expect(r.token).toMatch(/^odeon_ba_[A-Za-z0-9_-]{43}$/);
+    expect(r.vars.hash).toBe(createHash("sha256").update(r.token).digest("hex"));
+    expect(Object.values(r.vars)).not.toContain(r.token);
+    expect(r.vars.platforms).toBe("ios,android");
+    expect(r.sql.startsWith("BEGIN;")).toBe(true);
+    expect(r.sql).toContain("INSERT INTO build_agents");
+    expect(Object.values(r.vars)).toContain("operator.build_agent_add");
+    expect(summaryOf(r.vars)).toMatchObject({
+      command: "build-agents add",
+      agentId: r.id,
+      name: "runners",
+      platforms: ["ios", "android"],
+    });
+    expect(JSON.stringify(summaryOf(r.vars))).not.toContain(r.token);
+  });
+
+  it("revokes the live agent an id or a name names", () => {
+    const row = (id: string, name: string, revokedAt: string | null = null): BuildAgentRow => ({
+      id,
+      name,
+      platforms: ["ios"],
+      createdAt: "2026-12-16T10:00:00Z",
+      lastSeenAt: null,
+      revokedAt,
+    });
+    const agents = [
+      row("1", "a"),
+      row("2", "b", "2026-12-16T11:00:00Z"),
+      row("3", "c"),
+      row("4", "c"),
+    ];
+    expect(pickBuildAgent(agents, "a").id).toBe("1");
+    expect(pickBuildAgent(agents, "3").id).toBe("3");
+    expect(code(() => pickBuildAgent(agents, "b"))).toBe("agent_not_found");
+    expect(code(() => pickBuildAgent(agents, "c"))).toBe("agent_ambiguous");
   });
 });

@@ -1,9 +1,16 @@
 /**
- * The operator's commands of `odeon`: `admin`, `operator token` and `org`. Kept out of
+ * The operator's commands of `odeon`: `admin`, `operator token`, `build-agents` and `org`. Kept out of
  * main.ts, which only lists them and hands them their parsed arguments.
  */
 import type { ParseArgsConfig } from "node:util";
 import { adminAdd, adminEmail, adminList, adminRemove } from "./commands/admin.ts";
+import {
+  buildAgentAdd,
+  buildAgentList,
+  buildAgentName,
+  buildAgentPlatforms,
+  buildAgentRevoke,
+} from "./commands/build-agents.ts";
 import { tokenCreate, tokenList, tokenName, tokenRevoke } from "./commands/operator.ts";
 import { createInterface } from "node:readline/promises";
 import {
@@ -25,11 +32,16 @@ import type { Install } from "./install.ts";
 export const OPERATOR_USAGE = {
   commands: `  admin     Instance admins: admin add|remove <email> | list
   operator  Operator API tokens: operator token create --name <name> | list | revoke <id|name>
+  build-agents
+            Tokens of the machines that build the apps: build-agents add --name <name> | list
+            | revoke <id|name>
   org       Organizations: org create | list | suspend | resume | export | import | delete
             | deletion | moved | support
 `,
   options: `admin:    add <email> | remove <email> | list
 operator: token create --name <name> | token list | token revoke <id|name>
+build-agents:
+          add --name <name> [--platform ios,android] | list | revoke <id|name>
 org:      create --name <name> --owner-email <email> [--slug <slug>] | list [--q <text>]
           | suspend <slug> [--reason <text>] | resume <slug>
           | export <slug> --out <dir> | import <archive.tar>
@@ -42,6 +54,7 @@ org:      create --name <name> --owner-email <email> [--slug <slug>] | list [--q
 export const OPERATOR_COMMANDS = {
   admin: {},
   operator: { name: { type: "string" } },
+  "build-agents": { name: { type: "string" }, platform: { type: "string" } },
   org: {
     name: { type: "string" },
     slug: { type: "string" },
@@ -132,6 +145,50 @@ export async function runOperatorCommand(
             : `last used ${t.lastUsedAt ?? "never"}`;
           print(`${t.id}  ${t.name.padEnd(24)} ${state}`);
         }
+      });
+      return 0;
+    }
+    case "build-agents": {
+      if (sub === "add") {
+        only(rest);
+        const r = await buildAgentAdd(
+          inst,
+          buildAgentName(v.name as string | undefined),
+          buildAgentPlatforms(v.platform as string | undefined),
+        );
+        out(r, () => {
+          print(
+            `build agent ${r.name} (${r.id}), ${r.platforms.join(" and ")}; shown once, keep it now:`,
+          );
+          print(r.token);
+        });
+        return 0;
+      }
+      if (v.name !== undefined || v.platform !== undefined) {
+        throw new UsageError("--name and --platform go with build-agents add");
+      }
+      let r;
+      if (sub === "list") {
+        only(rest);
+        r = await buildAgentList(inst);
+      } else if (sub === "revoke") {
+        const [which, ...extra] = rest;
+        only(extra);
+        r = await buildAgentRevoke(inst, which);
+      } else {
+        throw new UsageError(
+          "build-agents takes: add --name <name> [--platform ios,android], list, revoke <id|name>",
+        );
+      }
+      const agents = r;
+      out(agents, () => {
+        for (const a of agents.agents) {
+          const state = a.revokedAt
+            ? `revoked ${a.revokedAt}`
+            : `last seen ${a.lastSeenAt ?? "never"}`;
+          print(`${a.id}  ${a.name.padEnd(24)} ${a.platforms.join(",").padEnd(12)} ${state}`);
+        }
+        if (agents.agents.length === 0) print("no build agent");
       });
       return 0;
     }

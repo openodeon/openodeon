@@ -2692,35 +2692,14 @@ msgstr "Usuario"
 msgid "admin.audit.via"
 msgstr "mediante {client}"
 
-msgid "admin.build_agents.add"
-msgstr "Añadir un agente"
-
-msgid "admin.build_agents.agents"
-msgstr "Agentes"
-
-msgid "admin.build_agents.agents_help"
-msgstr "Cada agente tiene su propio token. Un token revocado deja de funcionar al instante; las builds del agente vuelven a la cola."
-
 msgid "admin.build_agents.cancel"
 msgstr "Cancelar"
 
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
 
-msgid "admin.build_agents.col.created"
-msgstr "Añadido"
-
-msgid "admin.build_agents.col.name"
-msgstr "Nombre"
-
-msgid "admin.build_agents.col.platforms"
-msgstr "Compila"
-
 msgid "admin.build_agents.col.ring"
 msgstr "Anillo"
-
-msgid "admin.build_agents.col.seen"
-msgstr "Última conexión"
 
 msgid "admin.build_agents.col.shell"
 msgstr "Shell"
@@ -2731,41 +2710,8 @@ msgstr "Estado"
 msgid "admin.build_agents.col.target"
 msgstr "Destino"
 
-msgid "admin.build_agents.command"
-msgstr "En el Mac, en una copia de la versión que ejecuta este servidor"
-
-msgid "admin.build_agents.command_help"
-msgstr "Añade --dry-run para compilar sin firmar ni subir. apps/build-agent/README.md indica lo que necesita el Mac."
-
-msgid "admin.build_agents.copied"
-msgstr "Copiado."
-
-msgid "admin.build_agents.copy"
-msgstr "Copiar"
-
-msgid "admin.build_agents.create"
-msgstr "Crear el token"
-
-msgid "admin.build_agents.creating"
-msgstr "Creando…"
-
-msgid "admin.build_agents.done"
-msgstr "Ya lo he copiado"
-
-msgid "admin.build_agents.forbidden"
-msgstr "Solo los administradores de la instancia gestionan las máquinas de build y los despliegues."
-
-msgid "admin.build_agents.job_note"
-msgstr "Lo que está compilando un agente aparece en la página de la build, en su organización."
-
-msgid "admin.build_agents.name"
-msgstr "Nombre"
-
-msgid "admin.build_agents.name_help"
-msgstr "Qué máquina es, como mac-mini-1."
-
-msgid "admin.build_agents.never"
-msgstr "Nunca"
+msgid "admin.build_agents.forbidden_rollouts"
+msgstr "Solo los administradores de la instancia inician y detienen los despliegues."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Iniciar un despliegue"
@@ -2773,32 +2719,11 @@ msgstr "Iniciar un despliegue"
 msgid "admin.build_agents.no_rollouts"
 msgstr "Aún no hay ningún despliegue."
 
-msgid "admin.build_agents.none"
-msgstr "Aún no hay ninguna máquina de build."
-
-msgid "admin.build_agents.online"
-msgstr "Conectado"
-
 msgid "admin.build_agents.platforms"
 msgstr "Plataformas que compila"
 
 msgid "admin.build_agents.platforms_none"
 msgstr "Elige al menos una."
-
-msgid "admin.build_agents.revoke"
-msgstr "Revocar"
-
-msgid "admin.build_agents.revoke_body"
-msgstr "Su token deja de funcionar al instante. Una build que tenga vuelve a la cola cuando caduque su reserva. No se puede deshacer: añade un agente nuevo para volver a usar la máquina."
-
-msgid "admin.build_agents.revoke_title"
-msgstr "¿Revocar {name}?"
-
-msgid "admin.build_agents.revoked"
-msgstr "Revocado {when}"
-
-msgid "admin.build_agents.revoked_toast"
-msgstr "{name} revocado."
 
 msgid "admin.build_agents.ring"
 msgstr "Anillo"
@@ -2844,15 +2769,6 @@ msgstr "Detenido {when}"
 
 msgid "admin.build_agents.target"
 msgstr "Subir a"
-
-msgid "admin.build_agents.token"
-msgstr "Token"
-
-msgid "admin.build_agents.token_once"
-msgstr "Cópialo ahora: solo se muestra esta vez y no se puede volver a leer. Quien lo tenga puede tomar builds, con las credenciales de tienda de todas las organizaciones para las builds reales."
-
-msgid "admin.build_agents.token_title"
-msgstr "El token de {name}"
 
 msgid "admin.calendar.all_day"
 msgstr "Aún sin hora"
@@ -8545,6 +8461,9 @@ msgstr "Notificaciones"
 msgid "admin.nav.app_operations"
 msgstr "Operaciones"
 
+msgid "admin.nav.app_rollouts"
+msgstr "Despliegues de apps"
+
 msgid "admin.nav.app_screens"
 msgstr "Pantallas"
 
@@ -8562,9 +8481,6 @@ msgstr "Versiones publicadas"
 
 msgid "admin.nav.audit"
 msgstr "Registro de auditoría"
-
-msgid "admin.nav.build_agents"
-msgstr "Máquinas de build"
 
 msgid "admin.nav.collections"
 msgstr "Colecciones personalizadas"
