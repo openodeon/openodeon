@@ -25074,33 +25074,6 @@ export type BuildStateAck = {
   state: string;
 };
 
-export type BuildAgentList = {
-  items: Array<BuildAgent>;
-  /**
-   * Pass as `cursor` for the next page; null on the last page.
-   */
-  nextCursor: string | null;
-};
-
-export type BuildAgent = {
-  id: string;
-  name: string;
-  platforms: Array<"ios" | "android">;
-  createdAt: string;
-  lastSeenAt: string | null;
-  revokedAt: string | null;
-};
-
-export type BuildAgentIssued = {
-  agent: BuildAgent;
-  token: string;
-};
-
-export type BuildAgentInput = {
-  name: string;
-  platforms: Array<"ios" | "android">;
-};
-
 export type AppRing = {
   ring: "internal" | "canary" | "general";
 };
@@ -39877,44 +39850,6 @@ export interface Api {
     ): Promise<BuildAgentOk>;
   };
   instance: {
-    /**
-     * The install's build agents
-     *
-     * An instance admin, signed in.
-     *
-     * `GET /v1/instance/build-agents`
-     *
-     * Fails with an `OdeonApiError`:
-     * - 401: Not signed in
-     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
-     */
-    listBuildAgents(options?: RequestOptions): Promise<BuildAgentList>;
-    /**
-     * Issue a build agent's token
-     *
-     * An instance admin, signed in. The token is in this answer only; the server keeps its hash. An agent builds for every organization of the install.
-     *
-     * `POST /v1/instance/build-agents`
-     *
-     * Fails with an `OdeonApiError`:
-     * - 400: Invalid request
-     * - 401: Not signed in
-     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
-     */
-    createBuildAgent(body: BuildAgentInput, options?: RequestOptions): Promise<BuildAgentIssued>;
-    /**
-     * Revoke a build agent
-     *
-     * An instance admin, signed in. Its token stops at once; a build it holds goes back to the queue when its lease runs out.
-     *
-     * `POST /v1/instance/build-agents/{id}/revoke`
-     *
-     * Fails with an `OdeonApiError`:
-     * - 401: Not signed in
-     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
-     * - 404: Not found
-     */
-    revokeBuildAgent(id: string, options?: RequestOptions): Promise<BuildAgent>;
     /**
      * Put an event's apps in a rollout ring
      *

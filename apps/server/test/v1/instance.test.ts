@@ -141,12 +141,12 @@ describe("who may call the operator API", () => {
     }
   });
 
-  it("does not widen the build agents' routes, which want a session", async () => {
-    const r = await call<{ error: { code: string } }>("GET", "/v1/instance/build-agents", {
+  it("does not widen the rollouts' routes, which want a session", async () => {
+    const r = await call<{ error: { code: string } }>("GET", "/v1/instance/build-rollouts", {
       token,
     });
     expect([r.status, r.body.error.code]).toEqual([403, "forbidden"]);
-    expect((await call("GET", "/v1/instance/build-agents", { cookie: adminCookie })).status).toBe(
+    expect((await call("GET", "/v1/instance/build-rollouts", { cookie: adminCookie })).status).toBe(
       200,
     );
   });

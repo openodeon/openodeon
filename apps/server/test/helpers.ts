@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { AGENT_TOKEN_PREFIX, agentTokenHash } from "@openodeon/core";
 import { ensureAppRole, migrate, migrateWorkerSchema } from "@openodeon/db";
 import pg from "pg";
 import { inject } from "vitest";
@@ -296,4 +297,22 @@ export function cookieFrom(res: Response): string {
     .getSetCookie()
     .map((c) => c.split(";")[0])
     .join("; ");
+}
+
+/**
+ * A build agent of the install, as `odeon build-agents add` makes one: its row with the sha256
+ * of a new token. Answers the token.
+ */
+export async function addBuildAgent(
+  pool: pg.Pool,
+  name: string,
+  platforms: string[] = ["ios", "android"],
+): Promise<string> {
+  const token = AGENT_TOKEN_PREFIX + randomBytes(32).toString("base64url");
+  await pool.query("INSERT INTO build_agents (name, token_hash, platforms) VALUES ($1, $2, $3)", [
+    name,
+    agentTokenHash(token),
+    platforms,
+  ]);
+  return token;
 }

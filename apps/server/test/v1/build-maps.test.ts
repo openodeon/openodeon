@@ -16,7 +16,7 @@ import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startWorker, type WorkerHandle } from "../../src/jobs/index.ts";
 import { mapTilesCleanupTask, mapTilesKey } from "../../src/jobs/tasks/map.ts";
-import { localFiles } from "../helpers.ts";
+import { addBuildAgent, localFiles } from "../helpers.ts";
 import { feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
 
 const BASE = "http://localhost:3000";
@@ -253,12 +253,7 @@ describe("a build of an edition with a map", () => {
   });
 
   it("serves an agent each file as the API serves it", async () => {
-    agentToken = (
-      await ok<{ token: string }>(
-        request("POST", "/v1/instance/build-agents", { name: "mac-maps", platforms: ["ios"] }),
-        201,
-      )
-    ).token;
+    agentToken = await addBuildAgent(s.pool, "mac-maps", ["ios"]);
     const claim = await ok<{ buildId: string; jobToken: string }>(
       s.request("/v1/build-agent/claim", {
         method: "POST",

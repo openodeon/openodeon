@@ -12,7 +12,7 @@
  * Needs Docker, Xcode and xcodegen (iOS), the Android SDK in ANDROID_HOME (Android), fastlane.
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -259,11 +259,12 @@ async function main() {
     `event cannes-sur-meuse (fr, en), 3 sessions; identity ${identity.iosBundleId} "${identity.displayName.fr}" icon ${identity.iconId} (app version ${identity.appVersion}); missing for a real iOS build: ${identity.missing.ios.join(", ")}`,
   );
 
-  const issued = await call("POST", "/v1/instance/build-agents", {
-    name: "e2e-mac",
-    platforms: ["ios", "android"],
-  });
-  say(`agent token issued for ${issued.agent.name} (${issued.agent.id})`);
+  // The agent's token, as `odeon build-agents add` makes one: the server keeps its sha256.
+  const issued = { token: `odeon_ba_${randomBytes(32).toString("base64url")}` };
+  psql(
+    `INSERT INTO build_agents (name, token_hash, platforms) VALUES ('e2e-runner', '${createHash("sha256").update(issued.token).digest("hex")}', ARRAY['ios', 'android']);`,
+  );
+  say("agent token issued for e2e-runner");
 
   for (const platform of platforms) {
     const draft = await call("POST", `/v1/builds?event=${event.id}`, {

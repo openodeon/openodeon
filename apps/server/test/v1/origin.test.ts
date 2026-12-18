@@ -78,7 +78,7 @@ describe("session writes from another origin", () => {
   it("are refused for the instance admin's and the operator's routes, not for a token", async () => {
     const write = (path: string, o: Parameters<typeof raw>[2]) =>
       raw("POST", path, { ...o, json: {} });
-    for (const path of ["/v1/instance/build-agents", "/v1/instance/organizations/nope/suspend"]) {
+    for (const path of ["/v1/instance/build-rollouts", "/v1/instance/organizations/nope/suspend"]) {
       const r = await write(path, { origin: EVIL, cookie });
       expect(r.status, path).toBe(403);
       expect(r.body, path).toEqual({ error: { code: "origin_not_allowed" } });

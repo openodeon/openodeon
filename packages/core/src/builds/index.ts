@@ -10,8 +10,6 @@ export {
   AGENT_TOKEN_PREFIX,
   agentTokenHash,
   artifactsInputSchema,
-  buildAgentInputSchema,
-  buildAgentSchema,
   claimInputSchema,
   claimSchema,
   createBuildAgentService,
@@ -25,7 +23,6 @@ export {
   reviewInputSchema,
   statusInputSchema,
   type AgentCaller,
-  type BuildAgent,
   type BuildAgentService,
   type BuildClaim,
 } from "./agent.ts";

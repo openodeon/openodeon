@@ -2,8 +2,9 @@
  * Build agents and their protocol. An agent runs on a machine started for one build (a CI
  * runner), possibly outside the server's network, and pulls work:
  *
- * 1. It authenticates every call with its agent token, which an instance admin issued (`odeon_ba_`
- *    and 43 characters; the server keeps its sha256). Any number of machines run on one token at
+ * 1. It authenticates every call with its agent token, which the operator issued with
+ *    `odeon build-agents add` (`odeon_ba_` and 43 characters; the server keeps its sha256 and
+ *    has no way to issue or revoke one). Any number of machines run on one token at
  *    once, each with the build it claimed.
  * 2. `claim` gives it the oldest build it can build: the frozen manifest and a job token
  *    (`odeon_bj_...`) valid while it holds the build.
@@ -41,7 +42,6 @@ import type { CallerContext } from "../access/context.ts";
 import { ServiceError } from "../errors.ts";
 import { pgArray } from "../resources/store.ts";
 import type { SecretBox } from "../secrets.ts";
-import { isoSql, trimInstant } from "../time.ts";
 import { runWrite, type WriteScope } from "../write/path.ts";
 import { adoptTeamDistCert, openStoreCredentials, storeAgentDistCert } from "./apps.ts";
 import { auditBuild, readBuildRow, type BuildRow } from "./service.ts";
@@ -66,26 +66,6 @@ export const LOG_KEPT_MAX = 50_000;
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const newToken = (prefix: string) => prefix + randomBytes(32).toString("base64url");
-
-export const buildAgentSchema = z
-  .object({
-    id: uuid,
-    name: z.string(),
-    platforms: z.array(z.enum(BUILD_PLATFORMS)),
-    createdAt: z.string(),
-    lastSeenAt: z.string().nullable(),
-    revokedAt: z.string().nullable(),
-  })
-  .meta({ id: "BuildAgent" });
-export type BuildAgent = z.infer<typeof buildAgentSchema>;
-
-export const buildAgentInputSchema = z
-  .object({
-    name: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$/),
-    platforms: z.array(z.enum(BUILD_PLATFORMS)).min(1).max(2),
-  })
-  .strict()
-  .meta({ id: "BuildAgentInput" });
 
 export const claimInputSchema = z
   .object({
@@ -161,27 +141,6 @@ export interface AgentCaller {
   platforms: BuildPlatform[];
 }
 
-interface AgentRow {
-  id: string;
-  name: string;
-  platforms: BuildPlatform[];
-  created_at: string;
-  last_seen_at: string | null;
-  revoked_at: string | null;
-}
-
-const agentOf = (r: AgentRow): BuildAgent => ({
-  id: r.id,
-  name: r.name,
-  platforms: r.platforms,
-  createdAt: trimInstant(r.created_at),
-  lastSeenAt: r.last_seen_at ? trimInstant(r.last_seen_at) : null,
-  revokedAt: r.revoked_at ? trimInstant(r.revoked_at) : null,
-});
-
-const AGENT_COLUMNS = sql`id, name, platforms, ${isoSql("created_at")} AS created_at,
-  ${isoSql("last_seen_at")} AS last_seen_at, ${isoSql("revoked_at")} AS revoked_at`;
-
 /** How an agent acts in a build's organization. */
 function agentContext(agent: AgentCaller, orgId: string): CallerContext {
   return {
@@ -234,9 +193,6 @@ function secretsOf(creds: { values: Record<string, string> }[]): string[] {
 }
 
 export interface BuildAgentService {
-  createAgent(createdBy: string, input: unknown): Promise<{ agent: BuildAgent; token: string }>;
-  listAgents(): Promise<BuildAgent[]>;
-  revokeAgent(id: string): Promise<BuildAgent>;
   authenticate(header: string | undefined): Promise<AgentCaller>;
   claim(agent: AgentCaller, input: unknown): Promise<BuildClaim | null>;
   /**
@@ -350,36 +306,6 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
   }
 
   return {
-    async createAgent(createdBy, input) {
-      const a = buildAgentInputSchema.parse(input);
-      const token = newToken(AGENT_TOKEN_PREFIX);
-      const [row] = (
-        await db.execute(sql`
-          INSERT INTO build_agents (name, token_hash, platforms, created_by)
-          VALUES (${a.name}, ${hash(token)}, ${pgArray(a.platforms)}::text[], ${createdBy})
-          RETURNING ${AGENT_COLUMNS}`)
-      ).rows as unknown as AgentRow[];
-      return { agent: agentOf(row!), token };
-    },
-
-    async listAgents() {
-      const rows = (
-        await db.execute(sql`SELECT ${AGENT_COLUMNS} FROM build_agents ORDER BY created_at, id`)
-      ).rows as unknown as AgentRow[];
-      return rows.map(agentOf);
-    },
-
-    async revokeAgent(id) {
-      if (!uuid.safeParse(id).success) throw new ServiceError("not_found", 404);
-      const [row] = (
-        await db.execute(sql`
-          UPDATE build_agents SET revoked_at = coalesce(revoked_at, now()) WHERE id = ${id}
-          RETURNING ${AGENT_COLUMNS}`)
-      ).rows as unknown as AgentRow[];
-      if (!row) throw new ServiceError("not_found", 404);
-      return agentOf(row);
-    },
-
     async authenticate(header) {
       const token = /^Bearer\s+(\S+)$/i.exec(header ?? "")?.[1];
       if (!token?.startsWith(AGENT_TOKEN_PREFIX)) {

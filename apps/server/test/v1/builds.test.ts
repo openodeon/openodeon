@@ -13,7 +13,7 @@ import { BUNDLED_FEEDS, buildManifestSchema, contentName } from "@openodeon/sche
 import pg from "pg";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { testServer } from "../helpers.ts";
+import { addBuildAgent, testServer } from "../helpers.ts";
 import { feedSettled, json } from "./helpers.ts";
 
 type Server = Awaited<ReturnType<typeof testServer>>;
@@ -80,13 +80,8 @@ async function ok<T>(res: Response, status = 200): Promise<T> {
   return json<T>(res);
 }
 
-async function agent(name: string, platforms = ["ios", "android"]) {
-  const out = await ok<{ token: string; agent: { id: string } }>(
-    await req("/v1/instance/build-agents", { method: "POST", json: { name, platforms } }),
-    201,
-  );
-  return out.token;
-}
+const agent = (name: string, platforms = ["ios", "android"]) =>
+  addBuildAgent(owner, name, platforms);
 const asAgent = (token: string, path: string, init: RequestInit & { json?: unknown } = {}) =>
   s.request(path, {
     ...init,
@@ -611,7 +606,7 @@ describe("builds", () => {
     );
     expect(list.items.filter((b) => b.rolloutId === r.rollout.id)).toHaveLength(2);
     // An editor is not an instance admin.
-    expect((await s.request("/v1/instance/build-agents", { cookie: editor })).status).toBe(403);
+    expect((await s.request("/v1/instance/build-rollouts", { cookie: editor })).status).toBe(403);
   });
 
   it("leave every transition in the audit log", async () => {
