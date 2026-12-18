@@ -21,8 +21,26 @@ function utc(year: number, month: number, day: number, hour = 0, minute = 0, sec
   return d.getTime();
 }
 
+/**
+ * The wall clocks read so far, by time zone and instant. A page asks for the same ones again
+ * and again: the day of each session, and the offsets around each day.
+ */
+const walls = new Map<string, Map<number, number>>();
+
 /** The wall clock of `timeZone` at `at`, to the second, read as if it were UTC. */
 function wall(at: number, timeZone: string): number {
+  let known = walls.get(timeZone);
+  if (!known) walls.set(timeZone, (known = new Map()));
+  let read = known.get(at);
+  if (read === undefined) {
+    if (known.size >= 20_000) known.clear();
+    read = readWall(at, timeZone);
+    known.set(at, read);
+  }
+  return read;
+}
+
+function readWall(at: number, timeZone: string): number {
   let format = clocks.get(timeZone);
   if (!format) {
     format = new Intl.DateTimeFormat("en-US", {

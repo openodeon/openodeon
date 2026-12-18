@@ -125,6 +125,25 @@ function translate(locale: string): Translate {
 
 const search = (query: URLSearchParams) => (query.size ? `?${query}` : "");
 
+/**
+ * The feeds each path of a snapshot reads, as `routeFeeds` found them: every request asks, a page
+ * served from the cache too, and the answer is the snapshot's alone.
+ */
+const routeFeedsKept = new WeakMap<LayoutSnapshot, Map<string, string[]>>();
+
+function feedsOf(snapshot: LayoutSnapshot, path: string): string[] {
+  let byPath = routeFeedsKept.get(snapshot);
+  if (!byPath) routeFeedsKept.set(snapshot, (byPath = new Map()));
+  let feeds = byPath.get(path);
+  if (!feeds) {
+    // A visitor chooses the path: the paths kept are bounded.
+    if (byPath.size >= 2_000) byPath.clear();
+    feeds = routeFeeds(snapshot, path);
+    byPath.set(path, feeds);
+  }
+  return feeds;
+}
+
 export async function servePage(deps: PageDeps, req: PageRequest): Promise<PageOutcome> {
   const base = req.preview?.base ?? "";
   const first = await req.snapshotOf(undefined);
@@ -141,7 +160,7 @@ export async function servePage(deps: PageDeps, req: PageRequest): Promise<PageO
   const others = detail.length
     ? { locales: snapshot.event.enabledLocales, feeds: detail }
     : undefined;
-  const feeds = routeFeeds(snapshot, split.path);
+  const feeds = feedsOf(snapshot, split.path);
   let view = await deps.store.view(snapshot, feeds, others);
   // The custom collections a map's features stand for are named by the features.
   const more = dataFeeds(feeds, view.at(deps.now()));

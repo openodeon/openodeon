@@ -61,16 +61,35 @@ export function mediaUrl(
   prefix: string = ctx.urls.media,
 ): string | null {
   if (!media?.url) return null;
-  let segments: string[];
-  try {
-    segments = new URL(media.url).pathname.split("/").filter(Boolean);
-  } catch {
-    return null;
+  const tail = mediaTail(media.url);
+  if (tail === null) return null;
+  return `${prefix}/${tail}${variant ? `/${variant}` : ""}`;
+}
+
+/**
+ * The tails read so far, by address. An image is asked for once per variant (ten times), and a
+ * page of ninety images parsed its addresses 1,859 times.
+ */
+const tails = new Map<string, string | null>();
+
+/**
+ * `{org}/{media}/{signature}`: the last three segments of a media file's address, whatever the
+ * API's own prefix is. Null for an address that does not parse or has fewer.
+ */
+function mediaTail(url: string): string | null {
+  let tail = tails.get(url);
+  if (tail === undefined) {
+    // An install's media are many: the bound is for a process that has seen them all.
+    if (tails.size >= 10_000) tails.clear();
+    try {
+      const segments = new URL(url).pathname.split("/").filter(Boolean).slice(-3);
+      tail = segments.length === 3 ? segments.join("/") : null;
+    } catch {
+      tail = null;
+    }
+    tails.set(url, tail);
   }
-  // `{org}/{media}/{signature}`: the last three segments, whatever the API's own prefix is.
-  const tail = segments.slice(-3);
-  if (tail.length !== 3) return null;
-  return `${prefix}/${tail.join("/")}${variant ? `/${variant}` : ""}`;
+  return tail;
 }
 
 export interface ImageOptions {
