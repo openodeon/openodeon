@@ -360,7 +360,7 @@ describe("the client address Better Auth sees", () => {
     headers: Record<string, string>,
     peer?: string,
   ): Promise<string | null | undefined> => {
-    const env = peer ? { requestIP: () => ({ address: peer }) } : undefined;
+    const env = peer ? { address: () => peer } : undefined;
     const post = (path: string, json: unknown) =>
       s.app.request(
         `${BASE_URL}/api/auth${path}`,

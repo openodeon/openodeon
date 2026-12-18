@@ -9,7 +9,6 @@
  * to `X-Forwarded-For` when it forwards a form post to the server.
  */
 import { BlockList, isIP } from "node:net";
-import type { Server } from "bun";
 import type { Context } from "hono";
 
 /** Loopback and the private ranges (RFC 1918, RFC 4193). */
@@ -62,8 +61,8 @@ const trusts = (trusted: BlockList, address: string) =>
 /** The address of the connection a request came on. Undefined without one, as in tests. */
 // oxlint-disable-next-line typescript/no-explicit-any -- every app's context is accepted
 export function peerAddress(c: Context<any>): string | undefined {
-  const env = c.env as Partial<Pick<Server<undefined>, "requestIP">> | undefined;
-  return env?.requestIP?.(c.req.raw)?.address;
+  const env = c.env as { address?: () => string | undefined } | undefined;
+  return env?.address?.();
 }
 
 /**

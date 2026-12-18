@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import net from "node:net";
+import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { afterEach, expect, it } from "vitest";
 import {
   KEEP_ALIVE_S,
@@ -10,6 +12,7 @@ import {
   SOCKET_BACKLOG,
   somaxconn,
   type Listening,
+  type Peer,
 } from "../src/listen.ts";
 
 const open: Listening[] = [];
@@ -63,8 +66,32 @@ it("serves the app from every socket", async () => {
 });
 
 it("gives the app the connection's peer", async () => {
-  const l = await start((req, peer) => new Response(peer.requestIP(req)?.address ?? "none"));
+  const l = await start((_req, peer) => new Response(peer.address() ?? "none"));
   expect(await get(l.port)).toBe("127.0.0.1");
+});
+
+// Hono's body limit reads a body without a length and puts another Request in place of the
+// one the listener accepted: the peer is still that of the connection.
+it("knows the peer of a request whose body has no length", async () => {
+  const app = new Hono<{ Bindings: Peer }>();
+  app.use(bodyLimit({ maxSize: 1024 }));
+  app.post("/", async (c) => c.text(`${await c.req.text()} ${c.env.address()}`));
+  const l = await start(app.fetch);
+  const answer = await new Promise<string>((resolve, reject) => {
+    const req = http.request(
+      { port: l.port, host: "127.0.0.1", path: "/", method: "POST", agent: false },
+      (res) => {
+        let body = "";
+        res.on("data", (c: Buffer) => (body += c.toString()));
+        res.on("end", () => resolve(body));
+      },
+    );
+    req.on("error", reject);
+    // No Content-Length: sent chunked.
+    req.write("hello");
+    req.end();
+  });
+  expect(answer).toBe("hello 127.0.0.1");
 });
 
 it("stops once the requests in flight are answered, and closes idle connections", async () => {
@@ -149,8 +176,20 @@ async function listenDrops(): Promise<number> {
   return Number(vals[keys.indexOf("ListenDrops")]);
 }
 
-it("keeps an idle connection longer than the two minutes a proxy in front reuses it for", () => {
+it("keeps an idle connection open, and for longer than a proxy in front reuses it", async () => {
   expect(KEEP_ALIVE_S).toBeGreaterThan(120);
   // Bun's most.
   expect(KEEP_ALIVE_S).toBeLessThanOrEqual(255);
-});
+  // Past Bun's own ten seconds, the connection still answers.
+  const l = await start();
+  const so = net.connect({ port: l.port, host: "127.0.0.1" });
+  const request = () =>
+    new Promise<string>((resolve) => {
+      so.once("data", (d: Buffer) => resolve(d.toString()));
+      so.write("GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+    });
+  expect(await request()).toMatch(/^HTTP\/1\.1 200/);
+  await new Promise((r) => setTimeout(r, 13_000));
+  expect(await request()).toMatch(/^HTTP\/1\.1 200/);
+  so.destroy();
+}, 20_000);

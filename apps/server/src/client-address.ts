@@ -81,7 +81,7 @@ export function trustedProxies(entries: readonly string[]): MiddlewareHandler {
 export function clientAddress(c: Context<any>): string | null {
   const ctx = c as Context<Env>;
   const trusted = ctx.get("trustedProxies") ?? defaults;
-  const peer = ctx.env?.requestIP?.(c.req.raw)?.address;
+  const peer = ctx.env?.address?.();
   const chain = [...(c.req.header("x-forwarded-for")?.split(",") ?? []), ...(peer ? [peer] : [])]
     .map(normalize)
     .filter((a) => a !== null);

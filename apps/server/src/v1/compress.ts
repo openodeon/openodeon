@@ -39,7 +39,8 @@ const INLINE_BELOW = 64 * 1024;
  * byte for byte the same.
  */
 export function gzipBytes(input: Uint8Array | string): Uint8Array | Promise<Uint8Array> {
-  return input.length < INLINE_BELOW ? gzipSync(input) : gzipAsync(input);
+  const bytes = typeof input === "string" ? Buffer.byteLength(input) : input.length;
+  return bytes < INLINE_BELOW ? gzipSync(input) : gzipAsync(input);
 }
 
 function deflateBytes(input: Uint8Array): Uint8Array | Promise<Uint8Array> {

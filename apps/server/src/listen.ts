@@ -2,10 +2,14 @@ import { readFile } from "node:fs/promises";
 import type { Server } from "bun";
 
 /**
- * What a request's handler is given beside the request: the listener that accepted it, which
- * knows the connection's peer (`client-address.ts`).
+ * What a request's handler is given beside the request: the address of the connection it came
+ * on (`client-address.ts`). Asked of the listener for the request it accepted: a middleware may
+ * put another `Request` in its place (Hono's body limit does, for a body without a length), and
+ * the listener knows nothing of that one.
  */
-export type Peer = Pick<Server<undefined>, "requestIP">;
+export interface Peer {
+  address(): string | undefined;
+}
 
 type Fetch = (req: Request, peer: Peer) => Response | Promise<Response>;
 
@@ -56,8 +60,9 @@ export interface Listening {
  * request it may not send twice (an upload, any POST). The server holds its idle connections
  * longer than the proxy does. Bun's default is ten seconds and its most 255.
  *
- * The same time cuts a response that sends nothing for that long. The event streams send a
- * heartbeat every 25 seconds (`live/hub.ts`).
+ * The same time cuts a request that is sent nothing for that long, one whose handler has not
+ * answered yet included: the connection closes without a status. The event streams send a
+ * heartbeat every 25 seconds (`live/hub.ts`), and a statement is cancelled after 30.
  */
 export const KEEP_ALIVE_S = 150;
 
@@ -87,7 +92,7 @@ export function listen(
         ...(o.maxBodyBytes ? { maxRequestBodySize: o.maxBodyBytes } : {}),
         // Errors are the app's to answer, in production and out of it.
         development: false,
-        fetch,
+        fetch: (req, server) => fetch(req, { address: () => server.requestIP(req)?.address }),
       });
       servers.push(server);
       // Port 0 is a port of the system's choosing: the other sockets listen on the same one.

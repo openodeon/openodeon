@@ -13,7 +13,8 @@
 export function whole(
   body: string | Uint8Array<ArrayBuffer>,
 ): string | Uint8Array<ArrayBuffer> | ReadableStream {
-  if (body.length < DIRECT_FROM) return body;
+  const bytes = typeof body === "string" ? Buffer.byteLength(body) : body.length;
+  if (bytes < DIRECT_FROM) return body;
   return new ReadableStream({
     type: "direct",
     pull(controller) {
@@ -23,8 +24,5 @@ export function whole(
   });
 }
 
-/**
- * Bodies from this size are streamed: below Bun's 16 KiB by more than any response's headers.
- * A string is at least as many bytes as it has characters.
- */
+/** Bodies from this size are streamed: below Bun's 16 KiB by more than any response's headers. */
 const DIRECT_FROM = 12 * 1024;
