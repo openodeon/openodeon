@@ -112,9 +112,16 @@ const EVERYTHING = [
 
 /**
  * Files outside the packages that turbo reads: the lockfile and the catalog, per package, and
- * what a package's turbo.json names that no job above reads.
+ * what a package's turbo.json names that no job above reads. A dependency's patch is in the
+ * lockfile by its hash, so the lockfile changes with it.
  */
-const BY_TURBO = ["pnpm-lock.yaml", "pnpm-workspace.yaml", "CONTRACT.md", "scripts/release/"];
+const BY_TURBO = [
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "patches/",
+  "CONTRACT.md",
+  "scripts/release/",
+];
 
 /** Read by lint alone, or by no job. Markdown that no job reads is left out before these. */
 const UNREAD = [
