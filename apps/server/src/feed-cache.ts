@@ -47,12 +47,9 @@
  * per process; every process hears every notification and runs its own barrier, so replicas need
  * no coordination.
  */
-import { promisify } from "node:util";
-import { gzip as gzipCb } from "node:zlib";
 import type { FeedChange, FeedScopeKind } from "@openodeon/core";
 import type { Logger } from "./log.ts";
-
-const gzip = promisify(gzipCb);
+import { gzipBytes } from "./v1/compress.ts";
 
 export interface FeedResponseOptions {
   /** How long a computed response is served again, from the start of its computation; 0: never. */
@@ -309,7 +306,7 @@ export class FeedResponses {
       gz: null,
       gzip: () => {
         if (!entry.gz) {
-          entry.gz = gzip(c.text).then((b) => {
+          entry.gz = Promise.resolve(gzipBytes(c.text)).then((b) => {
             const bytes = new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
             if (this.#entries.get(key) === entry) {
               entry.bytes += bytes.byteLength;

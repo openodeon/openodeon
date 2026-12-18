@@ -1,6 +1,5 @@
 /**
- * Response compression for the public sync reads (feeds and snapshots), with bounded memory
- *.
+ * Response compression for the public sync reads (feeds and snapshots), with bounded memory.
  *
  * Hono's `compress()` pipes every compressible body through its own `CompressionStream`. Each one
  * holds a zlib deflate state of about 280 KiB outside the JavaScript heap until its response is
@@ -9,20 +8,43 @@
  * share one computation and are all answered in the same tick: 10,000 of them asked for
  * 2.7 GB at once and the server was killed for memory.
  *
- * This middleware answers exactly as `compress()` did (the same encoding choice, headers and
- * bytes: zlib's one-shot gzip or deflate with Node's defaults), but the body, already in memory,
- * is compressed in one call, and at most `concurrency` compressions run at a time; the others wait
- * holding only their body. Native memory for compression is therefore bounded by `concurrency`,
- * however many responses are ready at once.
+ * This middleware answers as `compress()` does (the same encoding choice and headers; the bytes
+ * are zlib's one-shot gzip or deflate with its defaults), but the body, already in memory, is
+ * compressed in one call (`gzipBytes`): a small one where it stands, one at a time, and at most
+ * `concurrency` larger ones at a time on other threads; the others wait holding only their body.
+ * Native memory for compression is therefore bounded by `concurrency`, however many responses
+ * are ready at once.
  */
 import { promisify } from "node:util";
-import { deflate as deflateCb, gzip as gzipCb } from "node:zlib";
+import { deflate as deflateCb, deflateSync, gzip as gzipCb, gzipSync } from "node:zlib";
 import type { MiddlewareHandler } from "hono";
 import { COMPRESSIBLE_CONTENT_TYPE_REGEX } from "hono/compress";
 import { parseAccept } from "hono/utils/accept";
+import { whole } from "../body.ts";
 
-const gzip = promisify(gzipCb);
-const deflate = promisify(deflateCb);
+const gzipAsync = promisify(gzipCb);
+const deflateAsync = promisify(deflateCb);
+
+/**
+ * Bodies below this size are compressed where they stand, the others on another thread. Handing
+ * a body to a thread and back costs more than compressing a small one: the snapshot pointer takes
+ * 6 µs here and 30 µs there, a 13 KB snapshot 31 µs and 51 µs. At 64 KiB the loop is held for
+ * about 200 µs (measured on Bun 1.4.5, Linux, one CPU).
+ */
+const INLINE_BELOW = 64 * 1024;
+
+/**
+ * The gzip of `input`: the same bytes for the same input whichever way it runs (one zlib, one
+ * set of defaults), so a response compressed here and a stored one (`../feed-cache.ts`) are
+ * byte for byte the same.
+ */
+export function gzipBytes(input: Uint8Array | string): Uint8Array | Promise<Uint8Array> {
+  return input.length < INLINE_BELOW ? gzipSync(input) : gzipAsync(input);
+}
+
+function deflateBytes(input: Uint8Array): Uint8Array | Promise<Uint8Array> {
+  return input.length < INLINE_BELOW ? deflateSync(input) : deflateAsync(input);
+}
 
 const ENCODINGS = ["gzip", "deflate"] as const;
 type Encoding = (typeof ENCODINGS)[number];
@@ -61,7 +83,7 @@ export function limiter(max: number) {
 }
 
 export interface CompressOptions {
-  /** Compressions running at once in this process. Default 4, libuv's thread pool size. */
+  /** Compressions running at once on other threads, for this process. Default 4. */
   concurrency?: number;
   /**
    * Bodies that declare a smaller Content-Length are sent as they are, as `compress()` does. A
@@ -103,9 +125,14 @@ export function boundedCompress(o: CompressOptions = {}): MiddlewareHandler {
     const encoding = selectEncoding(c.req.header("accept-encoding"));
     if (!encoding || !c.res.body) return;
     const input = new Uint8Array(await c.res.arrayBuffer());
-    const out = await slot(() => (encoding === "gzip" ? gzip(input) : deflate(input)));
+    const compress = encoding === "gzip" ? gzipBytes : deflateBytes;
+    const out =
+      input.length < INLINE_BELOW ? await compress(input) : await slot(async () => compress(input));
     // Hono copies the previous response's headers onto the new one: adjust them afterwards.
-    c.res = new Response(new Uint8Array(out.buffer, out.byteOffset, out.byteLength), c.res);
+    c.res = new Response(
+      whole(new Uint8Array(out.buffer as ArrayBuffer, out.byteOffset, out.byteLength)),
+      c.res,
+    );
     c.res.headers.delete("content-length");
     c.res.headers.set("content-encoding", encoding);
     const etag = c.res.headers.get("etag");
