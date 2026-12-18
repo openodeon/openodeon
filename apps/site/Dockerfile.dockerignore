@@ -3,6 +3,8 @@
 !package.json
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
+# The dependencies' patches, which the workspace file names: an install reads them.
+!patches
 !tsconfig.base.json
 !apps/*/package.json
 !packages/*/package.json
