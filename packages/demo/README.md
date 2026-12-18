@@ -15,7 +15,7 @@ pnpm demo --lan            # links a phone on this network can open
 pnpm demo --mail           # the install's mail goes to a local inbox
 ```
 
-It needs Docker. The command stays in the foreground; Ctrl-C stops the install and keeps its data.
+It needs Docker and Bun, which runs the server and the websites (the version in `.bun-version`). The command stays in the foreground; Ctrl-C stops the install and keeps its data.
 
 ## What you get
 
