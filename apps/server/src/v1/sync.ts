@@ -30,7 +30,7 @@ import { parseAccept } from "hono/utils/accept";
 import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
 import { whole } from "../body.ts";
-import { boundedCompress } from "./compress.ts";
+import { boundedCompress, gzipBytes } from "./compress.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
 import { errors, retrying } from "./errors.ts";
@@ -76,6 +76,37 @@ function picksGzip(c: Context<V1Env>): boolean {
   const q = (enc: string) => accepts.find((a) => a.type.toLowerCase() === enc)?.q ?? wildcard ?? 0;
   const gzip = q("gzip");
   return gzip === 1 || (gzip > 0 && gzip >= q("deflate"));
+}
+
+/**
+ * The gzip of the snapshots served last, by name. A name is the sha256 of its snapshot, so its
+ * gzip never changes: compressing one again for every app that asks took most of the time of the
+ * request. Least recently used first out, 16 MiB at most.
+ */
+const SNAPSHOT_GZIP_MAX_BYTES = 16 * 1024 * 1024;
+const snapshotGzips = new Map<string, Uint8Array<ArrayBuffer>>();
+let snapshotGzipBytes = 0;
+
+async function snapshotGzip(name: string, text: string): Promise<Uint8Array<ArrayBuffer>> {
+  const kept = snapshotGzips.get(name);
+  if (kept) {
+    // Insertion order is use order.
+    snapshotGzips.delete(name);
+    snapshotGzips.set(name, kept);
+    return kept;
+  }
+  const out = await gzipBytes(text);
+  const gz = new Uint8Array(out.buffer as ArrayBuffer, out.byteOffset, out.byteLength);
+  if (!snapshotGzips.has(name)) {
+    snapshotGzips.set(name, gz);
+    snapshotGzipBytes += gz.byteLength;
+    for (const [oldest, bytes] of snapshotGzips) {
+      if (snapshotGzipBytes <= SNAPSHOT_GZIP_MAX_BYTES) break;
+      snapshotGzips.delete(oldest);
+      snapshotGzipBytes -= bytes.byteLength;
+    }
+  }
+  return gz;
 }
 
 /** Route namespaces: responses of two registrations (other media URLs) never mix. */
@@ -464,9 +495,21 @@ export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
     }),
     async (c) => {
       const name = c.req.valid("param").name;
+      // Asked every time: a snapshot whose organization is gone or suspended is not served.
       const text = await core.snapshotByName(deps.db, name);
       if (text === null) return c.json({ error: { code: "not_found" } }, 404);
-      return conditionalJson(c, text, `"${name}"`, { "cache-control": IMMUTABLE }) as never;
+      const etag = `"${name}"`;
+      if (matches(c.req.header("if-none-match"), etag) || !picksGzip(c)) {
+        return conditionalJson(c, text, etag, { "cache-control": IMMUTABLE }) as never;
+      }
+      // As the compress middleware answers: the same bytes, a weak tag, the encoding in Vary.
+      const gz = await snapshotGzip(name, text);
+      c.header("cache-control", IMMUTABLE);
+      c.header("vary", "Accept-Encoding");
+      c.header("etag", `W/${etag}`);
+      c.header("content-type", "application/json; charset=utf-8");
+      c.header("content-encoding", "gzip");
+      return c.body(whole(gz), 200) as never;
     },
   );
 }

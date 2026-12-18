@@ -36,6 +36,7 @@ import {
 import { Media } from "@openodeon/schema";
 import type { Context, MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { whole } from "../body.ts";
 import type { Container } from "../container.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
@@ -512,7 +513,7 @@ export function mediaRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "medi
       publicHeaders(c, r.contentType);
       c.header("etag", r.etag);
       if (notModified(c, r.etag)) return c.body(null, 304);
-      return c.body(r.bytes as Uint8Array<ArrayBuffer>, 200);
+      return c.body(whole(r.bytes as Uint8Array<ArrayBuffer>), 200);
     }) as never,
   );
 }

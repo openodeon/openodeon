@@ -189,7 +189,14 @@ export function createV1(deps: Container) {
     description: "An operator token (`odeon_op_...`), issued by `odeon operator token create`.",
   });
   finishDocument(app);
-  app.doc31("/openapi.json", OPENAPI_INFO);
+  // The document is the same for the life of the process and takes more than a tenth of a second
+  // to build (2.5 MB): it is built at the first request for it and kept.
+  let document: string | undefined;
+  app.get("/openapi.json", (c) => {
+    document ??= JSON.stringify(app.getOpenAPI31Document(OPENAPI_INFO));
+    c.header("content-type", "application/json");
+    return c.body(document, 200);
+  });
   return app;
 }
 
