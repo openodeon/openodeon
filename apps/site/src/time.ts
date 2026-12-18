@@ -47,21 +47,38 @@ const earliest = (...instants: (number | null)[]): number | null => {
 };
 
 /**
+ * The last clock of each snapshot's event, with when it was read. A clock holds until its `next`:
+ * neither the moment nor the festival day changes before.
+ */
+const clocks = new WeakMap<SnapshotEvent, { at: number; clock: EventClock }>();
+
+/**
  * The moment of the event at `now` with the time key every page has: the moment and the festival
  * day, changing at the next moment transition or day boundary.
+ *
+ * Every page asks, so the answer is kept until it changes: computing it (the core's moment, and
+ * the time zone's offsets around the day) took a quarter of the time of a page served from the
+ * cache.
  */
 export function eventClock(event: SnapshotEvent, now: Date): EventClock {
+  const at = now.getTime();
+  const kept = clocks.get(event);
+  if (kept && at >= kept.at && (kept.clock.next === null || at < kept.clock.next)) {
+    return kept.clock;
+  }
   const resolved = JSON.parse(core.moment(JSON.stringify(event), now.toISOString())) as {
     moment: Moment;
     nextTransition?: string;
   };
   const transition = resolved.nextTransition ? Date.parse(resolved.nextTransition) : null;
-  const { day, next } = festivalDay(event, now.getTime());
-  return {
+  const { day, next } = festivalDay(event, at);
+  const clock: EventClock = {
     moment: resolved.moment,
     key: `${resolved.moment}.${day}`,
     next: earliest(transition, next),
   };
+  clocks.set(event, { at, clock });
+  return clock;
 }
 
 /**
