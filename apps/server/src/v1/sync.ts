@@ -29,6 +29,7 @@ import type { Context } from "hono";
 import { parseAccept } from "hono/utils/accept";
 import { clientAddress } from "../client-address.ts";
 import type { Container } from "../container.ts";
+import { whole } from "../body.ts";
 import { boundedCompress } from "./compress.ts";
 import { access } from "./access.ts";
 import type { V1Env } from "./env.ts";
@@ -58,7 +59,7 @@ function conditionalJson(
   c.header("etag", etag);
   if (matches(c.req.header("if-none-match"), etag)) return c.body(null, 304);
   c.header("content-type", "application/json; charset=utf-8");
-  return c.body(text, 200);
+  return c.body(whole(text), 200);
 }
 
 /**
@@ -322,7 +323,7 @@ export function syncRoutes(app: OpenAPIHono<V1Env>, deps: SyncDeps) {
         c.header("etag", body.etag);
         c.header("content-type", "application/json; charset=utf-8");
         c.header("content-encoding", "gzip");
-        return c.body(gz as Uint8Array<ArrayBuffer>, 200);
+        return c.body(whole(gz as Uint8Array<ArrayBuffer>), 200);
       }) as never,
     );
   }
