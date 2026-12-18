@@ -44,7 +44,7 @@ const FULL_BODY = JSON.stringify({ error: { code: "live_full" } });
  * Refusals are not rate limited or shed. One costs about 10 µs in process and leaves no memory
  * behind: the process stayed flat at 1,000 refusals a second for twenty minutes, and most of the
  * cost is the TCP connection. Without `Connection: close` each refused client could leave an idle
- * keep-alive socket for Node's 5 s timeout.
+ * keep-alive socket for the 150 seconds the listener keeps one (`../listen.ts`).
  */
 export function liveFull(c: Context<V1Env>) {
   const retryAfter =

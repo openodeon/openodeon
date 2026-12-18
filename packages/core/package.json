@@ -10,7 +10,7 @@
   },
   "scripts": {
     "seed": "node scripts/seed.ts",
-    "test": "vitest run",
+    "test": "bun --bun vitest run",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

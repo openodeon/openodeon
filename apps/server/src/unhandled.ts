@@ -1,7 +1,7 @@
 import type { Logger } from "./log.ts";
 
 /**
- * A promise that rejects with nobody waiting for it is logged, and the process goes on. Node
+ * A promise that rejects with nobody waiting for it is logged, and the process goes on. Bun
  * would exit: one query a library started without awaiting it (graphile-worker records a job's
  * result that way), failing while the database refuses connections, would take every request
  * and stream of the process with it.
