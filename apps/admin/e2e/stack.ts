@@ -17,7 +17,6 @@ import { createWriteStream, existsSync, mkdtempSync, readFileSync } from "node:f
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { test } from "@playwright/test";
 
 export const repo = join(import.meta.dirname, "..", "..", "..");
@@ -180,7 +179,7 @@ export async function startStacks(
   };
   try {
     const ownerUrl = `postgres://odeon_owner:${ownerPassword}@127.0.0.1:${pgPort}/openodeon`;
-    execFileSync("node", [join(repo, "packages/db/scripts/migrate.ts")], {
+    execFileSync("bun", [join(repo, "packages/db/scripts/migrate.ts")], {
       env: {
         ...process.env,
         ODEON_MIGRATE_DATABASE_URL: ownerUrl,
@@ -238,8 +237,8 @@ async function startServer(o: { container: string; databaseUrl: string }): Promi
   // The URL import test fetches from a server on this machine, which the server refuses.
   const allowLocal = join(import.meta.dirname, "allow-local-fetch.ts");
   const server: ChildProcess = spawn(
-    "node",
-    ["--import", pathToFileURL(allowLocal).href, join(repo, "apps/server/src/main.ts")],
+    "bun",
+    ["--preload", allowLocal, join(repo, "apps/server/src/main.ts")],
     {
       env: {
         ...process.env,
@@ -338,7 +337,7 @@ export async function startSite(o: { apiUrl: string; event: string }): Promise<S
   const dir = mkdtempSync(join(tmpdir(), "adm-e2e-site-"));
   const logFile = join(dir, "site.log");
   const log = createWriteStream(logFile);
-  const child: ChildProcess = spawn("node", [join(repo, "apps/site/src/main.ts")], {
+  const child: ChildProcess = spawn("bun", [join(repo, "apps/site/src/main.ts")], {
     env: {
       ...process.env,
       NODE_ENV: "test",

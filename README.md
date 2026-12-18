@@ -49,7 +49,7 @@ No release yet, and no app is in a store. The API and the schema change without 
 
 ## Try it
 
-The demo runs a full install on your machine with three made-up festivals. It needs Docker, Node 24, pnpm 12 and the Rust toolchain named in `rust-toolchain.toml`.
+The demo runs a full install on your machine with three made-up festivals. It needs Docker, Node 24, Bun 1.4 (which runs the server and the websites), pnpm 12 and the Rust toolchain named in `rust-toolchain.toml`.
 
 ```sh
 pnpm install

@@ -320,7 +320,7 @@ export async function startStack(
     .split("\n")[0]!
     .split(":")
     .at(-1)!;
-  execFileSync("node", [join(repo, "packages/db/scripts/migrate.ts")], {
+  execFileSync("bun", [join(repo, "packages/db/scripts/migrate.ts")], {
     env: {
       ...process.env,
       ODEON_MIGRATE_DATABASE_URL: `postgres://odeon_owner:${state.ownerPassword}@127.0.0.1:${pgPort}/openodeon`,
@@ -397,7 +397,7 @@ export async function startStack(
   if (inbox) for (const c of await codesFrom(inbox, mailFrom)) seen.add(c.id);
   const inboxTimer = inbox ? setInterval(() => void readInbox(), 500) : undefined;
   const start = (name: string, script: string, env: Record<string, string>) => {
-    const child = spawn("node", [join(repo, script)], {
+    const child = spawn("bun", [join(repo, script)], {
       env: { ...process.env, ...env },
       stdio: ["ignore", "pipe", "pipe"],
     });
