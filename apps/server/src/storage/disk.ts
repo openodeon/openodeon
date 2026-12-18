@@ -1,7 +1,5 @@
-import { createReadStream } from "node:fs";
 import { chmod, copyFile, mkdir, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { Readable } from "node:stream";
 import type { Storage } from "./index.ts";
 
 /** Files on local disk under `root`, one file per key. In Compose the root is a named volume. */
@@ -44,7 +42,8 @@ export function diskStorage(root: string): Storage {
       try {
         const s = await stat(p);
         return {
-          body: Readable.toWeb(createReadStream(p, range)) as ReadableStream<Uint8Array>,
+          // The file as Bun reads it: `range` is inclusive, a slice ends before its end.
+          body: (range ? Bun.file(p).slice(range.start, range.end + 1) : Bun.file(p)).stream(),
           size: range ? range.end - range.start + 1 : s.size,
         };
       } catch (err) {

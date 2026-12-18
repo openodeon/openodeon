@@ -26,10 +26,8 @@
  * When the admin was not built (a server run from source without `pnpm --filter @openodeon/admin
  * build`), /admin answers 404 `admin_not_built`.
  */
-import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
-import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { Hono, type Context } from "hono";
 import { fail } from "./v1/errors.ts";
@@ -194,8 +192,8 @@ export function adminStatic(dir: string = DEFAULT_ADMIN_DIR, options: AdminStati
     if (c.req.header("if-none-match") === etag) return new Response(null, { status: 304, headers });
     headers["content-length"] = String(body.size);
     if (c.req.method === "HEAD") return new Response(null, { status: 200, headers });
-    const stream = Readable.toWeb(createReadStream(body.path)) as ReadableStream;
-    return new Response(stream, { status: 200, headers });
+    // Bun sends a file itself, without its bytes passing through the process's streams.
+    return new Response(Bun.file(body.path), { status: 200, headers });
   };
 
   app.get("/", (c) => c.redirect("/admin/", 308));
