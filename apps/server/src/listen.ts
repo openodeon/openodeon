@@ -3,9 +3,9 @@ import type { Server } from "bun";
 
 /**
  * What a request's handler is given beside the request: the address of the connection it came
- * on (`client-address.ts`). Asked of the listener for the request it accepted: a middleware may
- * put another `Request` in its place (Hono's body limit does, for a body without a length), and
- * the listener knows nothing of that one.
+ * on (`client-address.ts`). Read from the listener as the request arrives, for the request it
+ * accepted: the listener forgets it once the client has gone, and knows nothing of a `Request`
+ * a middleware put in its place (Hono's body limit does, for a body without a length).
  */
 export interface Peer {
   address(): string | undefined;
@@ -92,7 +92,10 @@ export function listen(
         ...(o.maxBodyBytes ? { maxRequestBodySize: o.maxBodyBytes } : {}),
         // Errors are the app's to answer, in production and out of it.
         development: false,
-        fetch: (req, server) => fetch(req, { address: () => server.requestIP(req)?.address }),
+        fetch: (req, server) => {
+          const address = server.requestIP(req)?.address;
+          return fetch(req, { address: () => address });
+        },
       });
       servers.push(server);
       // Port 0 is a port of the system's choosing: the other sockets listen on the same one.

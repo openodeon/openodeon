@@ -64,7 +64,7 @@ try {
     "--no-deps",
     "-T",
     "server",
-    "node",
+    "bun",
     "packages/core/scripts/seed.ts",
     "--org",
     orgId,

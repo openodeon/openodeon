@@ -22,7 +22,7 @@
     "build": "tsc -p tsconfig.build.json",
     "generate": "node scripts/generate.ts generate",
     "check": "node scripts/generate.ts check",
-    "test": "vitest run",
+    "test": "bun --bun vitest run",
     "typecheck": "tsc -p . && tsc -p test/integration"
   },
   "devDependencies": {

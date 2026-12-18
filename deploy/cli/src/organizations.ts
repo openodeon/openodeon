@@ -132,7 +132,7 @@ function isRefusal(out: unknown): out is { error: Record<string, unknown> & { co
   return !!e && typeof e === "object" && typeof (e as { code?: unknown }).code === "string";
 }
 
-/** The `node` user of the server image (apps/server/Dockerfile). */
+/** The `bun` user of the server image (apps/server/Dockerfile). */
 const SERVER_UID = 1000;
 
 const MESSAGES: Record<string, (d: Record<string, unknown>) => string> = {
@@ -219,7 +219,7 @@ export async function importArchive<T>(
   archive: string,
   cliCommand: string,
 ): Promise<T> {
-  // The server image runs as `node` (uid 1000), which must be able to read the mounted archive.
+  // The server image runs as `bun` (uid 1000), which must be able to read the mounted archive.
   if (process.platform === "linux") {
     const st = statSync(archive);
     if (st.uid !== SERVER_UID && (st.mode & 0o004) === 0) {

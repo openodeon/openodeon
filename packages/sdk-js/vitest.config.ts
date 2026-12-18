@@ -2,6 +2,9 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    // The integration tests run the server's app, which runs in Bun: so do the tests
+    // (`bun --bun vitest`). Threads, because vitest's forks pool does not start there.
+    pool: "threads",
     projects: [
       { test: { name: "unit", include: ["test/*.test.ts"] } },
       {

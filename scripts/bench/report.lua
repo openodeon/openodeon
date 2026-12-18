@@ -8,7 +8,6 @@ for entry in f:read("*a"):gmatch("([^%z]+)") do
 end
 f:close()
 local vary_limit = os.getenv("VARY_LIMIT")
-local vary_query = os.getenv("VARY_QUERY")
 local n = 0
 local id = 0
 
@@ -25,11 +24,6 @@ function request()
     path = path .. "&limit=" .. (200 + (n * 7 + tid * 131) % 800)
   end
   return wrk.format("GET", path, headers)
-end
-
-local status = {}
-function response(s)
-  status[s] = (status[s] or 0) + 1
 end
 
 function done(summary, latency, requests)

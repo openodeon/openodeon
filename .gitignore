@@ -51,3 +51,6 @@ crates/.napi-rs-filesystem-reconciliation.*
 
 # Local notes, never published
 *.local.md
+
+# What scripts/bench/bench.sh measured.
+scripts/bench/results/

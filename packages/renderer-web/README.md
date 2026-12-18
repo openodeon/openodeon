@@ -2,7 +2,7 @@
 
 The website renderer: one path of a site to an HTML document. Hono JSX rendered to a string, no client framework. The website serves its pages with it, and the admin's site editor previews with the same renderer.
 
-The renderer is pure. The snapshot, the data, the clock, the strings and every URL prefix are inputs. It imports no Node module and no core binding, so it runs in Node (the site) and in the browser (the admin). `test/browser.test.ts` bundles it for the browser and fails on a Node import.
+The renderer is pure. The snapshot, the data, the clock, the strings and every URL prefix are inputs. It imports no Node module and no core binding, so it runs in Bun (the site) and in the browser (the admin). `test/browser.test.ts` bundles it for the browser and fails on a Node import.
 
 ## Rendering a path
 

@@ -143,7 +143,7 @@ async function main() {
 
   const base = `http://127.0.0.1:${port}`;
   const codes: string[] = [];
-  const server = spawn("bun", [join(repo, "apps/server/src/main.ts")], {
+  const server = spawn("bun", ["--no-env-file", join(repo, "apps/server/src/main.ts")], {
     env: {
       ...process.env,
       ODEON_CONFIG_VERSION: "1",

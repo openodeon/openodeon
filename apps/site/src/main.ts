@@ -27,9 +27,12 @@ const server = Bun.serve({
   idleTimeout: KEEP_ALIVE_S,
   // Errors are the app's to answer, in production and out of it.
   development: false,
-  // The address of the connection (`client-address.ts`), asked for the request the listener
-  // accepted: a middleware may put another in its place.
-  fetch: (req, server) => site.fetch(req, { address: () => server.requestIP(req)?.address }),
+  // The address of the connection (`client-address.ts`), read as the request arrives: the
+  // listener forgets it once the client has gone.
+  fetch: (req, server) => {
+    const address = server.requestIP(req)?.address;
+    return site.fetch(req, { address: () => address });
+  },
 });
 log("site.listening", { port: server.port, api: config.apiUrl, fallback: config.event ?? null });
 void site.warm();

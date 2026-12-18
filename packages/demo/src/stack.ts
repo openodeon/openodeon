@@ -397,7 +397,8 @@ export async function startStack(
   if (inbox) for (const c of await codesFrom(inbox, mailFrom)) seen.add(c.id);
   const inboxTimer = inbox ? setInterval(() => void readInbox(), 500) : undefined;
   const start = (name: string, script: string, env: Record<string, string>) => {
-    const child = spawn("bun", [join(repo, script)], {
+    // Without Bun's reading of a `.env` in the working directory: the install is what is set here.
+    const child = spawn("bun", ["--no-env-file", join(repo, script)], {
       env: { ...process.env, ...env },
       stdio: ["ignore", "pipe", "pipe"],
     });

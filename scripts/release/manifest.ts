@@ -41,7 +41,7 @@ process.stdout.write(JSON.stringify({
 `;
 const out = execFileSync(
   "docker",
-  ["run", "--rm", "-i", "--network", "none", a.server, "node", "--input-type=module", "-"],
+  ["run", "--rm", "-i", "--network", "none", a.server, "bun", "run", "-"],
   { input: INSPECT_JS, encoding: "utf8" },
 );
 const image = JSON.parse(out.trim().split("\n").at(-1)!) as {

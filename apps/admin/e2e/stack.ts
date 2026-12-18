@@ -238,7 +238,7 @@ async function startServer(o: { container: string; databaseUrl: string }): Promi
   const allowLocal = join(import.meta.dirname, "allow-local-fetch.ts");
   const server: ChildProcess = spawn(
     "bun",
-    ["--preload", allowLocal, join(repo, "apps/server/src/main.ts")],
+    ["--no-env-file", "--preload", allowLocal, join(repo, "apps/server/src/main.ts")],
     {
       env: {
         ...process.env,
@@ -337,7 +337,7 @@ export async function startSite(o: { apiUrl: string; event: string }): Promise<S
   const dir = mkdtempSync(join(tmpdir(), "adm-e2e-site-"));
   const logFile = join(dir, "site.log");
   const log = createWriteStream(logFile);
-  const child: ChildProcess = spawn("bun", [join(repo, "apps/site/src/main.ts")], {
+  const child: ChildProcess = spawn("bun", ["--no-env-file", join(repo, "apps/site/src/main.ts")], {
     env: {
       ...process.env,
       NODE_ENV: "test",

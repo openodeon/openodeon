@@ -175,7 +175,7 @@ ignore_startup_parameters = extra_float_digits
   const secretsKey = randomBytes(32).toString("hex");
   for (let i = 0; i < tasks; i++) {
     const port = await freePort();
-    const child = spawn("bun", [join(repo, "apps/server/src/main.ts")], {
+    const child = spawn("bun", ["--no-env-file", join(repo, "apps/server/src/main.ts")], {
       env: {
         ...process.env,
         ODEON_CONFIG_VERSION: "1",

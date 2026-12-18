@@ -8,7 +8,7 @@
 #   docker build -f scripts/bench/loadgen.Dockerfile -t odeon-loadgen scripts/bench
 #   export DEMO=.demo-scratch/<id>           # the install's directory (its passwords)
 #   scripts/bench/bench.sh up a odeon-server:a odeon-site:a [docker run arguments...]   # or pnpm bench:runtime up ...
-#   scripts/bench/bench.sh run a             # every scenario, appended to results/a.tsv
+#   scripts/bench/bench.sh run a             # every scenario, appended to scripts/bench/results/a.tsv
 #   scripts/bench/bench.sh one a feed_gz     # one scenario
 #   scripts/bench/bench.sh up a-uncached odeon-server:a odeon-site:a \
 #     -e ODEON_FEED_CACHE_TTL_MS=0 -e ODEON_SITE_PAGE_CACHE_MAX_BYTES=0
@@ -17,7 +17,8 @@
 #
 # The server and the site run from their images against the install's Postgres, each with one CPU
 # and 2 GiB (a Fargate task of a hosted install), and wrk runs beside them on the same Docker
-# network, pinned to other cores. A scenario runs two seconds unmeasured, then DUR (12 s). The
+# network, pinned to other cores. The bench server runs no jobs and reads the install's files
+# without writing any. A scenario runs two seconds unmeasured, then DUR (12 s). The
 # results name requests a second, the median and 99th percentile latency, and wrk's errors.
 # Two runs of one image differ by a few percent, and by more for the two uncached scenarios.
 set -eu
@@ -37,12 +38,12 @@ CLIENT='bench/1.0 (proto 1)'
 PAGE=${PAGE:-/cartel}
 SRV_CPUS=${SRV_CPUS:-0}
 SITE_CPUS=${SITE_CPUS:-1}
-LOAD_CPUS=${LOAD_CPUS:-6-11}
+# The cores wrk runs on: the rest of the Docker host's, from the third.
+LOAD_CPUS=${LOAD_CPUS:-2-$(($(docker info --format '{{.NCPU}}') - 1))}
 DUR=${DUR:-12s}
-RESULTS=${RESULTS:-$PWD/results}
+RESULTS=${RESULTS:-$HERE/results}
 STATE=$(mktemp -d)
 trap 'rm -rf "$STATE"' EXIT
-mkdir -p "$RESULTS"
 
 envfile() {
   # Secrets go from the install's state file to an env file, never to the terminal.
@@ -56,6 +57,7 @@ ODEON_SITE_URL=http://bench-site:3001
 ODEON_AUTH_SECRET={s['authSecret']}
 ODEON_SECRETS_KEY={s['secretsKey']}
 ODEON_PUSH_TRANSPORT=fake
+ODEON_WORKER_ENABLED=false
 ODEON_SIGN_IN_LIMITS=false""")
 EOF
   chmod 600 "$STATE/server.env"
@@ -74,6 +76,7 @@ wait_http() { # container url
 }
 
 up() {
+  mkdir -p "$RESULTS"
   label=$1 server=$2 site=$3; shift 3
   down >/dev/null 2>&1 || true
   docker network inspect $NET >/dev/null 2>&1 || docker network create $NET >/dev/null
@@ -84,7 +87,7 @@ up() {
   t0=$(python3 -c 'import time;print(time.time())')
   docker run -d --name bench-server --network $NET --cpuset-cpus="$SRV_CPUS" --cpus=1 --memory=2g \
     --sysctl net.core.somaxconn=65535 --ulimit nofile=200000:200000 \
-    --env-file "$STATE/server.env" -v "$DEMO/files:/data/files" "$@" "$server" >/dev/null
+    --env-file "$STATE/server.env" -v "$DEMO/files:/data/files:ro" "$@" "$server" >/dev/null
   wait_http bench-server http://bench-server:3000/readyz
   t1=$(python3 -c 'import time;print(time.time())')
   docker run -d --name bench-site --network $NET --cpuset-cpus="$SITE_CPUS" --cpus=1 --memory=2g \
@@ -107,11 +110,16 @@ mem() { # label when
     # RSS of the container's processes (anonymous + file-backed resident), from the cgroup.
     rss=$(docker exec "$c" sh -c 'cat /sys/fs/cgroup/memory.current' 2>/dev/null || echo 0)
     anon=$(docker exec "$c" sh -c 'grep "^anon " /sys/fs/cgroup/memory.stat | cut -d" " -f2' 2>/dev/null || echo 0)
+    anon=${anon:-0}
     printf '%s\tmem.%s.%s_mb\t%s\tanon_mb=%s\n' "$1" "$2" "$c" "$((rss/1048576))" "$((anon/1048576))" >> "$RESULTS/$1.tsv"
   done
 }
 
-down() { docker rm -f bench-server bench-site bench-load >/dev/null 2>&1 || true; }
+down() {
+  docker rm -f bench-server bench-site bench-load >/dev/null 2>&1 || true
+  docker network disconnect $NET "$PG" >/dev/null 2>&1 || true
+  docker network rm $NET >/dev/null 2>&1 || true
+}
 
 wrk_() { # label scenario conns url [lua env...]
   label=$1 name=$2 conns=$3 url=$4; shift 4
