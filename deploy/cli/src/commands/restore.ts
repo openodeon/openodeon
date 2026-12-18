@@ -183,7 +183,7 @@ export async function restore(
         "server",
         "sh",
         "-c",
-        "find /data/files -mindepth 1 -delete && tar -xf - -C /data/files && chown -R node:node /data/files",
+        "find /data/files -mindepth 1 -delete && tar -xf - -C /data/files && chown -R bun:bun /data/files",
       ],
       { input: { file: join(dir, "files.tar") } },
     );
