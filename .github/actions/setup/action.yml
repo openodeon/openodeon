@@ -1,5 +1,5 @@
 name: Setup
-description: Node from .nvmrc, pnpm from package.json, and the workspace's dependencies.
+description: Node from .nvmrc, Bun from .bun-version, pnpm from package.json, and the workspace's dependencies.
 runs:
   using: composite
   steps:
@@ -8,5 +8,10 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: pnpm
+    # The server and the site run on Bun, and so do their tests. The version is the one the
+    # images are built from (apps/server/Dockerfile, apps/site/Dockerfile).
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      with:
+        bun-version-file: .bun-version
     - run: pnpm install --frozen-lockfile
       shell: bash

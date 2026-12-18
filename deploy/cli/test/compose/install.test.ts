@@ -515,7 +515,7 @@ describe("odeon on a Compose install", () => {
     mkdirSync(ctx);
     writeFileSync(
       join(ctx, "Dockerfile"),
-      `FROM ${tag("site")}\nHEALTHCHECK --interval=1s --timeout=1s --retries=1 CMD ["node", "-e", "process.exit(1)"]\n`,
+      `FROM ${tag("site")}\nHEALTHCHECK --interval=1s --timeout=1s --retries=1 CMD ["bun", "-e", "process.exit(1)"]\n`,
     );
     sh("docker", ["build", "-q", "-t", tag("site-broken"), ctx]);
     const broken = sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag("site-broken")]);

@@ -292,8 +292,8 @@ export class Install {
         ...Object.keys(pass).flatMap((k) => ["-e", k]),
         ...(o.volumes ?? []).flatMap((v) => ["-v", v]),
         service,
-        "node",
-        "--input-type=module",
+        "bun",
+        "run",
         "-",
       ],
       { input: js, env: { ...env, ...pass } },
@@ -335,7 +335,7 @@ export class Install {
 
   /** GET /readyz inside the running server container. */
   async readyz(): Promise<{ status: number; body: string }> {
-    const r = await this.compose(["exec", "-T", "server", "node", "--input-type=module", "-"], {
+    const r = await this.compose(["exec", "-T", "server", "bun", "run", "-"], {
       input: READYZ_JS,
     });
     if (r.code !== 0)

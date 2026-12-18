@@ -66,30 +66,38 @@ const enqueueThumbhashes = () =>
 enqueueThumbhashes();
 const app = createApp(container, { worker: worker?.state });
 
-// The kernel caps the backlog at net.core.somaxconn; the effective value is logged.
+/**
+ * The largest request body the server reads: Bun refuses a larger one before any route sees it
+ * (its default is 128 MiB). The routes' own limits are below it: an upload's is
+ * `ODEON_FILES_MAX_BYTES`, an import's twice `ODEON_IMPORT_MAX_BYTES`.
+ */
+const MAX_BODY_BYTES =
+  Math.max(config.files.maxBytes, config.imports.maxBytes * 2, 128 * 1024 * 1024) + 1024 * 1024;
+
+// The kernel caps each listening socket's backlog at net.core.somaxconn.
 const maxBacklog = await somaxconn();
-const { server, close, acceptors } = listen(
-  app.fetch,
-  { port: config.port, backlog: config.listenBacklog },
-  (info) =>
-    log.info("server.listening", {
-      port: info.port,
-      // What the kernel grants: a self-hoster whose somaxconn is lower sees it here.
-      backlog:
-        maxBacklog === null ? config.listenBacklog : Math.min(config.listenBacklog, maxBacklog),
-      somaxconn: maxBacklog,
-      acceptors,
-      files: config.files.driver,
-      core: config.coreBinding,
-      mail: config.mail.kind,
-      worker: config.worker.enabled,
-      push: config.push.transport,
-      // Whether maps can have streets; the source itself may carry credentials.
-      mapTiles: config.mapTiles.source ? "source" : "none",
-      // Whether the website counts its visitors' countries.
-      countryDb: config.countryDb ? "file" : "none",
-    }),
-);
+const listening = listen(app.fetch, {
+  port: config.port,
+  backlog: config.listenBacklog,
+  maxBacklog,
+  maxBodyBytes: MAX_BODY_BYTES,
+});
+log.info("server.listening", {
+  port: listening.port,
+  // What the kernel holds over every socket: a self-hoster whose somaxconn is lower sees it here.
+  backlog: listening.backlog,
+  somaxconn: maxBacklog,
+  listeners: listening.listeners,
+  files: config.files.driver,
+  core: config.coreBinding,
+  mail: config.mail.kind,
+  worker: config.worker.enabled,
+  push: config.push.transport,
+  // Whether maps can have streets; the source itself may carry credentials.
+  mapTiles: config.mapTiles.source ? "source" : "none",
+  // Whether the website counts its visitors' countries.
+  countryDb: config.countryDb ? "file" : "none",
+});
 
 /**
  * How long running requests and jobs get to finish on shutdown. Docker kills after 10 s by default
@@ -102,20 +110,16 @@ const STOP_MS = 9_500;
 /** Resolves once every connection has closed, or after `ms`, when the rest are cut. */
 function drain(ms: number): Promise<void> {
   return new Promise((resolve) => {
-    const done = () => {
-      clearInterval(idle);
+    const cut = setTimeout(() => {
+      listening.cut();
+      resolve();
+    }, ms);
+    // Stops accepting and closes idle connections; a connection with a request closes once it
+    // is answered.
+    void listening.stop().then(() => {
       clearTimeout(cut);
       resolve();
-    };
-    // Stop accepting connections; the callback runs once the last one has closed.
-    const http = server;
-    close(() => done());
-    // Keep-alive connections that finish their request become idle: close them as they do.
-    const idle = setInterval(() => http.closeIdleConnections(), 100);
-    const cut = setTimeout(() => {
-      http.closeAllConnections();
-      done();
-    }, ms);
+    });
   });
 }
 

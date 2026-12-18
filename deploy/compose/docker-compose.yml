@@ -47,7 +47,7 @@ services:
   # updates the server's login role.
   migrate:
     <<: *image
-    command: ["node", "packages/db/scripts/migrate.ts"]
+    command: ["bun", "packages/db/scripts/migrate.ts"]
     environment:
       ODEON_MIGRATE_DATABASE_URL: postgres://${ODEON_PG_OWNER_USER:-odeon_owner}:${ODEON_PG_OWNER_PASSWORD}@${ODEON_PG_HOST:-postgres}${ODEON_PG_HOST:+:${ODEON_PG_PORT:-5432}}/${ODEON_PG_DATABASE:-openodeon}${ODEON_PG_SSLMODE:+?sslmode=${ODEON_PG_SSLMODE}}${ODEON_PG_SSLROOTCERT:+&sslrootcert=/etc/odeon/pg-ca.pem}
       ODEON_APP_DB_USER: ${ODEON_APP_DB_USER:-odeon_server}

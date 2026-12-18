@@ -154,7 +154,7 @@ export function submissionOf(
   source: FormSource;
 } {
   const data: Record<string, string | string[]> = {};
-  for (const [key, raw] of form) {
+  for (const [key, raw] of form.entries()) {
     // Files are not values a field can hold.
     if (key.startsWith("_") || typeof raw !== "string") continue;
     // As the control held it, where a line break is one character.

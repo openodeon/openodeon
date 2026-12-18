@@ -1,8 +1,7 @@
 // Worker-only process: runs background jobs without the API, for setups that set
 // ODEON_WORKER_ENABLED=false on the server and run this in a separate container from the same
-// image: `node apps/server/src/worker.ts`. It reads the same environment as the server and answers
+// image: `bun apps/server/src/worker.ts`. It reads the same environment as the server and answers
 // /healthz and /readyz on ODEON_PORT, so the image's health check works unchanged.
-import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { loadConfigOrExit } from "./config.ts";
 import { createContainer } from "./container.ts";
@@ -63,9 +62,8 @@ app.get("/livez", async (c) => {
 });
 app.notFound((c) => fail(c, 404, "not_found"));
 
-const server = serve({ fetch: app.fetch, port: config.port }, (info) =>
-  log.info("worker.listening", { port: info.port, concurrency: config.worker.concurrency }),
-);
+const server = Bun.serve({ fetch: app.fetch, port: config.port, development: false });
+log.info("worker.listening", { port: server.port, concurrency: config.worker.concurrency });
 
 /**
  * How long running jobs get to finish on shutdown: graphile-worker aborts them after 5 s, and Docker
@@ -80,7 +78,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
       log.error("worker.stop_timeout", { ms: STOP_MS });
       process.exit(1);
     }, STOP_MS).unref();
-    server.close();
+    void server.stop();
     void worker
       .stop()
       .then(() => listener?.close())

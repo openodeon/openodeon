@@ -1,7 +1,6 @@
 // A real HTTP server on a free port for the MCP tests: MCP clients discover and call it over HTTP,
 // so its base URL must be the address it listens on.
 import { createServer as createNetServer, type AddressInfo } from "node:net";
-import { serve } from "@hono/node-server";
 import {
   auth,
   Client,
@@ -30,8 +29,7 @@ export async function startMcpServer(media?: Omit<MediaOptions, "baseUrl" | "sec
     baseUrl: base,
     media: { baseUrl: base, ...media },
   });
-  const http = serve({ fetch: s.app.fetch, port, hostname: "127.0.0.1" });
-  await new Promise<void>((r) => http.once("listening", () => r()));
+  const http = Bun.serve({ fetch: s.app.fetch, port, hostname: "127.0.0.1" });
 
   /** SQL as the owner, as `odeon` runs it. */
   const owner = async <T extends pg.QueryResultRow = any>(sql: string, params: unknown[] = []) => {
@@ -57,7 +55,7 @@ export async function startMcpServer(media?: Omit<MediaOptions, "baseUrl" | "sec
     owner,
     setMcp,
     close: async () => {
-      await new Promise((r) => http.close(r));
+      await http.stop(true);
       await s.close();
     },
   };

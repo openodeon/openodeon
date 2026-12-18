@@ -9,13 +9,12 @@
     ".": "./src/app.ts"
   },
   "scripts": {
-    "dev": "node --watch src/main.ts",
-    "start": "node src/main.ts",
-    "test": "vitest run",
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "test": "bun --bun vitest run",
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@hono/node-server": "catalog:",
     "@openodeon/core-node": "workspace:*",
     "@openodeon/i18n": "workspace:*",
     "@openodeon/map-style": "workspace:*",
@@ -27,6 +26,7 @@
     "@openodeon/core": "workspace:*",
     "@openodeon/document": "workspace:*",
     "@playwright/test": "catalog:",
+    "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

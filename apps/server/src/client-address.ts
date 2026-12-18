@@ -10,6 +10,7 @@
  */
 import { BlockList, isIP } from "node:net";
 import type { Context, MiddlewareHandler } from "hono";
+import type { Peer } from "./listen.ts";
 
 /** Loopback and the private ranges (RFC 1918, RFC 4193). */
 export const DEFAULT_TRUSTED_PROXIES = [
@@ -59,7 +60,8 @@ const defaults = trustedProxyList(DEFAULT_TRUSTED_PROXIES);
 
 interface Env {
   Variables: { trustedProxies?: BlockList };
-  Bindings: { incoming?: { socket?: { remoteAddress?: string } } } | undefined;
+  /** The listener that accepted the request (`listen.ts`); none for a request made in a test. */
+  Bindings: Partial<Peer> | undefined;
 }
 
 /** Makes `clientAddress` use these trusted proxies for every request of the app. */
@@ -79,7 +81,7 @@ export function trustedProxies(entries: readonly string[]): MiddlewareHandler {
 export function clientAddress(c: Context<any>): string | null {
   const ctx = c as Context<Env>;
   const trusted = ctx.get("trustedProxies") ?? defaults;
-  const peer = ctx.env?.incoming?.socket?.remoteAddress;
+  const peer = ctx.env?.requestIP?.(c.req.raw)?.address;
   const chain = [...(c.req.header("x-forwarded-for")?.split(",") ?? []), ...(peer ? [peer] : [])]
     .map(normalize)
     .filter((a) => a !== null);

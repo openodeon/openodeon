@@ -1,4 +1,3 @@
-import { serve } from "@hono/node-server";
 import { createSite } from "./app.ts";
 import { readConfig } from "./config.ts";
 
@@ -15,16 +14,31 @@ if ("invalid" in read) {
 const { port, ...config } = read.config;
 
 const site = createSite({ ...config, log });
-const server = serve({ fetch: site.fetch, port }, (info) => {
-  log("site.listening", { port: info.port, api: config.apiUrl, fallback: config.event ?? null });
-  void site.warm();
+/**
+ * Seconds an idle connection stays open: longer than the two minutes the proxy in front (Caddy)
+ * reuses its connections for, so no request arrives on a connection being closed. A response that
+ * sends nothing for that long is cut too; the live streams carry the server's heartbeat every 25
+ * seconds.
+ */
+const KEEP_ALIVE_S = 150;
+
+const server = Bun.serve({
+  port,
+  idleTimeout: KEEP_ALIVE_S,
+  // Errors are the app's to answer, in production and out of it.
+  development: false,
+  // The listener knows the connection's peer (`client-address.ts`).
+  fetch: (req, peer) => site.fetch(req, peer),
 });
+log("site.listening", { port: server.port, api: config.apiUrl, fallback: config.event ?? null });
+void site.warm();
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     log("site.stopping", { signal });
     site.close();
-    server.close(() => process.exit(0));
+    // Idle connections close at once, the others once their request is answered.
+    void server.stop().then(() => process.exit(0));
     // Live streams of visitors' proxies may hold connections open.
     setTimeout(() => process.exit(0), 5_000).unref();
   });

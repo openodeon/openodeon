@@ -1,96 +1,110 @@
 import { readFile } from "node:fs/promises";
-import type { Server } from "node:http";
-import net, { type AddressInfo } from "node:net";
-import { createAdaptorServer } from "@hono/node-server";
-
-type Fetch = Parameters<typeof createAdaptorServer>[0]["fetch"];
+import type { Server } from "bun";
 
 /**
- * Listening sockets on the same port (Linux, `SO_REUSEPORT`). Node accepts one connection per
- * listening socket per turn of its event loop, so with one socket a busy loop accepts a few
- * hundred connections a second while thousands wait in the kernel's queue. The kernel
- * spreads new connections over the sockets; every one feeds the same HTTP server.
- *
- * Sixteen is measured: a test server with eight sockets accepted eight connections per turn, and
- * with sixteen the queue of 16,000 connections opened in the second after a live event was empty
- * three seconds later.
+ * What a request's handler is given beside the request: the listener that accepted it, which
+ * knows the connection's peer (`client-address.ts`).
  */
-export const ACCEPTORS = 16;
+export type Peer = Pick<Server<undefined>, "requestIP">;
+
+type Fetch = (req: Request, peer: Peer) => Response | Promise<Response>;
+
+/**
+ * The backlog Bun gives every listening socket. It is fixed (`listen(fd, 512)` in uSockets) and
+ * `Bun.serve` has no option for it.
+ */
+export const SOCKET_BACKLOG = 512;
+
+/** Listening sockets at most: 128 of them hold 65,536 connections, the default backlog. */
+export const MAX_LISTENERS = 128;
+
+/**
+ * How many sockets listen on the port (Linux, `SO_REUSEPORT`) so that together they hold `backlog`
+ * connections. Thousands of apps connect in the same second after a live event; the connections
+ * the kernel cannot queue are dropped and retried one to three seconds later. The kernel spreads
+ * new connections over the sockets and caps each queue at `net.core.somaxconn`.
+ *
+ * Bun accepts every queued connection each turn of its loop, so the queues only fill while the
+ * loop computes. A hundred and twenty-eight sockets cost 3 MB and no throughput (measured against
+ * one and sixteen, one CPU).
+ */
+export function listenersFor(backlog: number, maxBacklog: number | null): number {
+  if (process.platform !== "linux") return 1;
+  const wanted = Math.min(backlog, maxBacklog ?? backlog);
+  return Math.max(1, Math.min(MAX_LISTENERS, Math.ceil(wanted / SOCKET_BACKLOG)));
+}
 
 export interface Listening {
-  /** The HTTP server every connection is handed to. */
-  server: Server;
-  /** Listening sockets: `ACCEPTORS` on Linux, 1 elsewhere. */
-  acceptors: number;
+  port: number;
+  /** Listening sockets: see `listenersFor`. */
+  listeners: number;
+  /** Connections the kernel queues while the loop is busy, over every socket. */
+  backlog: number;
   /**
-   * Stops accepting on every socket; `done` runs once every connection, from any socket, closed.
+   * Stops accepting and closes idle connections; resolves once every request in flight has been
+   * answered and its connection closed.
    */
-  close(done: () => void): void;
+  stop(): Promise<void>;
+  /** Closes every connection now, whatever it is doing. */
+  cut(): void;
 }
 
 /**
- * How long the server keeps an idle connection open. A reverse proxy in front keeps its
- * connections to the server and sends the next request on one: Caddy for two minutes. Node's
- * default is five seconds, so a request the proxy sent on a connection the server was closing
- * was reset, and the proxy answered 502 for a request it may not send twice (an upload, any
- * POST). The server holds its idle connections longer than the proxy does.
- */
-export const KEEP_ALIVE_MS = 150_000;
-
-/**
- * Starts the HTTP server with an explicit listen backlog. `@hono/node-server`'s
- * `serve()` takes none, so Node's default of 511 applied: thousands of apps connecting in the
- * same second after a live event overflowed it, and the kernel dropped their SYNs.
+ * Seconds the server keeps an idle connection open. A reverse proxy in front keeps its
+ * connections to the server and sends the next request on one: Caddy for two minutes. A server
+ * that closes sooner resets a request the proxy had just sent, and the proxy answers 502 for a
+ * request it may not send twice (an upload, any POST). The server holds its idle connections
+ * longer than the proxy does. Bun's default is ten seconds and its most 255.
  *
- * The backlog needs the acceptors beside it. With a backlog of 65,535 and one socket nothing was
- * dropped, but 6,000 to 7,500 connections waited in the queue for ten seconds and feed p95 after
- * a change rose from 2.5 s to 13 s: clients the kernel had dropped retried after 1 to 3 s, sooner
- * than one socket accepted the queued ones.
+ * The same time cuts a response that sends nothing for that long. The event streams send a
+ * heartbeat every 25 seconds (`live/hub.ts`).
  */
+export const KEEP_ALIVE_S = 150;
+
 export function listen(
   fetch: Fetch,
-  o: { port: number; hostname?: string; backlog: number; acceptors?: number },
-  onListening?: (info: AddressInfo) => void,
+  o: {
+    port: number;
+    hostname?: string;
+    /** Connections to hold while the loop is busy (`ODEON_LISTEN_BACKLOG`). */
+    backlog: number;
+    /** `net.core.somaxconn`, from `somaxconn()`. */
+    maxBacklog?: number | null;
+    /** The largest request body read; the routes set their own, smaller, limits. */
+    maxBodyBytes?: number;
+  },
 ): Listening {
-  const server = createAdaptorServer({ fetch }) as Server;
-  server.keepAliveTimeout = KEEP_ALIVE_MS;
-  const acceptors = process.platform === "linux" ? Math.max(1, o.acceptors ?? ACCEPTORS) : 1;
-  const reusePort = acceptors > 1;
-  const extra: net.Server[] = [];
-  let open = 0;
-  let closing: (() => void) | null = null;
-  const settle = () => {
-    if (closing && open === 0) {
-      const done = closing;
-      closing = null;
-      done();
+  const listeners = listenersFor(o.backlog, o.maxBacklog ?? null);
+  const servers: Server<undefined>[] = [];
+  let port = o.port;
+  try {
+    for (let i = 0; i < listeners; i++) {
+      const server = Bun.serve({
+        port,
+        ...(o.hostname ? { hostname: o.hostname } : {}),
+        reusePort: listeners > 1,
+        idleTimeout: KEEP_ALIVE_S,
+        ...(o.maxBodyBytes ? { maxRequestBodySize: o.maxBodyBytes } : {}),
+        // Errors are the app's to answer, in production and out of it.
+        development: false,
+        fetch,
+      });
+      servers.push(server);
+      // Port 0 is a port of the system's choosing: the other sockets listen on the same one.
+      port = server.port!;
     }
-  };
-  // Every connection, from whichever socket accepted it, is counted until it closes.
-  server.on("connection", (s: net.Socket) => {
-    open++;
-    s.once("close", () => {
-      open--;
-      settle();
-    });
-  });
-  server.listen({ port: o.port, host: o.hostname, backlog: o.backlog, reusePort }, () => {
-    const info = server.address() as AddressInfo;
-    for (let i = 1; i < acceptors; i++) {
-      const s = net.createServer((sock) => server.emit("connection", sock));
-      s.listen({ port: info.port, host: o.hostname, backlog: o.backlog, reusePort });
-      extra.push(s);
-    }
-    onListening?.(info);
-  });
+  } catch (err) {
+    for (const s of servers) void s.stop(true);
+    throw err;
+  }
+  const perSocket = Math.min(SOCKET_BACKLOG, o.maxBacklog ?? SOCKET_BACKLOG);
   return {
-    server,
-    acceptors,
-    close(done) {
-      closing = done;
-      for (const s of extra) s.close();
-      server.close();
-      settle();
+    port,
+    listeners,
+    backlog: listeners * perSocket,
+    stop: () => Promise.all(servers.map((s) => s.stop())).then(() => {}),
+    cut: () => {
+      for (const s of servers) void s.stop(true);
     },
   };
 }

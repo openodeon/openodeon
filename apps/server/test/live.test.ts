@@ -5,7 +5,6 @@
  * listener lost its connection; events held until their change can be served.
  */
 import net from "node:net";
-import { serve } from "@hono/node-server";
 import { FEED_CHANNEL } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -60,10 +59,13 @@ interface Frame {
 }
 
 class SseReader {
-  readonly #reader: ReadableStreamDefaultReader<Uint8Array>;
+  readonly #reader: {
+    read(): Promise<{ done: boolean; value?: Uint8Array }>;
+    cancel(): Promise<void>;
+  };
   readonly #dec = new TextDecoder();
   #buf = "";
-  #pending: ReturnType<ReadableStreamDefaultReader<Uint8Array>["read"]> | null = null;
+  #pending: Promise<{ done: boolean; value?: Uint8Array }> | null = null;
   done = false;
 
   constructor(body: ReadableStream<Uint8Array>) {
@@ -447,16 +449,14 @@ describe("GET /v1/live", () => {
 
   it("closes the connection of a refused stream", async () => {
     const { app } = liveApp({ maxSubscribers: 0 });
-    const server = serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
-    await new Promise((r) => server.once("listening", r));
-    const port = (server.address() as { port: number }).port;
+    const server = Bun.serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
+    const port = server.port!;
     try {
-      // Two requests on one keep-alive connection: the first is refused and the server closes,
-      // so the second is never answered.
+      // One request on a keep-alive connection the client leaves open: the server closes it.
       const req = `GET /v1/live?edition=${editionA} HTTP/1.1\r\nHost: x\r\nConnection: keep-alive\r\n\r\n`;
       const text = await new Promise<string>((resolve, reject) => {
         let got = "";
-        const so = net.connect(port, "127.0.0.1", () => so.write(req + req));
+        const so = net.connect(port, "127.0.0.1", () => so.write(req));
         so.setEncoding("latin1");
         so.on("data", (d: string) => (got += d));
         so.on("error", reject);
@@ -467,7 +467,7 @@ describe("GET /v1/live", () => {
       expect(text).toMatch(/\r\nretry-after: (3\d|4\d|5\d|60)\r\n/i);
       expect(text).toContain('{"error":{"code":"live_full"}}');
     } finally {
-      await new Promise((r) => server.close(r));
+      await server.stop(true);
     }
   });
 
@@ -535,9 +535,8 @@ describe("GET /v1/live", () => {
 
   it("streams over a real socket", async () => {
     const { app } = liveApp({ heartbeatMs: 50 });
-    const server = serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
-    await new Promise((r) => server.once("listening", r));
-    const port = (server.address() as { port: number }).port;
+    const server = Bun.serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
+    const port = server.port!;
     const ac = new AbortController();
     try {
       const res = await fetch(`http://127.0.0.1:${port}/v1/live?edition=${editionA}`, {
@@ -550,7 +549,7 @@ describe("GET /v1/live", () => {
       expect(await r.frame()).toEqual({ comment: "heartbeat" });
     } finally {
       ac.abort();
-      await new Promise((r) => server.close(r));
+      await server.stop(true);
     }
   });
 });

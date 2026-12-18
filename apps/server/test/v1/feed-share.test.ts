@@ -111,7 +111,10 @@ const patchTitle = (id: string, title: string) =>
   });
 
 /** Reads a live stream until a `feed` event for `collection` arrives. */
-async function nextFeedEvent(reader: ReadableStreamDefaultReader<Uint8Array>, collection: string) {
+async function nextFeedEvent(
+  reader: { read(): Promise<{ done: boolean; value?: Uint8Array }> },
+  collection: string,
+) {
   const dec = new TextDecoder();
   let buf = "";
   const until = Date.now() + 10_000;
@@ -265,7 +268,7 @@ describe("shared feed responses", () => {
     );
     const other = shared.get(feedPath(editions.b, { limit: 800 }), from("198.51.100.1"));
     let halfway = false;
-    void flood[500]!.then(() => (halfway = true));
+    void Promise.resolve(flood[500]!).then(() => (halfway = true));
     expect((await other).status).toBe(200);
     expect((await sharedWithFlood).status).toBe(200);
     expect(halfway).toBe(false);

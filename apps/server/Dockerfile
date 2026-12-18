@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 # openodeon server image. Build from the repository root:
 #   docker build -f apps/server/Dockerfile .
-# The same image runs the one-shot migrate step: node packages/db/scripts/migrate.ts
+# The same image runs the one-shot migrate step: bun packages/db/scripts/migrate.ts
+#
+# Node and pnpm build the image (the admin's Vite build, the napi CLI, the install); Bun runs it.
 
 FROM node:24-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -96,15 +98,17 @@ RUN pnpm --filter @openodeon/sdk run build \
     && pnpm --filter @openodeon/renderer-web run build \
     && pnpm --filter @openodeon/admin run build
 
-# Production dependencies of the server and the workspace packages it uses. Node runs the
-# TypeScript sources directly (type stripping), so there is no build step.
+# Production dependencies of the server and the workspace packages it uses. Bun runs the
+# TypeScript sources directly, so there is no build step.
 FROM base AS deps
 COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --ignore-scripts --filter @openodeon/server...
 COPY . .
 
-FROM node:24-slim AS runtime
+# Debian 13, whose glibc (2.41) loads the addon built on Debian 12 and sharp's prebuilt libvips.
+# The image's `node` is Bun too (/usr/local/bun-node-fallback-bin).
+FROM oven/bun:1.4.5-slim AS runtime
 # The commit the image is built from (`--build-arg ODEON_COMMIT=$(git rev-parse HEAD)`): a
 # development image's builds link to it as their source (deploy/compose/README.md).
 ARG ODEON_COMMIT=""
@@ -126,11 +130,12 @@ COPY --from=napi --chown=root:root /build/crates/bindings-node/package.json \
   /build/crates/bindings-node/index.js /build/crates/bindings-node/*.node ./crates/bindings-node/
 COPY --from=deps --chown=root:root /app/apps/server ./apps/server
 COPY --from=admin --chown=root:root /app/apps/admin/dist ./apps/admin/dist
-RUN mkdir -p /data/files && chown node:node /data/files
-USER node
+# User 1000, as `node` was in the images before: a files volume written then is still its own.
+RUN mkdir -p /data/files && chown bun:bun /data/files
+USER bun
 EXPOSE 3000
 # Probed every second while it starts, so a start or an upgrade waits for the process and not for
 # the first ten-second probe (Docker Engine 25 and later; an older one probes at ten seconds).
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --start-interval=1s --retries=3 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_PORT+'/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
-CMD ["node", "apps/server/src/main.ts"]
+  CMD ["bun", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_PORT+'/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+CMD ["bun", "apps/server/src/main.ts"]

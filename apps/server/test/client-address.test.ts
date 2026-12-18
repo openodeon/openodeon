@@ -19,7 +19,7 @@ async function address(
   const res = await app.request(
     "http://server/",
     { headers: forwarded === undefined ? {} : { "x-forwarded-for": forwarded } },
-    peer === undefined ? undefined : { incoming: { socket: { remoteAddress: peer } } },
+    peer === undefined ? undefined : { requestIP: () => ({ address: peer }) },
   );
   return ((await res.json()) as { address: string | null }).address;
 }

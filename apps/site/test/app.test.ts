@@ -299,7 +299,7 @@ describe("hosts", () => {
     const direct = await site.request(
       `http://${HOST}/legal`,
       { headers: { host: HOST, "x-forwarded-proto": "https" } },
-      { incoming: { socket: { remoteAddress: "198.51.100.4" } } },
+      { requestIP: () => ({ address: "198.51.100.4" }) },
     );
     expect(await direct.text()).toContain(`<link rel="canonical" href="http://${HOST}/legal"/>`);
   });
@@ -965,7 +965,7 @@ describe("forms", () => {
         },
         body: new URLSearchParams(FIELDS).toString(),
       },
-      { incoming: { socket: { remoteAddress: "172.18.0.5" } } },
+      { requestIP: () => ({ address: "172.18.0.5" }) },
     );
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe("/fr/legal?day=1&sent=contact#form-contact");
@@ -1165,7 +1165,7 @@ describe("hits", () => {
         headers: { host: HOST, "content-type": "text/plain;charset=UTF-8", ...headers },
         body,
       },
-      { incoming: { socket: { remoteAddress: "172.18.0.5" } } },
+      { requestIP: () => ({ address: "172.18.0.5" }) },
     );
 
   it("passes a hit to the server with the event, the visitor's address and user agent", async () => {

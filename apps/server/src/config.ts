@@ -107,7 +107,7 @@ const env = z
     // Rust core binding: napi (the image's native addon); wasm is a fallback when run from source.
     ODEON_CORE_BINDING: z.enum(["napi", "wasm"]).default("napi"),
     // Background jobs. The server runs the worker in-process unless this is false, for
-    // setups that run `node apps/server/src/worker.ts` in a separate container instead.
+    // setups that run `bun apps/server/src/worker.ts` in a separate container instead.
     ODEON_WORKER_ENABLED: z.enum(["true", "false"]).default("true"),
     // Jobs run at once in each of the worker's two lanes, prompt and bulk. Two is the
     // smallest number that leaves a bulk slot free while one organization runs a long job, which

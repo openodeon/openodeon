@@ -1,6 +1,6 @@
-// Small programs the CLI runs inside the install's own containers, piped in on stdin (`node -`),
-// so they use the code and the Node of the image the install runs. They print one JSON line.
-// Plain JavaScript: Node does not strip types from stdin input.
+// Small programs the CLI runs inside the install's own containers, piped in on stdin (`bun run -`),
+// so they use the code and the Bun of the image the install runs. They print one JSON line.
+// Plain JavaScript.
 
 /**
  * Migration status as the image's code sees it. Runs in the `migrate` service (owner URL in

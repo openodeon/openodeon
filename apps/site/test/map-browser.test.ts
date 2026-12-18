@@ -4,10 +4,7 @@
 // (`basemap: none`): its features on the theme's background, from the server's style. Needs
 // `pnpm --filter @openodeon/site exec playwright install chromium` once.
 import { spawn, type ChildProcess } from "node:child_process";
-import { once } from "node:events";
-import type { AddressInfo } from "node:net";
 import { createInterface } from "node:readline";
-import { serve, type ServerType } from "@hono/node-server";
 import { chromium, type Browser } from "@playwright/test";
 import { FIXTURE_MAP_FEATURES, FIXTURE_MAPS } from "@openodeon/schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -32,7 +29,7 @@ const HOST = `festival-demo.${BASE_DOMAIN}`;
 const WAIT = { timeout: 20_000 };
 
 let s: TestServer;
-let api: ServerType;
+let api: ReturnType<typeof Bun.serve>;
 let site: ChildProcess;
 let browser: Browser;
 let origin: string;
@@ -74,14 +71,13 @@ beforeAll(async () => {
   });
   await s.api("POST", `/v1/site/publish?event=${s.seed.eventId}`, {});
   await feedSettled(s.pool);
-  api = serve({
+  api = Bun.serve({
     port: 0,
     hostname: "127.0.0.1",
     fetch: (req, env) =>
       (new URL(req.url).pathname === "/v1/live" ? s.liveApp : s.app).fetch(req, env),
   });
-  await once(api, "listening");
-  const port = await startSite(`http://127.0.0.1:${(api.address() as AddressInfo).port}`);
+  const port = await startSite(`http://127.0.0.1:${api.port}`);
   origin = `http://${HOST}:${port}`;
   browser = await chromium.launch({
     args: [
@@ -96,7 +92,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
   site?.kill("SIGTERM");
-  api?.close();
+  await api?.stop(true);
   await s?.close();
 });
 

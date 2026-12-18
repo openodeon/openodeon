@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 # openodeon website image. Build from the repository root:
 #   docker build -f apps/site/Dockerfile .
+#
+# Node and pnpm build the image; Bun runs it.
 
 FROM node:24-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -30,7 +32,7 @@ RUN --mount=type=cache,id=cargo-registry,sharing=locked,target=/usr/local/cargo/
     esac; \
     pnpm --filter @openodeon/core-node run build --target "$target"
 
-# The renderer is TSX, which Node can't strip: compile it to dist/. Its build also writes the
+# The renderer's build compiles its TSX to dist/, which the site imports, and writes the
 # browser assets (the client runtime, the stylesheet, hashed fonts) to dist/client/.
 FROM base AS renderer
 COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
@@ -39,14 +41,14 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 COPY . .
 RUN pnpm --filter @openodeon/renderer-web run build
 
-# Production dependencies of the site. Everything else runs as TypeScript through type stripping.
+# Production dependencies of the site. Everything else runs as TypeScript.
 FROM base AS deps
 COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --ignore-scripts --filter @openodeon/site...
 COPY . .
 
-FROM node:24-slim AS runtime
+FROM oven/bun:1.4.5-slim AS runtime
 ENV NODE_ENV=production \
     ODEON_SITE_PORT=3001
 WORKDIR /app
@@ -63,10 +65,10 @@ COPY --from=renderer --chown=root:root /app/packages/renderer-web/dist ./package
 COPY --from=napi --chown=root:root /build/crates/bindings-node/package.json \
   /build/crates/bindings-node/index.js /build/crates/bindings-node/*.node ./crates/bindings-node/
 COPY --from=deps --chown=root:root /app/apps/site ./apps/site
-USER node
+USER bun
 EXPOSE 3001
 # Probed every second while it starts, so a start or an upgrade waits for the process and not for
 # the first ten-second probe (Docker Engine 25 and later; an older one probes at ten seconds).
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --start-interval=1s --retries=3 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_SITE_PORT+'/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
-CMD ["node", "apps/site/src/main.ts"]
+  CMD ["bun", "-e", "fetch('http://127.0.0.1:'+process.env.ODEON_SITE_PORT+'/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+CMD ["bun", "apps/site/src/main.ts"]

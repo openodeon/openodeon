@@ -2,22 +2,33 @@ import { readFile } from "node:fs/promises";
 import http from "node:http";
 import net from "node:net";
 import { afterEach, expect, it } from "vitest";
-import { ACCEPTORS, KEEP_ALIVE_MS, listen, somaxconn, type Listening } from "../src/listen.ts";
+import {
+  KEEP_ALIVE_S,
+  listen,
+  listenersFor,
+  MAX_LISTENERS,
+  SOCKET_BACKLOG,
+  somaxconn,
+  type Listening,
+} from "../src/listen.ts";
 
 const open: Listening[] = [];
-afterEach(async () => {
-  await Promise.all(open.splice(0).map((l) => new Promise<void>((r) => l.close(r))));
+afterEach(() => {
+  for (const l of open.splice(0)) l.cut();
 });
 
-function start(backlog = 1024): Promise<{ l: Listening; port: number }> {
-  return new Promise((resolve) => {
-    const l = listen(
-      () => new Response("ok"),
-      { port: 0, hostname: "127.0.0.1", backlog },
-      (info) => resolve({ l, port: info.port }),
-    );
-    open.push(l);
+async function start(
+  fetch: Parameters<typeof listen>[0] = () => new Response("ok"),
+  backlog = 4096,
+): Promise<Listening> {
+  const l = listen(fetch, {
+    port: 0,
+    hostname: "127.0.0.1",
+    backlog,
+    maxBacklog: await somaxconn(),
   });
+  open.push(l);
+  return l;
 }
 
 /** One request on a connection of its own, as a phone opening the app makes. */
@@ -32,56 +43,87 @@ function get(port: number): Promise<string> {
   });
 }
 
-it("serves the app, on several accepting sockets on Linux", async () => {
-  const { l, port } = await start();
-  expect(l.acceptors).toBe(process.platform === "linux" ? ACCEPTORS : 1);
+it("listens on as many sockets as hold the backlog, on Linux", () => {
+  const linux = process.platform === "linux";
+  expect(listenersFor(65_535, 65_535)).toBe(linux ? MAX_LISTENERS : 1);
+  expect(listenersFor(65_535, 4096)).toBe(linux ? 8 : 1);
+  expect(listenersFor(65_535, null)).toBe(linux ? MAX_LISTENERS : 1);
+  expect(listenersFor(1, 4096)).toBe(1);
+  expect(listenersFor(1_000_000, 1_000_000)).toBe(linux ? MAX_LISTENERS : 1);
+});
+
+it("serves the app from every socket", async () => {
+  const l = await start();
+  expect(l.listeners).toBe(listenersFor(4096, await somaxconn()));
+  expect(l.backlog).toBe(l.listeners * Math.min(SOCKET_BACKLOG, (await somaxconn()) ?? Infinity));
   // Enough connections that the kernel hands some to most sockets: each one reaches the app.
   // Fewer than 128, macOS's default somaxconn, which resets connections past it.
-  const bodies = await Promise.all(Array.from({ length: 100 }, () => get(port)));
+  const bodies = await Promise.all(Array.from({ length: 100 }, () => get(l.port)));
   expect(new Set(bodies)).toEqual(new Set(["ok"]));
 });
 
-it("closes once the last connection, from any socket, has closed", async () => {
-  const { l, port } = await start();
-  const sockets = await Promise.all(
-    Array.from(
-      { length: 50 },
-      () =>
-        new Promise<net.Socket>((resolve) => {
-          const s = net.connect({ port, host: "127.0.0.1" }, () => resolve(s));
-        }),
-    ),
-  );
-  // Accepted on the server's side before closing.
-  await new Promise((r) => setTimeout(r, 100));
-  let closed = false;
-  open.splice(open.indexOf(l), 1);
-  const done = new Promise<void>((r) =>
-    l.close(() => {
-      closed = true;
-      r();
-    }),
-  );
-  await new Promise((r) => setTimeout(r, 100));
-  expect(closed).toBe(false);
-  for (const s of sockets) s.destroy();
-  await done;
-  expect(closed).toBe(true);
+it("gives the app the connection's peer", async () => {
+  const l = await start((req, peer) => new Response(peer.requestIP(req)?.address ?? "none"));
+  expect(await get(l.port)).toBe("127.0.0.1");
 });
 
-// The backlog is what holds a burst of connections while the event loop is busy: with Node's
-// default of 511 the kernel drops the SYNs past it and clients retry seconds later.
+it("stops once the requests in flight are answered, and closes idle connections", async () => {
+  let answer = () => {};
+  let asked = () => {};
+  const arrived = new Promise<void>((r) => (asked = r));
+  const l = await start((req) => {
+    if (new URL(req.url).pathname !== "/slow") return new Response("ok");
+    asked();
+    return new Promise<Response>((r) => (answer = () => r(new Response("late"))));
+  });
+  // A keep-alive connection that has been answered and waits for its next request.
+  const idle = net.connect({ port: l.port, host: "127.0.0.1" });
+  const idleClosed = new Promise<void>((r) => idle.once("close", () => r()));
+  await new Promise<void>((resolve) => {
+    idle.once("data", () => resolve());
+    idle.write("GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+  });
+  const slow = fetch(`http://127.0.0.1:${l.port}/slow`);
+  await arrived;
+
+  let stopped = false;
+  open.splice(open.indexOf(l), 1);
+  const done = l.stop().then(() => (stopped = true));
+  await idleClosed;
+  await new Promise((r) => setTimeout(r, 100));
+  expect(stopped).toBe(false);
+  answer();
+  expect(await (await slow).text()).toBe("late");
+  await done;
+  expect(stopped).toBe(true);
+  await expect(get(l.port)).rejects.toThrow();
+});
+
+it("cuts the connections that are left", async () => {
+  const l = await start(() => new Promise<Response>(() => {}));
+  const so = net.connect({ port: l.port, host: "127.0.0.1" });
+  const closed = new Promise<void>((r) => so.once("close", () => r()));
+  await new Promise<void>((r) => so.once("connect", () => r()));
+  so.write("GET / HTTP/1.1\r\nHost: x\r\n\r\n");
+  await new Promise((r) => setTimeout(r, 50));
+  l.cut();
+  await closed;
+});
+
+// The sockets' backlogs hold a burst of connections while the loop computes: past them the
+// kernel drops the SYNs and clients retry seconds later.
 it.runIf(process.platform === "linux")(
   "holds a burst of connections while the event loop is blocked",
   async () => {
     const burst = Math.min(2000, (await somaxconn()) ?? 0);
     if (burst < 1000) return;
-    const { port } = await start(burst + 100);
+    // Twice the burst: the kernel spreads connections over the sockets by a hash, not evenly.
+    const l = await start(undefined, burst * 2);
     const before = await listenDrops();
     const sockets: net.Socket[] = [];
     const connected = Promise.all(
       Array.from({ length: burst }, () => {
-        const s = net.connect({ port, host: "127.0.0.1" });
+        const s = net.connect({ port: l.port, host: "127.0.0.1" });
         sockets.push(s);
         return new Promise<void>((resolve, reject) => {
           s.once("connect", () => resolve());
@@ -107,8 +149,8 @@ async function listenDrops(): Promise<number> {
   return Number(vals[keys.indexOf("ListenDrops")]);
 }
 
-it("keeps an idle connection longer than the two minutes a proxy in front reuses it for", async () => {
-  const { l } = await start();
-  expect(KEEP_ALIVE_MS).toBeGreaterThan(120_000);
-  expect((l.server as http.Server).keepAliveTimeout).toBe(KEEP_ALIVE_MS);
+it("keeps an idle connection longer than the two minutes a proxy in front reuses it for", () => {
+  expect(KEEP_ALIVE_S).toBeGreaterThan(120);
+  // Bun's most.
+  expect(KEEP_ALIVE_S).toBeLessThanOrEqual(255);
 });

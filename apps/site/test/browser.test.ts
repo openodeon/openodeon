@@ -3,11 +3,8 @@
 // Playwright on the event's platform hostname, with the site's real security headers. Needs
 // `pnpm --filter @openodeon/site exec playwright install chromium` once.
 import { spawn, type ChildProcess } from "node:child_process";
-import { once } from "node:events";
 import { get } from "node:http";
-import type { AddressInfo } from "node:net";
 import { createInterface } from "node:readline";
-import { serve, type ServerType } from "@hono/node-server";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { loadClientAssets } from "@openodeon/renderer-web/client-assets";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -39,7 +36,7 @@ const MOBILE = { width: 390, height: 844 };
 const WAIT = { timeout: 10_000 };
 
 let s: TestServer;
-let api: ServerType;
+let api: ReturnType<typeof Bun.serve>;
 let site: ChildProcess;
 let browser: Browser;
 let origin: string;
@@ -112,7 +109,7 @@ beforeAll(async () => {
   await s.api("POST", `/v1/site/publish?event=${s.seed.eventId}`, {});
   await feedSettled(s.pool);
 
-  api = serve({
+  api = Bun.serve({
     port: 0,
     hostname: "127.0.0.1",
     fetch: (req, env) => {
@@ -120,8 +117,7 @@ beforeAll(async () => {
       return (pathname === "/v1/live" ? s.liveApp : s.app).fetch(req, env);
     },
   });
-  await once(api, "listening");
-  const sitePort = await startSite(`http://127.0.0.1:${(api.address() as AddressInfo).port}`);
+  const sitePort = await startSite(`http://127.0.0.1:${api.port}`);
   origin = `http://${HOST}:${sitePort}`;
   // Every name under the test domain is this machine: the site routes by the Host header.
   browser = await chromium.launch({
@@ -132,7 +128,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
   site?.kill("SIGTERM");
-  api?.close();
+  await api?.stop(true);
   await s?.close();
 });
 

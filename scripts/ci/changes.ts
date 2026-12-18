@@ -107,6 +107,7 @@ const EVERYTHING = [
   "turbo.json",
   "tsconfig.base.json",
   ".nvmrc",
+  ".bun-version",
 ];
 
 /**

@@ -9,17 +9,16 @@
     ".": "./src/app.ts"
   },
   "scripts": {
-    "dev": "node --watch src/main.ts",
-    "start": "node src/main.ts",
-    "worker": "node src/worker.ts",
-    "test": "vitest run",
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "worker": "bun src/worker.ts",
+    "test": "bun --bun vitest run",
     "typecheck": "tsc -p .",
     "openapi": "node scripts/openapi.ts generate",
     "openapi:check": "node scripts/openapi.ts check"
   },
   "dependencies": {
     "@better-auth/oauth-provider": "catalog:",
-    "@hono/node-server": "catalog:",
     "@hono/zod-openapi": "catalog:",
     "@modelcontextprotocol/server": "catalog:",
     "@openodeon/core": "workspace:*",
@@ -43,6 +42,7 @@
     "@openodeon/document": "workspace:*",
     "@openodeon/map-style": "workspace:*",
     "@testcontainers/postgresql": "catalog:",
+    "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "@types/nodemailer": "catalog:",
     "@types/pg": "catalog:",
