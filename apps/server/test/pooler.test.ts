@@ -317,6 +317,10 @@ describe("a database that refuses connections", () => {
         [refused],
       );
       await waitFor(async () => (await backends(refused)) === 0);
+      // The pool drops a connection that was cut when it reads the end of its socket, which
+      // comes some milliseconds after the database has let go of it. A result written on a
+      // connection the pool still held would be lost, and that is not what is tested here.
+      await sleep(250);
       logs.length = 0;
       finish();
       await waitFor(async () =>
