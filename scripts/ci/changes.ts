@@ -137,6 +137,7 @@ const UNREAD = [
   "assets/",
   "knip.json",
   "scripts/api/",
+  "scripts/bench/",
   "scripts/contract/",
   "scripts/fetch-country-db.sh",
   "scripts/license/",
