@@ -79,6 +79,24 @@ export function dayStart(format: TimeFormat, date: string): number | null {
 }
 
 /**
+ * The formats made so far, by locale and options. Making one costs far more than using it, and
+ * every page of an event asks for the same eight.
+ */
+const formats = new Map<string, Intl.DateTimeFormat>();
+
+function dateTimeFormat(tag: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const id = `${tag}\n${JSON.stringify(options)}`;
+  let format = formats.get(id);
+  if (!format) {
+    // Locales and time zones are the install's events': few. The bound is for the unforeseen.
+    if (formats.size >= 1000) formats.clear();
+    format = new Intl.DateTimeFormat(tag, options);
+    formats.set(id, format);
+  }
+  return format;
+}
+
+/**
  * `dayStartsAt` is the event's (`HH:MM`): when a festival day starts, midnight by default. With
  * `currentYear`, a day of another year is labelled with its year ("Friday 9 July 2027"); without
  * it, days never are (an edition's days need none).
@@ -90,15 +108,15 @@ export function timeFormat(
   currentYear?: number,
 ): TimeFormat {
   const tag = safeLocale(locale);
-  const key = new Intl.DateTimeFormat("en-US", {
+  const key = dateTimeFormat("en-US", {
     timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
   });
   const labels = (options: Intl.DateTimeFormatOptions) => {
-    const plain = new Intl.DateTimeFormat(tag, options);
-    const withYear = new Intl.DateTimeFormat(tag, { ...options, year: "numeric" });
+    const plain = dateTimeFormat(tag, options);
+    const withYear = dateTimeFormat(tag, { ...options, year: "numeric" });
     return (at: Date, year: number) =>
       (currentYear !== undefined && year !== currentYear ? withYear : plain).format(at);
   };
@@ -106,8 +124,8 @@ export function timeFormat(
   const day = labels({ ...dayOptions, timeZone });
   const date = labels({ ...dayOptions, timeZone: "UTC" });
   const month = labels({ month: "long", timeZone: "UTC" });
-  const time = new Intl.DateTimeFormat(tag, { timeZone, timeStyle: "short" });
-  const full = new Intl.DateTimeFormat(tag, { timeZone, dateStyle: "long" });
+  const time = dateTimeFormat(tag, { timeZone, timeStyle: "short" });
+  const full = dateTimeFormat(tag, { timeZone, dateStyle: "long" });
   return {
     time: (instant) => time.format(new Date(instant)),
     date: (instant) => full.format(new Date(instant)),
