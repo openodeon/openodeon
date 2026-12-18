@@ -9,9 +9,10 @@
  * prompt pool's scheduler; either pool runs them according to their lane.
  *
  * Both lanes share one Postgres pool for graphile-worker's own queries (take a job, record its
- * result, the schedule), which retries its connects: graphile-worker records a result without
- * anyone waiting for it, so a connect that failed for good would be an unhandled rejection and a
- * job left locked for hours.
+ * result, the schedule). graphile-worker records a result without anyone waiting for it, so one
+ * that failed for good would be an unhandled rejection and a job left locked for hours: the pool
+ * retries its connects, and sends the statement that records a result again when its connection
+ * was cut (a restart or a failover of the database cuts them all). See `SENT_AGAIN`.
  *
  * graphile-worker hears of a new job by LISTEN on a connection of that pool. Through a
  * transaction pooler no notification arrives, so the process's direct listener (live/listener.ts)
@@ -62,6 +63,28 @@ export class WorkerSchemaPending extends Error {
   readonly code = "jobs_schema_pending";
 }
 
+/**
+ * graphile-worker's statements that the pool sends again when their connection was cut. Each
+ * changes nothing when it runs a second time:
+ *
+ * - The two that record a result: the delete of a job that succeeded and the update of one that
+ *   failed (its error, its next run, its lock taken off), each alone or ahead of the unlocking of
+ *   the job's queue. They name the job by id, and the update only a job this worker still holds.
+ * - The two a worker reads its tasks' ids with before its first job: the insert of the names
+ *   that are missing, and the select. graphile-worker keeps their failure for good, and the
+ *   worker would take no job until the process starts again.
+ *
+ * The statement that takes jobs is not one of them: sent twice, the jobs of the answer that was
+ * lost stay locked.
+ */
+const SENT_AGAIN = [
+  /^(with j as \(\s*)?delete from \S+\._private_jobs as jobs\s/,
+  /^(with j as \(\s*)?update \S+\._private_jobs as jobs\s+set\s+last_error = /,
+  /^insert into \S+\._private_tasks as tasks \(identifier\) select /,
+  /^select id, identifier from \S+\._private_tasks as tasks where /,
+];
+const sentAgain = (text: string) => SENT_AGAIN.some((statement) => statement.test(text));
+
 /** graphile-worker logs prose; our log lines are codes, so its messages go in a field. */
 function workerLogger(log: Logger, lane: Lane) {
   return new WorkerLogger((scope) => (level, message) => {
@@ -94,6 +117,7 @@ export async function startWorker(o: WorkerOptions): Promise<WorkerHandle> {
     pooled: o.pooled ?? false,
     max: lanes.length + Math.max(2, o.concurrency),
     retryConnect: true,
+    resend: sentAgain,
   });
   const workerPools = new Set<WorkerPool>();
   const events: WorkerEvents = new EventEmitter();

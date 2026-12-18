@@ -317,10 +317,6 @@ describe("a database that refuses connections", () => {
         [refused],
       );
       await waitFor(async () => (await backends(refused)) === 0);
-      // The pool drops a connection that was cut when it reads the end of its socket, which
-      // comes some milliseconds after the database has let go of it. A result written on a
-      // connection the pool still held would be lost, and that is not what is tested here.
-      await sleep(250);
       logs.length = 0;
       finish();
       await waitFor(async () =>
@@ -334,6 +330,72 @@ describe("a database that refuses connections", () => {
     } finally {
       await owner.query(`ALTER ROLE ${refused} CONNECTION LIMIT -1`);
       await w.stop();
+      process.off("unhandledRejection", onUnhandled);
+    }
+  }, 60_000);
+
+  it("the worker records every job's result while its connections are cut", async () => {
+    const unhandled: unknown[] = [];
+    const onUnhandled = (reason: unknown) => unhandled.push(reason);
+    process.on("unhandledRejection", onUnhandled);
+    const JOBS = 200;
+    const ran = new Set<number>();
+    // One job in five fails: graphile-worker deletes a job that succeeded and keeps one that
+    // failed, with its error and without its lock.
+    const fails = (id: number) => id % 5 === 0;
+    const short = defineTask({
+      name: "test.short",
+      scope: "instance",
+      payload: z.object({ id: z.number() }),
+      async run({ id }) {
+        ran.add(id);
+        await sleep(1 + (id % 4));
+        if (fails(id)) throw new Error("failed");
+      },
+    });
+    const jobs = createJobs({ db: s.db, log, tasks: [short] });
+    const w = await startWorker({
+      connectionString: refusedUrl,
+      pool: s.pool,
+      jobs,
+      log,
+      concurrency: 4,
+      pollInterval: 50,
+    });
+    // From the worker's first statements on, which read its tasks' ids.
+    let cutting = true;
+    const cutter = (async () => {
+      const until = Date.now() + 3_000;
+      while (cutting && Date.now() < until) {
+        await owner.query(
+          "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename = $1",
+          [refused],
+        );
+        await sleep(40);
+      }
+    })();
+    try {
+      logs.length = 0;
+      for (let id = 0; id < JOBS; id++) await jobs.enqueue(short, { id });
+      await waitFor(async () => ran.size === JOBS);
+      cutting = false;
+      await cutter;
+      const failed = Array.from({ length: JOBS }, (_, id) => id).filter(fails).length;
+      await waitFor(async () => {
+        const { rows } = await owner.query<{ locked: boolean; error: string | null }>(
+          "SELECT locked_at IS NOT NULL AS locked, last_error AS error FROM graphile_worker.jobs",
+        );
+        return rows.length === failed && rows.every((row) => !row.locked && row.error === "failed");
+      });
+      // Some of the results were written on a connection that had just been cut.
+      expect(logs.some((l) => l.event === "db.query_resent" && l.pool === "worker")).toBe(true);
+      expect(w.state()).toBe("running");
+      expect(unhandled).toEqual([]);
+    } finally {
+      cutting = false;
+      await cutter;
+      await w.stop();
+      await owner.query("DELETE FROM graphile_worker._private_jobs");
       process.off("unhandledRejection", onUnhandled);
     }
   }, 60_000);
