@@ -74,8 +74,10 @@ beforeAll(async () => {
   api = Bun.serve({
     port: 0,
     hostname: "127.0.0.1",
-    fetch: (req, env) =>
-      (new URL(req.url).pathname === "/v1/live" ? s.liveApp : s.app).fetch(req, env),
+    fetch: (req, server) =>
+      (new URL(req.url).pathname === "/v1/live" ? s.liveApp : s.app).fetch(req, {
+        address: () => server.requestIP(req)?.address,
+      }),
   });
   const port = await startSite(`http://127.0.0.1:${api.port}`);
   origin = `http://${HOST}:${port}`;

@@ -11,6 +11,7 @@ import {
   type OAuthTokens,
 } from "@modelcontextprotocol/client";
 import pg from "pg";
+import { listen } from "../../src/listen.ts";
 import type { MediaOptions } from "../../src/media/index.ts";
 import { localFiles, testServer } from "../helpers.ts";
 
@@ -29,7 +30,8 @@ export async function startMcpServer(media?: Omit<MediaOptions, "baseUrl" | "sec
     baseUrl: base,
     media: { baseUrl: base, ...media },
   });
-  const http = Bun.serve({ fetch: s.app.fetch, port, hostname: "127.0.0.1" });
+  // The server's own listener, which hands the app each connection's peer.
+  const http = listen(s.app.fetch, { port, hostname: "127.0.0.1", backlog: 512 });
 
   /** SQL as the owner, as `odeon` runs it. */
   const owner = async <T extends pg.QueryResultRow = any>(sql: string, params: unknown[] = []) => {
@@ -55,7 +57,7 @@ export async function startMcpServer(media?: Omit<MediaOptions, "baseUrl" | "sec
     owner,
     setMcp,
     close: async () => {
-      await http.stop(true);
+      http.cut();
       await s.close();
     },
   };

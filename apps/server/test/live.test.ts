@@ -9,6 +9,7 @@ import { FEED_CHANNEL } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.ts";
+import { listen } from "../src/listen.ts";
 import { LiveHub, startLive, type Live } from "../src/live/index.ts";
 import { startFeedListener } from "../src/live/listener.ts";
 import { createLogger } from "../src/log.ts";
@@ -449,8 +450,8 @@ describe("GET /v1/live", () => {
 
   it("closes the connection of a refused stream", async () => {
     const { app } = liveApp({ maxSubscribers: 0 });
-    const server = Bun.serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
-    const port = server.port!;
+    const server = listen(app.fetch, { port: 0, hostname: "127.0.0.1", backlog: 512 });
+    const port = server.port;
     try {
       // One request on a keep-alive connection the client leaves open: the server closes it.
       const req = `GET /v1/live?edition=${editionA} HTTP/1.1\r\nHost: x\r\nConnection: keep-alive\r\n\r\n`;
@@ -467,7 +468,7 @@ describe("GET /v1/live", () => {
       expect(text).toMatch(/\r\nretry-after: (3\d|4\d|5\d|60)\r\n/i);
       expect(text).toContain('{"error":{"code":"live_full"}}');
     } finally {
-      await server.stop(true);
+      server.cut();
     }
   });
 
@@ -535,8 +536,8 @@ describe("GET /v1/live", () => {
 
   it("streams over a real socket", async () => {
     const { app } = liveApp({ heartbeatMs: 50 });
-    const server = Bun.serve({ fetch: app.fetch, port: 0, hostname: "127.0.0.1" });
-    const port = server.port!;
+    const server = listen(app.fetch, { port: 0, hostname: "127.0.0.1", backlog: 512 });
+    const port = server.port;
     const ac = new AbortController();
     try {
       const res = await fetch(`http://127.0.0.1:${port}/v1/live?edition=${editionA}`, {
@@ -549,7 +550,7 @@ describe("GET /v1/live", () => {
       expect(await r.frame()).toEqual({ comment: "heartbeat" });
     } finally {
       ac.abort();
-      await server.stop(true);
+      server.cut();
     }
   });
 });
