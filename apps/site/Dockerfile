@@ -18,7 +18,7 @@ ENV RUSTUP_TOOLCHAIN=1.99.1 CARGO_TARGET_DIR=/build/target \
     PNPM_HOME=/pnpm PATH=/pnpm:$PATH COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 COPY --from=base /usr/local /usr/local
 WORKDIR /build
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --filter @openodeon/core-node
 COPY Cargo.toml Cargo.lock ./
@@ -35,7 +35,7 @@ RUN --mount=type=cache,id=cargo-registry,sharing=locked,target=/usr/local/cargo/
 # The renderer's build compiles its TSX to dist/, which the site imports, and writes the
 # browser assets (the client runtime, the stylesheet, hashed fonts) to dist/client/.
 FROM base AS renderer
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --filter @openodeon/renderer-web...
 COPY . .
@@ -43,7 +43,7 @@ RUN pnpm --filter @openodeon/renderer-web run build
 
 # Production dependencies of the site. Everything else runs as TypeScript.
 FROM base AS deps
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --ignore-scripts --filter @openodeon/site...
 COPY . .

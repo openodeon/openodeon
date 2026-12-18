@@ -115,3 +115,10 @@ catalog:
   "@maplibre/maplibre-gl-style-spec": ^26.9.0
   fontkit: ^3.0.0
   wawoff2: ^2.0.1
+
+# drizzle-orm's node-postgres transaction gives its connection back to the pool when `begin`
+# fails, and as broken when the rollback fails too. Unpatched, a `begin` on a connection that
+# was cut leaves it checked out for good. The images' build stages copy `patches` before they
+# install.
+patchedDependencies:
+  drizzle-orm: patches/drizzle-orm.patch

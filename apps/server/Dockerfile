@@ -21,7 +21,7 @@ ENV RUSTUP_TOOLCHAIN=1.99.1 CARGO_TARGET_DIR=/build/target \
     PNPM_HOME=/pnpm PATH=/pnpm:$PATH COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 COPY --from=base /usr/local /usr/local
 WORKDIR /build
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --filter @openodeon/core-node
 COPY Cargo.toml Cargo.lock ./
@@ -89,7 +89,7 @@ RUN --network=none --mount=type=cache,id=cargo-registry,sharing=locked,target=/u
 # here, only its files reach the runtime image. The site editor's engine needs the wasm module
 # and the renderer's client build.
 FROM base AS admin
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --filter @openodeon/admin...
 COPY . .
@@ -101,7 +101,7 @@ RUN pnpm --filter @openodeon/sdk run build \
 # Production dependencies of the server and the workspace packages it uses. Bun runs the
 # TypeScript sources directly, so there is no build step.
 FROM base AS deps
-COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml **/package.json ./
+COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches **/package.json ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --ignore-scripts --filter @openodeon/server...
 COPY . .
