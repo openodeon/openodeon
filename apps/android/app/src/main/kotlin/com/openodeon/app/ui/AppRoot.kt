@@ -8,7 +8,6 @@ import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import kotlinx.coroutines.Dispatchers
@@ -295,8 +294,6 @@ fun AppRoot(
                     requestPermission = askPermission,
                     openSystemSettings = { openNotificationSettings(context) },
                     setLeadMinutes = { scope.launch { services.setLeadMinutes(it) } },
-                    deleteData = services::deleteData,
-                    resume = services.devices::resume,
                 )
             } else {
                 null

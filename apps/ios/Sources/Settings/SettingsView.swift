@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Settings: favorites, the content language among the event's locales (switching shows that
-/// locale's stored content and syncs it) and the clock times are written on, notifications and reminders, privacy (the usage counters' switch, deleting this install's data on the server), and about:
+/// locale's stored content and syncs it) and the clock times are written on, notifications and reminders, privacy (the usage counters' switch), and about:
 /// the app's version, its content's and where its source is published. Groups of rows on a
 /// grouped page, as on the More tab, each header above its group.
 struct SettingsView: View {
@@ -59,8 +59,8 @@ struct SettingsView: View {
                 if let push = model.push {
                     NotificationsSection(model: model, push: push)
                 }
-                if model.devices != nil || model.measurement?.switchShown == true {
-                    PrivacySection(model: model, devices: model.devices)
+                if let measurement = model.measurement, measurement.switchShown {
+                    PrivacySection(model: model, measurement: measurement)
                 }
                 RowGroup(header: t("app.settings.about")) {
                     GroupRow(t("app.settings.version")) { RowValue("\(model.client.version) (\(model.client.build))") }

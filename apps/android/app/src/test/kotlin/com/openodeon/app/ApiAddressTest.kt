@@ -16,6 +16,7 @@ import com.openodeon.app.content.MediaUrls
 import com.openodeon.app.device.DeviceClient
 import com.openodeon.app.device.DeviceException
 import com.openodeon.app.device.DeviceIdentity
+import com.openodeon.app.device.DeviceProfile
 import com.openodeon.app.sync.ApiAddress
 import com.openodeon.app.sync.PointerSource
 import com.openodeon.app.sync.SyncClient
@@ -146,8 +147,8 @@ class ApiAddressTest {
         stub.handler = { ok() }
         PointerSource(SyncClient(address, Fixtures.client, stub.client()), event).check("en", null)
         assertEquals(event, stub.requests.single().header(ApiAddress.EVENT_HEADER))
-        stub.handler = { Stub.Reply(status = 204, body = ByteArray(0)) }
-        DeviceClient(address, Fixtures.client, stub.client()).delete(DeviceIdentity("d", "secret"))
+        stub.handler = { ok() }
+        DeviceClient(address, Fixtures.client, stub.client()).update(DeviceIdentity("d", "secret"), DeviceProfile("0.1.0", 1, "en", null, null, false))
         assertEquals(event, stub.requests.single().header(ApiAddress.EVENT_HEADER))
         // An address without an event (openodeon Go's) sends none.
         stub.handler = { ok() }
@@ -169,7 +170,7 @@ class ApiAddressTest {
         }
         val address = ApiAddress("http://127.0.0.1:${old.address.port}".toHttpUrl(), event)
         val failed = runCatching {
-            DeviceClient(address, Fixtures.client, OkHttpClient()).delete(DeviceIdentity("d", "secret"))
+            DeviceClient(address, Fixtures.client, OkHttpClient()).update(DeviceIdentity("d", "secret"), DeviceProfile("0.1.0", 1, "en", null, null, false))
         }.exceptionOrNull()
         assertEquals(308, (failed as DeviceException).status)
         assertEquals("event_moved", failed.code)

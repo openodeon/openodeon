@@ -12,9 +12,8 @@ import javax.crypto.spec.GCMParameterSpec
 import kotlinx.serialization.serializer
 
 /**
- * Where the install's id and secret are kept between launches, and whether the attendee deleted
- * their data (no registration until they ask to sync again). Both live outside the offline store,
- * so a store rebuilt after corruption neither forgets the identity nor registers a paused install.
+ * Where the install's id and secret are kept between launches: outside the offline store, so a
+ * store rebuilt after corruption does not forget the identity.
  */
 interface IdentityStore {
     fun load(): DeviceIdentity?
@@ -22,16 +21,11 @@ interface IdentityStore {
     fun save(identity: DeviceIdentity)
 
     fun clear()
-
-    fun paused(): Boolean
-
-    fun setPaused(paused: Boolean)
 }
 
 /** In memory only: tests, and a build whose Keystore cannot be used. */
 class MemoryIdentityStore(
     @Volatile private var identity: DeviceIdentity? = null,
-    @Volatile private var paused: Boolean = false,
 ) : IdentityStore {
     override fun load() = identity
 
@@ -42,12 +36,6 @@ class MemoryIdentityStore(
     override fun clear() {
         identity = null
     }
-
-    override fun paused() = paused
-
-    override fun setPaused(paused: Boolean) {
-        this.paused = paused
-    }
 }
 
 /**
@@ -55,12 +43,9 @@ class MemoryIdentityStore(
  * `noBackupFilesDir`. The key never leaves the Keystore and is not part of any backup or device
  * transfer, and the file is not either (`android:allowBackup="false"` and
  * `res/xml/data_extraction_rules.xml`): an install is one device, so a restored or copied phone
- * registers anew. A file the key cannot open (the key was lost) reads as no identity. The paused
- * mark is a second file beside it (`<file>.paused`), sealed the same way; it counts by being there,
- * so a lost key never registers an install whose data was deleted.
+ * registers anew. A file the key cannot open (the key was lost) reads as no identity.
  */
 class KeystoreIdentityStore(private val file: File, alias: String = KeystoreSeal.DEVICE_ALIAS) : IdentityStore {
-    private val pausedFile = File(file.path + ".paused")
     private val seal = KeystoreSeal(alias)
 
     override fun load(): DeviceIdentity? = seal.open(file)?.let {
@@ -72,16 +57,6 @@ class KeystoreIdentityStore(private val file: File, alias: String = KeystoreSeal
 
     override fun clear() {
         file.delete()
-    }
-
-    override fun paused(): Boolean = pausedFile.isFile
-
-    override fun setPaused(paused: Boolean) {
-        if (paused) seal.seal(pausedFile, PAUSED.encodeToByteArray()) else pausedFile.delete()
-    }
-
-    private companion object {
-        const val PAUSED = "paused"
     }
 }
 

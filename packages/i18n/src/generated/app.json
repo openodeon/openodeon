@@ -176,7 +176,7 @@
     "app.measurement.ask.no": ["No thanks"],
     "app.measurement.ask.title": ["Help the event with anonymous statistics?"],
     "app.measurement.ask.yes": ["Allow"],
-    "app.measurement.switch": ["Count my use in the event's statistics"],
+    "app.measurement.switch": ["Usage statistics"],
     "app.news.more": ["Show more"],
     "app.news.pinned": ["Pinned"],
     "app.noContent": ["Nothing to show yet"],
@@ -190,23 +190,6 @@
     "app.places.kind.room": ["Rooms"],
     "app.places.kind.stage": ["Stages"],
     "app.places.kind.venue": ["Venues"],
-    "app.privacy.delete.cancel": ["Cancel"],
-    "app.privacy.delete.confirm": ["Delete"],
-    "app.privacy.delete.done": [
-      "Your data was deleted from the event's server. This phone no longer syncs with it."
-    ],
-    "app.privacy.delete.failed": ["Could not reach the event's server. Try again later."],
-    "app.privacy.delete.message": [
-      "This removes this phone's registration, its favorites, its notification settings, the email address you verified and its record of your tickets from the event's server. Your favorites and tickets stay on this phone."
-    ],
-    "app.privacy.delete.title": ["Delete my data on this event's server"],
-    "app.privacy.hint": [
-      "The event's server keeps your favorites and notification settings so it can send you notifications. No account, no name."
-    ],
-    "app.privacy.measurement": [
-      "The app counts which screens and pages are opened and sends the event totals only, with nothing that identifies you or this phone."
-    ],
-    "app.privacy.resume": ["Sync with the event's server again"],
     "app.privacy.title": ["Privacy"],
     "app.push.channel.description": ["News and updates from the organizers"],
     "app.push.channel.name": ["Announcements"],
@@ -597,9 +580,6 @@
     "app.tickets.claim.notFound": [
       "This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them."
     ],
-    "app.tickets.claim.paused": [
-      "This phone no longer syncs with the event's server. Turn syncing back on in Settings to save tickets."
-    ],
     "app.tickets.claim.unavailable": [
       "The event's server cannot save tickets right now. The link is kept and tried again later."
     ],
@@ -945,7 +925,7 @@
     "app.measurement.ask.no": ["Non merci"],
     "app.measurement.ask.title": ["Aider l’événement avec des statistiques anonymes ?"],
     "app.measurement.ask.yes": ["Autoriser"],
-    "app.measurement.switch": ["Compter mon utilisation dans les statistiques de l’événement"],
+    "app.measurement.switch": ["Statistiques d’utilisation"],
     "app.news.more": ["Afficher plus"],
     "app.news.pinned": ["Épinglé"],
     "app.noContent": ["Rien à afficher pour l’instant"],
@@ -959,25 +939,6 @@
     "app.places.kind.room": ["Salles"],
     "app.places.kind.stage": ["Scènes"],
     "app.places.kind.venue": ["Lieux"],
-    "app.privacy.delete.cancel": ["Annuler"],
-    "app.privacy.delete.confirm": ["Supprimer"],
-    "app.privacy.delete.done": [
-      "Vos données ont été supprimées du serveur de l’événement. Ce téléphone ne se synchronise plus avec lui."
-    ],
-    "app.privacy.delete.failed": [
-      "Impossible de joindre le serveur de l’événement. Réessayez plus tard."
-    ],
-    "app.privacy.delete.message": [
-      "Cela retire du serveur de l’événement l’inscription de ce téléphone, ses favoris, ses réglages de notification, l’adresse e-mail que vous avez vérifiée et son relevé de vos billets. Vos favoris et vos billets restent sur ce téléphone."
-    ],
-    "app.privacy.delete.title": ["Supprimer mes données sur le serveur de l’événement"],
-    "app.privacy.hint": [
-      "Le serveur de l’événement garde vos favoris et vos réglages de notification pour pouvoir vous envoyer des notifications. Sans compte, sans nom."
-    ],
-    "app.privacy.measurement": [
-      "L’application compte les écrans et les pages ouverts et n’envoie à l’événement que des totaux, sans rien qui vous identifie, ni vous ni ce téléphone."
-    ],
-    "app.privacy.resume": ["Synchroniser à nouveau avec le serveur de l’événement"],
     "app.privacy.title": ["Confidentialité"],
     "app.push.channel.description": ["Nouvelles et informations des organisateurs"],
     "app.push.channel.name": ["Annonces"],
@@ -1394,9 +1355,6 @@
     "app.tickets.claim.notFound": [
       "Ce lien n'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l'e-mail de votre commande les ouvre."
     ],
-    "app.tickets.claim.paused": [
-      "Ce téléphone ne se synchronise plus avec le serveur de l'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets."
-    ],
     "app.tickets.claim.unavailable": [
       "Le serveur de l'événement ne peut pas enregistrer de billets pour l'instant. Le lien est gardé et réessayé plus tard."
     ],
@@ -1744,7 +1702,7 @@
     "app.measurement.ask.no": ["No, gracias"],
     "app.measurement.ask.title": ["¿Ayudar al evento con estadísticas anónimas?"],
     "app.measurement.ask.yes": ["Permitir"],
-    "app.measurement.switch": ["Contar mi uso en las estadísticas del evento"],
+    "app.measurement.switch": ["Estadísticas de uso"],
     "app.news.more": ["Mostrar más"],
     "app.news.pinned": ["Fijado"],
     "app.noContent": ["Aún no hay nada que mostrar"],
@@ -1758,25 +1716,6 @@
     "app.places.kind.room": ["Salas"],
     "app.places.kind.stage": ["Escenarios"],
     "app.places.kind.venue": ["Recintos"],
-    "app.privacy.delete.cancel": ["Cancelar"],
-    "app.privacy.delete.confirm": ["Borrar"],
-    "app.privacy.delete.done": [
-      "Tus datos se borraron del servidor del evento. Este teléfono ya no se sincroniza con él."
-    ],
-    "app.privacy.delete.failed": [
-      "No se pudo conectar con el servidor del evento. Inténtalo más tarde."
-    ],
-    "app.privacy.delete.message": [
-      "Se borrarán del servidor del evento el registro de este teléfono, sus favoritos, sus ajustes de notificaciones, la dirección de correo que verificaste y su registro de tus entradas. Tus favoritos y tus entradas se quedan en este teléfono."
-    ],
-    "app.privacy.delete.title": ["Borrar mis datos del servidor del evento"],
-    "app.privacy.hint": [
-      "El servidor del evento guarda tus favoritos y tus ajustes de notificaciones para poder enviarte notificaciones. Sin cuenta, sin nombre."
-    ],
-    "app.privacy.measurement": [
-      "La app cuenta qué pantallas y páginas se abren y solo envía totales al evento, sin nada que te identifique a ti ni a este teléfono."
-    ],
-    "app.privacy.resume": ["Volver a sincronizar con el servidor del evento"],
     "app.privacy.title": ["Privacidad"],
     "app.push.channel.description": ["Novedades e información de los organizadores"],
     "app.push.channel.name": ["Avisos"],
@@ -2183,9 +2122,6 @@
     "app.tickets.claim.notFound": [
       "Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre."
     ],
-    "app.tickets.claim.paused": [
-      "Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas."
-    ],
     "app.tickets.claim.unavailable": [
       "El servidor del evento no puede guardar entradas ahora. El enlace se guarda y se reintenta más tarde."
     ],
@@ -2539,7 +2475,7 @@
     "app.measurement.ask.no": ["Nein danke"],
     "app.measurement.ask.title": ["Der Veranstaltung mit anonymer Statistik helfen?"],
     "app.measurement.ask.yes": ["Erlauben"],
-    "app.measurement.switch": ["Meine Nutzung in der Statistik der Veranstaltung zählen"],
+    "app.measurement.switch": ["Nutzungsstatistik"],
     "app.news.more": ["Mehr anzeigen"],
     "app.news.pinned": ["Angeheftet"],
     "app.noContent": ["Noch nichts zu sehen"],
@@ -2553,25 +2489,6 @@
     "app.places.kind.room": ["Räume"],
     "app.places.kind.stage": ["Bühnen"],
     "app.places.kind.venue": ["Veranstaltungsorte"],
-    "app.privacy.delete.cancel": ["Abbrechen"],
-    "app.privacy.delete.confirm": ["Löschen"],
-    "app.privacy.delete.done": [
-      "Deine Daten wurden vom Server der Veranstaltung gelöscht. Dieses Telefon synchronisiert sich nicht mehr mit ihm."
-    ],
-    "app.privacy.delete.failed": [
-      "Der Server der Veranstaltung ist nicht erreichbar. Versuche es später noch einmal."
-    ],
-    "app.privacy.delete.message": [
-      "Damit werden die Registrierung dieses Telefons, seine Favoriten und Mitteilungseinstellungen, die bestätigte E-Mail-Adresse und der Vermerk deiner Tickets vom Server der Veranstaltung entfernt. Deine Favoriten und Tickets bleiben auf diesem Telefon."
-    ],
-    "app.privacy.delete.title": ["Meine Daten auf dem Server der Veranstaltung löschen"],
-    "app.privacy.hint": [
-      "Der Server der Veranstaltung speichert deine Favoriten und Mitteilungseinstellungen, um dir Mitteilungen senden zu können. Ohne Konto, ohne Namen."
-    ],
-    "app.privacy.measurement": [
-      "Die App zählt, welche Bildschirme und Seiten geöffnet werden, und sendet der Veranstaltung nur Summen, ohne etwas, das dich oder dieses Telefon erkennbar macht."
-    ],
-    "app.privacy.resume": ["Wieder mit dem Server der Veranstaltung synchronisieren"],
     "app.privacy.title": ["Datenschutz"],
     "app.push.channel.description": ["Neuigkeiten und Hinweise der Veranstalter"],
     "app.push.channel.name": ["Ankündigungen"],
@@ -2995,9 +2912,6 @@
     "app.tickets.claim.notFound": [
       "Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie."
     ],
-    "app.tickets.claim.paused": [
-      "Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern."
-    ],
     "app.tickets.claim.unavailable": [
       "Der Server der Veranstaltung kann gerade keine Tickets speichern. Der Link wird aufbewahrt und später erneut versucht."
     ],
@@ -3353,7 +3267,7 @@
     "app.measurement.ask.no": ["No, grazie"],
     "app.measurement.ask.title": ["Aiutare l’evento con statistiche anonime?"],
     "app.measurement.ask.yes": ["Consenti"],
-    "app.measurement.switch": ["Conta il mio utilizzo nelle statistiche dell’evento"],
+    "app.measurement.switch": ["Statistiche di utilizzo"],
     "app.news.more": ["Mostra altro"],
     "app.news.pinned": ["In evidenza"],
     "app.noContent": ["Ancora niente da mostrare"],
@@ -3367,25 +3281,6 @@
     "app.places.kind.room": ["Sale"],
     "app.places.kind.stage": ["Palchi"],
     "app.places.kind.venue": ["Luoghi"],
-    "app.privacy.delete.cancel": ["Annulla"],
-    "app.privacy.delete.confirm": ["Elimina"],
-    "app.privacy.delete.done": [
-      "I tuoi dati sono stati eliminati dal server dell’evento. Questo telefono non si sincronizza più con esso."
-    ],
-    "app.privacy.delete.failed": [
-      "Impossibile raggiungere il server dell’evento. Riprova più tardi."
-    ],
-    "app.privacy.delete.message": [
-      "Verranno rimossi dal server dell’evento la registrazione di questo telefono, i suoi preferiti, le impostazioni delle notifiche, l’indirizzo email che hai verificato e il suo elenco dei tuoi biglietti. I tuoi preferiti e i tuoi biglietti restano su questo telefono."
-    ],
-    "app.privacy.delete.title": ["Elimina i miei dati dal server dell’evento"],
-    "app.privacy.hint": [
-      "Il server dell’evento conserva i tuoi preferiti e le impostazioni delle notifiche per poterti inviare notifiche. Nessun account, nessun nome."
-    ],
-    "app.privacy.measurement": [
-      "L’app conta quali schermate e pagine vengono aperte e invia all’evento solo i totali, senza nulla che identifichi te o questo telefono."
-    ],
-    "app.privacy.resume": ["Sincronizza di nuovo con il server dell’evento"],
     "app.privacy.title": ["Privacy"],
     "app.push.channel.description": ["Novità e aggiornamenti dagli organizzatori"],
     "app.push.channel.name": ["Annunci"],
@@ -3803,9 +3698,6 @@
     "app.tickets.claim.notFound": [
       "Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell'e-mail dell'ordine li apre."
     ],
-    "app.tickets.claim.paused": [
-      "Questo telefono non si sincronizza più con il server dell'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti."
-    ],
     "app.tickets.claim.unavailable": [
       "Il server dell'evento non può salvare biglietti in questo momento. Il link è conservato e riprovato più tardi."
     ],
@@ -4155,7 +4047,7 @@
     "app.measurement.ask.no": ["Nee, bedankt"],
     "app.measurement.ask.title": ["Het evenement helpen met anonieme statistieken?"],
     "app.measurement.ask.yes": ["Toestaan"],
-    "app.measurement.switch": ["Mijn gebruik meetellen in de statistieken van het evenement"],
+    "app.measurement.switch": ["Gebruiksstatistieken"],
     "app.news.more": ["Meer tonen"],
     "app.news.pinned": ["Vastgezet"],
     "app.noContent": ["Nog niets te zien"],
@@ -4169,25 +4061,6 @@
     "app.places.kind.room": ["Zalen"],
     "app.places.kind.stage": ["Podia"],
     "app.places.kind.venue": ["Locaties"],
-    "app.privacy.delete.cancel": ["Annuleren"],
-    "app.privacy.delete.confirm": ["Wissen"],
-    "app.privacy.delete.done": [
-      "Je gegevens zijn van de server van het evenement gewist. Deze telefoon synchroniseert er niet meer mee."
-    ],
-    "app.privacy.delete.failed": [
-      "De server van het evenement is niet bereikbaar. Probeer het later opnieuw."
-    ],
-    "app.privacy.delete.message": [
-      "Hiermee worden de registratie van deze telefoon, de favorieten, de meldingsinstellingen, het e-mailadres dat je hebt bevestigd en het overzicht van je tickets van de server van het evenement verwijderd. Je favorieten en tickets blijven op deze telefoon."
-    ],
-    "app.privacy.delete.title": ["Mijn gegevens op de server van het evenement wissen"],
-    "app.privacy.hint": [
-      "De server van het evenement bewaart je favorieten en meldingsinstellingen om je meldingen te kunnen sturen. Geen account, geen naam."
-    ],
-    "app.privacy.measurement": [
-      "De app telt welke schermen en pagina's worden geopend en stuurt het evenement alleen totalen, zonder iets dat jou of deze telefoon herkenbaar maakt."
-    ],
-    "app.privacy.resume": ["Weer synchroniseren met de server van het evenement"],
     "app.privacy.title": ["Privacy"],
     "app.push.channel.description": ["Nieuws en updates van de organisatoren"],
     "app.push.channel.name": ["Aankondigingen"],
@@ -4604,9 +4477,6 @@
     "app.tickets.claim.notFound": [
       "Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze."
     ],
-    "app.tickets.claim.paused": [
-      "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."
-    ],
     "app.tickets.claim.unavailable": [
       "De server van het evenement kan nu geen tickets bewaren. De link wordt bewaard en later opnieuw geprobeerd."
     ],
@@ -4958,7 +4828,7 @@
     "app.measurement.ask.no": ["Não, obrigado"],
     "app.measurement.ask.title": ["Ajudar o evento com estatísticas anónimas?"],
     "app.measurement.ask.yes": ["Permitir"],
-    "app.measurement.switch": ["Contar a minha utilização nas estatísticas do evento"],
+    "app.measurement.switch": ["Estatísticas de utilização"],
     "app.news.more": ["Mostrar mais"],
     "app.news.pinned": ["Fixado"],
     "app.noContent": ["Ainda nada para mostrar"],
@@ -4972,25 +4842,6 @@
     "app.places.kind.room": ["Salas"],
     "app.places.kind.stage": ["Palcos"],
     "app.places.kind.venue": ["Recintos"],
-    "app.privacy.delete.cancel": ["Cancelar"],
-    "app.privacy.delete.confirm": ["Apagar"],
-    "app.privacy.delete.done": [
-      "Os seus dados foram apagados do servidor do evento. Este telemóvel já não sincroniza com ele."
-    ],
-    "app.privacy.delete.failed": [
-      "Não foi possível contactar o servidor do evento. Tente mais tarde."
-    ],
-    "app.privacy.delete.message": [
-      "Isto remove do servidor do evento o registo deste telemóvel, os seus favoritos, as suas definições de notificações, o endereço de email que verificou e o registo dos seus bilhetes. Os seus favoritos e os seus bilhetes ficam neste telemóvel."
-    ],
-    "app.privacy.delete.title": ["Apagar os meus dados no servidor do evento"],
-    "app.privacy.hint": [
-      "O servidor do evento guarda os seus favoritos e as definições de notificações para lhe poder enviar notificações. Sem conta, sem nome."
-    ],
-    "app.privacy.measurement": [
-      "A app conta que ecrãs e páginas são abertos e envia ao evento apenas totais, sem nada que o identifique a si ou a este telemóvel."
-    ],
-    "app.privacy.resume": ["Voltar a sincronizar com o servidor do evento"],
     "app.privacy.title": ["Privacidade"],
     "app.push.channel.description": ["Novidades e atualizações dos organizadores"],
     "app.push.channel.name": ["Anúncios"],
@@ -5391,9 +5242,6 @@
     "app.tickets.claim.notFound": [
       "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
     ],
-    "app.tickets.claim.paused": [
-      "Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes."
-    ],
     "app.tickets.claim.unavailable": [
       "O servidor do evento não pode guardar bilhetes agora. O link fica guardado e é tentado mais tarde."
     ],
@@ -5767,7 +5615,7 @@
     "app.measurement.ask.no": ["[Ñö ţĥåñķš one two]"],
     "app.measurement.ask.title": ["[Ĥéļþ ţĥé éṽéñţ ŵîţĥ åñöñýɱöûš šţåţîšţîçš? one two three four]"],
     "app.measurement.ask.yes": ["[Åļļöŵ one]"],
-    "app.measurement.switch": ["[Çöûñţ ɱý ûšé îñ ţĥé éṽéñţ'š šţåţîšţîçš one two three four]"],
+    "app.measurement.switch": ["[Ûšåĝé šţåţîšţîçš one two]"],
     "app.news.more": ["[Šĥöŵ ɱöŕé one two]"],
     "app.news.pinned": ["[Þîññéð one]"],
     "app.noContent": ["[Ñöţĥîñĝ ţö šĥöŵ ýéţ one two three]"],
@@ -5781,25 +5629,6 @@
     "app.places.kind.room": ["[Ŕööɱš one]"],
     "app.places.kind.stage": ["[Šţåĝéš one]"],
     "app.places.kind.venue": ["[Ṽéñûéš one]"],
-    "app.privacy.delete.cancel": ["[Çåñçéļ one]"],
-    "app.privacy.delete.confirm": ["[Ðéļéţé one]"],
-    "app.privacy.delete.done": [
-      "[Ýöûŕ ðåţå ŵåš ðéļéţéð ƒŕöɱ ţĥé éṽéñţ'š šéŕṽéŕ. Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ îţ. one two three four five six seven]"
-    ],
-    "app.privacy.delete.failed": [
-      "[Çöûļð ñöţ ŕéåçĥ ţĥé éṽéñţ'š šéŕṽéŕ. Ţŕý åĝåîñ ļåţéŕ. one two three four five]"
-    ],
-    "app.privacy.delete.message": [
-      "[Ţĥîš ŕéɱöṽéš ţĥîš þĥöñé'š ŕéĝîšţŕåţîöñ, îţš ƒåṽöŕîţéš, îţš ñöţîƒîçåţîöñ šéţţîñĝš, ţĥé éɱåîļ åððŕéšš ýöû ṽéŕîƒîéð åñð îţš ŕéçöŕð öƒ ýöûŕ ţîçķéţš ƒŕöɱ ţĥé éṽéñţ'š šéŕṽéŕ. Ýöûŕ ƒåṽöŕîţéš åñð ţîçķéţš šţåý öñ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]"
-    ],
-    "app.privacy.delete.title": ["[Ðéļéţé ɱý ðåţå öñ ţĥîš éṽéñţ'š šéŕṽéŕ one two three four]"],
-    "app.privacy.hint": [
-      "[Ţĥé éṽéñţ'š šéŕṽéŕ ķééþš ýöûŕ ƒåṽöŕîţéš åñð ñöţîƒîçåţîöñ šéţţîñĝš šö îţ çåñ šéñð ýöû ñöţîƒîçåţîöñš. Ñö åççöûñţ, ñö ñåɱé. one two three four five six seven eight nine ten]"
-    ],
-    "app.privacy.measurement": [
-      "[Ţĥé åþþ çöûñţš ŵĥîçĥ šçŕééñš åñð þåĝéš åŕé öþéñéð åñð šéñðš ţĥé éṽéñţ ţöţåļš öñļý, ŵîţĥ ñöţĥîñĝ ţĥåţ îðéñţîƒîéš ýöû öŕ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven]"
-    ],
-    "app.privacy.resume": ["[Šýñç ŵîţĥ ţĥé éṽéñţ'š šéŕṽéŕ åĝåîñ one two three four]"],
     "app.privacy.title": ["[Þŕîṽåçý one]"],
     "app.push.channel.description": ["[Ñéŵš åñð ûþðåţéš ƒŕöɱ ţĥé öŕĝåñîžéŕš one two three four]"],
     "app.push.channel.name": ["[Åññöûñçéɱéñţš one two]"],
@@ -6265,9 +6094,6 @@
     ],
     "app.tickets.claim.notFound": [
       "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]"
-    ],
-    "app.tickets.claim.paused": [
-      "[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ'š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]"
     ],
     "app.tickets.claim.unavailable": [
       "[Ţĥé éṽéñţ'š šéŕṽéŕ çåññöţ šåṽé ţîçķéţš ŕîĝĥţ ñöŵ. Ţĥé ļîñķ îš ķéþţ åñð ţŕîéð åĝåîñ ļåţéŕ. one two three four five six seven eight]"

@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Permitir"
 
 msgid "app.measurement.switch"
-msgstr "Contar mi uso en las estadísticas del evento"
+msgstr "Estadísticas de uso"
 
 msgid "app.news.more"
 msgstr "Mostrar más"
@@ -357,33 +357,6 @@ msgstr "Escenarios"
 
 msgid "app.places.kind.venue"
 msgstr "Recintos"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Cancelar"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Borrar"
-
-msgid "app.privacy.delete.done"
-msgstr "Tus datos se borraron del servidor del evento. Este teléfono ya no se sincroniza con él."
-
-msgid "app.privacy.delete.failed"
-msgstr "No se pudo conectar con el servidor del evento. Inténtalo más tarde."
-
-msgid "app.privacy.delete.message"
-msgstr "Se borrarán del servidor del evento el registro de este teléfono, sus favoritos, sus ajustes de notificaciones, la dirección de correo que verificaste y su registro de tus entradas. Tus favoritos y tus entradas se quedan en este teléfono."
-
-msgid "app.privacy.delete.title"
-msgstr "Borrar mis datos del servidor del evento"
-
-msgid "app.privacy.hint"
-msgstr "El servidor del evento guarda tus favoritos y tus ajustes de notificaciones para poder enviarte notificaciones. Sin cuenta, sin nombre."
-
-msgid "app.privacy.measurement"
-msgstr "La app cuenta qué pantallas y páginas se abren y solo envía totales al evento, sin nada que te identifique a ti ni a este teléfono."
-
-msgid "app.privacy.resume"
-msgstr "Volver a sincronizar con el servidor del evento"
 
 msgid "app.privacy.title"
 msgstr "Privacidad"
@@ -1158,9 +1131,6 @@ msgstr "Este enlace de entrada está incompleto. Ábrelo de nuevo desde tu corre
 
 msgid "app.tickets.claim.notFound"
 msgstr "Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre."
-
-msgid "app.tickets.claim.paused"
-msgstr "Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "El servidor del evento no puede guardar entradas ahora. El enlace se guarda y se reintenta más tarde."

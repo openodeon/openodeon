@@ -259,15 +259,6 @@ class DeviceServices(
         _state.update { it.copy(leadMinutes = minutes) }
     }
 
-    /** After a deletion: what else of the install is forgotten here (My tickets' verified address). */
-    var onDataDeleted: suspend () -> Unit = {}
-
-    /** "Delete my data on this event's server". False when the server could not be reached. */
-    suspend fun deleteData(): Boolean = runCatching { devices.deleteData() }
-        .onFailure { log("delete failed: $it") }
-        .onSuccess { onDataDeleted() }
-        .isSuccess
-
     /** A message as FCM's bridge hands it over; the debug build's test broadcast calls this too. */
     fun onPushMessage(data: Map<String, String>) {
         push.onMessage(data)

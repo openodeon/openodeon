@@ -306,15 +306,6 @@ final class TicketWalletTests: XCTestCase {
         XCTAssertTrue(w.tickets.isEmpty)
     }
 
-    func testDeletedDataKeepsTheLink() async throws {
-        identities.setDeleted(true)
-        let w = wallet(try Fixtures.store())
-        let notice = await w.claim(order: true, token: TicketLinkTests.order)
-        XCTAssertEqual(notice, .syncOff)
-        XCTAssertEqual(pending.load().count, 1)
-        XCTAssertTrue(server.devices.isEmpty)
-    }
-
     func testARevokedLinkTakesItsTicketsAwayOnRefresh() async throws {
         let w = wallet(try Fixtures.store())
         await w.claim(order: true, token: TicketLinkTests.order)
@@ -538,18 +529,6 @@ final class TicketWalletTests: XCTestCase {
         try await w.removeEmail()
         XCTAssertNil(w.emailLink)
         XCTAssertEqual(w.tickets.map(\.id), [FakeTickets.pass, FakeTickets.day], "the address's ticket left, the links' stayed")
-    }
-
-    func testDeletingTheDataForgetsTheAddressAndKeepsWhatItBrought() async throws {
-        let w = wallet(try Fixtures.store())
-        try await w.sendEmailCode(FakeTickets.webEmail)
-        try await w.verifyEmail(FakeTickets.webEmail, code: FakeTickets.emailCode)
-        try await w.sendEmailCode(FakeTickets.webEmail)
-        await w.forgetEmail()
-        XCTAssertNil(w.emailLink)
-        XCTAssertNil(w.codeSent, "no code screen waits")
-        XCTAssertTrue(w.emailLapsed)
-        XCTAssertNotNil(w.ticket(FakeTickets.web))
     }
 
     func testTheCheckoutsFragment() {

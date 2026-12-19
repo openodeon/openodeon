@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">Nee, bedankt</string>
     <string name="app_measurement_ask_title">Het evenement helpen met anonieme statistieken?</string>
     <string name="app_measurement_ask_yes">Toestaan</string>
-    <string name="app_measurement_switch">Mijn gebruik meetellen in de statistieken van het evenement</string>
+    <string name="app_measurement_switch">Gebruiksstatistieken</string>
     <string name="app_news_more">Meer tonen</string>
     <string name="app_news_pinned">Vastgezet</string>
     <string name="app_noContent">Nog niets te zien</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Zalen</string>
     <string name="app_places_kind_stage">Podia</string>
     <string name="app_places_kind_venue">Locaties</string>
-    <string name="app_privacy_delete_cancel">Annuleren</string>
-    <string name="app_privacy_delete_confirm">Wissen</string>
-    <string name="app_privacy_delete_done">Je gegevens zijn van de server van het evenement gewist. Deze telefoon synchroniseert er niet meer mee.</string>
-    <string name="app_privacy_delete_failed">De server van het evenement is niet bereikbaar. Probeer het later opnieuw.</string>
-    <string name="app_privacy_delete_message">Hiermee worden de registratie van deze telefoon, de favorieten, de meldingsinstellingen, het e-mailadres dat je hebt bevestigd en het overzicht van je tickets van de server van het evenement verwijderd. Je favorieten en tickets blijven op deze telefoon.</string>
-    <string name="app_privacy_delete_title">Mijn gegevens op de server van het evenement wissen</string>
-    <string name="app_privacy_hint">De server van het evenement bewaart je favorieten en meldingsinstellingen om je meldingen te kunnen sturen. Geen account, geen naam.</string>
-    <string name="app_privacy_measurement">De app telt welke schermen en pagina\'s worden geopend en stuurt het evenement alleen totalen, zonder iets dat jou of deze telefoon herkenbaar maakt.</string>
-    <string name="app_privacy_resume">Weer synchroniseren met de server van het evenement</string>
     <string name="app_privacy_title">Privacy</string>
     <string name="app_push_channel_description">Nieuws en updates van de organisatoren</string>
     <string name="app_push_channel_name">Aankondigingen</string>
@@ -436,7 +427,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de bestelpagina.</string>
     <string name="app_tickets_claim_notFound">Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze.</string>
-    <string name="app_tickets_claim_paused">Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren.</string>
     <string name="app_tickets_claim_unavailable">De server van het evenement kan nu geen tickets bewaren. De link wordt bewaard en later opnieuw geprobeerd.</string>
     <string name="app_tickets_claim_unpaid">Bestelling bewaard. De tickets verschijnen hier zodra ze betaald is.</string>
     <string name="app_tickets_claim_waiting">Geen verbinding: de link wordt bewaard en de tickets worden toegevoegd zodra de telefoon online is.</string>

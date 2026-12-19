@@ -283,7 +283,7 @@ class ResilienceTest {
     }
 
     @Test
-    fun deviceRetriesAreJitteredAndThePausedMarkOutlivesARebuiltStore() = runBlocking {
+    fun deviceRetriesAreJitteredAndTheInstallIdIsNotLogged() = runBlocking {
         val server = DeviceTest.FakeServer().apply { offline = true }
         val logs = Collections.synchronizedList(mutableListOf<String>())
         val identities = MemoryIdentityStore()
@@ -303,13 +303,5 @@ class ResilienceTest {
         first.sync()
         val id = identities.load()!!.id
         assertTrue("the install id is not logged", logs.none { id in it })
-        first.deleteData()
-        assertTrue(identities.paused())
-        // The store is rebuilt (a corrupt file): the install stays off the server.
-        val rebuilt = Fixtures.store()
-        rebuilt.ensureDeviceId()
-        val devicesBefore = server.devices.size
-        devices(rebuilt, 0.5).sync()
-        assertEquals(devicesBefore, server.devices.size)
     }
 }

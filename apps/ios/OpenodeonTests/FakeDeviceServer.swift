@@ -86,9 +86,6 @@ final class FakeDeviceServer: @unchecked Sendable {
                 _devices[id]?.body.merge(json) { $1 }
             }
             return .init(body: Fixtures.json(["id": id]))
-        case ("DELETE", 3):
-            forget(id)
-            return .init(status: 204, body: Data())
         case ("POST", 4) where parts[3] == "stats":
             guard statsStatus == 204 else { return error(statsStatus, "internal") }
             guard json["v"] as? Int == 1, json["hours"] is [Any] else { return error(400, "invalid_body") }
@@ -127,11 +124,8 @@ final class FakeDeviceServer: @unchecked Sendable {
 final class MemoryIdentities: IdentityStore, @unchecked Sendable {
     private let lock = NSLock()
     private var value: DeviceIdentity?
-    private var deleted = false
 
     func load() -> DeviceIdentity? { lock.withLock { value } }
     func save(_ identity: DeviceIdentity) { lock.withLock { value = identity } }
     func clear() { lock.withLock { value = nil } }
-    func isDeleted() -> Bool { lock.withLock { deleted } }
-    func setDeleted(_ deleted: Bool) { lock.withLock { self.deleted = deleted } }
 }

@@ -190,19 +190,6 @@ extension AppModel {
         if router.browser?.checkout != true { wallet?.checkoutClosed() }
     }
 
-    // MARK: Privacy
-
-    func deleteRemoteData() async throws {
-        guard let devices else { return }
-        try await devices.deleteRemote()
-        // The verified address went with the install: forgotten here too, with a code waiting.
-        await wallet?.forgetEmail()
-    }
-
-    func resumeRemoteSync() async throws {
-        try await devices?.resume()
-    }
-
     // MARK: Links
 
     /// A scheme link, an app link from a universal link or from the Smart App Banner's

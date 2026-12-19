@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Autoriser"
 
 msgid "app.measurement.switch"
-msgstr "Compter mon utilisation dans les statistiques de l’événement"
+msgstr "Statistiques d’utilisation"
 
 msgid "app.news.more"
 msgstr "Afficher plus"
@@ -357,33 +357,6 @@ msgstr "Scènes"
 
 msgid "app.places.kind.venue"
 msgstr "Lieux"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Annuler"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Supprimer"
-
-msgid "app.privacy.delete.done"
-msgstr "Vos données ont été supprimées du serveur de l’événement. Ce téléphone ne se synchronise plus avec lui."
-
-msgid "app.privacy.delete.failed"
-msgstr "Impossible de joindre le serveur de l’événement. Réessayez plus tard."
-
-msgid "app.privacy.delete.message"
-msgstr "Cela retire du serveur de l’événement l’inscription de ce téléphone, ses favoris, ses réglages de notification, l’adresse e-mail que vous avez vérifiée et son relevé de vos billets. Vos favoris et vos billets restent sur ce téléphone."
-
-msgid "app.privacy.delete.title"
-msgstr "Supprimer mes données sur le serveur de l’événement"
-
-msgid "app.privacy.hint"
-msgstr "Le serveur de l’événement garde vos favoris et vos réglages de notification pour pouvoir vous envoyer des notifications. Sans compte, sans nom."
-
-msgid "app.privacy.measurement"
-msgstr "L’application compte les écrans et les pages ouverts et n’envoie à l’événement que des totaux, sans rien qui vous identifie, ni vous ni ce téléphone."
-
-msgid "app.privacy.resume"
-msgstr "Synchroniser à nouveau avec le serveur de l’événement"
 
 msgid "app.privacy.title"
 msgstr "Confidentialité"
@@ -1158,9 +1131,6 @@ msgstr "Ce lien de billet est incomplet. Ouvrez-le à nouveau depuis votre e-mai
 
 msgid "app.tickets.claim.notFound"
 msgstr "Ce lien n'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l'e-mail de votre commande les ouvre."
-
-msgid "app.tickets.claim.paused"
-msgstr "Ce téléphone ne se synchronise plus avec le serveur de l'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "Le serveur de l'événement ne peut pas enregistrer de billets pour l'instant. Le lien est gardé et réessayé plus tard."

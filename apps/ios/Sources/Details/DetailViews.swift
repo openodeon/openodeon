@@ -424,7 +424,7 @@ struct SessionDetailBody: View {
     /// to be announced.
     private func when(_ s: SessionUpsert) -> String {
         let day = event.festivalDay(of: s).map { EventTime.dayLabel($0, locale: t.locale, year: event.labelYear(at: now)) }
-        let time = EventTime.parse(s.startsAt).map { AgendaRow.range($0, EventTime.parse(s.endsAt), timeZone: timeZone, locale: t.locale) }
+        let time = EventTime.parse(s.startsAt).map { EventTime.range($0, EventTime.parse(s.endsAt), timeZone: timeZone, locale: t.locale) }
         return [day, time ?? t("app.schedule.timeTba")].compactMap { $0 }.joined(separator: " · ")
     }
 }

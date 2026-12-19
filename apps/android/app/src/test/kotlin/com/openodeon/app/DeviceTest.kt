@@ -58,7 +58,6 @@ class DeviceTest {
         val profiles = mutableMapOf<String, DeviceProfile>()
         val posts = mutableListOf<List<FavoriteEntry>>()
         val patches = mutableListOf<DeviceProfile>()
-        val deleted = mutableListOf<String>()
         private val challenges = mutableSetOf<String>()
 
         @Volatile var offline = false
@@ -95,14 +94,6 @@ class DeviceTest {
             auth(identity)
             profiles[identity.id] = profile
             patches += profile
-        }
-
-        override suspend fun delete(identity: DeviceIdentity) {
-            online()
-            auth(identity)
-            devices.remove(identity.id)
-            sets.remove(identity.id)
-            deleted += identity.id
         }
 
         override suspend fun mergeFavorites(identity: DeviceIdentity, entries: List<FavoriteEntry>): List<FavoriteEntry> {
@@ -433,41 +424,6 @@ class DeviceTest {
     }
 
     @Test
-    fun deletingTheDataForgetsTheInstallKeepsLocalFavoritesUntilTheAttendeeResumes() = runBlocking {
-        val s = setup()
-        s.model.toggleFavorite(key(0))
-        s.sync.sync()
-        val id = s.identities.load()!!.id
-        s.server.offline = true
-        s.model.toggleFavorite(key(1))
-        try {
-            s.sync.deleteData()
-            fail("offline")
-        } catch (_: IOException) {
-        }
-        assertNotNull("not deleted while the server cannot be reached", s.identities.load())
-        s.server.offline = false
-        s.sync.deleteData()
-        assertEquals(listOf(id), s.server.deleted)
-        assertNull(s.identities.load())
-        assertEquals(DeviceStatus.Paused, s.sync.status.value)
-        assertTrue(pending(s.store).isEmpty())
-        assertEquals(setOf(key(0), key(1)), s.model.state.value.favorites)
-        // No registration, not even after a favorite, until the attendee asks to sync again.
-        s.model.toggleFavorite(key(2))
-        s.model.toggleFavorite(key(2))
-        s.sync.sync()
-        assertTrue(s.server.devices.isEmpty())
-        assertEquals(DeviceStatus.Paused, s.sync.status.value)
-        s.sync.resume()
-        assertEquals(DeviceStatus.Unregistered, s.sync.status.value)
-        s.sync.sync()
-        val again = s.identities.load()!!.id
-        assertNotEquals(id, again)
-        assertEquals(setOf(key(0), key(1)), s.server.on(again))
-    }
-
-    @Test
     fun theHttpClientSendsTheContractsRequestsAndReadsItsErrors() = runBlocking {
         val stub = Stub()
         val client = DeviceClient("https://odeon.test".toHttpUrl(), Fixtures.client, stub.client())
@@ -478,7 +434,6 @@ class DeviceTest {
                 path == "/v1/devices/challenge" -> Stub.Reply(body = Fixtures.json("challenge" to "c1", "bits" to 16))
                 path == "/v1/devices" && r.method == "POST" -> Stub.Reply(201, Fixtures.json("id" to "dev-1", "secret" to "s3cret", "device" to mapOf("id" to "dev-1")))
                 path == "/v1/devices/dev-1" && r.method == "PATCH" -> Stub.Reply(200, Fixtures.json("id" to "dev-1"))
-                path == "/v1/devices/dev-1" && r.method == "DELETE" -> Stub.Reply(204, ByteArray(0))
                 path == "/v1/devices/dev-1/favorites" -> Stub.Reply(400, Fixtures.json("error" to mapOf("code" to "invalid_body", "field" to "favorites.3.updatedAt")))
                 else -> Stub.Reply(401, Fixtures.json("error" to mapOf("code" to "device_unauthorized")), mapOf("Retry-After" to "7"))
             }
@@ -487,7 +442,6 @@ class DeviceTest {
         val profile = DeviceProfile("0.1.0", 1, "fr-CA", null, null, false)
         assertEquals(identity, client.register("ev-1", "c1:42", "android", profile))
         client.update(identity, profile.copy(pushToken = "t"))
-        client.delete(identity)
         val err = try {
             client.mergeFavorites(identity, listOf(FavoriteEntry("session:a", true, 1, "dev-1")))
             null
@@ -517,7 +471,6 @@ class DeviceTest {
         assertNull(requests[1].header("Authorization"))
         assertEquals("Bearer s3cret", requests[2].header("Authorization"))
         assertEquals("t", body(requests[2])["pushToken"]!!.jsonPrimitive.content)
-        assertEquals("DELETE", requests[3].method)
         assertTrue(requests.all { it.header(ClientInfo.HEADER_NAME) == Fixtures.client.header })
     }
 

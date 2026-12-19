@@ -132,7 +132,7 @@ final class ApiAddressTests: XCTestCase {
         }
         let devices = DeviceClient(address: address(), client: Fixtures.client, session: StubProtocol.session())
         do {
-            try await devices.delete(DeviceIdentity(id: "d-1", secret: "s"))
+            try await devices.update(DeviceIdentity(id: "d-1", secret: "s"), [:])
             XCTFail("a 308 is not a success")
         } catch DeviceError.http(let status, _, _) {
             XCTAssertEqual(status, 308)

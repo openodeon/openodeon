@@ -32,7 +32,7 @@ These are the answers for App Privacy on the App Store and for Data safety on Pl
 
 The app sends nothing to advertisers and uses no advertising id, so the answer to tracking is no. The position on the map never leaves the phone, so location is not collected. Everything travels over HTTPS.
 
-People delete their data in the app under Settings, Privacy, "Delete my data on this event's server". Play asks whether users can request deletion. The answer is yes, in the app.
+Play asks whether users can request that their data be deleted. The answer is no: the app has no accounts, so there is nothing a person signs in to and nothing to delete on request.
 
 A form in the app is a page of the event's website. What it asks for is collected too. Add each kind of data your forms ask for, such as a name or a phone number.
 

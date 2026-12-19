@@ -231,7 +231,6 @@ struct FindByEmailSheet: View {
         case .mailFailed: error = t("app.tickets.email.error.mail")
         case .unavailable: error = t("app.tickets.email.error.unavailable")
         case .offline: error = t("app.tickets.email.error.offline")
-        case .syncOff: error = t("app.tickets.claim.paused")
         }
         UIAccessibility.post(notification: .announcement, argument: error)
     }

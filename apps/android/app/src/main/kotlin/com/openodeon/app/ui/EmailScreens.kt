@@ -332,7 +332,6 @@ private fun ErrorLine(failure: EmailFailure) {
         EmailFailure.MailFailed -> stringResource(R.string.app_tickets_email_error_mail)
         EmailFailure.Unavailable -> stringResource(R.string.app_tickets_email_error_unavailable)
         EmailFailure.Offline -> stringResource(R.string.app_tickets_email_error_offline)
-        EmailFailure.Paused -> stringResource(R.string.app_tickets_claim_paused)
     }
     Row(
         Modifier.testTag("tickets.email.error").semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },

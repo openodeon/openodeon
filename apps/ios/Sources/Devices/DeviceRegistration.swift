@@ -15,8 +15,6 @@ final class DeviceRegistration {
         case registered
         /// The last run failed; another follows after the backoff.
         case waiting
-        /// The person deleted their data on the server and has not asked to sync again.
-        case deleted
     }
 
     private(set) var status: Status = .idle
@@ -44,9 +42,8 @@ final class DeviceRegistration {
         self.sleep = sleep
     }
 
-    /// Reads whether the person deleted their data, starts watching the network and runs.
+    /// Starts watching the network and runs.
     func start() async {
-        if await sync.isDeleted() { status = .deleted }
         kick()
         guard monitor == nil else { return }
         let monitor = NWPathMonitor()
@@ -63,7 +60,6 @@ final class DeviceRegistration {
 
     /// A run now, or right after the one in progress.
     func kick() {
-        guard status != .deleted else { return }
         if running { again = true; return }
         retryTask?.cancel()
         retryTask = nil
@@ -86,7 +82,7 @@ final class DeviceRegistration {
         repeat {
             again = false
             await runOnce()
-        } while again && status != .deleted
+        } while again
         running = false
     }
 
@@ -98,8 +94,6 @@ final class DeviceRegistration {
             failures = 0
             status = .registered
             if out.favoritesChanged { onFavoritesChanged() }
-        } catch DeviceError.deleted {
-            status = .deleted
         } catch {
             failures += 1
             status = .waiting
@@ -134,27 +128,12 @@ final class DeviceRegistration {
 
     /// Sends the pending usage counters when the install is registered and online.
     func sendStats() async {
-        guard status != .deleted, online else { return }
+        guard online else { return }
         await sync.sendStats()
     }
 
     private func networkCameBack() {
         guard status == .waiting else { return }
-        kick()
-    }
-
-    /// Deletes the install on the server and stays unregistered until `resume`.
-    func deleteRemote() async throws {
-        retryTask?.cancel()
-        debounceTask?.cancel()
-        try await sync.deleteRemote()
-        status = .deleted
-    }
-
-    /// The person asked to sync with the server again.
-    func resume() async throws {
-        try await sync.resume()
-        status = .idle
         kick()
     }
 }

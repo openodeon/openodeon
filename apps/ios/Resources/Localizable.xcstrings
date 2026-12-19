@@ -6149,49 +6149,49 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meine Nutzung in der Statistik der Veranstaltung zählen"
+            "value": "Nutzungsstatistik"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Count my use in the event's statistics"
+            "value": "Usage statistics"
           }
         },
         "en-XA": {
           "stringUnit": {
             "state": "translated",
-            "value": "[Çöûñţ ɱý ûšé îñ ţĥé éṽéñţ'š šţåţîšţîçš one two three four]"
+            "value": "[Ûšåĝé šţåţîšţîçš one two]"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contar mi uso en las estadísticas del evento"
+            "value": "Estadísticas de uso"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compter mon utilisation dans les statistiques de l’événement"
+            "value": "Statistiques d’utilisation"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conta il mio utilizzo nelle statistiche dell’evento"
+            "value": "Statistiche di utilizzo"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mijn gebruik meetellen in de statistieken van het evenement"
+            "value": "Gebruiksstatistieken"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contar a minha utilização nas estatísticas do evento"
+            "value": "Estatísticas de utilização"
           }
         }
       }
@@ -6881,483 +6881,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recintos"
-          }
-        }
-      }
-    },
-    "app.privacy.delete.cancel": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abbrechen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Çåñçéļ one]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuler"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annulla"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuleren"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
-          }
-        }
-      }
-    },
-    "app.privacy.delete.confirm": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Löschen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ðéļéţé one]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elimina"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wissen"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apagar"
-          }
-        }
-      }
-    },
-    "app.privacy.delete.done": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Daten wurden vom Server der Veranstaltung gelöscht. Dieses Telefon synchronisiert sich nicht mehr mit ihm."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your data was deleted from the event's server. This phone no longer syncs with it."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ýöûŕ ðåţå ŵåš ðéļéţéð ƒŕöɱ ţĥé éṽéñţ'š šéŕṽéŕ. Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ îţ. one two three four five six seven]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus datos se borraron del servidor del evento. Este teléfono ya no se sincroniza con él."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos données ont été supprimées du serveur de l’événement. Ce téléphone ne se synchronise plus avec lui."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi dati sono stati eliminati dal server dell’evento. Questo telefono non si sincronizza più con esso."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je gegevens zijn van de server van het evenement gewist. Deze telefoon synchroniseert er niet meer mee."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os seus dados foram apagados do servidor do evento. Este telemóvel já não sincroniza com ele."
-          }
-        }
-      }
-    },
-    "app.privacy.delete.failed": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Server der Veranstaltung ist nicht erreichbar. Versuche es später noch einmal."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not reach the event's server. Try again later."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Çöûļð ñöţ ŕéåçĥ ţĥé éṽéñţ'š šéŕṽéŕ. Ţŕý åĝåîñ ļåţéŕ. one two three four five]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo conectar con el servidor del evento. Inténtalo más tarde."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible de joindre le serveur de l’événement. Réessayez plus tard."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile raggiungere il server dell’evento. Riprova più tardi."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De server van het evenement is niet bereikbaar. Probeer het later opnieuw."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível contactar o servidor do evento. Tente mais tarde."
-          }
-        }
-      }
-    },
-    "app.privacy.delete.message": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Damit werden die Registrierung dieses Telefons, seine Favoriten und Mitteilungseinstellungen, die bestätigte E-Mail-Adresse und der Vermerk deiner Tickets vom Server der Veranstaltung entfernt. Deine Favoriten und Tickets bleiben auf diesem Telefon."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This removes this phone's registration, its favorites, its notification settings, the email address you verified and its record of your tickets from the event's server. Your favorites and tickets stay on this phone."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ţĥîš ŕéɱöṽéš ţĥîš þĥöñé'š ŕéĝîšţŕåţîöñ, îţš ƒåṽöŕîţéš, îţš ñöţîƒîçåţîöñ šéţţîñĝš, ţĥé éɱåîļ åððŕéšš ýöû ṽéŕîƒîéð åñð îţš ŕéçöŕð öƒ ýöûŕ ţîçķéţš ƒŕöɱ ţĥé éṽéñţ'š šéŕṽéŕ. Ýöûŕ ƒåṽöŕîţéš åñð ţîçķéţš šţåý öñ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se borrarán del servidor del evento el registro de este teléfono, sus favoritos, sus ajustes de notificaciones, la dirección de correo que verificaste y su registro de tus entradas. Tus favoritos y tus entradas se quedan en este teléfono."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cela retire du serveur de l’événement l’inscription de ce téléphone, ses favoris, ses réglages de notification, l’adresse e-mail que vous avez vérifiée et son relevé de vos billets. Vos favoris et vos billets restent sur ce téléphone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verranno rimossi dal server dell’evento la registrazione di questo telefono, i suoi preferiti, le impostazioni delle notifiche, l’indirizzo email che hai verificato e il suo elenco dei tuoi biglietti. I tuoi preferiti e i tuoi biglietti restano su questo telefono."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiermee worden de registratie van deze telefoon, de favorieten, de meldingsinstellingen, het e-mailadres dat je hebt bevestigd en het overzicht van je tickets van de server van het evenement verwijderd. Je favorieten en tickets blijven op deze telefoon."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Isto remove do servidor do evento o registo deste telemóvel, os seus favoritos, as suas definições de notificações, o endereço de email que verificou e o registo dos seus bilhetes. Os seus favoritos e os seus bilhetes ficam neste telemóvel."
-          }
-        }
-      }
-    },
-    "app.privacy.delete.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meine Daten auf dem Server der Veranstaltung löschen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete my data on this event's server"
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ðéļéţé ɱý ðåţå öñ ţĥîš éṽéñţ'š šéŕṽéŕ one two three four]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar mis datos del servidor del evento"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer mes données sur le serveur de l’événement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elimina i miei dati dal server dell’evento"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mijn gegevens op de server van het evenement wissen"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apagar os meus dados no servidor do evento"
-          }
-        }
-      }
-    },
-    "app.privacy.hint": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Server der Veranstaltung speichert deine Favoriten und Mitteilungseinstellungen, um dir Mitteilungen senden zu können. Ohne Konto, ohne Namen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The event's server keeps your favorites and notification settings so it can send you notifications. No account, no name."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ţĥé éṽéñţ'š šéŕṽéŕ ķééþš ýöûŕ ƒåṽöŕîţéš åñð ñöţîƒîçåţîöñ šéţţîñĝš šö îţ çåñ šéñð ýöû ñöţîƒîçåţîöñš. Ñö åççöûñţ, ñö ñåɱé. one two three four five six seven eight nine ten]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El servidor del evento guarda tus favoritos y tus ajustes de notificaciones para poder enviarte notificaciones. Sin cuenta, sin nombre."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le serveur de l’événement garde vos favoris et vos réglages de notification pour pouvoir vous envoyer des notifications. Sans compte, sans nom."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il server dell’evento conserva i tuoi preferiti e le impostazioni delle notifiche per poterti inviare notifiche. Nessun account, nessun nome."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De server van het evenement bewaart je favorieten en meldingsinstellingen om je meldingen te kunnen sturen. Geen account, geen naam."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O servidor do evento guarda os seus favoritos e as definições de notificações para lhe poder enviar notificações. Sem conta, sem nome."
-          }
-        }
-      }
-    },
-    "app.privacy.measurement": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die App zählt, welche Bildschirme und Seiten geöffnet werden, und sendet der Veranstaltung nur Summen, ohne etwas, das dich oder dieses Telefon erkennbar macht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The app counts which screens and pages are opened and sends the event totals only, with nothing that identifies you or this phone."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ţĥé åþþ çöûñţš ŵĥîçĥ šçŕééñš åñð þåĝéš åŕé öþéñéð åñð šéñðš ţĥé éṽéñţ ţöţåļš öñļý, ŵîţĥ ñöţĥîñĝ ţĥåţ îðéñţîƒîéš ýöû öŕ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La app cuenta qué pantallas y páginas se abren y solo envía totales al evento, sin nada que te identifique a ti ni a este teléfono."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’application compte les écrans et les pages ouverts et n’envoie à l’événement que des totaux, sans rien qui vous identifie, ni vous ni ce téléphone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’app conta quali schermate e pagine vengono aperte e invia all’evento solo i totali, senza nulla che identifichi te o questo telefono."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De app telt welke schermen en pagina's worden geopend en stuurt het evenement alleen totalen, zonder iets dat jou of deze telefoon herkenbaar maakt."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A app conta que ecrãs e páginas são abertos e envia ao evento apenas totais, sem nada que o identifique a si ou a este telemóvel."
-          }
-        }
-      }
-    },
-    "app.privacy.resume": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wieder mit dem Server der Veranstaltung synchronisieren"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sync with the event's server again"
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Šýñç ŵîţĥ ţĥé éṽéñţ'š šéŕṽéŕ åĝåîñ one two three four]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volver a sincronizar con el servidor del evento"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Synchroniser à nouveau avec le serveur de l’événement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sincronizza di nuovo con il server dell’evento"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weer synchroniseren met de server van het evenement"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voltar a sincronizar com o servidor do evento"
           }
         }
       }
@@ -22076,59 +21599,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
-          }
-        }
-      }
-    },
-    "app.tickets.claim.paused": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone no longer syncs with the event's server. Turn syncing back on in Settings to save tickets."
-          }
-        },
-        "en-XA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ'š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce téléphone ne se synchronise plus avec le serveur de l'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questo telefono non si sincronizza più con il server dell'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes."
           }
         }
       }

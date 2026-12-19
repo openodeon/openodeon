@@ -9,8 +9,6 @@ import OpenodeonCore
 ///   when the store was rebuilt: its favorites are written again under it. Otherwise it
 ///   was left by an earlier install of the app (the Keychain outlives it): it is dropped and the
 ///   app registers anew.
-/// - Whether the person deleted their data is kept beside the identity, so a rebuilt store does
-///   not register the install again.
 /// - Favorites are written with the store's device id. Before the first registration that is a
 ///   local id; the server takes only entries naming the install, so on registering every entry
 ///   written under another id is written again under the install's, one millisecond later, and
@@ -51,43 +49,9 @@ actor DeviceSync {
         try await serial { try await self.run(eventId: eventId, state: state) }
     }
 
-    /// `DELETE /v1/devices/{id}`, then forgets the identity, what was sent and what was pending.
-    /// Local favorites stay; a later registration writes them again under its id.
-    func deleteRemote() async throws {
-        try await serial {
-            if let identity = try await self.validIdentity() {
-                do {
-                    try await self.client.delete(identity)
-                } catch DeviceError.unauthorized {
-                    // Already gone on the server.
-                }
-            }
-            self.identities.setDeleted(true)
-            try await self.forget()
-            try await self.store.run { s in
-                while true {
-                    let pending = try s.pendingFavorites(limit: UInt32(Self.batch))
-                    if pending == "[]" { break }
-                    try s.ackFavorites(sent: pending)
-                }
-            }
-        }
-    }
-
-    /// Whether the person deleted their data and has not asked to sync again.
-    func isDeleted() async -> Bool {
-        identities.isDeleted()
-    }
-
-    /// The person asked to sync again after deleting their data.
-    func resume() async throws {
-        try await serial { self.identities.setDeleted(false) }
-    }
-
     /// Sends the pending usage counters, one drained body at a time: each is
     /// acknowledged when the server answers 204, and on any other outcome it is dropped and its
-    /// counts stay pending for the next send. Only for a registered install that did not delete
-    /// its data; never registers. Returns how many bodies the server took.
+    /// counts stay pending for the next send. Only for a registered install; never registers. Returns how many bodies the server took.
     @discardableResult
     func sendStats() async -> Int {
         (try? await serial { try await self.drainStats() }) ?? 0
@@ -101,10 +65,9 @@ actor DeviceSync {
     /// The install's identity for a call of its own (claiming tickets): the registered one, else a
     /// registration made now, whether or not notifications are allowed. `replacing`: the identity
     /// the server answered `401` for, dropped and registered again, unless another run has already
-    /// replaced it. `DeviceError.deleted` while the person has deleted their data.
+    /// replaced it.
     func identity(eventId: String?, state: DeviceState, replacing failed: DeviceIdentity? = nil) async throws -> DeviceIdentity {
         try await serial {
-            guard await !self.isDeleted() else { throw DeviceError.deleted }
             if let current = try await self.validIdentity() {
                 guard let failed, current.id == failed.id else { return current }
                 try await self.forget()
@@ -116,7 +79,6 @@ actor DeviceSync {
     // MARK: Steps
 
     private func run(eventId: String?, state: DeviceState) async throws -> Outcome {
-        guard await !isDeleted() else { throw DeviceError.deleted }
         var out = Outcome()
         let identity: DeviceIdentity
         if let valid = try await validIdentity() {
@@ -241,7 +203,7 @@ actor DeviceSync {
 
     /// At most 20 bodies of 200 counts a send, well under the install's rate limit.
     private func drainStats() async throws -> Int {
-        guard await !isDeleted(), let identity = try await validIdentity() else { return 0 }
+        guard let identity = try await validIdentity() else { return 0 }
         var sent = 0
         for _ in 0..<20 {
             let nowMs = StatCounter.ms(now())

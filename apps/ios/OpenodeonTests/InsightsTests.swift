@@ -120,21 +120,15 @@ final class InsightsTests: XCTestCase {
         XCTAssertEqual(counts(server.stats)["map_open"], 1, "the counts the failed sends dropped went later")
     }
 
-    func testNothingIsSentBeforeRegisteringOrAfterDeleting() async throws {
+    func testNothingIsSentBeforeRegistering() async throws {
         let store = try seededStore()
         let devices = sync(store)
         let stats = StatCounter(store: store)
         stats.screen("home")
         await stats.flush()
-        var sent = await devices.sendStats()
+        let sent = await devices.sendStats()
         XCTAssertEqual(sent, 0)
         XCTAssertEqual(server.calls, [], "sending never registers")
-
-        try await register(devices)
-        try await devices.deleteRemote()
-        sent = await devices.sendStats()
-        XCTAssertEqual(sent, 0)
-        XCTAssertFalse(server.calls.contains { $0.hasSuffix("/stats") })
     }
 
     // MARK: Sessions

@@ -81,9 +81,6 @@ enum class ClaimFailure {
     /** Not an order's or a ticket's link at all ([com.openodeon.app.navigation.AppLink.BadClaim]). */
     Invalid,
 
-    /** The attendee deleted their data on the server: no identity to claim under until they sync again. */
-    Paused,
-
     /** This build has no server. */
     Unavailable,
 }
@@ -125,8 +122,6 @@ sealed interface EmailFailure {
     data object CodeInvalid : EmailFailure
 
     data object Offline : EmailFailure
-
-    data object Paused : EmailFailure
 }
 
 /** A step of verifying an address the server refused or could not get. */
@@ -171,7 +166,7 @@ data class TicketsState(
     val emailAvailable: Boolean? = null,
     /**
      * The phone holds tickets an address brought that the install's identity has no verified
-     * address for now (it registered again, or its data were deleted): they stay, and My tickets
+     * address for now (it registered again): they stay, and My tickets
      * asks to confirm the address again.
      */
     val emailLapsed: Boolean = false,
@@ -228,7 +223,6 @@ class MyTickets(
     private val pending: PendingClaims,
     private val identity: suspend () -> DeviceIdentity?,
     private val forget: suspend (DeviceIdentity) -> Unit,
-    private val paused: suspend () -> Boolean,
     private val locale: () -> String,
     private val eventId: () -> String?,
     private val scope: CoroutineScope,
@@ -484,7 +478,7 @@ class MyTickets(
         val status = try {
             val owned = authed { id -> api.claim(id, claim.kind, claim.token, locale()) }
             if (owned == null) {
-                if (paused()) ClaimStatus.Failed(ClaimFailure.Paused) else ClaimStatus.Waiting()
+                ClaimStatus.Waiting()
             } else {
                 val answer = owned.answer
                 keep(owned)
@@ -506,7 +500,7 @@ class MyTickets(
             log("tickets: claim not answered (${e.javaClass.simpleName}), kept")
             ClaimStatus.Waiting()
         }
-        if (status !is ClaimStatus.Waiting && status != ClaimStatus.Failed(ClaimFailure.Paused)) {
+        if (status !is ClaimStatus.Waiting) {
             withContext(Dispatchers.IO) { pending.save(pending.load().filter { it != claim }) }
         }
         val left = withContext(Dispatchers.IO) { pending.load() }.size
@@ -753,13 +747,6 @@ class MyTickets(
         refresh(force = true, keepEmail = false)
     }
 
-    /** The person deleted their data: the address and a code waiting are forgotten here too; the tickets it brought stay, waiting for the address to be confirmed again. */
-    suspend fun forgetEmail() {
-        _state.update { it.copy(codeSent = null) }
-        saveEmail(null)
-        reload()
-    }
-
     /**
      * Whether to offer finding tickets by email, read once while unknown, when My tickets shows
      * (registering the install when it has no identity yet); the answer is kept, and every refresh
@@ -804,7 +791,7 @@ class MyTickets(
     private suspend fun <T> emailCall(block: suspend (TicketApi, DeviceIdentity) -> T): Owned<T> {
         val api = api ?: throw EmailException(EmailFailure.Offline)
         return try {
-            authed { id -> block(api, id) } ?: throw EmailException(if (paused()) EmailFailure.Paused else EmailFailure.Offline)
+            authed { id -> block(api, id) } ?: throw EmailException(EmailFailure.Offline)
         } catch (e: CancellationException) {
             throw e
         } catch (e: EmailException) {
@@ -835,7 +822,7 @@ class MyTickets(
     private suspend fun <T> call(block: suspend (TicketApi, DeviceIdentity) -> T): Owned<T> {
         val api = api ?: throw TicketCallException(null, offline = true)
         return try {
-            authed { id -> block(api, id) } ?: throw TicketCallException(if (paused()) "paused" else null, offline = !paused())
+            authed { id -> block(api, id) } ?: throw TicketCallException(null, offline = true)
         } catch (e: CancellationException) {
             throw e
         } catch (e: TicketCallException) {

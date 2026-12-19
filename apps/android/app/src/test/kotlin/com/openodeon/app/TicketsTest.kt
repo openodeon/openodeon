@@ -303,7 +303,6 @@ class TicketsTest {
         pending = pending,
         identity = { ids.identity() },
         forget = { ids.forget(it) },
-        paused = { false },
         locale = { "en" },
         eventId = { "e1" },
         scope = scope,
@@ -579,20 +578,6 @@ class TicketsTest {
         my.removeEmail()
         assertNull(my.state.value.emailLink)
         assertEquals("the address's ticket left, the link's stayed", listOf("a"), my.state.value.tickets.map { it.id })
-    }
-
-    @Test
-    fun deletingTheDataForgetsTheAddressAndKeepsWhatItBrought() = runBlocking {
-        val server = FakeServer().apply { webTickets = listOf(ticket("w")) }
-        val my = tickets(server, Identities(server))
-        my.sendEmailCode(server.webEmail)
-        my.verifyEmail(server.webEmail, server.emailCode)
-        my.sendEmailCode(server.webEmail)
-        my.forgetEmail()
-        assertNull(my.state.value.emailLink)
-        assertNull("no code screen waits", my.state.value.codeSent)
-        assertTrue(my.state.value.emailLapsed)
-        assertEquals(listOf("w"), my.state.value.tickets.map { it.id })
     }
 
     @Test

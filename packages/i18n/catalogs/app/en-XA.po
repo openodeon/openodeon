@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "[Åļļöŵ one]"
 
 msgid "app.measurement.switch"
-msgstr "[Çöûñţ ɱý ûšé îñ ţĥé éṽéñţ''š šţåţîšţîçš one two three four]"
+msgstr "[Ûšåĝé šţåţîšţîçš one two]"
 
 msgid "app.news.more"
 msgstr "[Šĥöŵ ɱöŕé one two]"
@@ -357,33 +357,6 @@ msgstr "[Šţåĝéš one]"
 
 msgid "app.places.kind.venue"
 msgstr "[Ṽéñûéš one]"
-
-msgid "app.privacy.delete.cancel"
-msgstr "[Çåñçéļ one]"
-
-msgid "app.privacy.delete.confirm"
-msgstr "[Ðéļéţé one]"
-
-msgid "app.privacy.delete.done"
-msgstr "[Ýöûŕ ðåţå ŵåš ðéļéţéð ƒŕöɱ ţĥé éṽéñţ''š šéŕṽéŕ. Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ îţ. one two three four five six seven]"
-
-msgid "app.privacy.delete.failed"
-msgstr "[Çöûļð ñöţ ŕéåçĥ ţĥé éṽéñţ''š šéŕṽéŕ. Ţŕý åĝåîñ ļåţéŕ. one two three four five]"
-
-msgid "app.privacy.delete.message"
-msgstr "[Ţĥîš ŕéɱöṽéš ţĥîš þĥöñé''š ŕéĝîšţŕåţîöñ, îţš ƒåṽöŕîţéš, îţš ñöţîƒîçåţîöñ šéţţîñĝš, ţĥé éɱåîļ åððŕéšš ýöû ṽéŕîƒîéð åñð îţš ŕéçöŕð öƒ ýöûŕ ţîçķéţš ƒŕöɱ ţĥé éṽéñţ''š šéŕṽéŕ. Ýöûŕ ƒåṽöŕîţéš åñð ţîçķéţš šţåý öñ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]"
-
-msgid "app.privacy.delete.title"
-msgstr "[Ðéļéţé ɱý ðåţå öñ ţĥîš éṽéñţ''š šéŕṽéŕ one two three four]"
-
-msgid "app.privacy.hint"
-msgstr "[Ţĥé éṽéñţ''š šéŕṽéŕ ķééþš ýöûŕ ƒåṽöŕîţéš åñð ñöţîƒîçåţîöñ šéţţîñĝš šö îţ çåñ šéñð ýöû ñöţîƒîçåţîöñš. Ñö åççöûñţ, ñö ñåɱé. one two three four five six seven eight nine ten]"
-
-msgid "app.privacy.measurement"
-msgstr "[Ţĥé åþþ çöûñţš ŵĥîçĥ šçŕééñš åñð þåĝéš åŕé öþéñéð åñð šéñðš ţĥé éṽéñţ ţöţåļš öñļý, ŵîţĥ ñöţĥîñĝ ţĥåţ îðéñţîƒîéš ýöû öŕ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven]"
-
-msgid "app.privacy.resume"
-msgstr "[Šýñç ŵîţĥ ţĥé éṽéñţ''š šéŕṽéŕ åĝåîñ one two three four]"
 
 msgid "app.privacy.title"
 msgstr "[Þŕîṽåçý one]"
@@ -1158,9 +1131,6 @@ msgstr "[Ţĥîš ţîçķéţ ļîñķ îš îñçöɱþļéţé. Öþéñ îţ
 
 msgid "app.tickets.claim.notFound"
 msgstr "[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]"
-
-msgid "app.tickets.claim.paused"
-msgstr "[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ''š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]"
 
 msgid "app.tickets.claim.unavailable"
 msgstr "[Ţĥé éṽéñţ''š šéŕṽéŕ çåññöţ šåṽé ţîçķéţš ŕîĝĥţ ñöŵ. Ţĥé ļîñķ îš ķéþţ åñð ţŕîéð åĝåîñ ļåţéŕ. one two three four five six seven eight]"

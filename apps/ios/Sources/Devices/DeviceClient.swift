@@ -66,8 +66,6 @@ enum DeviceError: Error, Equatable {
     /// The event the app is for is not known yet (no id in the snapshot, the bundle or the launch
     /// arguments).
     case noEvent
-    /// The person deleted their data on the server; nothing is sent until they ask to sync again.
-    case deleted
 }
 
 /// The device calls of `/v1/devices` (CONTRACT.md, Devices and push), with `X-Odeon-Client`.
@@ -112,10 +110,6 @@ struct DeviceClient: Sendable {
 
     func update(_ identity: DeviceIdentity, _ patch: [String: Any]) async throws {
         _ = try await send("PATCH", "devices/\(identity.id)", body: patch, secret: identity.secret)
-    }
-
-    func delete(_ identity: DeviceIdentity) async throws {
-        _ = try await send("DELETE", "devices/\(identity.id)", secret: identity.secret)
     }
 
     /// Posts at most 500 entries and answers the merged set the server holds.

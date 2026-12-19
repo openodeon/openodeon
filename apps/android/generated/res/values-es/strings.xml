@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">No, gracias</string>
     <string name="app_measurement_ask_title">¿Ayudar al evento con estadísticas anónimas?</string>
     <string name="app_measurement_ask_yes">Permitir</string>
-    <string name="app_measurement_switch">Contar mi uso en las estadísticas del evento</string>
+    <string name="app_measurement_switch">Estadísticas de uso</string>
     <string name="app_news_more">Mostrar más</string>
     <string name="app_news_pinned">Fijado</string>
     <string name="app_noContent">Aún no hay nada que mostrar</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Salas</string>
     <string name="app_places_kind_stage">Escenarios</string>
     <string name="app_places_kind_venue">Recintos</string>
-    <string name="app_privacy_delete_cancel">Cancelar</string>
-    <string name="app_privacy_delete_confirm">Borrar</string>
-    <string name="app_privacy_delete_done">Tus datos se borraron del servidor del evento. Este teléfono ya no se sincroniza con él.</string>
-    <string name="app_privacy_delete_failed">No se pudo conectar con el servidor del evento. Inténtalo más tarde.</string>
-    <string name="app_privacy_delete_message">Se borrarán del servidor del evento el registro de este teléfono, sus favoritos, sus ajustes de notificaciones, la dirección de correo que verificaste y su registro de tus entradas. Tus favoritos y tus entradas se quedan en este teléfono.</string>
-    <string name="app_privacy_delete_title">Borrar mis datos del servidor del evento</string>
-    <string name="app_privacy_hint">El servidor del evento guarda tus favoritos y tus ajustes de notificaciones para poder enviarte notificaciones. Sin cuenta, sin nombre.</string>
-    <string name="app_privacy_measurement">La app cuenta qué pantallas y páginas se abren y solo envía totales al evento, sin nada que te identifique a ti ni a este teléfono.</string>
-    <string name="app_privacy_resume">Volver a sincronizar con el servidor del evento</string>
     <string name="app_privacy_title">Privacidad</string>
     <string name="app_push_channel_description">Novedades e información de los organizadores</string>
     <string name="app_push_channel_name">Avisos</string>
@@ -438,7 +429,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Este enlace de entrada está incompleto. Ábrelo de nuevo desde tu correo o la página del pedido.</string>
     <string name="app_tickets_claim_notFound">Este enlace no abre ninguna entrada de este evento. Las entradas que compraste no se han perdido: el enlace del correo de tu pedido las abre.</string>
-    <string name="app_tickets_claim_paused">Este teléfono ya no se sincroniza con el servidor del evento. Vuelve a activar la sincronización en Ajustes para guardar entradas.</string>
     <string name="app_tickets_claim_unavailable">El servidor del evento no puede guardar entradas ahora. El enlace se guarda y se reintenta más tarde.</string>
     <string name="app_tickets_claim_unpaid">Pedido guardado. Sus entradas aparecen aquí cuando esté pagado.</string>
     <string name="app_tickets_claim_waiting">Sin conexión: el enlace se guarda y sus entradas se añaden cuando el teléfono tenga conexión.</string>

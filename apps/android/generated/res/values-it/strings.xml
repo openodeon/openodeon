@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">No, grazie</string>
     <string name="app_measurement_ask_title">Aiutare l’evento con statistiche anonime?</string>
     <string name="app_measurement_ask_yes">Consenti</string>
-    <string name="app_measurement_switch">Conta il mio utilizzo nelle statistiche dell’evento</string>
+    <string name="app_measurement_switch">Statistiche di utilizzo</string>
     <string name="app_news_more">Mostra altro</string>
     <string name="app_news_pinned">In evidenza</string>
     <string name="app_noContent">Ancora niente da mostrare</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Sale</string>
     <string name="app_places_kind_stage">Palchi</string>
     <string name="app_places_kind_venue">Luoghi</string>
-    <string name="app_privacy_delete_cancel">Annulla</string>
-    <string name="app_privacy_delete_confirm">Elimina</string>
-    <string name="app_privacy_delete_done">I tuoi dati sono stati eliminati dal server dell’evento. Questo telefono non si sincronizza più con esso.</string>
-    <string name="app_privacy_delete_failed">Impossibile raggiungere il server dell’evento. Riprova più tardi.</string>
-    <string name="app_privacy_delete_message">Verranno rimossi dal server dell’evento la registrazione di questo telefono, i suoi preferiti, le impostazioni delle notifiche, l’indirizzo email che hai verificato e il suo elenco dei tuoi biglietti. I tuoi preferiti e i tuoi biglietti restano su questo telefono.</string>
-    <string name="app_privacy_delete_title">Elimina i miei dati dal server dell’evento</string>
-    <string name="app_privacy_hint">Il server dell’evento conserva i tuoi preferiti e le impostazioni delle notifiche per poterti inviare notifiche. Nessun account, nessun nome.</string>
-    <string name="app_privacy_measurement">L’app conta quali schermate e pagine vengono aperte e invia all’evento solo i totali, senza nulla che identifichi te o questo telefono.</string>
-    <string name="app_privacy_resume">Sincronizza di nuovo con il server dell’evento</string>
     <string name="app_privacy_title">Privacy</string>
     <string name="app_push_channel_description">Novità e aggiornamenti dagli organizzatori</string>
     <string name="app_push_channel_name">Annunci</string>
@@ -438,7 +429,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Questo link del biglietto è incompleto. Aprilo di nuovo dalla tua email o dalla pagina dell\'ordine.</string>
     <string name="app_tickets_claim_notFound">Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell\'e-mail dell\'ordine li apre.</string>
-    <string name="app_tickets_claim_paused">Questo telefono non si sincronizza più con il server dell\'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti.</string>
     <string name="app_tickets_claim_unavailable">Il server dell\'evento non può salvare biglietti in questo momento. Il link è conservato e riprovato più tardi.</string>
     <string name="app_tickets_claim_unpaid">Ordine salvato. I suoi biglietti compaiono qui una volta pagato.</string>
     <string name="app_tickets_claim_waiting">Nessuna connessione: il link è conservato e i suoi biglietti vengono aggiunti appena il telefono è online.</string>

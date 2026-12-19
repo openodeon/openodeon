@@ -476,7 +476,7 @@ struct RowIcon: View {
 /// A row of a `RowGroup`: an optional icon, a title (and a line under it), and what is on the
 /// trailing side (a value, a menu, a checkmark, a chevron). Title and trailing side share one
 /// line when both fit whole, measured; otherwise the trailing side goes under the title, on its
-/// leading edge, and the row grows with it.
+/// leading edge, and the row grows with it. A chevron never goes under: the texts wrap beside it.
 struct GroupRow<Trailing: View>: View {
     let title: String
     var subtitle: String?
@@ -496,18 +496,26 @@ struct GroupRow<Trailing: View>: View {
     var body: some View {
         HStack(spacing: 14) {
             if let systemImage { RowIcon(systemImage: systemImage) }
-            ViewThatFits(in: .horizontal) {
-                // One line: both at their full single-line width.
+            if Trailing.self == RowChevron.self {
+                // A chevron stays on the row's trailing edge; the texts wrap beside it.
                 HStack(spacing: 12) {
-                    texts.fixedSize(horizontal: true, vertical: false)
-                    Spacer(minLength: 8)
-                    trailing().fixedSize()
+                    texts.frame(maxWidth: .infinity, alignment: .leading)
+                    trailing()
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    texts
-                    trailing().fixedSize(horizontal: false, vertical: true)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    // One line: both at their full single-line width.
+                    HStack(spacing: 12) {
+                        texts.fixedSize(horizontal: true, vertical: false)
+                        Spacer(minLength: 8)
+                        trailing().fixedSize()
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        texts
+                        trailing().fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(.horizontal, 16)

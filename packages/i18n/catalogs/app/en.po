@@ -571,7 +571,7 @@ msgstr "Allow"
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.measurement.switch"
-msgstr "Count my use in the event's statistics"
+msgstr "Usage statistics"
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/blocks/DataBlocks.kt
 #: apps/ios/Sources/BlockRegistry/Blocks/NewsFaqSponsorsBlocks.swift
@@ -645,50 +645,6 @@ msgstr "Stages"
 #: packages/renderer-web/src/app/blocks/places.tsx
 msgid "app.places.kind.venue"
 msgstr "Venues"
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-msgid "app.privacy.delete.cancel"
-msgstr "Cancel"
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.delete.confirm"
-msgstr "Delete"
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.delete.done"
-msgstr "Your data was deleted from the event's server. This phone no longer syncs with it."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.delete.failed"
-msgstr "Could not reach the event's server. Try again later."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.delete.message"
-msgstr "This removes this phone's registration, its favorites, its notification settings, the email address you verified and its record of your tickets from the event's server. Your favorites and tickets stay on this phone."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.delete.title"
-msgstr "Delete my data on this event's server"
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.hint"
-msgstr "The event's server keeps your favorites and notification settings so it can send you notifications. No account, no name."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.measurement"
-msgstr "The app counts which screens and pages are opened and sends the event totals only, with nothing that identifies you or this phone."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
-#: apps/ios/Sources/Settings/NotificationSettings.swift
-msgid "app.privacy.resume"
-msgstr "Sync with the event's server again"
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
@@ -2054,13 +2010,6 @@ msgstr "This ticket link is incomplete. Open it again from your mail or the orde
 #: apps/ios/Sources/Tickets/TicketViews.swift
 msgid "app.tickets.claim.notFound"
 msgstr "This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them."
-
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/EmailScreens.kt
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
-#: apps/ios/Sources/Tickets/EmailViews.swift
-#: apps/ios/Sources/Tickets/TicketViews.swift
-msgid "app.tickets.claim.paused"
-msgstr "This phone no longer syncs with the event's server. Turn syncing back on in Settings to save tickets."
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
 msgid "app.tickets.claim.unavailable"

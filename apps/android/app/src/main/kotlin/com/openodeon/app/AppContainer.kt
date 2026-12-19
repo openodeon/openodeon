@@ -201,7 +201,6 @@ class AppContainer(context: Context) {
         pending = SealedPendingClaims(File(app.noBackupFilesDir, "claims-${event.replace(Regex("[^A-Za-z0-9_-]"), "_")}.bin")),
         identity = { services.devices.identityForTickets() },
         forget = { services.devices.forget(it) },
-        paused = { services.state.value.device == com.openodeon.app.device.DeviceStatus.Paused },
         locale = { model.state.value.locale },
         eventId = ::eventId,
         scope = scope,
@@ -210,8 +209,6 @@ class AppContainer(context: Context) {
         identityId = { services.devices.registeredId() },
     ).also {
         it.onCheckoutClaimed = { MainActivity.bringToFront(app) }
-        // The verified address went with the install: forgotten here too, with a code waiting.
-        services.onDataDeleted = { it.forgetEmail() }
     }
 
     /**

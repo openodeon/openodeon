@@ -29,9 +29,6 @@ sealed interface DeviceStatus {
     /** No server in this build: nothing to register with. */
     data object Unavailable : DeviceStatus
 
-    /** The attendee deleted their data: no registration until they ask to sync again ([DeviceSync.resume]). */
-    data object Paused : DeviceStatus
-
     data object Unregistered : DeviceStatus
 
     data class Registered(val id: String) : DeviceStatus
@@ -60,9 +57,7 @@ sealed interface DeviceStatus {
  * Rounds run one at a time in [scope]; requests made during one start the next. A failed round is
  * retried after the core's `deviceRetryMs` (30 s doubling to 30 min, ±20 %, never
  * shorter than `Retry-After`; none for `503 organization_suspended`) and when the network comes
- * back. Whether the attendee
- * deleted their data is kept by [identities], beside the identity. Nothing here blocks the
- * interface.
+ * back. Nothing here blocks the interface.
  */
 class DeviceSync(
     private val api: DeviceApi?,
@@ -128,16 +123,6 @@ class DeviceSync(
         if (failures > 0) request()
     }
 
-    /** After a deletion, the attendee asked to sync with the server again: registers anew. */
-    suspend fun resume() {
-        if (withContext(Dispatchers.IO) { identities.paused() }) {
-            withContext(Dispatchers.IO) { identities.setPaused(false) }
-            log("device: resumed")
-        }
-        if (_status.value == DeviceStatus.Paused) _status.value = DeviceStatus.Unregistered
-        request()
-    }
-
     private suspend fun round() {
         try {
             sync()
@@ -169,10 +154,6 @@ class DeviceSync(
      */
     suspend fun sync() = lock.withLock {
         val api = api ?: return@withLock
-        if (withContext(Dispatchers.IO) { identities.paused() }) {
-            _status.value = DeviceStatus.Paused
-            return@withLock
-        }
         var registeredAgain = false
         while (true) {
             try {
@@ -207,11 +188,10 @@ class DeviceSync(
     /**
      * The identity a call of My tickets is made under: the install's, registered first when it has
      * none yet (a claim from a link can come before the first round has registered). Null without
-     * a server, while the attendee's data is deleted ([DeviceStatus.Paused]) or before the event's
-     * id is known; throws what registration failed with.
+     * a server or before the event's id is known; throws what registration failed with.
      */
     suspend fun identityForTickets(): DeviceIdentity? {
-        if (api == null || withContext(Dispatchers.IO) { identities.paused() }) return null
+        if (api == null) return null
         withContext(Dispatchers.IO) { identities.load() }?.let { return it }
         sync()
         return withContext(Dispatchers.IO) { identities.load() }
@@ -317,49 +297,15 @@ class DeviceSync(
     }
 
     /**
-     * Deletes this install on the server (`DELETE /v1/devices/{id}`) with its favorites there, then
-     * forgets the identity and what was pending. Local favorites stay. No registration follows until
-     * the attendee favorites something or allows notifications. Throws when the server cannot be
-     * reached; a server that no longer knows the install counts as done.
-     */
-    suspend fun deleteData() = lock.withLock {
-        val identity = identities.load()
-        if (identity != null && api != null) {
-            try {
-                api.delete(identity)
-            } catch (e: DeviceException) {
-                if (!e.unauthorized) throw e
-            }
-        }
-        withContext(Dispatchers.IO) {
-            identities.setPaused(true)
-            identities.clear()
-        }
-        store.favoriteLock.withLock {
-            store.run {
-                setSetting(KEY_PROFILE, null)
-                setSetting(KEY_PATCHED_AT, null)
-                while (true) {
-                    val pending = pendingFavorites(BATCH.toUInt())
-                    if (decode(pending).isEmpty()) break
-                    ackFavorites(pending)
-                }
-            }
-        }
-        if (_status.value != DeviceStatus.Unavailable) _status.value = DeviceStatus.Paused
-        log("device: data deleted")
-    }
-
-    /**
      * Sends the store's pending counts: `drainStats`, `POST /stats`, and `ackStats` with
      * the same body on 204, until nothing is left (at most [MAX_STATS_BODIES] bodies). Only for a
-     * registered install that is not paused, with a network. One send at a time: a second drain
+     * registered install with a network. One send at a time: a second drain
      * before the first body's ack would send the same counts twice. A body that fails is dropped
      * and its counts stay pending. Answers the bodies sent; never throws but cancellation.
      */
     suspend fun sendStats(): Int = statsLock.withLock {
         val api = api ?: return@withLock 0
-        if (!online() || withContext(Dispatchers.IO) { identities.paused() }) return@withLock 0
+        if (!online()) return@withLock 0
         val identity = identities.load() ?: return@withLock 0
         var sent = 0
         while (sent < MAX_STATS_BODIES) {
@@ -388,13 +334,10 @@ class DeviceSync(
         sent
     }
 
-    /** Reads whether a deletion paused this install, for the status at launch. */
+    /** Reads whether this install is registered, for the status at launch. */
     suspend fun loadStatus() {
         if (_status.value == DeviceStatus.Unavailable) return
-        _status.value = when {
-            withContext(Dispatchers.IO) { identities.paused() } -> DeviceStatus.Paused
-            else -> identities.load()?.let { DeviceStatus.Registered(it.id) } ?: DeviceStatus.Unregistered
-        }
+        _status.value = withContext(Dispatchers.IO) { identities.load() }?.let { DeviceStatus.Registered(it.id) } ?: DeviceStatus.Unregistered
     }
 
     companion object {

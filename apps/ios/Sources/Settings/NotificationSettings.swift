@@ -1,3 +1,4 @@
+import OpenodeonCore
 import SwiftUI
 import UIKit
 
@@ -57,81 +58,23 @@ struct NotificationsSection: View {
     }
 }
 
-/// Privacy in settings: the switch of the usage counters when the event lets the person choose,
-/// and deleting what the event's server holds about this install. The footer says
-/// what the server keeps, and what the counters are whenever the event counts.
+/// Privacy in settings: the switch of the usage counters, when the event lets the person choose.
 struct PrivacySection: View {
     let model: AppModel
-    let devices: DeviceRegistration?
+    let measurement: MeasurementState
     @Environment(\.odeonTheme) private var theme
     @Environment(\.strings) private var t
-    @State private var confirming = false
-    @State private var working = false
-    @State private var failed = false
 
     var body: some View {
-        RowGroup(header: t("app.privacy.title"), footer: footer) {
-            if let measurement = model.measurement, measurement.switchShown {
-                Toggle(isOn: Binding(get: { measurement.switchOn }, set: { on in Task { await model.setMeasurement(on) } })) {
-                    Text(t("app.measurement.switch")).font(theme.font(.body)).foregroundStyle(theme.colors.text)
-                }
-                .tint(theme.colors.primary)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 11)
-                .frame(minHeight: 48)
-                .accessibilityIdentifier("settings.measurement")
+        RowGroup(header: t("app.privacy.title")) {
+            Toggle(isOn: Binding(get: { measurement.switchOn }, set: { on in Task { await model.setMeasurement(on) } })) {
+                Text(t("app.measurement.switch")).font(theme.font(.body)).foregroundStyle(theme.colors.text)
             }
-            if let devices {
-                deviceRows(devices)
-            }
-        }
-    }
-
-    @ViewBuilder private func deviceRows(_ devices: DeviceRegistration) -> some View {
-        if devices.status == .deleted {
-            Button {
-                Task { try? await model.resumeRemoteSync() }
-            } label: {
-                GroupRow(t("app.privacy.resume"), titleColor: theme.colors.primaryText)
-            }
-            .buttonStyle(RowButtonStyle())
-            .accessibilityIdentifier("settings.privacy.resume")
-        } else {
-            Button { confirming = true } label: {
-                GroupRow(t("app.privacy.delete.title"), titleColor: .red) {
-                    if working { ProgressView() }
-                }
-            }
-            .buttonStyle(RowButtonStyle())
-            .disabled(working)
-            .accessibilityIdentifier("settings.privacy.delete")
-            .confirmationDialog(t("app.privacy.delete.title"), isPresented: $confirming, titleVisibility: .visible) {
-                Button(t("app.privacy.delete.confirm"), role: .destructive) { delete() }
-            } message: {
-                Text(t("app.privacy.delete.message"))
-            }
-        }
-    }
-
-    private var footer: String {
-        var out: [String] = []
-        if let devices {
-            out.append(failed ? t("app.privacy.delete.failed") : devices.status == .deleted ? t("app.privacy.delete.done") : t("app.privacy.hint"))
-        }
-        if let setting = model.measurement?.setting, setting != "off" { out.append(t("app.privacy.measurement")) }
-        return out.joined(separator: " ")
-    }
-
-    private func delete() {
-        working = true
-        failed = false
-        Task {
-            do {
-                try await model.deleteRemoteData()
-            } catch {
-                failed = true
-            }
-            working = false
+            .tint(theme.colors.primary)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 11)
+            .frame(minHeight: 48)
+            .accessibilityIdentifier("settings.measurement")
         }
     }
 }

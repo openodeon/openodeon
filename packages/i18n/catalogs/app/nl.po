@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Toestaan"
 
 msgid "app.measurement.switch"
-msgstr "Mijn gebruik meetellen in de statistieken van het evenement"
+msgstr "Gebruiksstatistieken"
 
 msgid "app.news.more"
 msgstr "Meer tonen"
@@ -357,33 +357,6 @@ msgstr "Podia"
 
 msgid "app.places.kind.venue"
 msgstr "Locaties"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Annuleren"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Wissen"
-
-msgid "app.privacy.delete.done"
-msgstr "Je gegevens zijn van de server van het evenement gewist. Deze telefoon synchroniseert er niet meer mee."
-
-msgid "app.privacy.delete.failed"
-msgstr "De server van het evenement is niet bereikbaar. Probeer het later opnieuw."
-
-msgid "app.privacy.delete.message"
-msgstr "Hiermee worden de registratie van deze telefoon, de favorieten, de meldingsinstellingen, het e-mailadres dat je hebt bevestigd en het overzicht van je tickets van de server van het evenement verwijderd. Je favorieten en tickets blijven op deze telefoon."
-
-msgid "app.privacy.delete.title"
-msgstr "Mijn gegevens op de server van het evenement wissen"
-
-msgid "app.privacy.hint"
-msgstr "De server van het evenement bewaart je favorieten en meldingsinstellingen om je meldingen te kunnen sturen. Geen account, geen naam."
-
-msgid "app.privacy.measurement"
-msgstr "De app telt welke schermen en pagina's worden geopend en stuurt het evenement alleen totalen, zonder iets dat jou of deze telefoon herkenbaar maakt."
-
-msgid "app.privacy.resume"
-msgstr "Weer synchroniseren met de server van het evenement"
 
 msgid "app.privacy.title"
 msgstr "Privacy"
@@ -1158,9 +1131,6 @@ msgstr "Deze ticketlink is onvolledig. Open hem opnieuw vanuit je e-mail of de b
 
 msgid "app.tickets.claim.notFound"
 msgstr "Deze link opent geen ticket van dit evenement. Gekochte tickets zijn niet kwijt: de link in je bestelmail opent ze."
-
-msgid "app.tickets.claim.paused"
-msgstr "Deze telefoon synchroniseert niet meer met de server van het evenement. Zet synchroniseren weer aan in Instellingen om tickets te bewaren."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "De server van het evenement kan nu geen tickets bewaren. De link wordt bewaard en later opnieuw geprobeerd."

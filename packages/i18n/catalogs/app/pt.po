@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Permitir"
 
 msgid "app.measurement.switch"
-msgstr "Contar a minha utilização nas estatísticas do evento"
+msgstr "Estatísticas de utilização"
 
 msgid "app.news.more"
 msgstr "Mostrar mais"
@@ -357,33 +357,6 @@ msgstr "Palcos"
 
 msgid "app.places.kind.venue"
 msgstr "Recintos"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Cancelar"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Apagar"
-
-msgid "app.privacy.delete.done"
-msgstr "Os seus dados foram apagados do servidor do evento. Este telemóvel já não sincroniza com ele."
-
-msgid "app.privacy.delete.failed"
-msgstr "Não foi possível contactar o servidor do evento. Tente mais tarde."
-
-msgid "app.privacy.delete.message"
-msgstr "Isto remove do servidor do evento o registo deste telemóvel, os seus favoritos, as suas definições de notificações, o endereço de email que verificou e o registo dos seus bilhetes. Os seus favoritos e os seus bilhetes ficam neste telemóvel."
-
-msgid "app.privacy.delete.title"
-msgstr "Apagar os meus dados no servidor do evento"
-
-msgid "app.privacy.hint"
-msgstr "O servidor do evento guarda os seus favoritos e as definições de notificações para lhe poder enviar notificações. Sem conta, sem nome."
-
-msgid "app.privacy.measurement"
-msgstr "A app conta que ecrãs e páginas são abertos e envia ao evento apenas totais, sem nada que o identifique a si ou a este telemóvel."
-
-msgid "app.privacy.resume"
-msgstr "Voltar a sincronizar com o servidor do evento"
 
 msgid "app.privacy.title"
 msgstr "Privacidade"
@@ -1158,9 +1131,6 @@ msgstr "Este link do bilhete está incompleto. Abre-o de novo a partir do teu e-
 
 msgid "app.tickets.claim.notFound"
 msgstr "Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os."
-
-msgid "app.tickets.claim.paused"
-msgstr "Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "O servidor do evento não pode guardar bilhetes agora. O link fica guardado e é tentado mais tarde."

@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">Nein danke</string>
     <string name="app_measurement_ask_title">Der Veranstaltung mit anonymer Statistik helfen?</string>
     <string name="app_measurement_ask_yes">Erlauben</string>
-    <string name="app_measurement_switch">Meine Nutzung in der Statistik der Veranstaltung zählen</string>
+    <string name="app_measurement_switch">Nutzungsstatistik</string>
     <string name="app_news_more">Mehr anzeigen</string>
     <string name="app_news_pinned">Angeheftet</string>
     <string name="app_noContent">Noch nichts zu sehen</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Räume</string>
     <string name="app_places_kind_stage">Bühnen</string>
     <string name="app_places_kind_venue">Veranstaltungsorte</string>
-    <string name="app_privacy_delete_cancel">Abbrechen</string>
-    <string name="app_privacy_delete_confirm">Löschen</string>
-    <string name="app_privacy_delete_done">Deine Daten wurden vom Server der Veranstaltung gelöscht. Dieses Telefon synchronisiert sich nicht mehr mit ihm.</string>
-    <string name="app_privacy_delete_failed">Der Server der Veranstaltung ist nicht erreichbar. Versuche es später noch einmal.</string>
-    <string name="app_privacy_delete_message">Damit werden die Registrierung dieses Telefons, seine Favoriten und Mitteilungseinstellungen, die bestätigte E-Mail-Adresse und der Vermerk deiner Tickets vom Server der Veranstaltung entfernt. Deine Favoriten und Tickets bleiben auf diesem Telefon.</string>
-    <string name="app_privacy_delete_title">Meine Daten auf dem Server der Veranstaltung löschen</string>
-    <string name="app_privacy_hint">Der Server der Veranstaltung speichert deine Favoriten und Mitteilungseinstellungen, um dir Mitteilungen senden zu können. Ohne Konto, ohne Namen.</string>
-    <string name="app_privacy_measurement">Die App zählt, welche Bildschirme und Seiten geöffnet werden, und sendet der Veranstaltung nur Summen, ohne etwas, das dich oder dieses Telefon erkennbar macht.</string>
-    <string name="app_privacy_resume">Wieder mit dem Server der Veranstaltung synchronisieren</string>
     <string name="app_privacy_title">Datenschutz</string>
     <string name="app_push_channel_description">Neuigkeiten und Hinweise der Veranstalter</string>
     <string name="app_push_channel_name">Ankündigungen</string>
@@ -436,7 +427,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Dieser Ticketlink ist unvollständig. Öffne ihn erneut aus deiner E-Mail oder der Bestellseite.</string>
     <string name="app_tickets_claim_notFound">Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie.</string>
-    <string name="app_tickets_claim_paused">Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern.</string>
     <string name="app_tickets_claim_unavailable">Der Server der Veranstaltung kann gerade keine Tickets speichern. Der Link wird aufbewahrt und später erneut versucht.</string>
     <string name="app_tickets_claim_unpaid">Bestellung gespeichert. Ihre Tickets erscheinen hier, sobald sie bezahlt ist.</string>
     <string name="app_tickets_claim_waiting">Keine Verbindung: Der Link wird aufbewahrt, die Tickets kommen hinzu, sobald das Telefon online ist.</string>

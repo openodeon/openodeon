@@ -149,7 +149,6 @@ struct TicketNotices: View {
         case .refused: (t("app.tickets.claim.notFound"), "exclamationmark.triangle", false)
         case .anonymized: (t("app.tickets.claim.anonymized"), "exclamationmark.triangle", false)
         case .badLink: (t("app.tickets.claim.invalid"), "exclamationmark.triangle", false)
-        case .syncOff: (t("app.tickets.claim.paused"), "icloud.slash", false)
         case .emailFound(let n): (t.plural("app.tickets.email.found", n), "checkmark.circle.fill", true)
         case .emailNone: (t("app.tickets.email.none"), "envelope", true)
         }
@@ -265,7 +264,6 @@ enum TicketText {
         let failure = error as? TicketWallet.Failure ?? TicketWallet.classify(error)
         switch failure {
         case .offline: return t("app.tickets.book.offline")
-        case .syncOff: return t("app.tickets.claim.paused")
         case .refused(let code):
             switch code {
             case "already_booked": return t("app.tickets.book.failed")

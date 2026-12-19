@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Erlauben"
 
 msgid "app.measurement.switch"
-msgstr "Meine Nutzung in der Statistik der Veranstaltung zählen"
+msgstr "Nutzungsstatistik"
 
 msgid "app.news.more"
 msgstr "Mehr anzeigen"
@@ -357,33 +357,6 @@ msgstr "Bühnen"
 
 msgid "app.places.kind.venue"
 msgstr "Veranstaltungsorte"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Abbrechen"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Löschen"
-
-msgid "app.privacy.delete.done"
-msgstr "Deine Daten wurden vom Server der Veranstaltung gelöscht. Dieses Telefon synchronisiert sich nicht mehr mit ihm."
-
-msgid "app.privacy.delete.failed"
-msgstr "Der Server der Veranstaltung ist nicht erreichbar. Versuche es später noch einmal."
-
-msgid "app.privacy.delete.message"
-msgstr "Damit werden die Registrierung dieses Telefons, seine Favoriten und Mitteilungseinstellungen, die bestätigte E-Mail-Adresse und der Vermerk deiner Tickets vom Server der Veranstaltung entfernt. Deine Favoriten und Tickets bleiben auf diesem Telefon."
-
-msgid "app.privacy.delete.title"
-msgstr "Meine Daten auf dem Server der Veranstaltung löschen"
-
-msgid "app.privacy.hint"
-msgstr "Der Server der Veranstaltung speichert deine Favoriten und Mitteilungseinstellungen, um dir Mitteilungen senden zu können. Ohne Konto, ohne Namen."
-
-msgid "app.privacy.measurement"
-msgstr "Die App zählt, welche Bildschirme und Seiten geöffnet werden, und sendet der Veranstaltung nur Summen, ohne etwas, das dich oder dieses Telefon erkennbar macht."
-
-msgid "app.privacy.resume"
-msgstr "Wieder mit dem Server der Veranstaltung synchronisieren"
 
 msgid "app.privacy.title"
 msgstr "Datenschutz"
@@ -1158,9 +1131,6 @@ msgstr "Dieser Ticketlink ist unvollständig. Öffne ihn erneut aus deiner E-Mai
 
 msgid "app.tickets.claim.notFound"
 msgstr "Dieser Link öffnet kein Ticket dieser Veranstaltung. Gekaufte Tickets sind nicht verloren: Der Link in deiner Bestellmail öffnet sie."
-
-msgid "app.tickets.claim.paused"
-msgstr "Dieses Telefon synchronisiert nicht mehr mit dem Server der Veranstaltung. Schalte die Synchronisierung in den Einstellungen wieder ein, um Tickets zu speichern."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "Der Server der Veranstaltung kann gerade keine Tickets speichern. Der Link wird aufbewahrt und später erneut versucht."

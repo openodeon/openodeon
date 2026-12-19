@@ -53,8 +53,6 @@ final class TicketWallet {
         case anonymized
         /// The link's token is not one.
         case badLink
-        /// The person deleted their data on the server: nothing is claimed until they sync again.
-        case syncOff
         /// The address was verified and brought this many tickets.
         case emailFound(Int)
         /// The address was verified and holds no ticket yet.
@@ -82,7 +80,6 @@ final class TicketWallet {
         /// `422 code_invalid`: whatever the reason, the code is not right.
         case codeInvalid
         case offline
-        case syncOff
     }
 
     /// What a pass booking or a removal came to.
@@ -90,7 +87,6 @@ final class TicketWallet {
         case offline
         /// The server's error code (`already_booked`, `booking_closed`, `no_uses_left`, …).
         case refused(String?)
-        case syncOff
     }
 
     private(set) var tickets: [DeviceTicket] = []
@@ -105,7 +101,7 @@ final class TicketWallet {
     /// kept in the store; nil until the server said (`readEmailOffer`).
     private(set) var emailAvailable: Bool?
     /// The phone holds tickets an address brought that the install's identity does not have a
-    /// verified address for now (it registered again, or its data were deleted): they stay, and
+    /// verified address for now (it registered again): they stay, and
     /// My tickets asks to confirm the address again.
     private(set) var emailLapsed = false
     /// The address a code was last sent to, and when: the code's step shows again while it is good.
@@ -240,7 +236,6 @@ final class TicketWallet {
         } catch {
             switch Self.classify(error) {
             case .offline: return (false, .pending)
-            case .syncOff: return (false, .syncOff)
             case .refused(let code) where code == "rate_limited" || code == "organization_suspended" || code == nil:
                 return (false, .pending)
             case .refused("order_anonymized"): return (true, .anonymized)
@@ -346,7 +341,6 @@ final class TicketWallet {
                 }
             } catch {
                 switch Self.classify(error) {
-                case .syncOff: return nil
                 case .refused("rate_limited"):
                     if case DeviceError.rateLimited(let after) = error { return max(TimeInterval(after), 4) }
                     return 4
@@ -498,14 +492,6 @@ final class TicketWallet {
         await refresh(keepEmail: false)
     }
 
-    /// The person deleted their data: the address and a code waiting are forgotten here too. The
-    /// tickets it brought stay, waiting for the address to be confirmed again.
-    func forgetEmail() async {
-        codeSent = nil
-        await save(nil)
-        await load()
-    }
-
     /// What the server says of the install's address.
     private func apply(_ info: DeviceEmail) async {
         if emailAvailable != info.available {
@@ -533,7 +519,6 @@ final class TicketWallet {
     private func emailFailure(_ error: any Error) async -> EmailFailure {
         switch error {
         case DeviceError.rateLimited(let after): return .rateLimited(after)
-        case DeviceError.deleted: return .syncOff
         case DeviceError.http(let status, let code, _):
             switch (status, code) {
             case (400, _): return .invalidAddress
@@ -691,7 +676,6 @@ final class TicketWallet {
 
     nonisolated static func classify(_ error: any Error) -> Failure {
         switch error {
-        case DeviceError.deleted: .syncOff
         case DeviceError.rateLimited: .refused("rate_limited")
         case DeviceError.http(let status, let code, _):
             status >= 500 && code != "organization_suspended" ? .offline : .refused(code)

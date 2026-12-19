@@ -274,7 +274,6 @@ fun ClaimNote(claim: ClaimStatus, onDismiss: () -> Unit) {
                 ClaimFailure.NotFound -> R.string.app_tickets_claim_notFound
                 ClaimFailure.Anonymized -> R.string.app_tickets_claim_anonymized
                 ClaimFailure.Invalid -> R.string.app_tickets_claim_invalid
-                ClaimFailure.Paused -> R.string.app_tickets_claim_paused
                 ClaimFailure.Unavailable -> R.string.app_tickets_book_failed
             },
         ) to true

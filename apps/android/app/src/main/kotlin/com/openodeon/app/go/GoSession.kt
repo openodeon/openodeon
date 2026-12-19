@@ -179,7 +179,6 @@ class GoSession private constructor(
                     pending = SealedPendingClaims(File(noBackupDir, "claims-$name.bin")),
                     identity = { devices.identityForTickets() },
                     forget = { devices.forget(it) },
-                    paused = { false },
                     locale = { model.state.value.locale },
                     eventId = { event.id },
                     scope = scope,

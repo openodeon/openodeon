@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">Non merci</string>
     <string name="app_measurement_ask_title">Aider l’événement avec des statistiques anonymes ?</string>
     <string name="app_measurement_ask_yes">Autoriser</string>
-    <string name="app_measurement_switch">Compter mon utilisation dans les statistiques de l’événement</string>
+    <string name="app_measurement_switch">Statistiques d’utilisation</string>
     <string name="app_news_more">Afficher plus</string>
     <string name="app_news_pinned">Épinglé</string>
     <string name="app_noContent">Rien à afficher pour l’instant</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Salles</string>
     <string name="app_places_kind_stage">Scènes</string>
     <string name="app_places_kind_venue">Lieux</string>
-    <string name="app_privacy_delete_cancel">Annuler</string>
-    <string name="app_privacy_delete_confirm">Supprimer</string>
-    <string name="app_privacy_delete_done">Vos données ont été supprimées du serveur de l’événement. Ce téléphone ne se synchronise plus avec lui.</string>
-    <string name="app_privacy_delete_failed">Impossible de joindre le serveur de l’événement. Réessayez plus tard.</string>
-    <string name="app_privacy_delete_message">Cela retire du serveur de l’événement l’inscription de ce téléphone, ses favoris, ses réglages de notification, l’adresse e-mail que vous avez vérifiée et son relevé de vos billets. Vos favoris et vos billets restent sur ce téléphone.</string>
-    <string name="app_privacy_delete_title">Supprimer mes données sur le serveur de l’événement</string>
-    <string name="app_privacy_hint">Le serveur de l’événement garde vos favoris et vos réglages de notification pour pouvoir vous envoyer des notifications. Sans compte, sans nom.</string>
-    <string name="app_privacy_measurement">L’application compte les écrans et les pages ouverts et n’envoie à l’événement que des totaux, sans rien qui vous identifie, ni vous ni ce téléphone.</string>
-    <string name="app_privacy_resume">Synchroniser à nouveau avec le serveur de l’événement</string>
     <string name="app_privacy_title">Confidentialité</string>
     <string name="app_push_channel_description">Nouvelles et informations des organisateurs</string>
     <string name="app_push_channel_name">Annonces</string>
@@ -438,7 +429,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Ce lien de billet est incomplet. Ouvrez-le à nouveau depuis votre e-mail ou la page de la commande.</string>
     <string name="app_tickets_claim_notFound">Ce lien n\'ouvre aucun billet de cet événement. Les billets achetés ne sont pas perdus : le lien dans l\'e-mail de votre commande les ouvre.</string>
-    <string name="app_tickets_claim_paused">Ce téléphone ne se synchronise plus avec le serveur de l\'événement. Réactivez la synchronisation dans les Réglages pour enregistrer des billets.</string>
     <string name="app_tickets_claim_unavailable">Le serveur de l\'événement ne peut pas enregistrer de billets pour l\'instant. Le lien est gardé et réessayé plus tard.</string>
     <string name="app_tickets_claim_unpaid">Commande enregistrée. Ses billets s\'affichent ici une fois payée.</string>
     <string name="app_tickets_claim_waiting">Pas de connexion : le lien est gardé et ses billets sont ajoutés dès que le téléphone est en ligne.</string>

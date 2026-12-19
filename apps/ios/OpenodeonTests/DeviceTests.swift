@@ -184,23 +184,6 @@ final class DeviceTests: XCTestCase {
         XCTAssertEqual(try pending(rebuilt), [])
     }
 
-    func testDeletedDataStaysDeletedAcrossARebuiltStore() async throws {
-        let (store, _) = try storeWithLocalFavorites()
-        let devices = sync(store)
-        _ = try await devices.refresh(eventId: eventId, state: state())
-        try await devices.deleteRemote()
-        let calls = server.calls.count
-
-        let rebuilt = sync(try rebuiltStore())
-        let isDeleted = await rebuilt.isDeleted()
-        XCTAssertTrue(isDeleted)
-        do {
-            _ = try await rebuilt.refresh(eventId: eventId, state: state())
-            XCTFail("paused")
-        } catch DeviceError.deleted {}
-        XCTAssertEqual(server.calls.count, calls, "the install is not registered again")
-    }
-
     func testWithoutAnEventIdNothingIsSent() async throws {
         let (store, _) = try storeWithLocalFavorites()
         do {
@@ -323,34 +306,6 @@ final class DeviceTests: XCTestCase {
         XCTAssertEqual(out.sent, 1)
         XCTAssertEqual(try pending(store), [])
         XCTAssertEqual(try store.store.favoriteIds(), [])
-    }
-
-    // MARK: Delete
-
-    func testDeletingKeepsLocalFavoritesAndStopsSyncingUntilResumed() async throws {
-        let (store, _) = try storeWithLocalFavorites()
-        let devices = sync(store)
-        _ = try await devices.refresh(eventId: eventId, state: state())
-        let id = try XCTUnwrap(identities.load()?.id)
-        try store.store.setFavorite(itemId: "session:unsent", favorite: true, nowMs: 50_000)
-
-        try await devices.deleteRemote()
-        XCTAssertNil(server.devices[id])
-        XCTAssertNil(identities.load())
-        XCTAssertEqual(try pending(store), [], "nothing left queued for a deleted install")
-        XCTAssertEqual(try store.store.favoriteIds(), ["participant:b", "session:a", "session:unsent"])
-        let isDeleted = await devices.isDeleted()
-        XCTAssertTrue(isDeleted)
-        do {
-            _ = try await devices.refresh(eventId: eventId, state: state())
-            XCTFail("paused")
-        } catch DeviceError.deleted {}
-
-        try await devices.resume()
-        let out = try await devices.refresh(eventId: eventId, state: state())
-        XCTAssertTrue(out.registered)
-        let next = try XCTUnwrap(identities.load()?.id)
-        XCTAssertEqual(server.devices[next]?.favorites.filter(\.favorite).map(\.itemId), ["participant:b", "session:a", "session:unsent"])
     }
 
     // MARK: Retry

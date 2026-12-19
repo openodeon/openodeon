@@ -69,7 +69,7 @@ struct SessionTimeRow: View {
 
     private var when: String {
         let day = event.festivalDay(of: session).map { EventTime.dayLabel($0, locale: t.locale, year: event.labelYear(at: now)) }
-        let time = EventTime.parse(session.startsAt).map { AgendaRow.range($0, EventTime.parse(session.endsAt), timeZone: timeZone, locale: t.locale) }
+        let time = EventTime.parse(session.startsAt).map { EventTime.range($0, EventTime.parse(session.endsAt), timeZone: timeZone, locale: t.locale) }
         return [day, time ?? t("app.schedule.timeTba")].compactMap { $0 }.joined(separator: " · ")
     }
 

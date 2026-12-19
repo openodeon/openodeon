@@ -123,7 +123,6 @@ class CheckoutClaimsTest {
             pending = pending,
             identity = { ids.identity() },
             forget = { },
-            paused = { false },
             locale = { "en" },
             eventId = { "e1" },
             scope = scope,

@@ -1,7 +1,6 @@
 package com.openodeon.app.ui
 
 import com.openodeon.app.tickets.LocalTickets
-import com.openodeon.app.tickets.LocalTicketActions
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,20 +29,11 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
-import kotlinx.coroutines.launch
 import com.openodeon.app.device.DeviceState
-import com.openodeon.app.device.DeviceStatus
 import com.openodeon.app.reminders.ReminderPlan
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -77,7 +67,6 @@ import com.openodeon.app.R
 import com.openodeon.app.blocks.EmptyState
 import com.openodeon.app.blocks.Formats
 import com.openodeon.app.blocks.GroupHeading
-import com.openodeon.app.blocks.IconDisc
 import com.openodeon.app.blocks.LocalBlockEnv
 import com.openodeon.app.blocks.PeopleList
 import com.openodeon.app.blocks.SessionRow
@@ -86,14 +75,12 @@ import com.openodeon.app.blocks.gutter
 import com.openodeon.app.blocks.iconFor
 import com.openodeon.app.blocks.rememberItems
 import com.openodeon.app.content.ItemTypes
-import com.openodeon.app.navigation.Destination
 import com.openodeon.app.navigation.MoreEntry
 import com.openodeon.app.navigation.Route
 import com.openodeon.app.theme.LocalMotion
 import com.openodeon.app.theme.LocalRadii
 import com.openodeon.app.theme.LocalSpacing
 import java.util.Locale
-import com.openodeon.app.theme.BrandDefaults
 import com.openodeon.app.theme.LocalBrand
 import com.openodeon.app.tickets.DeviceTicket
 import com.openodeon.app.content.decodeEach
@@ -462,7 +449,7 @@ data class SettingsActions(
 /** openodeon's repository: the source openodeon Go names, which has no build manifest (LICENSE-APP-STORE). */
 const val SOURCE_CODE_URL = "https://github.com/openodeon/openodeon"
 
-/** Notifications, reminders and the server's copy of this install's data, in settings. */
+/** Notifications and reminders, in settings. */
 @Immutable
 data class DeviceSettings(
     val state: DeviceState,
@@ -471,15 +458,11 @@ data class DeviceSettings(
     val requestPermission: () -> Unit,
     val openSystemSettings: () -> Unit,
     val setLeadMinutes: (Int?) -> Unit,
-    /** False when the server could not be reached. */
-    val deleteData: suspend () -> Boolean,
-    /** After a deletion: sync with the server again. */
-    val resume: suspend () -> Unit,
 )
 
 /**
  * The event's statistics in settings, present while the app's `measurement` is not off:
- * the privacy text's sentence about them, and the switch when the event offers one.
+ * the switch when the event offers one.
  */
 @Immutable
 data class MeasurementSettings(
@@ -492,7 +475,7 @@ data class MeasurementSettings(
 /**
  * Settings: the language among the event's enabled locales (or the device's), the clock times
  * are written on (the device's, 12-hour or 24-hour), notifications and
- * reminders, privacy (the statistics and deleting this install's data on the server), and about:
+ * reminders, privacy (the statistics' switch), and about:
  * the app's version, its content's and where its source is.
  */
 @Composable
@@ -537,7 +520,7 @@ fun SettingsPage(
             )
         }
         if (device != null) deviceSections(device)
-        privacySection(device, measurement)
+        privacySection(measurement)
         item("about") {
             RowGroup(
                 about.map<Pair<String, String>, @Composable () -> Unit> { (label, value) ->
@@ -601,32 +584,14 @@ private fun LazyListScope.deviceSections(device: DeviceSettings) {
     }
 }
 
-/**
- * What the app counts and deleting this install's data on the event's server: the switch when the
- * event offers one, the deletion, and under the group what the app counts.
- */
-private fun LazyListScope.privacySection(device: DeviceSettings?, measurement: MeasurementSettings?) {
-    val server = device?.takeIf { it.state.device != DeviceStatus.Unavailable }
-    if (server == null && measurement == null) return
-    val rows = buildList<@Composable () -> Unit> {
-        if (measurement?.switchShown == true) add { SwitchRow(stringResource(R.string.app_measurement_switch), measurement.on, "settings.measurement", measurement.setOn) }
-        if (server != null) add { if (server.state.device == DeviceStatus.Paused) ResumeRow(server) else DeleteDataRow(server) }
-    }
+/** Privacy: the switch of the event's statistics, when the event offers one. */
+private fun LazyListScope.privacySection(measurement: MeasurementSettings?) {
+    if (measurement?.switchShown != true) return
     item("privacy") {
-        if (rows.isEmpty()) {
-            // Counted, with no switch and no server copy: the sentence about it stands alone.
-            Column(Modifier.fillMaxWidth().padding(horizontal = gutter() + 16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Text(
-                    stringResource(R.string.app_privacy_title).uppercase(LocalBlockEnv.current.locale),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Text(stringResource(R.string.app_privacy_measurement), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        } else {
-            RowGroup(rows, header = stringResource(R.string.app_privacy_title), footer = if (measurement != null) stringResource(R.string.app_privacy_measurement) else null)
-        }
+        RowGroup(
+            listOf { SwitchRow(stringResource(R.string.app_measurement_switch), measurement.on, "settings.measurement", measurement.setOn) },
+            header = stringResource(R.string.app_privacy_title),
+        )
     }
 }
 
@@ -634,69 +599,6 @@ private fun LazyListScope.privacySection(device: DeviceSettings?, measurement: M
 private fun SwitchRow(label: String, checked: Boolean, id: String, onChange: (Boolean) -> Unit) {
     GroupRow(label, Modifier.testTag(id).toggleable(value = checked, onValueChange = onChange, role = Role.Switch)) {
         Switch(checked = checked, onCheckedChange = null)
-    }
-}
-
-/** After a deletion the install stays off the server until the attendee asks for it again. */
-@Composable
-private fun ResumeRow(device: DeviceSettings) {
-    val scope = rememberCoroutineScope()
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .testTag("settings.privacy.resume")
-            .clickable(role = Role.Button) { scope.launch { device.resume() } }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(stringResource(R.string.app_privacy_resume), style = MaterialTheme.typography.bodyLarge, color = LocalBrand.current.primaryText)
-        Text(stringResource(R.string.app_privacy_delete_done), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-/** "Delete my data on this event's server", confirmed in a dialog; the outcome shows below. */
-@Composable
-private fun DeleteDataRow(device: DeviceSettings) {
-    var confirming by rememberSaveable { mutableStateOf(false) }
-    var outcome by rememberSaveable { mutableStateOf<Boolean?>(null) }
-    var working by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .testTag("settings.privacy.delete")
-            .clickable(enabled = !working, role = Role.Button) { confirming = true }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(stringResource(R.string.app_privacy_delete_title), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
-        Text(stringResource(R.string.app_privacy_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        outcome?.let { ok ->
-            Text(
-                stringResource(if (ok) R.string.app_privacy_delete_done else R.string.app_privacy_delete_failed),
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (ok) LocalBrand.current.primaryText else MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-    }
-    if (confirming) {
-        AlertDialog(
-            onDismissRequest = { confirming = false },
-            title = { Text(stringResource(R.string.app_privacy_delete_title)) },
-            text = { Text(stringResource(R.string.app_privacy_delete_message)) },
-            confirmButton = {
-                TextButton(colors = BrandDefaults.textButtonColors(), onClick = {
-                    confirming = false
-                    working = true
-                    scope.launch {
-                        outcome = device.deleteData()
-                        working = false
-                    }
-                }) { Text(stringResource(R.string.app_privacy_delete_confirm), color = MaterialTheme.colorScheme.error) }
-            },
-            dismissButton = { TextButton(onClick = { confirming = false }, colors = BrandDefaults.textButtonColors()) { Text(stringResource(R.string.app_privacy_delete_cancel)) } },
-        )
     }
 }
 

@@ -128,9 +128,14 @@ enum EventTime {
         return date.formatted(style)
     }
 
-    /// `21:00 – 22:30`.
+    /// `21:00 – 22:30`, `8:00 – 10:30 PM`; over midnight the two times without their dates.
     static func range(_ start: Date, _ end: Date?, timeZone: TimeZone, locale: Locale) -> String {
         guard let end, end > start else { return time(start, timeZone: timeZone, locale: locale) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        guard calendar.isDate(start, inSameDayAs: end) else {
+            return "\(time(start, timeZone: timeZone, locale: locale)) – \(time(end, timeZone: timeZone, locale: locale))"
+        }
         var style = Date.IntervalFormatStyle(date: .omitted, time: .shortened, locale: locale)
         style.timeZone = timeZone
         return (start..<end).formatted(style)

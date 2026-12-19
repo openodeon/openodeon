@@ -317,7 +317,7 @@ msgid "app.measurement.ask.yes"
 msgstr "Consenti"
 
 msgid "app.measurement.switch"
-msgstr "Conta il mio utilizzo nelle statistiche dell’evento"
+msgstr "Statistiche di utilizzo"
 
 msgid "app.news.more"
 msgstr "Mostra altro"
@@ -357,33 +357,6 @@ msgstr "Palchi"
 
 msgid "app.places.kind.venue"
 msgstr "Luoghi"
-
-msgid "app.privacy.delete.cancel"
-msgstr "Annulla"
-
-msgid "app.privacy.delete.confirm"
-msgstr "Elimina"
-
-msgid "app.privacy.delete.done"
-msgstr "I tuoi dati sono stati eliminati dal server dell’evento. Questo telefono non si sincronizza più con esso."
-
-msgid "app.privacy.delete.failed"
-msgstr "Impossibile raggiungere il server dell’evento. Riprova più tardi."
-
-msgid "app.privacy.delete.message"
-msgstr "Verranno rimossi dal server dell’evento la registrazione di questo telefono, i suoi preferiti, le impostazioni delle notifiche, l’indirizzo email che hai verificato e il suo elenco dei tuoi biglietti. I tuoi preferiti e i tuoi biglietti restano su questo telefono."
-
-msgid "app.privacy.delete.title"
-msgstr "Elimina i miei dati dal server dell’evento"
-
-msgid "app.privacy.hint"
-msgstr "Il server dell’evento conserva i tuoi preferiti e le impostazioni delle notifiche per poterti inviare notifiche. Nessun account, nessun nome."
-
-msgid "app.privacy.measurement"
-msgstr "L’app conta quali schermate e pagine vengono aperte e invia all’evento solo i totali, senza nulla che identifichi te o questo telefono."
-
-msgid "app.privacy.resume"
-msgstr "Sincronizza di nuovo con il server dell’evento"
 
 msgid "app.privacy.title"
 msgstr "Privacy"
@@ -1158,9 +1131,6 @@ msgstr "Questo link del biglietto è incompleto. Aprilo di nuovo dalla tua email
 
 msgid "app.tickets.claim.notFound"
 msgstr "Questo link non apre nessun biglietto di questo evento. I biglietti acquistati non sono persi: il link nell'e-mail dell'ordine li apre."
-
-msgid "app.tickets.claim.paused"
-msgstr "Questo telefono non si sincronizza più con il server dell'evento. Riattiva la sincronizzazione nelle Impostazioni per salvare i biglietti."
 
 msgid "app.tickets.claim.unavailable"
 msgstr "Il server dell'evento non può salvare biglietti in questo momento. Il link è conservato e riprovato più tardi."

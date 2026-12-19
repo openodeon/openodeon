@@ -226,7 +226,7 @@ struct AgendaRow: View {
 
     @ViewBuilder private var times: some View {
         if let start = EventTime.parse(session.startsAt) {
-            Text(Self.range(start, EventTime.parse(session.endsAt), timeZone: timeZone, locale: t.locale))
+            Text(EventTime.range(start, EventTime.parse(session.endsAt), timeZone: timeZone, locale: t.locale))
                 .font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text).monospacedDigit()
                 .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
         } else {
@@ -240,16 +240,6 @@ struct AgendaRow: View {
                 .font(theme.font(.subheadline)).foregroundStyle(theme.colors.muted)
                 .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
         }
-    }
-
-    /// `8:00 – 10:30 PM`; over midnight the two times without their dates, as the row's day says it.
-    static func range(_ start: Date, _ end: Date?, timeZone: TimeZone, locale: Locale) -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-        guard let end, end > start, !calendar.isDate(start, inSameDayAs: end) else {
-            return EventTime.range(start, end, timeZone: timeZone, locale: locale)
-        }
-        return "\(EventTime.time(start, timeZone: timeZone, locale: locale)) – \(EventTime.time(end, timeZone: timeZone, locale: locale))"
     }
 
     private var categoryColor: Color {

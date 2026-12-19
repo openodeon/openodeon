@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">Não, obrigado</string>
     <string name="app_measurement_ask_title">Ajudar o evento com estatísticas anónimas?</string>
     <string name="app_measurement_ask_yes">Permitir</string>
-    <string name="app_measurement_switch">Contar a minha utilização nas estatísticas do evento</string>
+    <string name="app_measurement_switch">Estatísticas de utilização</string>
     <string name="app_news_more">Mostrar mais</string>
     <string name="app_news_pinned">Fixado</string>
     <string name="app_noContent">Ainda nada para mostrar</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Salas</string>
     <string name="app_places_kind_stage">Palcos</string>
     <string name="app_places_kind_venue">Recintos</string>
-    <string name="app_privacy_delete_cancel">Cancelar</string>
-    <string name="app_privacy_delete_confirm">Apagar</string>
-    <string name="app_privacy_delete_done">Os seus dados foram apagados do servidor do evento. Este telemóvel já não sincroniza com ele.</string>
-    <string name="app_privacy_delete_failed">Não foi possível contactar o servidor do evento. Tente mais tarde.</string>
-    <string name="app_privacy_delete_message">Isto remove do servidor do evento o registo deste telemóvel, os seus favoritos, as suas definições de notificações, o endereço de email que verificou e o registo dos seus bilhetes. Os seus favoritos e os seus bilhetes ficam neste telemóvel.</string>
-    <string name="app_privacy_delete_title">Apagar os meus dados no servidor do evento</string>
-    <string name="app_privacy_hint">O servidor do evento guarda os seus favoritos e as definições de notificações para lhe poder enviar notificações. Sem conta, sem nome.</string>
-    <string name="app_privacy_measurement">A app conta que ecrãs e páginas são abertos e envia ao evento apenas totais, sem nada que o identifique a si ou a este telemóvel.</string>
-    <string name="app_privacy_resume">Voltar a sincronizar com o servidor do evento</string>
     <string name="app_privacy_title">Privacidade</string>
     <string name="app_push_channel_description">Novidades e atualizações dos organizadores</string>
     <string name="app_push_channel_name">Anúncios</string>
@@ -438,7 +429,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">Este link do bilhete está incompleto. Abre-o de novo a partir do teu e-mail ou da página da encomenda.</string>
     <string name="app_tickets_claim_notFound">Este link não abre nenhum bilhete deste evento. Os bilhetes que compraste não se perderam: o link no e-mail da tua encomenda abre-os.</string>
-    <string name="app_tickets_claim_paused">Este telemóvel já não sincroniza com o servidor do evento. Volta a ativar a sincronização nas Definições para guardar bilhetes.</string>
     <string name="app_tickets_claim_unavailable">O servidor do evento não pode guardar bilhetes agora. O link fica guardado e é tentado mais tarde.</string>
     <string name="app_tickets_claim_unpaid">Encomenda guardada. Os bilhetes aparecem aqui depois de paga.</string>
     <string name="app_tickets_claim_waiting">Sem ligação: o link fica guardado e os bilhetes são adicionados quando o telemóvel estiver online.</string>

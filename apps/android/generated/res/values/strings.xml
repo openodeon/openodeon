@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">No thanks</string>
     <string name="app_measurement_ask_title">Help the event with anonymous statistics?</string>
     <string name="app_measurement_ask_yes">Allow</string>
-    <string name="app_measurement_switch">Count my use in the event\'s statistics</string>
+    <string name="app_measurement_switch">Usage statistics</string>
     <string name="app_news_more">Show more</string>
     <string name="app_news_pinned">Pinned</string>
     <string name="app_noContent">Nothing to show yet</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">Rooms</string>
     <string name="app_places_kind_stage">Stages</string>
     <string name="app_places_kind_venue">Venues</string>
-    <string name="app_privacy_delete_cancel">Cancel</string>
-    <string name="app_privacy_delete_confirm">Delete</string>
-    <string name="app_privacy_delete_done">Your data was deleted from the event\'s server. This phone no longer syncs with it.</string>
-    <string name="app_privacy_delete_failed">Could not reach the event\'s server. Try again later.</string>
-    <string name="app_privacy_delete_message">This removes this phone\'s registration, its favorites, its notification settings, the email address you verified and its record of your tickets from the event\'s server. Your favorites and tickets stay on this phone.</string>
-    <string name="app_privacy_delete_title">Delete my data on this event\'s server</string>
-    <string name="app_privacy_hint">The event\'s server keeps your favorites and notification settings so it can send you notifications. No account, no name.</string>
-    <string name="app_privacy_measurement">The app counts which screens and pages are opened and sends the event totals only, with nothing that identifies you or this phone.</string>
-    <string name="app_privacy_resume">Sync with the event\'s server again</string>
     <string name="app_privacy_title">Privacy</string>
     <string name="app_push_channel_description">News and updates from the organizers</string>
     <string name="app_push_channel_name">Announcements</string>
@@ -436,7 +427,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">This ticket link is incomplete. Open it again from your mail or the order page.</string>
     <string name="app_tickets_claim_notFound">This link opens no ticket of this event. Tickets you bought are not lost: the link in your order mail opens them.</string>
-    <string name="app_tickets_claim_paused">This phone no longer syncs with the event\'s server. Turn syncing back on in Settings to save tickets.</string>
     <string name="app_tickets_claim_unavailable">The event\'s server cannot save tickets right now. The link is kept and tried again later.</string>
     <string name="app_tickets_claim_unpaid">Order saved. Its tickets show here once it is paid.</string>
     <string name="app_tickets_claim_waiting">No connection: the link is kept and its tickets are added once the phone is online.</string>

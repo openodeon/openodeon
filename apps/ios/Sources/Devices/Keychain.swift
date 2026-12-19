@@ -48,15 +48,12 @@ struct DeviceIdentity: Codable, Sendable, Equatable {
     var secret: String
 }
 
-/// Where the identity is kept, with whether the person deleted their data: the Keychain in the
-/// app, memory in tests. Both outlive the store, so a rebuilt store keeps them.
+/// Where the identity is kept: the Keychain in the app, memory in tests. Both outlive the store,
+/// so a rebuilt store keeps it.
 protocol IdentityStore: Sendable {
     func load() -> DeviceIdentity?
     func save(_ identity: DeviceIdentity)
     func clear()
-    /// The person deleted their data and has not asked to sync again.
-    func isDeleted() -> Bool
-    func setDeleted(_ deleted: Bool)
 }
 
 /// One Keychain item per event, named by the event's id: the API's address is not part of it, so
@@ -81,14 +78,4 @@ struct KeychainIdentityStore: IdentityStore {
     func clear() {
         keychain.delete(account)
     }
-
-    func isDeleted() -> Bool {
-        keychain.read(deletedAccount) != nil
-    }
-
-    func setDeleted(_ deleted: Bool) {
-        if deleted { keychain.write(Data("1".utf8), deletedAccount) } else { keychain.delete(deletedAccount) }
-    }
-
-    private var deletedAccount: String { "\(account)|deleted" }
 }

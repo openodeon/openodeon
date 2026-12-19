@@ -125,7 +125,7 @@
     <string name="app_measurement_ask_no">[Ñö ţĥåñķš one two]</string>
     <string name="app_measurement_ask_title">[Ĥéļþ ţĥé éṽéñţ ŵîţĥ åñöñýɱöûš šţåţîšţîçš? one two three four]</string>
     <string name="app_measurement_ask_yes">[Åļļöŵ one]</string>
-    <string name="app_measurement_switch">[Çöûñţ ɱý ûšé îñ ţĥé éṽéñţ\'š šţåţîšţîçš one two three four]</string>
+    <string name="app_measurement_switch">[Ûšåĝé šţåţîšţîçš one two]</string>
     <string name="app_news_more">[Šĥöŵ ɱöŕé one two]</string>
     <string name="app_news_pinned">[Þîññéð one]</string>
     <string name="app_noContent">[Ñöţĥîñĝ ţö šĥöŵ ýéţ one two three]</string>
@@ -139,15 +139,6 @@
     <string name="app_places_kind_room">[Ŕööɱš one]</string>
     <string name="app_places_kind_stage">[Šţåĝéš one]</string>
     <string name="app_places_kind_venue">[Ṽéñûéš one]</string>
-    <string name="app_privacy_delete_cancel">[Çåñçéļ one]</string>
-    <string name="app_privacy_delete_confirm">[Ðéļéţé one]</string>
-    <string name="app_privacy_delete_done">[Ýöûŕ ðåţå ŵåš ðéļéţéð ƒŕöɱ ţĥé éṽéñţ\'š šéŕṽéŕ. Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ îţ. one two three four five six seven]</string>
-    <string name="app_privacy_delete_failed">[Çöûļð ñöţ ŕéåçĥ ţĥé éṽéñţ\'š šéŕṽéŕ. Ţŕý åĝåîñ ļåţéŕ. one two three four five]</string>
-    <string name="app_privacy_delete_message">[Ţĥîš ŕéɱöṽéš ţĥîš þĥöñé\'š ŕéĝîšţŕåţîöñ, îţš ƒåṽöŕîţéš, îţš ñöţîƒîçåţîöñ šéţţîñĝš, ţĥé éɱåîļ åððŕéšš ýöû ṽéŕîƒîéð åñð îţš ŕéçöŕð öƒ ýöûŕ ţîçķéţš ƒŕöɱ ţĥé éṽéñţ\'š šéŕṽéŕ. Ýöûŕ ƒåṽöŕîţéš åñð ţîçķéţš šţåý öñ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]</string>
-    <string name="app_privacy_delete_title">[Ðéļéţé ɱý ðåţå öñ ţĥîš éṽéñţ\'š šéŕṽéŕ one two three four]</string>
-    <string name="app_privacy_hint">[Ţĥé éṽéñţ\'š šéŕṽéŕ ķééþš ýöûŕ ƒåṽöŕîţéš åñð ñöţîƒîçåţîöñ šéţţîñĝš šö îţ çåñ šéñð ýöû ñöţîƒîçåţîöñš. Ñö åççöûñţ, ñö ñåɱé. one two three four five six seven eight nine ten]</string>
-    <string name="app_privacy_measurement">[Ţĥé åþþ çöûñţš ŵĥîçĥ šçŕééñš åñð þåĝéš åŕé öþéñéð åñð šéñðš ţĥé éṽéñţ ţöţåļš öñļý, ŵîţĥ ñöţĥîñĝ ţĥåţ îðéñţîƒîéš ýöû öŕ ţĥîš þĥöñé. one two three four five six seven eight nine ten eleven]</string>
-    <string name="app_privacy_resume">[Šýñç ŵîţĥ ţĥé éṽéñţ\'š šéŕṽéŕ åĝåîñ one two three four]</string>
     <string name="app_privacy_title">[Þŕîṽåçý one]</string>
     <string name="app_push_channel_description">[Ñéŵš åñð ûþðåţéš ƒŕöɱ ţĥé öŕĝåñîžéŕš one two three four]</string>
     <string name="app_push_channel_name">[Åññöûñçéɱéñţš one two]</string>
@@ -436,7 +427,6 @@
     </plurals>
     <string name="app_tickets_claim_invalid">[Ţĥîš ţîçķéţ ļîñķ îš îñçöɱþļéţé. Öþéñ îţ åĝåîñ ƒŕöɱ ýöûŕ ɱåîļ öŕ ţĥé öŕðéŕ þåĝé. one two three four five six seven]</string>
     <string name="app_tickets_claim_notFound">[Ţĥîš ļîñķ öþéñš ñö ţîçķéţ öƒ ţĥîš éṽéñţ. Ţîçķéţš ýöû ƀöûĝĥţ åŕé ñöţ ļöšţ: ţĥé ļîñķ îñ ýöûŕ öŕðéŕ ɱåîļ öþéñš ţĥéɱ. one two three four five six seven eight nine ten]</string>
-    <string name="app_tickets_claim_paused">[Ţĥîš þĥöñé ñö ļöñĝéŕ šýñçš ŵîţĥ ţĥé éṽéñţ\'š šéŕṽéŕ. Ţûŕñ šýñçîñĝ ƀåçķ öñ îñ Šéţţîñĝš ţö šåṽé ţîçķéţš. one two three four five six seven eight nine]</string>
     <string name="app_tickets_claim_unavailable">[Ţĥé éṽéñţ\'š šéŕṽéŕ çåññöţ šåṽé ţîçķéţš ŕîĝĥţ ñöŵ. Ţĥé ļîñķ îš ķéþţ åñð ţŕîéð åĝåîñ ļåţéŕ. one two three four five six seven eight]</string>
     <string name="app_tickets_claim_unpaid">[Öŕðéŕ šåṽéð. Îţš ţîçķéţš šĥöŵ ĥéŕé öñçé îţ îš þåîð. one two three four five]</string>
     <string name="app_tickets_claim_waiting">[Ñö çöññéçţîöñ: ţĥé ļîñķ îš ķéþţ åñð îţš ţîçķéţš åŕé åððéð öñçé ţĥé þĥöñé îš öñļîñé. one two three four five six seven eight]</string>

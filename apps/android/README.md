@@ -102,7 +102,7 @@ openodeon Go keeps one such store for the drafts it opens.
 | `ui/` | `AppRoot` (theme, gates, moments, `BlockEnv`), `Shell` (bottom bar, predictive back), `ScreenPage`, detail screens, search, My schedule, More, settings, `ElementIds` (an element's `testTag` is the iOS app's `accessibilityIdentifier`, read by UI automation as its resource id) |
 | `theme/` | `ThemeEngine`: `AppTheme` to Material 3, shapes, spacing, the families and the font design, motion scaled by the system animator setting; `ThemeFontFiles`: a theme's own font files on the device |
 | `update/` | `Gate` (the core's `appGate`: forced update, suspension, update prompt, maintenance, in that order), `KillSwitches`, their screens |
-| `device/` | `DeviceSync` (registration with its proof of work, the device id switch, profile `PATCH`, favorites upload, `401`, deleting the data), `DeviceClient` (the device API over OkHttp), `KeystoreIdentityStore`, `DeviceServices` (wires them, push, reminders and the permission to the model) |
+| `device/` | `DeviceSync` (registration with its proof of work, the device id switch, profile `PATCH`, favorites upload, `401`), `DeviceClient` (the device API over OkHttp), `KeystoreIdentityStore`, `DeviceServices` (wires them, push, reminders and the permission to the model) |
 | `forms/` | `FormAddress` (the page's address from the snapshot's `event.formsUrl`), `FormPages` (the rules: what is the form's page, its post, the same page on another host, a link out) and `FormLoad` (one load of the page: what the web view may load, where a navigation goes, where the page stands); `form@1` is `blocks/FormBlockView`, the page in its sheet `ui/FormSheet` (`FormWebViews`, `FormWeb`: the web view kept through a new configuration) |
 | `promos/` | `PromoSlots` (a screen's slots in reading order: `promo@1` blocks, the lineup, schedule and places lists, an item's screen; the search, favorites and More screens' own slot, `messageOrGroups`: the message as one row, else one group per section), `PromoScope` (one draw per screen through the store's `drawPromos`, the showing's seed, a redraw when a list reports other rows, the content changes, a promo starts or stops, or the app comes back), `ListLayout` (a list's rows and groups as the core reads them, and where its promos go), `screenPromos` (where the core puts the promo of search, favorites or More: above the message or a section's heading, above More's first row); `promo@1` and the promo itself are `blocks/PromoBlockView` |
 | `insights/` | `Insights` (each counting moment as one call, recorded in order off the main thread: foreground and background of the process, screens, entity pages, partner and promo impressions and clicks, ticket taps, map opens, push opens), `LocalInsights`, `ScreenView` and `Modifier.impression` (half the logo or promo visible for one continuous second, once per showing of a route and key), `StatsJob` (the send on going to the background, a `JobScheduler` job with a network constraint) |
@@ -165,11 +165,7 @@ and performs what the core answers.
   Adopting an install id rewrites every entry written under another id with `setFavorite(item, state, 0)`
   (same state, `updatedAt` + 1 ms, pending) before each upload, under `OfflineStore.favoriteLock`, so the
   server never sees a foreign `deviceId` and a crash mid-switch heals on the next round. The same rewrite
-  re-posts every favorite after a `401` or after "delete my data".
-- **Delete my data** (settings): `DELETE /v1/devices/{id}`, then the identity and the pending state are
-  forgotten and local favorites kept. The app stays off the server until the attendee taps "Sync with
-  the event's server again". That mark is a sealed file beside the identity (`<identity file>.paused`),
-  so a store rebuilt after corruption does not register the install again.
+  re-posts every favorite after a `401`.
 - **Favorites** upload in batches of 500 after a toggle (2 s debounce), on foreground and after
   registration; the answer is merged with the store's Rust merge and the batch acknowledged. An entry the
   server can never take (bad id, negative `updatedAt`, `400`/`422` with its index) is dropped, not retried.
@@ -495,7 +491,7 @@ is public, its key, its title and its button's label.
   a participant's and a place's sessions by the core query.
 - `DeviceTest`: the proof of work, registration, favorites written before it uploaded once under the
   install id, a crash mid-switch, `401` and registering again, offline toggles, the server's newer entry,
-  a toggle during an upload, batches of 500, refused entries, the profile `PATCH`, deleting the data, the
+  a toggle during an upload, batches of 500, refused entries, the profile `PATCH`, the
   HTTP client's requests and errors.
 - `NotificationTest`: push payloads for every link kind and unknown versions and kinds, links resolved
   against the bundle and opened through the navigator (a custom item's included), deep links (the

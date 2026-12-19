@@ -78,8 +78,6 @@ interface DeviceApi {
 
     suspend fun update(identity: DeviceIdentity, profile: DeviceProfile)
 
-    suspend fun delete(identity: DeviceIdentity)
-
     /** `POST /v1/devices/{id}/favorites`: at most 500 entries; answers the merged set. */
     suspend fun mergeFavorites(identity: DeviceIdentity, entries: List<FavoriteEntry>): List<FavoriteEntry>
 
@@ -124,10 +122,6 @@ class DeviceClient(
 
     override suspend fun update(identity: DeviceIdentity, profile: DeviceProfile) {
         call(authed(identity, url("devices/${identity.id}")).patch(json(profile.toJson())), 200)
-    }
-
-    override suspend fun delete(identity: DeviceIdentity) {
-        call(authed(identity, url("devices/${identity.id}")).delete(), 204)
     }
 
     override suspend fun mergeFavorites(identity: DeviceIdentity, entries: List<FavoriteEntry>): List<FavoriteEntry> {
