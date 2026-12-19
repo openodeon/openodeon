@@ -78,7 +78,7 @@ export function appleBundleIdRegistrar(fetchFn: typeof fetch = fetch): AppleBund
       if (!id) throw new ServiceError("apple_refused", 502, { status: made.status, detail: "" });
     }
     const has = await call(
-      `${BUNDLE_IDS}/${encodeURIComponent(id)}/bundleIdCapabilities?fields[bundleIdCapabilities]=capabilityType&limit=200`,
+      `${BUNDLE_IDS}/${encodeURIComponent(id)}/bundleIdCapabilities?fields[bundleIdCapabilities]=capabilityType`,
     );
     if (!has.ok) throw await refused(has);
     const enabled = new Set(
