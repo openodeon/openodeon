@@ -10,7 +10,9 @@
 #            signed with the distribution certificate given (ODEON_DIST_CERT_KEY and
 #            ODEON_DIST_CERT_CER, or ODEON_DIST_CERT_P12); given none, or one Apple no longer
 #            knows, the lane makes one and names it in the result for the agent to store.
-#   upload   TestFlight internal testing or App Store review; a Play track.
+#   upload   TestFlight internal testing or App Store review; a Play track. Play takes only draft
+#            releases for an app it has not reviewed yet: a release it refuses for that is sent
+#            again as a draft, which a person then rolls out in the Play Console.
 #   promote  builds nothing: sends for review a build the store has. Submits build ODEON_BUILD of
 #            version ODEON_VERSION, which is in TestFlight, for App Store review; promotes version
 #            code ODEON_BUILD from the Play track ODEON_PLAY_TRACK to production.
@@ -65,6 +67,21 @@ def write_result(patch)
   path = ENV.fetch("ODEON_RESULT_PATH")
   current = File.exist?(path) ? JSON.parse(File.read(path)) : {}
   File.write(path, JSON.pretty_generate(current.merge(patch.transform_keys(&:to_s))))
+end
+
+# Sends a release to Play with the status ODEON_PLAY_RELEASE_STATUS names. When it names none the
+# release is `completed`, and one Play refuses because it has not reviewed the app yet is sent
+# again as a `draft`: nothing of the refused one was kept, so the version code is still free.
+def with_play_release_status
+  given = ENV["ODEON_PLAY_RELEASE_STATUS"].to_s
+  return yield(given) unless given.empty?
+  begin
+    yield("completed")
+  rescue StandardError => e
+    raise unless e.message =~ /only releases with status draft/i
+    UI.important("Play has not reviewed this app yet and takes only a draft release: sent as a draft. Roll it out in the Play Console.")
+    yield("draft")
+  end
 end
 
 def read_result
@@ -225,26 +242,27 @@ platform :android do
   lane :upload do
     aab = read_result["aab"] || UI.user_error!("no .aab from build")
     track = ENV.fetch("ODEON_TARGET") == "store" ? "production" : ENV.fetch("ODEON_PLAY_TRACK", "internal")
-    upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"), track: track, aab: aab,
-                         json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
-                         # Play takes only draft releases for an app it has not reviewed yet.
-                         release_status: ENV.fetch("ODEON_PLAY_RELEASE_STATUS", "completed"),
-                         skip_upload_metadata: true, skip_upload_changelogs: true,
-                         skip_upload_images: true, skip_upload_screenshots: true)
+    with_play_release_status do |status|
+      upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"), track: track, aab: aab,
+                           json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
+                           release_status: status,
+                           skip_upload_metadata: true, skip_upload_changelogs: true,
+                           skip_upload_images: true, skip_upload_screenshots: true)
+    end
   end
 
   # Promotes a version code that is on the testing track to production: nothing is uploaded.
   lane :promote do
-    status = ENV.fetch("ODEON_PLAY_RELEASE_STATUS", "completed")
-    upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"),
-                         track: ENV.fetch("ODEON_PLAY_TRACK", "internal"), track_promote_to: "production",
-                         version_code: Integer(ENV.fetch("ODEON_BUILD")),
-                         skip_upload_aab: true, skip_upload_apk: true,
-                         json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
-                         # Play takes only draft releases for an app it has not reviewed yet. A
-                         # promoted release takes its status from track_promote_release_status.
-                         release_status: status, track_promote_release_status: status,
-                         skip_upload_metadata: true, skip_upload_changelogs: true,
-                         skip_upload_images: true, skip_upload_screenshots: true)
+    with_play_release_status do |status|
+      upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"),
+                           track: ENV.fetch("ODEON_PLAY_TRACK", "internal"), track_promote_to: "production",
+                           version_code: Integer(ENV.fetch("ODEON_BUILD")),
+                           skip_upload_aab: true, skip_upload_apk: true,
+                           json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
+                           # A promoted release takes its status from track_promote_release_status.
+                           release_status: status, track_promote_release_status: status,
+                           skip_upload_metadata: true, skip_upload_changelogs: true,
+                           skip_upload_images: true, skip_upload_screenshots: true)
+    end
   end
 end

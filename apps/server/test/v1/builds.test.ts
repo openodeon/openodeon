@@ -20,7 +20,7 @@ type Server = Awaited<ReturnType<typeof testServer>>;
 /** App Store Connect's API, faked: what was asked of it and what it answers. */
 const apple = {
   calls: [] as { method: string; url: string; body: unknown }[],
-  answer: (_method: string): Response => Response.json({ data: [] }),
+  answer: (_method: string, _url: string): Response => Response.json({ data: [] }),
 };
 let s: Server;
 let owner: pg.Pool;
@@ -132,7 +132,7 @@ beforeAll(async () => {
     },
     appleFetch: (async (url: string | URL | Request, init?: RequestInit) => {
       apple.calls.push({ method: init?.method ?? "GET", url: String(url), body: init?.body });
-      return apple.answer(init?.method ?? "GET");
+      return apple.answer(init?.method ?? "GET", String(url));
     }) as typeof fetch,
   });
   owner = new pg.Pool({ connectionString: s.ownerUrl });
@@ -275,20 +275,47 @@ describe("the iOS bundle id", () => {
     ).iosBundleId;
     // Apple knows another id that starts the same: not this one.
     let known = [`${bundleId}.widget`];
-    apple.answer = (method) =>
-      method === "POST"
-        ? Response.json({ data: {} }, { status: 201 })
-        : Response.json({ data: known.map((identifier) => ({ attributes: { identifier } })) });
+    let capabilities: string[] = [];
+    apple.answer = (method, url) => {
+      if (url.includes("/bundleIdCapabilities")) {
+        return method === "POST"
+          ? Response.json({ data: {} }, { status: 201 })
+          : Response.json({
+              data: capabilities.map((capabilityType) => ({ attributes: { capabilityType } })),
+            });
+      }
+      return method === "POST"
+        ? Response.json({ data: { id: "B1" } }, { status: 201 })
+        : Response.json({
+            data: known.map((identifier, i) => ({ id: `B${i + 1}`, attributes: { identifier } })),
+          });
+    };
+    const enabled = () =>
+      apple.calls
+        .filter((c) => c.method === "POST" && c.url.endsWith("/v1/bundleIdCapabilities"))
+        .map((c) => JSON.parse(String(c.body)).data);
     expect(await ok(await register())).toEqual({ identifier: bundleId, created: true });
     const post = apple.calls.find((c) => c.method === "POST")!;
     expect(JSON.parse(String(post.body)).data.attributes).toMatchObject({
       identifier: bundleId,
       platform: "IOS",
     });
+    // What the app is signed for: push and the associated domains of its links.
+    expect(enabled().map((d) => d.attributes.capabilityType)).toEqual([
+      "PUSH_NOTIFICATIONS",
+      "ASSOCIATED_DOMAINS",
+    ]);
+    expect(enabled()[0].relationships.bundleId.data).toEqual({ type: "bundleIds", id: "B1" });
+    // An identifier Apple has, made by hand with push alone, gets the capability it lacks.
     known = [bundleId];
+    capabilities = ["PUSH_NOTIFICATIONS"];
     apple.calls.length = 0;
     expect(await ok(await register())).toEqual({ identifier: bundleId, created: false });
-    expect(apple.calls.map((c) => c.method)).toEqual(["GET"]);
+    expect(enabled().map((d) => d.attributes.capabilityType)).toEqual(["ASSOCIATED_DOMAINS"]);
+    capabilities = ["PUSH_NOTIFICATIONS", "ASSOCIATED_DOMAINS"];
+    apple.calls.length = 0;
+    expect(await ok(await register())).toEqual({ identifier: bundleId, created: false });
+    expect(apple.calls.map((c) => c.method)).toEqual(["GET", "GET"]);
     apple.answer = () =>
       Response.json({ errors: [{ detail: "This key was revoked." }] }, { status: 401 });
     const refused = await register();

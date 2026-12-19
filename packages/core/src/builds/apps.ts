@@ -570,7 +570,7 @@ export interface AppIdentityService {
   removeCredential(ctx: CallerContext, eventId: string, kind: StoreCredentialKind): Promise<void>;
   /**
    * Registers the event's iOS bundle id in the Apple developer account of its App Store Connect
-   * API key, unless Apple has it already. `409 build_incomplete` without a bundle id,
+   * API key, unless Apple has it already, with the capabilities the app is signed for. `409 build_incomplete` without a bundle id,
    * `409 credentials_missing` without the key, `502 apple_refused` with Apple's answer.
    */
   registerAppleBundleId(
@@ -579,7 +579,11 @@ export interface AppIdentityService {
   ): Promise<{ identifier: string; created: boolean }>;
 }
 
-/** Registers `identifier` at Apple with an App Store Connect API key; says whether it made it. */
+/**
+ * Registers `identifier` at Apple with an App Store Connect API key, with the capabilities an
+ * event's app is signed for, which an identifier Apple already has gets too; says whether it
+ * made the identifier.
+ */
 export type AppleBundleIdRegistrar = (
   key: { issuerId: string; keyId: string; p8: string },
   identifier: string,

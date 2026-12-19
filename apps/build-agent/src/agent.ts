@@ -113,12 +113,18 @@ interface LaneResult {
 
 const major = (s: string) => /(\d+)/.exec(s)?.[1] ?? "";
 
+/**
+ * The major of `fastlane --version`: of its line `fastlane 2.226.0`, wherever it is. Without a
+ * UTF-8 locale fastlane ends its output with a warning that starts with the time.
+ */
+export const fastlaneMajor = (out: string) => /^fastlane (\d+)/m.exec(out)?.[1] ?? "";
+
 async function checkToolchain(m: BuildManifest, runner: Runner, fastlane: string) {
   const want = m.toolchain;
   // A promotion runs fastlane and nothing else.
   const compiles = !m.promotes;
   const got: Record<string, string> = compiles ? { node: major(process.versions.node) } : {};
-  got.fastlane = major((await output(runner, fastlane, ["--version"])).split("\n").at(-1) ?? "");
+  got.fastlane = fastlaneMajor(await output(runner, fastlane, ["--version"]));
   if (compiles && m.platform === "ios" && want.xcode) {
     got.xcode = major(await output(runner, "xcodebuild", ["-version"]));
   }

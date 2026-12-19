@@ -139,7 +139,7 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
       tags: ["builds"],
       summary: "Register the iOS bundle id in the organizer's Apple developer account",
       description:
-        "Needs `credentials:manage`. Calls App Store Connect's API with the event's `asc_api_key` and registers the identity's `iosBundleId` as an identifier of the team, unless it is there already (`created: false`). The app itself is still added by hand in App Store Connect: Apple's API has no call for it. `409 build_incomplete` without a bundle id, `409 credentials_missing` without the key, `502 apple_refused` with Apple's `status` and `detail` when Apple refuses (a revoked key, a role without the right, an identifier another team holds).",
+        "Needs `credentials:manage`. Calls App Store Connect's API with the event's `asc_api_key` and registers the identity's `iosBundleId` as an identifier of the team, unless it is there already (`created: false`), and turns on the capabilities the app is signed for, Push Notifications and Associated Domains, where the identifier lacks them. The app itself is still added by hand in App Store Connect: Apple's API has no call for it. `409 build_incomplete` without a bundle id, `409 credentials_missing` without the key, `502 apple_refused` with Apple's `status` and `detail` when Apple refuses (a revoked key, a role without the right, an identifier another team holds).",
       ...access.member("credentials:manage"),
       request: { query: eventQuery },
       responses: {

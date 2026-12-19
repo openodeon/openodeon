@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { contentName, type BuildManifest } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
-import { runAgent, runJob, type AgentOptions } from "../src/agent.ts";
+import { fastlaneMajor, runAgent, runJob, type AgentOptions } from "../src/agent.ts";
 import {
   ApiError,
   checkServerUrl,
@@ -699,5 +699,19 @@ describe("logs and the server address", () => {
     expect(() => checkServerUrl("http://builds.example", false)).toThrow();
     expect(checkServerUrl("http://localhost:3000", false).port).toBe("3000");
     expect(checkServerUrl("https://builds.example", false).protocol).toBe("https:");
+  });
+});
+
+describe("fastlaneMajor", () => {
+  it("reads the version line, whatever fastlane prints after it", () => {
+    const warning =
+      "[16:00:24]: WARNING: fastlane requires your locale to be set to UTF-8. To learn more go to https://docs.fastlane.tools/getting-started/ios/setup/#set-up-environment-variables";
+    expect(
+      fastlaneMajor(
+        "fastlane installation at path:\n/gems/fastlane-2.226.0/bin/fastlane\n-----\nfastlane 2.226.0",
+      ),
+    ).toBe("2");
+    expect(fastlaneMajor(`${warning}\nfastlane 2.226.0\n${warning}`)).toBe("2");
+    expect(fastlaneMajor(warning)).toBe("");
   });
 });
