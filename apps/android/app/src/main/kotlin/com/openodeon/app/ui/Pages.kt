@@ -397,6 +397,8 @@ private fun FavoritesList(isRoot: Boolean, bottom: PaddingValues) {
     fun LazyListScope.promoBefore(index: Int) {
         promos[index]?.let { item("promo-$index") { PromoRow(it, Modifier.padding(vertical = 8.dp)) } }
     }
+    // No item while notifications are on: an empty one would still take the list's spacing.
+    val notificationsOff = LocalNotificationsOff.current != null
     ShellPage(title, isRoot, bottom) {
         var group = 0
         if (sessions.isEmpty() && activities.isEmpty() && people.isEmpty() && places.isEmpty()) {
@@ -406,7 +408,7 @@ private fun FavoritesList(isRoot: Boolean, bottom: PaddingValues) {
             }
         }
         // A saved session without its reminder: said where it is missed.
-        if (sessions.isNotEmpty()) item("push-off") { NotificationsOffRow(stringResource(R.string.app_push_off_favorites)) }
+        if (notificationsOff && sessions.isNotEmpty()) item("push-off") { NotificationsOffRow(stringResource(R.string.app_push_off_favorites)) }
         byDay.forEach { (day, list) ->
             promoBefore(group++)
             item("d-$day") {

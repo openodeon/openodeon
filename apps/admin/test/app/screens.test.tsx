@@ -189,6 +189,7 @@ describe("the operations", () => {
     recommendedBuild: {},
     maintenance: { enabled: false },
     killSwitches: [],
+    notificationsAtLaunch: "off",
     eventId: "e1",
     updatedAt: "2027-02-01T00:00:00.000Z",
   };

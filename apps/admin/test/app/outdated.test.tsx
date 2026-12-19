@@ -23,6 +23,7 @@ const CONTROLS = {
   recommendedBuild: {},
   maintenance: { enabled: true, message: { en: "Back at noon.", fr: "Bientôt." } },
   killSwitches: [],
+  notificationsAtLaunch: "off",
   eventId: "e1",
   updatedAt: "2027-02-01T00:00:00.000Z",
 };

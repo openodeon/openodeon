@@ -148,6 +148,7 @@ fun TicketsPage(isRoot: Boolean, bottom: PaddingValues) {
             onRefresh = { scope.launch { actions?.refresh(force = true) } },
             modifier = Modifier.fillMaxSize().padding(top = inner.calculateTopPadding()),
         ) {
+            val notificationsOff = LocalNotificationsOff.current != null
             LazyColumn(
                 Modifier.fillMaxSize().testTag("tickets.list"),
                 contentPadding = PaddingValues(top = 4.dp, bottom = bottom.calculateBottomPadding() + 32.dp),
@@ -174,7 +175,8 @@ fun TicketsPage(isRoot: Boolean, bottom: PaddingValues) {
                         }
                     }
                 }
-                if (groups.upcoming.isNotEmpty() || groups.passes.isNotEmpty()) {
+                // No item while notifications are on: an empty one would still take the list's spacing.
+                if (notificationsOff && (groups.upcoming.isNotEmpty() || groups.passes.isNotEmpty())) {
                     item("push-off") { NotificationsOffRow(stringResource(R.string.app_push_off_tickets)) }
                 }
                 ticketGroup("upcoming", R.string.app_tickets_upcoming, groups.upcoming, past = false)
