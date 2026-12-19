@@ -17,13 +17,17 @@ export const isCancellable = (s: BuildState) =>
 
 /**
  * The build number a start gives a draft that names none: one more than the event's highest for
- * the platform among real builds that were or may be uploaded (the server's rule).
+ * the platform among real builds that were or may be uploaded, by a build machine or, for the
+ * file a build kept for download, by a person (the server's rule).
  */
 export function nextBuildNumber(builds: readonly Build[], platform: Platform): number {
   let highest = 0;
   for (const b of builds) {
     if (b.platform !== platform || b.dryRun || b.buildNumber === null) continue;
-    if (!["requested", "claimed", "building", "uploaded"].includes(b.state)) continue;
+    const taken =
+      ["requested", "claimed", "building", "uploaded"].includes(b.state) ||
+      (b.state === "built" && b.target === "file");
+    if (!taken) continue;
     highest = Math.max(highest, b.buildNumber);
   }
   return highest + 1;
@@ -61,7 +65,7 @@ export interface DraftValues {
   version: string;
   buildNumber: string;
   releaseNotes: Record<string, string>;
-  target: "internal" | "store";
+  target: Build["target"];
   dryRun: boolean;
 }
 
@@ -72,7 +76,7 @@ export const emptyDraft = (): DraftValues => ({
   buildNumber: "",
   releaseNotes: {},
   target: "internal",
-  dryRun: true,
+  dryRun: false,
 });
 
 export const draftValues = (b: Build): DraftValues => ({
@@ -94,7 +98,7 @@ export function draftInput(v: DraftValues): BuildDraftInput {
   );
   return {
     platform: v.platform,
-    shellVersion: v.shellVersion.trim(),
+    ...(v.shellVersion.trim() ? { shellVersion: v.shellVersion.trim() } : {}),
     ...(v.version.trim() ? { version: v.version.trim() } : {}),
     ...(v.buildNumber.trim() ? { buildNumber: Number(v.buildNumber) } : {}),
     releaseNotes: notes,
@@ -108,8 +112,9 @@ export function draftUpdate(stored: DraftValues, v: DraftValues): Record<string,
   const a = draftInput(stored);
   const b = draftInput(v);
   const out: Record<string, unknown> = {};
-  for (const k of ["platform", "shellVersion", "target", "dryRun"] as const)
-    if (a[k] !== b[k]) out[k] = b[k];
+  for (const k of ["platform", "target", "dryRun"] as const) if (a[k] !== b[k]) out[k] = b[k];
+  // A stored draft always names a shell: an emptied field keeps it.
+  if (b.shellVersion && a.shellVersion !== b.shellVersion) out.shellVersion = b.shellVersion;
   if (a.version !== b.version) out.version = b.version ?? null;
   if (a.buildNumber !== b.buildNumber) out.buildNumber = b.buildNumber ?? null;
   if (JSON.stringify(a.releaseNotes) !== JSON.stringify(b.releaseNotes))
@@ -122,7 +127,8 @@ export function draftErrors(
   v: DraftValues,
 ): Partial<Record<keyof DraftValues, "shell" | "version" | "number">> {
   const e: Partial<Record<keyof DraftValues, "shell" | "version" | "number">> = {};
-  if (!appVersion.safeParse(v.shellVersion.trim()).success) e.shellVersion = "shell";
+  if (v.shellVersion.trim() && !appVersion.safeParse(v.shellVersion.trim()).success)
+    e.shellVersion = "shell";
   if (v.version.trim() && !appVersion.safeParse(v.version.trim()).success) e.version = "version";
   if (v.buildNumber.trim() && !/^[1-9][0-9]{0,8}$/.test(v.buildNumber.trim()))
     e.buildNumber = "number";

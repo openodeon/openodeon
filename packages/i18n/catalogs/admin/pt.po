@@ -220,11 +220,20 @@ msgstr "Tipos"
 msgid "admin.activity_types.types_help"
 msgstr "Cada atividade pode ter um tipo: os seus campos e as funções dos seus participantes. Arraste para mudar a ordem em que aparecem nas listas."
 
+msgid "admin.app.builds.advanced"
+msgstr "Versões e número de build"
+
+msgid "admin.app.builds.advanced_help"
+msgstr "Cada um tem um valor predefinido que serve para a maioria das builds. Altere um só quando uma loja o pedir."
+
 msgid "admin.app.builds.all_platforms"
 msgstr "Todas as plataformas"
 
 msgid "admin.app.builds.all_states"
 msgstr "Todos os estados"
+
+msgid "admin.app.builds.all_steps"
+msgstr "Todos os passos de {platform} estão concluídos."
 
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "As apps que já estão nas lojas foram criadas com {url}. Passam sozinhas para {next} assim que responder lá."
@@ -251,7 +260,7 @@ msgid "admin.app.builds.artifacts"
 msgstr "O que foi gerado"
 
 msgid "admin.app.builds.artifacts_help"
-msgstr "Os ficheiros ficam na máquina de build ou na loja; as suas impressões digitais ficam guardadas aqui."
+msgstr "Os ficheiros ficam na máquina de build ou na loja, e as suas impressões digitais ficam guardadas aqui. Uma build feita como ficheiro para descarregar também guarda aqui o seu ficheiro de loja."
 
 msgid "admin.app.builds.attempts"
 msgstr "Tentativa {count}"
@@ -341,13 +350,13 @@ msgid "admin.app.builds.empty"
 msgstr "Ainda não há builds."
 
 msgid "admin.app.builds.empty_hint"
-msgstr "Comece com um ensaio: não precisa de conta de loja e verifica se a aplicação compila com os seus conteúdos."
+msgstr "Os passos acima fazem as builds uma a uma."
 
 msgid "admin.app.builds.failure"
 msgstr "Porque falhou"
 
 msgid "admin.app.builds.failure.agent_error"
-msgstr "O agente encontrou um erro inesperado. O registo tem a mensagem."
+msgstr "A máquina de build encontrou um erro inesperado. O registo tem a mensagem."
 
 msgid "admin.app.builds.failure.agent_stopped"
 msgstr "A máquina de builds foi parada durante a build. Inicie uma nova build."
@@ -370,20 +379,26 @@ msgstr "A assinatura ou a compilação falhou. O registo diz porquê: muitas vez
 msgid "admin.app.builds.failure.lane_dry_run_failed"
 msgstr "A aplicação não compilou. O fim do registo diz porquê."
 
+msgid "admin.app.builds.failure.lane_promote_failed"
+msgstr "A loja não aceitou a build para revisão. O registo tem a resposta dela: muitas vezes a ficha está incompleta ou a build ainda não chegou à loja."
+
 msgid "admin.app.builds.failure.lane_upload_failed"
 msgstr "A aplicação foi gerada, mas a loja recusou o carregamento. O registo tem a resposta da loja: muitas vezes um número de build já usado ou um registo da aplicação em falta."
 
 msgid "admin.app.builds.failure.manifest_invalid"
-msgstr "O agente não conseguiu ler o manifesto da build: é mais antigo do que esta versão do servidor. Atualize o agente."
+msgstr "A máquina de build não conseguiu ler o manifesto da build: corre uma versão mais antiga do que este servidor. Avise o operador."
 
 msgid "admin.app.builds.failure.manifest_mismatch"
-msgstr "O manifesto que o agente recebeu não correspondia à sua impressão digital. Inicie uma nova build; se voltar a acontecer, avise o operador."
+msgstr "O manifesto que a máquina de build recebeu não correspondia à sua impressão digital. Inicie uma nova build; se voltar a acontecer, avise o operador."
 
 msgid "admin.app.builds.failure.rollout_stopped"
-msgstr "A distribuição a que pertencia foi parada antes de um agente a assumir."
+msgstr "A distribuição a que pertencia foi parada antes de uma máquina de build a assumir."
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "A máquina de build tem versões de Xcode, do JDK, do Node ou de fastlane diferentes das que a build pede. O registo indica-as."
+
+msgid "admin.app.builds.failure.upload_key_not_stored"
+msgstr "A build criou uma nova chave de carregamento Android e não a conseguiu guardar, por isso não assinou nada. Inicie uma nova build."
 
 msgid "admin.app.builds.failure.uploaded_not_recorded"
 msgstr "A build chegou à loja, mas não foi possível registá-lo aqui. Verifique-a na conta da loja antes de iniciar outra build."
@@ -391,11 +406,17 @@ msgstr "A build chegou à loja, mas não foi possível registá-lo aqui. Verifiq
 msgid "admin.app.builds.failure_code"
 msgstr "Código: {code}"
 
+msgid "admin.app.builds.file_ready"
+msgstr "O ficheiro assinado está pronto. Descarregue-o e carregue-o na consola da loja."
+
 msgid "admin.app.builds.from_agent"
 msgstr "Preparada por um agente de IA ({client}) para {person}, {when}. Aguarda que uma pessoa a verifique e a inicie."
 
 msgid "admin.app.builds.from_api"
 msgstr "Preparada através da API por {client} para {person}, {when}. Aguarda que uma pessoa a inicie."
+
+msgid "admin.app.builds.history"
+msgstr "Todas as builds"
 
 msgid "admin.app.builds.invalid.number"
 msgstr "Um número inteiro superior a zero."
@@ -502,6 +523,9 @@ msgstr "Nova build"
 msgid "admin.app.builds.new_title"
 msgstr "Nova build"
 
+msgid "admin.app.builds.next_step"
+msgstr "Passo seguinte: {step}"
+
 msgid "admin.app.builds.no_artifacts"
 msgstr "Ainda nada."
 
@@ -534,6 +558,9 @@ msgstr "Plataforma"
 
 msgid "admin.app.builds.progress"
 msgstr "Progresso"
+
+msgid "admin.app.builds.promotion"
+msgstr "Enviada sem gerar de novo"
 
 msgid "admin.app.builds.review"
 msgstr "Revisão da loja"
@@ -575,7 +602,7 @@ msgid "admin.app.builds.saving"
 msgstr "A guardar…"
 
 msgid "admin.app.builds.shell_help"
-msgstr "A versão da aplicação openodeon que as máquinas de build geram, como 0.4.0."
+msgstr "A versão da aplicação openodeon que a build indica, como 0.4.0. Vazio: a versão que esta instalação usa."
 
 msgid "admin.app.builds.shell_version"
 msgstr "Versão da shell da aplicação"
@@ -620,7 +647,7 @@ msgid "admin.app.builds.state.cancelled"
 msgstr "Cancelada"
 
 msgid "admin.app.builds.state.claimed"
-msgstr "Assumida por um agente"
+msgstr "Assumida por uma máquina de build"
 
 msgid "admin.app.builds.state.draft"
 msgstr "Rascunho"
@@ -629,7 +656,7 @@ msgid "admin.app.builds.state.failed"
 msgstr "Falhada"
 
 msgid "admin.app.builds.state.requested"
-msgstr "A aguardar um agente"
+msgstr "A aguardar uma máquina de build"
 
 msgid "admin.app.builds.state.uploaded"
 msgstr "Carregada"
@@ -652,14 +679,23 @@ msgstr "Iniciada"
 msgid "admin.app.builds.target"
 msgstr "Carregar para"
 
+msgid "admin.app.builds.target.android.file"
+msgstr "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
+
 msgid "admin.app.builds.target.android.internal"
 msgstr "a faixa do Play definida em Identidade"
 
 msgid "admin.app.builds.target.android.store"
 msgstr "Produção do Play, para revisão"
 
+msgid "admin.app.builds.target.file"
+msgstr "Um ficheiro para descarregar"
+
 msgid "admin.app.builds.target.internal"
 msgstr "Testadores"
+
+msgid "admin.app.builds.target.ios.file"
+msgstr "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
 
 msgid "admin.app.builds.target.ios.internal"
 msgstr "TestFlight, testes internos"
@@ -675,6 +711,9 @@ msgstr "{platform} {version}"
 
 msgid "admin.app.builds.title_draft"
 msgstr "Build {platform}"
+
+msgid "admin.app.builds.to_steps"
+msgstr "Voltar aos passos"
 
 msgid "admin.app.builds.unsaved"
 msgstr "Alterações não guardadas"
@@ -863,7 +902,7 @@ msgid "admin.app.identity.checklist"
 msgstr "Antes de uma build real"
 
 msgid "admin.app.identity.checklist_help"
-msgstr "Um ensaio só precisa do ID da aplicação e do seu nome. Uma build para as lojas precisa de tudo o que está abaixo."
+msgstr "Uma build para as lojas precisa de tudo o que está abaixo."
 
 msgid "admin.app.identity.discard"
 msgstr "Descartar"
@@ -1026,6 +1065,174 @@ msgstr "Três números, como 1.4.0: o que as lojas mostram, salvo se uma build i
 
 msgid "admin.app.identity.versions"
 msgstr "Versão"
+
+msgid "admin.app.lanes.again"
+msgstr "Gerar de novo"
+
+msgid "admin.app.lanes.basics.android"
+msgstr "Escolha o ID da aplicação, por exemplo org.myfestival.app. O primeiro carregamento da aplicação no Google Play atribui-lhe este ID. Depois de a aplicação estar na loja, não pode ser alterado."
+
+msgid "admin.app.lanes.basics.ios"
+msgstr "Escolha o bundle ID, por exemplo org.myfestival.app. É registado na Apple no passo seguinte. Depois de a aplicação estar na loja, não pode ser alterado."
+
+msgid "admin.app.lanes.confirm.file"
+msgstr "Uma máquina de build gera a aplicação {platform} {appId}, versão {version} ({build}), assina-a com a sua chave de carregamento e guarda aqui o ficheiro para o descarregar. Nada é carregado."
+
+msgid "admin.app.lanes.confirm.real"
+msgstr "Uma máquina de build gera a aplicação {platform} {appId}, versão {version} ({build}), assina-a com a sua conta de loja e carrega-a para {target}."
+
+msgid "admin.app.lanes.confirm.review"
+msgstr "Uma máquina de build envia para revisão a build {platform} {version} ({build}), que já está {where}. Nada é gerado de novo."
+
+msgid "admin.app.lanes.connect.android.account"
+msgstr "No Google Cloud, ative a Google Play Android Developer API e crie uma conta de serviço com uma chave JSON. Na Play Console, em Utilizadores e autorizações, convide o endereço dela com o direito de publicar em faixas de teste. Guarde a chave aqui."
+
+msgid "admin.app.lanes.connect.android.app"
+msgstr "Crie a aplicação na Play Console. A Google não deixa mais ninguém fazê-lo, e nenhuma build pode ser carregada enquanto a aplicação não existir."
+
+msgid "admin.app.lanes.connect.ios.key"
+msgstr "Em Users and Access, Integrations, crie uma chave de equipa com a função App Manager e guarde-a aqui. O ficheiro só pode ser descarregado uma vez."
+
+msgid "admin.app.lanes.connect.ios.program"
+msgstr "Adira ao Apple Developer Program, se a sua organização ainda não o fez."
+
+msgid "admin.app.lanes.connect.ios.record"
+msgstr "Crie a aplicação no App Store Connect: Nova app, com o bundle ID {appId}. A Apple não deixa mais ninguém fazê-lo, e nenhuma build pode ser carregada enquanto a aplicação não existir."
+
+msgid "admin.app.lanes.connect.ios.register"
+msgstr "Registe o bundle ID {appId} na Apple. O botão fá-lo com a chave acima; à mão, está em Identifiers."
+
+msgid "admin.app.lanes.connect.ios.register_run"
+msgstr "Registar na Apple"
+
+msgid "admin.app.lanes.connect.ios.registered"
+msgstr "Registado na Apple."
+
+msgid "admin.app.lanes.connect.ios.registered_already"
+msgstr "A Apple já tem este bundle ID."
+
+msgid "admin.app.lanes.connect.ios.team"
+msgstr "Introduza o ID da sua equipa, mostrado em Membership details. O ID da aplicação é o número em App Information no App Store Connect; pode ficar para quando a aplicação estiver disponível na loja."
+
+msgid "admin.app.lanes.continue"
+msgstr "Continuar"
+
+msgid "admin.app.lanes.done"
+msgstr "Feito"
+
+msgid "admin.app.lanes.download"
+msgstr "Descarregar {name}"
+
+msgid "admin.app.lanes.download_gone"
+msgstr "O ficheiro já não está guardado: uma build posterior substituiu-o."
+
+msgid "admin.app.lanes.failed"
+msgstr "Falhou"
+
+msgid "admin.app.lanes.first"
+msgstr "O Google Play recebe o primeiro ficheiro de uma aplicação nova de uma pessoa, nunca de uma máquina de build. Gere o ficheiro, descarregue-o e depois carregue-o na Play Console em Testes, Testes internos, Criar nova versão. As builds seguintes são carregadas automaticamente."
+
+msgid "admin.app.lanes.first_by_store"
+msgstr "O Google Play já recebe as builds desta aplicação a partir daqui."
+
+msgid "admin.app.lanes.first_run"
+msgstr "Gerar o ficheiro"
+
+msgid "admin.app.lanes.help"
+msgstr "Cada plataforma tem os seus próprios passos. Conclua uma plataforma e depois a outra, ou avance nas duas."
+
+msgid "admin.app.lanes.in_progress"
+msgstr "Há uma build deste passo em curso."
+
+msgid "admin.app.lanes.last_failed"
+msgstr "A última build deste passo falhou."
+
+msgid "admin.app.lanes.next"
+msgstr "Seguinte"
+
+msgid "admin.app.lanes.not_started"
+msgstr "Não iniciado"
+
+msgid "admin.app.lanes.open_build"
+msgstr "Abrir a build"
+
+msgid "admin.app.lanes.optional"
+msgstr "Opcional"
+
+msgid "admin.app.lanes.progress"
+msgstr "{done} de {total} passos"
+
+msgid "admin.app.lanes.push.android"
+msgstr "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para telemóveis Android. Adicione-a antes de gerar a aplicação: uma build Android inclui as suas definições do Firebase."
+
+msgid "admin.app.lanes.push.ios"
+msgstr "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para iPhones. Pode adicioná-la em qualquer altura."
+
+msgid "admin.app.lanes.review.android"
+msgstr "Envia para revisão a build que já está na faixa de teste do Play. Nada é gerado de novo. O ficheiro do primeiro carregamento tem de ter sido publicado na faixa de teste na Play Console. Preencha aí primeiro a ficha: descrição, capturas de ecrã e as respostas sobre privacidade."
+
+msgid "admin.app.lanes.review.ios"
+msgstr "Envia para revisão da App Store a build que já está no TestFlight. Nada é gerado de novo. Preencha primeiro a ficha no App Store Connect: descrição, capturas de ecrã e as respostas sobre privacidade."
+
+msgid "admin.app.lanes.review_at.android"
+msgstr "na faixa de teste do Play"
+
+msgid "admin.app.lanes.review_at.ios"
+msgstr "no TestFlight"
+
+msgid "admin.app.lanes.review_needs.android"
+msgstr "Faça primeiro o primeiro carregamento: para revisão envia-se uma build que a loja já tem."
+
+msgid "admin.app.lanes.review_needs.ios"
+msgstr "Gere primeiro a build para o TestFlight: para revisão envia-se uma build que a loja já tem."
+
+msgid "admin.app.lanes.review_run"
+msgstr "Enviar para revisão"
+
+msgid "admin.app.lanes.review_sent"
+msgstr "Revisão pedida: aguarda uma máquina de build."
+
+msgid "admin.app.lanes.review_title"
+msgstr "Enviar esta build para revisão?"
+
+msgid "admin.app.lanes.running"
+msgstr "Em curso"
+
+msgid "admin.app.lanes.set_up"
+msgstr "Configurar {platform}"
+
+msgid "admin.app.lanes.step.basics"
+msgstr "Dados básicos da aplicação"
+
+msgid "admin.app.lanes.step.connect.android"
+msgstr "Ligar o Google Play"
+
+msgid "admin.app.lanes.step.connect.ios"
+msgstr "Ligar a Apple"
+
+msgid "admin.app.lanes.step.first"
+msgstr "Primeiro carregamento, à mão"
+
+msgid "admin.app.lanes.step.push"
+msgstr "Notificações"
+
+msgid "admin.app.lanes.step.review.android"
+msgstr "Enviar para revisão do Play"
+
+msgid "admin.app.lanes.step.review.ios"
+msgstr "Enviar para revisão da App Store"
+
+msgid "admin.app.lanes.step.testers.ios"
+msgstr "Build para o TestFlight"
+
+msgid "admin.app.lanes.testers.ios"
+msgstr "Gera a aplicação, assina-a e carrega-a para o TestFlight. Adicione os seus testadores no App Store Connect, em TestFlight."
+
+msgid "admin.app.lanes.title"
+msgstr "Pôr a aplicação nas lojas"
+
+msgid "admin.app.lanes.view"
+msgstr "Ver os passos"
 
 msgid "admin.app.navigation.add_more"
 msgstr "Adicionar uma entrada"
@@ -1939,6 +2146,9 @@ msgstr "Ícone da aplicação"
 msgid "admin.app.requirement.ios_bundle_id"
 msgstr "Bundle ID"
 
+msgid "admin.app.requirement.open"
+msgstr "Definir agora"
+
 msgid "admin.app.requirement.place.design"
 msgstr "Design"
 
@@ -2348,7 +2558,7 @@ msgid "admin.app.store_credentials.upload_key"
 msgstr "Chave de carregamento Android"
 
 msgid "admin.app.store_credentials.upload_key_help"
-msgstr "A keystore com que assina os carregamentos para o Play. A Play App Signing guarda a chave de assinatura da própria aplicação."
+msgstr "Assina o que é carregado no Google Play. A primeira build cria um e guarda-o aqui para as builds seguintes. Se a aplicação já estiver no Google Play, guarde antes o keystore de carregamento com que foi configurada."
 
 msgid "admin.app.theme.colors"
 msgstr "Cores"
@@ -3412,6 +3622,9 @@ msgstr "Isto já está na edição."
 msgid "admin.error.already_on_lineup"
 msgstr "Este participante já está no cartaz."
 
+msgid "admin.error.apple_refused"
+msgstr "A Apple recusou o pedido. Verifique se a chave de API do App Store Connect ainda é válida e tem a função App Manager."
+
 msgid "admin.error.auth.already_invited"
 msgstr "Esta pessoa já foi convidada."
 
@@ -3465,6 +3678,12 @@ msgstr "A lista de check-in própria de uma sessão mantém-se enquanto a sessã
 
 msgid "admin.error.block_not_found"
 msgstr "Este bloco já não existe. Recarregue a página."
+
+msgid "admin.error.build_already_promoted"
+msgstr "Esta build já foi enviada para revisão."
+
+msgid "admin.error.build_not_promotable"
+msgstr "Esta build não pode ser enviada para revisão: a loja ainda não a tem."
 
 msgid "admin.error.code_exists"
 msgstr "A edição já tem um código com este texto."

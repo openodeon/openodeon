@@ -6,17 +6,23 @@
  *   GET    /v1/app-identity/credentials?event=        what identifies the store credentials
  *   PUT    /v1/app-identity/credentials/{kind}?event= stores one, sealed (credentials:manage)
  *   DELETE /v1/app-identity/credentials/{kind}?event=
+ *   POST   /v1/app-identity/apple-bundle-id?event=    registers the iOS bundle id at Apple
  *   GET    /v1/builds?event=                          an event's builds, newest first
  *   POST   /v1/builds?event=                          a draft (builds:write)
  *   GET    /v1/builds/{id}
  *   PATCH  /v1/builds/{id}                            changes a draft (builds:write)
  *   DELETE /v1/builds/{id}                            deletes a draft (builds:write)
  *   POST   /v1/builds/{id}/start                      freezes the manifest and queues the build
- *   POST   /v1/builds/{id}/cancel                     (both builds:start, a signed-in person only)
+ *   POST   /v1/builds/{id}/cancel
+ *   POST   /v1/builds/{id}/promote                    queues a promotion: sends a build the store
+ *                                                     has for review (all three builds:start, a
+ *                                                     signed-in person only)
  *   GET    /v1/builds/{id}/manifest                   the frozen manifest, named by its sha256
  *   GET    /v1/builds/{id}/logs?cursor=               the agent's log lines, read as a tail
+ *   GET    /v1/builds/{id}/artifacts/{name}/file      the store file a `file` build kept
  *
- * Credentials are never returned and have no MCP tool; starting and cancelling have none either.
+ * Credentials are never returned and have no MCP tool; starting, cancelling and promoting have
+ * none either.
  */
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import {
@@ -123,6 +129,34 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
     }),
     async (c) =>
       c.json(await deps.builds.apps.getCredentials(callerOf(c), c.req.valid("query").event), 200),
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/app-identity/apple-bundle-id",
+      operationId: "appIdentity.registerAppleBundleId",
+      tags: ["builds"],
+      summary: "Register the iOS bundle id in the organizer's Apple developer account",
+      description:
+        "Needs `credentials:manage`. Calls App Store Connect's API with the event's `asc_api_key` and registers the identity's `iosBundleId` as an identifier of the team, unless it is there already (`created: false`). The app itself is still added by hand in App Store Connect: Apple's API has no call for it. `409 build_incomplete` without a bundle id, `409 credentials_missing` without the key, `502 apple_refused` with Apple's `status` and `detail` when Apple refuses (a revoked key, a role without the right, an identifier another team holds).",
+      ...access.member("credentials:manage"),
+      request: { query: eventQuery },
+      responses: {
+        200: json(
+          z
+            .object({ identifier: z.string(), created: z.boolean() })
+            .openapi("AppleBundleIdRegistration"),
+          "The identifier, and whether this call registered it",
+        ),
+        ...errors(401, 403, 404, 409, 502),
+      },
+    }),
+    async (c) =>
+      c.json(
+        await deps.builds.apps.registerAppleBundleId(callerOf(c), c.req.valid("query").event),
+        200,
+      ),
   );
 
   app.openapi(
@@ -298,6 +332,26 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
 
   app.openapi(
     createRoute({
+      method: "post",
+      path: "/builds/{id}/promote",
+      operationId: "builds.promote",
+      tags: ["builds"],
+      summary: "Send a build the store already has for store review",
+      description:
+        "Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). `id` is a build the store has: one uploaded with target `internal` (in TestFlight, or on the Play testing track), or an Android `file` build that ended `built`, whose file a person uploaded to the testing track. Queues a promotion of it and answers that new build: target `store`, the same version and build number, `promotes` naming `id`. An agent compiles nothing for it: it submits the build number for App Store review, or promotes the version code from the testing track to production, and the promotion ends `uploaded`. `409 build_not_promotable` for any other build (a draft, a dry run, a promotion, one that failed or went to another target); `409 build_already_promoted` with the `build` that promotes it while one is queued, running or uploaded (a failed or cancelled one may be tried again); `409 build_incomplete` lists the upload credentials that are `missing`.",
+      ...access.member("builds:start"),
+      request: { params: idParam },
+      responses: {
+        200: json(buildSchema, "The promotion, requested"),
+        ...errors(401, 403, 404, 409),
+      },
+    }),
+    async (c) =>
+      c.json(await deps.builds.builds.promote(callerOf(c), c.req.valid("param").id), 200),
+  );
+
+  app.openapi(
+    createRoute({
       method: "get",
       path: "/builds/{id}/manifest",
       operationId: "builds.manifest",
@@ -314,6 +368,40 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
     }),
     async (c) =>
       c.json(await deps.builds.builds.manifest(callerOf(c), c.req.valid("param").id), 200),
+  );
+
+  app.openapi(
+    createRoute({
+      method: "get",
+      path: "/builds/{id}/artifacts/{name}/file",
+      operationId: "builds.artifactFile",
+      tags: ["builds"],
+      summary: "The file of an artifact the server keeps",
+      description:
+        "Needs `content:read`. The store file (`.aab`, `.ipa`) of a build whose target is `file`, as a download: the artifacts of a build say which is `stored`. `404 not_found` for an artifact whose file stayed on the build machine or in the store, and once the event's next `file` build of the platform replaced it.",
+      ...access.member("content:read"),
+      request: { params: idParam.extend({ name: z.string() }) },
+      responses: {
+        200: {
+          description: "The file",
+          content: {
+            "application/octet-stream": { schema: z.string().openapi({ format: "binary" }) },
+          },
+        },
+        ...errors(401, 403, 404),
+      },
+    }),
+    async (c) => {
+      const p = c.req.valid("param");
+      const f = await deps.builds.builds.artifactFile(callerOf(c), p.id, p.name);
+      return c.body(f.body, 200, {
+        "content-type": "application/octet-stream",
+        "content-length": String(f.size),
+        // The name is the agent's, of `[A-Za-z0-9._-]` only.
+        "content-disposition": `attachment; filename="${f.name}"`,
+        "cache-control": "private, no-store",
+      }) as never;
+    },
   );
 
   app.openapi(

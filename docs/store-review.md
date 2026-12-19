@@ -2,7 +2,7 @@
 
 An organizer publishes their app from their own Apple Developer and Google Play accounts. Both stores require that for an app built from a template (App Store Review Guideline 4.2.6, Play's spam policy on apps made with a wizard service). The build agent uploads the binary and nothing else, so the organizer fills in the rest in App Store Connect and the Play Console before the first store build.
 
-The store build submits the binary for review as soon as it is uploaded. A listing that is not complete by then fails the submission.
+The store build submits the binary for review as soon as it is uploaded. A build the store already has, in TestFlight or on the Play testing track, is sent for review as it is instead (`POST /v1/builds/{id}/promote`): nothing is built again, and the same build number goes to review. A listing that is not complete by then fails the submission either way.
 
 ## Before the first store build
 
@@ -16,7 +16,7 @@ Do this once per app, in App Store Connect and in the Play Console.
 6. Answer the privacy questions as the next section says.
 7. Answer the age rating questions for your own content. Alcohol or tobacco sponsors and sessions with a minimum age change the answers.
 8. On Play, set the target audience to adults or to 13 and over. The app is not built for children.
-9. On Play, upload the first build by hand. The Play API refuses the first release of a new app.
+9. On Play, upload the first build by hand. The Play API refuses the first release of a new app. In the admin, under Builds, the Android steps make a signed `.aab` to download for it; it needs the upload keystore and no Play service account. Once it is on the testing track and the Play service account is stored, that build can be sent for review like any other the store has.
 
 ## What the app collects
 

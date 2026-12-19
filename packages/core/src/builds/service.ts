@@ -10,6 +10,10 @@
  * draft and starting one need the event's `app` product; deleting a draft and cancelling a build
  * do not.
  *
+ * A promotion is a build that compiles nothing: it names a build the store already has
+ * (`promotes`) and sends it for review. It is made already requested, with that build's manifest
+ * and build number, by the people who start builds.
+ *
  * Starting a build reads everything the app ships with, outside the write's transaction (the
  * public snapshot and feed reads open their own), then in one transaction checks the draft did not
  * change, stores the files by their sha256, numbers the build and freezes the manifest. A map's
@@ -19,6 +23,8 @@
 import { createHash } from "node:crypto";
 import { withOrg, type Db, type Tx } from "@openodeon/db";
 import {
+  appVersion,
+  buildCredentials,
   buildManifestSchema,
   bundledFeedFile,
   bundledFeeds,
@@ -112,8 +118,10 @@ export interface BuildServiceDeps {
    * it here. A rollout tells it of each build it starts.
    */
   onRequested?: (platform: BuildPlatform) => void;
-  /** The server release, part of what names a stored snapshot build. */
+  /** The server release, part of what names a stored snapshot build, and a draft's default shell. */
   release?: string;
+  /** A file of the file driver as a stream, or null when it is not there (a kept artifact). */
+  openFile?: (key: string) => Promise<{ body: ReadableStream<Uint8Array>; size: number } | null>;
   /** The install's logo.dev publishable key (`ODEON_LOGO_DEV_TOKEN`): bundled snapshots carry it. */
   logoDevToken?: string;
   /** The public URL of a media item, for media fields of bundled feed items. */
@@ -142,10 +150,27 @@ export interface BuildService {
   get(ctx: CallerContext, id: string): Promise<Build>;
   manifest(ctx: CallerContext, id: string): Promise<{ sha256: string; manifest: BuildManifest }>;
   logs(ctx: CallerContext, id: string, query: unknown): Promise<BuildLogPage>;
+  /**
+   * The file of an artifact the server keeps (`stored`), as a stream: the store file of a `file`
+   * build. `404 not_found` for any other artifact, and when the file driver lost it.
+   */
+  artifactFile(
+    ctx: CallerContext,
+    id: string,
+    name: string,
+  ): Promise<{ body: ReadableStream<Uint8Array>; size: number; name: string }>;
   createDraft(ctx: CallerContext, input: unknown): Promise<Build>;
   updateDraft(ctx: CallerContext, id: string, patch: unknown): Promise<Build>;
   deleteDraft(ctx: CallerContext, id: string): Promise<void>;
   start(ctx: CallerContext, id: string): Promise<Build>;
+  /**
+   * Sends build `id`, which the store already has, for store review: queues a promotion of it and
+   * returns that new build. `409 build_not_promotable` unless `id` is a real build that compiled
+   * and is in TestFlight or on the Play testing track (uploaded with target `internal`, or on
+   * Android a `file` build that ended `built`); `409 build_already_promoted` while a promotion of
+   * it is queued, running or uploaded; `409 build_incomplete` without the upload credentials.
+   */
+  promote(ctx: CallerContext, id: string): Promise<Build>;
   cancel(ctx: CallerContext, id: string): Promise<Build>;
 }
 
@@ -162,6 +187,7 @@ export interface BuildRow {
   dry_run: boolean;
   caps: string[] | null;
   rollout_id: string | null;
+  promotes: string | null;
   manifest_sha256: string | null;
   agent_id: string | null;
   agent_name: string | null;
@@ -180,7 +206,7 @@ export interface BuildRow {
 
 const SELECT_BUILD = sql`
   SELECT b.id, b.event_id, b.platform, b.state, b.shell_version, b.version, b.build_number,
-    b.release_notes, b.target, b.dry_run, b.caps, b.rollout_id, b.manifest_sha256, b.agent_id,
+    b.release_notes, b.target, b.dry_run, b.caps, b.rollout_id, b.promotes, b.manifest_sha256, b.agent_id,
     a.name AS agent_name, b.attempts, b.error, b.review_status,
     ${isoSql("b.review_updated_at")} AS review_updated_at, b.created_by, b.requested_by,
     ${isoSql("b.created_at")} AS created_at, ${isoSql("b.updated_at")} AS updated_at,
@@ -195,7 +221,8 @@ async function artifactsOf(tx: Tx, ids: string[]): Promise<Map<string, Build["ar
   if (!ids.length) return out;
   const rows = (
     await tx.execute(sql`
-      SELECT build_id, name, kind, sha256, size, ${isoSql("created_at")} AS created_at
+      SELECT build_id, name, kind, sha256, size, storage_key IS NOT NULL AS stored,
+        ${isoSql("created_at")} AS created_at
       FROM build_artifacts WHERE build_id IN (${sql.join(
         ids.map((i) => sql`${i}::uuid`),
         sql`, `,
@@ -206,6 +233,7 @@ async function artifactsOf(tx: Tx, ids: string[]): Promise<Map<string, Build["ar
     kind: Build["artifacts"][number]["kind"];
     sha256: string;
     size: string | number;
+    stored: boolean;
     created_at: string;
   }[];
   for (const r of rows) {
@@ -215,6 +243,7 @@ async function artifactsOf(tx: Tx, ids: string[]): Promise<Map<string, Build["ar
       kind: r.kind,
       sha256: r.sha256,
       size: Number(r.size),
+      stored: r.stored,
       createdAt: trimInstant(r.created_at),
     });
     out.set(r.build_id, list);
@@ -236,6 +265,7 @@ export function buildOf(r: BuildRow, artifacts: Build["artifacts"] = []): Build 
     dryRun: r.dry_run,
     caps: r.caps,
     rolloutId: r.rollout_id,
+    promotes: r.promotes,
     manifestSha256: r.manifest_sha256,
     agent: r.agent_id ? { id: r.agent_id, name: r.agent_name ?? "" } : null,
     attempts: r.attempts,
@@ -319,13 +349,18 @@ const TILES_PATH = /^map-tiles\/([^/]+)\/([0-9a-f]{64})\.pmtiles$/;
 /** `media/<org>/<media>/<signature>/<variant>`, an overlay image's path in the bundle. */
 const MEDIA_PATH = /^media\/([^/]+)\/([^/]+)\/([^/]+)\/([^/]+)$/;
 
-/** Next build number of an event's platform: one more than any build that was or may be uploaded. */
+/**
+ * Next build number of an event's platform: one more than any build that was or may be uploaded,
+ * by an agent or, for a built `file` build, by a person. A promotion carries the number of the
+ * build it promotes, which is counted here already.
+ */
 async function highestBuildNumber(tx: Tx, eventId: string, platform: BuildPlatform) {
   const [row] = (
     await tx.execute(sql`
       SELECT coalesce(max(build_number), 0) AS n FROM builds
       WHERE event_id = ${eventId} AND platform = ${platform} AND NOT dry_run
-        AND state IN ('requested', 'claimed', 'building', 'uploaded')`)
+        AND (state IN ('requested', 'claimed', 'building', 'uploaded')
+          OR (state = 'built' AND target = 'file'))`)
   ).rows as { n: number }[];
   return Number(row?.n ?? 0);
 }
@@ -334,6 +369,9 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
   const { db, core, box } = deps;
   const now = () => deps.now?.() ?? new Date();
   const source = deps.source ?? buildSource({ version: "0.0.0" });
+  // The shell a draft names when its author names none: the release this server runs, which is
+  // what a machine started for the build checks out.
+  const ownShell = appVersion.safeParse(deps.release).success ? deps.release! : "0.0.0";
 
   /**
    * The content a fresh install shows offline, as the shared bundle script writes it
@@ -552,7 +590,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
     if (!row.dry_run) {
       if (!media.iconId) missing.push("icon");
       if (row.platform === "ios" && !identity?.apple_team_id) missing.push("appleTeamId");
-      for (const k of PLATFORM_CREDENTIALS[row.platform]) {
+      for (const k of buildCredentials(row.platform, row.target)) {
         if (!creds.get(k)?.readable) missing.push(`credentials.${k}`);
       }
     }
@@ -652,8 +690,24 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       });
     },
 
+    async artifactFile(ctx, id, name) {
+      const key = await runRead(db, ctx, async (tx) => {
+        if (!uuid.safeParse(id).success) throw new ServiceError("not_found", 404);
+        const [row] = (
+          await tx.execute(sql`
+            SELECT storage_key FROM build_artifacts WHERE build_id = ${id} AND name = ${name}`)
+        ).rows as { storage_key: string | null }[];
+        if (!row?.storage_key) throw new ServiceError("not_found", 404);
+        return row.storage_key;
+      });
+      const file = await deps.openFile?.(key);
+      if (!file) throw new ServiceError("not_found", 404);
+      return { ...file, name };
+    },
+
     createDraft(ctx, input) {
       const d = buildDraftInputSchema.parse(input);
+      const shellVersion = d.shellVersion ?? ownShell;
       return runWrite(db, ctx, "builds:write", async (w) => {
         await requireEvent(w.tx, d.event);
         await assertProduct(w.tx, d.event, "app");
@@ -662,7 +716,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
           await w.tx.execute(sql`
             INSERT INTO builds (org_id, event_id, platform, shell_version, version, build_number,
               release_notes, target, dry_run, caps, created_by)
-            VALUES (${ctx.orgId}, ${d.event}, ${d.platform}, ${d.shellVersion},
+            VALUES (${ctx.orgId}, ${d.event}, ${d.platform}, ${shellVersion},
               ${d.version ?? null}, ${d.buildNumber ?? null},
               ${JSON.stringify(d.releaseNotes ?? {})}::jsonb, ${d.target ?? "internal"},
               ${d.dryRun ?? false}, ${d.caps ? sql`${pgArray(d.caps)}::text[]` : null}, ${ctx.userId})
@@ -671,7 +725,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         const build = { id: row!.id, platform: d.platform };
         auditBuild(w, "create", build, {
           eventId: d.event,
-          shellVersion: d.shellVersion,
+          shellVersion,
           ...(d.version ? { version: d.version } : {}),
           ...(d.buildNumber ? { buildNumber: d.buildNumber } : {}),
           target: d.target ?? "internal",
@@ -791,7 +845,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
           releaseNotes: row.release_notes,
           credentials: row.dry_run
             ? []
-            : PLATFORM_CREDENTIALS[row.platform].map((kind) => ({
+            : buildCredentials(row.platform, row.target).map((kind) => ({
                 kind,
                 updatedAt: p.creds.get(kind)!.updatedAt,
               })),
@@ -855,6 +909,79 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       });
       deps.onRequested?.(started.platform);
       return started;
+    },
+
+    async promote(ctx, id) {
+      requirePerson(ctx);
+      // Refused before anything is read, and recorded like any refusal.
+      await runRead(db, ctx, async () => null, "builds:start");
+      await requireActive(db, ctx.orgId);
+      const promotion = await runWrite(db, ctx, "builds:start", async (w) => {
+        // The lock makes two promotions of one build wait for each other.
+        const from = await readBuildRow(w.tx, id, true);
+        if (!from) throw new ServiceError("not_found", 404);
+        await assertProduct(w.tx, from.event_id, "app");
+        // The store has it: in TestFlight or on the Play testing track, where a person put the
+        // file of a built Android `file` build.
+        const inStore =
+          (from.state === "uploaded" && from.target === "internal") ||
+          (from.platform === "android" && from.state === "built" && from.target === "file");
+        if (from.dry_run || from.promotes !== null || !inStore) {
+          throw new ServiceError("build_not_promotable", 409);
+        }
+        // A promotion that failed or was cancelled may be tried again.
+        const [other] = (
+          await w.tx.execute(sql`
+            SELECT id FROM builds WHERE promotes = ${id}
+              AND state IN ('requested', 'claimed', 'building', 'uploaded') LIMIT 1`)
+        ).rows as { id: string }[];
+        if (other) throw new ServiceError("build_already_promoted", 409, { build: other.id });
+        // Only what talks to the store: nothing is signed.
+        const kinds = PLATFORM_CREDENTIALS[from.platform];
+        const creds = await credentialRefs(w.tx, box, from.event_id);
+        const missing = kinds.filter((k) => !creds.get(k)?.readable).map((k) => `credentials.${k}`);
+        if (missing.length) throw new ServiceError("build_incomplete", 409, { missing });
+        const [stored] = (await w.tx.execute(sql`SELECT manifest FROM builds WHERE id = ${id}`))
+          .rows as { manifest: BuildManifest }[];
+        const [made] = (await w.tx.execute(sql`SELECT gen_random_uuid() AS id`)).rows as {
+          id: string;
+        }[];
+        const manifest: BuildManifest = {
+          ...stored!.manifest,
+          buildId: made!.id,
+          target: "store",
+          promotes: id,
+          credentials: kinds.map((kind) => ({ kind, updatedAt: creds.get(kind)!.updatedAt })),
+          createdAt: now()
+            .toISOString()
+            .replace(/\.\d{3}Z$/, "Z"),
+        };
+        buildManifestSchema.parse(manifest);
+        const name = contentName(manifest);
+        await w.tx.execute(sql`
+          INSERT INTO builds (id, org_id, event_id, platform, state, shell_version, version,
+            build_number, release_notes, target, dry_run, caps, promotes, manifest,
+            manifest_sha256, created_by, requested_by, requested_at)
+          VALUES (${made!.id}, ${ctx.orgId}, ${from.event_id}, ${from.platform}, 'requested',
+            ${from.shell_version}, ${from.version}, ${from.build_number},
+            ${JSON.stringify(from.release_notes)}::jsonb, 'store', false,
+            ${from.caps ? sql`${pgArray(from.caps)}::text[]` : null}, ${id},
+            ${JSON.stringify(manifest)}::jsonb, ${name}, ${ctx.userId}, ${ctx.userId}, now())`);
+        auditBuild(
+          w,
+          "promote",
+          { id: made!.id, platform: from.platform },
+          {
+            promotes: id,
+            version: from.version,
+            buildNumber: from.build_number,
+            manifestSha256: name,
+          },
+        );
+        return readBuild(w.tx, made!.id);
+      });
+      deps.onRequested?.(promotion.platform);
+      return promotion;
     },
 
     async cancel(ctx, id) {

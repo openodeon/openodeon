@@ -5,6 +5,7 @@ export {
   eventOrg,
   setAppRing,
   type AppIdentityService,
+  type AppleBundleIdRegistrar,
 } from "./apps.ts";
 export {
   AGENT_TOKEN_PREFIX,

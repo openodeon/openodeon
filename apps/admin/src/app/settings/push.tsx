@@ -100,21 +100,38 @@ export function PushCredentialsScreen() {
 }
 
 function PushCredentialCards() {
+  const { org } = useOrg();
+  const { event } = useEventCtx();
+  const q = useQuery(pushCredentialsQuery(org.id, event.id));
+  if (q.isLoading) return <Loading shape="cards" count={2} />;
+  if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
+  return (
+    <div className="grid max-w-5xl gap-4 lg:grid-cols-2">
+      <PushCredentialCard platform="ios" c={q.data} />
+      <PushCredentialCard platform="android" c={q.data} />
+    </div>
+  );
+}
+
+/** A platform's push credential as a card: what is stored, and the form that sets or replaces it. */
+export function PushCredentialCard({
+  platform,
+  c,
+}: {
+  platform: "ios" | "android";
+  c: PushCredentials;
+}) {
   const t = useT();
   const { org } = useOrg();
   const { event } = useEventCtx();
   const qc = useQueryClient();
-  const q = useQuery(pushCredentialsQuery(org.id, event.id));
   const identity = useQuery(appIdentityQuery(org.id, event.id));
-  if (q.isLoading) return <Loading shape="cards" count={2} />;
-  if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
-  const c = q.data;
   const set = (next: PushCredentials) =>
     qc.setQueryData(appKeys.pushCredentials(org.id, event.id), next);
   const refresh = () =>
     qc.invalidateQueries({ queryKey: appKeys.pushCredentials(org.id, event.id) });
-  return (
-    <div className="grid max-w-5xl gap-4 lg:grid-cols-2">
+  if (platform === "ios")
+    return (
       <CredentialCard
         testId="push-credential-ios"
         name={t(PC.apnsName)}
@@ -150,45 +167,46 @@ function PushCredentialCards() {
           await refresh();
         }}
       />
-      <CredentialCard
-        testId="push-credential-android"
-        name={t(PC.fcmName)}
-        icon={<PlatformMark platform="android" />}
-        description={t(PC.fcmHelp)}
-        canManage
-        state={
-          c.android
-            ? {
-                updatedAt: c.android.updatedAt,
-                readable: c.android.readable,
-                parts: [
-                  { label: t(PC.project), value: c.android.projectId },
-                  { label: t(PC.account), value: c.android.clientEmail },
-                  { label: t(PC.firebaseApp), value: c.android.appId ?? t(PC.firebaseAppMissing) },
-                ],
-              }
-            : null
-        }
-        renderForm={(done) => (
-          <FcmForm
-            save={async (serviceAccount, googleServices) =>
-              set(
-                await api.pushCredentials.put(
-                  "android",
-                  { serviceAccount, ...(googleServices ? { googleServices } : {}) },
-                  { event: event.id },
-                ),
-              )
+    );
+  return (
+    <CredentialCard
+      testId="push-credential-android"
+      name={t(PC.fcmName)}
+      icon={<PlatformMark platform="android" />}
+      description={t(PC.fcmHelp)}
+      canManage
+      state={
+        c.android
+          ? {
+              updatedAt: c.android.updatedAt,
+              readable: c.android.readable,
+              parts: [
+                { label: t(PC.project), value: c.android.projectId },
+                { label: t(PC.account), value: c.android.clientEmail },
+                { label: t(PC.firebaseApp), value: c.android.appId ?? t(PC.firebaseAppMissing) },
+              ],
             }
-            done={done}
-          />
-        )}
-        onRemove={async () => {
-          await api.pushCredentials.delete("android", { event: event.id });
-          await refresh();
-        }}
-      />
-    </div>
+          : null
+      }
+      renderForm={(done) => (
+        <FcmForm
+          save={async (serviceAccount, googleServices) =>
+            set(
+              await api.pushCredentials.put(
+                "android",
+                { serviceAccount, ...(googleServices ? { googleServices } : {}) },
+                { event: event.id },
+              ),
+            )
+          }
+          done={done}
+        />
+      )}
+      onRemove={async () => {
+        await api.pushCredentials.delete("android", { event: event.id });
+        await refresh();
+      }}
+    />
   );
 }
 

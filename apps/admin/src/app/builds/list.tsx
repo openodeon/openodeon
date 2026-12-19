@@ -1,5 +1,6 @@
 /**
- * The event's app builds: newest first, by platform and state, each with its version and
+ * The event's app builds. On top, a card for each platform with how far it is on its way to
+ * its store and the link to its steps (lanes.tsx); below, every build: newest first, by platform and state, each with its version and
  * build number, where it goes, who started it and when. Drafts, from a person or an AI agent, wait
  * here for a person to start them. Read again every few seconds while one is in progress.
  */
@@ -43,6 +44,7 @@ import { ShareApp } from "../settings/share-app.tsx";
 import { AS } from "../settings/shared.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import { sitePaths } from "../../site/publish/paths.ts";
+import { BuildLanes } from "./lanes.tsx";
 import { isFinal, type BuildState } from "./model.ts";
 import { buildsQuery } from "./queries.ts";
 import { BS, BuildStateBadge } from "./strings.tsx";
@@ -64,10 +66,8 @@ export const BL = {
   notStarted: msg("admin.app.builds.not_started", "Not started"),
   startedBy: msg("admin.app.builds.started_by", "{who}, {when}"),
   empty: msg("admin.app.builds.empty", "No build yet."),
-  emptyHint: msg(
-    "admin.app.builds.empty_hint",
-    "Start with a dry run: it needs no store account and checks the app builds with your content.",
-  ),
+  emptyHint: msg("admin.app.builds.empty_hint", "The steps above make the builds one by one."),
+  history: msg("admin.app.builds.history", "All builds"),
   apiRefusedTitle: msg(
     "admin.app.builds.api_refused.title",
     "Your domain does not answer the app's requests",
@@ -208,6 +208,8 @@ export function BuildsScreen() {
       />
       <div className="flex flex-col gap-3">
         {identity.data ? <ApiAddressNotice api={identity.data.api} /> : null}
+        <BuildLanes />
+        <h2 className="mt-4 text-base leading-tight font-semibold">{t(BL.history)}</h2>
         <FilterBar className="flex flex-wrap items-end gap-2">
           <Select
             aria-label={t(BL.platform)}
@@ -277,6 +279,7 @@ export function BuildsScreen() {
                         <span className="flex flex-wrap items-center gap-1.5">
                           <BuildStateBadge state={b.state} />
                           {b.dryRun ? <Badge tone="neutral">{t(BS.dryRun)}</Badge> : null}
+                          {b.promotes ? <Badge tone="neutral">{t(BS.promotion)}</Badge> : null}
                           {b.reviewStatus ? (
                             <Badge tone={b.reviewStatus === "rejected" ? "danger" : "info"}>
                               {t(BS.review[b.reviewStatus])}

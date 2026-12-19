@@ -35,6 +35,18 @@ const API: Record<string, MessageDescriptor> = {
     "Support access is given by your provider only, and its role cannot be changed.",
   ),
   not_found: msg("admin.error.not_found", "This item does not exist or was deleted."),
+  apple_refused: msg(
+    "admin.error.apple_refused",
+    "Apple refused the request. Check that the App Store Connect API key is still valid and has the App Manager role.",
+  ),
+  build_not_promotable: msg(
+    "admin.error.build_not_promotable",
+    "This build cannot be sent for review: the store does not have it yet.",
+  ),
+  build_already_promoted: msg(
+    "admin.error.build_already_promoted",
+    "This build was already sent for review.",
+  ),
   version_mismatch: msg(
     "admin.error.version_mismatch",
     "This item changed elsewhere since you opened it.",

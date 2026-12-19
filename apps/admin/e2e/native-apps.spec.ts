@@ -1,7 +1,7 @@
 // The native apps' screens: a notification drafted, counted, sent and reported
 // through the fake push transport; push credentials entered without their secret ever showing
-// again; the app's public link shared once it has an id; a dry-run build drafted and started until
-// it waits for an agent; a build machine's token shown once and revoked.
+// again; the app's public link shared once it has an id; the builds screen's steps and a build
+// started until it waits for a machine; a build machine's token shown once and revoked.
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { base, ownerEmail, signIn, turnOn, url } from "./helpers.ts";
@@ -166,7 +166,7 @@ test("push credentials are checked in the browser and their secrets never shown 
   await expect(page.locator("body")).not.toContainText(body);
 });
 
-test("a dry-run build is drafted, started after a confirmation and waits for an agent", async ({
+test("the builds screen says what each platform lacks, and a started build waits for a machine", async ({
   page,
 }) => {
   const fx = await createEvent(page, `bd-${Date.now().toString(36)}`);
@@ -188,17 +188,41 @@ test("a dry-run build is drafted, started after a confirmation and waits for an 
   await expect(share.getByTestId("app-share-stores")).toContainText("offers no store");
   await page.keyboard.press("Escape");
 
+  // The builds screen leads through each platform's steps: a card for each, and on
+  // its own page iOS, which has its id and name and lacks its icon and its store account.
   await page.goto(url(`${fx.app}/builds`));
-  await page.getByTestId("build-new").click();
-  await page.getByRole("textbox", { name: "App shell version" }).fill("0.4.0");
-  await expect(page.getByTestId("build-dry-run")).toBeChecked();
-  await page.getByTestId("build-save").click();
-  await expect(page).toHaveURL(/builds\/[0-9a-f-]{36}$/);
-
+  await expect(page.getByTestId("lane-card-ios")).toHaveAttribute("data-next", "basics");
+  await expect(page.getByTestId("lane-open-android")).toHaveText("Set up Android");
+  await page.getByTestId("lane-open-ios").click();
+  await expect(page).toHaveURL(/builds\/setup\/ios$/);
+  const ios = page.getByTestId("lane-ios");
+  await expect(ios.getByTestId("step-basics")).toHaveAttribute("data-next", "true");
+  await expect(ios.getByTestId("lane-app-id-ios")).toHaveValue("org.e2e.app");
+  await ios
+    .getByTestId("step-testers")
+    .getByRole("button", { name: "Build for TestFlight" })
+    .click();
+  await expect(ios.getByTestId("step-run-testers")).toBeDisabled();
+  await expect(ios.getByTestId("step-testers")).toContainText("App Store Connect API key");
+  // Review sends a build the store already has: with none, it names the step that makes one.
+  await ios
+    .getByTestId("step-review")
+    .getByRole("button", { name: "Send for App Store review" })
+    .click();
+  await expect(ios.getByTestId("step-needs")).toContainText("Build for TestFlight first");
+  await expect(ios.getByTestId("step-run-review")).toHaveCount(0);
+  // No store account here, so no build of a step starts: a dry run, which only the API drafts,
+  // is started by a person from its page.
+  const draft = await ok<{ id: string }>(
+    await page.request.post(`${base()}/v1/builds?event=${fx.eventId}`, {
+      data: { platform: "ios", dryRun: true },
+    }),
+  );
+  await page.goto(url(`${fx.app}/builds/${draft.id}`));
   await page.getByTestId("build-start").click();
   const confirm = page.getByRole("alertdialog", { name: "Start this build?" });
   await expect(confirm.getByTestId("build-start-confirmation")).toContainText(
-    "of the app org.e2e.app from shell 0.4.0, without signing. Nothing is uploaded.",
+    "of the app org.e2e.app from shell",
   );
   await confirm.getByRole("button", { name: "Start the dry run" }).click();
   await expect(page.locator("header [data-state=requested]")).toBeVisible();

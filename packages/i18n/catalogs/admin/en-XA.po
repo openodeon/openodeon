@@ -220,11 +220,20 @@ msgstr "[Ţýþéš one]"
 msgid "admin.activity_types.types_help"
 msgstr "[Éåçĥ åçţîṽîţý çåñ ĥåṽé å ţýþé: îţš ƒîéļðš åñð ţĥé ŕöļéš öƒ îţš þåŕţîçîþåñţš. Ðŕåĝ ţö çĥåñĝé ţĥé öŕðéŕ ļîšţš šĥöŵ ţĥéɱ îñ. one two three four five six seven eight nine ten eleven]"
 
+msgid "admin.app.builds.advanced"
+msgstr "[Ṽéŕšîöñš åñð ƀûîļð ñûɱƀéŕ one two three]"
+
+msgid "admin.app.builds.advanced_help"
+msgstr "[Éåçĥ ĥåš å ðéƒåûļţ ţĥåţ šûîţš ɱöšţ ƀûîļðš. Çĥåñĝé öñé öñļý ŵĥéñ å šţöŕé åšķš ƒöŕ îţ. one two three four five six seven eight]"
+
 msgid "admin.app.builds.all_platforms"
 msgstr "[Åļļ þļåţƒöŕɱš one two]"
 
 msgid "admin.app.builds.all_states"
 msgstr "[Åļļ šţåţéš one two]"
+
+msgid "admin.app.builds.all_steps"
+msgstr "[Éṽéŕý šţéþ öƒ {platform} îš ðöñé. one two three]"
 
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "[Åþþš åļŕéåðý îñ šţöŕéš ŵéŕé ƀûîļţ öñ {url}. Ţĥéý ɱöṽé ţö {next} ƀý ţĥéɱšéļṽéš öñçé îţ åñšŵéŕš ţĥéŕé. one two three four five six seven eight]"
@@ -251,7 +260,7 @@ msgid "admin.app.builds.artifacts"
 msgstr "[Ŵĥåţ îţ ƀûîļţ one two]"
 
 msgid "admin.app.builds.artifacts_help"
-msgstr "[Ţĥé ƒîļéš šţåý öñ ţĥé ƀûîļð ɱåçĥîñé öŕ îñ ţĥé šţöŕé; ţĥéîŕ ƒîñĝéŕþŕîñţš åŕé ķéþţ ĥéŕé. one two three four five six seven eight]"
+msgstr "[Ţĥé ƒîļéš šţåý öñ ţĥé ƀûîļð ɱåçĥîñé öŕ îñ ţĥé šţöŕé, åñð ţĥéîŕ ƒîñĝéŕþŕîñţš åŕé ķéþţ ĥéŕé. Å ƀûîļð ɱåðé åš å ƒîļé ţö ðöŵñļöåð ķééþš îţš šţöŕé ƒîļé ĥéŕé ţöö. one two three four five six seven eight nine ten eleven twelve thirteen]"
 
 msgid "admin.app.builds.attempts"
 msgstr "[Åţţéɱþţ {count} one two]"
@@ -341,13 +350,13 @@ msgid "admin.app.builds.empty"
 msgstr "[Ñö ƀûîļð ýéţ. one two]"
 
 msgid "admin.app.builds.empty_hint"
-msgstr "[Šţåŕţ ŵîţĥ å ðŕý ŕûñ: îţ ñééðš ñö šţöŕé åççöûñţ åñð çĥéçķš ţĥé åþþ ƀûîļðš ŵîţĥ ýöûŕ çöñţéñţ. one two three four five six seven eight]"
+msgstr "[Ţĥé šţéþš åƀöṽé ɱåķé ţĥé ƀûîļðš öñé ƀý öñé. one two three four]"
 
 msgid "admin.app.builds.failure"
 msgstr "[Ŵĥý îţ ƒåîļéð one two]"
 
 msgid "admin.app.builds.failure.agent_error"
-msgstr "[Ţĥé åĝéñţ ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six]"
+msgstr "[Ţĥé ƀûîļð ɱåçĥîñé ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six seven]"
 
 msgid "admin.app.builds.failure.agent_stopped"
 msgstr "[Ţĥé ƀûîļð ɱåçĥîñé ŵåš šţöþþéð ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six]"
@@ -370,20 +379,26 @@ msgstr "[Šîĝñîñĝ öŕ çöɱþîļîñĝ ƒåîļéð. Ţĥé ļöĝ šå
 msgid "admin.app.builds.failure.lane_dry_run_failed"
 msgstr "[Ţĥé åþþ ðîð ñöţ çöɱþîļé. Ţĥé éñð öƒ ţĥé ļöĝ šåýš ŵĥý. one two three four five]"
 
+msgid "admin.app.builds.failure.lane_promote_failed"
+msgstr "[Ţĥé šţöŕé ŕéƒûšéð ţö ţåķé ţĥé ƀûîļð ƒöŕ ŕéṽîéŵ. Ţĥé ļöĝ ĥåš îţš åñšŵéŕ: öƒţéñ ţĥé ļîšţîñĝ îš îñçöɱþļéţé, öŕ ţĥé ƀûîļð îš ñöţ åţ ţĥé šţöŕé ýéţ. one two three four five six seven eight nine ten eleven twelve]"
+
 msgid "admin.app.builds.failure.lane_upload_failed"
 msgstr "[Ţĥé åþþ ŵåš ƀûîļţ ƀûţ ţĥé šţöŕé ŕéƒûšéð ţĥé ûþļöåð. Ţĥé ļöĝ ĥåš ţĥé šţöŕé''š åñšŵéŕ: öƒţéñ å ƀûîļð ñûɱƀéŕ åļŕéåðý ûšéð öŕ å ɱîššîñĝ åþþ ŕéçöŕð. one two three four five six seven eight nine ten eleven twelve]"
 
 msgid "admin.app.builds.failure.manifest_invalid"
-msgstr "[Ţĥé åĝéñţ çöûļð ñöţ ŕéåð ţĥé ƀûîļð''š ɱåñîƒéšţ: îţ îš öļðéŕ ţĥåñ ţĥîš ṽéŕšîöñ öƒ ţĥé šéŕṽéŕ. Ûþðåţé ţĥé åĝéñţ. one two three four five six seven eight nine]"
+msgstr "[Ţĥé ƀûîļð ɱåçĥîñé çöûļð ñöţ ŕéåð ţĥé ƀûîļð''š ɱåñîƒéšţ: îţ ŕûñš åñ öļðéŕ ṽéŕšîöñ ţĥåñ ţĥîš šéŕṽéŕ. Ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten]"
 
 msgid "admin.app.builds.failure.manifest_mismatch"
-msgstr "[Ţĥé ɱåñîƒéšţ ţĥé åĝéñţ ŕéçéîṽéð ðîð ñöţ ɱåţçĥ îţš ƒîñĝéŕþŕîñţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
+msgstr "[Ţĥé ɱåñîƒéšţ ţĥé ƀûîļð ɱåçĥîñé ŕéçéîṽéð ðîð ñöţ ɱåţçĥ îţš ƒîñĝéŕþŕîñţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
 
 msgid "admin.app.builds.failure.rollout_stopped"
-msgstr "[Ţĥé ŕöļļöûţ îţ ƀéļöñĝéð ţö ŵåš šţöþþéð ƀéƒöŕé åñ åĝéñţ ţööķ îţ. one two three four five six]"
+msgstr "[Ţĥé ŕöļļöûţ îţ ƀéļöñĝéð ţö ŵåš šţöþþéð ƀéƒöŕé å ƀûîļð ɱåçĥîñé ţööķ îţ. one two three four five six seven]"
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "[Ţĥé ƀûîļð ɱåçĥîñé ĥåš öţĥéŕ ṽéŕšîöñš öƒ Ẋçöðé, ţĥé ĴÐĶ, Ñöðé öŕ ƒåšţļåñé ţĥåñ ţĥé ƀûîļð åšķš ƒöŕ. Ţĥé ļöĝ ñåɱéš ţĥéɱ. one two three four five six seven eight nine ten]"
+
+msgid "admin.app.builds.failure.upload_key_not_stored"
+msgstr "[Ţĥé ƀûîļð ɱåðé å ñéŵ Åñðŕöîð ûþļöåð ķéý åñð çöûļð ñöţ šţöŕé îţ, šö îţ šîĝñéð ñöţĥîñĝ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven eight nine]"
 
 msgid "admin.app.builds.failure.uploaded_not_recorded"
 msgstr "[Ţĥé ƀûîļð ŕéåçĥéð ţĥé šţöŕé, ƀûţ ţĥîš çöûļð ñöţ ƀé ŕéçöŕðéð ĥéŕé. Çĥéçķ îţ îñ ţĥé šţöŕé åççöûñţ ƀéƒöŕé šţåŕţîñĝ åñöţĥéŕ ƀûîļð. one two three four five six seven eight nine ten eleven]"
@@ -391,11 +406,17 @@ msgstr "[Ţĥé ƀûîļð ŕéåçĥéð ţĥé šţöŕé, ƀûţ ţĥîš ç�
 msgid "admin.app.builds.failure_code"
 msgstr "[Çöðé: {code} one]"
 
+msgid "admin.app.builds.file_ready"
+msgstr "[Ţĥé šîĝñéð ƒîļé îš ŕéåðý. Ðöŵñļöåð îţ åñð ûþļöåð îţ îñ ţĥé šţöŕé''š çöñšöļé. one two three four five six seven]"
+
 msgid "admin.app.builds.from_agent"
 msgstr "[Þŕéþåŕéð ƀý åñ ÅÎ åĝéñţ ({client}) ƒöŕ {person}, {when}. Îţ ŵåîţš ƒöŕ å þéŕšöñ ţö çĥéçķ îţ åñð šţåŕţ îţ. one two three four five six seven]"
 
 msgid "admin.app.builds.from_api"
 msgstr "[Þŕéþåŕéð ţĥŕöûĝĥ ţĥé ÅÞÎ ƀý {client} ƒöŕ {person}, {when}. Îţ ŵåîţš ƒöŕ å þéŕšöñ ţö šţåŕţ îţ. one two three four five six seven]"
+
+msgid "admin.app.builds.history"
+msgstr "[Åļļ ƀûîļðš one two]"
 
 msgid "admin.app.builds.invalid.number"
 msgstr "[Å ŵĥöļé ñûɱƀéŕ åƀöṽé žéŕö. one two three]"
@@ -502,6 +523,9 @@ msgstr "[Ñéŵ ƀûîļð one two]"
 msgid "admin.app.builds.new_title"
 msgstr "[Ñéŵ ƀûîļð one two]"
 
+msgid "admin.app.builds.next_step"
+msgstr "[Ñéẋţ šţéþ: {step} one two]"
+
 msgid "admin.app.builds.no_artifacts"
 msgstr "[Ñöţĥîñĝ ýéţ. one two]"
 
@@ -534,6 +558,9 @@ msgstr "[Þļåţƒöŕɱ one two]"
 
 msgid "admin.app.builds.progress"
 msgstr "[Þŕöĝŕéšš one two]"
+
+msgid "admin.app.builds.promotion"
+msgstr "[Šéñţ ŵîţĥöûţ ŕéƀûîļðîñĝ one two three]"
 
 msgid "admin.app.builds.review"
 msgstr "[Šţöŕé ŕéṽîéŵ one two]"
@@ -575,7 +602,7 @@ msgid "admin.app.builds.saving"
 msgstr "[Šåṽîñĝ… one]"
 
 msgid "admin.app.builds.shell_help"
-msgstr "[Ţĥé ŕéļéåšé öƒ ţĥé öþéñöðéöñ åþþ ţĥé ƀûîļð ɱåçĥîñéš ƀûîļð, ļîķé 0.4.0. one two three four five six seven]"
+msgstr "[Ţĥé ŕéļéåšé öƒ ţĥé öþéñöðéöñ åþþ ţĥé ƀûîļð ñåɱéš, ļîķé 0.4.0. Éɱþţý: ţĥé ŕéļéåšé ţĥîš îñšţåļļ ŕûñš. one two three four five six seven eight nine]"
 
 msgid "admin.app.builds.shell_version"
 msgstr "[Åþþ šĥéļļ ṽéŕšîöñ one two]"
@@ -620,7 +647,7 @@ msgid "admin.app.builds.state.cancelled"
 msgstr "[Çåñçéļļéð one two]"
 
 msgid "admin.app.builds.state.claimed"
-msgstr "[Ţåķéñ ƀý åñ åĝéñţ one two]"
+msgstr "[Å ƀûîļð ɱåçĥîñé ţööķ îţ one two three]"
 
 msgid "admin.app.builds.state.draft"
 msgstr "[Ðŕåƒţ one]"
@@ -629,7 +656,7 @@ msgid "admin.app.builds.state.failed"
 msgstr "[Ƒåîļéð one]"
 
 msgid "admin.app.builds.state.requested"
-msgstr "[Ŵåîţîñĝ ƒöŕ åñ åĝéñţ one two three]"
+msgstr "[Ŵåîţîñĝ ƒöŕ å ƀûîļð ɱåçĥîñé one two three]"
 
 msgid "admin.app.builds.state.uploaded"
 msgstr "[Ûþļöåðéð one two]"
@@ -652,14 +679,23 @@ msgstr "[Šţåŕţéð one]"
 msgid "admin.app.builds.target"
 msgstr "[Ûþļöåð ţö one two]"
 
+msgid "admin.app.builds.target.android.file"
+msgstr "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
+
 msgid "admin.app.builds.target.android.internal"
 msgstr "[ţĥé Þļåý ţŕåçķ šéţ îñ Îðéñţîţý one two three]"
 
 msgid "admin.app.builds.target.android.store"
 msgstr "[Þļåý þŕöðûçţîöñ, ƒöŕ ŕéṽîéŵ one two three]"
 
+msgid "admin.app.builds.target.file"
+msgstr "[Å ƒîļé ţö ðöŵñļöåð one two three]"
+
 msgid "admin.app.builds.target.internal"
 msgstr "[Ţéšţéŕš one]"
+
+msgid "admin.app.builds.target.ios.file"
+msgstr "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
 
 msgid "admin.app.builds.target.ios.internal"
 msgstr "[ŢéšţƑļîĝĥţ, îñţéŕñåļ ţéšţîñĝ one two three]"
@@ -675,6 +711,9 @@ msgstr "[{platform} {version} one]"
 
 msgid "admin.app.builds.title_draft"
 msgstr "[{platform} ƀûîļð one]"
+
+msgid "admin.app.builds.to_steps"
+msgstr "[Ɓåçķ ţö ţĥé šţéþš one two]"
 
 msgid "admin.app.builds.unsaved"
 msgstr "[Ûñšåṽéð çĥåñĝéš one two]"
@@ -863,7 +902,7 @@ msgid "admin.app.identity.checklist"
 msgstr "[Ɓéƒöŕé å ŕéåļ ƀûîļð one two three]"
 
 msgid "admin.app.identity.checklist_help"
-msgstr "[Å ðŕý ŕûñ ñééðš öñļý ţĥé åþþ''š îð åñð îţš ñåɱé. Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five six seven eight]"
+msgstr "[Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five]"
 
 msgid "admin.app.identity.discard"
 msgstr "[Ðîšçåŕð one]"
@@ -1026,6 +1065,174 @@ msgstr "[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0: ŵĥåţ ţĥé šţöŕéš
 
 msgid "admin.app.identity.versions"
 msgstr "[Ṽéŕšîöñ one]"
+
+msgid "admin.app.lanes.again"
+msgstr "[Ɓûîļð åĝåîñ one two]"
+
+msgid "admin.app.lanes.basics.android"
+msgstr "[Çĥööšé ţĥé åþþļîçåţîöñ îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Ţĥé åþþ''š ƒîŕšţ ûþļöåð ţö Ĝööĝļé Þļåý ĝîṽéš îţ ţĥîš îð. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.lanes.basics.ios"
+msgstr "[Çĥööšé ţĥé ƀûñðļé îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Îţ îš ŕéĝîšţéŕéð ŵîţĥ Åþþļé îñ ţĥé ñéẋţ šţéþ. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve]"
+
+msgid "admin.app.lanes.confirm.file"
+msgstr "[Å ƀûîļð ɱåçĥîñé ƀûîļðš ţĥé {platform} åþþ {appId}, ṽéŕšîöñ {version} ({build}), šîĝñš îţ ŵîţĥ ýöûŕ ûþļöåð ķéý åñð ķééþš ţĥé ƒîļé ĥéŕé ƒöŕ ýöû ţö ðöŵñļöåð. Ñöţĥîñĝ îš ûþļöåðéð. one two three four five six seven eight nine ten eleven twelve]"
+
+msgid "admin.app.lanes.confirm.real"
+msgstr "[Å ƀûîļð ɱåçĥîñé ƀûîļðš ţĥé {platform} åþþ {appId}, ṽéŕšîöñ {version} ({build}), šîĝñš îţ ŵîţĥ ýöûŕ šţöŕé åççöûñţ åñð ûþļöåðš îţ ţö {target}. one two three four five six seven eight nine]"
+
+msgid "admin.app.lanes.confirm.review"
+msgstr "[Å ƀûîļð ɱåçĥîñé šéñðš ţĥé {platform} ƀûîļð {version} ({build}), ŵĥîçĥ îš åļŕéåðý åţ {where}, ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. one two three four five six seven eight]"
+
+msgid "admin.app.lanes.connect.android.account"
+msgstr "[Îñ Ĝööĝļé Çļöûð, éñåƀļé ţĥé Ĝööĝļé Þļåý Åñðŕöîð Ðéṽéļöþéŕ ÅÞÎ åñð çŕéåţé å šéŕṽîçé åççöûñţ ŵîţĥ å ĴŠÖÑ ķéý. Îñ ţĥé Þļåý Çöñšöļé, ûñðéŕ Ûšéŕš åñð þéŕɱîššîöñš, îñṽîţé îţš åððŕéšš ŵîţĥ ţĥé ŕîĝĥţ ţö ŕéļéåšé ţö ţéšţîñĝ ţŕåçķš. Šţöŕé ţĥé ķéý ĥéŕé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+
+msgid "admin.app.lanes.connect.android.app"
+msgstr "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ ţĥé Þļåý Çöñšöļé. Ĝööĝļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven]"
+
+msgid "admin.app.lanes.connect.ios.key"
+msgstr "[Ûñðéŕ Ûšéŕš åñð Åççéšš, Îñţéĝŕåţîöñš, çŕéåţé å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé åñð šţöŕé îţ ĥéŕé. Îţš ƒîļé ðöŵñļöåðš öñçé. one two three four five six seven eight nine ten eleven]"
+
+msgid "admin.app.lanes.connect.ios.program"
+msgstr "[Ĵöîñ ţĥé Åþþļé Ðéṽéļöþéŕ Þŕöĝŕåɱ, îƒ ýöûŕ öŕĝåñîžåţîöñ ĥåš ñöţ ýéţ. one two three four five six]"
+
+msgid "admin.app.lanes.connect.ios.record"
+msgstr "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ Åþþ Šţöŕé Çöññéçţ: Ñéŵ Åþþ, ŵîţĥ ţĥé ƀûñðļé îð {appId}. Åþþļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.lanes.connect.ios.register"
+msgstr "[Ŕéĝîšţéŕ ţĥé ƀûñðļé îð {appId} ŵîţĥ Åþþļé. Ţĥé ƀûţţöñ ðöéš îţ ŵîţĥ ţĥé ķéý åƀöṽé; ƀý ĥåñð, îţ îš ûñðéŕ Îðéñţîƒîéŕš. one two three four five six seven eight nine]"
+
+msgid "admin.app.lanes.connect.ios.register_run"
+msgstr "[Ŕéĝîšţéŕ ŵîţĥ Åþþļé one two three]"
+
+msgid "admin.app.lanes.connect.ios.registered"
+msgstr "[Ŕéĝîšţéŕéð ŵîţĥ Åþþļé. one two three]"
+
+msgid "admin.app.lanes.connect.ios.registered_already"
+msgstr "[Åþþļé åļŕéåðý ĥåš ţĥîš ƀûñðļé îð. one two three four]"
+
+msgid "admin.app.lanes.connect.ios.team"
+msgstr "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. Ţĥé åþþ îð îš ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ; îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.lanes.continue"
+msgstr "[Çöñţîñûé one two]"
+
+msgid "admin.app.lanes.done"
+msgstr "[Ðöñé one]"
+
+msgid "admin.app.lanes.download"
+msgstr "[Ðöŵñļöåð {name} one two]"
+
+msgid "admin.app.lanes.download_gone"
+msgstr "[Ţĥé ƒîļé îš ñö ļöñĝéŕ ķéþţ: å ļåţéŕ ƀûîļð ŕéþļåçéð îţ. one two three four five]"
+
+msgid "admin.app.lanes.failed"
+msgstr "[Ƒåîļéð one]"
+
+msgid "admin.app.lanes.first"
+msgstr "[Ĝööĝļé Þļåý ţåķéš ţĥé ƒîŕšţ ƒîļé öƒ å ñéŵ åþþ ƒŕöɱ å þéŕšöñ, ñéṽéŕ ƒŕöɱ å ƀûîļð ɱåçĥîñé. Ɓûîļð ţĥé ƒîļé, ðöŵñļöåð îţ, ţĥéñ ûþļöåð îţ îñ ţĥé Þļåý Çöñšöļé ûñðéŕ Ţéšţîñĝ, Îñţéŕñåļ ţéšţîñĝ, Çŕéåţé ñéŵ ŕéļéåšé. Ţĥé ƀûîļðš åƒţéŕ îţ åŕé ûþļöåðéð ƒöŕ ýöû. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+
+msgid "admin.app.lanes.first_by_store"
+msgstr "[Ĝööĝļé Þļåý åļŕéåðý ţåķéš ţĥîš åþþ''š ƀûîļðš ƒŕöɱ ĥéŕé. one two three four five]"
+
+msgid "admin.app.lanes.first_run"
+msgstr "[Ɓûîļð ţĥé ƒîļé one two]"
+
+msgid "admin.app.lanes.help"
+msgstr "[Éåçĥ þļåţƒöŕɱ ĥåš îţš öŵñ šţéþš. Ƒîñîšĥ öñé þļåţƒöŕɱ, ţĥéñ ţĥé öţĥéŕ, öŕ ŵöŕķ öñ ƀöţĥ. one two three four five six seven eight]"
+
+msgid "admin.app.lanes.in_progress"
+msgstr "[Å ƀûîļð öƒ ţĥîš šţéþ îš îñ þŕöĝŕéšš. one two three four]"
+
+msgid "admin.app.lanes.last_failed"
+msgstr "[Ţĥé ļåšţ ƀûîļð öƒ ţĥîš šţéþ ƒåîļéð. one two three four]"
+
+msgid "admin.app.lanes.next"
+msgstr "[Ñéẋţ one]"
+
+msgid "admin.app.lanes.not_started"
+msgstr "[Ñöţ šţåŕţéð one two]"
+
+msgid "admin.app.lanes.open_build"
+msgstr "[Öþéñ ţĥé ƀûîļð one two]"
+
+msgid "admin.app.lanes.optional"
+msgstr "[Öþţîöñåļ one two]"
+
+msgid "admin.app.lanes.progress"
+msgstr "[{done} öƒ {total} šţéþš one two]"
+
+msgid "admin.app.lanes.push.android"
+msgstr "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö Åñðŕöîð þĥöñéš. Åðð îţ ƀéƒöŕé ƀûîļðîñĝ ţĥé åþþ: åñ Åñðŕöîð ƀûîļð çåŕŕîéš îţš Ƒîŕéƀåšé šéţţîñĝš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+
+msgid "admin.app.lanes.push.ios"
+msgstr "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö îÞĥöñéš. Ýöû çåñ åðð îţ åţ åñý ţîɱé. one two three four five six seven eight nine ten]"
+
+msgid "admin.app.lanes.review.android"
+msgstr "[Šéñðš ţĥé ƀûîļð ţĥåţ îš åļŕéåðý öñ ţĥé Þļåý ţéšţîñĝ ţŕåçķ ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. Ţĥé ƒîļé öƒ ţĥé ƒîŕšţ ûþļöåð ɱûšţ ĥåṽé ƀééñ ŕéļéåšéð ţö ţĥé ţéšţîñĝ ţŕåçķ îñ ţĥé Þļåý Çöñšöļé. Ƒîļļ îñ ţĥé ļîšţîñĝ ţĥéŕé ƒîŕšţ: ðéšçŕîþţîöñ, šçŕééñšĥöţš åñð ţĥé þŕîṽåçý åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen]"
+
+msgid "admin.app.lanes.review.ios"
+msgstr "[Šéñðš ţĥé ƀûîļð ţĥåţ îš åļŕéåðý îñ ŢéšţƑļîĝĥţ ƒöŕ Åþþ Šţöŕé ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. Ƒîļļ îñ ţĥé ļîšţîñĝ îñ Åþþ Šţöŕé Çöññéçţ ƒîŕšţ: ðéšçŕîþţîöñ, šçŕééñšĥöţš åñð ţĥé þŕîṽåçý åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+
+msgid "admin.app.lanes.review_at.android"
+msgstr "[ţĥé Þļåý ţéšţîñĝ ţŕåçķ one two three]"
+
+msgid "admin.app.lanes.review_at.ios"
+msgstr "[ŢéšţƑļîĝĥţ one two]"
+
+msgid "admin.app.lanes.review_needs.android"
+msgstr "[Ṁåķé ţĥé ƒîŕšţ ûþļöåð ƒîŕšţ: ŕéṽîéŵ îš šéñţ ƒöŕ å ƀûîļð ţĥé šţöŕé åļŕéåðý ĥåš. one two three four five six seven]"
+
+msgid "admin.app.lanes.review_needs.ios"
+msgstr "[Ɓûîļð ƒöŕ ŢéšţƑļîĝĥţ ƒîŕšţ: ŕéṽîéŵ îš šéñţ ƒöŕ å ƀûîļð ţĥé šţöŕé åļŕéåðý ĥåš. one two three four five six seven]"
+
+msgid "admin.app.lanes.review_run"
+msgstr "[Šéñð ƒöŕ ŕéṽîéŵ one two]"
+
+msgid "admin.app.lanes.review_sent"
+msgstr "[Ŕéṽîéŵ ŕéǫûéšţéð: îţ ŵåîţš ƒöŕ å ƀûîļð ɱåçĥîñé. one two three four five]"
+
+msgid "admin.app.lanes.review_title"
+msgstr "[Šéñð ţĥîš ƀûîļð ƒöŕ ŕéṽîéŵ? one two three]"
+
+msgid "admin.app.lanes.running"
+msgstr "[Îñ þŕöĝŕéšš one two]"
+
+msgid "admin.app.lanes.set_up"
+msgstr "[Šéţ ûþ {platform} one]"
+
+msgid "admin.app.lanes.step.basics"
+msgstr "[Åþþ ƀåšîçš one two]"
+
+msgid "admin.app.lanes.step.connect.android"
+msgstr "[Çöññéçţ Ĝööĝļé Þļåý one two three]"
+
+msgid "admin.app.lanes.step.connect.ios"
+msgstr "[Çöññéçţ Åþþļé one two]"
+
+msgid "admin.app.lanes.step.first"
+msgstr "[Ƒîŕšţ ûþļöåð, ƀý ĥåñð one two three]"
+
+msgid "admin.app.lanes.step.push"
+msgstr "[Ñöţîƒîçåţîöñš one two]"
+
+msgid "admin.app.lanes.step.review.android"
+msgstr "[Šéñð ƒöŕ Þļåý ŕéṽîéŵ one two three]"
+
+msgid "admin.app.lanes.step.review.ios"
+msgstr "[Šéñð ƒöŕ Åþþ Šţöŕé ŕéṽîéŵ one two three]"
+
+msgid "admin.app.lanes.step.testers.ios"
+msgstr "[Ɓûîļð ƒöŕ ŢéšţƑļîĝĥţ one two three]"
+
+msgid "admin.app.lanes.testers.ios"
+msgstr "[Ɓûîļðš ţĥé åþþ, šîĝñš îţ åñð ûþļöåðš îţ ţö ŢéšţƑļîĝĥţ. Åðð ýöûŕ ţéšţéŕš îñ Åþþ Šţöŕé Çöññéçţ, ûñðéŕ ŢéšţƑļîĝĥţ. one two three four five six seven eight nine ten]"
+
+msgid "admin.app.lanes.title"
+msgstr "[Ĝéţ ţĥé åþþ îñţö ţĥé šţöŕéš one two three]"
+
+msgid "admin.app.lanes.view"
+msgstr "[Ṽîéŵ ţĥé šţéþš one two]"
 
 msgid "admin.app.navigation.add_more"
 msgstr "[Åðð åñ éñţŕý one two]"
@@ -1939,6 +2146,9 @@ msgstr "[Åþþ îçöñ one two]"
 msgid "admin.app.requirement.ios_bundle_id"
 msgstr "[Ɓûñðļé îð one two]"
 
+msgid "admin.app.requirement.open"
+msgstr "[Šéţ îţ ñöŵ one two]"
+
 msgid "admin.app.requirement.place.design"
 msgstr "[Ðéšîĝñ one]"
 
@@ -2348,7 +2558,7 @@ msgid "admin.app.store_credentials.upload_key"
 msgstr "[Åñðŕöîð ûþļöåð ķéý one two three]"
 
 msgid "admin.app.store_credentials.upload_key_help"
-msgstr "[Ţĥé ķéýšţöŕé ýöû šîĝñ ûþļöåðš ţö Þļåý ŵîţĥ. Þļåý Åþþ Šîĝñîñĝ ķééþš ţĥé åþþ''š öŵñ šîĝñîñĝ ķéý. one two three four five six seven eight]"
+msgstr "[Šîĝñš ŵĥåţ îš ûþļöåðéð ţö Ĝööĝļé Þļåý. Ţĥé ƒîŕšţ ƀûîļð ɱåķéš öñé åñð ķééþš îţ ĥéŕé ƒöŕ ţĥé ƀûîļðš ţĥåţ ƒöļļöŵ. Îƒ ţĥé åþþ îš åļŕéåðý öñ Ĝööĝļé Þļåý, šţöŕé ţĥé ûþļöåð ķéýšţöŕé îţ ŵåš šéţ ûþ ŵîţĥ îñšţéåð. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]"
 
 msgid "admin.app.theme.colors"
 msgstr "[Çöļöŕš one]"
@@ -3412,6 +3622,9 @@ msgstr "[Ţĥîš îš îñ ţĥé éðîţîöñ åļŕéåðý. one two three]
 msgid "admin.error.already_on_lineup"
 msgstr "[Ţĥîš þåŕţîçîþåñţ îš åļŕéåðý öñ ţĥé ļîñéûþ. one two three four]"
 
+msgid "admin.error.apple_refused"
+msgstr "[Åþþļé ŕéƒûšéð ţĥé ŕéǫûéšţ. Çĥéçķ ţĥåţ ţĥé Åþþ Šţöŕé Çöññéçţ ÅÞÎ ķéý îš šţîļļ ṽåļîð åñð ĥåš ţĥé Åþþ Ṁåñåĝéŕ ŕöļé. one two three four five six seven eight nine ten]"
+
 msgid "admin.error.auth.already_invited"
 msgstr "[Ţĥîš þéŕšöñ îš åļŕéåðý îñṽîţéð. one two three]"
 
@@ -3465,6 +3678,12 @@ msgstr "[Å šéššîöñ''š öŵñ çĥéçķ-îñ ļîšţ šţåýš ŵĥî
 
 msgid "admin.error.block_not_found"
 msgstr "[Ţĥîš ƀļöçķ ðöéš ñöţ éẋîšţ åñý ɱöŕé. Ŕéļöåð ţĥé þåĝé. one two three four five]"
+
+msgid "admin.error.build_already_promoted"
+msgstr "[Ţĥîš ƀûîļð ŵåš åļŕéåðý šéñţ ƒöŕ ŕéṽîéŵ. one two three four]"
+
+msgid "admin.error.build_not_promotable"
+msgstr "[Ţĥîš ƀûîļð çåññöţ ƀé šéñţ ƒöŕ ŕéṽîéŵ: ţĥé šţöŕé ðöéš ñöţ ĥåṽé îţ ýéţ. one two three four five six seven]"
 
 msgid "admin.error.code_exists"
 msgstr "[Ţĥé éðîţîöñ åļŕéåðý ĥåš å çöðé ŵîţĥ ţĥîš ţéẋţ. one two three four five]"

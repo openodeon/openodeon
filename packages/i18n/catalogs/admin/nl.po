@@ -220,11 +220,20 @@ msgstr "Types"
 msgid "admin.activity_types.types_help"
 msgstr "Elke activiteit kan een type hebben: haar velden en de rollen van haar deelnemers. Sleep om de volgorde in lijsten te wijzigen."
 
+msgid "admin.app.builds.advanced"
+msgstr "Versies en buildnummer"
+
+msgid "admin.app.builds.advanced_help"
+msgstr "Elk heeft een standaardwaarde die voor de meeste builds past. Wijzig er alleen een als een store erom vraagt."
+
 msgid "admin.app.builds.all_platforms"
 msgstr "Alle platforms"
 
 msgid "admin.app.builds.all_states"
 msgstr "Alle statussen"
+
+msgid "admin.app.builds.all_steps"
+msgstr "Elke stap van {platform} is klaar."
 
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "De apps in de stores zijn gebouwd met {url}. Ze stappen vanzelf over naar {next} zodra dat antwoordt."
@@ -251,7 +260,7 @@ msgid "admin.app.builds.artifacts"
 msgstr "Wat er is gebouwd"
 
 msgid "admin.app.builds.artifacts_help"
-msgstr "De bestanden blijven op de buildmachine of in de store; hun vingerafdrukken worden hier bewaard."
+msgstr "De bestanden blijven op de buildmachine of in de store; hun vingerafdrukken worden hier bewaard. Een build die als bestand om te downloaden is gemaakt, bewaart hier ook zijn storebestand."
 
 msgid "admin.app.builds.attempts"
 msgstr "Poging {count}"
@@ -341,13 +350,13 @@ msgid "admin.app.builds.empty"
 msgstr "Nog geen build."
 
 msgid "admin.app.builds.empty_hint"
-msgstr "Begin met een proefbuild: die heeft geen store-account nodig en controleert of de app met je inhoud gebouwd kan worden."
+msgstr "De stappen hierboven maken de builds een voor een."
 
 msgid "admin.app.builds.failure"
 msgstr "Waarom het mislukte"
 
 msgid "admin.app.builds.failure.agent_error"
-msgstr "De agent kreeg een onverwachte fout. De log bevat de foutmelding."
+msgstr "De buildmachine kreeg een onverwachte fout. De log bevat de foutmelding."
 
 msgid "admin.app.builds.failure.agent_stopped"
 msgstr "De buildmachine is tijdens het bouwen gestopt. Start een nieuwe build."
@@ -370,20 +379,26 @@ msgstr "Ondertekenen of compileren is mislukt. De log zegt waarom: vaak een cert
 msgid "admin.app.builds.failure.lane_dry_run_failed"
 msgstr "De app kon niet worden gecompileerd. Het einde van de log zegt waarom."
 
+msgid "admin.app.builds.failure.lane_promote_failed"
+msgstr "De store nam de build niet aan ter beoordeling. De log bevat het antwoord: vaak is de storevermelding onvolledig of is de build nog niet bij de store."
+
 msgid "admin.app.builds.failure.lane_upload_failed"
 msgstr "De app is gebouwd, maar de store weigerde de upload. De log bevat het antwoord van de store: vaak een buildnummer dat al gebruikt is of een ontbrekend app-record."
 
 msgid "admin.app.builds.failure.manifest_invalid"
-msgstr "De agent kon het manifest van de build niet lezen: de agent is ouder dan deze versie van de server. Update de agent."
+msgstr "De buildmachine kon het manifest van de build niet lezen: ze draait een oudere versie dan deze server. Laat het de beheerder weten."
 
 msgid "admin.app.builds.failure.manifest_mismatch"
-msgstr "Het manifest dat de agent ontving, kwam niet overeen met de vingerafdruk. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
+msgstr "Het manifest dat de buildmachine ontving, kwam niet overeen met de vingerafdruk. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
 
 msgid "admin.app.builds.failure.rollout_stopped"
-msgstr "De uitrol waar de build bij hoorde, is gestopt voordat een agent hem oppakte."
+msgstr "De uitrol waar de build bij hoorde, is gestopt voordat een buildmachine hem oppakte."
 
 msgid "admin.app.builds.failure.toolchain_mismatch"
 msgstr "De buildmachine heeft andere versies van Xcode, de JDK, Node of fastlane dan de build vraagt. De log noemt ze."
+
+msgid "admin.app.builds.failure.upload_key_not_stored"
+msgstr "De build heeft een nieuwe Android-uploadsleutel gemaakt en kon die niet opslaan, dus er is niets ondertekend. Start een nieuwe build."
 
 msgid "admin.app.builds.failure.uploaded_not_recorded"
 msgstr "De build heeft de store bereikt, maar dat kon hier niet worden vastgelegd. Controleer hem in het store-account voordat je nog een build start."
@@ -391,11 +406,17 @@ msgstr "De build heeft de store bereikt, maar dat kon hier niet worden vastgeleg
 msgid "admin.app.builds.failure_code"
 msgstr "Code: {code}"
 
+msgid "admin.app.builds.file_ready"
+msgstr "Het ondertekende bestand is klaar. Download het en upload het in de console van de store."
+
 msgid "admin.app.builds.from_agent"
 msgstr "Voorbereid door een AI-agent ({client}) voor {person}, {when}. De build wacht tot iemand hem controleert en start."
 
 msgid "admin.app.builds.from_api"
 msgstr "Voorbereid via de API door {client} voor {person}, {when}. De build wacht tot iemand hem start."
+
+msgid "admin.app.builds.history"
+msgstr "Alle builds"
 
 msgid "admin.app.builds.invalid.number"
 msgstr "Een geheel getal groter dan nul."
@@ -502,6 +523,9 @@ msgstr "Nieuwe build"
 msgid "admin.app.builds.new_title"
 msgstr "Nieuwe build"
 
+msgid "admin.app.builds.next_step"
+msgstr "Volgende stap: {step}"
+
 msgid "admin.app.builds.no_artifacts"
 msgstr "Nog niets."
 
@@ -534,6 +558,9 @@ msgstr "Platform"
 
 msgid "admin.app.builds.progress"
 msgstr "Voortgang"
+
+msgid "admin.app.builds.promotion"
+msgstr "Ingediend zonder opnieuw te bouwen"
 
 msgid "admin.app.builds.review"
 msgstr "Beoordeling door de store"
@@ -575,7 +602,7 @@ msgid "admin.app.builds.saving"
 msgstr "Opslaan…"
 
 msgid "admin.app.builds.shell_help"
-msgstr "De release van de openodeon-app die de buildmachines bouwen, zoals 0.4.0."
+msgstr "De release van de openodeon-app die de build noemt, zoals 0.4.0. Leeg: de release waarop deze installatie draait."
 
 msgid "admin.app.builds.shell_version"
 msgstr "Versie van de app-shell"
@@ -620,7 +647,7 @@ msgid "admin.app.builds.state.cancelled"
 msgstr "Geannuleerd"
 
 msgid "admin.app.builds.state.claimed"
-msgstr "Opgepakt door een agent"
+msgstr "Opgepakt door een buildmachine"
 
 msgid "admin.app.builds.state.draft"
 msgstr "Concept"
@@ -629,7 +656,7 @@ msgid "admin.app.builds.state.failed"
 msgstr "Mislukt"
 
 msgid "admin.app.builds.state.requested"
-msgstr "Wacht op een agent"
+msgstr "Wacht op een buildmachine"
 
 msgid "admin.app.builds.state.uploaded"
 msgstr "Geüpload"
@@ -652,14 +679,23 @@ msgstr "Gestart"
 msgid "admin.app.builds.target"
 msgstr "Uploaden naar"
 
+msgid "admin.app.builds.target.android.file"
+msgstr "een ondertekend bestand om te downloaden, nergens geüpload"
+
 msgid "admin.app.builds.target.android.internal"
 msgstr "de Play-track die bij Identiteit is ingesteld"
 
 msgid "admin.app.builds.target.android.store"
 msgstr "Play-productie, ter beoordeling"
 
+msgid "admin.app.builds.target.file"
+msgstr "Een bestand om te downloaden"
+
 msgid "admin.app.builds.target.internal"
 msgstr "Testers"
+
+msgid "admin.app.builds.target.ios.file"
+msgstr "een ondertekend bestand om te downloaden, nergens geüpload"
 
 msgid "admin.app.builds.target.ios.internal"
 msgstr "TestFlight, interne tests"
@@ -675,6 +711,9 @@ msgstr "{platform} {version}"
 
 msgid "admin.app.builds.title_draft"
 msgstr "{platform}-build"
+
+msgid "admin.app.builds.to_steps"
+msgstr "Terug naar de stappen"
 
 msgid "admin.app.builds.unsaved"
 msgstr "Niet-opgeslagen wijzigingen"
@@ -863,7 +902,7 @@ msgid "admin.app.identity.checklist"
 msgstr "Voor een echte build"
 
 msgid "admin.app.identity.checklist_help"
-msgstr "Een proefbuild heeft alleen de id en de naam van de app nodig. Een build voor de stores heeft alles hieronder nodig."
+msgstr "Een build voor de stores heeft alles hieronder nodig."
 
 msgid "admin.app.identity.discard"
 msgstr "Verwerpen"
@@ -1026,6 +1065,174 @@ msgstr "Drie getallen, zoals 1.4.0: wat de stores tonen, tenzij een build een an
 
 msgid "admin.app.identity.versions"
 msgstr "Versie"
+
+msgid "admin.app.lanes.again"
+msgstr "Opnieuw bouwen"
+
+msgid "admin.app.lanes.basics.android"
+msgstr "Kies de applicatie-id zelf, bijvoorbeeld org.myfestival.app. De eerste upload van de app naar Google Play geeft de app deze id. Zodra de app in de store staat, kan hij niet meer veranderen."
+
+msgid "admin.app.lanes.basics.ios"
+msgstr "Kies de bundle-id zelf, bijvoorbeeld org.myfestival.app. In de volgende stap wordt hij bij Apple geregistreerd. Zodra de app in de store staat, kan hij niet meer veranderen."
+
+msgid "admin.app.lanes.confirm.file"
+msgstr "Een buildmachine bouwt de {platform}-app {appId}, versie {version} ({build}), ondertekent die met je uploadsleutel en bewaart het bestand hier zodat je het kunt downloaden. Er wordt niets geüpload."
+
+msgid "admin.app.lanes.confirm.real"
+msgstr "Een buildmachine bouwt de {platform}-app {appId}, versie {version} ({build}), ondertekent die met je store-account en uploadt die naar {target}."
+
+msgid "admin.app.lanes.confirm.review"
+msgstr "Een buildmachine dient de {platform}-build {version} ({build}), die al {where} staat, in ter beoordeling. Er wordt niets opnieuw gebouwd."
+
+msgid "admin.app.lanes.connect.android.account"
+msgstr "Schakel in Google Cloud de Google Play Android Developer API in en maak een serviceaccount met een JSON-sleutel. Nodig in de Play Console, onder Gebruikers en rechten, het adres ervan uit met het recht om naar testtracks te releasen. Sla de sleutel hier op."
+
+msgid "admin.app.lanes.connect.android.app"
+msgstr "Maak de app zelf aan in de Play Console. Google laat dit door niemand anders doen, en er kan geen build worden geüpload voordat de app bestaat."
+
+msgid "admin.app.lanes.connect.ios.key"
+msgstr "Maak onder Users and Access, Integrations een teamsleutel met de rol App Manager en sla die hier op. Het bestand kan maar één keer worden gedownload."
+
+msgid "admin.app.lanes.connect.ios.program"
+msgstr "Word lid van het Apple Developer Program, als je organisatie dat nog niet is."
+
+msgid "admin.app.lanes.connect.ios.record"
+msgstr "Maak de app zelf aan in App Store Connect: Nieuwe app, met de bundle-id {appId}. Apple laat dit door niemand anders doen, en er kan geen build worden geüpload voordat de app bestaat."
+
+msgid "admin.app.lanes.connect.ios.register"
+msgstr "Registreer de bundle-id {appId} bij Apple. De knop doet dat met de sleutel hierboven; met de hand kan het onder Identifiers."
+
+msgid "admin.app.lanes.connect.ios.register_run"
+msgstr "Bij Apple registreren"
+
+msgid "admin.app.lanes.connect.ios.registered"
+msgstr "Bij Apple geregistreerd."
+
+msgid "admin.app.lanes.connect.ios.registered_already"
+msgstr "Apple heeft deze bundle-id al."
+
+msgid "admin.app.lanes.connect.ios.team"
+msgstr "Vul je team-id in, te vinden onder Membership details. De app-id is het nummer onder App Information in App Store Connect; dat kan wachten tot de app in de store staat."
+
+msgid "admin.app.lanes.continue"
+msgstr "Verdergaan"
+
+msgid "admin.app.lanes.done"
+msgstr "Klaar"
+
+msgid "admin.app.lanes.download"
+msgstr "{name} downloaden"
+
+msgid "admin.app.lanes.download_gone"
+msgstr "Het bestand wordt niet meer bewaard: een latere build heeft het vervangen."
+
+msgid "admin.app.lanes.failed"
+msgstr "Mislukt"
+
+msgid "admin.app.lanes.first"
+msgstr "Google Play neemt het eerste bestand van een nieuwe app aan van een persoon, nooit van een buildmachine. Bouw het bestand, download het en upload het daarna in de Play Console onder Testen, Interne tests, Nieuwe release maken. De builds daarna worden voor je geüpload."
+
+msgid "admin.app.lanes.first_by_store"
+msgstr "Google Play neemt de builds van deze app al van hieruit aan."
+
+msgid "admin.app.lanes.first_run"
+msgstr "Het bestand bouwen"
+
+msgid "admin.app.lanes.help"
+msgstr "Elk platform heeft zijn eigen stappen. Rond eerst het ene platform af en dan het andere, of werk aan beide."
+
+msgid "admin.app.lanes.in_progress"
+msgstr "Er loopt een build van deze stap."
+
+msgid "admin.app.lanes.last_failed"
+msgstr "De laatste build van deze stap is mislukt."
+
+msgid "admin.app.lanes.next"
+msgstr "Volgende"
+
+msgid "admin.app.lanes.not_started"
+msgstr "Niet gestart"
+
+msgid "admin.app.lanes.open_build"
+msgstr "Build openen"
+
+msgid "admin.app.lanes.optional"
+msgstr "Optioneel"
+
+msgid "admin.app.lanes.progress"
+msgstr "{done} van {total} stappen"
+
+msgid "admin.app.lanes.push.android"
+msgstr "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar Android-telefoons versturen. Voeg het toe voordat de app wordt gebouwd: een Android-build bevat zijn Firebase-instellingen."
+
+msgid "admin.app.lanes.push.ios"
+msgstr "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar iPhones versturen. Je kunt het op elk moment toevoegen."
+
+msgid "admin.app.lanes.review.android"
+msgstr "Dient de build die al op de Play-testtrack staat in ter beoordeling. Er wordt niets opnieuw gebouwd. Het bestand van de eerste upload moet in de Play Console op de testtrack zijn uitgebracht. Vul daar eerst de storevermelding in: beschrijving, schermafbeeldingen en de privacyantwoorden."
+
+msgid "admin.app.lanes.review.ios"
+msgstr "Dient de build die al in TestFlight staat in ter beoordeling door de App Store. Er wordt niets opnieuw gebouwd. Vul eerst de storevermelding in App Store Connect in: beschrijving, schermafbeeldingen en de privacyantwoorden."
+
+msgid "admin.app.lanes.review_at.android"
+msgstr "op de Play-testtrack"
+
+msgid "admin.app.lanes.review_at.ios"
+msgstr "in TestFlight"
+
+msgid "admin.app.lanes.review_needs.android"
+msgstr "Doe eerst de eerste upload: ter beoordeling gaat een build die de store al heeft."
+
+msgid "admin.app.lanes.review_needs.ios"
+msgstr "Bouw eerst voor TestFlight: ter beoordeling gaat een build die de store al heeft."
+
+msgid "admin.app.lanes.review_run"
+msgstr "Indienen ter beoordeling"
+
+msgid "admin.app.lanes.review_sent"
+msgstr "Beoordeling aangevraagd: ze wacht op een buildmachine."
+
+msgid "admin.app.lanes.review_title"
+msgstr "Deze build indienen ter beoordeling?"
+
+msgid "admin.app.lanes.running"
+msgstr "Bezig"
+
+msgid "admin.app.lanes.set_up"
+msgstr "{platform} instellen"
+
+msgid "admin.app.lanes.step.basics"
+msgstr "Basisgegevens van de app"
+
+msgid "admin.app.lanes.step.connect.android"
+msgstr "Google Play koppelen"
+
+msgid "admin.app.lanes.step.connect.ios"
+msgstr "Apple koppelen"
+
+msgid "admin.app.lanes.step.first"
+msgstr "Eerste upload, met de hand"
+
+msgid "admin.app.lanes.step.push"
+msgstr "Meldingen"
+
+msgid "admin.app.lanes.step.review.android"
+msgstr "Indienen ter beoordeling door Play"
+
+msgid "admin.app.lanes.step.review.ios"
+msgstr "Indienen ter beoordeling door de App Store"
+
+msgid "admin.app.lanes.step.testers.ios"
+msgstr "Build voor TestFlight"
+
+msgid "admin.app.lanes.testers.ios"
+msgstr "Bouwt de app, ondertekent hem en uploadt hem naar TestFlight. Voeg je testers toe in App Store Connect, onder TestFlight."
+
+msgid "admin.app.lanes.title"
+msgstr "De app in de stores krijgen"
+
+msgid "admin.app.lanes.view"
+msgstr "Stappen bekijken"
 
 msgid "admin.app.navigation.add_more"
 msgstr "Item toevoegen"
@@ -1939,6 +2146,9 @@ msgstr "App-pictogram"
 msgid "admin.app.requirement.ios_bundle_id"
 msgstr "Bundle-id"
 
+msgid "admin.app.requirement.open"
+msgstr "Nu instellen"
+
 msgid "admin.app.requirement.place.design"
 msgstr "Vormgeving"
 
@@ -2348,7 +2558,7 @@ msgid "admin.app.store_credentials.upload_key"
 msgstr "Android-uploadsleutel"
 
 msgid "admin.app.store_credentials.upload_key_help"
-msgstr "De keystore waarmee je uploads naar Play ondertekent. Play App Signing bewaart de eigen ondertekeningssleutel van de app."
+msgstr "Ondertekent wat naar Google Play wordt geüpload. De eerste build maakt er een en bewaart hem hier voor de volgende builds. Staat de app al op Google Play, sla dan de uploadkeystore op waarmee hij is ingesteld."
 
 msgid "admin.app.theme.colors"
 msgstr "Kleuren"
@@ -3412,6 +3622,9 @@ msgstr "Dit staat al in de editie."
 msgid "admin.error.already_on_lineup"
 msgstr "Deze deelnemer staat al op de line-up."
 
+msgid "admin.error.apple_refused"
+msgstr "Apple heeft het verzoek geweigerd. Controleer of de App Store Connect API-sleutel nog geldig is en de rol App Manager heeft."
+
 msgid "admin.error.auth.already_invited"
 msgstr "Deze persoon is al uitgenodigd."
 
@@ -3465,6 +3678,12 @@ msgstr "De eigen check-inlijst van een sessie blijft bestaan zolang de sessie ti
 
 msgid "admin.error.block_not_found"
 msgstr "Dit blok bestaat niet meer. Laad de pagina opnieuw."
+
+msgid "admin.error.build_already_promoted"
+msgstr "Deze build is al ter beoordeling ingediend."
+
+msgid "admin.error.build_not_promotable"
+msgstr "Deze build kan niet ter beoordeling worden ingediend: de store heeft hem nog niet."
 
 msgid "admin.error.code_exists"
 msgstr "De editie heeft al een code met deze tekst."

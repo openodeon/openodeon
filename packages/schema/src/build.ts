@@ -34,9 +34,16 @@ export type BuildState = (typeof BUILD_STATES)[number];
 /** States a build never leaves. */
 export const BUILD_FINAL_STATES = ["built", "uploaded", "failed", "cancelled"] as const;
 
-/** `internal`: TestFlight internal testing or Play's internal track. `store`: submitted for review. */
-export const BUILD_TARGETS = ["internal", "store"] as const;
+/**
+ * `internal`: TestFlight internal testing or Play's internal track. `store`: submitted for review.
+ * `file`: signed and uploaded nowhere; the server keeps the store file (the `.aab` or the `.ipa`)
+ * for a person to download, which is how the first upload of a new Play app is made.
+ */
+export const BUILD_TARGETS = ["internal", "store", "file"] as const;
 export type BuildTarget = (typeof BUILD_TARGETS)[number];
+
+/** The targets an agent uploads to: what a rollout builds for. */
+export const STORE_TARGETS = ["internal", "store"] as const;
 
 /** Where a store has an uploaded build. */
 export const REVIEW_STATUSES = [
@@ -63,13 +70,32 @@ export const STORE_CREDENTIAL_KINDS = [
 export type StoreCredentialKind = (typeof STORE_CREDENTIAL_KINDS)[number];
 
 /**
- * The credentials a real build of a platform needs. A dry run needs none. An iOS build also signs
- * with `apple_dist_cert` when the event has one, and stores the one it makes when it has none.
+ * The credentials a real build of a platform needs. A dry run needs none. A build also signs with
+ * the event's own key when it has one, and makes and stores one when it has none: `apple_dist_cert`
+ * on iOS, `android_upload_key` on Android.
  */
 export const PLATFORM_CREDENTIALS: Record<BuildPlatform, readonly StoreCredentialKind[]> = {
   ios: ["asc_api_key"],
-  android: ["android_upload_key", "play_service_account"],
+  android: ["play_service_account"],
 };
+
+/** The signing key a real build of a platform makes when the event has none. */
+export const PLATFORM_SIGNING_KEY: Record<BuildPlatform, StoreCredentialKind> = {
+  ios: "apple_dist_cert",
+  android: "android_upload_key",
+};
+
+/**
+ * The credentials a real build for a target needs: the platform's, without the Play service
+ * account for a `file` build, which signs and uploads nothing.
+ */
+export function buildCredentials(
+  platform: BuildPlatform,
+  target: BuildTarget,
+): readonly StoreCredentialKind[] {
+  const kinds = PLATFORM_CREDENTIALS[platform];
+  return target === "file" ? kinds.filter((k) => k !== "play_service_account") : kinds;
+}
 
 /** A marketing version: three numbers, as both stores take it. */
 export const appVersion = z.string().regex(/^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$/);
@@ -254,6 +280,11 @@ export const buildManifestSchema = z.object({
   target: z.enum(BUILD_TARGETS),
   /** An unsigned build that is never uploaded: no credentials are sent for it. */
   dryRun: z.boolean(),
+  /**
+   * The build this one sends for store review, on a promotion: nothing is compiled, the store
+   * has that build under the same version and build number. Absent on a build that compiles.
+   */
+  promotes: uuid.optional(),
   ring: z.enum(APP_RINGS),
   identity: z.object({
     /** The bundle id on iOS, the application id on Android. */

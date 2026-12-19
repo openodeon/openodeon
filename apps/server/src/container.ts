@@ -111,6 +111,7 @@ import { createBuildWake, type BuildWake } from "./build-wake.ts";
 import { createLogger, type Logger } from "./log.ts";
 import { createMailer, type Mailer } from "./mail.ts";
 import { deviceEmailCodeMail } from "./tickets-mail.ts";
+import { appleBundleIdRegistrar } from "./apple/bundle-ids.ts";
 import { productVersion } from "./mcp/version.ts";
 import {
   createMediaRuntime,
@@ -253,6 +254,8 @@ export interface ContainerOverrides {
   buildWake?: BuildWake | null;
   /** How a build start asks an event's domain for its pointer; `fetch` by default. */
   apiFetch?: (url: string, init: RequestInit) => Promise<Response>;
+  /** Stands in for App Store Connect's API in tests. */
+  appleFetch?: typeof fetch;
   /** The payment providers; Stripe's API by default. */
   paymentProviders?: PaymentProviders;
   /** The clock check-in decides and expires devices by; `Date.now` by default. */
@@ -504,6 +507,7 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     release,
     source: sourceOffer(),
     site: siteAddress,
+    openFile: (key) => storage.get(key),
     // A started build gets a machine at once; the job builds.wake starts another if none came.
     ...(buildWake ? { onRequested: (platform) => void buildWake(platform) } : {}),
     ...logos,
@@ -537,12 +541,19 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     matching: config.appLinks.matching,
   });
   const builds: BuildServices = {
-    apps: createAppIdentityService(db, box, linkOptions),
+    apps: createAppIdentityService(
+      db,
+      box,
+      linkOptions,
+      appleBundleIdRegistrar(overrides.appleFetch),
+    ),
     builds: buildService,
     agents: createBuildAgentService({
       db,
       box,
       openFile: (key) => storage.get(key),
+      putFile: (key, path, type, sha256) => storage.putFile(key, path, type, sha256),
+      deleteFile: (key) => storage.delete(key),
       ...(buildWake ? { onRequested: (platform) => void buildWake(platform) } : {}),
     }),
     rollouts: createRolloutService({ db, builds: buildService }),

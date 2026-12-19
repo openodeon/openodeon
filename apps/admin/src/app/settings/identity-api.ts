@@ -20,6 +20,9 @@ export const identityApi = {
     api.appIdentity.putCredential(kind, body, { event: eventId }),
   deleteCredential: (eventId: string, kind: StoreCredentialKind) =>
     api.appIdentity.deleteCredential(kind, { event: eventId }),
+  /** Registers the iOS bundle id at Apple with the stored App Store Connect API key. */
+  registerAppleBundleId: (eventId: string) =>
+    api.appIdentity.registerAppleBundleId({ event: eventId }),
   /** The operator's: moves the event's app to another rollout ring (an instance admin only). */
   setRing: (eventId: string, ring: AppIdentity["ring"]) =>
     api.instance.setAppRing({ ring }, { event: eventId }),

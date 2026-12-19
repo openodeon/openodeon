@@ -109,6 +109,8 @@ export const builds = pgTable(
     dryRun: boolean("dry_run").notNull().default(false),
     caps: text().array(),
     rolloutId: uuid("rollout_id").references(() => buildRollouts.id),
+    /** The build a promotion sends for review; null on a build that compiles. */
+    promotes: uuid(),
     manifest: jsonb().$type<Record<string, unknown>>(),
     manifestSha256: text("manifest_sha256"),
     agentId: uuid("agent_id").references(() => buildAgents.id),
@@ -152,6 +154,7 @@ export const buildArtifacts = pgTable(
     kind: text().notNull(),
     sha256: text().notNull(),
     size: bigint({ mode: "number" }).notNull(),
+    storageKey: text("storage_key"),
     createdAt: tz("created_at").notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.buildId, t.name] })],

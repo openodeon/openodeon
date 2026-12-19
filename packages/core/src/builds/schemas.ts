@@ -264,6 +264,9 @@ export const storeCredentialsSchema = z
     ascApiKey: configured.extend({ issuerId: z.string(), keyId: z.string() }).nullable(),
     androidUploadKey: configured
       .extend({
+        source: z
+          .enum(["agent", "upload"])
+          .describe("`agent`: a build made it and stored it. `upload`: a person stored their own."),
         keyAlias: z.string(),
         keystoreSha256: z.string().describe("The sha256 of the keystore file, to recognize it."),
       })
@@ -319,7 +322,11 @@ const blockTypes = z
 export const buildDraftBodySchema = z
   .object({
     platform: z.enum(BUILD_PLATFORMS),
-    shellVersion: appVersion.describe("The app shell release to build (`0.4.0`)."),
+    shellVersion: appVersion
+      .optional()
+      .describe(
+        "The app shell release the build names (`0.4.0`). Absent: the release this server runs.",
+      ),
     version: appVersion
       .optional()
       .describe("The version the store shows. Absent: the identity's when the build starts."),
@@ -336,7 +343,7 @@ export const buildDraftBodySchema = z
       .enum(BUILD_TARGETS)
       .optional()
       .describe(
-        "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review.",
+        "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
       ),
     dryRun: z
       .boolean()
@@ -368,6 +375,11 @@ export const buildArtifactSchema = z
     kind: z.enum(["ipa", "app", "aab", "apk", "dsym", "mapping"]),
     sha256: z.string(),
     size: z.int(),
+    stored: z
+      .boolean()
+      .describe(
+        "The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform.",
+      ),
     createdAt: z.string(),
   })
   .meta({ id: "BuildArtifact" });
@@ -386,6 +398,11 @@ export const buildSchema = z
     dryRun: z.boolean(),
     caps: z.array(z.string()).nullable(),
     rolloutId: uuid.nullable(),
+    promotes: uuid
+      .nullable()
+      .describe(
+        "On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles.",
+      ),
     manifestSha256: z
       .string()
       .nullable()

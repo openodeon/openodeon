@@ -1,6 +1,6 @@
 /**
  * One app build. A draft is edited here (platform, shell version, store version and build
- * number with the number a start would take, release notes per language, where it goes, dry run),
+ * number with the number a start would take, release notes per language, where it goes),
  * and started by a signed-in person with `builds:start` after a confirmation that names what is
  * built and where it is uploaded. A started build shows its timeline of states, its live log, its
  * artifacts, the frozen manifest in words with the raw JSON behind a disclosure, why it failed in
@@ -28,7 +28,7 @@ import {
   useToast,
 } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Ban, Bot, Check, Circle, Play, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, errorCode, OdeonApiError } from "../../api/client.ts";
@@ -54,6 +54,8 @@ import { RequirementList } from "../settings/requirements.tsx";
 import { AS, Panel } from "../settings/shared.tsx";
 import { SC } from "../settings/store.tsx";
 import { useAppPaths } from "../shell/paths.ts";
+import { ArtifactDownload } from "./artifact.tsx";
+import { LN } from "./lanes.tsx";
 import { ApiDomainRefusal } from "./list.tsx";
 import { BuildLog } from "./logs.tsx";
 import {
@@ -70,6 +72,7 @@ import {
   type DraftValues,
   type Step,
 } from "./model.ts";
+import { lane } from "./steps.ts";
 import {
   buildKeys,
   buildManifestQuery,
@@ -88,7 +91,7 @@ export const BB = {
   shellVersion: msg("admin.app.builds.shell_version", "App shell version"),
   shellHelp: msg(
     "admin.app.builds.shell_help",
-    "The release of the openodeon app the build machines build, like 0.4.0.",
+    "The release of the openodeon app the build names, like 0.4.0. Empty: the release this install runs.",
   ),
   version: msg("admin.app.builds.version", "Store version"),
   versionHelp: msg("admin.app.builds.version_help", "Empty: {version}, from Identity."),
@@ -98,6 +101,18 @@ export const BB = {
     "Empty: {next}, one more than the last build for the stores. A number you choose must be higher.",
   ),
   where: msg("admin.app.builds.where", "Where it goes"),
+  advanced: msg("admin.app.builds.advanced", "Versions and build number"),
+  advancedHelp: msg(
+    "admin.app.builds.advanced_help",
+    "Each has a default that suits most builds. Change one only when a store asks for it.",
+  ),
+  nextStep: msg("admin.app.builds.next_step", "Next step: {step}"),
+  allSteps: msg("admin.app.builds.all_steps", "Every step of {platform} is done."),
+  toSteps: msg("admin.app.builds.to_steps", "Back to the steps"),
+  fileReady: msg(
+    "admin.app.builds.file_ready",
+    "The signed file is ready. Download it and upload it in the store's console.",
+  ),
   target: msg("admin.app.builds.target", "Upload to"),
   dryRun: msg("admin.app.builds.dry_run_field", "Dry run"),
   dryRunHelp: msg(
@@ -185,7 +200,7 @@ export const BB = {
   artifacts: msg("admin.app.builds.artifacts", "What it built"),
   artifactsHelp: msg(
     "admin.app.builds.artifacts_help",
-    "The files stay on the build machine or in the store; their fingerprints are kept here.",
+    "The files stay on the build machine or in the store, and their fingerprints are kept here. A build made as a file to download keeps its store file here too.",
   ),
   noArtifacts: msg("admin.app.builds.no_artifacts", "Nothing yet."),
   colName: msg("admin.app.builds.col.name", "File"),
@@ -320,6 +335,7 @@ function BuildPage({ build: b }: { build: Build | null }) {
             <span className="flex items-center gap-1.5">
               <BuildStateBadge state={b.state} />
               {b.dryRun ? <Badge tone="neutral">{t(BS.dryRun)}</Badge> : null}
+              {b.promotes ? <Badge tone="neutral">{t(BS.promotion)}</Badge> : null}
             </span>
           ) : undefined
         }
@@ -381,6 +397,8 @@ function BuildDraft({ build: b }: { build: Build | null }) {
   const [startError, setStartError] = useState<unknown>(null);
   const serverError = d.error ?? startError;
   const [starting, setStarting] = useState(false);
+  // A draft that names its own version or number shows them.
+  const [advanced, setAdvanced] = useState(!!b && (b.version !== null || b.buildNumber !== null));
   const [deleting, setDeleting] = useState(false);
   const canWrite = can("builds:write");
   const next = nextBuildNumber(all.data?.items ?? [], v.platform);
@@ -422,7 +440,10 @@ function BuildDraft({ build: b }: { build: Build | null }) {
   };
   const missing = identity.data
     ? identity.data.missing[v.platform].filter(
-        (m) => !v.dryRun || ["iosBundleId", "androidApplicationId", "displayName"].includes(m),
+        (m) =>
+          (!v.dryRun || ["iosBundleId", "androidApplicationId", "displayName"].includes(m)) &&
+          // A file to download is signed and uploaded nowhere: no Play account.
+          !(v.target === "file" && m === "credentials.play_service_account"),
       )
     : [];
   const appId =
@@ -503,65 +524,20 @@ function BuildDraft({ build: b }: { build: Build | null }) {
                 <option value="android">{t(AS.android)}</option>
               </Select>
             </Field>
-            <Field
-              label={t(BB.shellVersion)}
-              help={t(BB.shellHelp)}
-              error={err("shellVersion")}
-              className="min-w-56 flex-1"
-            >
-              <Input
-                value={v.shellVersion}
-                disabled={!canWrite}
-                inputMode="decimal"
-                placeholder="0.4.0"
-                className="w-32 font-mono"
-                onChange={(e) => set("shellVersion", e.target.value)}
-              />
-            </Field>
-          </div>
-          <div className="flex flex-wrap items-start gap-4">
-            <Field
-              label={t(BB.version)}
-              help={t(BB.versionHelp, { version: identity.data?.version ?? "–" })}
-              error={err("version")}
-              className="min-w-56 flex-1"
-            >
-              <Input
-                value={v.version}
-                disabled={!canWrite}
-                inputMode="decimal"
-                placeholder={identity.data?.version}
-                className="w-32 font-mono"
-                onChange={(e) => set("version", e.target.value)}
-              />
-            </Field>
-            <Field
-              label={t(BB.buildNumber)}
-              help={t(BB.buildNumberHelp, { next: String(next) })}
-              error={err("buildNumber")}
-              className="min-w-56 flex-1"
-            >
-              <Input
-                value={v.buildNumber}
-                disabled={!canWrite}
-                inputMode="numeric"
-                placeholder={String(next)}
-                className="w-32 font-mono"
-                data-testid="build-number"
-                onChange={(e) => set("buildNumber", e.target.value)}
-              />
-            </Field>
           </div>
         </Panel>
 
         <Panel title={t(BB.where)}>
-          <Field label={t(BB.dryRun)} help={t(BB.dryRunHelp)} inline>
-            <FieldSwitch
-              checked={v.dryRun}
-              disabled={!canWrite}
-              onCheckedChange={(c) => set("dryRun", c)}
-            />
-          </Field>
+          {/* Only a draft the API made as a dry run shows the switch, to turn it off. */}
+          {b?.dryRun ? (
+            <Field label={t(BB.dryRun)} help={t(BB.dryRunHelp)} inline>
+              <FieldSwitch
+                checked={v.dryRun}
+                disabled={!canWrite}
+                onCheckedChange={(c) => set("dryRun", c)}
+              />
+            </Field>
+          ) : null}
           {!v.dryRun ? (
             <Field label={t(BB.target)} className="max-w-md">
               <Select
@@ -570,7 +546,7 @@ function BuildDraft({ build: b }: { build: Build | null }) {
                 className="w-auto"
                 onChange={(e) => set("target", e.target.value as DraftValues["target"])}
               >
-                {(["internal", "store"] as const).map((k) => (
+                {(["internal", "store", "file"] as const).map((k) => (
                   <option key={k} value={k}>
                     {t(BS.targetLong[v.platform][k])}
                   </option>
@@ -596,6 +572,69 @@ function BuildDraft({ build: b }: { build: Build | null }) {
             />
           </EditorFieldProvider>
         </Panel>
+        <details
+          className="rounded-lg border bg-surface"
+          open={advanced || !!(errors.shellVersion || errors.version || errors.buildNumber)}
+          onToggle={(e) => setAdvanced(e.currentTarget.open)}
+          data-testid="build-advanced"
+        >
+          <summary className="cursor-pointer px-4 py-3 text-base font-semibold select-none sm:px-6">
+            {t(BB.advanced)}
+          </summary>
+          <div className="flex flex-col gap-5 border-t p-4 sm:p-6">
+            <p className="text-sm text-muted-foreground">{t(BB.advancedHelp)}</p>
+            <div className="flex flex-wrap items-start gap-4">
+              <Field
+                label={t(BB.version)}
+                help={t(BB.versionHelp, { version: identity.data?.version ?? "–" })}
+                error={err("version")}
+                className="min-w-56 flex-1"
+              >
+                <Input
+                  value={v.version}
+                  disabled={!canWrite}
+                  inputMode="decimal"
+                  placeholder={identity.data?.version}
+                  className="w-32 font-mono"
+                  onChange={(e) => set("version", e.target.value)}
+                />
+              </Field>
+              <Field
+                label={t(BB.buildNumber)}
+                help={t(BB.buildNumberHelp, { next: String(next) })}
+                error={err("buildNumber")}
+                className="min-w-56 flex-1"
+              >
+                <Input
+                  value={v.buildNumber}
+                  disabled={!canWrite}
+                  inputMode="numeric"
+                  placeholder={String(next)}
+                  className="w-32 font-mono"
+                  data-testid="build-number"
+                  onChange={(e) => set("buildNumber", e.target.value)}
+                />
+              </Field>
+            </div>
+            <div className="flex flex-wrap items-start gap-4">
+              <Field
+                label={t(BB.shellVersion)}
+                help={t(BB.shellHelp)}
+                error={err("shellVersion")}
+                className="min-w-56 flex-1"
+              >
+                <Input
+                  value={v.shellVersion}
+                  disabled={!canWrite}
+                  inputMode="decimal"
+                  placeholder="0.4.0"
+                  className="w-32 font-mono"
+                  onChange={(e) => set("shellVersion", e.target.value)}
+                />
+              </Field>
+            </div>
+          </div>
+        </details>
         <LeaveGuard unsaved={() => !!b && dirty && !d.saving} />
         {canWrite ? (
           <SaveBar
@@ -732,6 +771,7 @@ function BuildView({ b }: { b: Build }) {
       ) : null}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="flex min-w-0 flex-col gap-5">
+          <NextStep b={b} />
           {b.state === "failed" && b.error ? (
             <Alert tone="danger" title={t(BB.failure)} data-testid="build-failure">
               <p>{failureText(b.error) ?? t(BB.failureCode, { code: b.error })}</p>
@@ -852,6 +892,48 @@ function BuildView({ b }: { b: Build }) {
   );
 }
 
+/**
+ * What follows a build that went through: the next step of its platform's lane, and for a build
+ * made as a file, the file to upload by hand.
+ */
+function NextStep({ b }: { b: Build }) {
+  const t = useT();
+  const { org } = useOrg();
+  const { event } = useEventCtx();
+  const paths = useAppPaths();
+  const done = b.state === "built" || b.state === "uploaded";
+  const identity = useQuery({ ...appIdentityQuery(org.id, event.id), enabled: done });
+  const builds = useQuery({ ...latestBuildsQuery(org.id, event.id), enabled: done });
+  if (!done || !identity.data || !builds.data) return null;
+  // The list may be older than this build's end: the build itself is read with it.
+  const items = [b, ...builds.data.items.filter((x) => x.id !== b.id)];
+  const next = lane(b.platform, identity.data, items, null).next;
+  const file = b.target === "file" ? b.artifacts.find((a) => a.stored) : undefined;
+  return (
+    <Alert
+      tone="success"
+      title={
+        next
+          ? t(BB.nextStep, { step: t(LN.step[next][b.platform]) })
+          : t(BB.allSteps, { platform: t(b.platform === "ios" ? AS.ios : AS.android) })
+      }
+      action={
+        <Button asChild size="sm" variant="outline">
+          <Link to={paths.lane(b.platform)}>{t(BB.toSteps)}</Link>
+        </Button>
+      }
+      data-testid="build-next-step"
+    >
+      {file ? (
+        <div className="flex flex-col items-start gap-2">
+          <p>{t(BB.fileReady)}</p>
+          <ArtifactDownload build={b} name={file.name} />
+        </div>
+      ) : null}
+    </Alert>
+  );
+}
+
 function Artifacts({ b }: { b: Build }) {
   const t = useT();
   const f = useFormat();
@@ -865,6 +947,7 @@ function Artifacts({ b }: { b: Build }) {
               <Th>{t(BB.colKind)}</Th>
               <Th className="text-end">{t(BB.colSize)}</Th>
               <Th className="hidden md:table-cell">{t(BB.colSha)}</Th>
+              <Th />
             </Tr>
           </THead>
           <TBody>
@@ -877,6 +960,9 @@ function Artifacts({ b }: { b: Build }) {
                 <Td className="text-end whitespace-nowrap tabular-nums">{f.bytes(a.size)}</Td>
                 <Td className="hidden font-mono text-xs md:table-cell" title={a.sha256}>
                   {a.sha256.slice(0, 16)}…
+                </Td>
+                <Td className="text-end">
+                  {a.stored ? <ArtifactDownload build={b} name={a.name} /> : null}
                 </Td>
               </Tr>
             ))}

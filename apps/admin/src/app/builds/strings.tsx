@@ -9,8 +9,8 @@ export const BS = {
   title: msg("admin.nav.app_builds", "Builds"),
   state: {
     draft: msg("admin.app.builds.state.draft", "Draft"),
-    requested: msg("admin.app.builds.state.requested", "Waiting for an agent"),
-    claimed: msg("admin.app.builds.state.claimed", "Taken by an agent"),
+    requested: msg("admin.app.builds.state.requested", "Waiting for a build machine"),
+    claimed: msg("admin.app.builds.state.claimed", "A build machine took it"),
     building: msg("admin.app.builds.state.building", "Building"),
     built: msg("admin.app.builds.state.built", "Built"),
     uploaded: msg("admin.app.builds.state.uploaded", "Uploaded"),
@@ -20,18 +20,25 @@ export const BS = {
   target: {
     internal: msg("admin.app.builds.target.internal", "Testers"),
     store: msg("admin.app.builds.target.store", "Store review"),
+    file: msg("admin.app.builds.target.file", "A file to download"),
   },
   targetLong: {
     ios: {
       internal: msg("admin.app.builds.target.ios.internal", "TestFlight, internal testing"),
       store: msg("admin.app.builds.target.ios.store", "App Store review"),
+      file: msg("admin.app.builds.target.ios.file", "a signed file to download, uploaded nowhere"),
     },
     android: {
       internal: msg("admin.app.builds.target.android.internal", "the Play track set in Identity"),
       store: msg("admin.app.builds.target.android.store", "Play production, for review"),
+      file: msg(
+        "admin.app.builds.target.android.file",
+        "a signed file to download, uploaded nowhere",
+      ),
     },
   },
   dryRun: msg("admin.app.builds.dry_run", "Dry run"),
+  promotion: msg("admin.app.builds.promotion", "Sent without rebuilding"),
   review: {
     processing: msg("admin.app.builds.review.processing", "Processing at the store"),
     waiting_for_review: msg("admin.app.builds.review.waiting_for_review", "Waiting for review"),
@@ -70,6 +77,10 @@ export const BUILD_FAILURES: Record<string, MessageDescriptor> = {
     "admin.app.builds.failure.dist_cert_not_stored",
     "The build made a new Apple distribution certificate and could not store it. Revoke that certificate in the Apple developer account, then start a new build.",
   ),
+  upload_key_not_stored: msg(
+    "admin.app.builds.failure.upload_key_not_stored",
+    "The build made a new Android upload key and could not store it, so it signed nothing. Start a new build.",
+  ),
   agent_stopped: msg(
     "admin.app.builds.failure.agent_stopped",
     "The build machine was stopped while building it. Start a new build.",
@@ -84,15 +95,15 @@ export const BUILD_FAILURES: Record<string, MessageDescriptor> = {
   ),
   rollout_stopped: msg(
     "admin.app.builds.failure.rollout_stopped",
-    "The rollout it belonged to was stopped before an agent took it.",
+    "The rollout it belonged to was stopped before a build machine took it.",
   ),
   manifest_invalid: msg(
     "admin.app.builds.failure.manifest_invalid",
-    "The agent could not read the build's manifest: it is older than this version of the server. Update the agent.",
+    "The build machine could not read the build's manifest: it runs an older version than this server. Tell the operator.",
   ),
   manifest_mismatch: msg(
     "admin.app.builds.failure.manifest_mismatch",
-    "The manifest the agent received did not match its fingerprint. Start a new build; if it happens again, tell the operator.",
+    "The manifest the build machine received did not match its fingerprint. Start a new build; if it happens again, tell the operator.",
   ),
   toolchain_mismatch: msg(
     "admin.app.builds.failure.toolchain_mismatch",
@@ -118,9 +129,13 @@ export const BUILD_FAILURES: Record<string, MessageDescriptor> = {
     "admin.app.builds.failure.lane_upload_failed",
     "The app was built but the store refused the upload. The log has the store's answer: often a build number already used or a missing app record.",
   ),
+  lane_promote_failed: msg(
+    "admin.app.builds.failure.lane_promote_failed",
+    "The store refused to take the build for review. The log has its answer: often the listing is incomplete, or the build is not at the store yet.",
+  ),
   agent_error: msg(
     "admin.app.builds.failure.agent_error",
-    "The agent hit an error it did not expect. The log has its message.",
+    "The build machine hit an error it did not expect. The log has its message.",
   ),
 };
 

@@ -210790,9 +210790,9 @@
             "enum": ["ios", "android"]
           },
           "shellVersion": {
+            "description": "The app shell release the build names (`0.4.0`). Absent: the release this server runs.",
             "type": "string",
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
-            "description": "The app shell release to build (`0.4.0`)."
+            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
           },
           "version": {
             "description": "The version the store shows. Absent: the identity's when the build starts.",
@@ -210818,9 +210818,9 @@
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
           },
           "target": {
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review.",
+            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
             "type": "string",
-            "enum": ["internal", "store"]
+            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "description": "An unsigned build, never uploaded and given no credentials.",
@@ -210842,7 +210842,7 @@
             "description": "The event whose app this builds."
           }
         },
-        "required": ["platform", "shellVersion", "event"],
+        "required": ["platform", "event"],
         "additionalProperties": false
       },
       "outputSchema": {
@@ -210900,7 +210900,7 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store"]
+            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "type": "boolean"
@@ -210928,6 +210928,18 @@
                 "type": "null"
               }
             ]
+          },
+          "promotes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles."
           },
           "manifestSha256": {
             "description": "The name of the frozen manifest, once the build is started.",
@@ -211022,6 +211034,7 @@
           "dryRun",
           "caps",
           "rolloutId",
+          "promotes",
           "manifestSha256",
           "agent",
           "attempts",
@@ -211054,11 +211067,15 @@
               "size": {
                 "type": "integer"
               },
+              "stored": {
+                "type": "boolean",
+                "description": "The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform."
+              },
               "createdAt": {
                 "type": "string"
               }
             },
-            "required": ["name", "kind", "sha256", "size", "createdAt"]
+            "required": ["name", "kind", "sha256", "size", "stored", "createdAt"]
           }
         }
       }
@@ -211087,9 +211104,9 @@
             "enum": ["ios", "android"]
           },
           "shellVersion": {
+            "description": "The app shell release the build names (`0.4.0`). Absent: the release this server runs.",
             "type": "string",
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
-            "description": "The app shell release to build (`0.4.0`)."
+            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
           },
           "version": {
             "anyOf": [
@@ -211127,9 +211144,9 @@
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
           },
           "target": {
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review.",
+            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
             "type": "string",
-            "enum": ["internal", "store"]
+            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "description": "An unsigned build, never uploaded and given no credentials.",
@@ -211215,7 +211232,7 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store"]
+            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "type": "boolean"
@@ -211243,6 +211260,18 @@
                 "type": "null"
               }
             ]
+          },
+          "promotes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles."
           },
           "manifestSha256": {
             "description": "The name of the frozen manifest, once the build is started.",
@@ -211337,6 +211366,7 @@
           "dryRun",
           "caps",
           "rolloutId",
+          "promotes",
           "manifestSha256",
           "agent",
           "attempts",
@@ -211369,11 +211399,15 @@
               "size": {
                 "type": "integer"
               },
+              "stored": {
+                "type": "boolean",
+                "description": "The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform."
+              },
               "createdAt": {
                 "type": "string"
               }
             },
-            "required": ["name", "kind", "sha256", "size", "createdAt"]
+            "required": ["name", "kind", "sha256", "size", "stored", "createdAt"]
           }
         }
       }
@@ -211500,7 +211534,7 @@
               },
               "target": {
                 "type": "string",
-                "enum": ["internal", "store"]
+                "enum": ["internal", "store", "file"]
               },
               "dryRun": {
                 "type": "boolean"
@@ -211528,6 +211562,18 @@
                     "type": "null"
                   }
                 ]
+              },
+              "promotes": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles."
               },
               "manifestSha256": {
                 "description": "The name of the frozen manifest, once the build is started.",
@@ -211622,6 +211668,7 @@
               "dryRun",
               "caps",
               "rolloutId",
+              "promotes",
               "manifestSha256",
               "agent",
               "attempts",
@@ -211654,11 +211701,15 @@
               "size": {
                 "type": "integer"
               },
+              "stored": {
+                "type": "boolean",
+                "description": "The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform."
+              },
               "createdAt": {
                 "type": "string"
               }
             },
-            "required": ["name", "kind", "sha256", "size", "createdAt"]
+            "required": ["name", "kind", "sha256", "size", "stored", "createdAt"]
           }
         }
       }
@@ -211744,7 +211795,7 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store"]
+            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "type": "boolean"
@@ -211772,6 +211823,18 @@
                 "type": "null"
               }
             ]
+          },
+          "promotes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles."
           },
           "manifestSha256": {
             "description": "The name of the frozen manifest, once the build is started.",
@@ -211866,6 +211929,7 @@
           "dryRun",
           "caps",
           "rolloutId",
+          "promotes",
           "manifestSha256",
           "agent",
           "attempts",
@@ -211898,11 +211962,15 @@
               "size": {
                 "type": "integer"
               },
+              "stored": {
+                "type": "boolean",
+                "description": "The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform."
+              },
               "createdAt": {
                 "type": "string"
               }
             },
-            "required": ["name", "kind", "sha256", "size", "createdAt"]
+            "required": ["name", "kind", "sha256", "size", "stored", "createdAt"]
           }
         }
       }

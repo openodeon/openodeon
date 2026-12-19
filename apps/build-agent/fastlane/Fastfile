@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 #
 # Build lanes of the openodeon build agent, run as
-#   fastlane <ios|android> <dry_run|build|upload>
+#   fastlane <ios|android> <dry_run|build|upload|promote>
 # from apps/build-agent, with every input in ODEON_* and ASC_* environment variables set by the
 # agent (src/agent.ts). Paths of what a lane built go to ODEON_RESULT_PATH as JSON.
 #
@@ -11,9 +11,13 @@
 #            ODEON_DIST_CERT_CER, or ODEON_DIST_CERT_P12); given none, or one Apple no longer
 #            knows, the lane makes one and names it in the result for the agent to store.
 #   upload   TestFlight internal testing or App Store review; a Play track.
+#   promote  builds nothing: sends for review a build the store has. Submits build ODEON_BUILD of
+#            version ODEON_VERSION, which is in TestFlight, for App Store review; promotes version
+#            code ODEON_BUILD from the Play track ODEON_PLAY_TRACK to production.
 #
 # Both apps are built for the tenant in ODEON_TENANT_DIR through their tenant seams
-# (apps/ios/scripts/apply-tenant.sh, apps/android/app/tenant.gradle).
+# (apps/ios/scripts/apply-tenant.sh, apps/android/app/tenant.gradle). A promotion has no tenant
+# directory.
 #
 # With ODEON_GO=1 the lanes build openodeon Go instead: the OpenodeonGo scheme and
 # Gradle's -Pgo, with ODEON_VERSION and ODEON_BUILD as its version and build number. Go is not an
@@ -37,7 +41,7 @@ GO = ENV["ODEON_GO"] == "1"
 if GO && !ENV["ODEON_TENANT_DIR"].to_s.empty?
   raise "ODEON_GO and ODEON_TENANT_DIR cannot be combined: openodeon Go is not an event's app"
 end
-TENANT_DIR = GO ? nil : ENV.fetch("ODEON_TENANT_DIR")
+TENANT_DIR = ENV["ODEON_TENANT_DIR"].to_s.empty? ? nil : ENV["ODEON_TENANT_DIR"]
 IOS_SCHEME = GO ? "OpenodeonGo" : "Openodeon"
 
 # Go's version and build number as build settings. A tenant's are in its Tenant.xcconfig.
@@ -46,9 +50,14 @@ def ios_version_settings
   ["MARKETING_VERSION=#{ENV.fetch("ODEON_VERSION")}", "CURRENT_PROJECT_VERSION=#{ENV.fetch("ODEON_BUILD")}"]
 end
 
+# The tenant a lane builds for. Without one the apps' seams would build the repository's own app.
+def tenant_dir
+  TENANT_DIR || UI.user_error!("ODEON_TENANT_DIR is not set: no tenant to build")
+end
+
 # What tells Gradle which app to build: the tenant's directory, or Go with its version.
 def android_app_properties
-  return { "tenant" => TENANT_DIR } unless GO
+  return { "tenant" => tenant_dir } unless GO
   { "go" => "true", "versionName" => ENV.fetch("ODEON_VERSION"), "versionCode" => ENV.fetch("ODEON_BUILD") }
 end
 
@@ -67,6 +76,7 @@ platform :ios do
   # The Rust core's XCFramework, then the Xcode project for the tenant: XcodeGen runs the tenant
   # seam before and after it generates.
   private_lane :project do
+    tenant_dir unless GO
     unless File.directory?(File.join(UNIFFI_DIR, "build", "OpenodeonCoreFFI.xcframework"))
       sh("sh", File.join(UNIFFI_DIR, "scripts", "build-xcframework.sh"))
     end
@@ -173,6 +183,15 @@ platform :ios do
                            skip_waiting_for_build_processing: true)
     end
   end
+
+  # Submits a build that is in TestFlight for App Store review: no binary is uploaded.
+  lane :promote do
+    upload_to_app_store(api_key: api_key, app_identifier: ENV.fetch("ODEON_APP_ID"),
+                        app_version: ENV.fetch("ODEON_VERSION"), build_number: ENV.fetch("ODEON_BUILD"),
+                        skip_binary_upload: true, submit_for_review: true, force: true,
+                        skip_metadata: true, skip_screenshots: true, precheck_include_in_app_purchases: false,
+                        automatic_release: false)
+  end
 end
 
 platform :android do
@@ -210,6 +229,21 @@ platform :android do
                          json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
                          # Play takes only draft releases for an app it has not reviewed yet.
                          release_status: ENV.fetch("ODEON_PLAY_RELEASE_STATUS", "completed"),
+                         skip_upload_metadata: true, skip_upload_changelogs: true,
+                         skip_upload_images: true, skip_upload_screenshots: true)
+  end
+
+  # Promotes a version code that is on the testing track to production: nothing is uploaded.
+  lane :promote do
+    status = ENV.fetch("ODEON_PLAY_RELEASE_STATUS", "completed")
+    upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"),
+                         track: ENV.fetch("ODEON_PLAY_TRACK", "internal"), track_promote_to: "production",
+                         version_code: Integer(ENV.fetch("ODEON_BUILD")),
+                         skip_upload_aab: true, skip_upload_apk: true,
+                         json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
+                         # Play takes only draft releases for an app it has not reviewed yet. A
+                         # promoted release takes its status from track_promote_release_status.
+                         release_status: status, track_promote_release_status: status,
                          skip_upload_metadata: true, skip_upload_changelogs: true,
                          skip_upload_images: true, skip_upload_screenshots: true)
   end

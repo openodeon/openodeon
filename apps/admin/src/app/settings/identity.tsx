@@ -1,6 +1,7 @@
 /**
  * The app's identity, the first tab of the app's settings: what each platform still
- * lacks for a real build as a checklist, the store identifiers, the name under the icon per locale,
+ * lacks for a real build as a checklist, the store identifiers, the name under the icon (the
+ * default locale's: the identity keeps one per locale, and the admin edits that one alone),
  * the URL scheme and launch colour, the version builds get, the store settings with whether each
  * store lists the app and the Play signing certificates its links need, and the rollout
  * ring the operator set. Everyone reads it; `settings:manage` changes it,
@@ -36,12 +37,8 @@ import { useWrite } from "../../api/write.ts";
 import { useInstanceAdmin } from "../../auth/instance.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
-import { EditorFieldProvider } from "../../editor/widgets/context.ts";
-import { EditorFieldRow } from "../../editor/widgets/field-row.tsx";
-import type { FieldDesc } from "../../forms/describe.ts";
 import { useRecordDraft } from "../../forms/record-draft.ts";
-import { FORM_ROWS_3XL, FormBar, SaveBar, SubmitButton } from "../../forms/save-bar.tsx";
-import { LocaleSwitcher } from "../../forms/schema-form.tsx";
+import { FORM_ROWS_3XL, SaveBar, SubmitButton } from "../../forms/save-bar.tsx";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { LoadError, Loading, PageHeader, useDocumentTitle } from "../../shell/page.tsx";
@@ -60,7 +57,7 @@ export const AI = {
   checklist: msg("admin.app.identity.checklist", "Before a real build"),
   checklistHelp: msg(
     "admin.app.identity.checklist_help",
-    "A dry run needs only the app's id and its name. A build for the stores needs everything below.",
+    "A build for the stores needs everything below.",
   ),
   ready: msg("admin.app.identity.ready", "Ready"),
   notReady: msg(
@@ -202,17 +199,6 @@ export const AI = {
     ),
     server: msg("admin.app.identity.invalid.server", "The server refused this value."),
   },
-};
-
-const DISPLAY_NAME_FIELD: FieldDesc = {
-  name: "displayName",
-  kind: "text",
-  label: AI.displayName,
-  help: AI.displayNameHelp,
-  translatable: true,
-  required: false,
-  multiple: false,
-  maxLength: DISPLAY_NAME_MAX,
 };
 
 interface Values {
@@ -366,7 +352,6 @@ function IdentityForm({ identity }: { identity: AppIdentity }) {
   const paths = useAppPaths();
   const qc = useQueryClient();
   const canWrite = can("settings:manage");
-  const [locale, setLocale] = useState(ctx.defaultLocale);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, keyof typeof AI.invalid>>>({});
   const d = useRecordDraft(identity, {
     toDraft: valuesOf,
@@ -438,8 +423,6 @@ function IdentityForm({ identity }: { identity: AppIdentity }) {
     const error = errors[k] ?? (refused === k ? (listed ? "listed" : "server") : undefined);
     return error ? t(AI.invalid[error]) : undefined;
   };
-  const missingNames = (l: string) =>
-    l !== ctx.defaultLocale && v.displayName[ctx.defaultLocale] && !v.displayName[l] ? 1 : 0;
   const text = (k: keyof Values, extra: Partial<ComponentProps<typeof Input>> = {}) => (
     <Input
       value={v[k] as string}
@@ -453,16 +436,6 @@ function IdentityForm({ identity }: { identity: AppIdentity }) {
   return (
     <form noValidate onSubmit={submit} className={cn("flex flex-col gap-5", FORM_ROWS_3XL)}>
       {!canWrite ? <Alert tone="info">{t(AI.readOnly)}</Alert> : null}
-      {ctx.locales.length > 1 ? (
-        <FormBar>
-          <LocaleSwitcher
-            locales={ctx.locales}
-            value={locale}
-            onChange={setLocale}
-            missing={missingNames}
-          />
-        </FormBar>
-      ) : null}
       {serverError ? <Alert tone="danger">{errorMessage(t, serverError)}</Alert> : null}
 
       <Panel title={t(AI.checklist)} description={t(AI.checklistHelp)} testId="identity-checklist">
@@ -501,22 +474,21 @@ function IdentityForm({ identity }: { identity: AppIdentity }) {
             })}
           </Field>
         </div>
-        <EditorFieldProvider
-          value={{
-            locales: ctx.locales,
-            defaultLocale: ctx.defaultLocale,
-            locale,
-            access: canWrite ? "edit" : "read",
-          }}
+        <Field
+          label={t(AI.displayName)}
+          help={t(AI.displayNameHelp)}
+          className="sm:max-w-[calc(50%-0.5rem)]"
         >
-          <div className="sm:max-w-[calc(50%-0.5rem)]">
-            <EditorFieldRow
-              field={DISPLAY_NAME_FIELD}
-              value={v.displayName}
-              onChange={(next) => set("displayName", (next ?? {}) as Record<string, string>)}
-            />
-          </div>
-        </EditorFieldProvider>
+          <Input
+            value={v.displayName[ctx.defaultLocale] ?? ""}
+            disabled={!canWrite}
+            maxLength={DISPLAY_NAME_MAX}
+            autoComplete="off"
+            onChange={(e) =>
+              set("displayName", { ...v.displayName, [ctx.defaultLocale]: e.target.value })
+            }
+          />
+        </Field>
         <div className="grid items-start gap-x-4 gap-y-5 sm:grid-cols-2">
           <Field label={t(AI.urlScheme)} help={t(AI.urlSchemeHelp)} error={err("urlScheme")}>
             {text("urlScheme", { className: "font-mono", placeholder: "myfest" })}

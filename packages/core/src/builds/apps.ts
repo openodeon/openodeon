@@ -332,6 +332,7 @@ function readCredentials(rows: CredentialRow[], box: SecretBox, eventId: string)
     } else if (r.kind === "android_upload_key") {
       out.androidUploadKey = {
         ...common,
+        source: r.public.source === "agent" ? "agent" : "upload",
         keyAlias: r.public.keyAlias ?? "",
         keystoreSha256: r.public.keystoreSha256 ?? "",
       };
@@ -439,6 +440,38 @@ async function writeCredential(
 }
 
 /**
+ * Stores the upload keystore a build made, for an event that has none: the build signed nothing
+ * with it yet, so an event that got one meanwhile keeps its own (`409 upload_key_exists`, and the
+ * build signs with that one). Answers what identifies it, for the audit log.
+ */
+export async function storeAgentUploadKey(
+  tx: Tx,
+  box: SecretBox,
+  orgId: string,
+  eventId: string,
+  input: unknown,
+): Promise<Record<string, string>> {
+  const { secret, pub } = parseCredential("android_upload_key", input);
+  // Two builds of an event that both found none wait for each other here.
+  await tx.execute(
+    sql`SELECT pg_advisory_xact_lock(hashtextextended(${`upload_key:${eventId}`}, 0))`,
+  );
+  if ((await credentialRows(tx, eventId)).some((r) => r.kind === "android_upload_key")) {
+    throw new ServiceError("upload_key_exists", 409);
+  }
+  const made = { ...pub, source: "agent" };
+  await writeCredential(
+    tx,
+    box,
+    { orgId, eventId, userId: null },
+    "android_upload_key",
+    secret,
+    made,
+  );
+  return made;
+}
+
+/**
  * Stores the distribution certificate a build made, in place of the event's: the certificate
  * and the private key it was made for (`422 invalid_credential` when they do not go together).
  * Answers what identifies it, for the audit log.
@@ -535,15 +568,67 @@ export interface AppIdentityService {
     input: unknown,
   ): Promise<StoreCredentials>;
   removeCredential(ctx: CallerContext, eventId: string, kind: StoreCredentialKind): Promise<void>;
+  /**
+   * Registers the event's iOS bundle id in the Apple developer account of its App Store Connect
+   * API key, unless Apple has it already. `409 build_incomplete` without a bundle id,
+   * `409 credentials_missing` without the key, `502 apple_refused` with Apple's answer.
+   */
+  registerAppleBundleId(
+    ctx: CallerContext,
+    eventId: string,
+  ): Promise<{ identifier: string; created: boolean }>;
 }
+
+/** Registers `identifier` at Apple with an App Store Connect API key; says whether it made it. */
+export type AppleBundleIdRegistrar = (
+  key: { issuerId: string; keyId: string; p8: string },
+  identifier: string,
+) => Promise<{ created: boolean }>;
 
 export function createAppIdentityService(
   db: Db,
   box: SecretBox,
   /** Where app links live; the API host form on `http://localhost` when absent. */
   links: AppLinkOptions = { baseDomain: null, baseUrl: "http://localhost" },
+  /** The call to Apple that registers a bundle id. Without it none is registered from here. */
+  registerBundleId?: AppleBundleIdRegistrar,
 ): AppIdentityService {
   return {
+    async registerAppleBundleId(ctx, eventId) {
+      const ready = await runRead(
+        db,
+        ctx,
+        async (tx) => {
+          await requireEvent(tx, eventId);
+          await assertProduct(tx, eventId, "app");
+          const identifier = (await readIdentityRow(tx, eventId))?.ios_bundle_id;
+          if (!identifier) {
+            throw new ServiceError("build_incomplete", 409, { missing: ["iosBundleId"] });
+          }
+          const [key] = await openStoreCredentials(tx, box, ctx.orgId, eventId, ["asc_api_key"]);
+          return { identifier, key: key!.values };
+        },
+        "credentials:manage",
+      );
+      if (!registerBundleId) throw new ServiceError("apple_refused", 502, { status: 0 });
+      // Outside a transaction: a call to Apple holds no row.
+      const { created } = await registerBundleId(
+        { issuerId: ready.key.issuerId!, keyId: ready.key.keyId!, p8: ready.key.p8! },
+        ready.identifier,
+      );
+      if (created) {
+        await runWrite(db, ctx, "credentials:manage", async (w) => {
+          w.audit({
+            action: "app_identity.register_bundle_id",
+            entityType: "event",
+            entityId: eventId,
+            summary: { iosBundleId: ready.identifier },
+          });
+        });
+      }
+      return { identifier: ready.identifier, created };
+    },
+
     getIdentity(ctx, eventId) {
       return runRead(db, ctx, (tx) => readIdentity(tx, box, links, eventId));
     },

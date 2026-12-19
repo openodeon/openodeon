@@ -142,8 +142,13 @@
     "admin.activity_types.types_help": [
       "Each activity can have a type: its fields and the roles of its participants. Drag to change the order lists show them in."
     ],
+    "admin.app.builds.advanced": ["Versions and build number"],
+    "admin.app.builds.advanced_help": [
+      "Each has a default that suits most builds. Change one only when a store asks for it."
+    ],
     "admin.app.builds.all_platforms": ["All platforms"],
     "admin.app.builds.all_states": ["All states"],
+    "admin.app.builds.all_steps": ["Every step of ", ["platform"], " is done."],
     "admin.app.builds.api_built_elsewhere": [
       "Apps already in stores were built on ",
       ["url"],
@@ -177,7 +182,7 @@
     ],
     "admin.app.builds.artifacts": ["What it built"],
     "admin.app.builds.artifacts_help": [
-      "The files stay on the build machine or in the store; their fingerprints are kept here."
+      "The files stay on the build machine or in the store, and their fingerprints are kept here. A build made as a file to download keeps its store file here too."
     ],
     "admin.app.builds.attempts": ["Attempt ", ["count"]],
     "admin.app.builds.build_number": ["Build number"],
@@ -216,12 +221,10 @@
       "Builds without signing and uploads nothing: no store account needed. The way to check the app builds with your content."
     ],
     "admin.app.builds.empty": ["No build yet."],
-    "admin.app.builds.empty_hint": [
-      "Start with a dry run: it needs no store account and checks the app builds with your content."
-    ],
+    "admin.app.builds.empty_hint": ["The steps above make the builds one by one."],
     "admin.app.builds.failure": ["Why it failed"],
     "admin.app.builds.failure.agent_error": [
-      "The agent hit an error it did not expect. The log has its message."
+      "The build machine hit an error it did not expect. The log has its message."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "The build machine was stopped while building it. Start a new build."
@@ -244,25 +247,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "The app did not compile. The end of the log says why."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "The store refused to take the build for review. The log has its answer: often the listing is incomplete, or the build is not at the store yet."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "The app was built but the store refused the upload. The log has the store's answer: often a build number already used or a missing app record."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "The agent could not read the build's manifest: it is older than this version of the server. Update the agent."
+      "The build machine could not read the build's manifest: it runs an older version than this server. Tell the operator."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "The manifest the agent received did not match its fingerprint. Start a new build; if it happens again, tell the operator."
+      "The manifest the build machine received did not match its fingerprint. Start a new build; if it happens again, tell the operator."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "The rollout it belonged to was stopped before an agent took it."
+      "The rollout it belonged to was stopped before a build machine took it."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "The build machine has other versions of Xcode, the JDK, Node or fastlane than the build asks for. The log names them."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "The build made a new Android upload key and could not store it, so it signed nothing. Start a new build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "The build reached the store, but this could not be recorded here. Check it in the store account before starting another build."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "The signed file is ready. Download it and upload it in the store's console."
+    ],
     "admin.app.builds.from_agent": [
       "Prepared by an AI agent (",
       ["client"],
@@ -281,6 +293,7 @@
       ["when"],
       ". It waits for a person to start it."
     ],
+    "admin.app.builds.history": ["All builds"],
     "admin.app.builds.invalid.number": ["A whole number above zero."],
     "admin.app.builds.invalid.shell": ["Three numbers, like 0.4.0."],
     "admin.app.builds.invalid.version": ["Three numbers, like 1.4.0."],
@@ -355,6 +368,7 @@
     ],
     "admin.app.builds.new": ["New build"],
     "admin.app.builds.new_title": ["New build"],
+    "admin.app.builds.next_step": ["Next step: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Nothing yet."],
     "admin.app.builds.no_start": [
       "Only the organization's owners and admins start builds, from a signed-in session."
@@ -374,6 +388,7 @@
     ],
     "admin.app.builds.platform": ["Platform"],
     "admin.app.builds.progress": ["Progress"],
+    "admin.app.builds.promotion": ["Sent without rebuilding"],
     "admin.app.builds.review": ["Store review"],
     "admin.app.builds.review.approved": ["Approved"],
     "admin.app.builds.review.in_review": ["In review"],
@@ -390,7 +405,7 @@
     "admin.app.builds.saved": ["Draft saved."],
     "admin.app.builds.saving": ["Saving…"],
     "admin.app.builds.shell_help": [
-      "The release of the openodeon app the build machines build, like 0.4.0."
+      "The release of the openodeon app the build names, like 0.4.0. Empty: the release this install runs."
     ],
     "admin.app.builds.shell_version": ["App shell version"],
     "admin.app.builds.someone": ["someone"],
@@ -432,10 +447,10 @@
     "admin.app.builds.state.building": ["Building"],
     "admin.app.builds.state.built": ["Built"],
     "admin.app.builds.state.cancelled": ["Cancelled"],
-    "admin.app.builds.state.claimed": ["Taken by an agent"],
+    "admin.app.builds.state.claimed": ["A build machine took it"],
     "admin.app.builds.state.draft": ["Draft"],
     "admin.app.builds.state.failed": ["Failed"],
-    "admin.app.builds.state.requested": ["Waiting for an agent"],
+    "admin.app.builds.state.requested": ["Waiting for a build machine"],
     "admin.app.builds.state.uploaded": ["Uploaded"],
     "admin.app.builds.step.building": ["Building"],
     "admin.app.builds.step.claimed": ["Taken by ", ["agent"]],
@@ -443,14 +458,18 @@
     "admin.app.builds.step.draft": ["Prepared"],
     "admin.app.builds.step.requested": ["Started"],
     "admin.app.builds.target": ["Upload to"],
+    "admin.app.builds.target.android.file": ["a signed file to download, uploaded nowhere"],
     "admin.app.builds.target.android.internal": ["the Play track set in Identity"],
     "admin.app.builds.target.android.store": ["Play production, for review"],
+    "admin.app.builds.target.file": ["A file to download"],
     "admin.app.builds.target.internal": ["Testers"],
+    "admin.app.builds.target.ios.file": ["a signed file to download, uploaded nowhere"],
     "admin.app.builds.target.ios.internal": ["TestFlight, internal testing"],
     "admin.app.builds.target.ios.store": ["App Store review"],
     "admin.app.builds.target.store": ["Store review"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": [["platform"], " build"],
+    "admin.app.builds.to_steps": ["Back to the steps"],
     "admin.app.builds.unsaved": ["Unsaved changes"],
     "admin.app.builds.version": ["Store version"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -553,9 +572,7 @@
       "With them, a tap on the app's link opens the Android app directly, without the page in between. Copy the SHA-256 certificate fingerprint from Play Console > Test and release > App integrity > App signing. One per line, at most four."
     ],
     "admin.app.identity.checklist": ["Before a real build"],
-    "admin.app.identity.checklist_help": [
-      "A dry run needs only the app's id and its name. A build for the stores needs everything below."
-    ],
+    "admin.app.identity.checklist_help": ["A build for the stores needs everything below."],
     "admin.app.identity.discard": ["Discard"],
     "admin.app.identity.display_name": ["Name under the icon"],
     "admin.app.identity.display_name_help": [
@@ -645,6 +662,134 @@
       "Three numbers, like 1.4.0: what the stores show, unless a build names another. Each build also gets a build number one higher than the last."
     ],
     "admin.app.identity.versions": ["Version"],
+    "admin.app.lanes.again": ["Build again"],
+    "admin.app.lanes.basics.android": [
+      "Choose the application id yourself, like org.myfestival.app. The app's first upload to Google Play gives it this id. Once the app is in the store, it cannot change."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Choose the bundle id yourself, like org.myfestival.app. It is registered with Apple in the next step. Once the app is in the store, it cannot change."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "A build machine builds the ",
+      ["platform"],
+      " app ",
+      ["appId"],
+      ", version ",
+      ["version"],
+      " (",
+      ["build"],
+      "), signs it with your upload key and keeps the file here for you to download. Nothing is uploaded."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "A build machine builds the ",
+      ["platform"],
+      " app ",
+      ["appId"],
+      ", version ",
+      ["version"],
+      " (",
+      ["build"],
+      "), signs it with your store account and uploads it to ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "A build machine sends the ",
+      ["platform"],
+      " build ",
+      ["version"],
+      " (",
+      ["build"],
+      "), which is already at ",
+      ["where"],
+      ", for review. Nothing is built again."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "In Google Cloud, enable the Google Play Android Developer API and create a service account with a JSON key. In the Play Console, under Users and permissions, invite its address with the right to release to testing tracks. Store the key here."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Create the app yourself in the Play Console. Google lets nobody else do this, and no build can be uploaded until the app exists."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "Under Users and Access, Integrations, create a team key with the App Manager role and store it here. Its file downloads once."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Join the Apple Developer Program, if your organization has not yet."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Create the app yourself in App Store Connect: New App, with the bundle id ",
+      ["appId"],
+      ". Apple lets nobody else do this, and no build can be uploaded until the app exists."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Register the bundle id ",
+      ["appId"],
+      " with Apple. The button does it with the key above; by hand, it is under Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Register with Apple"],
+    "admin.app.lanes.connect.ios.registered": ["Registered with Apple."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple already has this bundle id."],
+    "admin.app.lanes.connect.ios.team": [
+      "Enter your team id, shown under Membership details. The app id is the number under App Information in App Store Connect; it can wait until the app is listed."
+    ],
+    "admin.app.lanes.continue": ["Continue"],
+    "admin.app.lanes.done": ["Done"],
+    "admin.app.lanes.download": ["Download ", ["name"]],
+    "admin.app.lanes.download_gone": ["The file is no longer kept: a later build replaced it."],
+    "admin.app.lanes.failed": ["Failed"],
+    "admin.app.lanes.first": [
+      "Google Play takes the first file of a new app from a person, never from a build machine. Build the file, download it, then upload it in the Play Console under Testing, Internal testing, Create new release. The builds after it are uploaded for you."
+    ],
+    "admin.app.lanes.first_by_store": ["Google Play already takes this app's builds from here."],
+    "admin.app.lanes.first_run": ["Build the file"],
+    "admin.app.lanes.help": [
+      "Each platform has its own steps. Finish one platform, then the other, or work on both."
+    ],
+    "admin.app.lanes.in_progress": ["A build of this step is in progress."],
+    "admin.app.lanes.last_failed": ["The last build of this step failed."],
+    "admin.app.lanes.next": ["Next"],
+    "admin.app.lanes.not_started": ["Not started"],
+    "admin.app.lanes.open_build": ["Open the build"],
+    "admin.app.lanes.optional": ["Optional"],
+    "admin.app.lanes.progress": [["done"], " of ", ["total"], " steps"],
+    "admin.app.lanes.push.android": [
+      "Without it the app is built and reaches the store, but Notifications cannot send to Android phones. Add it before building the app: an Android build carries its Firebase settings."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Without it the app is built and reaches the store, but Notifications cannot send to iPhones. You can add it at any time."
+    ],
+    "admin.app.lanes.review.android": [
+      "Sends the build that is already on the Play testing track for review. Nothing is built again. The file of the first upload must have been released to the testing track in the Play Console. Fill in the listing there first: description, screenshots and the privacy answers."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Sends the build that is already in TestFlight for App Store review. Nothing is built again. Fill in the listing in App Store Connect first: description, screenshots and the privacy answers."
+    ],
+    "admin.app.lanes.review_at.android": ["the Play testing track"],
+    "admin.app.lanes.review_at.ios": ["TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Make the first upload first: review is sent for a build the store already has."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Build for TestFlight first: review is sent for a build the store already has."
+    ],
+    "admin.app.lanes.review_run": ["Send for review"],
+    "admin.app.lanes.review_sent": ["Review requested: it waits for a build machine."],
+    "admin.app.lanes.review_title": ["Send this build for review?"],
+    "admin.app.lanes.running": ["In progress"],
+    "admin.app.lanes.set_up": ["Set up ", ["platform"]],
+    "admin.app.lanes.step.basics": ["App basics"],
+    "admin.app.lanes.step.connect.android": ["Connect Google Play"],
+    "admin.app.lanes.step.connect.ios": ["Connect Apple"],
+    "admin.app.lanes.step.first": ["First upload, by hand"],
+    "admin.app.lanes.step.push": ["Notifications"],
+    "admin.app.lanes.step.review.android": ["Send for Play review"],
+    "admin.app.lanes.step.review.ios": ["Send for App Store review"],
+    "admin.app.lanes.step.testers.ios": ["Build for TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Builds the app, signs it and uploads it to TestFlight. Add your testers in App Store Connect, under TestFlight."
+    ],
+    "admin.app.lanes.title": ["Get the app into the stores"],
+    "admin.app.lanes.view": ["View the steps"],
     "admin.app.navigation.add_more": ["Add an entry"],
     "admin.app.navigation.add_tab": ["Add a tab"],
     "admin.app.navigation.edit": ["Edit ", ["name"]],
@@ -1244,6 +1389,7 @@
     "admin.app.requirement.done": ["Done"],
     "admin.app.requirement.icon": ["App icon"],
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
+    "admin.app.requirement.open": ["Set it now"],
     "admin.app.requirement.place.design": ["Design"],
     "admin.app.requirement.place.identity": ["Identity"],
     "admin.app.requirement.place.store": ["Store accounts"],
@@ -1459,7 +1605,7 @@
     "admin.app.store_credentials.store_password": ["Keystore password"],
     "admin.app.store_credentials.upload_key": ["Android upload key"],
     "admin.app.store_credentials.upload_key_help": [
-      "The keystore you sign uploads to Play with. Play App Signing keeps the app's own signing key."
+      "Signs what is uploaded to Google Play. The first build makes one and keeps it here for the builds that follow. If the app is already on Google Play, store the upload keystore it was set up with instead."
     ],
     "admin.app.theme.colors": ["Colors"],
     "admin.app.theme.colors_help": [
@@ -2006,6 +2152,9 @@
     "admin.entries.tab": ["This edition"],
     "admin.error.already_in_edition": ["This is in the edition already."],
     "admin.error.already_on_lineup": ["This participant is already on the lineup."],
+    "admin.error.apple_refused": [
+      "Apple refused the request. Check that the App Store Connect API key is still valid and has the App Manager role."
+    ],
     "admin.error.auth.already_invited": ["This person is already invited."],
     "admin.error.auth.already_member": ["This person is already a member."],
     "admin.error.auth.invalid_email": ["Enter a valid email address."],
@@ -2028,6 +2177,10 @@
       "A session's own check-in list stays while the session sells tickets. Change it instead."
     ],
     "admin.error.block_not_found": ["This block does not exist any more. Reload the page."],
+    "admin.error.build_already_promoted": ["This build was already sent for review."],
+    "admin.error.build_not_promotable": [
+      "This build cannot be sent for review: the store does not have it yet."
+    ],
     "admin.error.code_exists": ["The edition already has a code with this text."],
     "admin.error.code_invalid": ["This code does not exist in the edition, or cannot be used now."],
     "admin.error.code_limit": [
@@ -10288,8 +10441,13 @@
     "admin.activity_types.types_help": [
       "Chaque activité peut avoir un type : ses champs et les rôles de ses participants. Faites glisser pour changer l’ordre d’affichage dans les listes."
     ],
+    "admin.app.builds.advanced": ["Versions et numéro de build"],
+    "admin.app.builds.advanced_help": [
+      "Chacun a une valeur par défaut qui convient à la plupart des builds. N’en changez un que si un store le demande."
+    ],
     "admin.app.builds.all_platforms": ["Toutes les plateformes"],
     "admin.app.builds.all_states": ["Tous les états"],
+    "admin.app.builds.all_steps": ["Toutes les étapes de ", ["platform"], " sont faites."],
     "admin.app.builds.api_built_elsewhere": [
       "Les apps déjà dans les stores ont été construites sur ",
       ["url"],
@@ -10323,7 +10481,7 @@
     ],
     "admin.app.builds.artifacts": ["Ce qu’il a produit"],
     "admin.app.builds.artifacts_help": [
-      "Les fichiers restent sur la machine de build ou dans le store ; leurs empreintes sont conservées ici."
+      "Les fichiers restent sur la machine de build ou dans le store, et leurs empreintes sont conservées ici. Un build fait comme fichier à télécharger conserve aussi ici son fichier pour le store."
     ],
     "admin.app.builds.attempts": ["Tentative ", ["count"]],
     "admin.app.builds.build_number": ["Numéro de build"],
@@ -10362,12 +10520,10 @@
       "Compile sans signer et n’envoie rien : aucun compte de store n’est nécessaire. Le moyen de vérifier que l’application se compile avec votre contenu."
     ],
     "admin.app.builds.empty": ["Aucun build pour l’instant."],
-    "admin.app.builds.empty_hint": [
-      "Commencez par un build d’essai : il ne demande aucun compte de store et vérifie que l’application se compile avec votre contenu."
-    ],
+    "admin.app.builds.empty_hint": ["Les étapes ci-dessus créent les builds un par un."],
     "admin.app.builds.failure": ["Pourquoi il a échoué"],
     "admin.app.builds.failure.agent_error": [
-      "L’agent a rencontré une erreur inattendue. Le journal contient son message."
+      "La machine de build a rencontré une erreur inattendue. Le journal contient son message."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "La machine de build a été arrêtée pendant le build. Lancez un nouveau build."
@@ -10390,25 +10546,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "L’application ne s’est pas compilée. La fin du journal indique pourquoi."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "Le store a refusé de prendre le build en validation. Le journal contient sa réponse : souvent la fiche est incomplète, ou le build n’est pas encore arrivé au store."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "L’application a été compilée mais le store a refusé l’envoi. Le journal contient la réponse du store : souvent un numéro de build déjà utilisé ou une fiche d’application manquante."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "L’agent n’a pas pu lire le manifeste du build : il est plus ancien que cette version du serveur. Mettez l’agent à jour."
+      "La machine de build n’a pas pu lire le manifeste du build : elle exécute une version plus ancienne que ce serveur. Prévenez l’opérateur."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "Le manifeste reçu par l’agent ne correspondait pas à son empreinte. Démarrez un nouveau build ; si cela se reproduit, prévenez l’opérateur."
+      "Le manifeste reçu par la machine de build ne correspondait pas à son empreinte. Démarrez un nouveau build ; si cela se reproduit, prévenez l’opérateur."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "Le déploiement dont il faisait partie a été arrêté avant qu’un agent ne le prenne."
+      "Le déploiement dont il faisait partie a été arrêté avant qu’une machine de build ne le prenne."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La machine de build a d’autres versions de Xcode, du JDK, de Node ou de fastlane que celles demandées par le build. Le journal les indique."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "Le build a créé une nouvelle clé d’envoi Android et n’a pas pu l’enregistrer ; il n’a donc rien signé. Lancez un nouveau build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "Le build est arrivé sur le store, mais cela n’a pas pu être enregistré ici. Vérifiez-le dans le compte du store avant de lancer un autre build."
     ],
     "admin.app.builds.failure_code": ["Code : ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "Le fichier signé est prêt. Téléchargez-le et envoyez-le dans la console du store."
+    ],
     "admin.app.builds.from_agent": [
       "Préparé par un agent IA (",
       ["client"],
@@ -10427,6 +10592,7 @@
       ["when"],
       ". Il attend qu’une personne le démarre."
     ],
+    "admin.app.builds.history": ["Tous les builds"],
     "admin.app.builds.invalid.number": ["Un nombre entier supérieur à zéro."],
     "admin.app.builds.invalid.shell": ["Trois nombres, comme 0.4.0."],
     "admin.app.builds.invalid.version": ["Trois nombres, comme 1.4.0."],
@@ -10503,6 +10669,7 @@
     ],
     "admin.app.builds.new": ["Nouveau build"],
     "admin.app.builds.new_title": ["Nouveau build"],
+    "admin.app.builds.next_step": ["Étape suivante : ", ["step"]],
     "admin.app.builds.no_artifacts": ["Rien pour l’instant."],
     "admin.app.builds.no_start": [
       "Seuls les propriétaires et les administrateurs de l’organisation démarrent des builds, depuis une session connectée."
@@ -10522,6 +10689,7 @@
     ],
     "admin.app.builds.platform": ["Plateforme"],
     "admin.app.builds.progress": ["Progression"],
+    "admin.app.builds.promotion": ["Envoyé sans recompiler"],
     "admin.app.builds.review": ["Validation par le store"],
     "admin.app.builds.review.approved": ["Approuvé"],
     "admin.app.builds.review.in_review": ["En cours de validation"],
@@ -10538,7 +10706,7 @@
     "admin.app.builds.saved": ["Brouillon enregistré."],
     "admin.app.builds.saving": ["Enregistrement…"],
     "admin.app.builds.shell_help": [
-      "La version de l’application openodeon que compilent les machines de build, comme 0.4.0."
+      "La version de l’application openodeon que le build indique, comme 0.4.0. Vide : la version qu’exécute cette installation."
     ],
     "admin.app.builds.shell_version": ["Version de la coque de l’application"],
     "admin.app.builds.someone": ["quelqu’un"],
@@ -10580,10 +10748,10 @@
     "admin.app.builds.state.building": ["En compilation"],
     "admin.app.builds.state.built": ["Compilé"],
     "admin.app.builds.state.cancelled": ["Annulé"],
-    "admin.app.builds.state.claimed": ["Pris par un agent"],
+    "admin.app.builds.state.claimed": ["Pris par une machine de build"],
     "admin.app.builds.state.draft": ["Brouillon"],
     "admin.app.builds.state.failed": ["Échoué"],
-    "admin.app.builds.state.requested": ["En attente d’un agent"],
+    "admin.app.builds.state.requested": ["En attente d’une machine de build"],
     "admin.app.builds.state.uploaded": ["Envoyé"],
     "admin.app.builds.step.building": ["Compilation"],
     "admin.app.builds.step.claimed": ["Pris par ", ["agent"]],
@@ -10591,14 +10759,18 @@
     "admin.app.builds.step.draft": ["Préparé"],
     "admin.app.builds.step.requested": ["Démarré"],
     "admin.app.builds.target": ["Envoyer vers"],
+    "admin.app.builds.target.android.file": ["un fichier signé à télécharger, envoyé nulle part"],
     "admin.app.builds.target.android.internal": ["la voie Play définie dans Identité"],
     "admin.app.builds.target.android.store": ["Production Play, pour validation"],
+    "admin.app.builds.target.file": ["Un fichier à télécharger"],
     "admin.app.builds.target.internal": ["Testeurs"],
+    "admin.app.builds.target.ios.file": ["un fichier signé à télécharger, envoyé nulle part"],
     "admin.app.builds.target.ios.internal": ["TestFlight, tests internes"],
     "admin.app.builds.target.ios.store": ["Validation App Store"],
     "admin.app.builds.target.store": ["Validation par le store"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": ["Build ", ["platform"]],
+    "admin.app.builds.to_steps": ["Retour aux étapes"],
     "admin.app.builds.unsaved": ["Modifications non enregistrées"],
     "admin.app.builds.version": ["Version dans le store"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -10707,9 +10879,7 @@
       "Avec elles, un appui sur le lien de l’app ouvre directement l’app Android, sans passer par la page. Copiez l’empreinte du certificat SHA-256 depuis Play Console > Tester et publier > Intégrité de l’app > Signature d’application. Une par ligne, quatre au plus."
     ],
     "admin.app.identity.checklist": ["Avant un vrai build"],
-    "admin.app.identity.checklist_help": [
-      "Un build d’essai ne demande que l’identifiant et le nom de l’application. Un build pour les stores demande tout ce qui suit."
-    ],
+    "admin.app.identity.checklist_help": ["Un build pour les stores demande tout ce qui suit."],
     "admin.app.identity.discard": ["Abandonner"],
     "admin.app.identity.display_name": ["Nom sous l’icône"],
     "admin.app.identity.display_name_help": [
@@ -10805,6 +10975,138 @@
       "Trois nombres, comme 1.4.0 : ce qu’affichent les stores, sauf si un build en indique une autre. Chaque build reçoit aussi un numéro de build supérieur d’un au précédent."
     ],
     "admin.app.identity.versions": ["Version"],
+    "admin.app.lanes.again": ["Refaire un build"],
+    "admin.app.lanes.basics.android": [
+      "Choisissez vous-même l’identifiant d’application, par exemple org.myfestival.app. Le premier envoi de l’application sur Google Play lui donne cet identifiant. Une fois l’application dans le store, il ne peut plus changer."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Choisissez vous-même le bundle id, par exemple org.myfestival.app. Il est enregistré auprès d’Apple à l’étape suivante. Une fois l’application dans le store, il ne peut plus changer."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Une machine de build compile la version ",
+      ["platform"],
+      " ",
+      ["version"],
+      " (",
+      ["build"],
+      ") de l’application ",
+      ["appId"],
+      ", la signe avec votre clé d’envoi et conserve le fichier ici pour que vous le téléchargiez. Rien n’est envoyé."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Une machine de build compile la version ",
+      ["platform"],
+      " ",
+      ["version"],
+      " (",
+      ["build"],
+      ") de l’application ",
+      ["appId"],
+      ", la signe avec votre compte de store et l’envoie vers ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Une machine de build envoie en validation le build ",
+      ["platform"],
+      " ",
+      ["version"],
+      " (",
+      ["build"],
+      "), qui est déjà ",
+      ["where"],
+      ". Rien n’est compilé de nouveau."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "Dans Google Cloud, activez l’API Google Play Android Developer et créez un compte de service avec une clé JSON. Dans la Play Console, sous Utilisateurs et autorisations, invitez son adresse avec le droit de publier sur les voies de test. Enregistrez la clé ici."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Créez vous-même l’application dans la Play Console. Google ne laisse personne d’autre le faire, et aucun build ne peut être envoyé tant que l’application n’existe pas."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "Sous Users and Access, Integrations, créez une clé d’équipe avec le rôle App Manager et enregistrez-la ici. Son fichier ne se télécharge qu’une fois."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Rejoignez l’Apple Developer Program, si votre organisation ne l’a pas encore fait."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Créez vous-même l’application dans App Store Connect : Nouvelle app, avec le bundle id ",
+      ["appId"],
+      ". Apple ne laisse personne d’autre le faire, et aucun build ne peut être envoyé tant que l’application n’existe pas."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Enregistrez le bundle id ",
+      ["appId"],
+      " auprès d’Apple. Le bouton le fait avec la clé ci-dessus ; à la main, cela se fait sous Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Enregistrer auprès d’Apple"],
+    "admin.app.lanes.connect.ios.registered": ["Enregistré auprès d’Apple."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple a déjà ce bundle id."],
+    "admin.app.lanes.connect.ios.team": [
+      "Saisissez votre identifiant d’équipe, affiché sous Membership details. L’identifiant de l’app est le numéro sous App Information dans App Store Connect ; il peut attendre que l’application soit disponible dans le store."
+    ],
+    "admin.app.lanes.continue": ["Continuer"],
+    "admin.app.lanes.done": ["Fait"],
+    "admin.app.lanes.download": ["Télécharger ", ["name"]],
+    "admin.app.lanes.download_gone": [
+      "Le fichier n’est plus conservé : un build ultérieur l’a remplacé."
+    ],
+    "admin.app.lanes.failed": ["Échoué"],
+    "admin.app.lanes.first": [
+      "Google Play accepte le premier fichier d’une nouvelle application d’une personne, jamais d’une machine de build. Compilez le fichier, téléchargez-le, puis envoyez-le dans la Play Console sous Tests, Tests internes, Créer une release. Les builds suivants sont envoyés pour vous."
+    ],
+    "admin.app.lanes.first_by_store": [
+      "Google Play reçoit déjà les builds de cette application depuis ici."
+    ],
+    "admin.app.lanes.first_run": ["Compiler le fichier"],
+    "admin.app.lanes.help": [
+      "Chaque plateforme a ses propres étapes. Terminez une plateforme, puis l’autre, ou avancez sur les deux."
+    ],
+    "admin.app.lanes.in_progress": ["Un build de cette étape est en cours."],
+    "admin.app.lanes.last_failed": ["Le dernier build de cette étape a échoué."],
+    "admin.app.lanes.next": ["Suivant"],
+    "admin.app.lanes.not_started": ["Non démarré"],
+    "admin.app.lanes.open_build": ["Ouvrir le build"],
+    "admin.app.lanes.optional": ["Facultatif"],
+    "admin.app.lanes.progress": [["done"], " étapes sur ", ["total"]],
+    "admin.app.lanes.push.android": [
+      "Sans cela, l’application est compilée et arrive dans le store, mais Notifications ne peut rien envoyer aux téléphones Android. Ajoutez-le avant de compiler l’application : un build Android embarque ses réglages Firebase."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Sans cela, l’application est compilée et arrive dans le store, mais Notifications ne peut rien envoyer aux iPhone. Vous pouvez l’ajouter à tout moment."
+    ],
+    "admin.app.lanes.review.android": [
+      "Envoie en validation le build qui est déjà sur la voie de test Play. Rien n’est compilé de nouveau. Le fichier du premier envoi doit avoir été publié sur la voie de test dans la Play Console. Remplissez-y d’abord la fiche : description, captures d’écran et réponses sur la confidentialité."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Envoie en validation App Store le build qui est déjà dans TestFlight. Rien n’est compilé de nouveau. Remplissez d’abord la fiche dans App Store Connect : description, captures d’écran et réponses sur la confidentialité."
+    ],
+    "admin.app.lanes.review_at.android": ["sur la voie de test Play"],
+    "admin.app.lanes.review_at.ios": ["dans TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Faites d’abord le premier envoi : la validation porte sur un build que le store a déjà."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Faites d’abord le build pour TestFlight : la validation porte sur un build que le store a déjà."
+    ],
+    "admin.app.lanes.review_run": ["Envoyer en validation"],
+    "admin.app.lanes.review_sent": ["Validation demandée : elle attend une machine de build."],
+    "admin.app.lanes.review_title": ["Envoyer ce build en validation ?"],
+    "admin.app.lanes.running": ["En cours"],
+    "admin.app.lanes.set_up": ["Configurer ", ["platform"]],
+    "admin.app.lanes.step.basics": ["Bases de l’application"],
+    "admin.app.lanes.step.connect.android": ["Connecter Google Play"],
+    "admin.app.lanes.step.connect.ios": ["Connecter Apple"],
+    "admin.app.lanes.step.first": ["Premier envoi, à la main"],
+    "admin.app.lanes.step.push": ["Notifications"],
+    "admin.app.lanes.step.review.android": ["Envoyer en validation Play"],
+    "admin.app.lanes.step.review.ios": ["Envoyer en validation App Store"],
+    "admin.app.lanes.step.testers.ios": ["Build pour TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Compile l’application, la signe et l’envoie vers TestFlight. Ajoutez vos testeurs dans App Store Connect, sous TestFlight."
+    ],
+    "admin.app.lanes.title": ["Mettre l’application dans les stores"],
+    "admin.app.lanes.view": ["Voir les étapes"],
     "admin.app.navigation.add_more": ["Ajouter une entrée"],
     "admin.app.navigation.add_tab": ["Ajouter un onglet"],
     "admin.app.navigation.edit": ["Modifier ", ["name"]],
@@ -11449,6 +11751,7 @@
     "admin.app.requirement.done": ["Fait"],
     "admin.app.requirement.icon": ["Icône de l’application"],
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
+    "admin.app.requirement.open": ["Le définir maintenant"],
     "admin.app.requirement.place.design": ["Design"],
     "admin.app.requirement.place.identity": ["Identité"],
     "admin.app.requirement.place.store": ["Comptes de store"],
@@ -11672,7 +11975,7 @@
     "admin.app.store_credentials.store_password": ["Mot de passe du keystore"],
     "admin.app.store_credentials.upload_key": ["Clé d’envoi Android"],
     "admin.app.store_credentials.upload_key_help": [
-      "Le keystore avec lequel vous signez les envois vers Play. La signature d’application Play conserve la clé de signature propre à l’application."
+      "Signe ce qui est envoyé sur Google Play. Le premier build en crée un et le conserve ici pour les builds suivants. Si l’application est déjà sur Google Play, enregistrez plutôt le keystore d’envoi avec lequel elle a été configurée."
     ],
     "admin.app.theme.colors": ["Couleurs"],
     "admin.app.theme.colors_help": [
@@ -12235,6 +12538,9 @@
     "admin.entries.tab": ["Cette édition"],
     "admin.error.already_in_edition": ["Ceci est déjà dans l’édition."],
     "admin.error.already_on_lineup": ["Ce participant est déjà à l’affiche."],
+    "admin.error.apple_refused": [
+      "Apple a refusé la demande. Vérifiez que la clé API App Store Connect est toujours valide et qu’elle a le rôle App Manager."
+    ],
     "admin.error.auth.already_invited": ["Cette personne est déjà invitée."],
     "admin.error.auth.already_member": ["Cette personne est déjà membre."],
     "admin.error.auth.invalid_email": ["Saisissez une adresse e-mail valide."],
@@ -12259,6 +12565,10 @@
       "La liste de contrôle propre à une séance existe tant que la séance vend des billets. Modifiez-la plutôt."
     ],
     "admin.error.block_not_found": ["Ce bloc n'existe plus. Rechargez la page."],
+    "admin.error.build_already_promoted": ["Ce build a déjà été envoyé en validation."],
+    "admin.error.build_not_promotable": [
+      "Ce build ne peut pas être envoyé en validation : le store ne l’a pas encore."
+    ],
     "admin.error.code_exists": ["L’édition a déjà un code avec ce texte."],
     "admin.error.code_invalid": [
       "Ce code n’existe pas dans l’édition, ou ne peut pas être utilisé maintenant."
@@ -20852,8 +21162,13 @@
     "admin.activity_types.types_help": [
       "Cada actividad puede tener un tipo: sus campos y los roles de sus participantes. Arrastra para cambiar el orden en que aparecen en las listas."
     ],
+    "admin.app.builds.advanced": ["Versiones y número de build"],
+    "admin.app.builds.advanced_help": [
+      "Cada uno tiene un valor predeterminado que sirve para la mayoría de las builds. Cambia uno solo cuando una tienda lo pida."
+    ],
     "admin.app.builds.all_platforms": ["Todas las plataformas"],
     "admin.app.builds.all_states": ["Todos los estados"],
+    "admin.app.builds.all_steps": ["Todos los pasos de ", ["platform"], " están hechos."],
     "admin.app.builds.api_built_elsewhere": [
       "Las apps que ya están en las tiendas se construyeron con ",
       ["url"],
@@ -20887,7 +21202,7 @@
     ],
     "admin.app.builds.artifacts": ["Lo que generó"],
     "admin.app.builds.artifacts_help": [
-      "Los archivos se quedan en la máquina de build o en la tienda; aquí se guardan sus huellas."
+      "Los archivos se quedan en la máquina de build o en la tienda, y aquí se guardan sus huellas. Una build hecha como archivo para descargar conserva aquí también su archivo para la tienda."
     ],
     "admin.app.builds.attempts": ["Intento ", ["count"]],
     "admin.app.builds.build_number": ["Número de build"],
@@ -20926,12 +21241,10 @@
       "Compila sin firmar y no sube nada: no hace falta ninguna cuenta de tienda. Sirve para comprobar que la app compila con tu contenido."
     ],
     "admin.app.builds.empty": ["Aún no hay ninguna build."],
-    "admin.app.builds.empty_hint": [
-      "Empieza con una build sin firmar: no necesita cuenta de tienda y comprueba que la app compila con tu contenido."
-    ],
+    "admin.app.builds.empty_hint": ["Los pasos de arriba crean las builds una a una."],
     "admin.app.builds.failure": ["Por qué falló"],
     "admin.app.builds.failure.agent_error": [
-      "El agente encontró un error inesperado. El registro muestra su mensaje."
+      "La máquina de build encontró un error inesperado. El registro muestra su mensaje."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "La máquina de builds se detuvo mientras la creaba. Inicia una nueva build."
@@ -20954,25 +21267,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "La app no compiló. El final del registro dice por qué."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "La tienda no aceptó la build para revisión. El registro muestra su respuesta: a menudo la ficha está incompleta o la build aún no está en la tienda."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "La app se compiló, pero la tienda rechazó la subida. El registro muestra la respuesta de la tienda: a menudo un número de build ya usado o un registro de app que falta."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "El agente no pudo leer el manifiesto de la build: es más antiguo que esta versión del servidor. Actualiza el agente."
+      "La máquina de build no pudo leer el manifiesto de la build: ejecuta una versión más antigua que la de este servidor. Avisa al operador."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "El manifiesto que recibió el agente no coincidía con su huella. Inicia una build nueva; si vuelve a pasar, avisa al operador."
+      "El manifiesto que recibió la máquina de build no coincidía con su huella. Inicia una build nueva; si vuelve a pasar, avisa al operador."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "El despliegue al que pertenecía se detuvo antes de que un agente la tomara."
+      "El despliegue al que pertenecía se detuvo antes de que una máquina de build la tomara."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La máquina de build tiene otras versiones de Xcode, el JDK, Node o fastlane que las que pide la build. El registro las indica."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "La build creó una nueva clave de subida de Android y no pudo guardarla, así que no firmó nada. Inicia una nueva build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "La build llegó a la tienda, pero no se pudo registrar aquí. Compruébala en la cuenta de la tienda antes de iniciar otra build."
     ],
     "admin.app.builds.failure_code": ["Código: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "El archivo firmado está listo. Descárgalo y súbelo en la consola de la tienda."
+    ],
     "admin.app.builds.from_agent": [
       "Preparada por un agente de IA (",
       ["client"],
@@ -20991,6 +21313,7 @@
       ["when"],
       ". Espera a que una persona la inicie."
     ],
+    "admin.app.builds.history": ["Todas las builds"],
     "admin.app.builds.invalid.number": ["Un número entero mayor que cero."],
     "admin.app.builds.invalid.shell": ["Tres números, como 0.4.0."],
     "admin.app.builds.invalid.version": ["Tres números, como 1.4.0."],
@@ -21067,6 +21390,7 @@
     ],
     "admin.app.builds.new": ["Nueva build"],
     "admin.app.builds.new_title": ["Nueva build"],
+    "admin.app.builds.next_step": ["Siguiente paso: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Aún nada."],
     "admin.app.builds.no_start": [
       "Solo los propietarios y administradores de la organización inician builds, desde una sesión iniciada."
@@ -21086,6 +21410,7 @@
     ],
     "admin.app.builds.platform": ["Plataforma"],
     "admin.app.builds.progress": ["Progreso"],
+    "admin.app.builds.promotion": ["Enviada sin recompilar"],
     "admin.app.builds.review": ["Revisión de la tienda"],
     "admin.app.builds.review.approved": ["Aprobada"],
     "admin.app.builds.review.in_review": ["En revisión"],
@@ -21102,7 +21427,7 @@
     "admin.app.builds.saved": ["Borrador guardado."],
     "admin.app.builds.saving": ["Guardando…"],
     "admin.app.builds.shell_help": [
-      "La versión de la app openodeon que compilan las máquinas de build, como 0.4.0."
+      "La versión de la app openodeon que indica la build, como 0.4.0. Vacío: la versión que ejecuta esta instalación."
     ],
     "admin.app.builds.shell_version": ["Versión del shell de la app"],
     "admin.app.builds.someone": ["alguien"],
@@ -21144,10 +21469,10 @@
     "admin.app.builds.state.building": ["Compilando"],
     "admin.app.builds.state.built": ["Compilada"],
     "admin.app.builds.state.cancelled": ["Cancelada"],
-    "admin.app.builds.state.claimed": ["Tomada por un agente"],
+    "admin.app.builds.state.claimed": ["Tomada por una máquina de build"],
     "admin.app.builds.state.draft": ["Borrador"],
     "admin.app.builds.state.failed": ["Fallida"],
-    "admin.app.builds.state.requested": ["Esperando a un agente"],
+    "admin.app.builds.state.requested": ["Esperando a una máquina de build"],
     "admin.app.builds.state.uploaded": ["Subida"],
     "admin.app.builds.step.building": ["Compilando"],
     "admin.app.builds.step.claimed": ["Tomada por ", ["agent"]],
@@ -21155,14 +21480,22 @@
     "admin.app.builds.step.draft": ["Preparada"],
     "admin.app.builds.step.requested": ["Iniciada"],
     "admin.app.builds.target": ["Subir a"],
+    "admin.app.builds.target.android.file": [
+      "un archivo firmado para descargar, que no se sube a ningún sitio"
+    ],
     "admin.app.builds.target.android.internal": ["el canal de Play elegido en Identidad"],
     "admin.app.builds.target.android.store": ["Producción de Play, para revisión"],
+    "admin.app.builds.target.file": ["Un archivo para descargar"],
     "admin.app.builds.target.internal": ["Testers"],
+    "admin.app.builds.target.ios.file": [
+      "un archivo firmado para descargar, que no se sube a ningún sitio"
+    ],
     "admin.app.builds.target.ios.internal": ["TestFlight, pruebas internas"],
     "admin.app.builds.target.ios.store": ["Revisión de App Store"],
     "admin.app.builds.target.store": ["Revisión de la tienda"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": ["Build para ", ["platform"]],
+    "admin.app.builds.to_steps": ["Volver a los pasos"],
     "admin.app.builds.unsaved": ["Cambios sin guardar"],
     "admin.app.builds.version": ["Versión en la tienda"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -21269,9 +21602,7 @@
       "Con ellas, un toque en el enlace de la app abre directamente la app de Android, sin pasar por la página. Copia la huella digital del certificado SHA-256 en Play Console > Probar y publicar > Integridad de la app > Firma de apps. Una por línea, como máximo cuatro."
     ],
     "admin.app.identity.checklist": ["Antes de una build real"],
-    "admin.app.identity.checklist_help": [
-      "Una build sin firmar solo necesita el ID y el nombre de la app. Una build para las tiendas necesita todo lo de abajo."
-    ],
+    "admin.app.identity.checklist_help": ["Una build para las tiendas necesita todo lo de abajo."],
     "admin.app.identity.discard": ["Descartar"],
     "admin.app.identity.display_name": ["Nombre bajo el icono"],
     "admin.app.identity.display_name_help": [
@@ -21365,6 +21696,136 @@
       "Tres números, como 1.4.0: lo que muestran las tiendas, salvo que una build indique otra. Cada build recibe además un número de build uno más alto que la anterior."
     ],
     "admin.app.identity.versions": ["Versión"],
+    "admin.app.lanes.again": ["Compilar de nuevo"],
+    "admin.app.lanes.basics.android": [
+      "Elige tú el ID de aplicación, por ejemplo org.myfestival.app. La primera subida de la app a Google Play le da este ID. Una vez que la app está en la tienda, no se puede cambiar."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Elige tú el bundle ID, por ejemplo org.myfestival.app. Se registra en Apple en el paso siguiente. Una vez que la app está en la tienda, no se puede cambiar."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Una máquina de build compila la versión ",
+      ["version"],
+      " (",
+      ["build"],
+      ") para ",
+      ["platform"],
+      " de la app ",
+      ["appId"],
+      ", la firma con tu clave de subida y guarda el archivo aquí para que lo descargues. No se sube nada."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Una máquina de build compila la versión ",
+      ["version"],
+      " (",
+      ["build"],
+      ") para ",
+      ["platform"],
+      " de la app ",
+      ["appId"],
+      ", la firma con tu cuenta de tienda y la sube a ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Una máquina de build envía a revisión la build ",
+      ["version"],
+      " (",
+      ["build"],
+      ") para ",
+      ["platform"],
+      ", que ya está ",
+      ["where"],
+      ". No se compila nada de nuevo."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "En Google Cloud, activa la Google Play Android Developer API y crea una cuenta de servicio con una clave JSON. En Play Console, en Usuarios y permisos, invita su dirección con permiso para publicar en los canales de prueba. Guarda la clave aquí."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Crea tú la app en Play Console. Google no deja que nadie más lo haga, y ninguna build se puede subir hasta que la app exista."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "En Users and Access, Integrations, crea una clave de equipo con el rol App Manager y guárdala aquí. Su archivo solo se descarga una vez."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Únete al Apple Developer Program, si tu organización aún no lo ha hecho."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Crea tú la app en App Store Connect: Nueva app, con el bundle ID ",
+      ["appId"],
+      ". Apple no deja que nadie más lo haga, y ninguna build se puede subir hasta que la app exista."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Registra el bundle ID ",
+      ["appId"],
+      " en Apple. El botón lo hace con la clave de arriba; a mano, está en Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Registrar en Apple"],
+    "admin.app.lanes.connect.ios.registered": ["Registrado en Apple."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple ya tiene este bundle ID."],
+    "admin.app.lanes.connect.ios.team": [
+      "Introduce tu ID de equipo, que aparece en Membership details. El ID de la app es el número que aparece en App Information en App Store Connect; puede esperar hasta que la app esté disponible en la tienda."
+    ],
+    "admin.app.lanes.continue": ["Continuar"],
+    "admin.app.lanes.done": ["Hecho"],
+    "admin.app.lanes.download": ["Descargar ", ["name"]],
+    "admin.app.lanes.download_gone": [
+      "El archivo ya no se conserva: una build posterior lo reemplazó."
+    ],
+    "admin.app.lanes.failed": ["Falló"],
+    "admin.app.lanes.first": [
+      "Google Play recibe el primer archivo de una app nueva de una persona, nunca de una máquina de build. Compila el archivo, descárgalo y súbelo en Play Console, en Pruebas, Prueba interna, Crear nueva versión. Las builds siguientes se suben por ti."
+    ],
+    "admin.app.lanes.first_by_store": ["Google Play ya recibe las builds de esta app desde aquí."],
+    "admin.app.lanes.first_run": ["Compilar el archivo"],
+    "admin.app.lanes.help": [
+      "Cada plataforma tiene sus propios pasos. Termina una plataforma y luego la otra, o avanza con las dos."
+    ],
+    "admin.app.lanes.in_progress": ["Hay una build de este paso en curso."],
+    "admin.app.lanes.last_failed": ["La última build de este paso falló."],
+    "admin.app.lanes.next": ["Siguiente"],
+    "admin.app.lanes.not_started": ["Sin iniciar"],
+    "admin.app.lanes.open_build": ["Abrir la build"],
+    "admin.app.lanes.optional": ["Opcional"],
+    "admin.app.lanes.progress": [["done"], " de ", ["total"], " pasos"],
+    "admin.app.lanes.push.android": [
+      "Sin ello la app se compila y llega a la tienda, pero Notificaciones no puede enviar a los teléfonos Android. Añádelo antes de compilar la app: una build de Android lleva su configuración de Firebase."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Sin ello la app se compila y llega a la tienda, pero Notificaciones no puede enviar a los iPhone. Puedes añadirlo en cualquier momento."
+    ],
+    "admin.app.lanes.review.android": [
+      "Envía a revisión la build que ya está en el canal de prueba de Play. No se compila nada de nuevo. El archivo de la primera subida tiene que haberse publicado en el canal de prueba en Play Console. Antes, rellena allí la ficha: descripción, capturas de pantalla y las respuestas sobre privacidad."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Envía a revisión de App Store la build que ya está en TestFlight. No se compila nada de nuevo. Antes, rellena la ficha en App Store Connect: descripción, capturas de pantalla y las respuestas sobre privacidad."
+    ],
+    "admin.app.lanes.review_at.android": ["en el canal de prueba de Play"],
+    "admin.app.lanes.review_at.ios": ["en TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Primero haz la primera subida: a revisión se envía una build que la tienda ya tiene."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Primero compila para TestFlight: a revisión se envía una build que la tienda ya tiene."
+    ],
+    "admin.app.lanes.review_run": ["Enviar a revisión"],
+    "admin.app.lanes.review_sent": ["Revisión solicitada: espera a una máquina de build."],
+    "admin.app.lanes.review_title": ["¿Enviar esta build a revisión?"],
+    "admin.app.lanes.running": ["En curso"],
+    "admin.app.lanes.set_up": ["Configurar ", ["platform"]],
+    "admin.app.lanes.step.basics": ["Datos básicos de la app"],
+    "admin.app.lanes.step.connect.android": ["Conectar Google Play"],
+    "admin.app.lanes.step.connect.ios": ["Conectar Apple"],
+    "admin.app.lanes.step.first": ["Primera subida, a mano"],
+    "admin.app.lanes.step.push": ["Notificaciones"],
+    "admin.app.lanes.step.review.android": ["Enviar a revisión de Play"],
+    "admin.app.lanes.step.review.ios": ["Enviar a revisión de App Store"],
+    "admin.app.lanes.step.testers.ios": ["Build para TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Compila la app, la firma y la sube a TestFlight. Añade a tus testers en App Store Connect, en TestFlight."
+    ],
+    "admin.app.lanes.title": ["Llevar la app a las tiendas"],
+    "admin.app.lanes.view": ["Ver los pasos"],
     "admin.app.navigation.add_more": ["Añadir una entrada"],
     "admin.app.navigation.add_tab": ["Añadir una pestaña"],
     "admin.app.navigation.edit": ["Editar ", ["name"]],
@@ -22013,6 +22474,7 @@
     "admin.app.requirement.done": ["Hecho"],
     "admin.app.requirement.icon": ["Icono de la app"],
     "admin.app.requirement.ios_bundle_id": ["Bundle ID"],
+    "admin.app.requirement.open": ["Configurarlo ahora"],
     "admin.app.requirement.place.design": ["Diseño"],
     "admin.app.requirement.place.identity": ["Identidad"],
     "admin.app.requirement.place.store": ["Cuentas de tienda"],
@@ -22236,7 +22698,7 @@
     "admin.app.store_credentials.store_password": ["Contraseña del keystore"],
     "admin.app.store_credentials.upload_key": ["Clave de subida de Android"],
     "admin.app.store_credentials.upload_key_help": [
-      "El keystore con el que firmas las subidas a Play. Play App Signing guarda la clave de firma propia de la app."
+      "Firma lo que se sube a Google Play. La primera build crea uno y lo guarda aquí para las siguientes. Si la app ya está en Google Play, guarda en su lugar el keystore de subida con el que se configuró."
     ],
     "admin.app.theme.colors": ["Colores"],
     "admin.app.theme.colors_help": [
@@ -22795,6 +23257,9 @@
     "admin.entries.tab": ["Esta edición"],
     "admin.error.already_in_edition": ["Esto ya está en la edición."],
     "admin.error.already_on_lineup": ["Este participante ya está en el cartel."],
+    "admin.error.apple_refused": [
+      "Apple ha rechazado la solicitud. Comprueba que la clave de API de App Store Connect sigue siendo válida y tiene el rol App Manager."
+    ],
     "admin.error.auth.already_invited": ["Esta persona ya está invitada."],
     "admin.error.auth.already_member": ["Esta persona ya es miembro."],
     "admin.error.auth.invalid_email": ["Introduce una dirección de correo válida."],
@@ -22815,6 +23280,10 @@
       "La lista de control propia de una sesión se mantiene mientras la sesión vende entradas. Modifícala en su lugar."
     ],
     "admin.error.block_not_found": ["Este bloque ya no existe. Recarga la página."],
+    "admin.error.build_already_promoted": ["Esta build ya se envió a revisión."],
+    "admin.error.build_not_promotable": [
+      "Esta build no se puede enviar a revisión: la tienda aún no la tiene."
+    ],
     "admin.error.code_exists": ["La edición ya tiene un código con este texto."],
     "admin.error.code_invalid": ["Este código no existe en la edición o no se puede usar ahora."],
     "admin.error.code_limit": [
@@ -31294,8 +31763,13 @@
     "admin.activity_types.types_help": [
       "Jeder Beitrag kann einen Typ haben: seine Felder und die Rollen seiner Mitwirkenden. Ziehen Sie, um die Reihenfolge in Listen zu ändern."
     ],
+    "admin.app.builds.advanced": ["Versionen und Build-Nummer"],
+    "admin.app.builds.advanced_help": [
+      "Jeder Wert hat eine Vorgabe, die für die meisten Builds passt. Ändern Sie einen nur, wenn ein Store es verlangt."
+    ],
     "admin.app.builds.all_platforms": ["Alle Plattformen"],
     "admin.app.builds.all_states": ["Alle Status"],
+    "admin.app.builds.all_steps": ["Alle Schritte für ", ["platform"], " sind erledigt."],
     "admin.app.builds.api_built_elsewhere": [
       "Die Apps in den Stores wurden mit ",
       ["url"],
@@ -31329,7 +31803,7 @@
     ],
     "admin.app.builds.artifacts": ["Was gebaut wurde"],
     "admin.app.builds.artifacts_help": [
-      "Die Dateien bleiben auf dem Build-Rechner oder im Store; hier werden ihre Fingerabdrücke aufbewahrt."
+      "Die Dateien bleiben auf dem Build-Rechner oder im Store; hier werden ihre Fingerabdrücke aufbewahrt. Ein Build, der als Datei zum Herunterladen erstellt wurde, bewahrt auch seine Store-Datei hier auf."
     ],
     "admin.app.builds.attempts": ["Versuch ", ["count"]],
     "admin.app.builds.build_number": ["Build-Nummer"],
@@ -31368,12 +31842,10 @@
       "Baut ohne Signatur und lädt nichts hoch: kein Store-Konto nötig. So prüfen Sie, ob sich die App mit Ihren Inhalten bauen lässt."
     ],
     "admin.app.builds.empty": ["Noch kein Build."],
-    "admin.app.builds.empty_hint": [
-      "Beginnen Sie mit einem Testlauf: Er braucht kein Store-Konto und prüft, ob sich die App mit Ihren Inhalten bauen lässt."
-    ],
+    "admin.app.builds.empty_hint": ["Die Schritte oben erstellen die Builds nacheinander."],
     "admin.app.builds.failure": ["Warum er fehlgeschlagen ist"],
     "admin.app.builds.failure.agent_error": [
-      "Der Agent ist auf einen unerwarteten Fehler gestoßen. Die Meldung steht im Log."
+      "Der Build-Rechner ist auf einen unerwarteten Fehler gestoßen. Die Meldung steht im Log."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "Die Build-Maschine wurde während des Builds gestoppt. Starten Sie einen neuen Build."
@@ -31396,25 +31868,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "Die App ließ sich nicht kompilieren. Das Ende des Logs nennt den Grund."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "Der Store hat den Build nicht zur Prüfung angenommen. Das Log enthält seine Antwort: Oft ist der Store-Eintrag unvollständig oder der Build ist noch nicht beim Store."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "Die App wurde gebaut, aber der Store hat den Upload abgelehnt. Das Log enthält die Antwort des Stores: oft eine bereits verwendete Build-Nummer oder ein fehlender App-Eintrag."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "Der Agent konnte das Manifest des Builds nicht lesen: Er ist älter als diese Serverversion. Aktualisieren Sie den Agenten."
+      "Der Build-Rechner konnte das Manifest des Builds nicht lesen: Er läuft mit einer älteren Version als dieser Server. Informieren Sie den Betreiber."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "Das Manifest, das der Agent erhalten hat, passte nicht zu seinem Fingerabdruck. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
+      "Das Manifest, das der Build-Rechner erhalten hat, passte nicht zu seinem Fingerabdruck. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "Das Rollout, zu dem er gehörte, wurde gestoppt, bevor ein Agent ihn übernommen hat."
+      "Das Rollout, zu dem er gehörte, wurde gestoppt, bevor ein Build-Rechner ihn übernommen hat."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "Auf dem Build-Rechner sind andere Versionen von Xcode, JDK, Node oder fastlane installiert, als der Build verlangt. Das Log nennt sie."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "Der Build hat einen neuen Android-Upload-Schlüssel erstellt und konnte ihn nicht speichern, deshalb hat er nichts signiert. Starten Sie einen neuen Build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "Der Build hat den Store erreicht, das konnte hier aber nicht vermerkt werden. Prüfen Sie ihn im Store-Konto, bevor Sie einen weiteren Build starten."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "Die signierte Datei ist bereit. Laden Sie sie herunter und laden Sie sie in der Konsole des Stores hoch."
+    ],
     "admin.app.builds.from_agent": [
       "Von einem KI-Agenten (",
       ["client"],
@@ -31433,6 +31914,7 @@
       ["when"],
       ". Er wartet darauf, dass ein Mensch ihn startet."
     ],
+    "admin.app.builds.history": ["Alle Builds"],
     "admin.app.builds.invalid.number": ["Eine ganze Zahl größer als null."],
     "admin.app.builds.invalid.shell": ["Drei Zahlen, z. B. 0.4.0."],
     "admin.app.builds.invalid.version": ["Drei Zahlen, z. B. 1.4.0."],
@@ -31509,6 +31991,7 @@
     ],
     "admin.app.builds.new": ["Neuer Build"],
     "admin.app.builds.new_title": ["Neuer Build"],
+    "admin.app.builds.next_step": ["Nächster Schritt: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Noch nichts."],
     "admin.app.builds.no_start": [
       "Nur Eigentümer und Admins der Organisation starten Builds, aus einer angemeldeten Sitzung."
@@ -31528,6 +32011,7 @@
     ],
     "admin.app.builds.platform": ["Plattform"],
     "admin.app.builds.progress": ["Fortschritt"],
+    "admin.app.builds.promotion": ["Ohne neuen Build eingereicht"],
     "admin.app.builds.review": ["Store-Prüfung"],
     "admin.app.builds.review.approved": ["Freigegeben"],
     "admin.app.builds.review.in_review": ["In Prüfung"],
@@ -31544,7 +32028,7 @@
     "admin.app.builds.saved": ["Entwurf gespeichert."],
     "admin.app.builds.saving": ["Wird gespeichert…"],
     "admin.app.builds.shell_help": [
-      "Die Version der openodeon-App, die die Build-Rechner bauen, z. B. 0.4.0."
+      "Die Version der openodeon-App, die der Build nennt, z. B. 0.4.0. Leer: die Version, mit der diese Installation läuft."
     ],
     "admin.app.builds.shell_version": ["Version der App-Shell"],
     "admin.app.builds.someone": ["jemand"],
@@ -31586,10 +32070,10 @@
     "admin.app.builds.state.building": ["Wird gebaut"],
     "admin.app.builds.state.built": ["Gebaut"],
     "admin.app.builds.state.cancelled": ["Abgebrochen"],
-    "admin.app.builds.state.claimed": ["Von einem Agenten übernommen"],
+    "admin.app.builds.state.claimed": ["Von einem Build-Rechner übernommen"],
     "admin.app.builds.state.draft": ["Entwurf"],
     "admin.app.builds.state.failed": ["Fehlgeschlagen"],
-    "admin.app.builds.state.requested": ["Wartet auf einen Agenten"],
+    "admin.app.builds.state.requested": ["Wartet auf einen Build-Rechner"],
     "admin.app.builds.state.uploaded": ["Hochgeladen"],
     "admin.app.builds.step.building": ["Wird gebaut"],
     "admin.app.builds.step.claimed": ["Übernommen von ", ["agent"]],
@@ -31597,14 +32081,22 @@
     "admin.app.builds.step.draft": ["Vorbereitet"],
     "admin.app.builds.step.requested": ["Gestartet"],
     "admin.app.builds.target": ["Hochladen zu"],
+    "admin.app.builds.target.android.file": [
+      "eine signierte Datei zum Herunterladen, die nirgends hochgeladen wird"
+    ],
     "admin.app.builds.target.android.internal": ["dem unter Identität festgelegten Play-Track"],
     "admin.app.builds.target.android.store": ["Play-Produktion, zur Prüfung"],
+    "admin.app.builds.target.file": ["Eine Datei zum Herunterladen"],
     "admin.app.builds.target.internal": ["Tester"],
+    "admin.app.builds.target.ios.file": [
+      "eine signierte Datei zum Herunterladen, die nirgends hochgeladen wird"
+    ],
     "admin.app.builds.target.ios.internal": ["TestFlight, interner Test"],
     "admin.app.builds.target.ios.store": ["App-Store-Prüfung"],
     "admin.app.builds.target.store": ["Store-Prüfung"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": [["platform"], "-Build"],
+    "admin.app.builds.to_steps": ["Zurück zu den Schritten"],
     "admin.app.builds.unsaved": ["Ungespeicherte Änderungen"],
     "admin.app.builds.version": ["Store-Version"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -31716,7 +32208,7 @@
     ],
     "admin.app.identity.checklist": ["Vor einem echten Build"],
     "admin.app.identity.checklist_help": [
-      "Ein Testlauf braucht nur die ID und den Namen der App. Ein Build für die Stores braucht alles unten Aufgeführte."
+      "Ein Build für die Stores braucht alles unten Aufgeführte."
     ],
     "admin.app.identity.discard": ["Verwerfen"],
     "admin.app.identity.display_name": ["Name unter dem Symbol"],
@@ -31811,6 +32303,138 @@
       "Drei Zahlen, z. B. 1.4.0: was die Stores anzeigen, sofern ein Build keine andere nennt. Jeder Build erhält außerdem eine Build-Nummer, die eins höher ist als die letzte."
     ],
     "admin.app.identity.versions": ["Version"],
+    "admin.app.lanes.again": ["Erneut bauen"],
+    "admin.app.lanes.basics.android": [
+      "Wählen Sie die Anwendungs-ID selbst, etwa org.myfestival.app. Der erste Upload der App zu Google Play gibt ihr diese ID. Sobald die App im Store ist, lässt sie sich nicht mehr ändern."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Wählen Sie die Bundle-ID selbst, etwa org.myfestival.app. Im nächsten Schritt wird sie bei Apple registriert. Sobald die App im Store ist, lässt sie sich nicht mehr ändern."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Ein Build-Rechner baut die ",
+      ["platform"],
+      "-App ",
+      ["appId"],
+      ", Version ",
+      ["version"],
+      " (",
+      ["build"],
+      "), signiert sie mit Ihrem Upload-Schlüssel und bewahrt die Datei hier zum Herunterladen auf. Nichts wird hochgeladen."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Ein Build-Rechner baut die ",
+      ["platform"],
+      "-App ",
+      ["appId"],
+      ", Version ",
+      ["version"],
+      " (",
+      ["build"],
+      "), signiert sie mit Ihrem Store-Konto und lädt sie zu ",
+      ["target"],
+      " hoch."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Ein Build-Rechner reicht den ",
+      ["platform"],
+      "-Build ",
+      ["version"],
+      " (",
+      ["build"],
+      "), der bereits ",
+      ["where"],
+      " liegt, zur Prüfung ein. Es wird nichts neu gebaut."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "Aktivieren Sie in Google Cloud die Google Play Android Developer API und erstellen Sie ein Dienstkonto mit einem JSON-Schlüssel. Laden Sie in der Play Console unter Nutzer und Berechtigungen dessen Adresse ein, mit dem Recht, in Test-Tracks zu veröffentlichen. Hinterlegen Sie den Schlüssel hier."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Legen Sie die App selbst in der Play Console an. Google lässt das niemand anderen tun, und kein Build kann hochgeladen werden, bevor die App existiert."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "Erstellen Sie unter Users and Access, Integrations einen Team-Schlüssel mit der Rolle App Manager und hinterlegen Sie ihn hier. Seine Datei lässt sich nur einmal herunterladen."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Treten Sie dem Apple Developer Program bei, falls Ihre Organisation noch nicht Mitglied ist."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Legen Sie die App selbst in App Store Connect an: Neue App, mit der Bundle-ID ",
+      ["appId"],
+      ". Apple lässt das niemand anderen tun, und kein Build kann hochgeladen werden, bevor die App existiert."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Registrieren Sie die Bundle-ID ",
+      ["appId"],
+      " bei Apple. Die Schaltfläche erledigt das mit dem Schlüssel oben; von Hand geht es unter Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Bei Apple registrieren"],
+    "admin.app.lanes.connect.ios.registered": ["Bei Apple registriert."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple kennt diese Bundle-ID bereits."],
+    "admin.app.lanes.connect.ios.team": [
+      "Tragen Sie Ihre Team-ID ein, die unter Membership details steht. Die App-ID ist die Nummer unter App Information in App Store Connect; sie kann warten, bis die App im Store verfügbar ist."
+    ],
+    "admin.app.lanes.continue": ["Weiter"],
+    "admin.app.lanes.done": ["Erledigt"],
+    "admin.app.lanes.download": [["name"], " herunterladen"],
+    "admin.app.lanes.download_gone": [
+      "Die Datei wird nicht mehr aufbewahrt: Ein späterer Build hat sie ersetzt."
+    ],
+    "admin.app.lanes.failed": ["Fehlgeschlagen"],
+    "admin.app.lanes.first": [
+      "Google Play nimmt die erste Datei einer neuen App nur von einer Person an, nie von einem Build-Rechner. Bauen Sie die Datei, laden Sie sie herunter und laden Sie sie dann in der Play Console unter Testen, Interner Test, Neuen Release erstellen hoch. Die folgenden Builds werden für Sie hochgeladen."
+    ],
+    "admin.app.lanes.first_by_store": [
+      "Google Play nimmt die Builds dieser App bereits von hier an."
+    ],
+    "admin.app.lanes.first_run": ["Datei bauen"],
+    "admin.app.lanes.help": [
+      "Jede Plattform hat ihre eigenen Schritte. Schließen Sie erst die eine Plattform ab, dann die andere, oder arbeiten Sie an beiden."
+    ],
+    "admin.app.lanes.in_progress": ["Ein Build dieses Schritts läuft."],
+    "admin.app.lanes.last_failed": ["Der letzte Build dieses Schritts ist fehlgeschlagen."],
+    "admin.app.lanes.next": ["Weiter"],
+    "admin.app.lanes.not_started": ["Nicht gestartet"],
+    "admin.app.lanes.open_build": ["Build öffnen"],
+    "admin.app.lanes.optional": ["Optional"],
+    "admin.app.lanes.progress": [["done"], " von ", ["total"], " Schritten"],
+    "admin.app.lanes.push.android": [
+      "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an Android-Handys gesendet werden. Fügen Sie sie hinzu, bevor die App gebaut wird: Ein Android-Build enthält seine Firebase-Einstellungen."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an iPhones gesendet werden. Sie können sie jederzeit hinzufügen."
+    ],
+    "admin.app.lanes.review.android": [
+      "Reicht den Build, der bereits im Play-Test-Track liegt, zur Prüfung ein. Es wird nichts neu gebaut. Die Datei des ersten Uploads muss in der Play Console im Test-Track veröffentlicht worden sein. Füllen Sie dort zuerst den Store-Eintrag aus: Beschreibung, Screenshots und die Angaben zum Datenschutz."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Reicht den Build, der bereits in TestFlight liegt, zur App-Store-Prüfung ein. Es wird nichts neu gebaut. Füllen Sie zuerst den Store-Eintrag in App Store Connect aus: Beschreibung, Screenshots und die Angaben zum Datenschutz."
+    ],
+    "admin.app.lanes.review_at.android": ["im Play-Test-Track"],
+    "admin.app.lanes.review_at.ios": ["in TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Zuerst der erste Upload: Zur Prüfung wird ein Build eingereicht, den der Store bereits hat."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Zuerst der Build für TestFlight: Zur Prüfung wird ein Build eingereicht, den der Store bereits hat."
+    ],
+    "admin.app.lanes.review_run": ["Zur Prüfung einreichen"],
+    "admin.app.lanes.review_sent": ["Prüfung angefordert: Sie wartet auf einen Build-Rechner."],
+    "admin.app.lanes.review_title": ["Diesen Build zur Prüfung einreichen?"],
+    "admin.app.lanes.running": ["Läuft"],
+    "admin.app.lanes.set_up": [["platform"], " einrichten"],
+    "admin.app.lanes.step.basics": ["Grundangaben der App"],
+    "admin.app.lanes.step.connect.android": ["Google Play verbinden"],
+    "admin.app.lanes.step.connect.ios": ["Apple verbinden"],
+    "admin.app.lanes.step.first": ["Erster Upload, von Hand"],
+    "admin.app.lanes.step.push": ["Benachrichtigungen"],
+    "admin.app.lanes.step.review.android": ["Zur Play-Prüfung einreichen"],
+    "admin.app.lanes.step.review.ios": ["Zur App-Store-Prüfung einreichen"],
+    "admin.app.lanes.step.testers.ios": ["Build für TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Baut die App, signiert sie und lädt sie zu TestFlight hoch. Fügen Sie Ihre Tester in App Store Connect unter TestFlight hinzu."
+    ],
+    "admin.app.lanes.title": ["Die App in die Stores bringen"],
+    "admin.app.lanes.view": ["Schritte ansehen"],
     "admin.app.navigation.add_more": ["Eintrag hinzufügen"],
     "admin.app.navigation.add_tab": ["Tab hinzufügen"],
     "admin.app.navigation.edit": [["name"], " bearbeiten"],
@@ -32435,6 +33059,7 @@
     "admin.app.requirement.done": ["Erledigt"],
     "admin.app.requirement.icon": ["App-Symbol"],
     "admin.app.requirement.ios_bundle_id": ["Bundle-ID"],
+    "admin.app.requirement.open": ["Jetzt festlegen"],
     "admin.app.requirement.place.design": ["Design"],
     "admin.app.requirement.place.identity": ["Identität"],
     "admin.app.requirement.place.store": ["Store-Konten"],
@@ -32656,7 +33281,7 @@
     "admin.app.store_credentials.store_password": ["Keystore-Passwort"],
     "admin.app.store_credentials.upload_key": ["Android-Upload-Schlüssel"],
     "admin.app.store_credentials.upload_key_help": [
-      "Der Keystore, mit dem Sie Uploads zu Play signieren. Play App Signing verwahrt den eigentlichen Signaturschlüssel der App."
+      "Signiert, was zu Google Play hochgeladen wird. Der erste Build erstellt einen und bewahrt ihn hier für die folgenden Builds auf. Ist die App schon bei Google Play, hinterlegen Sie stattdessen den Upload-Keystore, mit dem sie eingerichtet wurde."
     ],
     "admin.app.theme.colors": ["Farben"],
     "admin.app.theme.colors_help": [
@@ -33217,6 +33842,9 @@
     "admin.entries.tab": ["Diese Ausgabe"],
     "admin.error.already_in_edition": ["Das ist bereits in der Ausgabe."],
     "admin.error.already_on_lineup": ["Diese:r Mitwirkende steht bereits im Line-up."],
+    "admin.error.apple_refused": [
+      "Apple hat die Anfrage abgelehnt. Prüfen Sie, ob der App Store Connect API-Schlüssel noch gültig ist und die Rolle App Manager hat."
+    ],
     "admin.error.auth.already_invited": ["Diese Person ist bereits eingeladen."],
     "admin.error.auth.already_member": ["Diese Person ist bereits Mitglied."],
     "admin.error.auth.invalid_email": ["Geben Sie eine gültige E-Mail-Adresse ein."],
@@ -33243,6 +33871,10 @@
       "Die eigene Check-in-Liste einer Veranstaltung bleibt bestehen, solange die Veranstaltung Tickets verkauft. Ändern Sie sie stattdessen."
     ],
     "admin.error.block_not_found": ["Diesen Block gibt es nicht mehr. Laden Sie die Seite neu."],
+    "admin.error.build_already_promoted": ["Dieser Build wurde bereits zur Prüfung eingereicht."],
+    "admin.error.build_not_promotable": [
+      "Dieser Build kann nicht zur Prüfung eingereicht werden: Der Store hat ihn noch nicht."
+    ],
     "admin.error.code_exists": ["Die Ausgabe hat bereits einen Code mit diesem Text."],
     "admin.error.code_invalid": [
       "Diesen Code gibt es in der Ausgabe nicht, oder er kann jetzt nicht verwendet werden."
@@ -41892,8 +42524,13 @@
     "admin.activity_types.types_help": [
       "Ogni attività può avere un tipo: i suoi campi e i ruoli dei suoi partecipanti. Trascina per cambiare l’ordine in cui compaiono nelle liste."
     ],
+    "admin.app.builds.advanced": ["Versioni e numero di build"],
+    "admin.app.builds.advanced_help": [
+      "Ognuno ha un valore predefinito adatto alla maggior parte delle build. Cambiane uno solo quando uno store lo richiede."
+    ],
     "admin.app.builds.all_platforms": ["Tutte le piattaforme"],
     "admin.app.builds.all_states": ["Tutti gli stati"],
+    "admin.app.builds.all_steps": ["Tutti i passaggi di ", ["platform"], " sono completati."],
     "admin.app.builds.api_built_elsewhere": [
       "Le app già negli store sono state create con ",
       ["url"],
@@ -41927,7 +42564,7 @@
     ],
     "admin.app.builds.artifacts": ["Cosa ha prodotto"],
     "admin.app.builds.artifacts_help": [
-      "I file restano sulla macchina di build o nello store; qui se ne conservano le impronte."
+      "I file restano sulla macchina di build o nello store; qui se ne conservano le impronte. Una build creata come file da scaricare conserva qui anche il suo file per lo store."
     ],
     "admin.app.builds.attempts": ["Tentativo ", ["count"]],
     "admin.app.builds.build_number": ["Numero di build"],
@@ -41966,12 +42603,10 @@
       "Compila senza firmare e non carica nulla: non serve alcun account store. È il modo per verificare che l’app si compili con i tuoi contenuti."
     ],
     "admin.app.builds.empty": ["Ancora nessuna build."],
-    "admin.app.builds.empty_hint": [
-      "Inizia con una build di prova: non richiede un account store e verifica che l’app si compili con i tuoi contenuti."
-    ],
+    "admin.app.builds.empty_hint": ["I passaggi qui sopra creano le build una alla volta."],
     "admin.app.builds.failure": ["Perché non è riuscita"],
     "admin.app.builds.failure.agent_error": [
-      "L’agente ha incontrato un errore imprevisto. Il log riporta il messaggio."
+      "La macchina di build ha incontrato un errore imprevisto. Il log riporta il messaggio."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "La macchina di build è stata fermata durante la build. Avvia una nuova build."
@@ -41994,25 +42629,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "L’app non si è compilata. La fine del log dice perché."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "Lo store non ha accettato la build per la revisione. Il log riporta la sua risposta: spesso la scheda dell’app è incompleta o la build non è ancora arrivata allo store."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "L’app è stata compilata ma lo store ha rifiutato il caricamento. Il log riporta la risposta dello store: spesso un numero di build già usato o una scheda dell’app mancante."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "L’agente non è riuscito a leggere il manifest della build: è più vecchio di questa versione del server. Aggiorna l’agente."
+      "La macchina di build non è riuscita a leggere il manifest della build: esegue una versione più vecchia di questo server. Avvisa l’amministratore dell’installazione."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "Il manifest ricevuto dall’agente non corrispondeva alla sua impronta. Avvia una nuova build; se succede di nuovo, avvisa l’amministratore dell’installazione."
+      "Il manifest ricevuto dalla macchina di build non corrispondeva alla sua impronta. Avvia una nuova build; se succede di nuovo, avvisa l’amministratore dell’installazione."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "Il rilascio a cui apparteneva è stato fermato prima che un agente la prendesse."
+      "Il rilascio a cui apparteneva è stato fermato prima che una macchina di build la prendesse."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "La macchina di build ha versioni di Xcode, JDK, Node o fastlane diverse da quelle richieste dalla build. Il log le indica."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "La build ha creato una nuova chiave di caricamento Android e non è riuscita a salvarla, quindi non ha firmato nulla. Avvia una nuova build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "La build è arrivata allo store, ma non è stato possibile registrarlo qui. Controllala nell’account dello store prima di avviare un’altra build."
     ],
     "admin.app.builds.failure_code": ["Codice: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "Il file firmato è pronto. Scaricalo e caricalo nella console dello store."
+    ],
     "admin.app.builds.from_agent": [
       "Preparata da un agente IA (",
       ["client"],
@@ -42031,6 +42675,7 @@
       ["when"],
       ". Attende che una persona la avvii."
     ],
+    "admin.app.builds.history": ["Tutte le build"],
     "admin.app.builds.invalid.number": ["Un numero intero maggiore di zero."],
     "admin.app.builds.invalid.shell": ["Tre numeri, come 0.4.0."],
     "admin.app.builds.invalid.version": ["Tre numeri, come 1.4.0."],
@@ -42107,6 +42752,7 @@
     ],
     "admin.app.builds.new": ["Nuova build"],
     "admin.app.builds.new_title": ["Nuova build"],
+    "admin.app.builds.next_step": ["Passaggio successivo: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Ancora niente."],
     "admin.app.builds.no_start": [
       "Solo i proprietari e gli amministratori dell’organizzazione avviano le build, da una sessione con accesso effettuato."
@@ -42126,6 +42772,7 @@
     ],
     "admin.app.builds.platform": ["Piattaforma"],
     "admin.app.builds.progress": ["Avanzamento"],
+    "admin.app.builds.promotion": ["Inviata senza ricompilare"],
     "admin.app.builds.review": ["Revisione dello store"],
     "admin.app.builds.review.approved": ["Approvata"],
     "admin.app.builds.review.in_review": ["In revisione"],
@@ -42142,7 +42789,7 @@
     "admin.app.builds.saved": ["Bozza salvata."],
     "admin.app.builds.saving": ["Salvataggio…"],
     "admin.app.builds.shell_help": [
-      "La release dell’app openodeon che le macchine di build compilano, come 0.4.0."
+      "La release dell’app openodeon indicata dalla build, come 0.4.0. Vuoto: la release usata da questa installazione."
     ],
     "admin.app.builds.shell_version": ["Versione della shell dell’app"],
     "admin.app.builds.someone": ["qualcuno"],
@@ -42184,10 +42831,10 @@
     "admin.app.builds.state.building": ["In compilazione"],
     "admin.app.builds.state.built": ["Compilata"],
     "admin.app.builds.state.cancelled": ["Annullata"],
-    "admin.app.builds.state.claimed": ["Presa da un agente"],
+    "admin.app.builds.state.claimed": ["Presa da una macchina di build"],
     "admin.app.builds.state.draft": ["Bozza"],
     "admin.app.builds.state.failed": ["Non riuscita"],
-    "admin.app.builds.state.requested": ["In attesa di un agente"],
+    "admin.app.builds.state.requested": ["In attesa di una macchina di build"],
     "admin.app.builds.state.uploaded": ["Caricata"],
     "admin.app.builds.step.building": ["In compilazione"],
     "admin.app.builds.step.claimed": ["Presa da ", ["agent"]],
@@ -42195,14 +42842,22 @@
     "admin.app.builds.step.draft": ["Preparata"],
     "admin.app.builds.step.requested": ["Avviata"],
     "admin.app.builds.target": ["Carica su"],
+    "admin.app.builds.target.android.file": [
+      "un file firmato da scaricare, non caricato da nessuna parte"
+    ],
     "admin.app.builds.target.android.internal": ["il canale Play impostato in Identità"],
     "admin.app.builds.target.android.store": ["produzione Play, per la revisione"],
+    "admin.app.builds.target.file": ["Un file da scaricare"],
     "admin.app.builds.target.internal": ["Tester"],
+    "admin.app.builds.target.ios.file": [
+      "un file firmato da scaricare, non caricato da nessuna parte"
+    ],
     "admin.app.builds.target.ios.internal": ["TestFlight, test interni"],
     "admin.app.builds.target.ios.store": ["Revisione App Store"],
     "admin.app.builds.target.store": ["Revisione dello store"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": ["Build ", ["platform"]],
+    "admin.app.builds.to_steps": ["Torna ai passaggi"],
     "admin.app.builds.unsaved": ["Modifiche non salvate"],
     "admin.app.builds.version": ["Versione nello store"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -42309,9 +42964,7 @@
       "Con esse, un tocco sul link dell’app apre direttamente l’app Android, senza la pagina in mezzo. Copia l’impronta del certificato SHA-256 da Play Console > Test e rilascio > Integrità dell’app > Firma dell’app. Una per riga, al massimo quattro."
     ],
     "admin.app.identity.checklist": ["Prima di una build reale"],
-    "admin.app.identity.checklist_help": [
-      "Una build di prova richiede solo l’id dell’app e il suo nome. Una build per gli store richiede tutto ciò che segue."
-    ],
+    "admin.app.identity.checklist_help": ["Una build per gli store richiede tutto ciò che segue."],
     "admin.app.identity.discard": ["Scarta"],
     "admin.app.identity.display_name": ["Nome sotto l’icona"],
     "admin.app.identity.display_name_help": [
@@ -42401,6 +43054,136 @@
       "Tre numeri, come 1.4.0: ciò che mostrano gli store, salvo che una build ne indichi un’altra. Ogni build riceve anche un numero di build più alto di uno rispetto all’ultimo."
     ],
     "admin.app.identity.versions": ["Versione"],
+    "admin.app.lanes.again": ["Compila di nuovo"],
+    "admin.app.lanes.basics.android": [
+      "Scegli tu l’id dell’applicazione, ad esempio org.myfestival.app. Il primo caricamento dell’app su Google Play le assegna questo id. Quando l’app è nello store, non può più cambiare."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Scegli tu il bundle id, ad esempio org.myfestival.app. Viene registrato presso Apple nel passaggio successivo. Quando l’app è nello store, non può più cambiare."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Una macchina di build compila l’app ",
+      ["platform"],
+      " ",
+      ["appId"],
+      ", versione ",
+      ["version"],
+      " (",
+      ["build"],
+      "), la firma con la tua chiave di caricamento e conserva qui il file perché tu lo scarichi. Non viene caricato nulla."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Una macchina di build compila l’app ",
+      ["platform"],
+      " ",
+      ["appId"],
+      ", versione ",
+      ["version"],
+      " (",
+      ["build"],
+      "), la firma con il tuo account store e la carica su ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Una macchina di build invia per la revisione la build ",
+      ["platform"],
+      " ",
+      ["version"],
+      " (",
+      ["build"],
+      "), che è già ",
+      ["where"],
+      ". Non viene compilato nulla di nuovo."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "In Google Cloud, attiva la Google Play Android Developer API e crea un service account con una chiave JSON. Nella Play Console, in Utenti e autorizzazioni, invita il suo indirizzo con il diritto di rilasciare nei canali di test. Salva qui la chiave."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Crea tu l’app in Play Console. Google non lo lascia fare a nessun altro, e nessuna build può essere caricata finché l’app non esiste."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "In Users and Access, Integrations, crea una chiave del team con il ruolo App Manager e salvala qui. Il suo file si scarica una sola volta."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Iscriviti all’Apple Developer Program, se la tua organizzazione non l’ha ancora fatto."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Crea tu l’app in App Store Connect: Nuova app, con il bundle id ",
+      ["appId"],
+      ". Apple non lo lascia fare a nessun altro, e nessuna build può essere caricata finché l’app non esiste."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Registra il bundle id ",
+      ["appId"],
+      " presso Apple. Il pulsante lo fa con la chiave qui sopra; a mano, si trova in Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Registra presso Apple"],
+    "admin.app.lanes.connect.ios.registered": ["Registrato presso Apple."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple ha già questo bundle id."],
+    "admin.app.lanes.connect.ios.team": [
+      "Inserisci il tuo team id, mostrato in Membership details. L’app id è il numero in App Information in App Store Connect; può aspettare finché l’app non è disponibile nello store."
+    ],
+    "admin.app.lanes.continue": ["Continua"],
+    "admin.app.lanes.done": ["Fatto"],
+    "admin.app.lanes.download": ["Scarica ", ["name"]],
+    "admin.app.lanes.download_gone": [
+      "Il file non è più conservato: una build successiva l’ha sostituito."
+    ],
+    "admin.app.lanes.failed": ["Non riuscito"],
+    "admin.app.lanes.first": [
+      "Google Play accetta il primo file di una nuova app da una persona, mai da una macchina di build. Compila il file, scaricalo, poi caricalo nella Play Console in Test, Test interni, Crea nuova release. Le build successive vengono caricate per te."
+    ],
+    "admin.app.lanes.first_by_store": ["Google Play accetta già da qui le build di questa app."],
+    "admin.app.lanes.first_run": ["Compila il file"],
+    "admin.app.lanes.help": [
+      "Ogni piattaforma ha i suoi passaggi. Completa una piattaforma e poi l’altra, oppure lavora su entrambe."
+    ],
+    "admin.app.lanes.in_progress": ["Una build di questo passaggio è in corso."],
+    "admin.app.lanes.last_failed": ["L’ultima build di questo passaggio non è riuscita."],
+    "admin.app.lanes.next": ["Avanti"],
+    "admin.app.lanes.not_started": ["Non iniziato"],
+    "admin.app.lanes.open_build": ["Apri la build"],
+    "admin.app.lanes.optional": ["Facoltativo"],
+    "admin.app.lanes.progress": [["done"], " di ", ["total"], " passaggi"],
+    "admin.app.lanes.push.android": [
+      "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare ai telefoni Android. Aggiungilo prima di compilare l’app: una build Android include le sue impostazioni Firebase."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare agli iPhone. Puoi aggiungerlo in qualsiasi momento."
+    ],
+    "admin.app.lanes.review.android": [
+      "Invia per la revisione la build che è già nel canale di test di Play. Non viene compilato nulla di nuovo. Il file del primo caricamento deve essere stato rilasciato nel canale di test nella Play Console. Completa lì prima la scheda dell’app: descrizione, screenshot e risposte sulla privacy."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Invia per la revisione App Store la build che è già in TestFlight. Non viene compilato nulla di nuovo. Completa prima la scheda dell’app in App Store Connect: descrizione, screenshot e risposte sulla privacy."
+    ],
+    "admin.app.lanes.review_at.android": ["nel canale di test di Play"],
+    "admin.app.lanes.review_at.ios": ["in TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Prima fai il primo caricamento: per la revisione si invia una build che lo store ha già."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Prima compila per TestFlight: per la revisione si invia una build che lo store ha già."
+    ],
+    "admin.app.lanes.review_run": ["Invia per la revisione"],
+    "admin.app.lanes.review_sent": ["Revisione richiesta: attende una macchina di build."],
+    "admin.app.lanes.review_title": ["Inviare questa build per la revisione?"],
+    "admin.app.lanes.running": ["In corso"],
+    "admin.app.lanes.set_up": ["Configura ", ["platform"]],
+    "admin.app.lanes.step.basics": ["Dati di base dell’app"],
+    "admin.app.lanes.step.connect.android": ["Collega Google Play"],
+    "admin.app.lanes.step.connect.ios": ["Collega Apple"],
+    "admin.app.lanes.step.first": ["Primo caricamento, a mano"],
+    "admin.app.lanes.step.push": ["Notifiche"],
+    "admin.app.lanes.step.review.android": ["Invia per la revisione Play"],
+    "admin.app.lanes.step.review.ios": ["Invia per la revisione App Store"],
+    "admin.app.lanes.step.testers.ios": ["Build per TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Compila l’app, la firma e la carica su TestFlight. Aggiungi i tester in App Store Connect, in TestFlight."
+    ],
+    "admin.app.lanes.title": ["Porta l’app negli store"],
+    "admin.app.lanes.view": ["Vedi i passaggi"],
     "admin.app.navigation.add_more": ["Aggiungi una voce"],
     "admin.app.navigation.add_tab": ["Aggiungi una scheda"],
     "admin.app.navigation.edit": ["Modifica ", ["name"]],
@@ -43039,6 +43822,7 @@
     "admin.app.requirement.done": ["Fatto"],
     "admin.app.requirement.icon": ["Icona dell’app"],
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
+    "admin.app.requirement.open": ["Impostalo ora"],
     "admin.app.requirement.place.design": ["Tema"],
     "admin.app.requirement.place.identity": ["Identità"],
     "admin.app.requirement.place.store": ["Account degli store"],
@@ -43262,7 +44046,7 @@
     "admin.app.store_credentials.store_password": ["Password del keystore"],
     "admin.app.store_credentials.upload_key": ["Chiave di caricamento Android"],
     "admin.app.store_credentials.upload_key_help": [
-      "Il keystore con cui firmi i caricamenti su Play. Play App Signing conserva la chiave di firma dell’app."
+      "Firma ciò che viene caricato su Google Play. La prima build ne crea uno e lo conserva qui per le build successive. Se l’app è già su Google Play, salva invece il keystore di caricamento con cui è stata configurata."
     ],
     "admin.app.theme.colors": ["Colori"],
     "admin.app.theme.colors_help": [
@@ -43821,6 +44605,9 @@
     "admin.entries.tab": ["Questa edizione"],
     "admin.error.already_in_edition": ["È già nell’edizione."],
     "admin.error.already_on_lineup": ["Questo partecipante è già in cartellone."],
+    "admin.error.apple_refused": [
+      "Apple ha rifiutato la richiesta. Controlla che la chiave API di App Store Connect sia ancora valida e abbia il ruolo App Manager."
+    ],
     "admin.error.auth.already_invited": ["Questa persona è già stata invitata."],
     "admin.error.auth.already_member": ["Questa persona è già un membro."],
     "admin.error.auth.invalid_email": ["Inserisci un indirizzo email valido."],
@@ -43845,6 +44632,10 @@
       "La lista di check-in propria di una sessione resta finché la sessione vende biglietti. Modificala invece."
     ],
     "admin.error.block_not_found": ["Questo blocco non esiste più. Ricarica la pagina."],
+    "admin.error.build_already_promoted": ["Questa build è già stata inviata per la revisione."],
+    "admin.error.build_not_promotable": [
+      "Questa build non può essere inviata per la revisione: lo store non l’ha ancora."
+    ],
     "admin.error.code_exists": ["L’edizione ha già un codice con questo testo."],
     "admin.error.code_invalid": [
       "Questo codice non esiste nell’edizione, oppure non si può usare ora."
@@ -52347,8 +53138,13 @@
     "admin.activity_types.types_help": [
       "Elke activiteit kan een type hebben: haar velden en de rollen van haar deelnemers. Sleep om de volgorde in lijsten te wijzigen."
     ],
+    "admin.app.builds.advanced": ["Versies en buildnummer"],
+    "admin.app.builds.advanced_help": [
+      "Elk heeft een standaardwaarde die voor de meeste builds past. Wijzig er alleen een als een store erom vraagt."
+    ],
     "admin.app.builds.all_platforms": ["Alle platforms"],
     "admin.app.builds.all_states": ["Alle statussen"],
+    "admin.app.builds.all_steps": ["Elke stap van ", ["platform"], " is klaar."],
     "admin.app.builds.api_built_elsewhere": [
       "De apps in de stores zijn gebouwd met ",
       ["url"],
@@ -52382,7 +53178,7 @@
     ],
     "admin.app.builds.artifacts": ["Wat er is gebouwd"],
     "admin.app.builds.artifacts_help": [
-      "De bestanden blijven op de buildmachine of in de store; hun vingerafdrukken worden hier bewaard."
+      "De bestanden blijven op de buildmachine of in de store; hun vingerafdrukken worden hier bewaard. Een build die als bestand om te downloaden is gemaakt, bewaart hier ook zijn storebestand."
     ],
     "admin.app.builds.attempts": ["Poging ", ["count"]],
     "admin.app.builds.build_number": ["Buildnummer"],
@@ -52421,12 +53217,10 @@
       "Bouwt zonder te ondertekenen en uploadt niets: er is geen store-account nodig. Zo controleer je of de app met je inhoud gebouwd kan worden."
     ],
     "admin.app.builds.empty": ["Nog geen build."],
-    "admin.app.builds.empty_hint": [
-      "Begin met een proefbuild: die heeft geen store-account nodig en controleert of de app met je inhoud gebouwd kan worden."
-    ],
+    "admin.app.builds.empty_hint": ["De stappen hierboven maken de builds een voor een."],
     "admin.app.builds.failure": ["Waarom het mislukte"],
     "admin.app.builds.failure.agent_error": [
-      "De agent kreeg een onverwachte fout. De log bevat de foutmelding."
+      "De buildmachine kreeg een onverwachte fout. De log bevat de foutmelding."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "De buildmachine is tijdens het bouwen gestopt. Start een nieuwe build."
@@ -52449,25 +53243,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "De app kon niet worden gecompileerd. Het einde van de log zegt waarom."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "De store nam de build niet aan ter beoordeling. De log bevat het antwoord: vaak is de storevermelding onvolledig of is de build nog niet bij de store."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "De app is gebouwd, maar de store weigerde de upload. De log bevat het antwoord van de store: vaak een buildnummer dat al gebruikt is of een ontbrekend app-record."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "De agent kon het manifest van de build niet lezen: de agent is ouder dan deze versie van de server. Update de agent."
+      "De buildmachine kon het manifest van de build niet lezen: ze draait een oudere versie dan deze server. Laat het de beheerder weten."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "Het manifest dat de agent ontving, kwam niet overeen met de vingerafdruk. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
+      "Het manifest dat de buildmachine ontving, kwam niet overeen met de vingerafdruk. Start een nieuwe build; gebeurt het opnieuw, laat het de beheerder weten."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "De uitrol waar de build bij hoorde, is gestopt voordat een agent hem oppakte."
+      "De uitrol waar de build bij hoorde, is gestopt voordat een buildmachine hem oppakte."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "De buildmachine heeft andere versies van Xcode, de JDK, Node of fastlane dan de build vraagt. De log noemt ze."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "De build heeft een nieuwe Android-uploadsleutel gemaakt en kon die niet opslaan, dus er is niets ondertekend. Start een nieuwe build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "De build heeft de store bereikt, maar dat kon hier niet worden vastgelegd. Controleer hem in het store-account voordat je nog een build start."
     ],
     "admin.app.builds.failure_code": ["Code: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "Het ondertekende bestand is klaar. Download het en upload het in de console van de store."
+    ],
     "admin.app.builds.from_agent": [
       "Voorbereid door een AI-agent (",
       ["client"],
@@ -52486,6 +53289,7 @@
       ["when"],
       ". De build wacht tot iemand hem start."
     ],
+    "admin.app.builds.history": ["Alle builds"],
     "admin.app.builds.invalid.number": ["Een geheel getal groter dan nul."],
     "admin.app.builds.invalid.shell": ["Drie getallen, zoals 0.4.0."],
     "admin.app.builds.invalid.version": ["Drie getallen, zoals 1.4.0."],
@@ -52562,6 +53366,7 @@
     ],
     "admin.app.builds.new": ["Nieuwe build"],
     "admin.app.builds.new_title": ["Nieuwe build"],
+    "admin.app.builds.next_step": ["Volgende stap: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Nog niets."],
     "admin.app.builds.no_start": [
       "Alleen eigenaren en beheerders van de organisatie starten builds, vanuit een ingelogde sessie."
@@ -52581,6 +53386,7 @@
     ],
     "admin.app.builds.platform": ["Platform"],
     "admin.app.builds.progress": ["Voortgang"],
+    "admin.app.builds.promotion": ["Ingediend zonder opnieuw te bouwen"],
     "admin.app.builds.review": ["Beoordeling door de store"],
     "admin.app.builds.review.approved": ["Goedgekeurd"],
     "admin.app.builds.review.in_review": ["Wordt beoordeeld"],
@@ -52597,7 +53403,7 @@
     "admin.app.builds.saved": ["Concept opgeslagen."],
     "admin.app.builds.saving": ["Opslaan…"],
     "admin.app.builds.shell_help": [
-      "De release van de openodeon-app die de buildmachines bouwen, zoals 0.4.0."
+      "De release van de openodeon-app die de build noemt, zoals 0.4.0. Leeg: de release waarop deze installatie draait."
     ],
     "admin.app.builds.shell_version": ["Versie van de app-shell"],
     "admin.app.builds.someone": ["iemand"],
@@ -52639,10 +53445,10 @@
     "admin.app.builds.state.building": ["Wordt gebouwd"],
     "admin.app.builds.state.built": ["Gebouwd"],
     "admin.app.builds.state.cancelled": ["Geannuleerd"],
-    "admin.app.builds.state.claimed": ["Opgepakt door een agent"],
+    "admin.app.builds.state.claimed": ["Opgepakt door een buildmachine"],
     "admin.app.builds.state.draft": ["Concept"],
     "admin.app.builds.state.failed": ["Mislukt"],
-    "admin.app.builds.state.requested": ["Wacht op een agent"],
+    "admin.app.builds.state.requested": ["Wacht op een buildmachine"],
     "admin.app.builds.state.uploaded": ["Geüpload"],
     "admin.app.builds.step.building": ["Wordt gebouwd"],
     "admin.app.builds.step.claimed": ["Opgepakt door ", ["agent"]],
@@ -52650,14 +53456,22 @@
     "admin.app.builds.step.draft": ["Voorbereid"],
     "admin.app.builds.step.requested": ["Gestart"],
     "admin.app.builds.target": ["Uploaden naar"],
+    "admin.app.builds.target.android.file": [
+      "een ondertekend bestand om te downloaden, nergens geüpload"
+    ],
     "admin.app.builds.target.android.internal": ["de Play-track die bij Identiteit is ingesteld"],
     "admin.app.builds.target.android.store": ["Play-productie, ter beoordeling"],
+    "admin.app.builds.target.file": ["Een bestand om te downloaden"],
     "admin.app.builds.target.internal": ["Testers"],
+    "admin.app.builds.target.ios.file": [
+      "een ondertekend bestand om te downloaden, nergens geüpload"
+    ],
     "admin.app.builds.target.ios.internal": ["TestFlight, interne tests"],
     "admin.app.builds.target.ios.store": ["Beoordeling in de App Store"],
     "admin.app.builds.target.store": ["Beoordeling door de store"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": [["platform"], "-build"],
+    "admin.app.builds.to_steps": ["Terug naar de stappen"],
     "admin.app.builds.unsaved": ["Niet-opgeslagen wijzigingen"],
     "admin.app.builds.version": ["Storeversie"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -52766,9 +53580,7 @@
       "Hiermee opent een tik op de link van de app direct de Android-app, zonder de pagina ertussen. Kopieer de SHA-256-certificaatvingerafdruk uit Play Console > Testen en releasen > App-integriteit > App-ondertekening. Eén per regel, hoogstens vier."
     ],
     "admin.app.identity.checklist": ["Voor een echte build"],
-    "admin.app.identity.checklist_help": [
-      "Een proefbuild heeft alleen de id en de naam van de app nodig. Een build voor de stores heeft alles hieronder nodig."
-    ],
+    "admin.app.identity.checklist_help": ["Een build voor de stores heeft alles hieronder nodig."],
     "admin.app.identity.discard": ["Verwerpen"],
     "admin.app.identity.display_name": ["Naam onder het pictogram"],
     "admin.app.identity.display_name_help": [
@@ -52858,6 +53670,138 @@
       "Drie getallen, zoals 1.4.0: wat de stores tonen, tenzij een build een andere noemt. Elke build krijgt ook een buildnummer dat één hoger is dan het vorige."
     ],
     "admin.app.identity.versions": ["Versie"],
+    "admin.app.lanes.again": ["Opnieuw bouwen"],
+    "admin.app.lanes.basics.android": [
+      "Kies de applicatie-id zelf, bijvoorbeeld org.myfestival.app. De eerste upload van de app naar Google Play geeft de app deze id. Zodra de app in de store staat, kan hij niet meer veranderen."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Kies de bundle-id zelf, bijvoorbeeld org.myfestival.app. In de volgende stap wordt hij bij Apple geregistreerd. Zodra de app in de store staat, kan hij niet meer veranderen."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Een buildmachine bouwt de ",
+      ["platform"],
+      "-app ",
+      ["appId"],
+      ", versie ",
+      ["version"],
+      " (",
+      ["build"],
+      "), ondertekent die met je uploadsleutel en bewaart het bestand hier zodat je het kunt downloaden. Er wordt niets geüpload."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Een buildmachine bouwt de ",
+      ["platform"],
+      "-app ",
+      ["appId"],
+      ", versie ",
+      ["version"],
+      " (",
+      ["build"],
+      "), ondertekent die met je store-account en uploadt die naar ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Een buildmachine dient de ",
+      ["platform"],
+      "-build ",
+      ["version"],
+      " (",
+      ["build"],
+      "), die al ",
+      ["where"],
+      " staat, in ter beoordeling. Er wordt niets opnieuw gebouwd."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "Schakel in Google Cloud de Google Play Android Developer API in en maak een serviceaccount met een JSON-sleutel. Nodig in de Play Console, onder Gebruikers en rechten, het adres ervan uit met het recht om naar testtracks te releasen. Sla de sleutel hier op."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Maak de app zelf aan in de Play Console. Google laat dit door niemand anders doen, en er kan geen build worden geüpload voordat de app bestaat."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "Maak onder Users and Access, Integrations een teamsleutel met de rol App Manager en sla die hier op. Het bestand kan maar één keer worden gedownload."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Word lid van het Apple Developer Program, als je organisatie dat nog niet is."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Maak de app zelf aan in App Store Connect: Nieuwe app, met de bundle-id ",
+      ["appId"],
+      ". Apple laat dit door niemand anders doen, en er kan geen build worden geüpload voordat de app bestaat."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Registreer de bundle-id ",
+      ["appId"],
+      " bij Apple. De knop doet dat met de sleutel hierboven; met de hand kan het onder Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Bij Apple registreren"],
+    "admin.app.lanes.connect.ios.registered": ["Bij Apple geregistreerd."],
+    "admin.app.lanes.connect.ios.registered_already": ["Apple heeft deze bundle-id al."],
+    "admin.app.lanes.connect.ios.team": [
+      "Vul je team-id in, te vinden onder Membership details. De app-id is het nummer onder App Information in App Store Connect; dat kan wachten tot de app in de store staat."
+    ],
+    "admin.app.lanes.continue": ["Verdergaan"],
+    "admin.app.lanes.done": ["Klaar"],
+    "admin.app.lanes.download": [["name"], " downloaden"],
+    "admin.app.lanes.download_gone": [
+      "Het bestand wordt niet meer bewaard: een latere build heeft het vervangen."
+    ],
+    "admin.app.lanes.failed": ["Mislukt"],
+    "admin.app.lanes.first": [
+      "Google Play neemt het eerste bestand van een nieuwe app aan van een persoon, nooit van een buildmachine. Bouw het bestand, download het en upload het daarna in de Play Console onder Testen, Interne tests, Nieuwe release maken. De builds daarna worden voor je geüpload."
+    ],
+    "admin.app.lanes.first_by_store": [
+      "Google Play neemt de builds van deze app al van hieruit aan."
+    ],
+    "admin.app.lanes.first_run": ["Het bestand bouwen"],
+    "admin.app.lanes.help": [
+      "Elk platform heeft zijn eigen stappen. Rond eerst het ene platform af en dan het andere, of werk aan beide."
+    ],
+    "admin.app.lanes.in_progress": ["Er loopt een build van deze stap."],
+    "admin.app.lanes.last_failed": ["De laatste build van deze stap is mislukt."],
+    "admin.app.lanes.next": ["Volgende"],
+    "admin.app.lanes.not_started": ["Niet gestart"],
+    "admin.app.lanes.open_build": ["Build openen"],
+    "admin.app.lanes.optional": ["Optioneel"],
+    "admin.app.lanes.progress": [["done"], " van ", ["total"], " stappen"],
+    "admin.app.lanes.push.android": [
+      "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar Android-telefoons versturen. Voeg het toe voordat de app wordt gebouwd: een Android-build bevat zijn Firebase-instellingen."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar iPhones versturen. Je kunt het op elk moment toevoegen."
+    ],
+    "admin.app.lanes.review.android": [
+      "Dient de build die al op de Play-testtrack staat in ter beoordeling. Er wordt niets opnieuw gebouwd. Het bestand van de eerste upload moet in de Play Console op de testtrack zijn uitgebracht. Vul daar eerst de storevermelding in: beschrijving, schermafbeeldingen en de privacyantwoorden."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Dient de build die al in TestFlight staat in ter beoordeling door de App Store. Er wordt niets opnieuw gebouwd. Vul eerst de storevermelding in App Store Connect in: beschrijving, schermafbeeldingen en de privacyantwoorden."
+    ],
+    "admin.app.lanes.review_at.android": ["op de Play-testtrack"],
+    "admin.app.lanes.review_at.ios": ["in TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Doe eerst de eerste upload: ter beoordeling gaat een build die de store al heeft."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Bouw eerst voor TestFlight: ter beoordeling gaat een build die de store al heeft."
+    ],
+    "admin.app.lanes.review_run": ["Indienen ter beoordeling"],
+    "admin.app.lanes.review_sent": ["Beoordeling aangevraagd: ze wacht op een buildmachine."],
+    "admin.app.lanes.review_title": ["Deze build indienen ter beoordeling?"],
+    "admin.app.lanes.running": ["Bezig"],
+    "admin.app.lanes.set_up": [["platform"], " instellen"],
+    "admin.app.lanes.step.basics": ["Basisgegevens van de app"],
+    "admin.app.lanes.step.connect.android": ["Google Play koppelen"],
+    "admin.app.lanes.step.connect.ios": ["Apple koppelen"],
+    "admin.app.lanes.step.first": ["Eerste upload, met de hand"],
+    "admin.app.lanes.step.push": ["Meldingen"],
+    "admin.app.lanes.step.review.android": ["Indienen ter beoordeling door Play"],
+    "admin.app.lanes.step.review.ios": ["Indienen ter beoordeling door de App Store"],
+    "admin.app.lanes.step.testers.ios": ["Build voor TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Bouwt de app, ondertekent hem en uploadt hem naar TestFlight. Voeg je testers toe in App Store Connect, onder TestFlight."
+    ],
+    "admin.app.lanes.title": ["De app in de stores krijgen"],
+    "admin.app.lanes.view": ["Stappen bekijken"],
     "admin.app.navigation.add_more": ["Item toevoegen"],
     "admin.app.navigation.add_tab": ["Tab toevoegen"],
     "admin.app.navigation.edit": [["name"], " bewerken"],
@@ -53480,6 +54424,7 @@
     "admin.app.requirement.done": ["Klaar"],
     "admin.app.requirement.icon": ["App-pictogram"],
     "admin.app.requirement.ios_bundle_id": ["Bundle-id"],
+    "admin.app.requirement.open": ["Nu instellen"],
     "admin.app.requirement.place.design": ["Vormgeving"],
     "admin.app.requirement.place.identity": ["Identiteit"],
     "admin.app.requirement.place.store": ["Store-accounts"],
@@ -53701,7 +54646,7 @@
     "admin.app.store_credentials.store_password": ["Keystore-wachtwoord"],
     "admin.app.store_credentials.upload_key": ["Android-uploadsleutel"],
     "admin.app.store_credentials.upload_key_help": [
-      "De keystore waarmee je uploads naar Play ondertekent. Play App Signing bewaart de eigen ondertekeningssleutel van de app."
+      "Ondertekent wat naar Google Play wordt geüpload. De eerste build maakt er een en bewaart hem hier voor de volgende builds. Staat de app al op Google Play, sla dan de uploadkeystore op waarmee hij is ingesteld."
     ],
     "admin.app.theme.colors": ["Kleuren"],
     "admin.app.theme.colors_help": [
@@ -54254,6 +55199,9 @@
     "admin.entries.tab": ["Deze editie"],
     "admin.error.already_in_edition": ["Dit staat al in de editie."],
     "admin.error.already_on_lineup": ["Deze deelnemer staat al op de line-up."],
+    "admin.error.apple_refused": [
+      "Apple heeft het verzoek geweigerd. Controleer of de App Store Connect API-sleutel nog geldig is en de rol App Manager heeft."
+    ],
     "admin.error.auth.already_invited": ["Deze persoon is al uitgenodigd."],
     "admin.error.auth.already_member": ["Deze persoon is al lid."],
     "admin.error.auth.invalid_email": ["Voer een geldig e-mailadres in."],
@@ -54280,6 +55228,10 @@
       "De eigen check-inlijst van een sessie blijft bestaan zolang de sessie tickets verkoopt. Wijzig hem in plaats daarvan."
     ],
     "admin.error.block_not_found": ["Dit blok bestaat niet meer. Laad de pagina opnieuw."],
+    "admin.error.build_already_promoted": ["Deze build is al ter beoordeling ingediend."],
+    "admin.error.build_not_promotable": [
+      "Deze build kan niet ter beoordeling worden ingediend: de store heeft hem nog niet."
+    ],
     "admin.error.code_exists": ["De editie heeft al een code met deze tekst."],
     "admin.error.code_invalid": [
       "Deze code bestaat niet in de editie of kan nu niet worden gebruikt."
@@ -62802,8 +63754,13 @@
     "admin.activity_types.types_help": [
       "Cada atividade pode ter um tipo: os seus campos e as funções dos seus participantes. Arraste para mudar a ordem em que aparecem nas listas."
     ],
+    "admin.app.builds.advanced": ["Versões e número de build"],
+    "admin.app.builds.advanced_help": [
+      "Cada um tem um valor predefinido que serve para a maioria das builds. Altere um só quando uma loja o pedir."
+    ],
     "admin.app.builds.all_platforms": ["Todas as plataformas"],
     "admin.app.builds.all_states": ["Todos os estados"],
+    "admin.app.builds.all_steps": ["Todos os passos de ", ["platform"], " estão concluídos."],
     "admin.app.builds.api_built_elsewhere": [
       "As apps que já estão nas lojas foram criadas com ",
       ["url"],
@@ -62837,7 +63794,7 @@
     ],
     "admin.app.builds.artifacts": ["O que foi gerado"],
     "admin.app.builds.artifacts_help": [
-      "Os ficheiros ficam na máquina de build ou na loja; as suas impressões digitais ficam guardadas aqui."
+      "Os ficheiros ficam na máquina de build ou na loja, e as suas impressões digitais ficam guardadas aqui. Uma build feita como ficheiro para descarregar também guarda aqui o seu ficheiro de loja."
     ],
     "admin.app.builds.attempts": ["Tentativa ", ["count"]],
     "admin.app.builds.build_number": ["Número de build"],
@@ -62876,12 +63833,10 @@
       "Gera a build sem assinatura e não carrega nada: não é preciso conta de loja. É a forma de verificar se a aplicação compila com os seus conteúdos."
     ],
     "admin.app.builds.empty": ["Ainda não há builds."],
-    "admin.app.builds.empty_hint": [
-      "Comece com um ensaio: não precisa de conta de loja e verifica se a aplicação compila com os seus conteúdos."
-    ],
+    "admin.app.builds.empty_hint": ["Os passos acima fazem as builds uma a uma."],
     "admin.app.builds.failure": ["Porque falhou"],
     "admin.app.builds.failure.agent_error": [
-      "O agente encontrou um erro inesperado. O registo tem a mensagem."
+      "A máquina de build encontrou um erro inesperado. O registo tem a mensagem."
     ],
     "admin.app.builds.failure.agent_stopped": [
       "A máquina de builds foi parada durante a build. Inicie uma nova build."
@@ -62904,25 +63859,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "A aplicação não compilou. O fim do registo diz porquê."
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "A loja não aceitou a build para revisão. O registo tem a resposta dela: muitas vezes a ficha está incompleta ou a build ainda não chegou à loja."
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "A aplicação foi gerada, mas a loja recusou o carregamento. O registo tem a resposta da loja: muitas vezes um número de build já usado ou um registo da aplicação em falta."
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "O agente não conseguiu ler o manifesto da build: é mais antigo do que esta versão do servidor. Atualize o agente."
+      "A máquina de build não conseguiu ler o manifesto da build: corre uma versão mais antiga do que este servidor. Avise o operador."
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "O manifesto que o agente recebeu não correspondia à sua impressão digital. Inicie uma nova build; se voltar a acontecer, avise o operador."
+      "O manifesto que a máquina de build recebeu não correspondia à sua impressão digital. Inicie uma nova build; se voltar a acontecer, avise o operador."
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "A distribuição a que pertencia foi parada antes de um agente a assumir."
+      "A distribuição a que pertencia foi parada antes de uma máquina de build a assumir."
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "A máquina de build tem versões de Xcode, do JDK, do Node ou de fastlane diferentes das que a build pede. O registo indica-as."
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "A build criou uma nova chave de carregamento Android e não a conseguiu guardar, por isso não assinou nada. Inicie uma nova build."
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "A build chegou à loja, mas não foi possível registá-lo aqui. Verifique-a na conta da loja antes de iniciar outra build."
     ],
     "admin.app.builds.failure_code": ["Código: ", ["code"]],
+    "admin.app.builds.file_ready": [
+      "O ficheiro assinado está pronto. Descarregue-o e carregue-o na consola da loja."
+    ],
     "admin.app.builds.from_agent": [
       "Preparada por um agente de IA (",
       ["client"],
@@ -62941,6 +63905,7 @@
       ["when"],
       ". Aguarda que uma pessoa a inicie."
     ],
+    "admin.app.builds.history": ["Todas as builds"],
     "admin.app.builds.invalid.number": ["Um número inteiro superior a zero."],
     "admin.app.builds.invalid.shell": ["Três números, como 0.4.0."],
     "admin.app.builds.invalid.version": ["Três números, como 1.4.0."],
@@ -63017,6 +63982,7 @@
     ],
     "admin.app.builds.new": ["Nova build"],
     "admin.app.builds.new_title": ["Nova build"],
+    "admin.app.builds.next_step": ["Passo seguinte: ", ["step"]],
     "admin.app.builds.no_artifacts": ["Ainda nada."],
     "admin.app.builds.no_start": [
       "Só os proprietários e administradores da organização iniciam builds, a partir de uma sessão iniciada."
@@ -63036,6 +64002,7 @@
     ],
     "admin.app.builds.platform": ["Plataforma"],
     "admin.app.builds.progress": ["Progresso"],
+    "admin.app.builds.promotion": ["Enviada sem gerar de novo"],
     "admin.app.builds.review": ["Revisão da loja"],
     "admin.app.builds.review.approved": ["Aprovada"],
     "admin.app.builds.review.in_review": ["Em revisão"],
@@ -63052,7 +64019,7 @@
     "admin.app.builds.saved": ["Rascunho guardado."],
     "admin.app.builds.saving": ["A guardar…"],
     "admin.app.builds.shell_help": [
-      "A versão da aplicação openodeon que as máquinas de build geram, como 0.4.0."
+      "A versão da aplicação openodeon que a build indica, como 0.4.0. Vazio: a versão que esta instalação usa."
     ],
     "admin.app.builds.shell_version": ["Versão da shell da aplicação"],
     "admin.app.builds.someone": ["alguém"],
@@ -63094,10 +64061,10 @@
     "admin.app.builds.state.building": ["A gerar"],
     "admin.app.builds.state.built": ["Gerada"],
     "admin.app.builds.state.cancelled": ["Cancelada"],
-    "admin.app.builds.state.claimed": ["Assumida por um agente"],
+    "admin.app.builds.state.claimed": ["Assumida por uma máquina de build"],
     "admin.app.builds.state.draft": ["Rascunho"],
     "admin.app.builds.state.failed": ["Falhada"],
-    "admin.app.builds.state.requested": ["A aguardar um agente"],
+    "admin.app.builds.state.requested": ["A aguardar uma máquina de build"],
     "admin.app.builds.state.uploaded": ["Carregada"],
     "admin.app.builds.step.building": ["A gerar"],
     "admin.app.builds.step.claimed": ["Assumida por ", ["agent"]],
@@ -63105,14 +64072,22 @@
     "admin.app.builds.step.draft": ["Preparada"],
     "admin.app.builds.step.requested": ["Iniciada"],
     "admin.app.builds.target": ["Carregar para"],
+    "admin.app.builds.target.android.file": [
+      "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
+    ],
     "admin.app.builds.target.android.internal": ["a faixa do Play definida em Identidade"],
     "admin.app.builds.target.android.store": ["Produção do Play, para revisão"],
+    "admin.app.builds.target.file": ["Um ficheiro para descarregar"],
     "admin.app.builds.target.internal": ["Testadores"],
+    "admin.app.builds.target.ios.file": [
+      "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
+    ],
     "admin.app.builds.target.ios.internal": ["TestFlight, testes internos"],
     "admin.app.builds.target.ios.store": ["Revisão da App Store"],
     "admin.app.builds.target.store": ["Revisão da loja"],
     "admin.app.builds.title": [["platform"], " ", ["version"]],
     "admin.app.builds.title_draft": ["Build ", ["platform"]],
+    "admin.app.builds.to_steps": ["Voltar aos passos"],
     "admin.app.builds.unsaved": ["Alterações não guardadas"],
     "admin.app.builds.version": ["Versão na loja"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
@@ -63222,7 +64197,7 @@
     ],
     "admin.app.identity.checklist": ["Antes de uma build real"],
     "admin.app.identity.checklist_help": [
-      "Um ensaio só precisa do ID da aplicação e do seu nome. Uma build para as lojas precisa de tudo o que está abaixo."
+      "Uma build para as lojas precisa de tudo o que está abaixo."
     ],
     "admin.app.identity.discard": ["Descartar"],
     "admin.app.identity.display_name": ["Nome por baixo do ícone"],
@@ -63317,6 +64292,138 @@
       "Três números, como 1.4.0: o que as lojas mostram, salvo se uma build indicar outra. Cada build recebe também um número de build mais alto do que o anterior."
     ],
     "admin.app.identity.versions": ["Versão"],
+    "admin.app.lanes.again": ["Gerar de novo"],
+    "admin.app.lanes.basics.android": [
+      "Escolha o ID da aplicação, por exemplo org.myfestival.app. O primeiro carregamento da aplicação no Google Play atribui-lhe este ID. Depois de a aplicação estar na loja, não pode ser alterado."
+    ],
+    "admin.app.lanes.basics.ios": [
+      "Escolha o bundle ID, por exemplo org.myfestival.app. É registado na Apple no passo seguinte. Depois de a aplicação estar na loja, não pode ser alterado."
+    ],
+    "admin.app.lanes.confirm.file": [
+      "Uma máquina de build gera a aplicação ",
+      ["platform"],
+      " ",
+      ["appId"],
+      ", versão ",
+      ["version"],
+      " (",
+      ["build"],
+      "), assina-a com a sua chave de carregamento e guarda aqui o ficheiro para o descarregar. Nada é carregado."
+    ],
+    "admin.app.lanes.confirm.real": [
+      "Uma máquina de build gera a aplicação ",
+      ["platform"],
+      " ",
+      ["appId"],
+      ", versão ",
+      ["version"],
+      " (",
+      ["build"],
+      "), assina-a com a sua conta de loja e carrega-a para ",
+      ["target"],
+      "."
+    ],
+    "admin.app.lanes.confirm.review": [
+      "Uma máquina de build envia para revisão a build ",
+      ["platform"],
+      " ",
+      ["version"],
+      " (",
+      ["build"],
+      "), que já está ",
+      ["where"],
+      ". Nada é gerado de novo."
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "No Google Cloud, ative a Google Play Android Developer API e crie uma conta de serviço com uma chave JSON. Na Play Console, em Utilizadores e autorizações, convide o endereço dela com o direito de publicar em faixas de teste. Guarde a chave aqui."
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "Crie a aplicação na Play Console. A Google não deixa mais ninguém fazê-lo, e nenhuma build pode ser carregada enquanto a aplicação não existir."
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "Em Users and Access, Integrations, crie uma chave de equipa com a função App Manager e guarde-a aqui. O ficheiro só pode ser descarregado uma vez."
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "Adira ao Apple Developer Program, se a sua organização ainda não o fez."
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "Crie a aplicação no App Store Connect: Nova app, com o bundle ID ",
+      ["appId"],
+      ". A Apple não deixa mais ninguém fazê-lo, e nenhuma build pode ser carregada enquanto a aplicação não existir."
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "Registe o bundle ID ",
+      ["appId"],
+      " na Apple. O botão fá-lo com a chave acima; à mão, está em Identifiers."
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["Registar na Apple"],
+    "admin.app.lanes.connect.ios.registered": ["Registado na Apple."],
+    "admin.app.lanes.connect.ios.registered_already": ["A Apple já tem este bundle ID."],
+    "admin.app.lanes.connect.ios.team": [
+      "Introduza o ID da sua equipa, mostrado em Membership details. O ID da aplicação é o número em App Information no App Store Connect; pode ficar para quando a aplicação estiver disponível na loja."
+    ],
+    "admin.app.lanes.continue": ["Continuar"],
+    "admin.app.lanes.done": ["Feito"],
+    "admin.app.lanes.download": ["Descarregar ", ["name"]],
+    "admin.app.lanes.download_gone": [
+      "O ficheiro já não está guardado: uma build posterior substituiu-o."
+    ],
+    "admin.app.lanes.failed": ["Falhou"],
+    "admin.app.lanes.first": [
+      "O Google Play recebe o primeiro ficheiro de uma aplicação nova de uma pessoa, nunca de uma máquina de build. Gere o ficheiro, descarregue-o e depois carregue-o na Play Console em Testes, Testes internos, Criar nova versão. As builds seguintes são carregadas automaticamente."
+    ],
+    "admin.app.lanes.first_by_store": [
+      "O Google Play já recebe as builds desta aplicação a partir daqui."
+    ],
+    "admin.app.lanes.first_run": ["Gerar o ficheiro"],
+    "admin.app.lanes.help": [
+      "Cada plataforma tem os seus próprios passos. Conclua uma plataforma e depois a outra, ou avance nas duas."
+    ],
+    "admin.app.lanes.in_progress": ["Há uma build deste passo em curso."],
+    "admin.app.lanes.last_failed": ["A última build deste passo falhou."],
+    "admin.app.lanes.next": ["Seguinte"],
+    "admin.app.lanes.not_started": ["Não iniciado"],
+    "admin.app.lanes.open_build": ["Abrir a build"],
+    "admin.app.lanes.optional": ["Opcional"],
+    "admin.app.lanes.progress": [["done"], " de ", ["total"], " passos"],
+    "admin.app.lanes.push.android": [
+      "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para telemóveis Android. Adicione-a antes de gerar a aplicação: uma build Android inclui as suas definições do Firebase."
+    ],
+    "admin.app.lanes.push.ios": [
+      "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para iPhones. Pode adicioná-la em qualquer altura."
+    ],
+    "admin.app.lanes.review.android": [
+      "Envia para revisão a build que já está na faixa de teste do Play. Nada é gerado de novo. O ficheiro do primeiro carregamento tem de ter sido publicado na faixa de teste na Play Console. Preencha aí primeiro a ficha: descrição, capturas de ecrã e as respostas sobre privacidade."
+    ],
+    "admin.app.lanes.review.ios": [
+      "Envia para revisão da App Store a build que já está no TestFlight. Nada é gerado de novo. Preencha primeiro a ficha no App Store Connect: descrição, capturas de ecrã e as respostas sobre privacidade."
+    ],
+    "admin.app.lanes.review_at.android": ["na faixa de teste do Play"],
+    "admin.app.lanes.review_at.ios": ["no TestFlight"],
+    "admin.app.lanes.review_needs.android": [
+      "Faça primeiro o primeiro carregamento: para revisão envia-se uma build que a loja já tem."
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "Gere primeiro a build para o TestFlight: para revisão envia-se uma build que a loja já tem."
+    ],
+    "admin.app.lanes.review_run": ["Enviar para revisão"],
+    "admin.app.lanes.review_sent": ["Revisão pedida: aguarda uma máquina de build."],
+    "admin.app.lanes.review_title": ["Enviar esta build para revisão?"],
+    "admin.app.lanes.running": ["Em curso"],
+    "admin.app.lanes.set_up": ["Configurar ", ["platform"]],
+    "admin.app.lanes.step.basics": ["Dados básicos da aplicação"],
+    "admin.app.lanes.step.connect.android": ["Ligar o Google Play"],
+    "admin.app.lanes.step.connect.ios": ["Ligar a Apple"],
+    "admin.app.lanes.step.first": ["Primeiro carregamento, à mão"],
+    "admin.app.lanes.step.push": ["Notificações"],
+    "admin.app.lanes.step.review.android": ["Enviar para revisão do Play"],
+    "admin.app.lanes.step.review.ios": ["Enviar para revisão da App Store"],
+    "admin.app.lanes.step.testers.ios": ["Build para o TestFlight"],
+    "admin.app.lanes.testers.ios": [
+      "Gera a aplicação, assina-a e carrega-a para o TestFlight. Adicione os seus testadores no App Store Connect, em TestFlight."
+    ],
+    "admin.app.lanes.title": ["Pôr a aplicação nas lojas"],
+    "admin.app.lanes.view": ["Ver os passos"],
     "admin.app.navigation.add_more": ["Adicionar uma entrada"],
     "admin.app.navigation.add_tab": ["Adicionar um separador"],
     "admin.app.navigation.edit": ["Editar ", ["name"]],
@@ -63947,6 +65054,7 @@
     "admin.app.requirement.done": ["Feito"],
     "admin.app.requirement.icon": ["Ícone da aplicação"],
     "admin.app.requirement.ios_bundle_id": ["Bundle ID"],
+    "admin.app.requirement.open": ["Definir agora"],
     "admin.app.requirement.place.design": ["Design"],
     "admin.app.requirement.place.identity": ["Identidade"],
     "admin.app.requirement.place.store": ["Contas das lojas"],
@@ -64168,7 +65276,7 @@
     "admin.app.store_credentials.store_password": ["Palavra-passe da keystore"],
     "admin.app.store_credentials.upload_key": ["Chave de carregamento Android"],
     "admin.app.store_credentials.upload_key_help": [
-      "A keystore com que assina os carregamentos para o Play. A Play App Signing guarda a chave de assinatura da própria aplicação."
+      "Assina o que é carregado no Google Play. A primeira build cria um e guarda-o aqui para as builds seguintes. Se a aplicação já estiver no Google Play, guarde antes o keystore de carregamento com que foi configurada."
     ],
     "admin.app.theme.colors": ["Cores"],
     "admin.app.theme.colors_help": [
@@ -64723,6 +65831,9 @@
     "admin.entries.tab": ["Esta edição"],
     "admin.error.already_in_edition": ["Isto já está na edição."],
     "admin.error.already_on_lineup": ["Este participante já está no cartaz."],
+    "admin.error.apple_refused": [
+      "A Apple recusou o pedido. Verifique se a chave de API do App Store Connect ainda é válida e tem a função App Manager."
+    ],
     "admin.error.auth.already_invited": ["Esta pessoa já foi convidada."],
     "admin.error.auth.already_member": ["Esta pessoa já é membro."],
     "admin.error.auth.invalid_email": ["Introduza um endereço de email válido."],
@@ -64745,6 +65856,10 @@
       "A lista de check-in própria de uma sessão mantém-se enquanto a sessão vender bilhetes. Altere-a em vez disso."
     ],
     "admin.error.block_not_found": ["Este bloco já não existe. Recarregue a página."],
+    "admin.error.build_already_promoted": ["Esta build já foi enviada para revisão."],
+    "admin.error.build_not_promotable": [
+      "Esta build não pode ser enviada para revisão: a loja ainda não a tem."
+    ],
     "admin.error.code_exists": ["A edição já tem um código com este texto."],
     "admin.error.code_invalid": ["Este código não existe na edição ou não pode ser usado agora."],
     "admin.error.code_limit": [
@@ -73204,8 +74319,13 @@
     "admin.activity_types.types_help": [
       "[Éåçĥ åçţîṽîţý çåñ ĥåṽé å ţýþé: îţš ƒîéļðš åñð ţĥé ŕöļéš öƒ îţš þåŕţîçîþåñţš. Ðŕåĝ ţö çĥåñĝé ţĥé öŕðéŕ ļîšţš šĥöŵ ţĥéɱ îñ. one two three four five six seven eight nine ten eleven]"
     ],
+    "admin.app.builds.advanced": ["[Ṽéŕšîöñš åñð ƀûîļð ñûɱƀéŕ one two three]"],
+    "admin.app.builds.advanced_help": [
+      "[Éåçĥ ĥåš å ðéƒåûļţ ţĥåţ šûîţš ɱöšţ ƀûîļðš. Çĥåñĝé öñé öñļý ŵĥéñ å šţöŕé åšķš ƒöŕ îţ. one two three four five six seven eight]"
+    ],
     "admin.app.builds.all_platforms": ["[Åļļ þļåţƒöŕɱš one two]"],
     "admin.app.builds.all_states": ["[Åļļ šţåţéš one two]"],
+    "admin.app.builds.all_steps": ["[Éṽéŕý šţéþ öƒ ", ["platform"], " îš ðöñé. one two three]"],
     "admin.app.builds.api_built_elsewhere": [
       "[Åþþš åļŕéåðý îñ šţöŕéš ŵéŕé ƀûîļţ öñ ",
       ["url"],
@@ -73241,7 +74361,7 @@
     ],
     "admin.app.builds.artifacts": ["[Ŵĥåţ îţ ƀûîļţ one two]"],
     "admin.app.builds.artifacts_help": [
-      "[Ţĥé ƒîļéš šţåý öñ ţĥé ƀûîļð ɱåçĥîñé öŕ îñ ţĥé šţöŕé; ţĥéîŕ ƒîñĝéŕþŕîñţš åŕé ķéþţ ĥéŕé. one two three four five six seven eight]"
+      "[Ţĥé ƒîļéš šţåý öñ ţĥé ƀûîļð ɱåçĥîñé öŕ îñ ţĥé šţöŕé, åñð ţĥéîŕ ƒîñĝéŕþŕîñţš åŕé ķéþţ ĥéŕé. Å ƀûîļð ɱåðé åš å ƒîļé ţö ðöŵñļöåð ķééþš îţš šţöŕé ƒîļé ĥéŕé ţöö. one two three four five six seven eight nine ten eleven twelve thirteen]"
     ],
     "admin.app.builds.attempts": ["[Åţţéɱþţ ", ["count"], " one two]"],
     "admin.app.builds.build_number": ["[Ɓûîļð ñûɱƀéŕ one two]"],
@@ -73281,11 +74401,11 @@
     ],
     "admin.app.builds.empty": ["[Ñö ƀûîļð ýéţ. one two]"],
     "admin.app.builds.empty_hint": [
-      "[Šţåŕţ ŵîţĥ å ðŕý ŕûñ: îţ ñééðš ñö šţöŕé åççöûñţ åñð çĥéçķš ţĥé åþþ ƀûîļðš ŵîţĥ ýöûŕ çöñţéñţ. one two three four five six seven eight]"
+      "[Ţĥé šţéþš åƀöṽé ɱåķé ţĥé ƀûîļðš öñé ƀý öñé. one two three four]"
     ],
     "admin.app.builds.failure": ["[Ŵĥý îţ ƒåîļéð one two]"],
     "admin.app.builds.failure.agent_error": [
-      "[Ţĥé åĝéñţ ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six]"
+      "[Ţĥé ƀûîļð ɱåçĥîñé ĥîţ åñ éŕŕöŕ îţ ðîð ñöţ éẋþéçţ. Ţĥé ļöĝ ĥåš îţš ɱéššåĝé. one two three four five six seven]"
     ],
     "admin.app.builds.failure.agent_stopped": [
       "[Ţĥé ƀûîļð ɱåçĥîñé ŵåš šţöþþéð ŵĥîļé ƀûîļðîñĝ îţ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six]"
@@ -73308,25 +74428,34 @@
     "admin.app.builds.failure.lane_dry_run_failed": [
       "[Ţĥé åþþ ðîð ñöţ çöɱþîļé. Ţĥé éñð öƒ ţĥé ļöĝ šåýš ŵĥý. one two three four five]"
     ],
+    "admin.app.builds.failure.lane_promote_failed": [
+      "[Ţĥé šţöŕé ŕéƒûšéð ţö ţåķé ţĥé ƀûîļð ƒöŕ ŕéṽîéŵ. Ţĥé ļöĝ ĥåš îţš åñšŵéŕ: öƒţéñ ţĥé ļîšţîñĝ îš îñçöɱþļéţé, öŕ ţĥé ƀûîļð îš ñöţ åţ ţĥé šţöŕé ýéţ. one two three four five six seven eight nine ten eleven twelve]"
+    ],
     "admin.app.builds.failure.lane_upload_failed": [
       "[Ţĥé åþþ ŵåš ƀûîļţ ƀûţ ţĥé šţöŕé ŕéƒûšéð ţĥé ûþļöåð. Ţĥé ļöĝ ĥåš ţĥé šţöŕé'š åñšŵéŕ: öƒţéñ å ƀûîļð ñûɱƀéŕ åļŕéåðý ûšéð öŕ å ɱîššîñĝ åþþ ŕéçöŕð. one two three four five six seven eight nine ten eleven twelve]"
     ],
     "admin.app.builds.failure.manifest_invalid": [
-      "[Ţĥé åĝéñţ çöûļð ñöţ ŕéåð ţĥé ƀûîļð'š ɱåñîƒéšţ: îţ îš öļðéŕ ţĥåñ ţĥîš ṽéŕšîöñ öƒ ţĥé šéŕṽéŕ. Ûþðåţé ţĥé åĝéñţ. one two three four five six seven eight nine]"
+      "[Ţĥé ƀûîļð ɱåçĥîñé çöûļð ñöţ ŕéåð ţĥé ƀûîļð'š ɱåñîƒéšţ: îţ ŕûñš åñ öļðéŕ ṽéŕšîöñ ţĥåñ ţĥîš šéŕṽéŕ. Ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten]"
     ],
     "admin.app.builds.failure.manifest_mismatch": [
-      "[Ţĥé ɱåñîƒéšţ ţĥé åĝéñţ ŕéçéîṽéð ðîð ñöţ ɱåţçĥ îţš ƒîñĝéŕþŕîñţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
+      "[Ţĥé ɱåñîƒéšţ ţĥé ƀûîļð ɱåçĥîñé ŕéçéîṽéð ðîð ñöţ ɱåţçĥ îţš ƒîñĝéŕþŕîñţ. Šţåŕţ å ñéŵ ƀûîļð; îƒ îţ ĥåþþéñš åĝåîñ, ţéļļ ţĥé öþéŕåţöŕ. one two three four five six seven eight nine ten eleven]"
     ],
     "admin.app.builds.failure.rollout_stopped": [
-      "[Ţĥé ŕöļļöûţ îţ ƀéļöñĝéð ţö ŵåš šţöþþéð ƀéƒöŕé åñ åĝéñţ ţööķ îţ. one two three four five six]"
+      "[Ţĥé ŕöļļöûţ îţ ƀéļöñĝéð ţö ŵåš šţöþþéð ƀéƒöŕé å ƀûîļð ɱåçĥîñé ţööķ îţ. one two three four five six seven]"
     ],
     "admin.app.builds.failure.toolchain_mismatch": [
       "[Ţĥé ƀûîļð ɱåçĥîñé ĥåš öţĥéŕ ṽéŕšîöñš öƒ Ẋçöðé, ţĥé ĴÐĶ, Ñöðé öŕ ƒåšţļåñé ţĥåñ ţĥé ƀûîļð åšķš ƒöŕ. Ţĥé ļöĝ ñåɱéš ţĥéɱ. one two three four five six seven eight nine ten]"
+    ],
+    "admin.app.builds.failure.upload_key_not_stored": [
+      "[Ţĥé ƀûîļð ɱåðé å ñéŵ Åñðŕöîð ûþļöåð ķéý åñð çöûļð ñöţ šţöŕé îţ, šö îţ šîĝñéð ñöţĥîñĝ. Šţåŕţ å ñéŵ ƀûîļð. one two three four five six seven eight nine]"
     ],
     "admin.app.builds.failure.uploaded_not_recorded": [
       "[Ţĥé ƀûîļð ŕéåçĥéð ţĥé šţöŕé, ƀûţ ţĥîš çöûļð ñöţ ƀé ŕéçöŕðéð ĥéŕé. Çĥéçķ îţ îñ ţĥé šţöŕé åççöûñţ ƀéƒöŕé šţåŕţîñĝ åñöţĥéŕ ƀûîļð. one two three four five six seven eight nine ten eleven]"
     ],
     "admin.app.builds.failure_code": ["[Çöðé: ", ["code"], " one]"],
+    "admin.app.builds.file_ready": [
+      "[Ţĥé šîĝñéð ƒîļé îš ŕéåðý. Ðöŵñļöåð îţ åñð ûþļöåð îţ îñ ţĥé šţöŕé'š çöñšöļé. one two three four five six seven]"
+    ],
     "admin.app.builds.from_agent": [
       "[Þŕéþåŕéð ƀý åñ ÅÎ åĝéñţ (",
       ["client"],
@@ -73345,6 +74474,7 @@
       ["when"],
       ". Îţ ŵåîţš ƒöŕ å þéŕšöñ ţö šţåŕţ îţ. one two three four five six seven]"
     ],
+    "admin.app.builds.history": ["[Åļļ ƀûîļðš one two]"],
     "admin.app.builds.invalid.number": ["[Å ŵĥöļé ñûɱƀéŕ åƀöṽé žéŕö. one two three]"],
     "admin.app.builds.invalid.shell": ["[Ţĥŕéé ñûɱƀéŕš, ļîķé 0.4.0. one two three]"],
     "admin.app.builds.invalid.version": ["[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0. one two three]"],
@@ -73427,6 +74557,7 @@
     ],
     "admin.app.builds.new": ["[Ñéŵ ƀûîļð one two]"],
     "admin.app.builds.new_title": ["[Ñéŵ ƀûîļð one two]"],
+    "admin.app.builds.next_step": ["[Ñéẋţ šţéþ: ", ["step"], " one two]"],
     "admin.app.builds.no_artifacts": ["[Ñöţĥîñĝ ýéţ. one two]"],
     "admin.app.builds.no_start": [
       "[Öñļý ţĥé öŕĝåñîžåţîöñ'š öŵñéŕš åñð åðɱîñš šţåŕţ ƀûîļðš, ƒŕöɱ å šîĝñéð-îñ šéššîöñ. one two three four five six seven]"
@@ -73448,6 +74579,7 @@
     ],
     "admin.app.builds.platform": ["[Þļåţƒöŕɱ one two]"],
     "admin.app.builds.progress": ["[Þŕöĝŕéšš one two]"],
+    "admin.app.builds.promotion": ["[Šéñţ ŵîţĥöûţ ŕéƀûîļðîñĝ one two three]"],
     "admin.app.builds.review": ["[Šţöŕé ŕéṽîéŵ one two]"],
     "admin.app.builds.review.approved": ["[Åþþŕöṽéð one two]"],
     "admin.app.builds.review.in_review": ["[Îñ ŕéṽîéŵ one two]"],
@@ -73464,7 +74596,7 @@
     "admin.app.builds.saved": ["[Ðŕåƒţ šåṽéð. one two]"],
     "admin.app.builds.saving": ["[Šåṽîñĝ… one]"],
     "admin.app.builds.shell_help": [
-      "[Ţĥé ŕéļéåšé öƒ ţĥé öþéñöðéöñ åþþ ţĥé ƀûîļð ɱåçĥîñéš ƀûîļð, ļîķé 0.4.0. one two three four five six seven]"
+      "[Ţĥé ŕéļéåšé öƒ ţĥé öþéñöðéöñ åþþ ţĥé ƀûîļð ñåɱéš, ļîķé 0.4.0. Éɱþţý: ţĥé ŕéļéåšé ţĥîš îñšţåļļ ŕûñš. one two three four five six seven eight nine]"
     ],
     "admin.app.builds.shell_version": ["[Åþþ šĥéļļ ṽéŕšîöñ one two]"],
     "admin.app.builds.someone": ["[šöɱéöñé one]"],
@@ -73508,10 +74640,10 @@
     "admin.app.builds.state.building": ["[Ɓûîļðîñĝ one two]"],
     "admin.app.builds.state.built": ["[Ɓûîļţ one]"],
     "admin.app.builds.state.cancelled": ["[Çåñçéļļéð one two]"],
-    "admin.app.builds.state.claimed": ["[Ţåķéñ ƀý åñ åĝéñţ one two]"],
+    "admin.app.builds.state.claimed": ["[Å ƀûîļð ɱåçĥîñé ţööķ îţ one two three]"],
     "admin.app.builds.state.draft": ["[Ðŕåƒţ one]"],
     "admin.app.builds.state.failed": ["[Ƒåîļéð one]"],
-    "admin.app.builds.state.requested": ["[Ŵåîţîñĝ ƒöŕ åñ åĝéñţ one two three]"],
+    "admin.app.builds.state.requested": ["[Ŵåîţîñĝ ƒöŕ å ƀûîļð ɱåçĥîñé one two three]"],
     "admin.app.builds.state.uploaded": ["[Ûþļöåðéð one two]"],
     "admin.app.builds.step.building": ["[Ɓûîļðîñĝ one two]"],
     "admin.app.builds.step.claimed": ["[Ţåķéñ ƀý ", ["agent"], " one two]"],
@@ -73519,14 +74651,22 @@
     "admin.app.builds.step.draft": ["[Þŕéþåŕéð one two]"],
     "admin.app.builds.step.requested": ["[Šţåŕţéð one]"],
     "admin.app.builds.target": ["[Ûþļöåð ţö one two]"],
+    "admin.app.builds.target.android.file": [
+      "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
+    ],
     "admin.app.builds.target.android.internal": ["[ţĥé Þļåý ţŕåçķ šéţ îñ Îðéñţîţý one two three]"],
     "admin.app.builds.target.android.store": ["[Þļåý þŕöðûçţîöñ, ƒöŕ ŕéṽîéŵ one two three]"],
+    "admin.app.builds.target.file": ["[Å ƒîļé ţö ðöŵñļöåð one two three]"],
     "admin.app.builds.target.internal": ["[Ţéšţéŕš one]"],
+    "admin.app.builds.target.ios.file": [
+      "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
+    ],
     "admin.app.builds.target.ios.internal": ["[ŢéšţƑļîĝĥţ, îñţéŕñåļ ţéšţîñĝ one two three]"],
     "admin.app.builds.target.ios.store": ["[Åþþ Šţöŕé ŕéṽîéŵ one two]"],
     "admin.app.builds.target.store": ["[Šţöŕé ŕéṽîéŵ one two]"],
     "admin.app.builds.title": ["[", ["platform"], " ", ["version"], " one]"],
     "admin.app.builds.title_draft": ["[", ["platform"], " ƀûîļð one]"],
+    "admin.app.builds.to_steps": ["[Ɓåçķ ţö ţĥé šţéþš one two]"],
     "admin.app.builds.unsaved": ["[Ûñšåṽéð çĥåñĝéš one two]"],
     "admin.app.builds.version": ["[Šţöŕé ṽéŕšîöñ one two]"],
     "admin.app.builds.version_build": ["[", ["version"], " (", ["build"], ") one]"],
@@ -73642,7 +74782,7 @@
     ],
     "admin.app.identity.checklist": ["[Ɓéƒöŕé å ŕéåļ ƀûîļð one two three]"],
     "admin.app.identity.checklist_help": [
-      "[Å ðŕý ŕûñ ñééðš öñļý ţĥé åþþ'š îð åñð îţš ñåɱé. Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five six seven eight]"
+      "[Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five]"
     ],
     "admin.app.identity.discard": ["[Ðîšçåŕð one]"],
     "admin.app.identity.display_name": ["[Ñåɱé ûñðéŕ ţĥé îçöñ one two three]"],
@@ -73741,6 +74881,142 @@
       "[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0: ŵĥåţ ţĥé šţöŕéš šĥöŵ, ûñļéšš å ƀûîļð ñåɱéš åñöţĥéŕ. Éåçĥ ƀûîļð åļšö ĝéţš å ƀûîļð ñûɱƀéŕ öñé ĥîĝĥéŕ ţĥåñ ţĥé ļåšţ. one two three four five six seven eight nine ten eleven twelve]"
     ],
     "admin.app.identity.versions": ["[Ṽéŕšîöñ one]"],
+    "admin.app.lanes.again": ["[Ɓûîļð åĝåîñ one two]"],
+    "admin.app.lanes.basics.android": [
+      "[Çĥööšé ţĥé åþþļîçåţîöñ îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Ţĥé åþþ'š ƒîŕšţ ûþļöåð ţö Ĝööĝļé Þļåý ĝîṽéš îţ ţĥîš îð. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.lanes.basics.ios": [
+      "[Çĥööšé ţĥé ƀûñðļé îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Îţ îš ŕéĝîšţéŕéð ŵîţĥ Åþþļé îñ ţĥé ñéẋţ šţéþ. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve]"
+    ],
+    "admin.app.lanes.confirm.file": [
+      "[Å ƀûîļð ɱåçĥîñé ƀûîļðš ţĥé ",
+      ["platform"],
+      " åþþ ",
+      ["appId"],
+      ", ṽéŕšîöñ ",
+      ["version"],
+      " (",
+      ["build"],
+      "), šîĝñš îţ ŵîţĥ ýöûŕ ûþļöåð ķéý åñð ķééþš ţĥé ƒîļé ĥéŕé ƒöŕ ýöû ţö ðöŵñļöåð. Ñöţĥîñĝ îš ûþļöåðéð. one two three four five six seven eight nine ten eleven twelve]"
+    ],
+    "admin.app.lanes.confirm.real": [
+      "[Å ƀûîļð ɱåçĥîñé ƀûîļðš ţĥé ",
+      ["platform"],
+      " åþþ ",
+      ["appId"],
+      ", ṽéŕšîöñ ",
+      ["version"],
+      " (",
+      ["build"],
+      "), šîĝñš îţ ŵîţĥ ýöûŕ šţöŕé åççöûñţ åñð ûþļöåðš îţ ţö ",
+      ["target"],
+      ". one two three four five six seven eight nine]"
+    ],
+    "admin.app.lanes.confirm.review": [
+      "[Å ƀûîļð ɱåçĥîñé šéñðš ţĥé ",
+      ["platform"],
+      " ƀûîļð ",
+      ["version"],
+      " (",
+      ["build"],
+      "), ŵĥîçĥ îš åļŕéåðý åţ ",
+      ["where"],
+      ", ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. one two three four five six seven eight]"
+    ],
+    "admin.app.lanes.connect.android.account": [
+      "[Îñ Ĝööĝļé Çļöûð, éñåƀļé ţĥé Ĝööĝļé Þļåý Åñðŕöîð Ðéṽéļöþéŕ ÅÞÎ åñð çŕéåţé å šéŕṽîçé åççöûñţ ŵîţĥ å ĴŠÖÑ ķéý. Îñ ţĥé Þļåý Çöñšöļé, ûñðéŕ Ûšéŕš åñð þéŕɱîššîöñš, îñṽîţé îţš åððŕéšš ŵîţĥ ţĥé ŕîĝĥţ ţö ŕéļéåšé ţö ţéšţîñĝ ţŕåçķš. Šţöŕé ţĥé ķéý ĥéŕé. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+    ],
+    "admin.app.lanes.connect.android.app": [
+      "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ ţĥé Þļåý Çöñšöļé. Ĝööĝļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven]"
+    ],
+    "admin.app.lanes.connect.ios.key": [
+      "[Ûñðéŕ Ûšéŕš åñð Åççéšš, Îñţéĝŕåţîöñš, çŕéåţé å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé åñð šţöŕé îţ ĥéŕé. Îţš ƒîļé ðöŵñļöåðš öñçé. one two three four five six seven eight nine ten eleven]"
+    ],
+    "admin.app.lanes.connect.ios.program": [
+      "[Ĵöîñ ţĥé Åþþļé Ðéṽéļöþéŕ Þŕöĝŕåɱ, îƒ ýöûŕ öŕĝåñîžåţîöñ ĥåš ñöţ ýéţ. one two three four five six]"
+    ],
+    "admin.app.lanes.connect.ios.record": [
+      "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ Åþþ Šţöŕé Çöññéçţ: Ñéŵ Åþþ, ŵîţĥ ţĥé ƀûñðļé îð ",
+      ["appId"],
+      ". Åþþļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.lanes.connect.ios.register": [
+      "[Ŕéĝîšţéŕ ţĥé ƀûñðļé îð ",
+      ["appId"],
+      " ŵîţĥ Åþþļé. Ţĥé ƀûţţöñ ðöéš îţ ŵîţĥ ţĥé ķéý åƀöṽé; ƀý ĥåñð, îţ îš ûñðéŕ Îðéñţîƒîéŕš. one two three four five six seven eight nine]"
+    ],
+    "admin.app.lanes.connect.ios.register_run": ["[Ŕéĝîšţéŕ ŵîţĥ Åþþļé one two three]"],
+    "admin.app.lanes.connect.ios.registered": ["[Ŕéĝîšţéŕéð ŵîţĥ Åþþļé. one two three]"],
+    "admin.app.lanes.connect.ios.registered_already": [
+      "[Åþþļé åļŕéåðý ĥåš ţĥîš ƀûñðļé îð. one two three four]"
+    ],
+    "admin.app.lanes.connect.ios.team": [
+      "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. Ţĥé åþþ îð îš ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ; îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.lanes.continue": ["[Çöñţîñûé one two]"],
+    "admin.app.lanes.done": ["[Ðöñé one]"],
+    "admin.app.lanes.download": ["[Ðöŵñļöåð ", ["name"], " one two]"],
+    "admin.app.lanes.download_gone": [
+      "[Ţĥé ƒîļé îš ñö ļöñĝéŕ ķéþţ: å ļåţéŕ ƀûîļð ŕéþļåçéð îţ. one two three four five]"
+    ],
+    "admin.app.lanes.failed": ["[Ƒåîļéð one]"],
+    "admin.app.lanes.first": [
+      "[Ĝööĝļé Þļåý ţåķéš ţĥé ƒîŕšţ ƒîļé öƒ å ñéŵ åþþ ƒŕöɱ å þéŕšöñ, ñéṽéŕ ƒŕöɱ å ƀûîļð ɱåçĥîñé. Ɓûîļð ţĥé ƒîļé, ðöŵñļöåð îţ, ţĥéñ ûþļöåð îţ îñ ţĥé Þļåý Çöñšöļé ûñðéŕ Ţéšţîñĝ, Îñţéŕñåļ ţéšţîñĝ, Çŕéåţé ñéŵ ŕéļéåšé. Ţĥé ƀûîļðš åƒţéŕ îţ åŕé ûþļöåðéð ƒöŕ ýöû. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen]"
+    ],
+    "admin.app.lanes.first_by_store": [
+      "[Ĝööĝļé Þļåý åļŕéåðý ţåķéš ţĥîš åþþ'š ƀûîļðš ƒŕöɱ ĥéŕé. one two three four five]"
+    ],
+    "admin.app.lanes.first_run": ["[Ɓûîļð ţĥé ƒîļé one two]"],
+    "admin.app.lanes.help": [
+      "[Éåçĥ þļåţƒöŕɱ ĥåš îţš öŵñ šţéþš. Ƒîñîšĥ öñé þļåţƒöŕɱ, ţĥéñ ţĥé öţĥéŕ, öŕ ŵöŕķ öñ ƀöţĥ. one two three four five six seven eight]"
+    ],
+    "admin.app.lanes.in_progress": ["[Å ƀûîļð öƒ ţĥîš šţéþ îš îñ þŕöĝŕéšš. one two three four]"],
+    "admin.app.lanes.last_failed": ["[Ţĥé ļåšţ ƀûîļð öƒ ţĥîš šţéþ ƒåîļéð. one two three four]"],
+    "admin.app.lanes.next": ["[Ñéẋţ one]"],
+    "admin.app.lanes.not_started": ["[Ñöţ šţåŕţéð one two]"],
+    "admin.app.lanes.open_build": ["[Öþéñ ţĥé ƀûîļð one two]"],
+    "admin.app.lanes.optional": ["[Öþţîöñåļ one two]"],
+    "admin.app.lanes.progress": ["[", ["done"], " öƒ ", ["total"], " šţéþš one two]"],
+    "admin.app.lanes.push.android": [
+      "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö Åñðŕöîð þĥöñéš. Åðð îţ ƀéƒöŕé ƀûîļðîñĝ ţĥé åþþ: åñ Åñðŕöîð ƀûîļð çåŕŕîéš îţš Ƒîŕéƀåšé šéţţîñĝš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+    ],
+    "admin.app.lanes.push.ios": [
+      "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö îÞĥöñéš. Ýöû çåñ åðð îţ åţ åñý ţîɱé. one two three four five six seven eight nine ten]"
+    ],
+    "admin.app.lanes.review.android": [
+      "[Šéñðš ţĥé ƀûîļð ţĥåţ îš åļŕéåðý öñ ţĥé Þļåý ţéšţîñĝ ţŕåçķ ƒöŕ ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. Ţĥé ƒîļé öƒ ţĥé ƒîŕšţ ûþļöåð ɱûšţ ĥåṽé ƀééñ ŕéļéåšéð ţö ţĥé ţéšţîñĝ ţŕåçķ îñ ţĥé Þļåý Çöñšöļé. Ƒîļļ îñ ţĥé ļîšţîñĝ ţĥéŕé ƒîŕšţ: ðéšçŕîþţîöñ, šçŕééñšĥöţš åñð ţĥé þŕîṽåçý åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen]"
+    ],
+    "admin.app.lanes.review.ios": [
+      "[Šéñðš ţĥé ƀûîļð ţĥåţ îš åļŕéåðý îñ ŢéšţƑļîĝĥţ ƒöŕ Åþþ Šţöŕé ŕéṽîéŵ. Ñöţĥîñĝ îš ƀûîļţ åĝåîñ. Ƒîļļ îñ ţĥé ļîšţîñĝ îñ Åþþ Šţöŕé Çöññéçţ ƒîŕšţ: ðéšçŕîþţîöñ, šçŕééñšĥöţš åñð ţĥé þŕîṽåçý åñšŵéŕš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+    ],
+    "admin.app.lanes.review_at.android": ["[ţĥé Þļåý ţéšţîñĝ ţŕåçķ one two three]"],
+    "admin.app.lanes.review_at.ios": ["[ŢéšţƑļîĝĥţ one two]"],
+    "admin.app.lanes.review_needs.android": [
+      "[Ṁåķé ţĥé ƒîŕšţ ûþļöåð ƒîŕšţ: ŕéṽîéŵ îš šéñţ ƒöŕ å ƀûîļð ţĥé šţöŕé åļŕéåðý ĥåš. one two three four five six seven]"
+    ],
+    "admin.app.lanes.review_needs.ios": [
+      "[Ɓûîļð ƒöŕ ŢéšţƑļîĝĥţ ƒîŕšţ: ŕéṽîéŵ îš šéñţ ƒöŕ å ƀûîļð ţĥé šţöŕé åļŕéåðý ĥåš. one two three four five six seven]"
+    ],
+    "admin.app.lanes.review_run": ["[Šéñð ƒöŕ ŕéṽîéŵ one two]"],
+    "admin.app.lanes.review_sent": [
+      "[Ŕéṽîéŵ ŕéǫûéšţéð: îţ ŵåîţš ƒöŕ å ƀûîļð ɱåçĥîñé. one two three four five]"
+    ],
+    "admin.app.lanes.review_title": ["[Šéñð ţĥîš ƀûîļð ƒöŕ ŕéṽîéŵ? one two three]"],
+    "admin.app.lanes.running": ["[Îñ þŕöĝŕéšš one two]"],
+    "admin.app.lanes.set_up": ["[Šéţ ûþ ", ["platform"], " one]"],
+    "admin.app.lanes.step.basics": ["[Åþþ ƀåšîçš one two]"],
+    "admin.app.lanes.step.connect.android": ["[Çöññéçţ Ĝööĝļé Þļåý one two three]"],
+    "admin.app.lanes.step.connect.ios": ["[Çöññéçţ Åþþļé one two]"],
+    "admin.app.lanes.step.first": ["[Ƒîŕšţ ûþļöåð, ƀý ĥåñð one two three]"],
+    "admin.app.lanes.step.push": ["[Ñöţîƒîçåţîöñš one two]"],
+    "admin.app.lanes.step.review.android": ["[Šéñð ƒöŕ Þļåý ŕéṽîéŵ one two three]"],
+    "admin.app.lanes.step.review.ios": ["[Šéñð ƒöŕ Åþþ Šţöŕé ŕéṽîéŵ one two three]"],
+    "admin.app.lanes.step.testers.ios": ["[Ɓûîļð ƒöŕ ŢéšţƑļîĝĥţ one two three]"],
+    "admin.app.lanes.testers.ios": [
+      "[Ɓûîļðš ţĥé åþþ, šîĝñš îţ åñð ûþļöåðš îţ ţö ŢéšţƑļîĝĥţ. Åðð ýöûŕ ţéšţéŕš îñ Åþþ Šţöŕé Çöññéçţ, ûñðéŕ ŢéšţƑļîĝĥţ. one two three four five six seven eight nine ten]"
+    ],
+    "admin.app.lanes.title": ["[Ĝéţ ţĥé åþþ îñţö ţĥé šţöŕéš one two three]"],
+    "admin.app.lanes.view": ["[Ṽîéŵ ţĥé šţéþš one two]"],
     "admin.app.navigation.add_more": ["[Åðð åñ éñţŕý one two]"],
     "admin.app.navigation.add_tab": ["[Åðð å ţåƀ one two]"],
     "admin.app.navigation.edit": ["[Éðîţ ", ["name"], " one]"],
@@ -74441,6 +75717,7 @@
     "admin.app.requirement.done": ["[Ðöñé one]"],
     "admin.app.requirement.icon": ["[Åþþ îçöñ one two]"],
     "admin.app.requirement.ios_bundle_id": ["[Ɓûñðļé îð one two]"],
+    "admin.app.requirement.open": ["[Šéţ îţ ñöŵ one two]"],
     "admin.app.requirement.place.design": ["[Ðéšîĝñ one]"],
     "admin.app.requirement.place.identity": ["[Îðéñţîţý one two]"],
     "admin.app.requirement.place.store": ["[Šţöŕé åççöûñţš one two]"],
@@ -74676,7 +75953,7 @@
     "admin.app.store_credentials.store_password": ["[Ķéýšţöŕé þåššŵöŕð one two]"],
     "admin.app.store_credentials.upload_key": ["[Åñðŕöîð ûþļöåð ķéý one two three]"],
     "admin.app.store_credentials.upload_key_help": [
-      "[Ţĥé ķéýšţöŕé ýöû šîĝñ ûþļöåðš ţö Þļåý ŵîţĥ. Þļåý Åþþ Šîĝñîñĝ ķééþš ţĥé åþþ'š öŵñ šîĝñîñĝ ķéý. one two three four five six seven eight]"
+      "[Šîĝñš ŵĥåţ îš ûþļöåðéð ţö Ĝööĝļé Þļåý. Ţĥé ƒîŕšţ ƀûîļð ɱåķéš öñé åñð ķééþš îţ ĥéŕé ƒöŕ ţĥé ƀûîļðš ţĥåţ ƒöļļöŵ. Îƒ ţĥé åþþ îš åļŕéåðý öñ Ĝööĝļé Þļåý, šţöŕé ţĥé ûþļöåð ķéýšţöŕé îţ ŵåš šéţ ûþ ŵîţĥ îñšţéåð. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen]"
     ],
     "admin.app.theme.colors": ["[Çöļöŕš one]"],
     "admin.app.theme.colors_help": [
@@ -75290,6 +76567,9 @@
     "admin.error.already_on_lineup": [
       "[Ţĥîš þåŕţîçîþåñţ îš åļŕéåðý öñ ţĥé ļîñéûþ. one two three four]"
     ],
+    "admin.error.apple_refused": [
+      "[Åþþļé ŕéƒûšéð ţĥé ŕéǫûéšţ. Çĥéçķ ţĥåţ ţĥé Åþþ Šţöŕé Çöññéçţ ÅÞÎ ķéý îš šţîļļ ṽåļîð åñð ĥåš ţĥé Åþþ Ṁåñåĝéŕ ŕöļé. one two three four five six seven eight nine ten]"
+    ],
     "admin.error.auth.already_invited": ["[Ţĥîš þéŕšöñ îš åļŕéåðý îñṽîţéð. one two three]"],
     "admin.error.auth.already_member": ["[Ţĥîš þéŕšöñ îš åļŕéåðý å ɱéɱƀéŕ. one two three]"],
     "admin.error.auth.invalid_email": ["[Éñţéŕ å ṽåļîð éɱåîļ åððŕéšš. one two three]"],
@@ -75329,6 +76609,12 @@
     ],
     "admin.error.block_not_found": [
       "[Ţĥîš ƀļöçķ ðöéš ñöţ éẋîšţ åñý ɱöŕé. Ŕéļöåð ţĥé þåĝé. one two three four five]"
+    ],
+    "admin.error.build_already_promoted": [
+      "[Ţĥîš ƀûîļð ŵåš åļŕéåðý šéñţ ƒöŕ ŕéṽîéŵ. one two three four]"
+    ],
+    "admin.error.build_not_promotable": [
+      "[Ţĥîš ƀûîļð çåññöţ ƀé šéñţ ƒöŕ ŕéṽîéŵ: ţĥé šţöŕé ðöéš ñöţ ĥåṽé îţ ýéţ. one two three four five six seven]"
     ],
     "admin.error.code_exists": [
       "[Ţĥé éðîţîöñ åļŕéåðý ĥåš å çöðé ŵîţĥ ţĥîš ţéẋţ. one two three four five]"

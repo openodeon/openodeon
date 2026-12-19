@@ -5,7 +5,17 @@
  *   claim → validate the manifest (schema and sha256) → status building → check the toolchain →
  *   fetch the files into the tenant directory → credentials (a real build only) into memory, and
  *   into 0600 files only where a tool needs one → fastlane <platform> dry_run | build then upload →
- *   artifacts → status built | uploaded, or failed with a code.
+ *   artifacts → status built | uploaded, or failed with a code. A build whose target is `file`
+ *   runs `build` alone and sends its store file to the server, which keeps it for download.
+ *
+ * A promotion (a manifest with `promotes`) compiles nothing: the store has the build it names. Of
+ * the toolchain only fastlane is checked, no tenant is written and no file fetched, nothing is
+ * signed. The credentials that talk to the store go into memory, and the one lane `promote`
+ * sends the build for review; then status uploaded.
+ *
+ * An Android build signs with the event's upload keystore when the server holds one. When it
+ * holds none, the agent makes one with `keytool` and stores it on the server before the build
+ * signs with it (`upload_key_not_stored` when it cannot).
  *
  * An iOS build signs with the event's distribution certificate when the server holds one. When
  * it holds none, or one Apple no longer knows, the build lane makes a new one, and the agent
@@ -22,7 +32,7 @@
  * the build. The machine's (`agent_error`: anything unexpected here; the server's `http_error`
  * or `internal`) has the server queue the build again for another machine. Two never do: a
  * machine that was stopped (`agent_stopped`, a person cancelled its run), and anything after the
- * upload (`uploaded_not_recorded`), since the store already has the build.
+ * upload or the promotion (`uploaded_not_recorded`), since the store already has the build.
  */
 import { randomBytes } from "node:crypto";
 import { chmod, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -105,12 +115,14 @@ const major = (s: string) => /(\d+)/.exec(s)?.[1] ?? "";
 
 async function checkToolchain(m: BuildManifest, runner: Runner, fastlane: string) {
   const want = m.toolchain;
-  const got: Record<string, string> = { node: major(process.versions.node) };
+  // A promotion runs fastlane and nothing else.
+  const compiles = !m.promotes;
+  const got: Record<string, string> = compiles ? { node: major(process.versions.node) } : {};
   got.fastlane = major((await output(runner, fastlane, ["--version"])).split("\n").at(-1) ?? "");
-  if (m.platform === "ios" && want.xcode) {
+  if (compiles && m.platform === "ios" && want.xcode) {
     got.xcode = major(await output(runner, "xcodebuild", ["-version"]));
   }
-  if (m.platform === "android" && want.jdk) {
+  if (compiles && m.platform === "android" && want.jdk) {
     got.jdk = major(await output(runner, "java", ["-version"]));
   }
   const wrong = Object.entries(got).filter(([k, v]) => {
@@ -132,20 +144,90 @@ async function secretFile(path: string, data: Uint8Array | string): Promise<stri
   return path;
 }
 
+/** The alias of the key in an upload keystore a build makes. */
+const UPLOAD_KEY_ALIAS = "upload";
+
+/**
+ * A new upload keystore (PKCS12, one RSA key valid for longer than an app lives) with a random
+ * password, as the server stores one. The file is removed once read.
+ */
+async function makeUploadKey(
+  m: BuildManifest,
+  secrets: string,
+  runner: Runner,
+  env: Record<string, string | undefined>,
+) {
+  await mkdir(secrets, { recursive: true, mode: 0o700 });
+  const path = join(secrets, "made-upload.keystore");
+  const password = randomBytes(24).toString("base64url");
+  await rm(path, { force: true });
+  const code = await runner(
+    "keytool",
+    [
+      "-genkeypair",
+      "-keystore",
+      path,
+      "-storetype",
+      "PKCS12",
+      "-alias",
+      UPLOAD_KEY_ALIAS,
+      "-keyalg",
+      "RSA",
+      "-keysize",
+      "2048",
+      "-validity",
+      "10000",
+      "-dname",
+      `CN=${m.identity.appId}`,
+      // Read from the environment, so the password is on no command line.
+      "-storepass:env",
+      "ODEON_MADE_KEYSTORE_PASSWORD",
+      "-keypass:env",
+      "ODEON_MADE_KEYSTORE_PASSWORD",
+    ],
+    { env: { ...env, ODEON_MADE_KEYSTORE_PASSWORD: password } },
+  );
+  const bytes = code === 0 ? await readFile(path).catch(() => null) : null;
+  await rm(path, { force: true });
+  if (!bytes) throw new JobError("agent_error", "keytool made no upload keystore");
+  return {
+    keystore: bytes.toString("base64"),
+    storePassword: password,
+    keyAlias: UPLOAD_KEY_ALIAS,
+    keyPassword: password,
+  };
+}
+
+function credential(creds: Credential[], kind: string): Record<string, string> {
+  const c = creds.find((x) => x.kind === kind);
+  if (!c) throw new JobError("credentials_missing", `missing credential ${kind}`);
+  return c.values;
+}
+
+/** What talks to the store, as fastlane reads it (fastlane/Fastfile): all of it in memory. */
+function storeEnv(m: BuildManifest, creds: Credential[]): Record<string, string> {
+  if (m.platform === "ios") {
+    const asc = credential(creds, "asc_api_key");
+    return {
+      ASC_KEY_ID: asc.keyId ?? "",
+      ASC_ISSUER_ID: asc.issuerId ?? "",
+      // fastlane's app_store_connect_api_key(key_content:).
+      ASC_KEY_CONTENT: asc.p8 ?? "",
+    };
+  }
+  // A `file` build uploads nothing, so it is given no Play service account.
+  const play = m.target === "file" ? {} : credential(creds, "play_service_account");
+  return {
+    // upload_to_play_store(json_key_data:).
+    ODEON_PLAY_JSON_KEY_DATA: play.serviceAccount ?? "",
+    ODEON_PLAY_TRACK: m.store.android?.track ?? "internal",
+  };
+}
+
 /** Signing and store inputs of a real build, as fastlane reads them (fastlane/Fastfile). */
 async function signingEnv(m: BuildManifest, creds: Credential[], secrets: string) {
-  const by = (kind: string) => {
-    const c = creds.find((x) => x.kind === kind);
-    if (!c) throw new JobError("credentials_missing", `missing credential ${kind}`);
-    return c.values;
-  };
-  const env: Record<string, string> = {};
+  const env = storeEnv(m, creds);
   if (m.platform === "ios") {
-    const asc = by("asc_api_key");
-    env.ASC_KEY_ID = asc.keyId ?? "";
-    env.ASC_ISSUER_ID = asc.issuerId ?? "";
-    // fastlane's app_store_connect_api_key(key_content:): kept in memory, never written.
-    env.ASC_KEY_CONTENT = asc.p8 ?? "";
     env.ODEON_TEAM_ID = m.store.ios?.teamId ?? "";
     env.ODEON_ASC_APP_ID = m.store.ios?.ascAppId ?? "";
     // An ephemeral keychain for the build's certificate, deleted by the lane and by cleanup.
@@ -166,8 +248,7 @@ async function signingEnv(m: BuildManifest, creds: Credential[], secrets: string
     }
     return env;
   }
-  const key = by("android_upload_key");
-  const play = by("play_service_account");
+  const key = credential(creds, "android_upload_key");
   await mkdir(secrets, { recursive: true, mode: 0o700 });
   env.ODEON_KEYSTORE_PATH = await secretFile(
     join(secrets, "upload.keystore"),
@@ -176,9 +257,6 @@ async function signingEnv(m: BuildManifest, creds: Credential[], secrets: string
   env.ODEON_KEYSTORE_PASSWORD = key.storePassword ?? "";
   env.ODEON_KEY_ALIAS = key.keyAlias ?? "";
   env.ODEON_KEY_PASSWORD = key.keyPassword ?? "";
-  // upload_to_play_store(json_key_data:): in memory.
-  env.ODEON_PLAY_JSON_KEY_DATA = play.serviceAccount ?? "";
-  env.ODEON_PLAY_TRACK = m.store.android?.track ?? "internal";
   return env;
 }
 
@@ -283,37 +361,18 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
     }
 
     await mkdir(work, { recursive: true, mode: 0o700 });
-    const tenant = join(work, "tenant");
-    const files = await writeTenant(tenant, m, (sha) => api.file(job, sha));
-    log(`tenant: ${tenant} (${files.length} files)`);
-
     const env: Record<string, string | undefined> = {
       ...deps.env,
-      ODEON_TENANT_DIR: tenant,
       ODEON_REPO_ROOT: opts.repoRoot,
       ODEON_WORKDIR: work,
-      ODEON_RESULT_PATH: join(work, "result.json"),
       ODEON_APP_ID: m.identity.appId,
       ODEON_VERSION: m.version,
       ODEON_BUILD: String(m.buildNumber),
       ODEON_TARGET: m.target,
-      ODEON_RELEASE_NOTES: m.releaseNotes[m.identity.defaultLocale] ?? "",
       FASTLANE_SKIP_UPDATE_CHECK: "1",
       FASTLANE_HIDE_CHANGELOG: "1",
       FASTLANE_OPT_OUT_USAGE: "1",
     };
-    if (!dryRun) {
-      const creds = await api.credentials(job);
-      for (const c of creds) {
-        for (const f of SECRET_FIELDS) logs.addSecret(c.values[f]);
-      }
-      const signing = await signingEnv(m, creds, secrets);
-      logs.addSecret(signing.ODEON_KEYCHAIN_PASSWORD);
-      keychain = signing.ODEON_KEYCHAIN_NAME;
-      Object.assign(env, signing);
-      log(`credentials: ${creds.map((c) => c.kind).join(", ")}`);
-    }
-
     const lane = async (name: string) => {
       log(`fastlane ${m.platform} ${name}`);
       const code = await runner(opts.fastlane, [m.platform, name], {
@@ -327,6 +386,85 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
       if (code !== 0)
         throw new JobError(`lane_${name}_failed`, `fastlane ${name} exited with ${code}`);
     };
+    // The store has the build. From here nothing may queue it again: a second machine would
+    // send the same build number. The status is tried again, then reported with a final code.
+    const recordUploaded = async () => {
+      await logs.flush();
+      const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await api.status(job, "uploaded");
+          break;
+        } catch (e) {
+          const gone =
+            e instanceof ApiError && ["build_cancelled", "job_not_held"].includes(e.code);
+          if (gone || attempt === 5) {
+            throw new JobError(
+              "uploaded_not_recorded",
+              `the store has the build, and the server did not record it (${e instanceof Error ? e.message : String(e)})`,
+            );
+          }
+          await sleep(attempt * 5000);
+        }
+      }
+      log("uploaded");
+    };
+
+    if (m.promotes) {
+      // The agent was told to upload nothing: a promotion has nothing else to do.
+      if (opts.dryRun) {
+        throw new JobError("promotion_in_dry_run", "a dry-run agent sends nothing for review");
+      }
+      log(`promotes build ${m.promotes}: nothing is compiled`);
+      const creds = await api.credentials(job);
+      for (const c of creds) {
+        for (const f of SECRET_FIELDS) logs.addSecret(c.values[f]);
+      }
+      Object.assign(env, storeEnv(m, creds));
+      log(`credentials: ${creds.map((c) => c.kind).join(", ")}`);
+      await lane("promote");
+      await recordUploaded();
+      return "uploaded";
+    }
+
+    const tenant = join(work, "tenant");
+    const files = await writeTenant(tenant, m, (sha) => api.file(job, sha));
+    log(`tenant: ${tenant} (${files.length} files)`);
+    env.ODEON_TENANT_DIR = tenant;
+    env.ODEON_RESULT_PATH = join(work, "result.json");
+    env.ODEON_RELEASE_NOTES = m.releaseNotes[m.identity.defaultLocale] ?? "";
+    if (!dryRun) {
+      let creds = await api.credentials(job);
+      // An event without an upload keystore gets one here, stored before anything is signed
+      // with it: this machine keeps nothing, and Play knows an app by the key of its first upload.
+      if (m.platform === "android" && !creds.some((c) => c.kind === "android_upload_key")) {
+        const made = await makeUploadKey(m, secrets, runner, deps.env);
+        logs.addSecret(made.storePassword);
+        try {
+          await api.storeUploadKey(job, made);
+          creds = [...creds, { kind: "android_upload_key", values: made }];
+          log("upload keystore: made by this build and stored for the next ones");
+        } catch (e) {
+          // Another build of the event stored one meanwhile: that one signs.
+          if (!(e instanceof ApiError && e.code === "upload_key_exists")) {
+            throw new JobError(
+              "upload_key_not_stored",
+              `the build made an upload keystore and could not store it (${e instanceof Error ? e.message : String(e)})`,
+            );
+          }
+          creds = await api.credentials(job);
+        }
+      }
+      for (const c of creds) {
+        for (const f of SECRET_FIELDS) logs.addSecret(c.values[f]);
+      }
+      const signing = await signingEnv(m, creds, secrets);
+      logs.addSecret(signing.ODEON_KEYCHAIN_PASSWORD);
+      keychain = signing.ODEON_KEYCHAIN_NAME;
+      Object.assign(env, signing);
+      log(`credentials: ${creds.map((c) => c.kind).join(", ")}`);
+    }
+
     const result = async (): Promise<LaneResult> =>
       JSON.parse(await readFile(join(work, "result.json"), "utf8").catch(() => "{}")) as LaneResult;
 
@@ -367,29 +505,24 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
       throw e;
     }
     await storeMadeCert();
-    const artifacts = await artifactsOf(await result());
+    const made = await result();
+    const artifacts = await artifactsOf(made);
     if (artifacts.length) await api.artifacts(job, artifacts);
-    await lane("upload");
-    await logs.flush();
-    // The store has the build. From here nothing may queue it again: a second machine would
-    // upload the same build number. The status is tried again, then reported with a final code.
-    const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await api.status(job, "uploaded");
-        break;
-      } catch (e) {
-        const gone = e instanceof ApiError && ["build_cancelled", "job_not_held"].includes(e.code);
-        if (gone || attempt === 5) {
-          throw new JobError(
-            "uploaded_not_recorded",
-            `the build was uploaded to the store, and the server did not record it (${e instanceof Error ? e.message : String(e)})`,
-          );
-        }
-        await sleep(attempt * 5000);
-      }
+    if (m.target === "file") {
+      // Signed and uploaded nowhere: the server keeps the store file for a person to download.
+      const kind = m.platform === "ios" ? "ipa" : "aab";
+      const file = artifacts.find((a) => a.kind === kind);
+      if (!file || !made[kind])
+        throw new JobError("lane_build_failed", `the build made no .${kind}`);
+      await api.artifactFile(job, file.name, made[kind]);
+      log(`kept for download: ${file.name}`);
+      await logs.flush();
+      await api.status(job, "built");
+      log("built");
+      return "built";
     }
-    log("uploaded");
+    await lane("upload");
+    await recordUploaded();
     return "uploaded";
   } catch (e) {
     const code = cancelled

@@ -150,6 +150,7 @@ const build = (over: Partial<Build>): Build => ({
   releaseNotes: {},
   target: "internal",
   dryRun: false,
+  promotes: null,
   caps: null,
   rolloutId: null,
   manifestSha256: null,

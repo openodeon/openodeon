@@ -2,6 +2,7 @@
  * The server's build agent protocol (apps/server/src/v1/build-agent.ts). Every call carries
  * the agent token; calls about a job also carry the job token the claim answered.
  */
+import { openAsBlob } from "node:fs";
 import type { BuildPlatform } from "@openodeon/schema";
 
 export interface Claim {
@@ -47,10 +48,17 @@ export interface AgentApi {
   credentials(job: Claim): Promise<Credential[]>;
   /** Stores the distribution certificate the build made, with its key, as the event's. */
   storeDistCert(job: Claim, cert: { privateKey: string; certificate: string }): Promise<void>;
+  /** Stores the upload keystore the build made as the event's. */
+  storeUploadKey(
+    job: Claim,
+    key: { keystore: string; storePassword: string; keyAlias: string; keyPassword: string },
+  ): Promise<void>;
   logs(job: Claim, from: number, lines: string[]): Promise<void>;
   heartbeat(job: Claim): Promise<void>;
   status(job: Claim, state: "building" | FinalState, error?: string): Promise<void>;
   artifacts(job: Claim, artifacts: Artifact[]): Promise<void>;
+  /** Sends the file at `path` as the reported artifact `name`'s, for the server to keep. */
+  artifactFile(job: Claim, name: string, path: string): Promise<void>;
 }
 
 /** Plain HTTP is refused except to this machine, so tokens and credentials never cross a network in clear. */
@@ -106,6 +114,9 @@ export function httpApi(baseUrl: string, token: string, fetchFn: typeof fetch = 
     async storeDistCert(j, cert) {
       await call(job(j, "/credentials/apple_dist_cert"), { method: "PUT", job: j, json: cert });
     },
+    async storeUploadKey(j, key) {
+      await call(job(j, "/credentials/android_upload_key"), { method: "PUT", job: j, json: key });
+    },
     async logs(j, from, lines) {
       await call(job(j, "/logs"), { method: "POST", job: j, json: { from, lines } });
     },
@@ -121,6 +132,15 @@ export function httpApi(baseUrl: string, token: string, fetchFn: typeof fetch = 
     },
     async artifacts(j, artifacts) {
       await call(job(j, "/artifacts"), { method: "POST", job: j, json: { artifacts } });
+    },
+    async artifactFile(j, name, path) {
+      await call(job(j, `/artifacts/${encodeURIComponent(name)}/file`), {
+        method: "PUT",
+        job: j,
+        headers: { "content-type": "application/octet-stream" },
+        // Read from the disk as it is sent, never held whole.
+        body: await openAsBlob(path),
+      });
     },
   };
 }

@@ -8,9 +8,11 @@ Builds one native app of an openodeon install, for the organizer's own App Store
 2. Checks the frozen manifest against its sha256 and its schema, and the toolchain against the manifest's pins (Node, Xcode, JDK, fastlane majors).
 3. Downloads every file the manifest names (bundled content, icon, launch image), checks each against its sha256 and writes the tenant directory in its workspace.
 4. For a real build only, fetches the build's store credentials. They stay in memory and in the environment of fastlane; the files written are the Android upload keystore and, while it is imported, the iOS distribution certificate (mode 0600, in the workspace's `secrets/`). iOS signing uses an ephemeral keychain named after the build.
-5. Runs `fastlane <ios|android> dry_run`, or `build` then `upload` (`fastlane/Fastfile`). When the iOS `build` lane had to make a distribution certificate, the agent stores it on the server before the upload (Store accounts, below).
+5. Runs `fastlane <ios|android> dry_run`, or `build` then `upload` (`fastlane/Fastfile`). A build whose target is `file` runs `build` alone: the agent sends the signed store file (the `.aab` or the `.ipa`) to the server, which keeps it for a person to download in the admin, and the build ends built. When the iOS `build` lane had to make a distribution certificate, the agent stores it on the server before the upload (Store accounts, below).
 6. Sends its log lines with every credential masked (the server masks them again), its state, and what it built (names, sizes, sha256).
 7. Removes the workspace, the secret files and the keychain, whatever happened.
+
+A promotion is a build that sends for store review a build the store already has (`POST /v1/builds/{id}/promote`): its manifest names that build in `promotes`. The agent compiles nothing for it. Of the toolchain it checks fastlane only, it downloads no file, writes no tenant directory and signs nothing. It fetches the credentials that talk to the store (`asc_api_key`, or `play_service_account`; no signing key), runs the one lane `fastlane <ios|android> promote` and ends uploaded. On iOS the lane submits the build number, which is in TestFlight, for App Store review. On Android it promotes the version code from the app's testing track to production. An agent run with `--dry-run` fails a promotion (`promotion_in_dry_run`): it sends nothing to a store.
 
 A heartbeat renews the build's lease every few minutes. If a person cancels the build, the running lane is stopped. Any number of machines build at once on one token, each the build it claimed.
 
@@ -20,9 +22,9 @@ A build is started again by itself only when the machine failed, never when the 
 |---|---|
 | The machine died: its lease ran out | queued again, and the server starts another machine within ten minutes |
 | The agent broke or lost the server (`agent_error`, `http_error`, `internal`) | queued again, with a machine started at once |
-| A lane failed (`lane_build_failed`, `lane_upload_failed`), a credential is missing, the manifest or a file does not match, the toolchain differs, the certificate could not be stored | failed: another attempt would fail the same way. A person starts a new build |
+| A lane failed (`lane_build_failed`, `lane_upload_failed`, `lane_promote_failed`), a credential is missing, the manifest or a file does not match, the toolchain differs, the certificate could not be stored | failed: another attempt would fail the same way. A person starts a new build |
 | The machine was stopped by a person (`agent_stopped`: its run was cancelled or timed out) | failed. The lane is stopped and the workspace, the secret files and the keychain are removed first |
-| The upload went through and the server could not be told (`uploaded_not_recorded`, after five tries) | failed, and never built again: the store has the build, and a second upload of its number would be refused |
+| The upload or the promotion went through and the server could not be told (`uploaded_not_recorded`, after five tries) | failed, and never built again: the store has the build, and a second upload of its number would be refused |
 
 Three attempts at most, then the build fails (`claim_expired`, or the agent's code). Each attempt's log follows the one before in the build's log.
 
@@ -95,10 +97,12 @@ The organizer owns the accounts. Their credentials are entered in the admin (`PU
 
 - `asc_api_key`: an App Store Connect API key with the App Manager role (issuer id, key id, `.p8`). The `build` lane fetches or creates the App Store profile through the API.
 - `apple_dist_cert`: the Apple Distribution certificate the iOS app is signed with, and its private key. Nobody has to enter it. The first real iOS build finds none, makes one with the API key, and the agent stores it (`PUT /v1/build-agent/jobs/{id}/credentials/apple_dist_cert`); the builds that follow sign with it. A build whose stored certificate expired or was revoked makes a new one and stores that. Apple allows a team only a few distribution certificates: an organizer whose team already holds them all stores one of their own in the admin instead, as a `.p12` with its export password. A build that made a certificate and could not store it fails with `dist_cert_not_stored`, and that certificate is to be revoked in the Apple developer account. The certificate is the Apple team's: an event's first build takes the one another event of the organization on the same team already has, and each event's card shows it. A certificate the lane made is stored even when the lane then fails.
-- `android_upload_key`: the upload keystore with its passwords and alias. Play App Signing holds the app signing key.
+- `android_upload_key`: the upload keystore with its passwords and alias. Nobody has to enter it. The first real Android build of an event that has none makes one with `keytool` (PKCS12, one RSA key) and stores it before it signs with it (`PUT /v1/build-agent/jobs/{id}/credentials/android_upload_key`); the builds that follow sign with it. An organizer whose app is already on Play stores the keystore it was set up with in the admin instead. A build that made one and could not store it fails with `upload_key_not_stored` and has signed nothing. Play App Signing holds the app signing key.
 - `play_service_account`: a Google Cloud service account invited to the Play Console with release rights.
 
-The first upload of a new Play app must be made by hand in the Play Console; after that the agent uploads to the app's track.
+The first upload of a new Play app must be made by hand in the Play Console; after that the agent uploads to the app's track. The file for it comes from a build whose target is `file`, which needs the upload keystore and no Play service account: the admin offers the `.aab` on that build's page (`GET /v1/builds/{id}/artifacts/{name}/file`). The server keeps one such file for an event's platform, the latest.
+
+A build that is in TestFlight or on the Play testing track goes to review as a promotion, without being built again. That holds for the `.aab` a person uploaded by hand to the testing track too: its `file` build is promoted.
 
 The agent uploads the binary only. What the organizer fills in themselves in App Store Connect and the Play Console before a store build, and how to answer the stores' privacy questions: [`docs/store-review.md`](../../docs/store-review.md).
 

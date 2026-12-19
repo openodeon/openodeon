@@ -17,6 +17,11 @@ import { addBuildAgent, testServer } from "../helpers.ts";
 import { feedSettled, json } from "./helpers.ts";
 
 type Server = Awaited<ReturnType<typeof testServer>>;
+/** App Store Connect's API, faked: what was asked of it and what it answers. */
+const apple = {
+  calls: [] as { method: string; url: string; body: unknown }[],
+  answer: (_method: string): Response => Response.json({ data: [] }),
+};
 let s: Server;
 let owner: pg.Pool;
 let cookie: string;
@@ -125,6 +130,10 @@ beforeAll(async () => {
       woken.push(platform);
       return true;
     },
+    appleFetch: (async (url: string | URL | Request, init?: RequestInit) => {
+      apple.calls.push({ method: init?.method ?? "GET", url: String(url), body: init?.body });
+      return apple.answer(init?.method ?? "GET");
+    }) as typeof fetch,
   });
   owner = new pg.Pool({ connectionString: s.ownerUrl });
   cookie = await s.signIn("owner@builds.test");
@@ -254,6 +263,47 @@ describe("the app identity and its credentials", () => {
     for (const secret of [STORE_PASSWORD, KEY_PASSWORD, RSA_LINE, P8.split("\n")[1]!]) {
       expect(audit).not.toContain(secret);
     }
+  });
+});
+
+describe("the iOS bundle id", () => {
+  it("is registered at Apple with the stored key, once, and Apple's refusal is passed on", async () => {
+    const register = () =>
+      req(`/v1/app-identity/apple-bundle-id?event=${eventId}`, { method: "POST" });
+    const bundleId = (
+      await ok<{ iosBundleId: string }>(await req(`/v1/app-identity?event=${eventId}`))
+    ).iosBundleId;
+    // Apple knows another id that starts the same: not this one.
+    let known = [`${bundleId}.widget`];
+    apple.answer = (method) =>
+      method === "POST"
+        ? Response.json({ data: {} }, { status: 201 })
+        : Response.json({ data: known.map((identifier) => ({ attributes: { identifier } })) });
+    expect(await ok(await register())).toEqual({ identifier: bundleId, created: true });
+    const post = apple.calls.find((c) => c.method === "POST")!;
+    expect(JSON.parse(String(post.body)).data.attributes).toMatchObject({
+      identifier: bundleId,
+      platform: "IOS",
+    });
+    known = [bundleId];
+    apple.calls.length = 0;
+    expect(await ok(await register())).toEqual({ identifier: bundleId, created: false });
+    expect(apple.calls.map((c) => c.method)).toEqual(["GET"]);
+    apple.answer = () =>
+      Response.json({ errors: [{ detail: "This key was revoked." }] }, { status: 401 });
+    const refused = await register();
+    expect(refused.status).toBe(502);
+    expect(await refused.text()).toContain("This key was revoked.");
+    // An editor holds no credentials, so calls nothing with them.
+    expect(
+      (
+        await s.request(`/v1/app-identity/apple-bundle-id?event=${eventId}`, {
+          method: "POST",
+          cookie: editor,
+          headers: ADMIN,
+        })
+      ).status,
+    ).toBe(403);
   });
 });
 
@@ -626,5 +676,222 @@ describe("builds", () => {
         "build.failed",
       ]),
     );
+  });
+
+  it("keep the store file of a file build for download, without a Play account", async () => {
+    expect(
+      (
+        await req(`/v1/app-identity/credentials/play_service_account?event=${eventId}`, {
+          method: "DELETE",
+        })
+      ).status,
+    ).toBe(204);
+    // A build for a store still needs the Play account; one that is only signed does not.
+    const refused = await start((await draft({ platform: "android" })).id);
+    expect(refused.status).toBe(409);
+    expect(await refused.text()).toContain('"missing":["credentials.play_service_account"]');
+    const d = await draft({ platform: "android", target: "file" });
+    const started = await ok<Build>(await start(d.id));
+    const c = (await claim(agentToken))!;
+    expect(c.buildId).toBe(d.id);
+    const creds = await ok<{ credentials: { kind: string }[] }>(
+      await job(agentToken, c, "/credentials"),
+    );
+    expect(creds.credentials.map((x) => x.kind)).toEqual(["android_upload_key"]);
+    await ok(await job(agentToken, c, "/status", { method: "POST", json: { state: "building" } }));
+    const aab = Buffer.from("a signed bundle");
+    const sha256 = createHash("sha256").update(aab).digest("hex");
+    const put = (name: string, body: Buffer) =>
+      job(agentToken, c, `/artifacts/${name}/file`, { method: "PUT", body: new Uint8Array(body) });
+    // Nothing reported under that name yet.
+    expect((await put("app.aab", aab)).status).toBe(404);
+    await ok(
+      await job(agentToken, c, "/artifacts", {
+        method: "POST",
+        json: {
+          artifacts: [
+            { name: "app.aab", kind: "aab", sha256, size: aab.length },
+            { name: "mapping.txt", kind: "mapping", sha256, size: aab.length },
+          ],
+        },
+      }),
+    );
+    expect((await put("app.aab", Buffer.from("other bytes"))).status).toBe(422);
+    // Only the file a store takes is kept.
+    expect((await put("mapping.txt", aab)).status).toBe(409);
+    await ok(await put("app.aab", aab));
+    await ok(await job(agentToken, c, "/status", { method: "POST", json: { state: "built" } }));
+    const b = await ok<Build>(await req(`/v1/builds/${d.id}`));
+    expect(b.artifacts.map((a) => [a.name, a.stored])).toEqual([
+      ["app.aab", true],
+      ["mapping.txt", false],
+    ]);
+    const file = await req(`/v1/builds/${d.id}/artifacts/app.aab/file`);
+    expect(file.status).toBe(200);
+    expect(file.headers.get("content-disposition")).toBe('attachment; filename="app.aab"');
+    expect(Buffer.from(await file.arrayBuffer())).toEqual(aab);
+    expect((await req(`/v1/builds/${d.id}/artifacts/mapping.txt/file`)).status).toBe(404);
+    // A person uploads the file to Play: its number is taken.
+    const again = await start(
+      (await draft({ platform: "android", target: "file", buildNumber: started.buildNumber })).id,
+    );
+    expect(again.status).toBe(409);
+    expect(await again.text()).toContain("build_number_taken");
+    // The next file build of the platform replaces the file kept.
+    const d2 = await draft({ platform: "android", target: "file" });
+    await ok(await start(d2.id));
+    const c2 = (await claim(agentToken))!;
+    await ok(await job(agentToken, c2, "/status", { method: "POST", json: { state: "building" } }));
+    await ok(
+      await job(agentToken, c2, "/artifacts", {
+        method: "POST",
+        json: { artifacts: [{ name: "app.aab", kind: "aab", sha256, size: aab.length }] },
+      }),
+    );
+    await ok(
+      await job(agentToken, c2, "/artifacts/app.aab/file", {
+        method: "PUT",
+        body: new Uint8Array(aab),
+      }),
+    );
+    // The event has an upload keystore, so a build that made one keeps the event's.
+    const made = {
+      keystore: randomBytes(64).toString("base64"),
+      storePassword: "made-store-password",
+      keyAlias: "upload",
+      keyPassword: "made-store-password",
+    };
+    const storeKey = () =>
+      job(agentToken, c2, "/credentials/android_upload_key", { method: "PUT", json: made });
+    expect((await storeKey()).status).toBe(409);
+    // Without one, the build's is stored, and is the one the builds after it are given.
+    expect(
+      (
+        await req(`/v1/app-identity/credentials/android_upload_key?event=${eventId}`, {
+          method: "DELETE",
+        })
+      ).status,
+    ).toBe(204);
+    const lacks = await ok<{ missing: { android: string[] } }>(
+      await req(`/v1/app-identity?event=${eventId}`),
+    );
+    expect(lacks.missing.android).toEqual(["credentials.play_service_account"]);
+    await ok(await storeKey());
+    const kept = await ok<{ androidUploadKey: { source: string; keyAlias: string } }>(
+      await req(`/v1/app-identity/credentials?event=${eventId}`),
+    );
+    expect(kept.androidUploadKey).toMatchObject({ source: "agent", keyAlias: "upload" });
+    const given = await ok<{ credentials: { kind: string; values: Record<string, string> }[] }>(
+      await job(agentToken, c2, "/credentials"),
+    );
+    expect(given.credentials[0]).toMatchObject({
+      kind: "android_upload_key",
+      values: { keystore: made.keystore, storePassword: made.storePassword },
+    });
+    await ok(await job(agentToken, c2, "/status", { method: "POST", json: { state: "built" } }));
+    expect((await req(`/v1/builds/${d.id}/artifacts/app.aab/file`)).status).toBe(404);
+    expect((await req(`/v1/builds/${d2.id}/artifacts/app.aab/file`)).status).toBe(200);
+  });
+
+  it("send a build the store has for review as a promotion, which compiles nothing", async () => {
+    const promote = (id: string, as = cookie) =>
+      s.request(`/v1/builds/${id}/promote`, { method: "POST", cookie: as, headers: ADMIN });
+    const refused = async (id: string, code: string) => {
+      const res = await promote(id);
+      expect(res.status, id).toBe(409);
+      expect((await json<{ error: { code: string } }>(res)).error.code).toBe(code);
+    };
+    const one = async (where: string) =>
+      (await owner.query(`SELECT id FROM builds WHERE ${where} LIMIT 1`)).rows[0].id as string;
+    // Only a build the store has: not a draft, a dry run or one that failed.
+    await refused((await draft({ platform: "ios" })).id, "build_not_promotable");
+    await refused(await one("dry_run AND state = 'built'"), "build_not_promotable");
+    await refused(await one("state = 'failed'"), "build_not_promotable");
+
+    // An iOS build in TestFlight.
+    const d = await draft({ platform: "ios", releaseNotes: { en: "Second" } });
+    const source = await ok<Build>(await start(d.id));
+    const built = (await claim(agentToken))!;
+    expect(built.buildId).toBe(d.id);
+    const state = (c: Claim, to: string) =>
+      job(agentToken, c, "/status", { method: "POST", json: { state: to } });
+    await ok(await state(built, "building"));
+    // Built, not uploaded: the store does not have it yet.
+    await refused(d.id, "build_not_promotable");
+    await ok(await state(built, "uploaded"));
+    expect((await promote(d.id, editor)).status).toBe(403);
+    woken.length = 0;
+    const p = await ok<Build>(await promote(d.id));
+    expect(p).toMatchObject({
+      state: "requested",
+      promotes: d.id,
+      platform: "ios",
+      target: "store",
+      dryRun: false,
+      version: source.version,
+      buildNumber: source.buildNumber,
+      releaseNotes: { en: "Second" },
+    });
+    expect(p.id).not.toBe(d.id);
+    expect(woken).toEqual(["ios"]);
+    expect((await ok<Build>(await req(`/v1/builds/${d.id}`))).promotes).toBeNull();
+    await refused(d.id, "build_already_promoted");
+    // A promotion is not promoted in turn.
+    await refused(p.id, "build_not_promotable");
+
+    // The agent is given what talks to the store and no signing key, though the event has one.
+    const c = (await claim(agentToken))!;
+    expect(c.buildId).toBe(p.id);
+    const manifest = buildManifestSchema.parse(c.manifest);
+    expect(contentName(c.manifest)).toBe(c.manifestSha256);
+    expect(manifest).toMatchObject({
+      buildId: p.id,
+      promotes: d.id,
+      target: "store",
+      buildNumber: source.buildNumber,
+    });
+    expect(manifest.credentials.map((x) => x.kind)).toEqual(["asc_api_key"]);
+    const creds = await ok<{ credentials: { kind: string }[] }>(
+      await job(agentToken, c, "/credentials"),
+    );
+    expect(creds.credentials.map((x) => x.kind)).toEqual(["asc_api_key"]);
+    expect(
+      (
+        await job(agentToken, c, "/credentials/apple_dist_cert", {
+          method: "PUT",
+          json: distCert(),
+        })
+      ).status,
+    ).toBe(409);
+    await ok(await state(c, "building"));
+    await ok(await state(c, "uploaded"));
+    expect(await ok<Build>(await req(`/v1/builds/${p.id}`))).toMatchObject({
+      state: "uploaded",
+      reviewStatus: "processing",
+    });
+    await refused(d.id, "build_already_promoted");
+    // The number it carries is its source's: the next build takes the one after.
+    const next = await ok<Build>(await start((await draft({ platform: "ios" })).id));
+    expect(next.buildNumber).toBe(source.buildNumber! + 1);
+    await ok(await req(`/v1/builds/${next.id}/cancel`, { method: "POST" }));
+
+    // A promotion that was cancelled may be made again.
+    await owner.query("UPDATE builds SET state = 'cancelled' WHERE id = $1", [p.id]);
+    const again = await ok<Build>(await promote(d.id));
+    await ok(await req(`/v1/builds/${again.id}/cancel`, { method: "POST" }));
+
+    // An Android file build that ended built is on the testing track by a person's hand. Sending
+    // it for review needs the Play account, which this event no longer has.
+    const file = await promote(
+      await one("platform = 'android' AND target = 'file' AND state = 'built'"),
+    );
+    expect(file.status).toBe(409);
+    expect(await json(file)).toEqual({
+      error: { code: "build_incomplete", missing: ["credentials.play_service_account"] },
+    });
+    const actions = (
+      await owner.query("SELECT summary FROM audit_log WHERE action = 'build.promote'")
+    ).rows.map((r: { summary: Record<string, unknown> }) => r.summary.promotes);
+    expect(actions).toEqual([d.id, d.id]);
   });
 });

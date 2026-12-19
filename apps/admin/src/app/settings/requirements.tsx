@@ -34,6 +34,7 @@ export const RQ = {
   design: msg("admin.app.requirement.place.design", "Design"),
   identity: msg("admin.app.requirement.place.identity", "Identity"),
   store: msg("admin.app.requirement.place.store", "Store accounts"),
+  open: msg("admin.app.requirement.open", "Set it now"),
 } satisfies Record<string, MessageDescriptor>;
 
 /** The requirements of a real build of each platform, in the order a person sets them. */
@@ -77,18 +78,23 @@ export function RequirementList({
   platform,
   missing,
   here,
+  only,
+  onOpen,
 }: {
   platform: BuildPlatform;
   missing: readonly string[];
   /** The path of the current screen: no link to it. */
   here?: string;
+  /** List what is missing alone, without what is done. */
+  only?: boolean;
+  /** Opens where a requirement is set on this screen, in place of the link to its settings. */
+  onOpen?: (code: string) => void;
 }) {
   const t = useT();
   const paths = useAppPaths();
-  const codes = [
-    ...REQUIREMENTS[platform],
-    ...missing.filter((m) => !REQUIREMENTS[platform].includes(m)),
-  ];
+  const codes = only
+    ? [...missing]
+    : [...REQUIREMENTS[platform], ...missing.filter((m) => !REQUIREMENTS[platform].includes(m))];
   return (
     <ul className="flex flex-col gap-1.5 text-sm" data-testid={`requirements-${platform}`}>
       {codes.map((code) => {
@@ -104,7 +110,14 @@ export function RequirementList({
             <span className="min-w-0 flex-1">
               <span className="sr-only">{t(ok ? RQ.done : RQ.todo)}: </span>
               <span className={cn(!ok && "font-medium")}>{requirementLabel(t, code)}</span>
-              {!ok && place && place.to !== here ? (
+              {!ok && onOpen ? (
+                <>
+                  {" · "}
+                  <button type="button" className="ui-link" onClick={() => onOpen(code)}>
+                    {t(RQ.open)}
+                  </button>
+                </>
+              ) : !ok && place && place.to !== here ? (
                 <>
                   {" · "}
                   <Link to={place.to} className="ui-link">

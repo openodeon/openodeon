@@ -8,10 +8,14 @@
  *   GET  /v1/build-agent/jobs/{id}/credentials         the build's store credentials (real builds)
  *   PUT  /v1/build-agent/jobs/{id}/credentials/apple_dist_cert
  *                                                      the distribution certificate the build made
+ *   PUT  /v1/build-agent/jobs/{id}/credentials/android_upload_key
+ *                                                      the upload keystore the build made
  *   POST /v1/build-agent/jobs/{id}/logs                log lines, redacted
  *   POST /v1/build-agent/jobs/{id}/heartbeat           renews the lease
  *   POST /v1/build-agent/jobs/{id}/status              building, built, uploaded or failed
  *   POST /v1/build-agent/jobs/{id}/artifacts           what the build produced
+ *   PUT  /v1/build-agent/jobs/{id}/artifacts/{name}/file
+ *                                                      the store file of a `file` build, kept
  *   POST /v1/build-agent/builds/{id}/review            the store's review status of an upload
  *
  * Organization sessions and OAuth tokens are not accepted here, and the agent token is accepted
@@ -20,6 +24,7 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import {
   agentDistCertInputSchema,
+  androidUploadKeyInputSchema,
   artifactsInputSchema,
   claimInputSchema,
   claimSchema,
@@ -30,6 +35,13 @@ import {
   statusInputSchema,
   type AgentCaller,
 } from "@openodeon/core";
+import { createHash } from "node:crypto";
+import { createWriteStream } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Readable, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import type { Context, MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import type { Container } from "../container.ts";
@@ -49,6 +61,9 @@ const NO_STORE = "no-store";
  * `\uXXXX` (6 bytes), with quotes and commas, and room for `from`.
  */
 const LOG_BODY_MAX = LOG_LINES_MAX * (LOG_LINE_BYTES * 6 + 3) + 64;
+
+/** The largest store file a `file` build keeps: above what either store takes for an event's app. */
+const ARTIFACT_FILE_MAX = 1024 * 1024 * 1024;
 
 /** Authenticates the agent of the request's token: the gate's check of `buildAgent`. */
 export function buildAgentAuthenticator(deps: Pick<Container, "builds">): MiddlewareHandler<V1Env> {
@@ -159,6 +174,35 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       );
       c.header("cache-control", NO_STORE);
       return c.json({ credentials }, 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/build-agent/jobs/{id}/credentials/android_upload_key",
+      operationId: "buildAgent.storeUploadKey",
+      tags: ["build-agent"],
+      summary: "Store the upload keystore the build made",
+      description:
+        "A real Android build whose event has no upload keystore makes one, and stores it here before it signs with it, so the builds that follow sign with the same one. `409 upload_key_exists` when the event got one meanwhile: the build then reads the credentials again and signs with that one. `409 build_takes_no_upload_key` for a dry run or an iOS build. In the organization's audit log, without the keystore or its passwords.",
+      ...access.buildAgent,
+      request: {
+        params: jobParams,
+        headers: jobHeaders,
+        body: body(androidUploadKeyInputSchema),
+      },
+      responses: { 200: json(ok, "Stored"), ...errors(400, 401, 404, 409, 422) },
+    }),
+    async (c) => {
+      const agent = caller(c);
+      await deps.builds.agents.storeUploadKey(
+        agent,
+        c.req.valid("param").id,
+        jobToken(c),
+        c.req.valid("json"),
+      );
+      return c.json({ ok: true as const }, 200);
     },
   );
 
@@ -282,7 +326,8 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       operationId: "buildAgent.artifacts",
       tags: ["build-agent"],
       summary: "Report what the build produced",
-      description: "Names, kinds, sizes and hashes. The files stay with the agent or the store.",
+      description:
+        "Names, kinds, sizes and hashes. The files stay with the agent or the store, but for the store file of a `file` build, which the agent then sends (`PUT .../artifacts/{name}/file`).",
       ...access.buildAgent,
       request: { params: jobParams, headers: jobHeaders, body: body(artifactsInputSchema) },
       responses: { 200: json(ok, "Recorded"), ...errors(400, 401, 404, 409) },
@@ -297,6 +342,70 @@ export function buildAgentRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, 
       );
       return c.json({ ok: true as const }, 200);
     },
+  );
+
+  // After the gate, like the logs: the agent is authenticated before the body is read.
+  app.put(
+    "/build-agent/jobs/:id/artifacts/:name/file",
+    bodyLimit({
+      maxSize: ARTIFACT_FILE_MAX,
+      onError: (c) => fail(c, 413, "payload_too_large", { max: ARTIFACT_FILE_MAX }),
+    }),
+  );
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/build-agent/jobs/{id}/artifacts/{name}/file",
+      operationId: "buildAgent.artifactFile",
+      tags: ["build-agent"],
+      summary: "Send the store file of a `file` build, for a person to download",
+      description:
+        "The body is the file of an artifact the agent reported: the `.aab` of an Android build or the `.ipa` of an iOS one, for a real build whose target is `file` (`409 build_keeps_no_file` for any other build or artifact). Its bytes must have the reported sha256 and size (`422 artifact_mismatch`). The server keeps it until the event's next `file` build of the platform sends its own.",
+      ...access.buildAgent,
+      request: {
+        params: jobParams.extend({ name: z.string() }),
+        headers: jobHeaders,
+        body: {
+          required: true,
+          content: {
+            "application/octet-stream": { schema: z.string().openapi({ format: "binary" }) },
+          },
+        },
+      },
+      responses: { 200: json(ok, "Kept"), ...errors(400, 401, 404, 409, 413, 422) },
+    }),
+    (async (c: Context<V1Env>) => {
+      const agent = caller(c);
+      const { id, name } = c.req.param() as { id: string; name: string };
+      const body = c.req.raw.body;
+      if (!body) return fail(c, 400, "empty_body");
+      // Too large to hold: written to a file of its own, hashed as it passes.
+      const dir = await mkdtemp(join(tmpdir(), "odeon-artifact-"));
+      try {
+        const path = join(dir, "file");
+        const hash = createHash("sha256");
+        let size = 0;
+        await pipeline(
+          Readable.fromWeb(body as never),
+          new Transform({
+            transform(chunk: Buffer, _enc, done) {
+              hash.update(chunk);
+              size += chunk.length;
+              done(null, chunk);
+            },
+          }),
+          createWriteStream(path, { mode: 0o600 }),
+        );
+        await deps.builds.agents.storeArtifact(agent, id, jobToken(c), name, {
+          path,
+          sha256: hash.digest("hex"),
+          size,
+        });
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+      return c.json({ ok: true as const }, 200);
+    }) as never,
   );
 
   app.openapi(

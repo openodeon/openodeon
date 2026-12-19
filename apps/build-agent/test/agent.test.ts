@@ -109,10 +109,13 @@ function fakeApi(over: Partial<AgentApi> = {}) {
       return [{ kind: "asc_api_key", values: { keyId: "KEY1234567", issuerId: "i", p8: P8 } }];
     },
     storeDistCert: async () => void calls.push("storeDistCert"),
+    storeUploadKey: async () => void calls.push("storeUploadKey"),
     logs: async (_j, _from, l) => void lines.push(...l),
     heartbeat: async () => {},
     status: async (_j, s, e) => void calls.push(e ? `${s}:${e}` : s),
     artifacts: async (_j, a) => void calls.push(`artifacts:${a.map((x) => x.kind).join(",")}`),
+    artifactFile: async (_j, name, path) =>
+      void calls.push(`artifactFile:${name}:${readFileSync(path, "utf8")}`),
     ...over,
   };
   return { api, calls, lines };
@@ -212,6 +215,32 @@ describe("a job", () => {
     expect(log).toContain("***");
     expect(log).not.toContain("MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg");
     expect(log).not.toContain(seen.env!.ODEON_KEYCHAIN_PASSWORD!);
+  });
+
+  it("for a file builds, sends the store file to the server and uploads nothing", async () => {
+    const { api, calls } = fakeApi();
+    const seen = { lanes: [] as string[] };
+    const m = manifest({
+      dryRun: false,
+      target: "file",
+      credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T10:00:00Z" }],
+    });
+    expect(
+      await runJob(claim(m), options(), {
+        api,
+        runner: fakeFastlane(seen),
+        echo: () => {},
+        env: {},
+      }),
+    ).toBe("built");
+    expect(seen.lanes).toEqual(["ios build"]);
+    expect(calls).toEqual([
+      "building",
+      "credentials",
+      "artifacts:ipa",
+      "artifactFile:app.ipa:ipa",
+      "built",
+    ]);
   });
 
   it("signs with the event's distribution certificate when the server holds one", async () => {
@@ -378,6 +407,77 @@ describe("a job", () => {
     });
   });
 
+  it("makes the upload keystore of an Android event that has none, and stores it first", async () => {
+    const play = {
+      kind: "play_service_account",
+      values: { serviceAccount: '{"private_key":"x"}' },
+    };
+    const stored: { keystore: string; storePassword: string; keyAlias: string }[] = [];
+    const order: string[] = [];
+    let signedWith = "";
+    const runner: Runner = async (cmd, args, opts) => {
+      if (cmd === "keytool") {
+        order.push("keytool");
+        // The password is in the environment, never among the arguments.
+        expect(args.join(" ")).not.toContain(opts!.env!.ODEON_MADE_KEYSTORE_PASSWORD!);
+        writeFileSync(args[args.indexOf("-keystore") + 1]!, "made-keystore");
+        return 0;
+      }
+      order.push(args.join(" "));
+      signedWith = readFileSync(opts!.env!.ODEON_KEYSTORE_PATH!, "utf8");
+      writeFileSync(opts!.env!.ODEON_RESULT_PATH!, "{}");
+      return 0;
+    };
+    const m = manifest({
+      platform: "android",
+      dryRun: false,
+      store: { android: { packageName: "org.example.fest", track: "internal", firebase: null } },
+    });
+    const { api } = fakeApi({
+      credentials: async (): Promise<Credential[]> => [play],
+      storeUploadKey: async (_j, key) => {
+        order.push("stored");
+        stored.push(key);
+      },
+    });
+    expect(await runJob(claim(m), options(), { api, runner, echo: () => {}, env: {} })).toBe(
+      "uploaded",
+    );
+    expect(order).toEqual(["keytool", "stored", "android build", "android upload"]);
+    expect(stored[0]).toMatchObject({
+      keystore: Buffer.from("made-keystore").toString("base64"),
+      keyAlias: "upload",
+    });
+    expect(signedWith).toBe("made-keystore");
+
+    // Another build of the event stored one meanwhile: this build signs with that one.
+    let reads = 0;
+    const late = fakeApi({
+      credentials: async (): Promise<Credential[]> =>
+        reads++ === 0
+          ? [play]
+          : [
+              play,
+              {
+                kind: "android_upload_key",
+                values: {
+                  keystore: Buffer.from("theirs").toString("base64"),
+                  storePassword: "sp-123456",
+                  keyAlias: "k",
+                  keyPassword: "kp-123456",
+                },
+              },
+            ],
+      storeUploadKey: async () => {
+        throw new ApiError(409, "upload_key_exists");
+      },
+    });
+    expect(
+      await runJob(claim(m), options(), { api: late.api, runner, echo: () => {}, env: {} }),
+    ).toBe("uploaded");
+    expect(signedWith).toBe("theirs");
+  });
+
   it("fails with a code on a manifest that does not match its name", async () => {
     const { api, calls } = fakeApi();
     const c = { ...claim(manifest()), manifestSha256: "0".repeat(64) };
@@ -412,6 +512,63 @@ describe("a job", () => {
     expect(await runJob(c, options(), { api, runner, echo: () => {}, env: {} })).toBe("cancelled");
     expect(calls).toEqual(["building"]);
   }, 15_000);
+});
+
+describe("a promotion", () => {
+  const promotion = () =>
+    manifest({
+      dryRun: false,
+      target: "store",
+      promotes: "33333333-3333-4333-8333-333333333333",
+      credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T09:00:00Z" }],
+    });
+
+  it("compiles nothing: fetches no file, runs the promote lane alone and ends uploaded", async () => {
+    const fetched: string[] = [];
+    const { api, calls, lines } = fakeApi({
+      file: async (_j, h) => {
+        fetched.push(h);
+        return byHash.get(h)!;
+      },
+    });
+    const lanes: string[] = [];
+    let env: Record<string, string | undefined> | undefined;
+    const opts = options();
+    const runner: Runner = async (cmd, args, o) => {
+      if (cmd !== "fastlane") return 0;
+      lanes.push(args.join(" "));
+      env = o?.env;
+      o?.onLine?.(`submitting with ${o.env?.ASC_KEY_CONTENT}`);
+      return 0;
+    };
+    expect(await runJob(claim(promotion()), opts, { api, runner, echo: () => {}, env: {} })).toBe(
+      "uploaded",
+    );
+    expect(lanes).toEqual(["ios promote"]);
+    expect(fetched).toEqual([]);
+    expect(calls).toEqual(["building", "credentials", "uploaded"]);
+    expect(env).toMatchObject({
+      ODEON_APP_ID: "org.example.fest",
+      ODEON_VERSION: "1.2.0",
+      ODEON_BUILD: "7",
+      ODEON_TARGET: "store",
+      ASC_KEY_ID: "KEY1234567",
+      ASC_KEY_CONTENT: P8,
+    });
+    expect(env?.ODEON_TENANT_DIR).toBeUndefined();
+    expect(env?.ODEON_KEYCHAIN_NAME).toBeUndefined();
+    expect(lines.join("\n")).not.toContain(P8.split("\n")[1]);
+    expect(existsSync(join(opts.workRoot, promotion().buildId))).toBe(false);
+  });
+
+  it("fails with the lane's code when the store refuses it", async () => {
+    const { api, calls } = fakeApi();
+    const runner: Runner = async (cmd) => (cmd === "fastlane" ? 1 : 0);
+    expect(
+      await runJob(claim(promotion()), options(), { api, runner, echo: () => {}, env: {} }),
+    ).toBe("failed");
+    expect(calls).toEqual(["building", "credentials", "failed:lane_promote_failed"]);
+  });
 });
 
 describe("what must not be lost or done twice", () => {

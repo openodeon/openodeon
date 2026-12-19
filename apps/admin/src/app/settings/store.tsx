@@ -2,11 +2,12 @@
  * Store accounts, a tab of the app's settings for `credentials:manage`: the App Store
  * Connect API key, the Apple distribution certificate, the Android upload keystore with its
  * passwords, and the Play service account, each a write-only card like the push credentials. Only
- * a real build's agent ever receives them.
+ * a real build's agent ever receives them. They are grouped by platform; the builds screen shows
+ * the same cards inside each platform's steps.
  *
- * The distribution certificate is the one nobody has to enter: the first real iOS build makes
- * it and stores it, and its card then shows which one the builds sign with. A person may store
- * their own instead, or remove it so that the next build makes another.
+ * The distribution certificate and the Android upload keystore are the ones nobody has to enter:
+ * the first real build of the platform makes it and stores it, and its card then shows which one
+ * the builds sign with. A person may store their own instead.
  */
 import { msg } from "@openodeon/i18n";
 import type { StoreCredentials } from "@openodeon/sdk";
@@ -94,7 +95,7 @@ export const SC = {
   uploadName: msg("admin.app.store_credentials.upload_key", "Android upload key"),
   uploadHelp: msg(
     "admin.app.store_credentials.upload_key_help",
-    "The keystore you sign uploads to Play with. Play App Signing keeps the app's own signing key.",
+    "Signs what is uploaded to Google Play. The first build makes one and keeps it here for the builds that follow. If the app is already on Google Play, store the upload keystore it was set up with instead.",
   ),
   keystore: msg("admin.app.store_credentials.keystore", "Keystore file"),
   keystorePick: msg("admin.app.store_credentials.keystore_pick", "Choose the keystore"),
@@ -129,25 +130,64 @@ export function StoreCredentialsScreen() {
 }
 
 function StoreCredentialCards() {
+  const { org } = useOrg();
+  const { event } = useEventCtx();
+  const t = useT();
+  const q = useQuery(storeCredentialsQuery(org.id, event.id));
+  if (q.isLoading) return <Loading shape="cards" count={3} />;
+  if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
+  const c = q.data;
+  return (
+    <div className="flex max-w-5xl flex-col gap-6">
+      {(["ios", "android"] as const).map((platform) => (
+        <section key={platform} className="flex flex-col gap-3" data-testid={`store-${platform}`}>
+          <h2 className="flex items-center gap-2 text-base font-semibold">
+            {t(platform === "ios" ? AS.ios : AS.android)}
+          </h2>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {STORE_CARDS[platform].map((kind) => (
+              <StoreCredentialCard key={kind} kind={kind} c={c} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** The store credentials of each platform, in the order a person sets them. */
+const STORE_CARDS: Record<"ios" | "android", StoreCredentialKind[]> = {
+  ios: ["asc_api_key", "apple_dist_cert"],
+  android: ["android_upload_key", "play_service_account"],
+};
+
+/** One store credential"s card: what is stored, and the form that sets or replaces it. */
+export function StoreCredentialCard({
+  kind,
+  c,
+}: {
+  kind: StoreCredentialKind;
+  c: StoreCredentials;
+}) {
   const t = useT();
   const f = useFormat();
   const { org } = useOrg();
   const { event } = useEventCtx();
   const qc = useQueryClient();
-  // When the page opened: what an expiry date is compared with.
+  // When the card opened: what an expiry date is compared with.
   const [now] = useState(() => Date.now());
-  const q = useQuery(storeCredentialsQuery(org.id, event.id));
-  if (q.isLoading) return <Loading shape="cards" count={3} />;
-  if (q.error || !q.data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
-  const c = q.data;
-  const set = (next: StoreCredentials) =>
+  const set = (next: StoreCredentials) => {
     qc.setQueryData(appKeys.storeCredentials(org.id, event.id), next);
-  const remove = async (kind: StoreCredentialKind) => {
-    await identityApi.deleteCredential(event.id, kind);
-    await qc.invalidateQueries({ queryKey: appKeys.storeCredentials(org.id, event.id) });
+    // What a build still lacks changed with it.
+    void qc.invalidateQueries({ queryKey: appKeys.identity(org.id, event.id) });
   };
-  return (
-    <div className="grid max-w-5xl gap-4 lg:grid-cols-2">
+  const remove = async (k: StoreCredentialKind) => {
+    await identityApi.deleteCredential(event.id, k);
+    await qc.invalidateQueries({ queryKey: appKeys.storeCredentials(org.id, event.id) });
+    await qc.invalidateQueries({ queryKey: appKeys.identity(org.id, event.id) });
+  };
+  if (kind === "asc_api_key")
+    return (
       <CredentialCard
         testId="store-credential-asc"
         name={t(SC.ascName)}
@@ -175,6 +215,9 @@ function StoreCredentialCards() {
         )}
         onRemove={() => remove("asc_api_key")}
       />
+    );
+  if (kind === "apple_dist_cert")
+    return (
       <CredentialCard
         testId="store-credential-dist-cert"
         name={t(SC.certName)}
@@ -221,18 +264,28 @@ function StoreCredentialCards() {
         renderForm={(done) => <DistCertForm onSaved={set} done={done} />}
         onRemove={() => remove("apple_dist_cert")}
       />
+    );
+  if (kind === "android_upload_key")
+    return (
       <CredentialCard
         testId="store-credential-upload-key"
         name={t(SC.uploadName)}
         icon={<PlatformMark platform="android" />}
         description={t(SC.uploadHelp)}
         canManage
+        optional={{ badge: t(SC.certAuto), setUp: t(SC.certOwn) }}
         state={
           c.androidUploadKey
             ? {
                 updatedAt: c.androidUploadKey.updatedAt,
                 readable: c.androidUploadKey.readable,
                 parts: [
+                  {
+                    label: t(SC.certSource),
+                    value: t(
+                      c.androidUploadKey.source === "agent" ? SC.certFromBuild : SC.certFromUpload,
+                    ),
+                  },
                   { label: t(SC.keyAlias), value: c.androidUploadKey.keyAlias },
                   { label: t(SC.keystoreSha), value: c.androidUploadKey.keystoreSha256 },
                 ],
@@ -244,40 +297,41 @@ function StoreCredentialCards() {
         )}
         onRemove={() => remove("android_upload_key")}
       />
-      <CredentialCard
-        testId="store-credential-play"
-        name={t(SC.playName)}
-        icon={<PlatformMark platform="android" />}
-        description={t(SC.playHelp)}
-        canManage
-        state={
-          c.playServiceAccount
-            ? {
-                updatedAt: c.playServiceAccount.updatedAt,
-                readable: c.playServiceAccount.readable,
-                parts: [
-                  { label: t(PC.project), value: c.playServiceAccount.projectId },
-                  { label: t(PC.account), value: c.playServiceAccount.clientEmail },
-                ],
-              }
-            : null
-        }
-        renderForm={(done) => (
-          <ServiceAccountForm
-            name={t(SC.playName)}
-            save={async (text) =>
-              set(
-                await identityApi.putCredential(event.id, "play_service_account", {
-                  serviceAccount: text,
-                }),
-              )
+    );
+  return (
+    <CredentialCard
+      testId="store-credential-play"
+      name={t(SC.playName)}
+      icon={<PlatformMark platform="android" />}
+      description={t(SC.playHelp)}
+      canManage
+      state={
+        c.playServiceAccount
+          ? {
+              updatedAt: c.playServiceAccount.updatedAt,
+              readable: c.playServiceAccount.readable,
+              parts: [
+                { label: t(PC.project), value: c.playServiceAccount.projectId },
+                { label: t(PC.account), value: c.playServiceAccount.clientEmail },
+              ],
             }
-            done={done}
-          />
-        )}
-        onRemove={() => remove("play_service_account")}
-      />
-    </div>
+          : null
+      }
+      renderForm={(done) => (
+        <ServiceAccountForm
+          name={t(SC.playName)}
+          save={async (text) =>
+            set(
+              await identityApi.putCredential(event.id, "play_service_account", {
+                serviceAccount: text,
+              }),
+            )
+          }
+          done={done}
+        />
+      )}
+      onRemove={() => remove("play_service_account")}
+    />
   );
 }
 

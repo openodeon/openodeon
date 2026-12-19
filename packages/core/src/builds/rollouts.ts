@@ -13,7 +13,7 @@
  * business and stay out of the product.
  */
 import type { Db } from "@openodeon/db";
-import { APP_RINGS, appVersion, BUILD_PLATFORMS, BUILD_TARGETS, uuid } from "@openodeon/schema";
+import { APP_RINGS, appVersion, BUILD_PLATFORMS, STORE_TARGETS, uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
@@ -29,7 +29,7 @@ export const rolloutInputSchema = z
     ring: z.enum(APP_RINGS),
     shellVersion: appVersion,
     platforms: z.array(z.enum(BUILD_PLATFORMS)).min(1).max(2),
-    target: z.enum(BUILD_TARGETS).optional(),
+    target: z.enum(STORE_TARGETS).optional(),
   })
   .strict()
   .meta({ id: "BuildRolloutInput" });
@@ -40,7 +40,7 @@ export const rolloutSchema = z
     ring: z.enum(APP_RINGS),
     shellVersion: z.string(),
     platforms: z.array(z.enum(BUILD_PLATFORMS)),
-    target: z.enum(BUILD_TARGETS),
+    target: z.enum(STORE_TARGETS),
     builds: z.int().describe("Builds the rollout started."),
     createdAt: z.string(),
     stoppedAt: z.string().nullable(),

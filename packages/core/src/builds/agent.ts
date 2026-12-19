@@ -10,7 +10,7 @@
  *    (`odeon_bj_...`) valid while it holds the build.
  * 3. With the job token it fetches the files the manifest names, the build's credentials (only for
  *    a real build, only the kinds the manifest references, and for iOS the event's distribution
- *    certificate when it has one), stores the distribution certificate the build made when it had
+ *    certificate when it has one; for a promotion, which signs nothing, no signing key), stores the distribution certificate the build made when it had
  *    none, sends its log lines and its state, and reports what it built. Every call renews the
  *    lease (ten minutes).
  * 4. A build is queued again by itself only when what failed was the machine, never the build:
@@ -29,6 +29,7 @@ import type { Db, Tx } from "@openodeon/db";
 import {
   BUILD_PLATFORMS,
   buildManifestSchema,
+  PLATFORM_SIGNING_KEY,
   REVIEW_STATUSES,
   sha256Digest,
   uuid,
@@ -43,7 +44,12 @@ import { ServiceError } from "../errors.ts";
 import { pgArray } from "../resources/store.ts";
 import type { SecretBox } from "../secrets.ts";
 import { runWrite, type WriteScope } from "../write/path.ts";
-import { adoptTeamDistCert, openStoreCredentials, storeAgentDistCert } from "./apps.ts";
+import {
+  adoptTeamDistCert,
+  openStoreCredentials,
+  storeAgentDistCert,
+  storeAgentUploadKey,
+} from "./apps.ts";
 import { auditBuild, readBuildRow, type BuildRow } from "./service.ts";
 
 export const AGENT_TOKEN_PREFIX = "odeon_ba_";
@@ -58,6 +64,9 @@ const CLAIM_ROUNDS_MAX = 50;
  * build cannot be built as it is.
  */
 export const RETRYABLE_ERRORS: readonly string[] = ["agent_error", "http_error", "internal"];
+
+/** The artifact a store takes, by platform: the one a `file` build keeps for download. */
+const STORE_FILE_KIND: Record<BuildPlatform, string> = { ios: "ipa", android: "aab" };
 /** Lines one call may send, and the longest line kept. */
 export const LOG_LINES_MAX = 500;
 export const LOG_LINE_BYTES = 8000;
@@ -134,6 +143,10 @@ export const artifactsInputSchema = z
   .strict();
 
 export const reviewInputSchema = z.object({ status: z.enum(REVIEW_STATUSES) }).strict();
+
+/** The signing key a build may be given besides what its manifest lists: none for a promotion. */
+const signingKinds = (m: BuildManifest): StoreCredentialKind[] =>
+  m.promotes ? [] : [PLATFORM_SIGNING_KEY[m.platform]];
 
 export interface AgentCaller {
   id: string;
@@ -212,9 +225,19 @@ export interface BuildAgentService {
   ): Promise<{ kind: StoreCredentialKind; values: Record<string, string> }[]>;
   /**
    * Stores the distribution certificate the held build made as the event's: a real iOS build
-   * only (`409 build_takes_no_certificate`).
+   * that compiles only (`409 build_takes_no_certificate`).
    */
   storeDistCert(
+    agent: AgentCaller,
+    buildId: string,
+    jobToken: string | undefined,
+    input: unknown,
+  ): Promise<void>;
+  /**
+   * Stores the upload keystore the held build made as the event's: a real Android build that
+   * compiles, of an event that has none (`409 build_takes_no_upload_key`, `409 upload_key_exists`).
+   */
+  storeUploadKey(
     agent: AgentCaller,
     buildId: string,
     jobToken: string | undefined,
@@ -239,6 +262,20 @@ export interface BuildAgentService {
     jobToken: string | undefined,
     input: unknown,
   ): Promise<void>;
+  /**
+   * Keeps the file of an artifact the held build reported, for a person to download: the store
+   * file (`aab`, `ipa`) of a real `file` build only (`409 build_keeps_no_file`). `file` is where
+   * the bytes are on this machine, with their sha256 and size, which must be the reported ones
+   * (`422 artifact_mismatch`). The file of the event's earlier `file` builds of the platform is
+   * removed: the latest is the one to upload.
+   */
+  storeArtifact(
+    agent: AgentCaller,
+    buildId: string,
+    jobToken: string | undefined,
+    name: string,
+    file: { path: string; sha256: string; size: number },
+  ): Promise<void>;
   review(agent: AgentCaller, buildId: string, input: unknown): Promise<void>;
 }
 
@@ -249,6 +286,9 @@ interface BuildAgentServiceDeps {
   onRequested?: (platform: BuildPlatform) => void;
   /** A file of the file driver as a stream, or null when it is not there (a frozen tile file). */
   openFile?: (key: string) => Promise<{ body: ReadableStream<Uint8Array>; size: number } | null>;
+  /** Stores the file at `path` in the file driver. Without it no artifact is kept. */
+  putFile?: (key: string, path: string, contentType: string, sha256: string) => Promise<void>;
+  deleteFile?: (key: string) => Promise<void>;
 }
 
 export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgentService {
@@ -424,7 +464,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
         const kinds = m.credentials.map((c) => c.kind);
         // A certificate is the Apple team's: an event without one takes the one another event
         // of the organization on the same team has, before a build makes yet another.
-        if (m.platform === "ios") {
+        if (m.platform === "ios" && !m.promotes) {
           const from = await adoptTeamDistCert(w.tx, box, orgId, row.event_id);
           if (from) {
             w.audit({
@@ -441,7 +481,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
           orgId,
           row.event_id,
           kinds,
-          m.platform === "ios" ? ["apple_dist_cert"] : [],
+          signingKinds(m),
         );
         // Which credentials went to which agent; never a value.
         auditBuild(w, "credentials", row, {
@@ -455,7 +495,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
     async storeDistCert(agent, buildId, jobToken, input) {
       await onJob(agent, buildId, jobToken, async (w, row, orgId) => {
         const m = buildManifestSchema.parse(await manifestOf(w.tx, buildId));
-        if (m.dryRun || m.platform !== "ios") {
+        if (m.dryRun || m.promotes || m.platform !== "ios") {
           throw new ServiceError("build_takes_no_certificate", 409);
         }
         const pub = await storeAgentDistCert(w.tx, box, orgId, row.event_id, input);
@@ -464,6 +504,22 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
           entityType: "event",
           entityId: row.event_id,
           summary: { kind: "apple_dist_cert", ...pub, build: buildId, agent: agent.name },
+        });
+      });
+    },
+
+    async storeUploadKey(agent, buildId, jobToken, input) {
+      await onJob(agent, buildId, jobToken, async (w, row, orgId) => {
+        const m = buildManifestSchema.parse(await manifestOf(w.tx, buildId));
+        if (m.dryRun || m.promotes || m.platform !== "android") {
+          throw new ServiceError("build_takes_no_upload_key", 409);
+        }
+        const pub = await storeAgentUploadKey(w.tx, box, orgId, row.event_id, input);
+        w.audit({
+          action: "store_credentials.update",
+          entityType: "event",
+          entityId: row.event_id,
+          summary: { kind: "android_upload_key", ...pub, build: buildId, agent: agent.name },
         });
       });
     },
@@ -483,7 +539,7 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
                 orgId,
                 row.event_id,
                 m.credentials.map((c) => c.kind),
-                m.platform === "ios" ? ["apple_dist_cert"] : [],
+                signingKinds(m),
               ).catch(() => []),
             );
         const lines = l.lines.slice(0, LOG_KEPT_MAX - l.from).map((raw) => {
@@ -557,6 +613,53 @@ export function createBuildAgentService(deps: BuildAgentServiceDeps): BuildAgent
           artifacts: a.artifacts.map((x) => `${x.kind}:${x.name}`),
         });
       });
+    },
+
+    async storeArtifact(agent, buildId, jobToken, name, file) {
+      const putFile = deps.putFile;
+      const key = await onJob(agent, buildId, jobToken, async (w, _row, orgId) => {
+        const m = buildManifestSchema.parse(await manifestOf(w.tx, buildId));
+        if (!putFile || m.dryRun || m.promotes || m.target !== "file") {
+          throw new ServiceError("build_keeps_no_file", 409);
+        }
+        const [art] = (
+          await w.tx.execute(sql`
+            SELECT kind, sha256, size FROM build_artifacts
+            WHERE build_id = ${buildId} AND name = ${name}`)
+        ).rows as { kind: string; sha256: string; size: string | number }[];
+        if (!art) throw new ServiceError("not_found", 404);
+        if (art.kind !== STORE_FILE_KIND[m.platform]) {
+          throw new ServiceError("build_keeps_no_file", 409);
+        }
+        if (art.sha256 !== file.sha256 || Number(art.size) !== file.size) {
+          throw new ServiceError("artifact_mismatch", 422);
+        }
+        return `${orgId}/build-artifacts/${buildId}/${name}`;
+      });
+      // Outside a transaction: the upload of a large file holds no row.
+      await putFile!(key, file.path, "application/octet-stream", file.sha256);
+      const gone = await onJob(agent, buildId, jobToken, async (w, row) => {
+        await w.tx.execute(sql`
+          UPDATE build_artifacts SET storage_key = ${key}
+          WHERE build_id = ${buildId} AND name = ${name}`);
+        const earlier = (
+          await w.tx.execute(sql`
+            WITH old AS (
+              SELECT a.build_id, a.name, a.storage_key FROM build_artifacts a
+              JOIN builds b ON b.id = a.build_id
+              WHERE b.event_id = ${row.event_id} AND b.platform = ${row.platform}
+                AND a.storage_key IS NOT NULL AND a.build_id <> ${buildId}
+              FOR UPDATE OF a
+            ), cleared AS (
+              UPDATE build_artifacts a SET storage_key = NULL FROM old
+              WHERE a.build_id = old.build_id AND a.name = old.name
+            )
+            SELECT storage_key FROM old`)
+        ).rows as { storage_key: string }[];
+        auditBuild(w, "artifact_stored", row, { artifact: name, agent: agent.name });
+        return earlier.map((r) => r.storage_key);
+      });
+      for (const k of gone) await deps.deleteFile?.(k).catch(() => undefined);
     },
 
     async review(agent, buildId, input) {

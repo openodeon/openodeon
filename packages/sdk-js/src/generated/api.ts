@@ -24685,6 +24685,10 @@ export type StoreCredentials = {
      * False when it was sealed under a key no longer in the install's secrets keyring (`ODEON_SECRETS_KEY`, `ODEON_SECRETS_KEY_PREVIOUS`): enter it again.
      */
     readable: boolean;
+    /**
+     * `agent`: a build made it and stored it. `upload`: a person stored their own.
+     */
+    source: "agent" | "upload";
     keyAlias: string;
     /**
      * The sha256 of the keystore file, to recognize it.
@@ -24730,6 +24734,11 @@ export type StoreCredentials = {
      */
     fileSha256: string | null;
   } | null;
+};
+
+export type AppleBundleIdRegistration = {
+  identifier: string;
+  created: boolean;
 };
 
 export type StoreCredentialInput =
@@ -24815,10 +24824,14 @@ export type Build = {
   releaseNotes: {
     [key: string]: string;
   };
-  target: "internal" | "store";
+  target: "internal" | "store" | "file";
   dryRun: boolean;
   caps: Array<string> | null;
   rolloutId: string | null;
+  /**
+   * On a promotion, the build it sends for store review: nothing is compiled, the store has that build under the same version and build number (`POST /v1/builds/{id}/promote`). Null on a build that compiles.
+   */
+  promotes: string | null;
   /**
    * The name of the frozen manifest, once the build is started.
    */
@@ -24856,15 +24869,19 @@ export type BuildArtifact = {
   kind: "ipa" | "app" | "aab" | "apk" | "dsym" | "mapping";
   sha256: string;
   size: number;
+  /**
+   * The server keeps the file: `GET /v1/builds/{id}/artifacts/{name}/file` answers it. Only the store file of a `file` build, until the event's next one for the platform.
+   */
+  stored: boolean;
   createdAt: string;
 };
 
 export type BuildDraftInput = {
   platform: "ios" | "android";
   /**
-   * The app shell release to build (`0.4.0`).
+   * The app shell release the build names (`0.4.0`). Absent: the release this server runs.
    */
-  shellVersion: string;
+  shellVersion?: string;
   /**
    * The version the store shows. Absent: the identity's when the build starts.
    */
@@ -24880,9 +24897,9 @@ export type BuildDraftInput = {
     [key: string]: string;
   };
   /**
-   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review.
+   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.
    */
-  target?: "internal" | "store";
+  target?: "internal" | "store" | "file";
   /**
    * An unsigned build, never uploaded and given no credentials.
    */
@@ -24896,7 +24913,7 @@ export type BuildDraftInput = {
 export type BuildDraftUpdate = {
   platform?: "ios" | "android";
   /**
-   * The app shell release to build (`0.4.0`).
+   * The app shell release the build names (`0.4.0`). Absent: the release this server runs.
    */
   shellVersion?: string;
   version?: string | null;
@@ -24908,9 +24925,9 @@ export type BuildDraftUpdate = {
     [key: string]: string;
   };
   /**
-   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review.
+   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.
    */
-  target?: "internal" | "store";
+  target?: "internal" | "store" | "file";
   /**
    * An unsigned build, never uploaded and given no credentials.
    */
@@ -24938,8 +24955,9 @@ export type BuildManifest = {
   shellVersion: string;
   version: string;
   buildNumber: number;
-  target: "internal" | "store";
+  target: "internal" | "store" | "file";
   dryRun: boolean;
+  promotes?: string;
   ring: "internal" | "canary" | "general";
   identity: {
     appId: string;
@@ -39402,6 +39420,29 @@ export interface Api {
       options?: RequestOptions,
     ): Promise<StoreCredentials>;
     /**
+     * Register the iOS bundle id in the organizer's Apple developer account
+     *
+     * Needs `credentials:manage`. Calls App Store Connect's API with the event's `asc_api_key` and registers the identity's `iosBundleId` as an identifier of the team, unless it is there already (`created: false`). The app itself is still added by hand in App Store Connect: Apple's API has no call for it. `409 build_incomplete` without a bundle id, `409 credentials_missing` without the key, `502 apple_refused` with Apple's `status` and `detail` when Apple refuses (a revoked key, a role without the right, an identifier another team holds).
+     *
+     * `POST /v1/app-identity/apple-bundle-id`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     * - 404: Not found
+     * - 409: Conflict
+     * - 502: A service the server called failed (`payment_provider_unavailable`)
+     */
+    registerAppleBundleId(
+      params: {
+        /**
+         * The event whose apps these are.
+         */
+        event: string;
+      },
+      options?: RequestOptions,
+    ): Promise<AppleBundleIdRegistration>;
+    /**
      * Store a store credential of an event's apps
      *
      * Needs `credentials:manage`. `asc_api_key`: an App Store Connect API key (`issuerId`, `keyId`, `p8`). `android_upload_key`: the upload keystore (`keystore` base64, `storePassword`, `keyAlias`, `keyPassword`). `play_service_account`: a service account with access to the Play Console (`serviceAccount`). `apple_dist_cert`: an Apple Distribution certificate with its key (`p12` base64, `password`), only for an organizer who brings their own: without one the first real iOS build makes it and stores it. Sealed at rest, never returned, never logged; `422 invalid_credential` names the field that is wrong.
@@ -39578,6 +39619,20 @@ export interface Api {
      */
     cancel(id: string, options?: RequestOptions): Promise<Build>;
     /**
+     * Send a build the store already has for store review
+     *
+     * Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). `id` is a build the store has: one uploaded with target `internal` (in TestFlight, or on the Play testing track), or an Android `file` build that ended `built`, whose file a person uploaded to the testing track. Queues a promotion of it and answers that new build: target `store`, the same version and build number, `promotes` naming `id`. An agent compiles nothing for it: it submits the build number for App Store review, or promotes the version code from the testing track to production, and the promotion ends `uploaded`. `409 build_not_promotable` for any other build (a draft, a dry run, a promotion, one that failed or went to another target); `409 build_already_promoted` with the `build` that promotes it while one is queued, running or uploaded (a failed or cancelled one may be tried again); `409 build_incomplete` lists the upload credentials that are `missing`.
+     *
+     * `POST /v1/builds/{id}/promote`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     * - 404: Not found
+     * - 409: Conflict
+     */
+    promote(id: string, options?: RequestOptions): Promise<Build>;
+    /**
      * The frozen manifest of a started build
      *
      * Needs `content:read`. It names credentials, never their values. `409 build_not_started` for a draft.
@@ -39591,6 +39646,19 @@ export interface Api {
      * - 409: Conflict
      */
     manifest(id: string, options?: RequestOptions): Promise<BuildManifestResponse>;
+    /**
+     * The file of an artifact the server keeps
+     *
+     * Needs `content:read`. The store file (`.aab`, `.ipa`) of a build whose target is `file`, as a download: the artifacts of a build say which is `stored`. `404 not_found` for an artifact whose file stayed on the build machine or in the store, and once the event's next `file` build of the platform replaced it.
+     *
+     * `GET /v1/builds/{id}/artifacts/{name}/file`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     * - 404: Not found
+     */
+    artifactFile(id: string, name: string, options?: RequestOptions): Promise<Response>;
     /**
      * The log lines of a build
      *
@@ -39683,6 +39751,31 @@ export interface Api {
       },
       options?: RequestOptions,
     ): Promise<BuildCredentials>;
+    /**
+     * Store the upload keystore the build made
+     *
+     * A real Android build whose event has no upload keystore makes one, and stores it here before it signs with it, so the builds that follow sign with the same one. `409 upload_key_exists` when the event got one meanwhile: the build then reads the credentials again and signs with that one. `409 build_takes_no_upload_key` for a dry run or an iOS build. In the organization's audit log, without the keystore or its passwords.
+     *
+     * `PUT /v1/build-agent/jobs/{id}/credentials/android_upload_key`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 400: Invalid request
+     * - 401: Not signed in
+     * - 404: Not found
+     * - 409: Conflict
+     * - 422: A referenced resource does not exist, or what was sent failed a check
+     */
+    storeUploadKey(
+      id: string,
+      body: AndroidUploadKeyInput,
+      params: {
+        /**
+         * The job token the claim answered
+         */
+        xOdeonJobToken: string;
+      },
+      options?: RequestOptions,
+    ): Promise<BuildAgentOk>;
     /**
      * Store the distribution certificate the build made
      *
@@ -39794,7 +39887,7 @@ export interface Api {
     /**
      * Report what the build produced
      *
-     * Names, kinds, sizes and hashes. The files stay with the agent or the store.
+     * Names, kinds, sizes and hashes. The files stay with the agent or the store, but for the store file of a `file` build, which the agent then sends (`PUT .../artifacts/{name}/file`).
      *
      * `POST /v1/build-agent/jobs/{id}/artifacts`
      *
@@ -39814,6 +39907,33 @@ export interface Api {
           size: number;
         }>;
       },
+      params: {
+        /**
+         * The job token the claim answered
+         */
+        xOdeonJobToken: string;
+      },
+      options?: RequestOptions,
+    ): Promise<BuildAgentOk>;
+    /**
+     * Send the store file of a `file` build, for a person to download
+     *
+     * The body is the file of an artifact the agent reported: the `.aab` of an Android build or the `.ipa` of an iOS one, for a real build whose target is `file` (`409 build_keeps_no_file` for any other build or artifact). Its bytes must have the reported sha256 and size (`422 artifact_mismatch`). The server keeps it until the event's next `file` build of the platform sends its own.
+     *
+     * `PUT /v1/build-agent/jobs/{id}/artifacts/{name}/file`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 400: Invalid request
+     * - 401: Not signed in
+     * - 404: Not found
+     * - 409: Conflict
+     * - 413: Body too large
+     * - 422: A referenced resource does not exist, or what was sent failed a check
+     */
+    artifactFile(
+      id: string,
+      name: string,
+      body: NonNullable<RequestInit["body"]>,
       params: {
         /**
          * The job token the claim answered
