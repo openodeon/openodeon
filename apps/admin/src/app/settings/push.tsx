@@ -37,7 +37,7 @@ export const PC = {
   apnsName: msg("admin.app.push_credentials.apns", "Apple Push Notification key"),
   apnsHelp: msg(
     "admin.app.push_credentials.apns_help",
-    "A .p8 key with the Apple Push Notifications service enabled, from Certificates, Identifiers & Profiles > Keys in your Apple developer account. One key serves every app of the team.",
+    "A .p8 key with the Apple Push Notifications service enabled, from Certificates, Identifiers & Profiles > Keys in your Apple developer account. When Apple asks, choose the environment Sandbox & Production and the key restriction Team Scoped (All Topics). One key serves every app of the team.",
   ),
   fcmName: msg("admin.app.push_credentials.fcm", "Firebase service account"),
   fcmHelp: msg(

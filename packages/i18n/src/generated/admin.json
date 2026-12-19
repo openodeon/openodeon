@@ -1414,7 +1414,7 @@
     "admin.app.push_credentials.account": ["Service account"],
     "admin.app.push_credentials.apns": ["Apple Push Notification key"],
     "admin.app.push_credentials.apns_help": [
-      "A .p8 key with the Apple Push Notifications service enabled, from Certificates, Identifiers & Profiles > Keys in your Apple developer account. One key serves every app of the team."
+      "A .p8 key with the Apple Push Notifications service enabled, from Certificates, Identifiers & Profiles > Keys in your Apple developer account. When Apple asks, choose the environment Sandbox & Production and the key restriction Team Scoped (All Topics). One key serves every app of the team."
     ],
     "admin.app.push_credentials.app_id": ["A reverse domain name, like org.myfestival.app."],
     "admin.app.push_credentials.apple_id": ["Ten capital letters and digits, as Apple shows it."],
@@ -11866,7 +11866,7 @@
     "admin.app.push_credentials.account": ["Compte de service"],
     "admin.app.push_credentials.apns": ["Clé Apple Push Notification"],
     "admin.app.push_credentials.apns_help": [
-      "Une clé .p8 avec le service Apple Push Notifications activé, depuis Certificates, Identifiers & Profiles > Keys dans votre compte développeur Apple. Une seule clé sert toutes les applications de l’équipe."
+      "Une clé .p8 avec le service Apple Push Notifications activé, depuis Certificates, Identifiers & Profiles > Keys dans votre compte développeur Apple. Quand Apple le demande, choisissez l’environnement Sandbox & Production et la restriction de clé Team Scoped (All Topics). Une seule clé sert toutes les applications de l’équipe."
     ],
     "admin.app.push_credentials.app_id": ["Un nom de domaine inversé, comme org.myfestival.app."],
     "admin.app.push_credentials.apple_id": [
@@ -22680,7 +22680,7 @@
     "admin.app.push_credentials.account": ["Cuenta de servicio"],
     "admin.app.push_credentials.apns": ["Clave de Apple Push Notifications"],
     "admin.app.push_credentials.apns_help": [
-      "Una clave .p8 con el servicio Apple Push Notifications activado, de Certificates, Identifiers & Profiles > Keys en tu cuenta de desarrollador de Apple. Una sola clave sirve para todas las apps del equipo."
+      "Una clave .p8 con el servicio Apple Push Notifications activado, de Certificates, Identifiers & Profiles > Keys en tu cuenta de desarrollador de Apple. Cuando Apple lo pregunte, elige el entorno Sandbox & Production y la restricción de clave Team Scoped (All Topics). Una sola clave sirve para todas las apps del equipo."
     ],
     "admin.app.push_credentials.app_id": [
       "Un nombre de dominio invertido, como org.myfestival.app."
@@ -33360,7 +33360,7 @@
     "admin.app.push_credentials.account": ["Dienstkonto"],
     "admin.app.push_credentials.apns": ["Apple-Push-Notification-Schlüssel"],
     "admin.app.push_credentials.apns_help": [
-      "Ein .p8-Schlüssel mit aktiviertem Apple Push Notifications service, aus Certificates, Identifiers & Profiles > Keys in Ihrem Apple-Developer-Konto. Ein Schlüssel dient allen Apps des Teams."
+      "Ein .p8-Schlüssel mit aktiviertem Apple Push Notifications service, aus Certificates, Identifiers & Profiles > Keys in Ihrem Apple-Developer-Konto. Wenn Apple fragt, wählen Sie die Umgebung Sandbox & Production und die Schlüsselbeschränkung Team Scoped (All Topics). Ein Schlüssel dient allen Apps des Teams."
     ],
     "admin.app.push_credentials.app_id": ["Ein umgekehrter Domainname, z. B. org.myfestival.app."],
     "admin.app.push_credentials.apple_id": [
@@ -44212,7 +44212,7 @@
     "admin.app.push_credentials.account": ["Service account"],
     "admin.app.push_credentials.apns": ["Chiave Apple Push Notification"],
     "admin.app.push_credentials.apns_help": [
-      "Una chiave .p8 con il servizio Apple Push Notifications attivo, da Certificates, Identifiers & Profiles > Keys nel tuo account sviluppatore Apple. Una chiave serve tutte le app del team."
+      "Una chiave .p8 con il servizio Apple Push Notifications attivo, da Certificates, Identifiers & Profiles > Keys nel tuo account sviluppatore Apple. Quando Apple lo chiede, scegli l’ambiente Sandbox & Production e la restrizione della chiave Team Scoped (All Topics). Una chiave serve tutte le app del team."
     ],
     "admin.app.push_credentials.app_id": ["Un nome di dominio inverso, come org.myfestival.app."],
     "admin.app.push_credentials.apple_id": [
@@ -54909,7 +54909,7 @@
     "admin.app.push_credentials.account": ["Serviceaccount"],
     "admin.app.push_credentials.apns": ["Sleutel voor Apple Push Notifications"],
     "admin.app.push_credentials.apns_help": [
-      "Een .p8-sleutel waarvoor de Apple Push Notifications service is ingeschakeld, uit Certificates, Identifiers & Profiles > Keys in je Apple-ontwikkelaarsaccount. Eén sleutel werkt voor alle apps van het team."
+      "Een .p8-sleutel waarvoor de Apple Push Notifications service is ingeschakeld, uit Certificates, Identifiers & Profiles > Keys in je Apple-ontwikkelaarsaccount. Kies, wanneer Apple erom vraagt, de omgeving Sandbox & Production en de sleutelbeperking Team Scoped (All Topics). Eén sleutel werkt voor alle apps van het team."
     ],
     "admin.app.push_credentials.app_id": ["Een omgekeerde domeinnaam, zoals org.myfestival.app."],
     "admin.app.push_credentials.apple_id": ["Tien hoofdletters en cijfers, zoals Apple het toont."],
@@ -65628,7 +65628,7 @@
     "admin.app.push_credentials.account": ["Conta de serviço"],
     "admin.app.push_credentials.apns": ["Chave Apple Push Notification"],
     "admin.app.push_credentials.apns_help": [
-      "Uma chave .p8 com o serviço Apple Push Notifications ativado, de Certificates, Identifiers & Profiles > Keys na sua conta de programador Apple. Uma chave serve todas as aplicações da equipa."
+      "Uma chave .p8 com o serviço Apple Push Notifications ativado, de Certificates, Identifiers & Profiles > Keys na sua conta de programador Apple. Quando a Apple perguntar, escolha o ambiente Sandbox & Production e a restrição da chave Team Scoped (All Topics). Uma chave serve todas as aplicações da equipa."
     ],
     "admin.app.push_credentials.app_id": ["Um nome de domínio invertido, como org.myfestival.app."],
     "admin.app.push_credentials.apple_id": [
@@ -76380,7 +76380,7 @@
     "admin.app.push_credentials.account": ["[Šéŕṽîçé åççöûñţ one two]"],
     "admin.app.push_credentials.apns": ["[Åþþļé Þûšĥ Ñöţîƒîçåţîöñ ķéý one two three]"],
     "admin.app.push_credentials.apns_help": [
-      "[Å .þ8 ķéý ŵîţĥ ţĥé Åþþļé Þûšĥ Ñöţîƒîçåţîöñš šéŕṽîçé éñåƀļéð, ƒŕöɱ Çéŕţîƒîçåţéš, Îðéñţîƒîéŕš & Þŕöƒîļéš > Ķéýš îñ ýöûŕ Åþþļé ðéṽéļöþéŕ åççöûñţ. Öñé ķéý šéŕṽéš éṽéŕý åþþ öƒ ţĥé ţéåɱ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+      "[Å .þ8 ķéý ŵîţĥ ţĥé Åþþļé Þûšĥ Ñöţîƒîçåţîöñš šéŕṽîçé éñåƀļéð, ƒŕöɱ Çéŕţîƒîçåţéš, Îðéñţîƒîéŕš & Þŕöƒîļéš > Ķéýš îñ ýöûŕ Åþþļé ðéṽéļöþéŕ åççöûñţ. Ŵĥéñ Åþþļé åšķš, çĥööšé ţĥé éñṽîŕöñɱéñţ Šåñðƀöẋ & Þŕöðûçţîöñ åñð ţĥé ķéý ŕéšţŕîçţîöñ Ţéåɱ Šçöþéð (Åļļ Ţöþîçš). Öñé ķéý šéŕṽéš éṽéŕý åþþ öƒ ţĥé ţéåɱ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]"
     ],
     "admin.app.push_credentials.app_id": [
       "[Å ŕéṽéŕšé ðöɱåîñ ñåɱé, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. one two three four five]"

@@ -2117,7 +2117,7 @@ msgid "admin.app.push_credentials.apns"
 msgstr "[Åþþļé Þûšĥ Ñöţîƒîçåţîöñ ķéý one two three]"
 
 msgid "admin.app.push_credentials.apns_help"
-msgstr "[Å .þ8 ķéý ŵîţĥ ţĥé Åþþļé Þûšĥ Ñöţîƒîçåţîöñš šéŕṽîçé éñåƀļéð, ƒŕöɱ Çéŕţîƒîçåţéš, Îðéñţîƒîéŕš & Þŕöƒîļéš > Ķéýš îñ ýöûŕ Åþþļé ðéṽéļöþéŕ åççöûñţ. Öñé ķéý šéŕṽéš éṽéŕý åþþ öƒ ţĥé ţéåɱ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+msgstr "[Å .þ8 ķéý ŵîţĥ ţĥé Åþþļé Þûšĥ Ñöţîƒîçåţîöñš šéŕṽîçé éñåƀļéð, ƒŕöɱ Çéŕţîƒîçåţéš, Îðéñţîƒîéŕš & Þŕöƒîļéš > Ķéýš îñ ýöûŕ Åþþļé ðéṽéļöþéŕ åççöûñţ. Ŵĥéñ Åþþļé åšķš, çĥööšé ţĥé éñṽîŕöñɱéñţ Šåñðƀöẋ & Þŕöðûçţîöñ åñð ţĥé ķéý ŕéšţŕîçţîöñ Ţéåɱ Šçöþéð (Åļļ Ţöþîçš). Öñé ķéý šéŕṽéš éṽéŕý åþþ öƒ ţĥé ţéåɱ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]"
 
 msgid "admin.app.push_credentials.app_id"
 msgstr "[Å ŕéṽéŕšé ðöɱåîñ ñåɱé, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. one two three four five]"

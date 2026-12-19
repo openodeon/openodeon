@@ -2117,7 +2117,7 @@ msgid "admin.app.push_credentials.apns"
 msgstr "Clé Apple Push Notification"
 
 msgid "admin.app.push_credentials.apns_help"
-msgstr "Une clé .p8 avec le service Apple Push Notifications activé, depuis Certificates, Identifiers & Profiles > Keys dans votre compte développeur Apple. Une seule clé sert toutes les applications de l’équipe."
+msgstr "Une clé .p8 avec le service Apple Push Notifications activé, depuis Certificates, Identifiers & Profiles > Keys dans votre compte développeur Apple. Quand Apple le demande, choisissez l’environnement Sandbox & Production et la restriction de clé Team Scoped (All Topics). Une seule clé sert toutes les applications de l’équipe."
 
 msgid "admin.app.push_credentials.app_id"
 msgstr "Un nom de domaine inversé, comme org.myfestival.app."

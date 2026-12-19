@@ -2117,7 +2117,7 @@ msgid "admin.app.push_credentials.apns"
 msgstr "Sleutel voor Apple Push Notifications"
 
 msgid "admin.app.push_credentials.apns_help"
-msgstr "Een .p8-sleutel waarvoor de Apple Push Notifications service is ingeschakeld, uit Certificates, Identifiers & Profiles > Keys in je Apple-ontwikkelaarsaccount. Eén sleutel werkt voor alle apps van het team."
+msgstr "Een .p8-sleutel waarvoor de Apple Push Notifications service is ingeschakeld, uit Certificates, Identifiers & Profiles > Keys in je Apple-ontwikkelaarsaccount. Kies, wanneer Apple erom vraagt, de omgeving Sandbox & Production en de sleutelbeperking Team Scoped (All Topics). Eén sleutel werkt voor alle apps van het team."
 
 msgid "admin.app.push_credentials.app_id"
 msgstr "Een omgekeerde domeinnaam, zoals org.myfestival.app."
