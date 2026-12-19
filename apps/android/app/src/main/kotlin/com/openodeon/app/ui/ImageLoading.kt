@@ -1,11 +1,13 @@
 package com.openodeon.app.ui
 
 import android.content.Context
+import coil3.Extras
 import coil3.Image
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.disk.directory
+import coil3.getExtra
 import coil3.intercept.Interceptor
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
@@ -20,6 +22,9 @@ import com.openodeon.generated.MediaVariants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -47,10 +52,21 @@ fun installImageLoader(context: Context, http: OkHttpClient) {
 /**
  * One of the app's images (`<url>/w<width>.webp`) is decoded as it comes and held in memory under
  * its address: the server made it for the view's size, and a view of another size finds it there
- * ([Pictures.held]). Any other address loads as Coil would.
+ * ([Pictures.held]). Any other address loads as Coil would. Every request but one fetched ahead
+ * is counted while it runs ([Pictures.fetchAhead] waits for them).
  */
 object MediaImageInterceptor : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+        if (chain.request.getExtra(Pictures.aheadKey)) return load(chain)
+        Pictures.asked.update { it + 1 }
+        try {
+            return load(chain)
+        } finally {
+            Pictures.asked.update { it - 1 }
+        }
+    }
+
+    private suspend fun load(chain: Interceptor.Chain): ImageResult {
         val url = chain.request.data as? String
         if (url == null || MediaUrls.widthOf(url) == null) return chain.proceed()
         val request = chain.request.newBuilder().memoryCacheKey(url).build()
@@ -88,19 +104,28 @@ object Pictures {
     private val ahead = ConcurrentHashMap.newKeySet<String>()
     private val aheadAtOnce = Semaphore(3)
 
+    /** Marks a request of [fetchAhead]. */
+    internal val aheadKey = Extras.Key(default = false)
+
+    /** How many requests of views run now. */
+    internal val asked = MutableStateFlow(0)
+
     /**
      * Brings [urls] to the disk, in this order, a few at a time, so that they show without the
-     * network later: nothing is kept in memory, and an image the disk holds costs no request. One
-     * that did not come is asked again by a later call.
+     * network later. None starts while a view waits for an image: what is on screen comes first.
+     * Nothing is kept in memory, and an image the disk holds costs no request. One that did not
+     * come is asked again by a later call.
      */
-    fun fetchAhead(context: Context, urls: List<String>) {
+    fun fetchAhead(context: Context, urls: List<String>, loader: ImageLoader = SingletonImageLoader.get(context.applicationContext)) {
         val app = context.applicationContext
-        val loader = SingletonImageLoader.get(app)
         for (url in urls) {
             if (!ahead.add(url)) continue
             scope.launch {
                 aheadAtOnce.withPermit {
-                    val result = loader.execute(ImageRequest.Builder(app).data(url).memoryCachePolicy(CachePolicy.DISABLED).build())
+                    asked.first { it == 0 }
+                    val request = ImageRequest.Builder(app).data(url).memoryCachePolicy(CachePolicy.DISABLED)
+                    request.extras[aheadKey] = true
+                    val result = loader.execute(request.build())
                     if (result !is SuccessResult) ahead.remove(url)
                 }
             }

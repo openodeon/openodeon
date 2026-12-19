@@ -11,7 +11,11 @@ import coil3.fetch.Fetcher
 import coil3.fetch.ImageFetchResult
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
+import android.os.Looper
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import org.robolectric.Shadows.shadowOf
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -79,5 +83,43 @@ class PicturesTest {
         // Another media file, and an address that is none of the app's images, find nothing.
         assertNull(Pictures.held(loader, "https://cdn.example/v1/media-files/o/other/s/w288.webp"))
         assertNull(Pictures.held(loader, "https://example.com/logo.png"))
+    }
+
+    /** Nothing is fetched ahead while a view waits for its image. */
+    @Test
+    fun aViewsImageComesBeforeThoseFetchedAhead() {
+        val shown = CompletableDeferred<Unit>()
+        val fetchedUrls = CopyOnWriteArrayList<String>()
+        val loader = ImageLoader.Builder(context)
+            .components {
+                add(MediaImageInterceptor)
+                add(
+                    Fetcher.Factory<Uri> { uri, _, _ ->
+                        Fetcher {
+                            fetchedUrls += uri.toString()
+                            if (uri.toString().endsWith("held")) shown.await()
+                            ImageFetchResult(Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888).asImage(), false, DataSource.NETWORK)
+                        }
+                    },
+                )
+            }
+            .build()
+        val base = "https://cdn.example/order"
+        val view = loader.enqueue(ImageRequest.Builder(context).data("$base/held").build())
+        fun waitFor(what: () -> Boolean) {
+            repeat(100) {
+                if (what()) return
+                shadowOf(Looper.getMainLooper()).idle()
+                Thread.sleep(20)
+            }
+        }
+        waitFor { fetchedUrls.size == 1 }
+        Pictures.fetchAhead(context, listOf("$base/a", "$base/b"), loader)
+        waitFor { fetchedUrls.size > 1 }
+        assertEquals(listOf("$base/held"), fetchedUrls.toList())
+        shown.complete(Unit)
+        waitFor { fetchedUrls.size == 3 }
+        assertEquals(setOf("$base/held", "$base/a", "$base/b"), fetchedUrls.toSet())
+        assertTrue(view.job.isCompleted)
     }
 }

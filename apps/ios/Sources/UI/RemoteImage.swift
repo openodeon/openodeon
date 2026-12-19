@@ -3,7 +3,9 @@ import SwiftUI
 import UIKit
 
 /// Memory and disk cache for pictures. Media URLs change when the file does (CONTRACT.md, Media),
-/// so a cached response never goes stale. Views asking for the same URL at once share one request.
+/// so a cached response never goes stale. Views asking for the same URL at once share one request,
+/// which stops when the last of them has gone (a row scrolled away), so that what is on screen
+/// never waits behind what no longer is.
 actor ImageCache {
     static let shared = ImageCache()
     /// `NSCache` is safe from any thread, which the compiler cannot know: `cached` reads it without
@@ -14,19 +16,29 @@ actor ImageCache {
         c.totalCostLimit = 64 << 20
         return c
     }()
-    private var loading: [String: Task<UIImage?, Never>] = [:]
+    /// A request under way, and how many callers wait for it.
+    private struct Load {
+        var task: Task<UIImage?, Never>
+        var waiting: Int
+    }
+
+    private var loading: [String: Load] = [:]
     /// Fetching ahead: the pictures asked for in this run of the app, those still to fetch, and
     /// how many fetches run.
     private var aheadKnown: Set<URL> = []
     private var aheadQueue: [URL] = []
     private var aheadRunning = 0
-    private let session: URLSession = {
+    private let session: URLSession
+
+    /// `protocols` answer the requests instead of the network (tests).
+    init(protocols: [AnyClass] = []) {
         let c = URLSessionConfiguration.default
+        if !protocols.isEmpty { c.protocolClasses = protocols + (c.protocolClasses ?? []) }
         c.urlCache = URLCache(memoryCapacity: 16 << 20, diskCapacity: 200 << 20, directory: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appending(path: "Images"))
         c.requestCachePolicy = .returnCacheDataElseLoad
         c.timeoutIntervalForRequest = 20
-        return URLSession(configuration: c)
-    }()
+        session = URLSession(configuration: c)
+    }
 
     /// The picture at `url` when it is in memory: what a view draws at once, with no placeholder.
     nonisolated func cached(_ url: URL) -> UIImage? {
@@ -34,27 +46,58 @@ actor ImageCache {
     }
 
     /// The picture at `url`, from memory, the disk or the network. With `onlyStored`, never from
-    /// the network: nil when the device does not hold it.
+    /// the network: nil when the device does not hold it. Nil too when the caller's task is
+    /// cancelled before the picture came.
     func image(for url: URL, onlyStored: Bool = false) async -> UIImage? {
         let key = url.absoluteString
         if let img = memory.object(forKey: key as NSString) { return img }
-        if let task = loading[key] { return await task.value }
         let session = self.session
         var request = URLRequest(url: url)
-        if onlyStored { request.cachePolicy = .returnCacheDataDontLoad }
-        let load = Task<UIImage?, Never> {
-            guard let (data, resp) = try? await session.data(for: request),
-                  (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
-                  let img = UIImage(data: data)
-            else { return nil }
-            return await img.byPreparingForDisplay() ?? img
+        let img: UIImage?
+        if onlyStored {
+            // A read of the disk alone is not shared: a view that wants the network must not get its nil.
+            request.cachePolicy = .returnCacheDataDontLoad
+            img = await Self.load(request, in: session)
+        } else {
+            let task: Task<UIImage?, Never>
+            if let load = loading[key] {
+                task = load.task
+                loading[key]?.waiting += 1
+            } else {
+                task = Task { await Self.load(request, in: session) }
+                loading[key] = Load(task: task, waiting: 1)
+            }
+            img = await withTaskCancellationHandler { await task.value } onCancel: { Task { await self.left(key, task) } }
+            if loading[key]?.task == task { ended(key) }
         }
-        // A read of the disk alone is not shared: a view that wants the network must not get its nil.
-        if !onlyStored { loading[key] = load }
-        let img = await load.value
-        if !onlyStored { loading[key] = nil }
         if let img { keep(img, for: url) }
         return img
+    }
+
+    private static func load(_ request: URLRequest, in session: URLSession) async -> UIImage? {
+        guard let (data, resp) = try? await session.data(for: request),
+              (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
+              let img = UIImage(data: data)
+        else { return nil }
+        return await img.byPreparingForDisplay() ?? img
+    }
+
+    /// A caller of the request `task` for `key` was cancelled: with no caller left it stops.
+    private func left(_ key: String, _ task: Task<UIImage?, Never>) {
+        guard var load = loading[key], load.task == task else { return }
+        load.waiting -= 1
+        if load.waiting > 0 {
+            loading[key] = load
+        } else {
+            task.cancel()
+            ended(key)
+        }
+    }
+
+    /// The request for `key` is over. Once no view waits for a picture, fetching ahead goes on.
+    private func ended(_ key: String) {
+        loading[key] = nil
+        if loading.isEmpty { runAhead() }
     }
 
     /// What stands in for the picture at `url` (a rendition of a media item) from memory, with no
@@ -78,13 +121,17 @@ actor ImageCache {
         memory.setObject(image, forKey: url.absoluteString as NSString, cost: Self.cost(image))
     }
 
-    /// Brings `urls` to the disk, in this order, a few at a time and after everything a view
-    /// asks for, so that they show without the network later. Nothing is decoded or kept in
-    /// memory, a picture the disk holds costs no request, and Low Data Mode stops it. One that did
-    /// not come is asked again by a later call.
+    /// Brings `urls` to the disk, in this order, a few at a time, so that they show without the
+    /// network later. None starts while a view waits for a picture: what is on screen comes
+    /// first. Nothing is decoded or kept in memory, a picture the disk holds costs no request,
+    /// and Low Data Mode stops it. One that did not come is asked again by a later call.
     func fetchAhead(_ urls: [URL]) {
         for url in urls where aheadKnown.insert(url).inserted { aheadQueue.append(url) }
-        while aheadRunning < Self.aheadAtOnce, !aheadQueue.isEmpty {
+        runAhead()
+    }
+
+    private func runAhead() {
+        while loading.isEmpty, aheadRunning < Self.aheadAtOnce, !aheadQueue.isEmpty {
             aheadRunning += 1
             let session = self.session
             Task(priority: .utility) { [weak self] in
@@ -102,7 +149,7 @@ actor ImageCache {
     private static let aheadAtOnce = 4
 
     private func nextAhead() -> URL? {
-        if aheadQueue.isEmpty {
+        if aheadQueue.isEmpty || !loading.isEmpty {
             aheadRunning -= 1
             return nil
         }

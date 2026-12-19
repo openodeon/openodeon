@@ -296,6 +296,40 @@ final class RegistryTests: XCTestCase {
         ])
     }
 
+    /// Nothing is fetched ahead while a view waits for its picture.
+    func testAViewsPictureComesBeforeThoseFetchedAhead() async throws {
+        let base = URL(string: "https://cdn.example/order-\(UUID().uuidString)")!
+        let shown = base.appending(path: "held"), ahead = [base.appending(path: "a"), base.appending(path: "b")]
+        HeldProtocol.reset()
+        let cache = ImageCache(protocols: [HeldProtocol.self])
+        let view = Task { await cache.image(for: shown) }
+        try await HeldProtocol.wait { $0.started == [shown] }
+        await cache.fetchAhead(ahead)
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(HeldProtocol.state.started, [shown])
+        HeldProtocol.release()
+        let image = await view.value
+        XCTAssertNotNil(image)
+        try await HeldProtocol.wait { Set($0.started) == Set([shown] + ahead) }
+    }
+
+    /// A picture's request stops when the last view waiting for it has gone.
+    func testAPictureNoViewWaitsForStopsLoading() async throws {
+        let shown = URL(string: "https://cdn.example/gone-\(UUID().uuidString)/held")!
+        HeldProtocol.reset()
+        let cache = ImageCache(protocols: [HeldProtocol.self])
+        let first = Task { await cache.image(for: shown) }
+        let second = Task { await cache.image(for: shown) }
+        try await HeldProtocol.wait { $0.started == [shown] }
+        first.cancel()
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(HeldProtocol.state.stopped, [])
+        second.cancel()
+        try await HeldProtocol.wait { $0.stopped == [shown] }
+        let image = await second.value
+        XCTAssertNil(image)
+    }
+
     /// A ThumbHash decodes to the pixels the format's reference decoder gives.
     func testAThumbHashIsItsPicture() throws {
         let opaque = try XCTUnwrap(ThumbHash.rgba([UInt8](Data(base64Encoded: "HggKLJpwdndwd3d3d3aQgAn4hw==")!)))
@@ -806,5 +840,61 @@ final class ScheduleTests: XCTestCase {
             }
         }
         XCTAssertGreaterThanOrEqual(cases.count, 7)
+    }
+}
+
+/// Answers every request with a small picture, except an address ending in `held`, which waits
+/// for `release`.
+final class HeldProtocol: URLProtocol, @unchecked Sendable {
+    struct State {
+        var started: [URL] = []
+        var stopped: [URL] = []
+        var held: [HeldProtocol] = []
+    }
+
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var _state = State()
+
+    static var state: State { lock.withLock { _state } }
+
+    static func reset() { lock.withLock { _state = State() } }
+
+    static func release() {
+        let held = lock.withLock { let h = _state.held; _state.held = []; return h }
+        for request in held { request.answer() }
+    }
+
+    /// Returns once `condition` holds, and throws when it does not within two seconds.
+    static func wait(_ condition: @Sendable (State) -> Bool) async throws {
+        for _ in 0..<100 {
+            if condition(state) { return }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        throw URLError(.timedOut)
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        let held = request.url!.lastPathComponent == "held"
+        Self.lock.withLock {
+            Self._state.started.append(request.url!)
+            if held { Self._state.held.append(self) }
+        }
+        if !held { answer() }
+    }
+
+    override func stopLoading() {
+        Self.lock.withLock {
+            if Self._state.held.contains(where: { $0 === self }) { Self._state.stopped.append(request.url!) }
+        }
+    }
+
+    private func answer() {
+        let picture = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).pngData { _ in }
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: picture)
+        client?.urlProtocolDidFinishLoading(self)
     }
 }
