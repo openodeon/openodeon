@@ -210337,6 +210337,10 @@
               "pattern": "^block:[a-z][A-Za-z0-9]*@[1-9][0-9]{0,5}$"
             }
           },
+          "notificationsAtLaunch": {
+            "type": "string",
+            "enum": ["off", "first", "every"]
+          },
           "eventId": {
             "type": "string",
             "format": "uuid"
@@ -210359,6 +210363,7 @@
           "recommendedBuild",
           "maintenance",
           "killSwitches",
+          "notificationsAtLaunch",
           "eventId",
           "updatedAt"
         ]
@@ -210459,6 +210464,10 @@
                   "type": "string",
                   "pattern": "^block:[a-z][A-Za-z0-9]*@[1-9][0-9]{0,5}$"
                 }
+              },
+              "notificationsAtLaunch": {
+                "type": "string",
+                "enum": ["off", "first", "every"]
               }
             }
           }
@@ -210539,6 +210548,10 @@
                   "pattern": "^block:[a-z][A-Za-z0-9]*@[1-9][0-9]{0,5}$"
                 }
               },
+              "notificationsAtLaunch": {
+                "type": "string",
+                "enum": ["off", "first", "every"]
+              },
               "eventId": {
                 "type": "string",
                 "format": "uuid"
@@ -210561,6 +210574,7 @@
               "recommendedBuild",
               "maintenance",
               "killSwitches",
+              "notificationsAtLaunch",
               "eventId",
               "updatedAt"
             ]
@@ -212629,6 +212643,40 @@
                 "minimum": 0,
                 "description": "In the apps."
               },
+              "notificationAsks": {
+                "type": "object",
+                "properties": {
+                  "shown": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Times the sheet showed."
+                  },
+                  "allowed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Times \"Allow notifications\" was tapped: the system's prompt or settings followed."
+                  },
+                  "later": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Times \"Not now\" was tapped."
+                  },
+                  "allowedShare": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "`allowed` over `shown`."
+                  }
+                },
+                "required": ["shown", "allowed", "later", "allowedShare"],
+                "description": "The apps' own sheet that asks for notifications, in the range."
+              },
               "days": {
                 "type": "array",
                 "items": {
@@ -212692,6 +212740,7 @@
               "sessionsPerActiveInstall",
               "ticketClicks",
               "mapOpens",
+              "notificationAsks",
               "days",
               "hours"
             ]

@@ -173,8 +173,10 @@ struct MeasurementAskSheet: View {
     }
 }
 
-/// Shown once, at the first favorite: why the app would like to notify, before the system asks.
+/// Why the app would like to notify, before the system asks (`NotificationAsk`). Once the
+/// system's prompt cannot show any more, the same sheet leads to the system's settings.
 struct PushPromptSheet: View {
+    let sheet: NotificationAsk.Sheet
     let allow: () -> Void
     let later: () -> Void
     @Environment(\.odeonTheme) private var theme
@@ -188,11 +190,11 @@ struct PushPromptSheet: View {
                 .accessibilityHidden(true)
             VStack(spacing: 8) {
                 Text(t("app.push.prompt.title")).font(theme.font(.title2, .bold)).foregroundStyle(theme.colors.text).multilineTextAlignment(.center)
-                Text(t("app.push.prompt.body")).font(theme.font(.body)).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
+                Text(t(sheet == .ask ? "app.push.prompt.body" : "app.push.prompt.blocked")).font(theme.font(.body)).foregroundStyle(theme.colors.muted).multilineTextAlignment(.center)
             }
             VStack(spacing: 10) {
                 Button(action: allow) {
-                    Text(t("app.push.prompt.allow")).frame(maxWidth: .infinity)
+                    Text(t(sheet == .ask ? "app.push.prompt.allow" : "app.push.openSettings")).frame(maxWidth: .infinity)
                 }
                 .primaryProminentButton()
                 .controlSize(.large)
@@ -206,5 +208,52 @@ struct PushPromptSheet: View {
         .tint(theme.colors.primaryText)
         .presentationDetents([.medium])
         .presentationBackground(theme.colors.background)
+    }
+}
+
+/// What a screen needs to say that notifications are off and to turn them on; nil while they are
+/// on or the app has none (a preview).
+struct NotificationsOff {
+    /// The system's prompt cannot show any more: the button leads to the system's settings.
+    let blocked: Bool
+    let turnOn: () -> Void
+}
+
+extension EnvironmentValues {
+    @Entry var notificationsOff: NotificationsOff? = nil
+}
+
+/// While notifications are off, at the top of the favorites and of My tickets: what the person
+/// misses there, and the button that turns them on.
+struct NotificationsOffRow: View {
+    /// What notifications bring on this screen.
+    let message: String
+    @Environment(\.notificationsOff) private var off
+    @Environment(\.odeonTheme) private var theme
+    @Environment(\.strings) private var t
+
+    var body: some View {
+        if let off {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: "bell.slash")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(theme.colors.primaryIcon)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(t("app.push.off.title")).font(theme.font(.subheadline, .semibold)).foregroundStyle(theme.colors.text)
+                    Text(message).font(theme.font(.footnote)).foregroundStyle(theme.colors.muted)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Button(t(off.blocked ? "app.push.openSettings" : "app.push.turnOn"), action: off.turnOn)
+                    .font(theme.font(.subheadline, .semibold))
+                    .foregroundStyle(theme.colors.primaryText)
+                    .accessibilityIdentifier("push.off.turnOn")
+            }
+            .padding(14)
+            .odeonCard()
+            .padding(.horizontal, theme.margin)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("push.off")
+        }
     }
 }

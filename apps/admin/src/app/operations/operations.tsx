@@ -2,13 +2,20 @@
  * The app's operations: the emergency levers that are not part of the draft and apply
  * as soon as they are written, for `app:publish` only. Maintenance mode with its message per
  * locale, and the minimum and recommended build per platform, each picked among the event's
- * uploaded builds. Kill switches are set through the API: the block types they turn off show in
+ * uploaded builds, and whether the app asks for the notification permission when it starts. Kill
+ * switches are set through the API: the block types they turn off show in
  * a card of their own while one is on, where they are turned back on. Each card is applied on its
  * own, after a dialog that says it reaches phones at once, with the controls' `updatedAt` as
  * `If-Match`. A rollback of the app never touches them.
  */
 import { msg } from "@openodeon/i18n";
-import { AppControls, blockRegistry, killedBlockTypes } from "@openodeon/schema";
+import {
+  APP_NOTIFICATIONS_AT_LAUNCH,
+  AppControls,
+  blockRegistry,
+  killedBlockTypes,
+  type AppNotificationsAtLaunch,
+} from "@openodeon/schema";
 import type { AppControlsResource } from "@openodeon/sdk";
 import {
   Alert,
@@ -22,7 +29,7 @@ import {
   cn,
 } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ban, Smartphone, Wrench } from "lucide-react";
+import { Ban, BellRing, Smartphone, Wrench } from "lucide-react";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { api, errorCode } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
@@ -36,6 +43,9 @@ import { describeZodField } from "../../forms/describe.ts";
 import { useRecordDraft } from "../../forms/record-draft.ts";
 import { errorMessage } from "../../i18n/errors.ts";
 import { useFormat } from "../../i18n/format.ts";
+import { DEFAULT_RANGE_DAYS, lastDays } from "../../insights/model.ts";
+import { insightsQuery } from "../../insights/queries.ts";
+import { IN } from "../../insights/strings.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { LoadError, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { Section } from "../../site/settings/shared.tsx";
@@ -119,6 +129,62 @@ export const OP = {
     "admin.app.operations.change.builds",
     "phones with an older build than the ones set are asked to update.",
   ),
+  // Notifications
+  notifications: msg("admin.app.operations.notifications", "Asking for notifications"),
+  notificationsHelp: msg(
+    "admin.app.operations.notifications_help",
+    "The app asks by itself when someone saves a first favorite or gets a first ticket, and shows a reminder on those screens while notifications are off. It can also ask when it starts.",
+  ),
+  notificationsAtLaunch: msg("admin.app.operations.notifications_at_launch", "When the app starts"),
+  notificationsOption: {
+    off: msg("admin.app.operations.notifications.off", "Do not ask"),
+    first: msg("admin.app.operations.notifications.first", "Ask at the first launch"),
+    every: msg("admin.app.operations.notifications.every", "Ask at every launch"),
+  },
+  notificationsDoes: {
+    off: msg(
+      "admin.app.operations.notifications.off_does",
+      "The app asks only at the first favorite and the first ticket.",
+    ),
+    first: msg(
+      "admin.app.operations.notifications.first_does",
+      "The app also asks once, the first time it starts.",
+    ),
+    every: msg(
+      "admin.app.operations.notifications.every_does",
+      'The app asks each time it starts until notifications are on. People can always answer "Not now": neither Apple nor Google lets an app require notifications.',
+    ),
+  },
+  notificationsOn: msg(
+    "admin.app.operations.notifications_on",
+    "Notifications are on for {count} of {total, plural, one {# install} other {# installs}} ({share}).",
+  ),
+  notificationsNoInstalls: msg(
+    "admin.app.operations.notifications_no_installs",
+    "No install of the app yet.",
+  ),
+  notificationsAsked: msg(
+    "admin.app.operations.notifications_asked",
+    "In the last {days} days the app asked {shown, plural, one {# time} other {# times}}: allowed {allowed} ({share}), put off {later}.",
+  ),
+  notificationsNotAsked: msg(
+    "admin.app.operations.notifications_not_asked",
+    "In the last {days} days the app's question was not counted once.",
+  ),
+  changeNotifications: {
+    off: msg(
+      "admin.app.operations.change.notifications_off",
+      "the app no longer asks for notifications when it starts.",
+    ),
+    first: msg(
+      "admin.app.operations.change.notifications_first",
+      "the app asks for notifications the first time it starts.",
+    ),
+    every: msg(
+      "admin.app.operations.change.notifications_every",
+      "the app asks for notifications each time it starts, until they are on.",
+    ),
+  },
   // Kill switches
   switches: msg("admin.app.operations.switches", "Block types switched off"),
   switchesHelp: msg(
@@ -139,7 +205,11 @@ const MESSAGE_FIELD = MAINTENANCE_FIELDS.find((f) => f.name === "message")!;
 type Patch = Partial<
   Pick<
     AppControlsResource,
-    "minSupportedBuild" | "recommendedBuild" | "maintenance" | "killSwitches"
+    | "minSupportedBuild"
+    | "recommendedBuild"
+    | "maintenance"
+    | "killSwitches"
+    | "notificationsAtLaunch"
   >
 >;
 
@@ -176,6 +246,7 @@ export function AppOperationsScreen() {
           <>
             <MaintenanceCard controls={controls} />
             <BuildsCard controls={controls} />
+            <NotificationsCard controls={controls} />
             {controls.killSwitches.length ? <SwitchesCard controls={controls} /> : null}
           </>
         ) : null}
@@ -508,6 +579,92 @@ function BuildsCard({ controls }: { controls: AppControlsResource }) {
         ))}
       </div>
     </ControlCard>
+  );
+}
+
+/** Whether the app asks for the notification permission when it starts. */
+function NotificationsCard({ controls }: { controls: AppControlsResource }) {
+  const t = useT();
+  const d = useControlsDraft(
+    controls,
+    (c) => ({ at: c.notificationsAtLaunch as AppNotificationsAtLaunch }),
+    (from, v) => (v.at === from.at ? {} : { notificationsAtLaunch: v.at }),
+  );
+  const { at } = d.draft;
+  return (
+    <ControlCard
+      title={t(OP.notifications)}
+      description={t(OP.notificationsHelp)}
+      icon={<BellRing aria-hidden="true" />}
+      dirty={d.dirty}
+      change={t(OP.changeNotifications[at])}
+      testId="app-notifications"
+      onReset={d.discard}
+      onApply={d.apply}
+    >
+      <Field label={t(OP.notificationsAtLaunch)} help={t(OP.notificationsDoes[at])}>
+        <Select
+          value={at}
+          onChange={(e) => d.setDraft({ at: e.target.value as AppNotificationsAtLaunch })}
+          data-testid="app-notifications-at-launch"
+        >
+          {APP_NOTIFICATIONS_AT_LAUNCH.map((v) => (
+            <option key={v} value={v}>
+              {t(OP.notificationsOption[v])}
+            </option>
+          ))}
+        </Select>
+      </Field>
+      <NotificationNumbers />
+    </ControlCard>
+  );
+}
+
+/**
+ * What the choice is judged by, for who may read the insights: the installs with notifications
+ * on now, and what people answered to the app's question in the last days.
+ */
+function NotificationNumbers() {
+  const t = useT();
+  const f = useFormat();
+  const ctx = useEventCtx();
+  const { org, can } = useOrg();
+  const q = useQuery({
+    ...insightsQuery(
+      org.id,
+      { eventId: ctx.event.id },
+      "overview",
+      lastDays(ctx.timeZone, DEFAULT_RANGE_DAYS),
+    ),
+    enabled: can("insights:read"),
+  });
+  const o = q.data?.overview;
+  if (!o) return null;
+  const { total, notificationsEnabled: on } = o.installs;
+  const asks = o.notificationAsks;
+  const pct = (v: number | null) => (v === null ? t(IN.noValue) : f.percent(v));
+  return (
+    <div
+      className="flex flex-col gap-1 rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground"
+      data-testid="app-notifications-numbers"
+    >
+      <p>
+        {total
+          ? t(OP.notificationsOn, { count: f.number(on), total, share: pct(on / total) })
+          : t(OP.notificationsNoInstalls)}
+      </p>
+      <p>
+        {asks.shown
+          ? t(OP.notificationsAsked, {
+              days: DEFAULT_RANGE_DAYS,
+              shown: asks.shown,
+              allowed: f.number(asks.allowed),
+              share: pct(asks.allowedShare),
+              later: f.number(asks.later),
+            })
+          : t(OP.notificationsNotAsked, { days: DEFAULT_RANGE_DAYS })}
+      </p>
+    </div>
   );
 }
 

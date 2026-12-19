@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">Neuigkeiten und Hinweise der Veranstalter</string>
     <string name="app_push_channel_name">Ankündigungen</string>
     <string name="app_push_denied_hint">Mitteilungen sind für diese App in den Systemeinstellungen ausgeschaltet, daher können Neuigkeiten und Erinnerungen nicht erscheinen.</string>
+    <string name="app_push_off_favorites">Schalte sie ein, um vor deinen gemerkten Programmpunkten erinnert zu werden.</string>
+    <string name="app_push_off_tickets">Schalte sie ein, um während der Veranstaltung Neuigkeiten der Veranstalter zu erhalten.</string>
+    <string name="app_push_off_title">Mitteilungen sind aus</string>
     <string name="app_push_openSettings">Systemeinstellungen öffnen</string>
     <string name="app_push_prompt_allow">Mitteilungen erlauben</string>
+    <string name="app_push_prompt_blocked">Mitteilungen sind für diese App ausgeschaltet. Schalte sie in den Systemeinstellungen ein, um Erinnerungen und Neuigkeiten der Veranstalter zu erhalten.</string>
     <string name="app_push_prompt_body">Erlaube Mitteilungen, um vor deinen gemerkten Programmpunkten erinnert zu werden und Neuigkeiten der Veranstalter zu erhalten.</string>
     <string name="app_push_prompt_later">Nicht jetzt</string>
     <string name="app_push_prompt_title">Nichts verpassen</string>

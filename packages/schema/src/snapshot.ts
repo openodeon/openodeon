@@ -8,7 +8,13 @@
  * publishing.
  */
 import { z } from "zod";
-import { appIconSchema, appThemeSchema, killSwitchSchema, SCREEN_ID } from "./app.ts";
+import {
+  appIconSchema,
+  appNotificationsAtLaunchSchema,
+  appThemeSchema,
+  killSwitchSchema,
+  SCREEN_ID,
+} from "./app.ts";
 import { appMeasurementSchema } from "./insights.ts";
 import { blockRegistry, type BlockRegistry } from "./blocks/index.ts";
 import { contentName } from "./canonical.ts";
@@ -315,7 +321,10 @@ const snapshotTabSchema = named(
   }),
 );
 
-/** The app document's parts beside its screens, flattened to the snapshot's locale. */
+/**
+ * The app document's parts beside its screens, flattened to the snapshot's locale, and the one
+ * control that is neither a build number, maintenance nor a kill switch.
+ */
 export const snapshotAppSchema = named(
   "SnapshotApp",
   z.object({
@@ -340,6 +349,11 @@ export const snapshotAppSchema = named(
     theme: appThemeSchema,
     /** What the app counts, the default applied. */
     measurement: appMeasurementSchema,
+    /**
+     * The controls' question at launch: `first` or `every`. Absent: the app asks for the
+     * notification permission only at the moments it picks by itself.
+     */
+    notificationsAtLaunch: appNotificationsAtLaunchSchema.exclude(["off"]).optional(),
   }),
 );
 export type SnapshotApp = z.infer<typeof snapshotAppSchema>;

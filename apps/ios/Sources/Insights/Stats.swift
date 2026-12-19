@@ -33,6 +33,10 @@ final class StatCounter: Sendable {
     func ticketClick() { count("ticket_click", nil, nil) }
     func mapOpen() { count("map_open", nil, nil) }
     func pushOpen(_ notificationId: String) { count("push_open", "push", notificationId) }
+    /// The sheet that asks for notifications showed, was agreed to, or was put off.
+    func pushAskShown() { count("push_ask_shown", nil, nil) }
+    func pushAskAllow() { count("push_ask_allow", nil, nil) }
+    func pushAskLater() { count("push_ask_later", nil, nil) }
 
     /// The app came to the foreground; `then` runs once that is recorded.
     func foreground(then: @escaping @Sendable () -> Void = {}) {

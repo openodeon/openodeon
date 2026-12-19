@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">Nieuws en updates van de organisatoren</string>
     <string name="app_push_channel_name">Aankondigingen</string>
     <string name="app_push_denied_hint">Meldingen staan voor deze app uit in de systeeminstellingen, dus nieuws en herinneringen kunnen niet verschijnen.</string>
+    <string name="app_push_off_favorites">Zet ze aan voor een herinnering vóór de sessies die je bewaarde.</string>
+    <string name="app_push_off_tickets">Zet ze aan voor nieuws van de organisatie tijdens het evenement.</string>
+    <string name="app_push_off_title">Meldingen staan uit</string>
     <string name="app_push_openSettings">Systeeminstellingen openen</string>
     <string name="app_push_prompt_allow">Meldingen toestaan</string>
+    <string name="app_push_prompt_blocked">Meldingen staan uit voor deze app. Zet ze aan in de systeeminstellingen voor herinneringen en nieuws van de organisatie.</string>
     <string name="app_push_prompt_body">Sta meldingen toe voor een herinnering vóór de sessies die je bewaarde en nieuws van de organisatie.</string>
     <string name="app_push_prompt_later">Niet nu</string>
     <string name="app_push_prompt_title">Mis niets</string>

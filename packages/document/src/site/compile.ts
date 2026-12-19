@@ -143,8 +143,12 @@ export interface CompileSiteInput {
   ticketSales?: TicketSalesAddress;
   /** The app link to the app's home, for a draft app snapshot's `appLinkUrl`. */
   appLinkUrl?: string;
-  /** An app's kill switches and maintenance mode. The build numbers come resolved, below. */
-  controls?: Pick<AppControls, "killSwitches" | "maintenance">;
+  /**
+   * An app's kill switches, maintenance mode and question at launch. The build numbers come
+   * resolved, below.
+   */
+  controls?: Pick<AppControls, "killSwitches" | "maintenance"> &
+    Partial<Pick<AppControls, "notificationsAtLaunch">>;
   /** Organizer overrides of the surface's catalog (`site` or `app`), per locale. */
   strings?: OverridesByLocale;
   /** Builds below this get a forced update screen; 0 means none. */
@@ -450,6 +454,10 @@ export function compileSite(
         navigation: { tabs: doc.tabs.map(tab), more: doc.more.map(tab) },
         theme: doc.theme,
         measurement: doc.measurement ?? APP_MEASUREMENT_DEFAULT,
+        notificationsAtLaunch:
+          input.controls?.notificationsAtLaunch === "off"
+            ? undefined
+            : input.controls?.notificationsAtLaunch,
       }),
     };
   } else {

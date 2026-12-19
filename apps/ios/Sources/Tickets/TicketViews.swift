@@ -56,6 +56,7 @@ struct MyTicketsView: View {
                         .padding(.top, 24)
                     }
                 } else {
+                    if !groups.upcoming.isEmpty || !groups.passes.isEmpty { NotificationsOffRow(message: t("app.push.off.tickets")) }
                     section(t("app.tickets.upcoming"), groups.upcoming)
                     section(t("app.tickets.passes"), groups.passes)
                     section(t("app.tickets.past"), groups.past)

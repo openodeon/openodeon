@@ -146,8 +146,8 @@ enum SettingKey {
     /// The `DeviceState` last sent to the server, as JSON, and when, in epoch seconds.
     static let deviceSent = "odeon.device.sent"
     static let devicePatchedAt = "odeon.device.patchedAt"
-    /// `1` once the notification pre-prompt was shown.
-    static let pushPrompted = "odeon.push.prompted"
+    /// How often the notification sheet showed and when last (`NotificationAsk.Record.raw`).
+    static let pushAsked = "odeon.push.asked"
     /// `1` once the first launch asked the server for the target of an app link.
     static let linkClaimed = "odeon.link.claimed"
     /// Minutes before a favorited session its reminder shows; `0` is off.

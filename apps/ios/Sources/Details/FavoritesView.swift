@@ -50,6 +50,8 @@ struct FavoritesView: View {
                             .padding(.top, 40)
                     }
                 }
+                // A saved session without its reminder: said where it is missed.
+                if !sessions.isEmpty { NotificationsOffRow(message: t("app.push.off.favorites")) }
                 if !sessions.isEmpty {
                     promoView(promo[0])
                     VStack(alignment: .leading, spacing: 8) {

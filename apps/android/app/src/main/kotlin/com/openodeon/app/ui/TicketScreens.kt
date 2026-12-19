@@ -174,6 +174,9 @@ fun TicketsPage(isRoot: Boolean, bottom: PaddingValues) {
                         }
                     }
                 }
+                if (groups.upcoming.isNotEmpty() || groups.passes.isNotEmpty()) {
+                    item("push-off") { NotificationsOffRow(stringResource(R.string.app_push_off_tickets)) }
+                }
                 ticketGroup("upcoming", R.string.app_tickets_upcoming, groups.upcoming, past = false)
                 ticketGroup("passes", R.string.app_tickets_passes, groups.passes, past = false)
                 ticketGroup("past", R.string.app_tickets_past, groups.past, past = true)

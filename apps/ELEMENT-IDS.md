@@ -91,6 +91,14 @@ Maestro flow that names elements by `id:` drives either. One id a line: grep thi
 - `tickets.email.remove.confirm`
 - `tickets.email.lapsed`
 
+## Notifications
+
+- `push.prompt.allow`: the sheet's button, which leads to the system's prompt or, once that cannot show, to the system's settings
+- `push.prompt.later`
+- `push.off`: the row at the top of the favorites and of My tickets while notifications are off
+- `push.off.turnOn`
+- `settings.push`, `settings.push.turnOn`, `settings.push.openSettings`
+
 ## Settings
 
 - `settings.language`, `settings.timeFormat`, `settings.reminders`: a menu button on iOS, a group of rows on Android, where the option is tapped by its text

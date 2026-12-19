@@ -1223,6 +1223,40 @@ public enum AppMeasurement: Codable, Sendable, Hashable {
     }
 }
 
+public enum SnapshotAppNotificationsAtLaunch: Codable, Sendable, Hashable {
+    case first
+    case every
+    /// A value this build doesn't know. Kept as sent.
+    case unknown(String)
+
+    public static let known: [SnapshotAppNotificationsAtLaunch] = [.first, .every]
+
+    public init(rawValue: String) {
+        switch rawValue {
+        case "first": self = .first
+        case "every": self = .every
+        default: self = .unknown(rawValue)
+        }
+    }
+
+    public var rawValue: String {
+        switch self {
+        case .first: return "first"
+        case .every: return "every"
+        case .unknown(let value): return value
+        }
+    }
+
+    public init(from decoder: any Decoder) throws {
+        self.init(rawValue: try decoder.singleValueContainer().decode(String.self))
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(rawValue)
+    }
+}
+
 public struct SnapshotApp: Codable, Sendable, Hashable {
     public var version: Int?
     public var name: String?
@@ -1233,8 +1267,9 @@ public struct SnapshotApp: Codable, Sendable, Hashable {
     public var navigation: SnapshotAppNavigation
     public var theme: AppTheme
     public var measurement: AppMeasurement
+    public var notificationsAtLaunch: SnapshotAppNotificationsAtLaunch?
 
-    public init(version: Int? = nil, name: String? = nil, iconId: String? = nil, splashId: String? = nil, splashColor: String? = nil, homeScreenId: String, navigation: SnapshotAppNavigation, theme: AppTheme, measurement: AppMeasurement) {
+    public init(version: Int? = nil, name: String? = nil, iconId: String? = nil, splashId: String? = nil, splashColor: String? = nil, homeScreenId: String, navigation: SnapshotAppNavigation, theme: AppTheme, measurement: AppMeasurement, notificationsAtLaunch: SnapshotAppNotificationsAtLaunch? = nil) {
         self.version = version
         self.name = name
         self.iconId = iconId
@@ -1244,6 +1279,7 @@ public struct SnapshotApp: Codable, Sendable, Hashable {
         self.navigation = navigation
         self.theme = theme
         self.measurement = measurement
+        self.notificationsAtLaunch = notificationsAtLaunch
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1257,6 +1293,7 @@ public struct SnapshotApp: Codable, Sendable, Hashable {
         self.navigation = try c.decode(SnapshotAppNavigation.self, forKey: "navigation")
         self.theme = try c.decode(AppTheme.self, forKey: "theme")
         self.measurement = try c.decode(AppMeasurement.self, forKey: "measurement")
+        self.notificationsAtLaunch = try c.decodeIfPresent(SnapshotAppNotificationsAtLaunch.self, forKey: "notificationsAtLaunch")
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -1270,6 +1307,7 @@ public struct SnapshotApp: Codable, Sendable, Hashable {
         try c.encode(navigation, forKey: "navigation")
         try c.encode(theme, forKey: "theme")
         try c.encode(measurement, forKey: "measurement")
+        try c.encodeIfPresent(notificationsAtLaunch, forKey: "notificationsAtLaunch")
     }
 }
 

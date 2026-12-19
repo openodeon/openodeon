@@ -77,7 +77,10 @@ fn app_kinds(metric: &StatMetric) -> Option<&'static [StatKind]> {
         StatMetric::Session
         | StatMetric::SessionSeconds
         | StatMetric::TicketClick
-        | StatMetric::MapOpen => Some(NONE),
+        | StatMetric::MapOpen
+        | StatMetric::PushAskShown
+        | StatMetric::PushAskAllow
+        | StatMetric::PushAskLater => Some(NONE),
         StatMetric::ScreenView => Some(SCREEN),
         StatMetric::View => Some(VIEW),
         StatMetric::Impression | StatMetric::Click => Some(PROMOTED),

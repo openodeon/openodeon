@@ -16437,6 +16437,12 @@
       "values": ["choice", "always", "ask", "off"]
     },
     {
+      "kind": "enum",
+      "name": "SnapshotAppNotificationsAtLaunch",
+      "file": "Snapshot",
+      "values": ["first", "every"]
+    },
+    {
       "kind": "struct",
       "name": "SnapshotApp",
       "file": "Snapshot",
@@ -16506,6 +16512,14 @@
             "name": "AppMeasurement"
           },
           "optional": false
+        },
+        {
+          "name": "notificationsAtLaunch",
+          "type": {
+            "k": "named",
+            "name": "SnapshotAppNotificationsAtLaunch"
+          },
+          "optional": true
         }
       ]
     },
@@ -22553,6 +22567,9 @@
         "ticket_click",
         "map_open",
         "push_open",
+        "push_ask_shown",
+        "push_ask_allow",
+        "push_ask_later",
         "referrer",
         "visitor"
       ]

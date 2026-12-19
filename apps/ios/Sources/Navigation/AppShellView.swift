@@ -151,8 +151,18 @@ struct AppShellView: View {
         .sheet(item: $router.browser, onDismiss: { model.browserClosed() }) { page in
             SafariView(url: page.url, theme: theme).ignoresSafeArea()
         }
-        .sheet(isPresented: $model.showsPushPrompt) {
-            PushPromptSheet(allow: { Task { await model.requestNotifications() } }, later: { model.showsPushPrompt = false })
+        .environment(\.notificationsOff, model.notificationsOff
+            ? NotificationsOff(blocked: model.notificationPermission == .blocked) { Task { await model.requestNotifications() } }
+            : nil)
+        // A ticket reached the phone: a moment to offer notifications at.
+        .onChange(of: model.wallet?.notice) { _, notice in
+            switch notice {
+            case .claimed, .emailFound: model.offerNotifications(at: .ticket)
+            default: break
+            }
+        }
+        .sheet(item: $model.pushSheet) { sheet in
+            PushPromptSheet(sheet: sheet, allow: { Task { await model.requestNotifications() } }, later: { model.declineNotifications() })
                 .odeonTheme(model.theme)
                 .environment(\.strings, t)
         }

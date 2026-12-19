@@ -545,6 +545,31 @@ public object AppMeasurementSerializer : KSerializer<AppMeasurement> {
     override fun deserialize(decoder: Decoder): AppMeasurement = AppMeasurement.fromWire(decoder.decodeString())
 }
 
+@Serializable(with = SnapshotAppNotificationsAtLaunchSerializer::class)
+public sealed class SnapshotAppNotificationsAtLaunch(public val wire: String) {
+    public data object First : SnapshotAppNotificationsAtLaunch("first")
+    public data object Every : SnapshotAppNotificationsAtLaunch("every")
+
+    /** A value this build doesn't know. Kept as sent. */
+    public data class Unknown(val value: String) : SnapshotAppNotificationsAtLaunch(value)
+
+    public companion object {
+        public val known: List<SnapshotAppNotificationsAtLaunch> get() = listOf(First, Every)
+
+        public fun fromWire(value: String): SnapshotAppNotificationsAtLaunch = when (value) {
+            "first" -> First
+            "every" -> Every
+            else -> Unknown(value)
+        }
+    }
+}
+
+public object SnapshotAppNotificationsAtLaunchSerializer : KSerializer<SnapshotAppNotificationsAtLaunch> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("com.openodeon.generated.SnapshotAppNotificationsAtLaunch", PrimitiveKind.STRING)
+    override fun serialize(encoder: Encoder, value: SnapshotAppNotificationsAtLaunch): Unit = encoder.encodeString(value.wire)
+    override fun deserialize(decoder: Decoder): SnapshotAppNotificationsAtLaunch = SnapshotAppNotificationsAtLaunch.fromWire(decoder.decodeString())
+}
+
 @Serializable
 public data class SnapshotApp(
     @SerialName("version") val version: Int? = null,
@@ -556,6 +581,7 @@ public data class SnapshotApp(
     @SerialName("navigation") val navigation: SnapshotAppNavigation,
     @SerialName("theme") val theme: AppTheme,
     @SerialName("measurement") val measurement: AppMeasurement,
+    @SerialName("notificationsAtLaunch") val notificationsAtLaunch: SnapshotAppNotificationsAtLaunch? = null,
 )
 
 /** Layout snapshot for one capability set and one locale. */

@@ -25,6 +25,7 @@ const controls = {
   recommendedBuild: {},
   maintenance: { enabled: false },
   killSwitches: [],
+  notificationsAtLaunch: "off",
   updatedAt: null,
 };
 

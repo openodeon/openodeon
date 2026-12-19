@@ -93,6 +93,11 @@ class Insights(
     /** The map screen was opened. */
     fun mapOpen() = count(StatMetric.MapOpen, null, null)
 
+    /** The sheet that asks for notifications showed, was agreed to, or was put off. */
+    fun pushAskShown() = count(StatMetric.PushAskShown, null, null)
+    fun pushAskAllow() = count(StatMetric.PushAskAllow, null, null)
+    fun pushAskLater() = count(StatMetric.PushAskLater, null, null)
+
     /** A push notification was opened, under its notification id. */
     fun pushOpen(notificationId: String) = count(StatMetric.PushOpen, StatKind.Push, notificationId)
 

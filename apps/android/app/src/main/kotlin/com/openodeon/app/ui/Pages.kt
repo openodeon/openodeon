@@ -405,6 +405,8 @@ private fun FavoritesList(isRoot: Boolean, bottom: PaddingValues) {
                 EmptyState(Icons.Rounded.FavoriteBorder, stringResource(R.string.app_favorites_empty), stringResource(R.string.app_favorites_empty_hint), Modifier.padding(top = 16.dp))
             }
         }
+        // A saved session without its reminder: said where it is missed.
+        if (sessions.isNotEmpty()) item("push-off") { NotificationsOffRow(stringResource(R.string.app_push_off_favorites)) }
         byDay.forEach { (day, list) ->
             promoBefore(group++)
             item("d-$day") {

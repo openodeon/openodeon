@@ -358,6 +358,7 @@ describe("controls", () => {
       minSupportedBuild: {},
       maintenance: { enabled: false },
       killSwitches: [],
+      notificationsAtLaunch: "off",
     });
     await settled();
     heard.length = 0;

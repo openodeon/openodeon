@@ -213,8 +213,14 @@
     "app.push.denied.hint": [
       "Notifications are turned off for this app in the system settings, so news and reminders cannot show."
     ],
+    "app.push.off.favorites": ["Turn them on to get a reminder before the sessions you saved."],
+    "app.push.off.tickets": ["Turn them on to get news from the organizers during the event."],
+    "app.push.off.title": ["Notifications are off"],
     "app.push.openSettings": ["Open system settings"],
     "app.push.prompt.allow": ["Allow notifications"],
+    "app.push.prompt.blocked": [
+      "Notifications are turned off for this app. Turn them on in the system settings to get reminders and news from the organizers."
+    ],
     "app.push.prompt.body": [
       "Allow notifications to get a reminder before the sessions you saved and news from the organizers."
     ],
@@ -978,8 +984,18 @@
     "app.push.denied.hint": [
       "Les notifications sont désactivées pour cette app dans les réglages du système : les actualités et les rappels ne peuvent pas s’afficher."
     ],
+    "app.push.off.favorites": [
+      "Activez-les pour recevoir un rappel avant les sessions enregistrées."
+    ],
+    "app.push.off.tickets": [
+      "Activez-les pour recevoir les actualités des organisateurs pendant l’événement."
+    ],
+    "app.push.off.title": ["Les notifications sont désactivées"],
     "app.push.openSettings": ["Ouvrir les réglages du système"],
     "app.push.prompt.allow": ["Autoriser les notifications"],
+    "app.push.prompt.blocked": [
+      "Les notifications sont désactivées pour cette app. Activez-les dans les réglages du système pour recevoir les rappels et les actualités des organisateurs."
+    ],
     "app.push.prompt.body": [
       "Autorisez les notifications pour recevoir un rappel avant les sessions enregistrées et les actualités des organisateurs."
     ],
@@ -1767,8 +1783,18 @@
     "app.push.denied.hint": [
       "Las notificaciones están desactivadas para esta app en los ajustes del sistema, así que no se pueden mostrar noticias ni recordatorios."
     ],
+    "app.push.off.favorites": [
+      "Actívalas para recibir un recordatorio antes de las sesiones que guardaste."
+    ],
+    "app.push.off.tickets": [
+      "Actívalas para recibir noticias de la organización durante el evento."
+    ],
+    "app.push.off.title": ["Las notificaciones están desactivadas"],
     "app.push.openSettings": ["Abrir los ajustes del sistema"],
     "app.push.prompt.allow": ["Permitir notificaciones"],
+    "app.push.prompt.blocked": [
+      "Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del sistema para recibir recordatorios y noticias de la organización."
+    ],
     "app.push.prompt.body": [
       "Permite las notificaciones para recibir un recordatorio antes de las sesiones que guardaste y noticias de la organización."
     ],
@@ -2552,8 +2578,18 @@
     "app.push.denied.hint": [
       "Mitteilungen sind für diese App in den Systemeinstellungen ausgeschaltet, daher können Neuigkeiten und Erinnerungen nicht erscheinen."
     ],
+    "app.push.off.favorites": [
+      "Schalte sie ein, um vor deinen gemerkten Programmpunkten erinnert zu werden."
+    ],
+    "app.push.off.tickets": [
+      "Schalte sie ein, um während der Veranstaltung Neuigkeiten der Veranstalter zu erhalten."
+    ],
+    "app.push.off.title": ["Mitteilungen sind aus"],
     "app.push.openSettings": ["Systemeinstellungen öffnen"],
     "app.push.prompt.allow": ["Mitteilungen erlauben"],
+    "app.push.prompt.blocked": [
+      "Mitteilungen sind für diese App ausgeschaltet. Schalte sie in den Systemeinstellungen ein, um Erinnerungen und Neuigkeiten der Veranstalter zu erhalten."
+    ],
     "app.push.prompt.body": [
       "Erlaube Mitteilungen, um vor deinen gemerkten Programmpunkten erinnert zu werden und Neuigkeiten der Veranstalter zu erhalten."
     ],
@@ -3356,8 +3392,16 @@
     "app.push.denied.hint": [
       "Le notifiche sono disattivate per questa app nelle impostazioni di sistema, quindi notizie e promemoria non possono comparire."
     ],
+    "app.push.off.favorites": ["Attivale per ricevere un promemoria prima delle sessioni salvate."],
+    "app.push.off.tickets": [
+      "Attivale per ricevere le notizie degli organizzatori durante l’evento."
+    ],
+    "app.push.off.title": ["Le notifiche sono disattivate"],
     "app.push.openSettings": ["Apri le impostazioni di sistema"],
     "app.push.prompt.allow": ["Consenti le notifiche"],
+    "app.push.prompt.blocked": [
+      "Le notifiche sono disattivate per questa app. Attivale nelle impostazioni di sistema per ricevere promemoria e notizie degli organizzatori."
+    ],
     "app.push.prompt.body": [
       "Consenti le notifiche per ricevere un promemoria prima delle sessioni salvate e le notizie degli organizzatori."
     ],
@@ -4150,8 +4194,14 @@
     "app.push.denied.hint": [
       "Meldingen staan voor deze app uit in de systeeminstellingen, dus nieuws en herinneringen kunnen niet verschijnen."
     ],
+    "app.push.off.favorites": ["Zet ze aan voor een herinnering vóór de sessies die je bewaarde."],
+    "app.push.off.tickets": ["Zet ze aan voor nieuws van de organisatie tijdens het evenement."],
+    "app.push.off.title": ["Meldingen staan uit"],
     "app.push.openSettings": ["Systeeminstellingen openen"],
     "app.push.prompt.allow": ["Meldingen toestaan"],
+    "app.push.prompt.blocked": [
+      "Meldingen staan uit voor deze app. Zet ze aan in de systeeminstellingen voor herinneringen en nieuws van de organisatie."
+    ],
     "app.push.prompt.body": [
       "Sta meldingen toe voor een herinnering vóór de sessies die je bewaarde en nieuws van de organisatie."
     ],
@@ -4947,8 +4997,14 @@
     "app.push.denied.hint": [
       "As notificações estão desativadas para esta app nas definições do sistema, por isso as novidades e os lembretes não podem aparecer."
     ],
+    "app.push.off.favorites": ["Ative-as para receber um lembrete antes das sessões que guardou."],
+    "app.push.off.tickets": ["Ative-as para receber novidades da organização durante o evento."],
+    "app.push.off.title": ["As notificações estão desativadas"],
     "app.push.openSettings": ["Abrir as definições do sistema"],
     "app.push.prompt.allow": ["Permitir notificações"],
+    "app.push.prompt.blocked": [
+      "As notificações estão desativadas para esta app. Ative-as nas definições do sistema para receber lembretes e novidades da organização."
+    ],
     "app.push.prompt.body": [
       "Permita as notificações para receber um lembrete antes das sessões que guardou e novidades da organização."
     ],
@@ -5750,8 +5806,18 @@
     "app.push.denied.hint": [
       "[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ îñ ţĥé šýšţéɱ šéţţîñĝš, šö ñéŵš åñð ŕéɱîñðéŕš çåññöţ šĥöŵ. one two three four five six seven eight nine]"
     ],
+    "app.push.off.favorites": [
+      "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð. one two three four five six]"
+    ],
+    "app.push.off.tickets": [
+      "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš ðûŕîñĝ ţĥé éṽéñţ. one two three four five six]"
+    ],
+    "app.push.off.title": ["[Ñöţîƒîçåţîöñš åŕé öƒƒ one two three]"],
     "app.push.openSettings": ["[Öþéñ šýšţéɱ šéţţîñĝš one two three]"],
     "app.push.prompt.allow": ["[Åļļöŵ ñöţîƒîçåţîöñš one two three]"],
+    "app.push.prompt.blocked": [
+      "[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ. Ţûŕñ ţĥéɱ öñ îñ ţĥé šýšţéɱ šéţţîñĝš ţö ĝéţ ŕéɱîñðéŕš åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight nine ten eleven]"
+    ],
     "app.push.prompt.body": [
       "[Åļļöŵ ñöţîƒîçåţîöñš ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight]"
     ],

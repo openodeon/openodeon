@@ -2531,6 +2531,18 @@ msgid "admin.app.operations.change.message"
 msgstr "the maintenance message changes."
 
 #: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.change.notifications_every"
+msgstr "the app asks for notifications each time it starts, until they are on."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.change.notifications_first"
+msgstr "the app asks for notifications the first time it starts."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.change.notifications_off"
+msgstr "the app no longer asks for notifications when it starts."
+
+#: apps/admin/src/app/operations/operations.tsx
 msgid "admin.app.operations.change.switches"
 msgstr "{count, plural, one {# block type shows on phones again} other {# block types show on phones again}}."
 
@@ -2593,6 +2605,58 @@ msgstr "Never changed: every build is supported, nothing is switched off."
 #: apps/admin/src/app/operations/operations.tsx
 msgid "admin.app.operations.no_permission"
 msgstr "Only people who can publish the app can use the operations."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications"
+msgstr "Asking for notifications"
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.every"
+msgstr "Ask at every launch"
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.every_does"
+msgstr "The app asks each time it starts until notifications are on. People can always answer \"Not now\": neither Apple nor Google lets an app require notifications."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.first"
+msgstr "Ask at the first launch"
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.first_does"
+msgstr "The app also asks once, the first time it starts."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.off"
+msgstr "Do not ask"
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications.off_does"
+msgstr "The app asks only at the first favorite and the first ticket."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_asked"
+msgstr "In the last {days} days the app asked {shown, plural, one {# time} other {# times}}: allowed {allowed} ({share}), put off {later}."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "When the app starts"
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_help"
+msgstr "The app asks by itself when someone saves a first favorite or gets a first ticket, and shows a reminder on those screens while notifications are off. It can also ask when it starts."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "No install of the app yet."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "In the last {days} days the app's question was not counted once."
+
+#: apps/admin/src/app/operations/operations.tsx
+msgid "admin.app.operations.notifications_on"
+msgstr "Notifications are on for {count} of {total, plural, one {# install} other {# installs}} ({share})."
 
 #: apps/admin/src/app/operations/operations.tsx
 msgid "admin.app.operations.off"
@@ -9528,6 +9592,18 @@ msgstr "–"
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.no_website"
 msgstr "No website visit counted in these days. The website counts while its usage statistics are on, in the site's Tracking settings."
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.notification_asks"
+msgstr "Asked for notifications"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.notification_asks_help"
+msgstr "Allowed {allowed} ({share}), put off {later}. Counted in the app's own sheet, before the system asks."
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.notification_asks_value"
+msgstr "{shown, plural, one {# time} other {# times}}"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.notifications_on"
@@ -21160,6 +21236,18 @@ msgstr "Counted, people can opt out"
 msgid "enum.AppMeasurement.off"
 msgstr "Not counted"
 
+#: packages/schema/src/app.ts
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "At every launch"
+
+#: packages/schema/src/app.ts
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "At the first launch"
+
+#: packages/schema/src/app.ts
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "Not at launch"
+
 #: apps/admin/src/tickets/checkin.tsx
 #: packages/schema/src/checkin.ts
 msgid "enum.CheckInAdmits.day"
@@ -22193,6 +22281,10 @@ msgstr "Maintenance"
 #: packages/schema/src/app.ts
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "Minimum build"
+
+#: packages/schema/src/app.ts
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "Ask for notifications at launch"
 
 #: packages/schema/src/app.ts
 msgid "field.appControls.recommendedBuild.label"

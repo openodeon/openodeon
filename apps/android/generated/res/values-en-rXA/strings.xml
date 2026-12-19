@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">[Ñéŵš åñð ûþðåţéš ƒŕöɱ ţĥé öŕĝåñîžéŕš one two three four]</string>
     <string name="app_push_channel_name">[Åññöûñçéɱéñţš one two]</string>
     <string name="app_push_denied_hint">[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ îñ ţĥé šýšţéɱ šéţţîñĝš, šö ñéŵš åñð ŕéɱîñðéŕš çåññöţ šĥöŵ. one two three four five six seven eight nine]</string>
+    <string name="app_push_off_favorites">[Ţûŕñ ţĥéɱ öñ ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð. one two three four five six]</string>
+    <string name="app_push_off_tickets">[Ţûŕñ ţĥéɱ öñ ţö ĝéţ ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš ðûŕîñĝ ţĥé éṽéñţ. one two three four five six]</string>
+    <string name="app_push_off_title">[Ñöţîƒîçåţîöñš åŕé öƒƒ one two three]</string>
     <string name="app_push_openSettings">[Öþéñ šýšţéɱ šéţţîñĝš one two three]</string>
     <string name="app_push_prompt_allow">[Åļļöŵ ñöţîƒîçåţîöñš one two three]</string>
+    <string name="app_push_prompt_blocked">[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ. Ţûŕñ ţĥéɱ öñ îñ ţĥé šýšţéɱ šéţţîñĝš ţö ĝéţ ŕéɱîñðéŕš åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight nine ten eleven]</string>
     <string name="app_push_prompt_body">[Åļļöŵ ñöţîƒîçåţîöñš ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight]</string>
     <string name="app_push_prompt_later">[Ñöţ ñöŵ one]</string>
     <string name="app_push_prompt_title">[Ñéṽéŕ ɱîšš å šéţ one two]</string>

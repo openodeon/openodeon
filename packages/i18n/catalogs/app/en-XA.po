@@ -397,11 +397,23 @@ msgstr "[Åññöûñçéɱéñţš one two]"
 msgid "app.push.denied.hint"
 msgstr "[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ îñ ţĥé šýšţéɱ šéţţîñĝš, šö ñéŵš åñð ŕéɱîñðéŕš çåññöţ šĥöŵ. one two three four five six seven eight nine]"
 
+msgid "app.push.off.favorites"
+msgstr "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð. one two three four five six]"
+
+msgid "app.push.off.tickets"
+msgstr "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš ðûŕîñĝ ţĥé éṽéñţ. one two three four five six]"
+
+msgid "app.push.off.title"
+msgstr "[Ñöţîƒîçåţîöñš åŕé öƒƒ one two three]"
+
 msgid "app.push.openSettings"
 msgstr "[Öþéñ šýšţéɱ šéţţîñĝš one two three]"
 
 msgid "app.push.prompt.allow"
 msgstr "[Åļļöŵ ñöţîƒîçåţîöñš one two three]"
+
+msgid "app.push.prompt.blocked"
+msgstr "[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ. Ţûŕñ ţĥéɱ öñ îñ ţĥé šýšţéɱ šéţţîñĝš ţö ĝéţ ŕéɱîñðéŕš åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight nine ten eleven]"
 
 msgid "app.push.prompt.body"
 msgstr "[Åļļöŵ ñöţîƒîçåţîöñš ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight]"

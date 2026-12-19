@@ -397,11 +397,23 @@ msgstr "Avisos"
 msgid "app.push.denied.hint"
 msgstr "Las notificaciones están desactivadas para esta app en los ajustes del sistema, así que no se pueden mostrar noticias ni recordatorios."
 
+msgid "app.push.off.favorites"
+msgstr "Actívalas para recibir un recordatorio antes de las sesiones que guardaste."
+
+msgid "app.push.off.tickets"
+msgstr "Actívalas para recibir noticias de la organización durante el evento."
+
+msgid "app.push.off.title"
+msgstr "Las notificaciones están desactivadas"
+
 msgid "app.push.openSettings"
 msgstr "Abrir los ajustes del sistema"
 
 msgid "app.push.prompt.allow"
 msgstr "Permitir notificaciones"
+
+msgid "app.push.prompt.blocked"
+msgstr "Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del sistema para recibir recordatorios y noticias de la organización."
 
 msgid "app.push.prompt.body"
 msgstr "Permite las notificaciones para recibir un recordatorio antes de las sesiones que guardaste y noticias de la organización."

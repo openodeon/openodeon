@@ -254,7 +254,8 @@ async function overview(tx: Tx, r: Range): Promise<InsightsOverview> {
     tx,
     r,
     sql`surface = 'app' AND kind = ${STAT_NONE}
-      AND metric IN ('session', 'session_seconds', 'ticket_click', 'map_open')`,
+      AND metric IN ('session', 'session_seconds', 'ticket_click', 'map_open',
+        'push_ask_shown', 'push_ask_allow', 'push_ask_later')`,
   );
   const days = new Map(
     r.days.map((day) => [
@@ -271,6 +272,7 @@ async function overview(tx: Tx, r: Range): Promise<InsightsOverview> {
   let reach = 0;
   let ticketClicks = 0;
   let mapOpens = 0;
+  const asks = { shown: 0, allowed: 0, later: 0 };
   for (const s of sums) {
     const d = days.get(s.day)!;
     if (s.metric === "session") {
@@ -280,6 +282,9 @@ async function overview(tx: Tx, r: Range): Promise<InsightsOverview> {
     } else if (s.metric === "session_seconds") d.sessionSeconds += s.count;
     else if (s.metric === "ticket_click") ticketClicks += s.count;
     else if (s.metric === "map_open") mapOpens += s.count;
+    else if (s.metric === "push_ask_shown") asks.shown += s.count;
+    else if (s.metric === "push_ask_allow") asks.allowed += s.count;
+    else if (s.metric === "push_ask_later") asks.later += s.count;
   }
   const list = [...days.values()];
   const sessions = list.reduce((n, d) => n + d.sessions, 0);
@@ -322,6 +327,7 @@ async function overview(tx: Tx, r: Range): Promise<InsightsOverview> {
     sessionsPerActiveInstall: ratio(sessions, active),
     ticketClicks,
     mapOpens,
+    notificationAsks: { ...asks, allowedShare: ratio(asks.allowed, asks.shown) },
     days: list,
     hours: [...hours.values()].filter((h) => h.sessions > 0),
   };

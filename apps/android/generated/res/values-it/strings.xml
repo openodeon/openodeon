@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">Novità e aggiornamenti dagli organizzatori</string>
     <string name="app_push_channel_name">Annunci</string>
     <string name="app_push_denied_hint">Le notifiche sono disattivate per questa app nelle impostazioni di sistema, quindi notizie e promemoria non possono comparire.</string>
+    <string name="app_push_off_favorites">Attivale per ricevere un promemoria prima delle sessioni salvate.</string>
+    <string name="app_push_off_tickets">Attivale per ricevere le notizie degli organizzatori durante l’evento.</string>
+    <string name="app_push_off_title">Le notifiche sono disattivate</string>
     <string name="app_push_openSettings">Apri le impostazioni di sistema</string>
     <string name="app_push_prompt_allow">Consenti le notifiche</string>
+    <string name="app_push_prompt_blocked">Le notifiche sono disattivate per questa app. Attivale nelle impostazioni di sistema per ricevere promemoria e notizie degli organizzatori.</string>
     <string name="app_push_prompt_body">Consenti le notifiche per ricevere un promemoria prima delle sessioni salvate e le notizie degli organizzatori.</string>
     <string name="app_push_prompt_later">Non ora</string>
     <string name="app_push_prompt_title">Non perderti nulla</string>

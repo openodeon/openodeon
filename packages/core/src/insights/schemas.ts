@@ -93,6 +93,16 @@ export const insightsOverviewSchema = z
     ),
     ticketClicks: count.describe("In the apps."),
     mapOpens: count.describe("In the apps."),
+    notificationAsks: z
+      .object({
+        shown: count.describe("Times the sheet showed."),
+        allowed: count.describe(
+          'Times "Allow notifications" was tapped: the system\'s prompt or settings followed.',
+        ),
+        later: count.describe('Times "Not now" was tapped.'),
+        allowedShare: ratio.describe("`allowed` over `shown`."),
+      })
+      .describe("The apps' own sheet that asks for notifications, in the range."),
     days: z
       .array(
         z.object({

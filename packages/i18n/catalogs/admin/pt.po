@@ -1897,6 +1897,15 @@ msgstr "a aplicação mostra apenas a mensagem de manutenção."
 msgid "admin.app.operations.change.message"
 msgstr "a mensagem de manutenção muda."
 
+msgid "admin.app.operations.change.notifications_every"
+msgstr "a aplicação pede as notificações em cada abertura, até estarem ativadas."
+
+msgid "admin.app.operations.change.notifications_first"
+msgstr "a aplicação pede as notificações na primeira abertura."
+
+msgid "admin.app.operations.change.notifications_off"
+msgstr "a aplicação deixa de pedir as notificações ao abrir."
+
 msgid "admin.app.operations.change.switches"
 msgstr "{count, plural, one {# tipo de bloco volta a aparecer nos telemóveis} other {# tipos de bloco voltam a aparecer nos telemóveis}}."
 
@@ -1944,6 +1953,45 @@ msgstr "Nunca alterado: todas as builds são suportadas, nada está desligado."
 
 msgid "admin.app.operations.no_permission"
 msgstr "Só quem pode publicar a aplicação pode usar as operações."
+
+msgid "admin.app.operations.notifications"
+msgstr "Pedido de notificações"
+
+msgid "admin.app.operations.notifications.every"
+msgstr "Perguntar em cada abertura"
+
+msgid "admin.app.operations.notifications.every_does"
+msgstr "A aplicação pergunta em cada abertura até as notificações estarem ativadas. Pode sempre responder-se «Agora não»: nem a Apple nem a Google deixam uma aplicação exigir as notificações."
+
+msgid "admin.app.operations.notifications.first"
+msgstr "Perguntar na primeira abertura"
+
+msgid "admin.app.operations.notifications.first_does"
+msgstr "A aplicação também pergunta uma vez, na primeira abertura."
+
+msgid "admin.app.operations.notifications.off"
+msgstr "Não perguntar"
+
+msgid "admin.app.operations.notifications.off_does"
+msgstr "A aplicação só pergunta no primeiro favorito e no primeiro bilhete."
+
+msgid "admin.app.operations.notifications_asked"
+msgstr "Nos últimos {days} dias a aplicação perguntou {shown, plural, one {# vez} other {# vezes}}: {allowed} permitiram ({share}), {later} adiaram."
+
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "Ao abrir a aplicação"
+
+msgid "admin.app.operations.notifications_help"
+msgstr "A aplicação pergunta por si quando alguém guarda um primeiro favorito ou recebe um primeiro bilhete, e mostra um lembrete nesses ecrãs enquanto as notificações estão desativadas. Também pode perguntar ao abrir."
+
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "Ainda não há nenhuma instalação da aplicação."
+
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "Nos últimos {days} dias a pergunta da aplicação não foi contada uma única vez."
+
+msgid "admin.app.operations.notifications_on"
+msgstr "As notificações estão ativadas em {count} de {total, plural, one {# instalação} other {# instalações}} ({share})."
 
 msgid "admin.app.operations.off"
 msgstr "Desligado nos telemóveis"
@@ -7110,6 +7158,15 @@ msgstr "–"
 
 msgid "admin.insights.no_website"
 msgstr "Nenhuma visita ao site contada nestes dias. O site conta enquanto as suas estatísticas de utilização estiverem ativadas, nas definições de Rastreio do site."
+
+msgid "admin.insights.notification_asks"
+msgstr "Pedidos de notificações"
+
+msgid "admin.insights.notification_asks_help"
+msgstr "{allowed} permitiram ({share}), {later} adiaram. Contado no ecrã da própria aplicação, antes de o sistema perguntar."
+
+msgid "admin.insights.notification_asks_value"
+msgstr "{shown, plural, one {# vez} other {# vezes}}"
 
 msgid "admin.insights.notifications_on"
 msgstr "Notificações ativadas"
@@ -15748,6 +15805,15 @@ msgstr "Contadas, com opção de recusar"
 msgid "enum.AppMeasurement.off"
 msgstr "Não contadas"
 
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "Em cada abertura"
+
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "Na primeira abertura"
+
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "Não ao abrir"
+
 msgid "enum.CheckInAdmits.day"
 msgstr "Um dia"
 
@@ -16500,6 +16566,9 @@ msgstr "Manutenção"
 
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "Compilação mínima"
+
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "Pedir as notificações ao abrir"
 
 msgid "field.appControls.recommendedBuild.label"
 msgstr "Compilação recomendada"

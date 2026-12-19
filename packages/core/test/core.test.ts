@@ -245,9 +245,16 @@ describe("snapshots", () => {
       recommendedBuild: { ios: 42 },
       maintenance: { enabled: true, message: { en: "Back soon", fr: "Bientôt de retour" } },
       killSwitches: ["block:video@1", "block:schedule@1"],
+      notificationsAtLaunch: "every" as const,
     };
     const ios = buildSnapshot(core, { ...base, proto: 1, controls, platform: "ios" }).snapshot;
     expect([ios.minSupportedBuild, ios.recommendedBuild]).toEqual([40, 42]);
+    expect(ios.app?.notificationsAtLaunch).toBe("every");
+    // `off` is said by leaving it out, so a snapshot without the question is what it always was.
+    const quiet = { ...controls, notificationsAtLaunch: "off" as const };
+    expect(
+      buildSnapshot(core, { ...base, proto: 1, controls: quiet, platform: "ios" }).snapshot.app,
+    ).not.toHaveProperty("notificationsAtLaunch");
     expect(ios.maintenance).toEqual({ message: "Bientôt de retour" });
     expect(ios.killSwitches).toEqual(["block:schedule@1", "block:video@1"]);
     // The switched-off type is left out as if the client lacked it; its hash is the client's.

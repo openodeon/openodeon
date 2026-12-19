@@ -14,12 +14,15 @@ public enum StatMetric: Codable, Sendable, Hashable {
     case ticketClick
     case mapOpen
     case pushOpen
+    case pushAskShown
+    case pushAskAllow
+    case pushAskLater
     case referrer
     case visitor
     /// A value this build doesn't know. Kept as sent.
     case unknown(String)
 
-    public static let known: [StatMetric] = [.session, .sessionSeconds, .screenView, .pageView, .view, .impression, .click, .ticketClick, .mapOpen, .pushOpen, .referrer, .visitor]
+    public static let known: [StatMetric] = [.session, .sessionSeconds, .screenView, .pageView, .view, .impression, .click, .ticketClick, .mapOpen, .pushOpen, .pushAskShown, .pushAskAllow, .pushAskLater, .referrer, .visitor]
 
     public init(rawValue: String) {
         switch rawValue {
@@ -33,6 +36,9 @@ public enum StatMetric: Codable, Sendable, Hashable {
         case "ticket_click": self = .ticketClick
         case "map_open": self = .mapOpen
         case "push_open": self = .pushOpen
+        case "push_ask_shown": self = .pushAskShown
+        case "push_ask_allow": self = .pushAskAllow
+        case "push_ask_later": self = .pushAskLater
         case "referrer": self = .referrer
         case "visitor": self = .visitor
         default: self = .unknown(rawValue)
@@ -51,6 +57,9 @@ public enum StatMetric: Codable, Sendable, Hashable {
         case .ticketClick: return "ticket_click"
         case .mapOpen: return "map_open"
         case .pushOpen: return "push_open"
+        case .pushAskShown: return "push_ask_shown"
+        case .pushAskAllow: return "push_ask_allow"
+        case .pushAskLater: return "push_ask_later"
         case .referrer: return "referrer"
         case .visitor: return "visitor"
         case .unknown(let value): return value

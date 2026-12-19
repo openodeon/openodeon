@@ -45,6 +45,8 @@ extension AppModel {
                 await push.refreshAuthorization()
                 if push.isAuthorized { push.registerForRemote() }
                 reminders.setNeedsReschedule()
+                // Once a launch: the model starts its services once.
+                offerNotifications(at: .launch)
             }
             push.attach(open: { [weak self] link in
                 guard let self else { return }
@@ -89,25 +91,65 @@ extension AppModel {
     private func favoriteToggled(on: Bool) {
         devices?.favoritesChanged()
         reminders.setNeedsReschedule()
-        if on { offerNotifications() }
+        if on { offerNotifications(at: .favorite) }
     }
 
     // MARK: Notification permission
 
-    /// The first favorite is when notifications make sense to the person: a reminder before it,
-    /// news about it. Explain first, once; the system prompt follows only if they agree.
-    func offerNotifications() {
-        guard !showsMeasurementAsk, let push, push.authorization == .notDetermined, !pushPrompted else { return }
-        pushPrompted = true
-        let store = self.store
-        Task { _ = try? await store.run { try $0.setSetting(key: SettingKey.pushPrompted, value: "1") } }
-        showsPushPrompt = true
+    /// What the system lets the app do about notifications; nil without notifications (a preview).
+    var notificationPermission: NotificationAsk.Permission? {
+        guard let push, !isPreview else { return nil }
+        switch push.authorization {
+        case .notDetermined: return .canAsk
+        case .denied: return .blocked
+        default: return .granted
+        }
     }
 
-    /// The person agreed in the pre-prompt or tapped "Turn on" in settings.
+    /// Notifications are off and the person can turn them on: what the rows of the favorites and
+    /// of My tickets show for.
+    var notificationsOff: Bool {
+        guard let permission = notificationPermission else { return false }
+        return permission != .granted
+    }
+
+    /// A moment a notification is worth something to the person, or the launch: the app's own
+    /// sheet explains first, and the system's prompt follows only if they agree
+    /// (`NotificationAsk`). While the usage counters' question shows, the sheet waits for its answer.
+    func offerNotifications(at moment: NotificationAsk.Moment) {
+        guard let permission = notificationPermission, pushSheet == nil else { return }
+        if showsMeasurementAsk {
+            heldAsk = heldAsk ?? moment
+            return
+        }
+        heldAsk = nil
+        let today = NotificationAsk.day(clock())
+        // An iOS build can always be sent the organizers' news, so there is something to notify about.
+        guard let sheet = NotificationAsk.sheet(at: moment, permission: permission, atLaunch: app?.notificationsAtLaunch,
+                                                record: pushAsked, today: today, useful: true) else { return }
+        pushAsked = pushAsked.showing(on: today)
+        let store = self.store, raw = pushAsked.raw
+        Task { _ = try? await store.run { try $0.setSetting(key: SettingKey.pushAsked, value: raw) } }
+        stats?.pushAskShown()
+        pushSheet = sheet
+    }
+
+    /// The sheet's "Not now".
+    func declineNotifications() {
+        pushSheet = nil
+        stats?.pushAskLater()
+    }
+
+    /// The person agreed in the sheet, or tapped "Turn on" in settings, in the favorites or in My
+    /// tickets: the system's prompt while it can show, else the system's settings.
     func requestNotifications() async {
-        showsPushPrompt = false
+        if pushSheet != nil { stats?.pushAskAllow() }
+        pushSheet = nil
         guard let push else { return }
+        if push.authorization == .denied {
+            if let url = URL(string: UIApplication.openSettingsURLString) { await UIApplication.shared.open(url) }
+            return
+        }
         await push.requestAuthorization()
     }
 

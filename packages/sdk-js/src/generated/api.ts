@@ -2676,6 +2676,9 @@ export type Hit = {
     | "ticket_click"
     | "map_open"
     | "push_open"
+    | "push_ask_shown"
+    | "push_ask_allow"
+    | "push_ask_later"
     | "referrer"
     | "visitor";
   k?:
@@ -19484,6 +19487,7 @@ export type AppControlsResource = {
     };
   };
   killSwitches: Array<string>;
+  notificationsAtLaunch: "off" | "first" | "every";
   eventId: string;
   /**
    * Changes with every write of the controls. Send it back in `If-Match`.
@@ -23687,6 +23691,7 @@ export type LayoutSnapshot = {
       motion: "full" | "subtle" | "off";
     };
     measurement: "choice" | "always" | "ask" | "off";
+    notificationsAtLaunch?: "first" | "every";
   };
 };
 
@@ -24064,6 +24069,27 @@ export type InsightsOverview = {
    * In the apps.
    */
   mapOpens: number;
+  /**
+   * The apps' own sheet that asks for notifications, in the range.
+   */
+  notificationAsks: {
+    /**
+     * Times the sheet showed.
+     */
+    shown: number;
+    /**
+     * Times "Allow notifications" was tapped: the system's prompt or settings followed.
+     */
+    allowed: number;
+    /**
+     * Times "Not now" was tapped.
+     */
+    later: number;
+    /**
+     * `allowed` over `shown`.
+     */
+    allowedShare: number | null;
+  };
   /**
    * Every day of the range, in order.
    */
@@ -29345,6 +29371,9 @@ export interface Api {
               | "ticket_click"
               | "map_open"
               | "push_open"
+              | "push_ask_shown"
+              | "push_ask_allow"
+              | "push_ask_later"
               | "referrer"
               | "visitor";
             k?:
@@ -37780,6 +37809,7 @@ export interface Api {
           };
         };
         killSwitches?: Array<string>;
+        notificationsAtLaunch?: "off" | "first" | "every";
       },
       params: {
         /**

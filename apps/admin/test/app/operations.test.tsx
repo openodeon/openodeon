@@ -10,7 +10,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { AppOperationsScreen } from "../../src/app/operations/operations.tsx";
@@ -23,6 +23,7 @@ const controls = {
   recommendedBuild: {},
   maintenance: { enabled: false },
   killSwitches: [] as string[],
+  notificationsAtLaunch: "off",
   updatedAt: "2027-06-01T10:00:00Z",
 };
 
@@ -74,6 +75,35 @@ async function applyCard(testId: string) {
   const dialog = await screen.findByRole("alertdialog");
   await userEvent.click(within(dialog).getByRole("button", { name: "Apply now" }));
 }
+
+describe("asking for notifications", () => {
+  it("at launch is chosen among three, and says what the app then does", async () => {
+    const calls = renderOperations({ "/v1/app-controls": controls });
+    const select = (await screen.findByTestId("app-notifications-at-launch")) as HTMLSelectElement;
+    expect([...select.options].map((o) => o.value)).toEqual(["off", "first", "every"]);
+    const card = screen.getByTestId("app-notifications");
+    expect(card.textContent).toContain("only at the first favorite and the first ticket");
+    await userEvent.selectOptions(select, "every");
+    expect(card.textContent).toContain('People can always answer "Not now"');
+    await applyCard("app-notifications");
+    await waitFor(() => expect(patches(calls)).toEqual([{ notificationsAtLaunch: "every" }]));
+  });
+
+  it("shows the installs with notifications on and what people answered", async () => {
+    renderOperations({
+      "/v1/app-controls": controls,
+      "/v1/insights": {
+        overview: {
+          installs: { total: 400, notificationsEnabled: 180 },
+          notificationAsks: { shown: 200, allowed: 120, later: 80, allowedShare: 0.6 },
+        },
+      },
+    });
+    const numbers = await screen.findByTestId("app-notifications-numbers");
+    expect(numbers.textContent).toContain("Notifications are on for 180 of 400 installs (45%).");
+    expect(numbers.textContent).toContain("asked 200 times: allowed 120 (60%), put off 80.");
+  });
+});
 
 describe("the minimum and recommended builds", () => {
   it("are picked among the platform's uploaded builds, highest first", async () => {

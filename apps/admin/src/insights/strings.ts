@@ -70,6 +70,15 @@ export const IN = {
   ),
   notificationsOn: msg("admin.insights.notifications_on", "Notifications on"),
   notificationsOnValue: msg("admin.insights.notifications_on_value", "{count} ({share})"),
+  notificationAsks: msg("admin.insights.notification_asks", "Asked for notifications"),
+  notificationAsksValue: msg(
+    "admin.insights.notification_asks_value",
+    "{shown, plural, one {# time} other {# times}}",
+  ),
+  notificationAsksHelp: msg(
+    "admin.insights.notification_asks_help",
+    "Allowed {allowed} ({share}), put off {later}. Counted in the app's own sheet, before the system asks.",
+  ),
   appTicketClicks: msg("admin.insights.app_ticket_clicks", "Ticket clicks in the app"),
   appMapOpens: msg("admin.insights.app_map_opens", "Map opens in the app"),
   sessionsPerDay: msg("admin.insights.sessions_per_day", "Sessions per day"),

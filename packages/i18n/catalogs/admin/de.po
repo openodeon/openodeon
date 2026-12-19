@@ -1897,6 +1897,15 @@ msgstr "die App zeigt nur noch die Wartungsmeldung."
 msgid "admin.app.operations.change.message"
 msgstr "die Wartungsmeldung ändert sich."
 
+msgid "admin.app.operations.change.notifications_every"
+msgstr "die App fragt bei jedem Start nach Mitteilungen, bis sie eingeschaltet sind."
+
+msgid "admin.app.operations.change.notifications_first"
+msgstr "die App fragt beim ersten Start nach Mitteilungen."
+
+msgid "admin.app.operations.change.notifications_off"
+msgstr "die App fragt beim Start nicht mehr nach Mitteilungen."
+
 msgid "admin.app.operations.change.switches"
 msgstr "{count, plural, one {# Blocktyp erscheint wieder auf Handys} other {# Blocktypen erscheinen wieder auf Handys}}."
 
@@ -1944,6 +1953,45 @@ msgstr "Nie geändert: Jeder Build wird unterstützt, nichts ist ausgeschaltet."
 
 msgid "admin.app.operations.no_permission"
 msgstr "Nur wer die App veröffentlichen darf, kann den Betrieb steuern."
+
+msgid "admin.app.operations.notifications"
+msgstr "Frage nach Mitteilungen"
+
+msgid "admin.app.operations.notifications.every"
+msgstr "Bei jedem Start fragen"
+
+msgid "admin.app.operations.notifications.every_does"
+msgstr "Die App fragt bei jedem Start, bis Mitteilungen eingeschaltet sind. Man kann immer mit „Nicht jetzt“ antworten: Weder Apple noch Google lassen eine App Mitteilungen verlangen."
+
+msgid "admin.app.operations.notifications.first"
+msgstr "Beim ersten Start fragen"
+
+msgid "admin.app.operations.notifications.first_does"
+msgstr "Die App fragt außerdem einmal, beim ersten Start."
+
+msgid "admin.app.operations.notifications.off"
+msgstr "Nicht fragen"
+
+msgid "admin.app.operations.notifications.off_does"
+msgstr "Die App fragt nur beim ersten Favoriten und beim ersten Ticket."
+
+msgid "admin.app.operations.notifications_asked"
+msgstr "In den letzten {days} Tagen hat die App {shown, plural, one {#-mal} other {#-mal}} gefragt: {allowed} erlaubt ({share}), {later} verschoben."
+
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "Beim Start der App"
+
+msgid "admin.app.operations.notifications_help"
+msgstr "Die App fragt von sich aus, wenn jemand einen ersten Favoriten speichert oder ein erstes Ticket erhält, und zeigt in diesen Ansichten einen Hinweis, solange Mitteilungen aus sind. Sie kann auch beim Start fragen."
+
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "Noch keine Installation der App."
+
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "In den letzten {days} Tagen wurde die Frage der App kein einziges Mal gezählt."
+
+msgid "admin.app.operations.notifications_on"
+msgstr "Mitteilungen sind bei {count} von {total, plural, one {# Installation} other {# Installationen}} eingeschaltet ({share})."
 
 msgid "admin.app.operations.off"
 msgstr "Auf Handys aus"
@@ -7110,6 +7158,15 @@ msgstr "–"
 
 msgid "admin.insights.no_website"
 msgstr "An diesen Tagen wurde kein Website-Besuch gezählt. Die Website zählt, solange ihre Nutzungsstatistiken eingeschaltet sind, in den Tracking-Einstellungen der Website."
+
+msgid "admin.insights.notification_asks"
+msgstr "Fragen nach Mitteilungen"
+
+msgid "admin.insights.notification_asks_help"
+msgstr "{allowed} erlaubt ({share}), {later} verschoben. Gezählt im eigenen Hinweis der App, bevor das System fragt."
+
+msgid "admin.insights.notification_asks_value"
+msgstr "{shown, plural, one {#-mal} other {#-mal}}"
 
 msgid "admin.insights.notifications_on"
 msgstr "Benachrichtigungen an"
@@ -15748,6 +15805,15 @@ msgstr "Gezählt, Widerspruch möglich"
 msgid "enum.AppMeasurement.off"
 msgstr "Nicht gezählt"
 
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "Bei jedem Start"
+
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "Beim ersten Start"
+
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "Nicht beim Start"
+
 msgid "enum.CheckInAdmits.day"
 msgstr "Ein Tag"
 
@@ -16500,6 +16566,9 @@ msgstr "Wartung"
 
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "Mindest-Build"
+
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "Beim Start nach Mitteilungen fragen"
 
 msgid "field.appControls.recommendedBuild.label"
 msgstr "Empfohlener Build"

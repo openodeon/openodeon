@@ -34,6 +34,9 @@ export const STAT_METRICS = [
   "ticket_click",
   "map_open",
   "push_open",
+  "push_ask_shown",
+  "push_ask_allow",
+  "push_ask_later",
   "referrer",
   "visitor",
 ] as const;
@@ -141,6 +144,14 @@ export const STAT_METRIC_INFO: Readonly<Record<StatMetric, StatMetricInfo>> = {
   ticket_click: { kinds: [], surfaces: ["app", "web"] },
   map_open: { kinds: [], surfaces: ["app", "web"] },
   push_open: { kinds: ["push"], surfaces: ["app"] },
+  /**
+   * The app's own sheet that asks for notifications: each time it shows, each "Allow
+   * notifications" (the system's prompt or settings follow, whose answer is not counted) and each
+   * "Not now".
+   */
+  push_ask_shown: { kinds: [], surfaces: ["app"] },
+  push_ask_allow: { kinds: [], surfaces: ["app"] },
+  push_ask_later: { kinds: [], surfaces: ["app"] },
   /** The referring host, or the `utm_source`. */
   referrer: { kinds: ["host", "utm"], surfaces: ["web"] },
   /**

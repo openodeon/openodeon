@@ -397,11 +397,23 @@ msgstr "Aankondigingen"
 msgid "app.push.denied.hint"
 msgstr "Meldingen staan voor deze app uit in de systeeminstellingen, dus nieuws en herinneringen kunnen niet verschijnen."
 
+msgid "app.push.off.favorites"
+msgstr "Zet ze aan voor een herinnering vóór de sessies die je bewaarde."
+
+msgid "app.push.off.tickets"
+msgstr "Zet ze aan voor nieuws van de organisatie tijdens het evenement."
+
+msgid "app.push.off.title"
+msgstr "Meldingen staan uit"
+
 msgid "app.push.openSettings"
 msgstr "Systeeminstellingen openen"
 
 msgid "app.push.prompt.allow"
 msgstr "Meldingen toestaan"
+
+msgid "app.push.prompt.blocked"
+msgstr "Meldingen staan uit voor deze app. Zet ze aan in de systeeminstellingen voor herinneringen en nieuws van de organisatie."
 
 msgid "app.push.prompt.body"
 msgstr "Sta meldingen toe voor een herinnering vóór de sessies die je bewaarde en nieuws van de organisatie."

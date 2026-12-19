@@ -709,26 +709,47 @@ msgid "app.push.denied.hint"
 msgstr "Notifications are turned off for this app in the system settings, so news and reminders cannot show."
 
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
+#: apps/ios/Sources/Details/FavoritesView.swift
+msgid "app.push.off.favorites"
+msgstr "Turn them on to get a reminder before the sessions you saved."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/TicketScreens.kt
+#: apps/ios/Sources/Tickets/TicketViews.swift
+msgid "app.push.off.tickets"
+msgstr "Turn them on to get news from the organizers during the event."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.off.title"
+msgstr "Notifications are off"
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.openSettings"
 msgstr "Open system settings"
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.prompt.allow"
 msgstr "Allow notifications"
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
+#: apps/ios/Sources/Settings/NotificationSettings.swift
+msgid "app.push.prompt.blocked"
+msgstr "Notifications are turned off for this app. Turn them on in the system settings to get reminders and news from the organizers."
+
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.prompt.body"
 msgstr "Allow notifications to get a reminder before the sessions you saved and news from the organizers."
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.prompt.later"
 msgstr "Not now"
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.prompt.title"
 msgstr "Never miss a set"
@@ -748,6 +769,7 @@ msgstr "On"
 msgid "app.push.title"
 msgstr "Notifications"
 
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 #: apps/android/app/src/main/kotlin/com/openodeon/app/ui/Pages.kt
 #: apps/ios/Sources/Settings/NotificationSettings.swift
 msgid "app.push.turnOn"
@@ -790,7 +812,7 @@ msgstr "{count, plural, one {# minute before} other {# minutes before}}"
 msgid "app.reminders.off"
 msgstr "Off"
 
-#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/AppRoot.kt
+#: apps/android/app/src/main/kotlin/com/openodeon/app/ui/NotificationViews.kt
 msgid "app.reminders.prompt.body"
 msgstr "Allow notifications to get a reminder before the sessions you saved."
 

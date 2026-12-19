@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">News and updates from the organizers</string>
     <string name="app_push_channel_name">Announcements</string>
     <string name="app_push_denied_hint">Notifications are turned off for this app in the system settings, so news and reminders cannot show.</string>
+    <string name="app_push_off_favorites">Turn them on to get a reminder before the sessions you saved.</string>
+    <string name="app_push_off_tickets">Turn them on to get news from the organizers during the event.</string>
+    <string name="app_push_off_title">Notifications are off</string>
     <string name="app_push_openSettings">Open system settings</string>
     <string name="app_push_prompt_allow">Allow notifications</string>
+    <string name="app_push_prompt_blocked">Notifications are turned off for this app. Turn them on in the system settings to get reminders and news from the organizers.</string>
     <string name="app_push_prompt_body">Allow notifications to get a reminder before the sessions you saved and news from the organizers.</string>
     <string name="app_push_prompt_later">Not now</string>
     <string name="app_push_prompt_title">Never miss a set</string>

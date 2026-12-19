@@ -7574,6 +7574,165 @@
         }
       }
     },
+    "app.push.off.favorites": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte sie ein, um vor deinen gemerkten Programmpunkten erinnert zu werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn them on to get a reminder before the sessions you saved."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ å ŕéɱîñðéŕ ƀéƒöŕé ţĥé šéššîöñš ýöû šåṽéð. one two three four five six]"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actívalas para recibir un recordatorio antes de las sesiones que guardaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez-les pour recevoir un rappel avant les sessions enregistrées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivale per ricevere un promemoria prima delle sessioni salvate."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet ze aan voor een herinnering vóór de sessies die je bewaarde."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative-as para receber um lembrete antes das sessões que guardou."
+          }
+        }
+      }
+    },
+    "app.push.off.tickets": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte sie ein, um während der Veranstaltung Neuigkeiten der Veranstalter zu erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn them on to get news from the organizers during the event."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ţûŕñ ţĥéɱ öñ ţö ĝéţ ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš ðûŕîñĝ ţĥé éṽéñţ. one two three four five six]"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actívalas para recibir noticias de la organización durante el evento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez-les pour recevoir les actualités des organisateurs pendant l’événement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivale per ricevere le notizie degli organizzatori durante l’evento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet ze aan voor nieuws van de organisatie tijdens het evenement."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative-as para receber novidades da organização durante o evento."
+          }
+        }
+      }
+    },
+    "app.push.off.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ñöţîƒîçåţîöñš åŕé öƒƒ one two three]"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont désactivées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche sono disattivate"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen staan uit"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações estão desativadas"
+          }
+        }
+      }
+    },
     "app.push.openSettings": {
       "extractionState": "manual",
       "localizations": {
@@ -7676,6 +7835,59 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permitir notificações"
+          }
+        }
+      }
+    },
+    "app.push.prompt.blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind für diese App ausgeschaltet. Schalte sie in den Systemeinstellungen ein, um Erinnerungen und Neuigkeiten der Veranstalter zu erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are turned off for this app. Turn them on in the system settings to get reminders and news from the organizers."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ñöţîƒîçåţîöñš åŕé ţûŕñéð öƒƒ ƒöŕ ţĥîš åþþ. Ţûŕñ ţĥéɱ öñ îñ ţĥé šýšţéɱ šéţţîñĝš ţö ĝéţ ŕéɱîñðéŕš åñð ñéŵš ƒŕöɱ ţĥé öŕĝåñîžéŕš. one two three four five six seven eight nine ten eleven]"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones están desactivadas para esta app. Actívalas en los ajustes del sistema para recibir recordatorios y noticias de la organización."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont désactivées pour cette app. Activez-les dans les réglages du système pour recevoir les rappels et les actualités des organisateurs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche sono disattivate per questa app. Attivale nelle impostazioni di sistema per ricevere promemoria e notizie degli organizzatori."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen staan uit voor deze app. Zet ze aan in de systeeminstellingen voor herinneringen en nieuws van de organisatie."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações estão desativadas para esta app. Ative-as nas definições do sistema para receber lembretes e novidades da organização."
           }
         }
       }

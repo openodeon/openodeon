@@ -49,8 +49,8 @@ final class AppModel {
     /// The clock picked in settings; nil: the one the language writes times on.
     private(set) var timeFormat: TimeFormat?
     private(set) var dismissedRecommendedBuild = 0
-    /// The notification pre-prompt is showing.
-    var showsPushPrompt = false
+    /// The notification sheet that is showing.
+    var pushSheet: NotificationAsk.Sheet?
     /// Raised each time a newer draft replaced the one shown (openodeon Go).
     private(set) var draftUpdates = 0
     /// What the app does about usage counters, from the stored snapshot and the
@@ -104,7 +104,9 @@ final class AppModel {
     @ObservationIgnored var pendingLinks: [AppLink] = []
     /// A link opened the app or reached it during this launch.
     @ObservationIgnored var receivedLink = false
-    @ObservationIgnored var pushPrompted = false
+    @ObservationIgnored var pushAsked = NotificationAsk.Record()
+    /// The moment whose sheet waits for the usage counters' question to be answered.
+    @ObservationIgnored var heldAsk: NotificationAsk.Moment?
     /// The maps' offline files; nil without a server or a files directory.
     @ObservationIgnored let mapFiles: MapFiles?
     /// The custom collections the stored map features target, synced with the map's feeds.
@@ -289,7 +291,7 @@ final class AppModel {
                 var out: [String: String] = [:]
                 for key in [SettingKey.localeOverride, SettingKey.timeFormat, SettingKey.dismissedRecommendedBuild,
                             SettingKey.pointerProto, SettingKey.pointerMinSupportedBuild, SettingKey.pointerRecommendedBuild, SettingKey.lastSync,
-                            SettingKey.pushPrompted, SettingKey.suspended] {
+                            SettingKey.pushAsked, SettingKey.suspended] {
                     if let v = try s.setting(key: key) { out[key] = v }
                 }
                 return out
@@ -301,7 +303,7 @@ final class AppModel {
             pointerMinSupportedBuild = settings[SettingKey.pointerMinSupportedBuild].flatMap(Int.init) ?? 0
             pointerRecommendedBuild = settings[SettingKey.pointerRecommendedBuild].flatMap(Int.init) ?? 0
             lastSync = settings[SettingKey.lastSync].flatMap(Double.init).map(Date.init(timeIntervalSince1970:))
-            pushPrompted = settings[SettingKey.pushPrompted] == "1"
+            pushAsked = NotificationAsk.Record(raw: settings[SettingKey.pushAsked])
             suspended = settings[SettingKey.suspended] != nil
             await showLocale(pickLocale(enabled: manifest.locales, defaultLocale: manifest.defaultLocale))
             // The snapshot names the event's current locales; they may differ from the bundle's.
@@ -369,6 +371,7 @@ final class AppModel {
     func setMeasurement(_ on: Bool) async {
         guard let stats else { return }
         if let next = await stats.setChoice(on) { measurement = next }
+        if let held = heldAsk { offerNotifications(at: held) }
     }
 
     // MARK: Resolving

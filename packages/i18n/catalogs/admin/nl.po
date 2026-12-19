@@ -1897,6 +1897,15 @@ msgstr "de app toont alleen het onderhoudsbericht."
 msgid "admin.app.operations.change.message"
 msgstr "het onderhoudsbericht verandert."
 
+msgid "admin.app.operations.change.notifications_every"
+msgstr "de app vraagt bij elke start om meldingen, tot ze aan staan."
+
+msgid "admin.app.operations.change.notifications_first"
+msgstr "de app vraagt bij de eerste start om meldingen."
+
+msgid "admin.app.operations.change.notifications_off"
+msgstr "de app vraagt bij het starten niet meer om meldingen."
+
 msgid "admin.app.operations.change.switches"
 msgstr "{count, plural, one {# bloktype verschijnt weer op telefoons} other {# bloktypes verschijnen weer op telefoons}}."
 
@@ -1944,6 +1953,45 @@ msgstr "Nooit gewijzigd: elke build wordt ondersteund, niets is uitgeschakeld."
 
 msgid "admin.app.operations.no_permission"
 msgstr "Alleen wie de app mag publiceren, kan de noodmaatregelen gebruiken."
+
+msgid "admin.app.operations.notifications"
+msgstr "Vragen om meldingen"
+
+msgid "admin.app.operations.notifications.every"
+msgstr "Bij elke start vragen"
+
+msgid "admin.app.operations.notifications.every_does"
+msgstr "De app vraagt het bij elke start tot meldingen aan staan. Mensen kunnen altijd ‘Niet nu’ antwoorden: Apple noch Google laat een app meldingen verplichten."
+
+msgid "admin.app.operations.notifications.first"
+msgstr "Bij de eerste start vragen"
+
+msgid "admin.app.operations.notifications.first_does"
+msgstr "De app vraagt het ook één keer, bij de eerste start."
+
+msgid "admin.app.operations.notifications.off"
+msgstr "Niet vragen"
+
+msgid "admin.app.operations.notifications.off_does"
+msgstr "De app vraagt het alleen bij de eerste favoriet en het eerste ticket."
+
+msgid "admin.app.operations.notifications_asked"
+msgstr "In de laatste {days} dagen vroeg de app het {shown, plural, one {# keer} other {# keer}}: {allowed} toegestaan ({share}), {later} uitgesteld."
+
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "Bij het starten van de app"
+
+msgid "admin.app.operations.notifications_help"
+msgstr "De app vraagt het zelf wanneer iemand een eerste favoriet bewaart of een eerste ticket krijgt, en toont op die schermen een herinnering zolang meldingen uit staan. Ze kan het ook bij het starten vragen."
+
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "Nog geen installatie van de app."
+
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "In de laatste {days} dagen is de vraag van de app geen enkele keer geteld."
+
+msgid "admin.app.operations.notifications_on"
+msgstr "Meldingen staan aan bij {count} van {total, plural, one {# installatie} other {# installaties}} ({share})."
 
 msgid "admin.app.operations.off"
 msgstr "Uit op telefoons"
@@ -7110,6 +7158,15 @@ msgstr "–"
 
 msgid "admin.insights.no_website"
 msgstr "Geen websitebezoek geteld in deze dagen. De website telt zolang de gebruiksstatistieken aanstaan, in de Tracking-instellingen van de site."
+
+msgid "admin.insights.notification_asks"
+msgstr "Vragen om meldingen"
+
+msgid "admin.insights.notification_asks_help"
+msgstr "{allowed} toegestaan ({share}), {later} uitgesteld. Geteld in het eigen venster van de app, voordat het systeem het vraagt."
+
+msgid "admin.insights.notification_asks_value"
+msgstr "{shown, plural, one {# keer} other {# keer}}"
 
 msgid "admin.insights.notifications_on"
 msgstr "Meldingen aan"
@@ -15748,6 +15805,15 @@ msgstr "Geteld, uitschakelen mogelijk"
 msgid "enum.AppMeasurement.off"
 msgstr "Niet geteld"
 
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "Bij elke start"
+
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "Bij de eerste start"
+
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "Niet bij het starten"
+
 msgid "enum.CheckInAdmits.day"
 msgstr "Eén dag"
 
@@ -16500,6 +16566,9 @@ msgstr "Onderhoud"
 
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "Minimale build"
+
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "Bij het starten om meldingen vragen"
 
 msgid "field.appControls.recommendedBuild.label"
 msgstr "Aanbevolen build"

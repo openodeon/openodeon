@@ -152,8 +152,12 @@
     <string name="app_push_channel_description">Novidades e atualizações dos organizadores</string>
     <string name="app_push_channel_name">Anúncios</string>
     <string name="app_push_denied_hint">As notificações estão desativadas para esta app nas definições do sistema, por isso as novidades e os lembretes não podem aparecer.</string>
+    <string name="app_push_off_favorites">Ative-as para receber um lembrete antes das sessões que guardou.</string>
+    <string name="app_push_off_tickets">Ative-as para receber novidades da organização durante o evento.</string>
+    <string name="app_push_off_title">As notificações estão desativadas</string>
     <string name="app_push_openSettings">Abrir as definições do sistema</string>
     <string name="app_push_prompt_allow">Permitir notificações</string>
+    <string name="app_push_prompt_blocked">As notificações estão desativadas para esta app. Ative-as nas definições do sistema para receber lembretes e novidades da organização.</string>
     <string name="app_push_prompt_body">Permita as notificações para receber um lembrete antes das sessões que guardou e novidades da organização.</string>
     <string name="app_push_prompt_later">Agora não</string>
     <string name="app_push_prompt_title">Não perca nada</string>

@@ -213,6 +213,23 @@ fn a_body_holds_200_counts_and_16_kb_at_most() {
 }
 
 #[test]
+fn the_notification_sheet_is_counted_for_the_whole_event() {
+    let dir = tempfile::tempdir().unwrap();
+    let s = open(dir.path(), "always", "UTC");
+    for metric in ["push_ask_shown", "push_ask_allow", "push_ask_later"] {
+        assert!(
+            s.count_stat(metric, None, None, ms("2026-07-03T03:00:00Z"))
+                .unwrap()
+        );
+        // It has no kind.
+        assert!(
+            s.count_stat(metric, Some("push"), Some("p"), ms("2026-07-03T03:00:00Z"))
+                .is_err()
+        );
+    }
+}
+
+#[test]
 fn old_hours_are_dropped_and_later_ones_wait() {
     let dir = tempfile::tempdir().unwrap();
     let s = open(dir.path(), "always", "UTC");

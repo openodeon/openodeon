@@ -397,11 +397,23 @@ msgstr "Anúncios"
 msgid "app.push.denied.hint"
 msgstr "As notificações estão desativadas para esta app nas definições do sistema, por isso as novidades e os lembretes não podem aparecer."
 
+msgid "app.push.off.favorites"
+msgstr "Ative-as para receber um lembrete antes das sessões que guardou."
+
+msgid "app.push.off.tickets"
+msgstr "Ative-as para receber novidades da organização durante o evento."
+
+msgid "app.push.off.title"
+msgstr "As notificações estão desativadas"
+
 msgid "app.push.openSettings"
 msgstr "Abrir as definições do sistema"
 
 msgid "app.push.prompt.allow"
 msgstr "Permitir notificações"
+
+msgid "app.push.prompt.blocked"
+msgstr "As notificações estão desativadas para esta app. Ative-as nas definições do sistema para receber lembretes e novidades da organização."
 
 msgid "app.push.prompt.body"
 msgstr "Permita as notificações para receber um lembrete antes das sessões que guardou e novidades da organização."

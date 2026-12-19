@@ -27179,9 +27179,49 @@
               "message": "Each switch turns off a block type on phones, as block:schedule@1."
             }
           }
+        },
+        "notificationsAtLaunch": {
+          "type": "string",
+          "enum": ["off", "first", "every"],
+          "x-field": {
+            "kind": "enum",
+            "label": {
+              "id": "field.appControls.notificationsAtLaunch.label",
+              "message": "Ask for notifications at launch"
+            },
+            "options": [
+              {
+                "value": "off",
+                "label": {
+                  "id": "enum.AppNotificationsAtLaunch.off",
+                  "message": "Not at launch"
+                }
+              },
+              {
+                "value": "first",
+                "label": {
+                  "id": "enum.AppNotificationsAtLaunch.first",
+                  "message": "At the first launch"
+                }
+              },
+              {
+                "value": "every",
+                "label": {
+                  "id": "enum.AppNotificationsAtLaunch.every",
+                  "message": "At every launch"
+                }
+              }
+            ]
+          }
         }
       },
-      "required": ["minSupportedBuild", "recommendedBuild", "maintenance", "killSwitches"]
+      "required": [
+        "minSupportedBuild",
+        "recommendedBuild",
+        "maintenance",
+        "killSwitches",
+        "notificationsAtLaunch"
+      ]
     },
     "LayoutSnapshot": {
       "type": "object",
@@ -30160,6 +30200,10 @@
             "measurement": {
               "type": "string",
               "enum": ["choice", "always", "ask", "off"]
+            },
+            "notificationsAtLaunch": {
+              "type": "string",
+              "enum": ["first", "every"]
             }
           },
           "required": ["homeScreenId", "navigation", "theme", "measurement"]

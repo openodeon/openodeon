@@ -891,6 +891,48 @@ impl<'de> Deserialize<'de> for AppMeasurement {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum SnapshotAppNotificationsAtLaunch {
+    First,
+    Every,
+    /// A value this build doesn't know. Kept as sent.
+    Unknown(String),
+}
+
+impl SnapshotAppNotificationsAtLaunch {
+    /// Every value this build knows.
+    pub const KNOWN: &[SnapshotAppNotificationsAtLaunch] = &[Self::First, Self::Every];
+
+    pub fn from_wire(value: &str) -> Self {
+        match value {
+            "first" => Self::First,
+            "every" => Self::Every,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::First => "first",
+            Self::Every => "every",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl Serialize for SnapshotAppNotificationsAtLaunch {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for SnapshotAppNotificationsAtLaunch {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Ok(Self::from_wire(&value))
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotApp {
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -912,6 +954,12 @@ pub struct SnapshotApp {
     pub navigation: SnapshotAppNavigation,
     pub theme: AppTheme,
     pub measurement: AppMeasurement,
+    #[serde(
+        rename = "notificationsAtLaunch",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub notifications_at_launch: Option<SnapshotAppNotificationsAtLaunch>,
 }
 
 /// Layout snapshot for one capability set and one locale.

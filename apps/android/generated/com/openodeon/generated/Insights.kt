@@ -24,6 +24,9 @@ public sealed class StatMetric(public val wire: String) {
     public data object TicketClick : StatMetric("ticket_click")
     public data object MapOpen : StatMetric("map_open")
     public data object PushOpen : StatMetric("push_open")
+    public data object PushAskShown : StatMetric("push_ask_shown")
+    public data object PushAskAllow : StatMetric("push_ask_allow")
+    public data object PushAskLater : StatMetric("push_ask_later")
     public data object Referrer : StatMetric("referrer")
     public data object Visitor : StatMetric("visitor")
 
@@ -31,7 +34,7 @@ public sealed class StatMetric(public val wire: String) {
     public data class Unknown(val value: String) : StatMetric(value)
 
     public companion object {
-        public val known: List<StatMetric> get() = listOf(Session, SessionSeconds, ScreenView, PageView, View, Impression, Click, TicketClick, MapOpen, PushOpen, Referrer, Visitor)
+        public val known: List<StatMetric> get() = listOf(Session, SessionSeconds, ScreenView, PageView, View, Impression, Click, TicketClick, MapOpen, PushOpen, PushAskShown, PushAskAllow, PushAskLater, Referrer, Visitor)
 
         public fun fromWire(value: String): StatMetric = when (value) {
             "session" -> Session
@@ -44,6 +47,9 @@ public sealed class StatMetric(public val wire: String) {
             "ticket_click" -> TicketClick
             "map_open" -> MapOpen
             "push_open" -> PushOpen
+            "push_ask_shown" -> PushAskShown
+            "push_ask_allow" -> PushAskAllow
+            "push_ask_later" -> PushAskLater
             "referrer" -> Referrer
             "visitor" -> Visitor
             else -> Unknown(value)

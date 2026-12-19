@@ -7,7 +7,6 @@ import android.os.Build
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -15,6 +14,8 @@ import androidx.compose.material3.TextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.openodeon.app.device.DeviceServices
+import com.openodeon.app.push.NotificationAsk
+import com.openodeon.app.tickets.ClaimStatus
 import com.openodeon.app.forms.FormAddress
 import com.openodeon.app.insights.Insights
 import com.openodeon.app.insights.LocalInsights
@@ -123,11 +124,34 @@ fun AppRoot(
     val context = LocalContext.current
     val deviceState = services?.state?.collectAsStateWithLifecycle()?.value
     val ticketsState = tickets?.state?.collectAsStateWithLifecycle()?.value
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        scope.launch { services?.promptDone(granted) }
+    val activity = context as? android.app.Activity
+    // Whether the system asks for a rationale before its prompt: how a refusal that ends the prompt shows.
+    val rationale = {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
     }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        scope.launch { services?.rationale(rationale()) }
+    }
+    // The system's prompt while it can show, else the app's notification settings in the system.
     val askPermission = {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && deviceState?.permission == NotificationAsk.Permission.CanAsk) {
+            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            openNotificationSettings(context)
+        }
+    }
+    if (services != null) {
+        LaunchedEffect(services, state.ready) {
+            if (!state.ready) return@LaunchedEffect
+            services.rationale(rationale())
+            services.launched()
+        }
+        // A ticket reached the phone: a moment to offer notifications at.
+        val claim = ticketsState?.claim
+        LaunchedEffect(services, claim) {
+            val brought = (claim as? ClaimStatus.Done)?.ids?.size ?: (claim as? ClaimStatus.EmailFound)?.count ?: 0
+            if (brought > 0) services.offer(NotificationAsk.Moment.Ticket)
+        }
     }
     // The theme's own font files: what the device holds draws from the first frame, what it lacks
     // is fetched once the media say where it is, and the theme is drawn again when it arrives.
@@ -267,7 +291,7 @@ fun AppRoot(
             device = if (services != null && deviceState != null) {
                 DeviceSettings(
                     state = deviceState,
-                    canAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !deviceState.permissionAsked,
+                    canAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && deviceState.permission == NotificationAsk.Permission.CanAsk,
                     requestPermission = askPermission,
                     openSystemSettings = { openNotificationSettings(context) },
                     setLeadMinutes = { scope.launch { services.setLeadMinutes(it) } },
@@ -320,14 +344,27 @@ fun AppRoot(
         }
         if (insights != null && state.measurement?.mustAsk == true) {
             MeasurementQuestion { on -> scope.launch { model.setMeasurementChoice(on) } }
-        } else if (deviceState?.promptNow == true) {
-            NotificationPrompt(
+        } else if (services != null && deviceState?.sheet != null) {
+            // Counted once a sheet: it is drawn again at each recomposition.
+            LaunchedEffect(deviceState.sheet) { insights?.pushAskShown() }
+            NotificationSheet(
+                sheet = deviceState.sheet,
                 withNews = services.push.available,
-                onAllow = askPermission,
-                onLater = { scope.launch { services.promptDone(null) } },
+                onAllow = {
+                    insights?.pushAskAllow()
+                    services.sheetDone()
+                    askPermission()
+                },
+                onLater = {
+                    insights?.pushAskLater()
+                    services.sheetDone()
+                },
             )
         }
-        CompositionLocalProvider(LocalBlockEnv provides env, LocalShell provides shell, LocalInsights provides insights, LocalTickets provides ticketsState, LocalTicketActions provides tickets) {
+        val notificationsOff = remember(deviceState?.notificationsOff, deviceState?.permission) {
+            deviceState?.takeIf { it.notificationsOff }?.let { NotificationsOff(blocked = it.permission == NotificationAsk.Permission.Blocked, turnOn = askPermission) }
+        }
+        CompositionLocalProvider(LocalNotificationsOff provides notificationsOff, LocalBlockEnv provides env, LocalShell provides shell, LocalInsights provides insights, LocalTickets provides ticketsState, LocalTicketActions provides tickets) {
             Shell(snapshot, navigator, remember(snapshot) { Tabs.moreOf(snapshot) }, settings)
         }
         if (gate == Gate.RecommendUpdate) {
@@ -343,20 +380,6 @@ private fun aboutLines(model: AppModel, state: AppModel.State): List<Pair<String
 )
 
 /** Why the app asks for notifications, shown after a first favorite before the system dialog. */
-@Composable
-private fun NotificationPrompt(withNews: Boolean, onAllow: () -> Unit, onLater: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onLater,
-        modifier = Modifier.elementIds(),
-        icon = { Icon(Icons.Rounded.NotificationsActive, null) },
-        iconContentColor = BrandDefaults.dialogIcon,
-        title = { Text(stringResource(R.string.app_push_prompt_title)) },
-        text = { Text(stringResource(if (withNews) R.string.app_push_prompt_body else R.string.app_reminders_prompt_body)) },
-        confirmButton = { TextButton(onClick = onAllow, colors = BrandDefaults.textButtonColors(), modifier = Modifier.testTag("push.prompt.allow")) { Text(stringResource(R.string.app_push_prompt_allow)) } },
-        dismissButton = { TextButton(onClick = onLater, colors = BrandDefaults.textButtonColors(), modifier = Modifier.testTag("push.prompt.later")) { Text(stringResource(R.string.app_push_prompt_later)) } },
-    )
-}
-
 /** The snapshot's `app.measurement` that counts nothing and says nothing about it. */
 private const val MEASUREMENT_OFF = "off"
 

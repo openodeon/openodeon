@@ -397,11 +397,23 @@ msgstr "Annonces"
 msgid "app.push.denied.hint"
 msgstr "Les notifications sont désactivées pour cette app dans les réglages du système : les actualités et les rappels ne peuvent pas s’afficher."
 
+msgid "app.push.off.favorites"
+msgstr "Activez-les pour recevoir un rappel avant les sessions enregistrées."
+
+msgid "app.push.off.tickets"
+msgstr "Activez-les pour recevoir les actualités des organisateurs pendant l’événement."
+
+msgid "app.push.off.title"
+msgstr "Les notifications sont désactivées"
+
 msgid "app.push.openSettings"
 msgstr "Ouvrir les réglages du système"
 
 msgid "app.push.prompt.allow"
 msgstr "Autoriser les notifications"
+
+msgid "app.push.prompt.blocked"
+msgstr "Les notifications sont désactivées pour cette app. Activez-les dans les réglages du système pour recevoir les rappels et les actualités des organisateurs."
 
 msgid "app.push.prompt.body"
 msgstr "Autorisez les notifications pour recevoir un rappel avant les sessions enregistrées et les actualités des organisateurs."

@@ -5355,6 +5355,9 @@
               "ticket_click",
               "map_open",
               "push_open",
+              "push_ask_shown",
+              "push_ask_allow",
+              "push_ask_later",
               "referrer",
               "visitor"
             ]
@@ -57156,6 +57159,10 @@
             },
             "maxItems": 100
           },
+          "notificationsAtLaunch": {
+            "type": "string",
+            "enum": ["off", "first", "every"]
+          },
           "eventId": {
             "type": "string",
             "format": "uuid"
@@ -57171,6 +57178,7 @@
           "recommendedBuild",
           "maintenance",
           "killSwitches",
+          "notificationsAtLaunch",
           "eventId",
           "updatedAt"
         ]
@@ -71378,6 +71386,10 @@
               "measurement": {
                 "type": "string",
                 "enum": ["choice", "always", "ask", "off"]
+              },
+              "notificationsAtLaunch": {
+                "type": "string",
+                "enum": ["first", "every"]
               }
             },
             "required": ["homeScreenId", "navigation", "theme", "measurement"]
@@ -72175,6 +72187,33 @@
             "minimum": 0,
             "description": "In the apps."
           },
+          "notificationAsks": {
+            "type": "object",
+            "properties": {
+              "shown": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Times the sheet showed."
+              },
+              "allowed": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Times \"Allow notifications\" was tapped: the system's prompt or settings followed."
+              },
+              "later": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Times \"Not now\" was tapped."
+              },
+              "allowedShare": {
+                "type": ["number", "null"],
+                "minimum": 0,
+                "description": "`allowed` over `shown`."
+              }
+            },
+            "required": ["shown", "allowed", "later", "allowedShare"],
+            "description": "The apps' own sheet that asks for notifications, in the range."
+          },
           "days": {
             "type": "array",
             "items": {
@@ -72238,6 +72277,7 @@
           "sessionsPerActiveInstall",
           "ticketClicks",
           "mapOpens",
+          "notificationAsks",
           "days",
           "hours"
         ]
@@ -88383,6 +88423,9 @@
                                   "ticket_click",
                                   "map_open",
                                   "push_open",
+                                  "push_ask_shown",
+                                  "push_ask_allow",
+                                  "push_ask_later",
                                   "referrer",
                                   "visitor"
                                 ]
@@ -154522,6 +154565,10 @@
                       "pattern": "^block:[a-z][A-Za-z0-9]*@[1-9][0-9]{0,5}$"
                     },
                     "maxItems": 100
+                  },
+                  "notificationsAtLaunch": {
+                    "type": "string",
+                    "enum": ["off", "first", "every"]
                   }
                 },
                 "description": "Parts of the controls, each replaced whole. Kill switches: `block:<name>@<major>`."

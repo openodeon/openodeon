@@ -397,11 +397,23 @@ msgstr "Annunci"
 msgid "app.push.denied.hint"
 msgstr "Le notifiche sono disattivate per questa app nelle impostazioni di sistema, quindi notizie e promemoria non possono comparire."
 
+msgid "app.push.off.favorites"
+msgstr "Attivale per ricevere un promemoria prima delle sessioni salvate."
+
+msgid "app.push.off.tickets"
+msgstr "Attivale per ricevere le notizie degli organizzatori durante l’evento."
+
+msgid "app.push.off.title"
+msgstr "Le notifiche sono disattivate"
+
 msgid "app.push.openSettings"
 msgstr "Apri le impostazioni di sistema"
 
 msgid "app.push.prompt.allow"
 msgstr "Consenti le notifiche"
+
+msgid "app.push.prompt.blocked"
+msgstr "Le notifiche sono disattivate per questa app. Attivale nelle impostazioni di sistema per ricevere promemoria e notizie degli organizzatori."
 
 msgid "app.push.prompt.body"
 msgstr "Consenti le notifiche per ricevere un promemoria prima delle sessioni salvate e le notizie degli organizzatori."

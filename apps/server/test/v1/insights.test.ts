@@ -172,6 +172,9 @@ beforeAll(async () => {
               { m: "screen_view", k: "screen", id: "gone", n: 1 },
               { m: "ticket_click", n: 1 },
               { m: "map_open", n: 2 },
+              { m: "push_ask_shown", n: 4 },
+              { m: "push_ask_allow", n: 1 },
+              { m: "push_ask_later", n: 3 },
             ],
           },
           {
@@ -272,6 +275,9 @@ describe("the counters", () => {
     expect(hours).toEqual([
       row("2026-07-03T15", "session", 1, 1, 1),
       row("2026-07-03T16", "map_open", 2),
+      row("2026-07-03T16", "push_ask_allow", 1),
+      row("2026-07-03T16", "push_ask_later", 3),
+      row("2026-07-03T16", "push_ask_shown", 4),
       row("2026-07-03T16", "session", 3, 2, 1),
       row("2026-07-03T16", "session_seconds", 540),
       row("2026-07-03T16", "ticket_click", 1),
@@ -363,6 +369,7 @@ describe("GET /v1/insights", () => {
       sessionsPerActiveInstall: 1.5,
       ticketClicks: 1,
       mapOpens: 2,
+      notificationAsks: { shown: 4, allowed: 1, later: 3, allowedShare: 0.25 },
     });
     expect(o.hours).toEqual([
       { hour: "2026-07-03T17", sessions: 1, sessionSeconds: 0 },

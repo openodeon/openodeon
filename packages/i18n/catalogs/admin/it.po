@@ -1897,6 +1897,15 @@ msgstr "l’app mostra solo il messaggio di manutenzione."
 msgid "admin.app.operations.change.message"
 msgstr "il messaggio di manutenzione cambia."
 
+msgid "admin.app.operations.change.notifications_every"
+msgstr "l’app chiede le notifiche a ogni avvio, finché non sono attive."
+
+msgid "admin.app.operations.change.notifications_first"
+msgstr "l’app chiede le notifiche al primo avvio."
+
+msgid "admin.app.operations.change.notifications_off"
+msgstr "l’app non chiede più le notifiche all’avvio."
+
 msgid "admin.app.operations.change.switches"
 msgstr "{count, plural, one {# tipo di blocco torna visibile sui telefoni} other {# tipi di blocco tornano visibili sui telefoni}}."
 
@@ -1944,6 +1953,45 @@ msgstr "Mai modificato: ogni build è supportata, nulla è disattivato."
 
 msgid "admin.app.operations.no_permission"
 msgstr "Solo chi può pubblicare l’app può usare le operazioni."
+
+msgid "admin.app.operations.notifications"
+msgstr "Richiesta delle notifiche"
+
+msgid "admin.app.operations.notifications.every"
+msgstr "Chiedere a ogni avvio"
+
+msgid "admin.app.operations.notifications.every_does"
+msgstr "L’app chiede a ogni avvio finché le notifiche non sono attive. Si può sempre rispondere «Non ora»: né Apple né Google permettono a un’app di pretendere le notifiche."
+
+msgid "admin.app.operations.notifications.first"
+msgstr "Chiedere al primo avvio"
+
+msgid "admin.app.operations.notifications.first_does"
+msgstr "L’app chiede anche una volta, al primo avvio."
+
+msgid "admin.app.operations.notifications.off"
+msgstr "Non chiedere"
+
+msgid "admin.app.operations.notifications.off_does"
+msgstr "L’app chiede solo al primo preferito e al primo biglietto."
+
+msgid "admin.app.operations.notifications_asked"
+msgstr "Negli ultimi {days} giorni l’app ha chiesto {shown, plural, one {# volta} other {# volte}}: {allowed} consensi ({share}), {later} rinvii."
+
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "All’avvio dell’app"
+
+msgid "admin.app.operations.notifications_help"
+msgstr "L’app chiede da sola quando qualcuno salva un primo preferito o riceve un primo biglietto, e mostra un promemoria in quelle schermate finché le notifiche sono disattivate. Può chiedere anche all’avvio."
+
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "Ancora nessuna installazione dell’app."
+
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "Negli ultimi {days} giorni la domanda dell’app non è stata contata nemmeno una volta."
+
+msgid "admin.app.operations.notifications_on"
+msgstr "Le notifiche sono attive per {count} su {total, plural, one {# installazione} other {# installazioni}} ({share})."
 
 msgid "admin.app.operations.off"
 msgstr "Disattivato sui telefoni"
@@ -7110,6 +7158,15 @@ msgstr "–"
 
 msgid "admin.insights.no_website"
 msgstr "Nessuna visita al sito conteggiata in questi giorni. Il sito conteggia finché le sue statistiche di utilizzo sono attive, nelle impostazioni Tracciamento del sito."
+
+msgid "admin.insights.notification_asks"
+msgstr "Richieste di notifiche"
+
+msgid "admin.insights.notification_asks_help"
+msgstr "{allowed} consensi ({share}), {later} rinvii. Contati nella schermata dell’app, prima che chieda il sistema."
+
+msgid "admin.insights.notification_asks_value"
+msgstr "{shown, plural, one {# volta} other {# volte}}"
 
 msgid "admin.insights.notifications_on"
 msgstr "Notifiche attive"
@@ -15748,6 +15805,15 @@ msgstr "Conteggiate, con possibilità di rifiutare"
 msgid "enum.AppMeasurement.off"
 msgstr "Non conteggiate"
 
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "A ogni avvio"
+
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "Al primo avvio"
+
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "Non all’avvio"
+
 msgid "enum.CheckInAdmits.day"
 msgstr "Un giorno"
 
@@ -16500,6 +16566,9 @@ msgstr "Manutenzione"
 
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "Build minima"
+
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "Chiedere le notifiche all’avvio"
 
 msgid "field.appControls.recommendedBuild.label"
 msgstr "Build consigliata"

@@ -65,6 +65,9 @@ const overview = (busy: boolean): InsightsOverview => ({
   sessionsPerActiveInstall: busy ? 2.5 : null,
   ticketClicks: busy ? 40 : 0,
   mapOpens: busy ? 75 : 0,
+  notificationAsks: busy
+    ? { shown: 200, allowed: 120, later: 80, allowedShare: 0.6 }
+    : { shown: 0, allowed: 0, later: 0, allowedShare: null },
   days: DAYS.map((day, i) => ({
     day,
     newInstalls: busy ? 100 : 0,

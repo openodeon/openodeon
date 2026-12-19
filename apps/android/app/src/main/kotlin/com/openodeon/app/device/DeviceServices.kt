@@ -24,6 +24,7 @@ import com.openodeon.app.blocks.FavoriteKeys
 import com.openodeon.app.blocks.Formats
 import com.openodeon.app.content.ItemTypes
 import com.openodeon.app.content.decodeEach
+import com.openodeon.app.push.NotificationAsk
 import com.openodeon.app.push.Notifier
 import com.openodeon.app.push.Push
 import com.openodeon.app.reminders.ReminderPlan
@@ -38,14 +39,20 @@ data class DeviceState(
     val pushAvailable: Boolean = false,
     /** Notifications can be shown: the permission and the app's system switch. */
     val notificationsAllowed: Boolean = false,
-    /** The permission prompt was shown once; after that only settings ask. */
-    val permissionAsked: Boolean = false,
+    /** What the system lets the app do about the permission. */
+    val permission: NotificationAsk.Permission = NotificationAsk.Permission.CanAsk,
     /** Minutes before a favorite session starts; null: reminders off. */
     val leadMinutes: Int? = ReminderPlan.DEFAULT_LEAD,
     val device: DeviceStatus = DeviceStatus.Unavailable,
-    /** The prompt to show now, after a first favorite. */
-    val promptNow: Boolean = false,
-)
+    /** The notification sheet to show now. */
+    val sheet: NotificationAsk.Sheet? = null,
+) {
+    /** There is something to notify about: the organizers' news, or reminders. */
+    val notificationsUseful: Boolean get() = pushAvailable || leadMinutes != null
+
+    /** Notifications are off and worth turning on: what the rows of the favorites and of My tickets show for. */
+    val notificationsOff: Boolean get() = permission != NotificationAsk.Permission.Granted && notificationsUseful
+}
 
 /**
  * Registration, push, reminders and the notification permission, wired to the app model: the
@@ -85,14 +92,18 @@ class DeviceServices(
     /** After the model started: settings, channels, FCM, registration, and the followers. Once. */
     suspend fun start() {
         if (!started.compareAndSet(false, true)) return
-        val (lead, asked) = model.store.run { setting(Reminders.KEY_LEAD) to setting(KEY_ASKED) }
+        val (lead, asked, rationale) = model.store.run { Triple(setting(Reminders.KEY_LEAD), setting(KEY_ASKED), setting(KEY_RATIONALE)) }
+        askRecord = NotificationAsk.Record.of(asked)
+        rationaleSeen = rationaleSeen || rationale != null
         _state.update {
             it.copy(
                 leadMinutes = leadOf(lead),
-                permissionAsked = asked != null,
                 notificationsAllowed = notifier.allowed(),
+                permission = permission(),
             )
         }
+        loaded = true
+        if (launchWaits) offer(NotificationAsk.Moment.Launch)
         devices.loadStatus()
         notifier.ensureChannels()
         push.install()
@@ -120,8 +131,72 @@ class DeviceServices(
         }
         model.onFavoriteToggled = { _, favorite ->
             devices.favoriteChanged()
-            if (favorite && shouldAsk()) _state.update { it.copy(promptNow = true) }
+            if (favorite) scope.launch { offer(NotificationAsk.Moment.Favorite) }
         }
+    }
+
+    /** How often the sheet showed, from the store's settings. */
+    private var askRecord = NotificationAsk.Record()
+
+    /** The system asked for a rationale at some point: the person refused its prompt once. */
+    @Volatile private var rationaleSeen = false
+
+    /** Whether the system asks for a rationale now, as the screen last told. */
+    @Volatile private var rationaleNow = false
+
+    @Volatile private var loaded = false
+
+    /** The screen showed before the settings were read: the launch's offer waits for them. */
+    @Volatile private var launchWaits = false
+    private val launchOffered = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    private fun permission(): NotificationAsk.Permission = NotificationAsk.permission(
+        allowed = notifier.allowed(),
+        hasPrompt = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
+        rationaleSeen = rationaleSeen,
+        rationaleNow = rationaleNow,
+    )
+
+    /**
+     * What only an Activity knows: whether the system asks for a rationale before its prompt
+     * (`shouldShowRequestPermissionRationale`). Told when the screen shows and after each answer.
+     */
+    suspend fun rationale(shown: Boolean) {
+        rationaleNow = shown
+        if (shown && !rationaleSeen) {
+            rationaleSeen = true
+            model.store.run { setSetting(KEY_RATIONALE, "1") }
+        }
+        refreshPermission()
+    }
+
+    /** The app's screen showed: once a process, the launch's offer. */
+    suspend fun launched() {
+        if (!launchOffered.compareAndSet(false, true)) return
+        if (loaded) offer(NotificationAsk.Moment.Launch) else launchWaits = true
+    }
+
+    /**
+     * A moment a notification is worth something to the person, or the launch: the app's own
+     * sheet explains first, and the system's prompt follows only if they agree
+     * ([NotificationAsk]). The screen shows the sheet once the usage counters' question is answered.
+     */
+    suspend fun offer(moment: NotificationAsk.Moment) {
+        val s = _state.value
+        if (s.sheet != null) return
+        val today = NotificationAsk.day(java.time.LocalDate.now())
+        val sheet = NotificationAsk.sheet(
+            moment = moment,
+            permission = permission(),
+            atLaunch = model.state.value.snapshot?.app?.notificationsAtLaunch,
+            record = askRecord,
+            today = today,
+            useful = s.notificationsUseful,
+        ) ?: return
+        askRecord = askRecord.showing(today)
+        val raw = askRecord.raw
+        model.store.run { setSetting(KEY_ASKED, raw) }
+        _state.update { it.copy(sheet = sheet) }
     }
 
     private data class ReminderKey(
@@ -167,23 +242,16 @@ class DeviceServices(
     /** The permission may have changed in system settings: show it and tell the server. */
     fun refreshPermission() {
         val allowed = notifier.allowed()
-        if (allowed == _state.value.notificationsAllowed) return
-        _state.update { it.copy(notificationsAllowed = allowed) }
-        devices.request()
+        val permission = permission()
+        val was = _state.value
+        if (allowed == was.notificationsAllowed && permission == was.permission) return
+        _state.update { it.copy(notificationsAllowed = allowed, permission = permission) }
+        if (allowed != was.notificationsAllowed) devices.request()
     }
 
-    /** Whether a first favorite should explain and ask for the notification permission. */
-    private fun shouldAsk(): Boolean {
-        val s = _state.value
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || s.permissionAsked || notifier.permissionGranted()) return false
-        return push.available || s.leadMinutes != null
-    }
-
-    /** The prompt was answered (or dismissed); [granted] is the permission's result, if asked. */
-    suspend fun promptDone(granted: Boolean?) {
-        model.store.run { setSetting(KEY_ASKED, "1") }
-        _state.update { it.copy(promptNow = false, permissionAsked = true) }
-        if (granted != null) refreshPermission()
+    /** The sheet was answered or dismissed. */
+    fun sheetDone() {
+        _state.update { it.copy(sheet = null) }
     }
 
     suspend fun setLeadMinutes(minutes: Int?) {
@@ -206,7 +274,11 @@ class DeviceServices(
     }
 
     companion object {
-        const val KEY_ASKED = "push.permissionAsked"
+        /** How often the notification sheet showed and when last (`NotificationAsk.Record.raw`). */
+        const val KEY_ASKED = "push.asked"
+
+        /** `1` once the system asked for a rationale: its prompt was refused once. */
+        const val KEY_RATIONALE = "push.rationaleSeen"
         private const val OFF = "off"
 
         fun leadOf(setting: String?): Int? = when (setting) {

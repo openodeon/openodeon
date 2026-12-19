@@ -397,11 +397,23 @@ msgstr "Ankündigungen"
 msgid "app.push.denied.hint"
 msgstr "Mitteilungen sind für diese App in den Systemeinstellungen ausgeschaltet, daher können Neuigkeiten und Erinnerungen nicht erscheinen."
 
+msgid "app.push.off.favorites"
+msgstr "Schalte sie ein, um vor deinen gemerkten Programmpunkten erinnert zu werden."
+
+msgid "app.push.off.tickets"
+msgstr "Schalte sie ein, um während der Veranstaltung Neuigkeiten der Veranstalter zu erhalten."
+
+msgid "app.push.off.title"
+msgstr "Mitteilungen sind aus"
+
 msgid "app.push.openSettings"
 msgstr "Systemeinstellungen öffnen"
 
 msgid "app.push.prompt.allow"
 msgstr "Mitteilungen erlauben"
+
+msgid "app.push.prompt.blocked"
+msgstr "Mitteilungen sind für diese App ausgeschaltet. Schalte sie in den Systemeinstellungen ein, um Erinnerungen und Neuigkeiten der Veranstalter zu erhalten."
 
 msgid "app.push.prompt.body"
 msgstr "Erlaube Mitteilungen, um vor deinen gemerkten Programmpunkten erinnert zu werden und Neuigkeiten der Veranstalter zu erhalten."

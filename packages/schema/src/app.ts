@@ -362,7 +362,26 @@ export const APP_PLATFORMS = ["ios", "android"] as const;
 export type AppPlatform = (typeof APP_PLATFORMS)[number];
 
 /**
- * The app's emergency levers: not part of the draft, not versioned, live when written.
+ * Whether the app asks for the notification permission when it starts, on top of the moments it
+ * asks at by itself (the first favorite, the first ticket):
+ *
+ * - `off`: only at those moments;
+ * - `first`: also once, at the first launch;
+ * - `every`: at every launch until notifications are on.
+ *
+ * The question is the app's own sheet and can always be put off: neither platform lets an app
+ * show the system's prompt again once it was refused, and Apple refuses an app that requires
+ * notifications.
+ */
+export const APP_NOTIFICATIONS_AT_LAUNCH = ["off", "first", "every"] as const;
+export type AppNotificationsAtLaunch = (typeof APP_NOTIFICATIONS_AT_LAUNCH)[number];
+export const appNotificationsAtLaunchSchema = named(
+  "AppNotificationsAtLaunch",
+  z.enum(APP_NOTIFICATIONS_AT_LAUNCH),
+);
+
+/**
+ * The app's operational levers: not part of the draft, not versioned, live when written.
  */
 export const AppControls = z.object({
   minSupportedBuild: platformBuilds(
@@ -402,16 +421,29 @@ export const AppControls = z.object({
       ),
     },
   ),
+  notificationsAtLaunch: field(appNotificationsAtLaunchSchema, {
+    kind: "enum",
+    label: msg("field.appControls.notificationsAtLaunch.label", "Ask for notifications at launch"),
+    options: [
+      { value: "off", label: msg("enum.AppNotificationsAtLaunch.off", "Not at launch") },
+      { value: "first", label: msg("enum.AppNotificationsAtLaunch.first", "At the first launch") },
+      { value: "every", label: msg("enum.AppNotificationsAtLaunch.every", "At every launch") },
+    ],
+  }),
 });
 named("AppControls", AppControls);
 export type AppControls = z.infer<typeof AppControls>;
 
-/** Controls that change nothing: every build supported, no maintenance, no switch. */
+/**
+ * Controls that change nothing: every build supported, no maintenance, no switch, no question at
+ * launch.
+ */
 export const defaultAppControls = (): AppControls => ({
   minSupportedBuild: {},
   recommendedBuild: {},
   maintenance: { enabled: false },
   killSwitches: [],
+  notificationsAtLaunch: "off",
 });
 
 export const APP_VERSION_BODY_SCHEMA_VERSION = 1;

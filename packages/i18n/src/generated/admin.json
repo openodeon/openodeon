@@ -1193,6 +1193,15 @@
     "admin.app.operations.change.maintenance_off": ["the app shows its screens again."],
     "admin.app.operations.change.maintenance_on": ["the app shows only the maintenance message."],
     "admin.app.operations.change.message": ["the maintenance message changes."],
+    "admin.app.operations.change.notifications_every": [
+      "the app asks for notifications each time it starts, until they are on."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "the app asks for notifications the first time it starts."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "the app no longer asks for notifications when it starts."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -1231,6 +1240,65 @@
     ],
     "admin.app.operations.no_permission": [
       "Only people who can publish the app can use the operations."
+    ],
+    "admin.app.operations.notifications": ["Asking for notifications"],
+    "admin.app.operations.notifications.every": ["Ask at every launch"],
+    "admin.app.operations.notifications.every_does": [
+      "The app asks each time it starts until notifications are on. People can always answer \"Not now\": neither Apple nor Google lets an app require notifications."
+    ],
+    "admin.app.operations.notifications.first": ["Ask at the first launch"],
+    "admin.app.operations.notifications.first_does": [
+      "The app also asks once, the first time it starts."
+    ],
+    "admin.app.operations.notifications.off": ["Do not ask"],
+    "admin.app.operations.notifications.off_does": [
+      "The app asks only at the first favorite and the first ticket."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "In the last ",
+      ["days"],
+      " days the app asked ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " time"],
+          "other": ["#", " times"]
+        }
+      ],
+      ": allowed ",
+      ["allowed"],
+      " (",
+      ["share"],
+      "), put off ",
+      ["later"],
+      "."
+    ],
+    "admin.app.operations.notifications_at_launch": ["When the app starts"],
+    "admin.app.operations.notifications_help": [
+      "The app asks by itself when someone saves a first favorite or gets a first ticket, and shows a reminder on those screens while notifications are off. It can also ask when it starts."
+    ],
+    "admin.app.operations.notifications_no_installs": ["No install of the app yet."],
+    "admin.app.operations.notifications_not_asked": [
+      "In the last ",
+      ["days"],
+      " days the app's question was not counted once."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Notifications are on for ",
+      ["count"],
+      " of ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " install"],
+          "other": ["#", " installs"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Off on phones"],
     "admin.app.operations.recommended": ["Recommended build"],
@@ -4107,6 +4175,26 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "No website visit counted in these days. The website counts while its usage statistics are on, in the site's Tracking settings."
+    ],
+    "admin.insights.notification_asks": ["Asked for notifications"],
+    "admin.insights.notification_asks_help": [
+      "Allowed ",
+      ["allowed"],
+      " (",
+      ["share"],
+      "), put off ",
+      ["later"],
+      ". Counted in the app's own sheet, before the system asks."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " time"],
+          "other": ["#", " times"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Notifications on"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -9319,6 +9407,9 @@
     "enum.AppMeasurement.ask": ["Counted after people agree"],
     "enum.AppMeasurement.choice": ["Counted, people can opt out"],
     "enum.AppMeasurement.off": ["Not counted"],
+    "enum.AppNotificationsAtLaunch.every": ["At every launch"],
+    "enum.AppNotificationsAtLaunch.first": ["At the first launch"],
+    "enum.AppNotificationsAtLaunch.off": ["Not at launch"],
     "enum.CheckInAdmits.day": ["One day"],
     "enum.CheckInAdmits.edition": ["The whole edition"],
     "enum.CheckInAdmits.session": ["One session"],
@@ -9594,6 +9685,7 @@
     "field.appControls.killSwitches.label": ["Kill switches"],
     "field.appControls.maintenance.label": ["Maintenance"],
     "field.appControls.minSupportedBuild.label": ["Minimum build"],
+    "field.appControls.notificationsAtLaunch.label": ["Ask for notifications at launch"],
     "field.appControls.recommendedBuild.label": ["Recommended build"],
     "field.appMaintenance.enabled.label": ["Maintenance mode"],
     "field.appMaintenance.message.help": ["Leave empty to show the app's own text."],
@@ -11547,6 +11639,15 @@
       "l’application n’affiche plus que le message de maintenance."
     ],
     "admin.app.operations.change.message": ["le message de maintenance change."],
+    "admin.app.operations.change.notifications_every": [
+      "l’application demande les notifications à chaque ouverture, tant qu’elles ne sont pas activées."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "l’application demande les notifications à sa première ouverture."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "l’application ne demande plus les notifications à son ouverture."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -11585,6 +11686,67 @@
     ],
     "admin.app.operations.no_permission": [
       "Seules les personnes qui peuvent publier l’application peuvent utiliser les opérations."
+    ],
+    "admin.app.operations.notifications": ["Demande des notifications"],
+    "admin.app.operations.notifications.every": ["Demander à chaque ouverture"],
+    "admin.app.operations.notifications.every_does": [
+      "L’application demande à chaque ouverture tant que les notifications ne sont pas activées. On peut toujours répondre « Plus tard » : ni Apple ni Google ne laissent une application exiger les notifications."
+    ],
+    "admin.app.operations.notifications.first": ["Demander à la première ouverture"],
+    "admin.app.operations.notifications.first_does": [
+      "L’application demande aussi une fois, à sa première ouverture."
+    ],
+    "admin.app.operations.notifications.off": ["Ne pas demander"],
+    "admin.app.operations.notifications.off_does": [
+      "L’application ne demande qu’au premier favori et au premier billet."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "Ces ",
+      ["days"],
+      " derniers jours, l’application a demandé ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " fois"],
+          "other": ["#", " fois"]
+        }
+      ],
+      " : ",
+      ["allowed"],
+      " accords (",
+      ["share"],
+      "), ",
+      ["later"],
+      " reports."
+    ],
+    "admin.app.operations.notifications_at_launch": ["À l’ouverture de l’application"],
+    "admin.app.operations.notifications_help": [
+      "L’application demande d’elle-même quand quelqu’un enregistre un premier favori ou reçoit un premier billet, et affiche un rappel sur ces écrans tant que les notifications sont désactivées. Elle peut aussi demander à son ouverture."
+    ],
+    "admin.app.operations.notifications_no_installs": [
+      "Aucune installation de l’application pour l’instant."
+    ],
+    "admin.app.operations.notifications_not_asked": [
+      "Ces ",
+      ["days"],
+      " derniers jours, la question de l’application n’a pas été comptée une seule fois."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Les notifications sont activées pour ",
+      ["count"],
+      " sur ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " installation"],
+          "other": ["#", " installations"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Désactivé sur les téléphones"],
     "admin.app.operations.recommended": ["Build recommandé"],
@@ -14622,6 +14784,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "Aucune visite du site comptée pendant ces jours. Le site compte tant que ses statistiques d’utilisation sont activées, dans les réglages Suivi du site."
+    ],
+    "admin.insights.notification_asks": ["Demandes de notifications"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " accords (",
+      ["share"],
+      "), ",
+      ["later"],
+      " reports. Comptés dans la fenêtre de l’application, avant que le système ne demande."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " fois"],
+          "other": ["#", " fois"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Notifications activées"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -20010,6 +20191,9 @@
     "enum.AppMeasurement.ask": ["Comptées après accord"],
     "enum.AppMeasurement.choice": ["Comptées, avec possibilité de refuser"],
     "enum.AppMeasurement.off": ["Non comptées"],
+    "enum.AppNotificationsAtLaunch.every": ["À chaque ouverture"],
+    "enum.AppNotificationsAtLaunch.first": ["À la première ouverture"],
+    "enum.AppNotificationsAtLaunch.off": ["Pas à l’ouverture"],
     "enum.CheckInAdmits.day": ["Un jour"],
     "enum.CheckInAdmits.edition": ["Toute l’édition"],
     "enum.CheckInAdmits.session": ["Une séance"],
@@ -20287,6 +20471,7 @@
     "field.appControls.killSwitches.label": ["Interrupteurs d'urgence"],
     "field.appControls.maintenance.label": ["Maintenance"],
     "field.appControls.minSupportedBuild.label": ["Build minimale"],
+    "field.appControls.notificationsAtLaunch.label": ["Demander les notifications à l’ouverture"],
     "field.appControls.recommendedBuild.label": ["Build recommandée"],
     "field.appMaintenance.enabled.label": ["Mode maintenance"],
     "field.appMaintenance.message.help": ["Laissez vide pour afficher le texte propre à l'app."],
@@ -22268,6 +22453,15 @@
       "la app solo muestra el mensaje de mantenimiento."
     ],
     "admin.app.operations.change.message": ["cambia el mensaje de mantenimiento."],
+    "admin.app.operations.change.notifications_every": [
+      "la app pide las notificaciones cada vez que se abre, hasta que estén activadas."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "la app pide las notificaciones la primera vez que se abre."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "la app deja de pedir las notificaciones al abrirse."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -22306,6 +22500,67 @@
     ],
     "admin.app.operations.no_permission": [
       "Solo quienes pueden publicar la app pueden usar las operaciones."
+    ],
+    "admin.app.operations.notifications": ["Petición de notificaciones"],
+    "admin.app.operations.notifications.every": ["Preguntar en cada apertura"],
+    "admin.app.operations.notifications.every_does": [
+      "La app pregunta cada vez que se abre hasta que las notificaciones estén activadas. Siempre se puede responder «Ahora no»: ni Apple ni Google permiten que una app exija las notificaciones."
+    ],
+    "admin.app.operations.notifications.first": ["Preguntar en la primera apertura"],
+    "admin.app.operations.notifications.first_does": [
+      "La app también pregunta una vez, la primera vez que se abre."
+    ],
+    "admin.app.operations.notifications.off": ["No preguntar"],
+    "admin.app.operations.notifications.off_does": [
+      "La app solo pregunta con el primer favorito y la primera entrada."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "En los últimos ",
+      ["days"],
+      " días la app preguntó ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " vez"],
+          "other": ["#", " veces"]
+        }
+      ],
+      ": ",
+      ["allowed"],
+      " aceptaron (",
+      ["share"],
+      "), ",
+      ["later"],
+      " lo dejaron para después."
+    ],
+    "admin.app.operations.notifications_at_launch": ["Al abrirse la app"],
+    "admin.app.operations.notifications_help": [
+      "La app pregunta por sí misma cuando alguien guarda un primer favorito o recibe una primera entrada, y muestra un recordatorio en esas pantallas mientras las notificaciones están desactivadas. También puede preguntar al abrirse."
+    ],
+    "admin.app.operations.notifications_no_installs": [
+      "Todavía no hay ninguna instalación de la app."
+    ],
+    "admin.app.operations.notifications_not_asked": [
+      "En los últimos ",
+      ["days"],
+      " días la pregunta de la app no se contó ni una vez."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Las notificaciones están activadas en ",
+      ["count"],
+      " de ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " instalación"],
+          "other": ["#", " instalaciones"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Desactivado en los teléfonos"],
     "admin.app.operations.recommended": ["Build recomendada"],
@@ -25310,6 +25565,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "No se ha contado ninguna visita a la web en estos días. La web cuenta mientras sus estadísticas de uso estén activadas, en los ajustes de Seguimiento del sitio."
+    ],
+    "admin.insights.notification_asks": ["Peticiones de notificaciones"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " aceptaron (",
+      ["share"],
+      "), ",
+      ["later"],
+      " lo dejaron para después. Contado en la pantalla propia de la app, antes de que pregunte el sistema."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " vez"],
+          "other": ["#", " veces"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Notificaciones activadas"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -30623,6 +30897,9 @@
     "enum.AppMeasurement.ask": ["Se cuenta tras el consentimiento"],
     "enum.AppMeasurement.choice": ["Se cuenta, con opción de rechazar"],
     "enum.AppMeasurement.off": ["No se cuenta"],
+    "enum.AppNotificationsAtLaunch.every": ["En cada apertura"],
+    "enum.AppNotificationsAtLaunch.first": ["En la primera apertura"],
+    "enum.AppNotificationsAtLaunch.off": ["No al abrirse"],
     "enum.CheckInAdmits.day": ["Un día"],
     "enum.CheckInAdmits.edition": ["Toda la edición"],
     "enum.CheckInAdmits.session": ["Una sesión"],
@@ -30902,6 +31179,7 @@
     "field.appControls.killSwitches.label": ["Interruptores de emergencia"],
     "field.appControls.maintenance.label": ["Mantenimiento"],
     "field.appControls.minSupportedBuild.label": ["Compilación mínima"],
+    "field.appControls.notificationsAtLaunch.label": ["Pedir las notificaciones al abrirse"],
     "field.appControls.recommendedBuild.label": ["Compilación recomendada"],
     "field.appMaintenance.enabled.label": ["Modo de mantenimiento"],
     "field.appMaintenance.message.help": ["Déjalo vacío para mostrar el texto propio de la app."],
@@ -32857,6 +33135,15 @@
     "admin.app.operations.change.maintenance_off": ["die App zeigt wieder ihre Ansichten."],
     "admin.app.operations.change.maintenance_on": ["die App zeigt nur noch die Wartungsmeldung."],
     "admin.app.operations.change.message": ["die Wartungsmeldung ändert sich."],
+    "admin.app.operations.change.notifications_every": [
+      "die App fragt bei jedem Start nach Mitteilungen, bis sie eingeschaltet sind."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "die App fragt beim ersten Start nach Mitteilungen."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "die App fragt beim Start nicht mehr nach Mitteilungen."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -32895,6 +33182,65 @@
     ],
     "admin.app.operations.no_permission": [
       "Nur wer die App veröffentlichen darf, kann den Betrieb steuern."
+    ],
+    "admin.app.operations.notifications": ["Frage nach Mitteilungen"],
+    "admin.app.operations.notifications.every": ["Bei jedem Start fragen"],
+    "admin.app.operations.notifications.every_does": [
+      "Die App fragt bei jedem Start, bis Mitteilungen eingeschaltet sind. Man kann immer mit „Nicht jetzt“ antworten: Weder Apple noch Google lassen eine App Mitteilungen verlangen."
+    ],
+    "admin.app.operations.notifications.first": ["Beim ersten Start fragen"],
+    "admin.app.operations.notifications.first_does": [
+      "Die App fragt außerdem einmal, beim ersten Start."
+    ],
+    "admin.app.operations.notifications.off": ["Nicht fragen"],
+    "admin.app.operations.notifications.off_does": [
+      "Die App fragt nur beim ersten Favoriten und beim ersten Ticket."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "In den letzten ",
+      ["days"],
+      " Tagen hat die App ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", "-mal"],
+          "other": ["#", "-mal"]
+        }
+      ],
+      " gefragt: ",
+      ["allowed"],
+      " erlaubt (",
+      ["share"],
+      "), ",
+      ["later"],
+      " verschoben."
+    ],
+    "admin.app.operations.notifications_at_launch": ["Beim Start der App"],
+    "admin.app.operations.notifications_help": [
+      "Die App fragt von sich aus, wenn jemand einen ersten Favoriten speichert oder ein erstes Ticket erhält, und zeigt in diesen Ansichten einen Hinweis, solange Mitteilungen aus sind. Sie kann auch beim Start fragen."
+    ],
+    "admin.app.operations.notifications_no_installs": ["Noch keine Installation der App."],
+    "admin.app.operations.notifications_not_asked": [
+      "In den letzten ",
+      ["days"],
+      " Tagen wurde die Frage der App kein einziges Mal gezählt."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Mitteilungen sind bei ",
+      ["count"],
+      " von ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " Installation"],
+          "other": ["#", " Installationen"]
+        }
+      ],
+      " eingeschaltet (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Auf Handys aus"],
     "admin.app.operations.recommended": ["Empfohlener Build"],
@@ -35958,6 +36304,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "An diesen Tagen wurde kein Website-Besuch gezählt. Die Website zählt, solange ihre Nutzungsstatistiken eingeschaltet sind, in den Tracking-Einstellungen der Website."
+    ],
+    "admin.insights.notification_asks": ["Fragen nach Mitteilungen"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " erlaubt (",
+      ["share"],
+      "), ",
+      ["later"],
+      " verschoben. Gezählt im eigenen Hinweis der App, bevor das System fragt."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", "-mal"],
+          "other": ["#", "-mal"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Benachrichtigungen an"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -41376,6 +41741,9 @@
     "enum.AppMeasurement.ask": ["Gezählt nach Zustimmung"],
     "enum.AppMeasurement.choice": ["Gezählt, Widerspruch möglich"],
     "enum.AppMeasurement.off": ["Nicht gezählt"],
+    "enum.AppNotificationsAtLaunch.every": ["Bei jedem Start"],
+    "enum.AppNotificationsAtLaunch.first": ["Beim ersten Start"],
+    "enum.AppNotificationsAtLaunch.off": ["Nicht beim Start"],
     "enum.CheckInAdmits.day": ["Ein Tag"],
     "enum.CheckInAdmits.edition": ["Die ganze Ausgabe"],
     "enum.CheckInAdmits.session": ["Eine Veranstaltung"],
@@ -41651,6 +42019,7 @@
     "field.appControls.killSwitches.label": ["Notschalter"],
     "field.appControls.maintenance.label": ["Wartung"],
     "field.appControls.minSupportedBuild.label": ["Mindest-Build"],
+    "field.appControls.notificationsAtLaunch.label": ["Beim Start nach Mitteilungen fragen"],
     "field.appControls.recommendedBuild.label": ["Empfohlener Build"],
     "field.appMaintenance.enabled.label": ["Wartungsmodus"],
     "field.appMaintenance.message.help": ["Leer lassen, um den eigenen Text der App zu zeigen."],
@@ -43620,6 +43989,15 @@
       "l’app mostra solo il messaggio di manutenzione."
     ],
     "admin.app.operations.change.message": ["il messaggio di manutenzione cambia."],
+    "admin.app.operations.change.notifications_every": [
+      "l’app chiede le notifiche a ogni avvio, finché non sono attive."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "l’app chiede le notifiche al primo avvio."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "l’app non chiede più le notifiche all’avvio."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -43656,6 +44034,65 @@
     "admin.app.operations.never": ["Mai modificato: ogni build è supportata, nulla è disattivato."],
     "admin.app.operations.no_permission": [
       "Solo chi può pubblicare l’app può usare le operazioni."
+    ],
+    "admin.app.operations.notifications": ["Richiesta delle notifiche"],
+    "admin.app.operations.notifications.every": ["Chiedere a ogni avvio"],
+    "admin.app.operations.notifications.every_does": [
+      "L’app chiede a ogni avvio finché le notifiche non sono attive. Si può sempre rispondere «Non ora»: né Apple né Google permettono a un’app di pretendere le notifiche."
+    ],
+    "admin.app.operations.notifications.first": ["Chiedere al primo avvio"],
+    "admin.app.operations.notifications.first_does": [
+      "L’app chiede anche una volta, al primo avvio."
+    ],
+    "admin.app.operations.notifications.off": ["Non chiedere"],
+    "admin.app.operations.notifications.off_does": [
+      "L’app chiede solo al primo preferito e al primo biglietto."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "Negli ultimi ",
+      ["days"],
+      " giorni l’app ha chiesto ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " volta"],
+          "other": ["#", " volte"]
+        }
+      ],
+      ": ",
+      ["allowed"],
+      " consensi (",
+      ["share"],
+      "), ",
+      ["later"],
+      " rinvii."
+    ],
+    "admin.app.operations.notifications_at_launch": ["All’avvio dell’app"],
+    "admin.app.operations.notifications_help": [
+      "L’app chiede da sola quando qualcuno salva un primo preferito o riceve un primo biglietto, e mostra un promemoria in quelle schermate finché le notifiche sono disattivate. Può chiedere anche all’avvio."
+    ],
+    "admin.app.operations.notifications_no_installs": ["Ancora nessuna installazione dell’app."],
+    "admin.app.operations.notifications_not_asked": [
+      "Negli ultimi ",
+      ["days"],
+      " giorni la domanda dell’app non è stata contata nemmeno una volta."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Le notifiche sono attive per ",
+      ["count"],
+      " su ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " installazione"],
+          "other": ["#", " installazioni"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Disattivato sui telefoni"],
     "admin.app.operations.recommended": ["Build consigliata"],
@@ -46668,6 +47105,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "Nessuna visita al sito conteggiata in questi giorni. Il sito conteggia finché le sue statistiche di utilizzo sono attive, nelle impostazioni Tracciamento del sito."
+    ],
+    "admin.insights.notification_asks": ["Richieste di notifiche"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " consensi (",
+      ["share"],
+      "), ",
+      ["later"],
+      " rinvii. Contati nella schermata dell’app, prima che chieda il sistema."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " volta"],
+          "other": ["#", " volte"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Notifiche attive"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -52002,6 +52458,9 @@
     "enum.AppMeasurement.ask": ["Conteggiate dopo il consenso"],
     "enum.AppMeasurement.choice": ["Conteggiate, con possibilità di rifiutare"],
     "enum.AppMeasurement.off": ["Non conteggiate"],
+    "enum.AppNotificationsAtLaunch.every": ["A ogni avvio"],
+    "enum.AppNotificationsAtLaunch.first": ["Al primo avvio"],
+    "enum.AppNotificationsAtLaunch.off": ["Non all’avvio"],
     "enum.CheckInAdmits.day": ["Un giorno"],
     "enum.CheckInAdmits.edition": ["Tutta l’edizione"],
     "enum.CheckInAdmits.session": ["Una sessione"],
@@ -52277,6 +52736,7 @@
     "field.appControls.killSwitches.label": ["Interruttori di emergenza"],
     "field.appControls.maintenance.label": ["Manutenzione"],
     "field.appControls.minSupportedBuild.label": ["Build minima"],
+    "field.appControls.notificationsAtLaunch.label": ["Chiedere le notifiche all’avvio"],
     "field.appControls.recommendedBuild.label": ["Build consigliata"],
     "field.appMaintenance.enabled.label": ["Modalità manutenzione"],
     "field.appMaintenance.message.help": ["Lascia vuoto per mostrare il testo dell'app."],
@@ -54224,6 +54684,15 @@
     "admin.app.operations.change.maintenance_off": ["de app toont haar schermen weer."],
     "admin.app.operations.change.maintenance_on": ["de app toont alleen het onderhoudsbericht."],
     "admin.app.operations.change.message": ["het onderhoudsbericht verandert."],
+    "admin.app.operations.change.notifications_every": [
+      "de app vraagt bij elke start om meldingen, tot ze aan staan."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "de app vraagt bij de eerste start om meldingen."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "de app vraagt bij het starten niet meer om meldingen."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -54262,6 +54731,65 @@
     ],
     "admin.app.operations.no_permission": [
       "Alleen wie de app mag publiceren, kan de noodmaatregelen gebruiken."
+    ],
+    "admin.app.operations.notifications": ["Vragen om meldingen"],
+    "admin.app.operations.notifications.every": ["Bij elke start vragen"],
+    "admin.app.operations.notifications.every_does": [
+      "De app vraagt het bij elke start tot meldingen aan staan. Mensen kunnen altijd ‘Niet nu’ antwoorden: Apple noch Google laat een app meldingen verplichten."
+    ],
+    "admin.app.operations.notifications.first": ["Bij de eerste start vragen"],
+    "admin.app.operations.notifications.first_does": [
+      "De app vraagt het ook één keer, bij de eerste start."
+    ],
+    "admin.app.operations.notifications.off": ["Niet vragen"],
+    "admin.app.operations.notifications.off_does": [
+      "De app vraagt het alleen bij de eerste favoriet en het eerste ticket."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "In de laatste ",
+      ["days"],
+      " dagen vroeg de app het ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " keer"],
+          "other": ["#", " keer"]
+        }
+      ],
+      ": ",
+      ["allowed"],
+      " toegestaan (",
+      ["share"],
+      "), ",
+      ["later"],
+      " uitgesteld."
+    ],
+    "admin.app.operations.notifications_at_launch": ["Bij het starten van de app"],
+    "admin.app.operations.notifications_help": [
+      "De app vraagt het zelf wanneer iemand een eerste favoriet bewaart of een eerste ticket krijgt, en toont op die schermen een herinnering zolang meldingen uit staan. Ze kan het ook bij het starten vragen."
+    ],
+    "admin.app.operations.notifications_no_installs": ["Nog geen installatie van de app."],
+    "admin.app.operations.notifications_not_asked": [
+      "In de laatste ",
+      ["days"],
+      " dagen is de vraag van de app geen enkele keer geteld."
+    ],
+    "admin.app.operations.notifications_on": [
+      "Meldingen staan aan bij ",
+      ["count"],
+      " van ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " installatie"],
+          "other": ["#", " installaties"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Uit op telefoons"],
     "admin.app.operations.recommended": ["Aanbevolen build"],
@@ -57269,6 +57797,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "Geen websitebezoek geteld in deze dagen. De website telt zolang de gebruiksstatistieken aanstaan, in de Tracking-instellingen van de site."
+    ],
+    "admin.insights.notification_asks": ["Vragen om meldingen"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " toegestaan (",
+      ["share"],
+      "), ",
+      ["later"],
+      " uitgesteld. Geteld in het eigen venster van de app, voordat het systeem het vraagt."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " keer"],
+          "other": ["#", " keer"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Meldingen aan"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -62618,6 +63165,9 @@
     "enum.AppMeasurement.ask": ["Geteld na toestemming"],
     "enum.AppMeasurement.choice": ["Geteld, uitschakelen mogelijk"],
     "enum.AppMeasurement.off": ["Niet geteld"],
+    "enum.AppNotificationsAtLaunch.every": ["Bij elke start"],
+    "enum.AppNotificationsAtLaunch.first": ["Bij de eerste start"],
+    "enum.AppNotificationsAtLaunch.off": ["Niet bij het starten"],
     "enum.CheckInAdmits.day": ["Eén dag"],
     "enum.CheckInAdmits.edition": ["De hele editie"],
     "enum.CheckInAdmits.session": ["Eén sessie"],
@@ -62893,6 +63443,7 @@
     "field.appControls.killSwitches.label": ["Noodschakelaars"],
     "field.appControls.maintenance.label": ["Onderhoud"],
     "field.appControls.minSupportedBuild.label": ["Minimale build"],
+    "field.appControls.notificationsAtLaunch.label": ["Bij het starten om meldingen vragen"],
     "field.appControls.recommendedBuild.label": ["Aanbevolen build"],
     "field.appMaintenance.enabled.label": ["Onderhoudsmodus"],
     "field.appMaintenance.message.help": ["Laat leeg om de eigen tekst van de app te tonen."],
@@ -64852,6 +65403,15 @@
       "a aplicação mostra apenas a mensagem de manutenção."
     ],
     "admin.app.operations.change.message": ["a mensagem de manutenção muda."],
+    "admin.app.operations.change.notifications_every": [
+      "a aplicação pede as notificações em cada abertura, até estarem ativadas."
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "a aplicação pede as notificações na primeira abertura."
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "a aplicação deixa de pedir as notificações ao abrir."
+    ],
     "admin.app.operations.change.switches": [
       [
         "count",
@@ -64890,6 +65450,67 @@
     ],
     "admin.app.operations.no_permission": [
       "Só quem pode publicar a aplicação pode usar as operações."
+    ],
+    "admin.app.operations.notifications": ["Pedido de notificações"],
+    "admin.app.operations.notifications.every": ["Perguntar em cada abertura"],
+    "admin.app.operations.notifications.every_does": [
+      "A aplicação pergunta em cada abertura até as notificações estarem ativadas. Pode sempre responder-se «Agora não»: nem a Apple nem a Google deixam uma aplicação exigir as notificações."
+    ],
+    "admin.app.operations.notifications.first": ["Perguntar na primeira abertura"],
+    "admin.app.operations.notifications.first_does": [
+      "A aplicação também pergunta uma vez, na primeira abertura."
+    ],
+    "admin.app.operations.notifications.off": ["Não perguntar"],
+    "admin.app.operations.notifications.off_does": [
+      "A aplicação só pergunta no primeiro favorito e no primeiro bilhete."
+    ],
+    "admin.app.operations.notifications_asked": [
+      "Nos últimos ",
+      ["days"],
+      " dias a aplicação perguntou ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " vez"],
+          "other": ["#", " vezes"]
+        }
+      ],
+      ": ",
+      ["allowed"],
+      " permitiram (",
+      ["share"],
+      "), ",
+      ["later"],
+      " adiaram."
+    ],
+    "admin.app.operations.notifications_at_launch": ["Ao abrir a aplicação"],
+    "admin.app.operations.notifications_help": [
+      "A aplicação pergunta por si quando alguém guarda um primeiro favorito ou recebe um primeiro bilhete, e mostra um lembrete nesses ecrãs enquanto as notificações estão desativadas. Também pode perguntar ao abrir."
+    ],
+    "admin.app.operations.notifications_no_installs": [
+      "Ainda não há nenhuma instalação da aplicação."
+    ],
+    "admin.app.operations.notifications_not_asked": [
+      "Nos últimos ",
+      ["days"],
+      " dias a pergunta da aplicação não foi contada uma única vez."
+    ],
+    "admin.app.operations.notifications_on": [
+      "As notificações estão ativadas em ",
+      ["count"],
+      " de ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " instalação"],
+          "other": ["#", " instalações"]
+        }
+      ],
+      " (",
+      ["share"],
+      ")."
     ],
     "admin.app.operations.off": ["Desligado nos telemóveis"],
     "admin.app.operations.recommended": ["Build recomendada"],
@@ -67866,6 +68487,25 @@
     "admin.insights.no_value": ["–"],
     "admin.insights.no_website": [
       "Nenhuma visita ao site contada nestes dias. O site conta enquanto as suas estatísticas de utilização estiverem ativadas, nas definições de Rastreio do site."
+    ],
+    "admin.insights.notification_asks": ["Pedidos de notificações"],
+    "admin.insights.notification_asks_help": [
+      ["allowed"],
+      " permitiram (",
+      ["share"],
+      "), ",
+      ["later"],
+      " adiaram. Contado no ecrã da própria aplicação, antes de o sistema perguntar."
+    ],
+    "admin.insights.notification_asks_value": [
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " vez"],
+          "other": ["#", " vezes"]
+        }
+      ]
     ],
     "admin.insights.notifications_on": ["Notificações ativadas"],
     "admin.insights.notifications_on_value": [["count"], " (", ["share"], ")"],
@@ -73173,6 +73813,9 @@
     "enum.AppMeasurement.ask": ["Contadas após consentimento"],
     "enum.AppMeasurement.choice": ["Contadas, com opção de recusar"],
     "enum.AppMeasurement.off": ["Não contadas"],
+    "enum.AppNotificationsAtLaunch.every": ["Em cada abertura"],
+    "enum.AppNotificationsAtLaunch.first": ["Na primeira abertura"],
+    "enum.AppNotificationsAtLaunch.off": ["Não ao abrir"],
     "enum.CheckInAdmits.day": ["Um dia"],
     "enum.CheckInAdmits.edition": ["Toda a edição"],
     "enum.CheckInAdmits.session": ["Uma sessão"],
@@ -73448,6 +74091,7 @@
     "field.appControls.killSwitches.label": ["Interruptores de emergência"],
     "field.appControls.maintenance.label": ["Manutenção"],
     "field.appControls.minSupportedBuild.label": ["Compilação mínima"],
+    "field.appControls.notificationsAtLaunch.label": ["Pedir as notificações ao abrir"],
     "field.appControls.recommendedBuild.label": ["Compilação recomendada"],
     "field.appMaintenance.enabled.label": ["Modo de manutenção"],
     "field.appMaintenance.message.help": ["Deixe vazio para mostrar o texto da própria app."],
@@ -75494,6 +76138,15 @@
       "[ţĥé åþþ šĥöŵš öñļý ţĥé ɱåîñţéñåñçé ɱéššåĝé. one two three four]"
     ],
     "admin.app.operations.change.message": ["[ţĥé ɱåîñţéñåñçé ɱéššåĝé çĥåñĝéš. one two three]"],
+    "admin.app.operations.change.notifications_every": [
+      "[ţĥé åþþ åšķš ƒöŕ ñöţîƒîçåţîöñš éåçĥ ţîɱé îţ šţåŕţš, ûñţîļ ţĥéý åŕé öñ. one two three four five six seven]"
+    ],
+    "admin.app.operations.change.notifications_first": [
+      "[ţĥé åþþ åšķš ƒöŕ ñöţîƒîçåţîöñš ţĥé ƒîŕšţ ţîɱé îţ šţåŕţš. one two three four five]"
+    ],
+    "admin.app.operations.change.notifications_off": [
+      "[ţĥé åþþ ñö ļöñĝéŕ åšķš ƒöŕ ñöţîƒîçåţîöñš ŵĥéñ îţ šţåŕţš. one two three four five]"
+    ],
     "admin.app.operations.change.switches": [
       "[",
       [
@@ -75536,6 +76189,67 @@
     ],
     "admin.app.operations.no_permission": [
       "[Öñļý þéöþļé ŵĥö çåñ þûƀļîšĥ ţĥé åþþ çåñ ûšé ţĥé öþéŕåţîöñš. one two three four five six]"
+    ],
+    "admin.app.operations.notifications": ["[Åšķîñĝ ƒöŕ ñöţîƒîçåţîöñš one two three]"],
+    "admin.app.operations.notifications.every": ["[Åšķ åţ éṽéŕý ļåûñçĥ one two three]"],
+    "admin.app.operations.notifications.every_does": [
+      "[Ţĥé åþþ åšķš éåçĥ ţîɱé îţ šţåŕţš ûñţîļ ñöţîƒîçåţîöñš åŕé öñ. Þéöþļé çåñ åļŵåýš åñšŵéŕ \"Ñöţ ñöŵ\": ñéîţĥéŕ Åþþļé ñöŕ Ĝööĝļé ļéţš åñ åþþ ŕéǫûîŕé ñöţîƒîçåţîöñš. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.operations.notifications.first": ["[Åšķ åţ ţĥé ƒîŕšţ ļåûñçĥ one two three]"],
+    "admin.app.operations.notifications.first_does": [
+      "[Ţĥé åþþ åļšö åšķš öñçé, ţĥé ƒîŕšţ ţîɱé îţ šţåŕţš. one two three four five]"
+    ],
+    "admin.app.operations.notifications.off": ["[Ðö ñöţ åšķ one two]"],
+    "admin.app.operations.notifications.off_does": [
+      "[Ţĥé åþþ åšķš öñļý åţ ţĥé ƒîŕšţ ƒåṽöŕîţé åñð ţĥé ƒîŕšţ ţîçķéţ. one two three four five six]"
+    ],
+    "admin.app.operations.notifications_asked": [
+      "[Îñ ţĥé ļåšţ ",
+      ["days"],
+      " ðåýš ţĥé åþþ åšķéð ",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " ţîɱé"],
+          "other": ["#", " ţîɱéš"]
+        }
+      ],
+      ": åļļöŵéð ",
+      ["allowed"],
+      " (",
+      ["share"],
+      "), þûţ öƒƒ ",
+      ["later"],
+      ". one two three four five six]"
+    ],
+    "admin.app.operations.notifications_at_launch": ["[Ŵĥéñ ţĥé åþþ šţåŕţš one two three]"],
+    "admin.app.operations.notifications_help": [
+      "[Ţĥé åþþ åšķš ƀý îţšéļƒ ŵĥéñ šöɱéöñé šåṽéš å ƒîŕšţ ƒåṽöŕîţé öŕ ĝéţš å ƒîŕšţ ţîçķéţ, åñð šĥöŵš å ŕéɱîñðéŕ öñ ţĥöšé šçŕééñš ŵĥîļé ñöţîƒîçåţîöñš åŕé öƒƒ. Îţ çåñ åļšö åšķ ŵĥéñ îţ šţåŕţš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+    ],
+    "admin.app.operations.notifications_no_installs": [
+      "[Ñö îñšţåļļ öƒ ţĥé åþþ ýéţ. one two three]"
+    ],
+    "admin.app.operations.notifications_not_asked": [
+      "[Îñ ţĥé ļåšţ ",
+      ["days"],
+      " ðåýš ţĥé åþþ'š ǫûéšţîöñ ŵåš ñöţ çöûñţéð öñçé. one two three four five six]"
+    ],
+    "admin.app.operations.notifications_on": [
+      "[Ñöţîƒîçåţîöñš åŕé öñ ƒöŕ ",
+      ["count"],
+      " öƒ ",
+      [
+        "total",
+        "plural",
+        {
+          "one": ["#", " îñšţåļļ"],
+          "other": ["#", " îñšţåļļš"]
+        }
+      ],
+      " (",
+      ["share"],
+      "). one two three four]"
     ],
     "admin.app.operations.off": ["[Öƒƒ öñ þĥöñéš one two]"],
     "admin.app.operations.recommended": ["[Ŕéçöɱɱéñðéð ƀûîļð one two]"],
@@ -78901,6 +79615,28 @@
     "admin.insights.no_value": ["[– one]"],
     "admin.insights.no_website": [
       "[Ñö ŵéƀšîţé ṽîšîţ çöûñţéð îñ ţĥéšé ðåýš. Ţĥé ŵéƀšîţé çöûñţš ŵĥîļé îţš ûšåĝé šţåţîšţîçš åŕé öñ, îñ ţĥé šîţé'š Ţŕåçķîñĝ šéţţîñĝš. one two three four five six seven eight nine ten eleven]"
+    ],
+    "admin.insights.notification_asks": ["[Åšķéð ƒöŕ ñöţîƒîçåţîöñš one two three]"],
+    "admin.insights.notification_asks_help": [
+      "[Åļļöŵéð ",
+      ["allowed"],
+      " (",
+      ["share"],
+      "), þûţ öƒƒ ",
+      ["later"],
+      ". Çöûñţéð îñ ţĥé åþþ'š öŵñ šĥééţ, ƀéƒöŕé ţĥé šýšţéɱ åšķš. one two three four five six seven]"
+    ],
+    "admin.insights.notification_asks_value": [
+      "[",
+      [
+        "shown",
+        "plural",
+        {
+          "one": ["#", " ţîɱé"],
+          "other": ["#", " ţîɱéš"]
+        }
+      ],
+      " one]"
     ],
     "admin.insights.notifications_on": ["[Ñöţîƒîçåţîöñš öñ one two]"],
     "admin.insights.notifications_on_value": ["[", ["count"], " (", ["share"], ") one]"],
@@ -84771,6 +85507,9 @@
     "enum.AppMeasurement.ask": ["[Çöûñţéð åƒţéŕ þéöþļé åĝŕéé one two three]"],
     "enum.AppMeasurement.choice": ["[Çöûñţéð, þéöþļé çåñ öþţ öûţ one two three]"],
     "enum.AppMeasurement.off": ["[Ñöţ çöûñţéð one two]"],
+    "enum.AppNotificationsAtLaunch.every": ["[Åţ éṽéŕý ļåûñçĥ one two]"],
+    "enum.AppNotificationsAtLaunch.first": ["[Åţ ţĥé ƒîŕšţ ļåûñçĥ one two three]"],
+    "enum.AppNotificationsAtLaunch.off": ["[Ñöţ åţ ļåûñçĥ one two]"],
     "enum.CheckInAdmits.day": ["[Öñé ðåý one]"],
     "enum.CheckInAdmits.edition": ["[Ţĥé ŵĥöļé éðîţîöñ one two]"],
     "enum.CheckInAdmits.session": ["[Öñé šéššîöñ one two]"],
@@ -85052,6 +85791,9 @@
     "field.appControls.killSwitches.label": ["[Ķîļļ šŵîţçĥéš one two]"],
     "field.appControls.maintenance.label": ["[Ṁåîñţéñåñçé one two]"],
     "field.appControls.minSupportedBuild.label": ["[Ṁîñîɱûɱ ƀûîļð one two]"],
+    "field.appControls.notificationsAtLaunch.label": [
+      "[Åšķ ƒöŕ ñöţîƒîçåţîöñš åţ ļåûñçĥ one two three]"
+    ],
     "field.appControls.recommendedBuild.label": ["[Ŕéçöɱɱéñðéð ƀûîļð one two]"],
     "field.appMaintenance.enabled.label": ["[Ṁåîñţéñåñçé ɱöðé one two]"],
     "field.appMaintenance.message.help": [

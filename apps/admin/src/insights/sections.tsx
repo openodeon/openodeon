@@ -179,6 +179,16 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
               share: x.pct(share(o.installs.notificationsEnabled)),
             }),
           },
+          {
+            id: "notification-asks",
+            label: t(IN.notificationAsks),
+            value: t(IN.notificationAsksValue, { shown: o.notificationAsks.shown }),
+            help: t(IN.notificationAsksHelp, {
+              allowed: x.n(o.notificationAsks.allowed),
+              share: x.pct(o.notificationAsks.allowedShare),
+              later: x.n(o.notificationAsks.later),
+            }),
+          },
           { id: "ticket-clicks", label: t(IN.appTicketClicks), value: x.n(o.ticketClicks) },
           { id: "map-opens", label: t(IN.appMapOpens), value: x.n(o.mapOpens) },
         ]}

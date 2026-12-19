@@ -1897,6 +1897,15 @@ msgstr "[ţĥé åþþ šĥöŵš öñļý ţĥé ɱåîñţéñåñçé ɱéš�
 msgid "admin.app.operations.change.message"
 msgstr "[ţĥé ɱåîñţéñåñçé ɱéššåĝé çĥåñĝéš. one two three]"
 
+msgid "admin.app.operations.change.notifications_every"
+msgstr "[ţĥé åþþ åšķš ƒöŕ ñöţîƒîçåţîöñš éåçĥ ţîɱé îţ šţåŕţš, ûñţîļ ţĥéý åŕé öñ. one two three four five six seven]"
+
+msgid "admin.app.operations.change.notifications_first"
+msgstr "[ţĥé åþþ åšķš ƒöŕ ñöţîƒîçåţîöñš ţĥé ƒîŕšţ ţîɱé îţ šţåŕţš. one two three four five]"
+
+msgid "admin.app.operations.change.notifications_off"
+msgstr "[ţĥé åþþ ñö ļöñĝéŕ åšķš ƒöŕ ñöţîƒîçåţîöñš ŵĥéñ îţ šţåŕţš. one two three four five]"
+
 msgid "admin.app.operations.change.switches"
 msgstr "[{count, plural, one {# ƀļöçķ ţýþé šĥöŵš öñ þĥöñéš åĝåîñ} other {# ƀļöçķ ţýþéš šĥöŵ öñ þĥöñéš åĝåîñ}}. one two three four]"
 
@@ -1944,6 +1953,45 @@ msgstr "[Ñéṽéŕ çĥåñĝéð: éṽéŕý ƀûîļð îš šûþþöŕţ�
 
 msgid "admin.app.operations.no_permission"
 msgstr "[Öñļý þéöþļé ŵĥö çåñ þûƀļîšĥ ţĥé åþþ çåñ ûšé ţĥé öþéŕåţîöñš. one two three four five six]"
+
+msgid "admin.app.operations.notifications"
+msgstr "[Åšķîñĝ ƒöŕ ñöţîƒîçåţîöñš one two three]"
+
+msgid "admin.app.operations.notifications.every"
+msgstr "[Åšķ åţ éṽéŕý ļåûñçĥ one two three]"
+
+msgid "admin.app.operations.notifications.every_does"
+msgstr "[Ţĥé åþþ åšķš éåçĥ ţîɱé îţ šţåŕţš ûñţîļ ñöţîƒîçåţîöñš åŕé öñ. Þéöþļé çåñ åļŵåýš åñšŵéŕ \"Ñöţ ñöŵ\": ñéîţĥéŕ Åþþļé ñöŕ Ĝööĝļé ļéţš åñ åþþ ŕéǫûîŕé ñöţîƒîçåţîöñš. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.operations.notifications.first"
+msgstr "[Åšķ åţ ţĥé ƒîŕšţ ļåûñçĥ one two three]"
+
+msgid "admin.app.operations.notifications.first_does"
+msgstr "[Ţĥé åþþ åļšö åšķš öñçé, ţĥé ƒîŕšţ ţîɱé îţ šţåŕţš. one two three four five]"
+
+msgid "admin.app.operations.notifications.off"
+msgstr "[Ðö ñöţ åšķ one two]"
+
+msgid "admin.app.operations.notifications.off_does"
+msgstr "[Ţĥé åþþ åšķš öñļý åţ ţĥé ƒîŕšţ ƒåṽöŕîţé åñð ţĥé ƒîŕšţ ţîçķéţ. one two three four five six]"
+
+msgid "admin.app.operations.notifications_asked"
+msgstr "[Îñ ţĥé ļåšţ {days} ðåýš ţĥé åþþ åšķéð {shown, plural, one {# ţîɱé} other {# ţîɱéš}}: åļļöŵéð {allowed} ({share}), þûţ öƒƒ {later}. one two three four five six]"
+
+msgid "admin.app.operations.notifications_at_launch"
+msgstr "[Ŵĥéñ ţĥé åþþ šţåŕţš one two three]"
+
+msgid "admin.app.operations.notifications_help"
+msgstr "[Ţĥé åþþ åšķš ƀý îţšéļƒ ŵĥéñ šöɱéöñé šåṽéš å ƒîŕšţ ƒåṽöŕîţé öŕ ĝéţš å ƒîŕšţ ţîçķéţ, åñð šĥöŵš å ŕéɱîñðéŕ öñ ţĥöšé šçŕééñš ŵĥîļé ñöţîƒîçåţîöñš åŕé öƒƒ. Îţ çåñ åļšö åšķ ŵĥéñ îţ šţåŕţš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
+
+msgid "admin.app.operations.notifications_no_installs"
+msgstr "[Ñö îñšţåļļ öƒ ţĥé åþþ ýéţ. one two three]"
+
+msgid "admin.app.operations.notifications_not_asked"
+msgstr "[Îñ ţĥé ļåšţ {days} ðåýš ţĥé åþþ''š ǫûéšţîöñ ŵåš ñöţ çöûñţéð öñçé. one two three four five six]"
+
+msgid "admin.app.operations.notifications_on"
+msgstr "[Ñöţîƒîçåţîöñš åŕé öñ ƒöŕ {count} öƒ {total, plural, one {# îñšţåļļ} other {# îñšţåļļš}} ({share}). one two three four]"
 
 msgid "admin.app.operations.off"
 msgstr "[Öƒƒ öñ þĥöñéš one two]"
@@ -7110,6 +7158,15 @@ msgstr "[– one]"
 
 msgid "admin.insights.no_website"
 msgstr "[Ñö ŵéƀšîţé ṽîšîţ çöûñţéð îñ ţĥéšé ðåýš. Ţĥé ŵéƀšîţé çöûñţš ŵĥîļé îţš ûšåĝé šţåţîšţîçš åŕé öñ, îñ ţĥé šîţé''š Ţŕåçķîñĝ šéţţîñĝš. one two three four five six seven eight nine ten eleven]"
+
+msgid "admin.insights.notification_asks"
+msgstr "[Åšķéð ƒöŕ ñöţîƒîçåţîöñš one two three]"
+
+msgid "admin.insights.notification_asks_help"
+msgstr "[Åļļöŵéð {allowed} ({share}), þûţ öƒƒ {later}. Çöûñţéð îñ ţĥé åþþ''š öŵñ šĥééţ, ƀéƒöŕé ţĥé šýšţéɱ åšķš. one two three four five six seven]"
+
+msgid "admin.insights.notification_asks_value"
+msgstr "[{shown, plural, one {# ţîɱé} other {# ţîɱéš}} one]"
 
 msgid "admin.insights.notifications_on"
 msgstr "[Ñöţîƒîçåţîöñš öñ one two]"
@@ -15748,6 +15805,15 @@ msgstr "[Çöûñţéð, þéöþļé çåñ öþţ öûţ one two three]"
 msgid "enum.AppMeasurement.off"
 msgstr "[Ñöţ çöûñţéð one two]"
 
+msgid "enum.AppNotificationsAtLaunch.every"
+msgstr "[Åţ éṽéŕý ļåûñçĥ one two]"
+
+msgid "enum.AppNotificationsAtLaunch.first"
+msgstr "[Åţ ţĥé ƒîŕšţ ļåûñçĥ one two three]"
+
+msgid "enum.AppNotificationsAtLaunch.off"
+msgstr "[Ñöţ åţ ļåûñçĥ one two]"
+
 msgid "enum.CheckInAdmits.day"
 msgstr "[Öñé ðåý one]"
 
@@ -16500,6 +16566,9 @@ msgstr "[Ṁåîñţéñåñçé one two]"
 
 msgid "field.appControls.minSupportedBuild.label"
 msgstr "[Ṁîñîɱûɱ ƀûîļð one two]"
+
+msgid "field.appControls.notificationsAtLaunch.label"
+msgstr "[Åšķ ƒöŕ ñöţîƒîçåţîöñš åţ ļåûñçĥ one two three]"
 
 msgid "field.appControls.recommendedBuild.label"
 msgstr "[Ŕéçöɱɱéñðéð ƀûîļð one two]"
