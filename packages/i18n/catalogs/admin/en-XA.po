@@ -787,6 +787,18 @@ msgstr "[{done} öƒ {total} šţéþš one two]"
 msgid "admin.app.lanes.push.android"
 msgstr "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö Åñðŕöîð þĥöñéš. Åðð îţ ƀéƒöŕé ƀûîļðîñĝ ţĥé åþþ: åñ Åñðŕöîð ƀûîļð çåŕŕîéš îţš Ƒîŕéƀåšé šéţţîñĝš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
 
+msgid "admin.app.lanes.push.android.app"
+msgstr "[Îñ ţĥé þŕöĵéçţ, åðð åñ Åñðŕöîð åþþ ŵîţĥ ţĥé þåçķåĝé ñåɱé {appId} åñð ðöŵñļöåð îţš ĝööĝļé-šéŕṽîçéš.ĵšöñ. Ţĥé šţéþš Ƒîŕéƀåšé šĥöŵš åƒţéŕ ţĥé ðöŵñļöåð çåñ ƀé šķîþþéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.lanes.push.android.key"
+msgstr "[Îñ ţĥé þŕöĵéçţ''š šéţţîñĝš, öþéñ Šéŕṽîçé åççöûñţš åñð þŕéšš Ĝéñéŕåţé ñéŵ þŕîṽåţé ķéý. Å .ĵšöñ ƒîļé ðöŵñļöåðš: ţĥé šéŕṽîçé åççöûñţ ķéý. one two three four five six seven eight nine ten eleven]"
+
+msgid "admin.app.lanes.push.android.project"
+msgstr "[Çŕéåţé å Ƒîŕéƀåšé þŕöĵéçţ, öŕ öþéñ ţĥé öñé ýöûŕ öŕĝåñîžåţîöñ åļŕéåðý ĥåš. Ƒîŕéƀåšé îš Ĝööĝļé''š šéŕṽîçé ƒöŕ šéñðîñĝ ñöţîƒîçåţîöñš ţö Åñðŕöîð þĥöñéš, åñð îţ îš ƒŕéé. one two three four five six seven eight nine ten eleven twelve thirteen]"
+
+msgid "admin.app.lanes.push.android.store"
+msgstr "[Šţöŕé ƀöţĥ ƒîļéš ĥéŕé. one two three]"
+
 msgid "admin.app.lanes.push.ios"
 msgstr "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö îÞĥöñéš. Ýöû çåñ åðð îţ åţ åñý ţîɱé. one two three four five six seven eight nine ten]"
 
@@ -822,6 +834,12 @@ msgstr "[Îñ þŕöĝŕéšš one two]"
 
 msgid "admin.app.lanes.running_help"
 msgstr "[Ţĥîš ţåķéš å ŵĥîļé. Ýöû çåñ ļéåṽé ţĥîš þåĝé: ţĥé šţéþ šĥöŵš ţĥé ŕéšûļţ ŵĥéñ ýöû çöɱé ƀåçķ. one two three four five six seven eight]"
+
+msgid "admin.app.lanes.same_app_id.android"
+msgstr "[Ţĥé îÖŠ ƀûñðļé îð, ƒîļļéð îñ ƒöŕ ýöû. Šåṽé ţö ûšé îţ ƒöŕ Åñðŕöîð ţöö, öŕ ţýþé åñöţĥéŕ. one two three four five six seven eight]"
+
+msgid "admin.app.lanes.same_app_id.ios"
+msgstr "[Ţĥé Åñðŕöîð åþþļîçåţîöñ îð, ƒîļļéð îñ ƒöŕ ýöû. Šåṽé ţö ûšé îţ ƒöŕ îÖŠ ţöö, öŕ ţýþé åñöţĥéŕ. one two three four five six seven eight]"
 
 msgid "admin.app.lanes.scheme_optional"
 msgstr "[ÛŔĻ šçĥéɱé (öþţîöñåļ) one two three]"

@@ -1050,6 +1050,22 @@ msgid "admin.app.lanes.push.android"
 msgstr "Without it the app is built and reaches the store, but Notifications cannot send to Android phones. Add it before building the app: an Android build carries its Firebase settings."
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.push.android.app"
+msgstr "In the project, add an Android app with the package name {appId} and download its google-services.json. The steps Firebase shows after the download can be skipped."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.push.android.key"
+msgstr "In the project's settings, open Service accounts and press Generate new private key. A .json file downloads: the service account key."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.push.android.project"
+msgstr "Create a Firebase project, or open the one your organization already has. Firebase is Google's service for sending notifications to Android phones, and it is free."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.push.android.store"
+msgstr "Store both files here."
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.push.ios"
 msgstr "Without it the app is built and reaches the store, but Notifications cannot send to iPhones. You can add it at any time."
 
@@ -1096,6 +1112,14 @@ msgstr "In progress"
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.running_help"
 msgstr "This takes a while. You can leave this page: the step shows the result when you come back."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.same_app_id.android"
+msgstr "The iOS bundle id, filled in for you. Save to use it for Android too, or type another."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.same_app_id.ios"
+msgstr "The Android application id, filled in for you. Save to use it for iOS too, or type another."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.scheme_optional"

@@ -787,6 +787,18 @@ msgstr "{done} di {total} passaggi"
 msgid "admin.app.lanes.push.android"
 msgstr "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare ai telefoni Android. Aggiungilo prima di compilare l’app: una build Android include le sue impostazioni Firebase."
 
+msgid "admin.app.lanes.push.android.app"
+msgstr "Nel progetto, aggiungi un’app Android con il nome pacchetto {appId} e scarica il suo google-services.json. I passaggi che Firebase mostra dopo il download si possono saltare."
+
+msgid "admin.app.lanes.push.android.key"
+msgstr "Nelle impostazioni del progetto, apri Service accounts e premi Generate new private key. Viene scaricato un file .json: la chiave del service account."
+
+msgid "admin.app.lanes.push.android.project"
+msgstr "Crea un progetto Firebase, o apri quello che la tua organizzazione ha già. Firebase è il servizio di Google che invia le notifiche ai telefoni Android, ed è gratuito."
+
+msgid "admin.app.lanes.push.android.store"
+msgstr "Salva qui entrambi i file."
+
 msgid "admin.app.lanes.push.ios"
 msgstr "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare agli iPhone. Puoi aggiungerlo in qualsiasi momento."
 
@@ -822,6 +834,12 @@ msgstr "In corso"
 
 msgid "admin.app.lanes.running_help"
 msgstr "Ci vuole un po’. Puoi lasciare questa pagina: il passaggio mostra il risultato quando torni."
+
+msgid "admin.app.lanes.same_app_id.android"
+msgstr "Il bundle id iOS, già inserito. Salva per usarlo anche per Android, o scrivine un altro."
+
+msgid "admin.app.lanes.same_app_id.ios"
+msgstr "L’application id Android, già inserito. Salva per usarlo anche per iOS, o scrivine un altro."
 
 msgid "admin.app.lanes.scheme_optional"
 msgstr "Schema URL (facoltativo)"

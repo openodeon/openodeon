@@ -512,6 +512,18 @@
     "admin.app.lanes.push.android": [
       "Without it the app is built and reaches the store, but Notifications cannot send to Android phones. Add it before building the app: an Android build carries its Firebase settings."
     ],
+    "admin.app.lanes.push.android.app": [
+      "In the project, add an Android app with the package name ",
+      ["appId"],
+      " and download its google-services.json. The steps Firebase shows after the download can be skipped."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "In the project's settings, open Service accounts and press Generate new private key. A .json file downloads: the service account key."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Create a Firebase project, or open the one your organization already has. Firebase is Google's service for sending notifications to Android phones, and it is free."
+    ],
+    "admin.app.lanes.push.android.store": ["Store both files here."],
     "admin.app.lanes.push.ios": [
       "Without it the app is built and reaches the store, but Notifications cannot send to iPhones. You can add it at any time."
     ],
@@ -535,6 +547,12 @@
     "admin.app.lanes.running": ["In progress"],
     "admin.app.lanes.running_help": [
       "This takes a while. You can leave this page: the step shows the result when you come back."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "The iOS bundle id, filled in for you. Save to use it for Android too, or type another."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "The Android application id, filled in for you. Save to use it for iOS too, or type another."
     ],
     "admin.app.lanes.scheme_optional": ["URL scheme (optional)"],
     "admin.app.lanes.sending": ["Sending to the store"],
@@ -10708,6 +10726,18 @@
     "admin.app.lanes.push.android": [
       "Sans cela, l’application est compilée et arrive dans le store, mais Notifications ne peut rien envoyer aux téléphones Android. Ajoutez-le avant de compiler l’application : un build Android embarque ses réglages Firebase."
     ],
+    "admin.app.lanes.push.android.app": [
+      "Dans le projet, ajoutez une application Android avec le nom de package ",
+      ["appId"],
+      " et téléchargez son google-services.json. Les étapes que Firebase affiche après le téléchargement peuvent être ignorées."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "Dans les paramètres du projet, ouvrez Service accounts et cliquez sur Generate new private key. Un fichier .json est téléchargé : la clé de compte de service."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Créez un projet Firebase, ou ouvrez celui que votre organisation a déjà. Firebase est le service de Google qui envoie les notifications aux téléphones Android, et il est gratuit."
+    ],
+    "admin.app.lanes.push.android.store": ["Enregistrez les deux fichiers ici."],
     "admin.app.lanes.push.ios": [
       "Sans cela, l’application est compilée et arrive dans le store, mais Notifications ne peut rien envoyer aux iPhone. Vous pouvez l’ajouter à tout moment."
     ],
@@ -10731,6 +10761,12 @@
     "admin.app.lanes.running": ["En cours"],
     "admin.app.lanes.running_help": [
       "Cela prend un moment. Vous pouvez quitter cette page : l’étape affiche le résultat à votre retour."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "Le bundle id iOS, rempli pour vous. Enregistrez pour l’utiliser aussi pour Android, ou saisissez-en un autre."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "L’identifiant d’application Android, rempli pour vous. Enregistrez pour l’utiliser aussi pour iOS, ou saisissez-en un autre."
     ],
     "admin.app.lanes.scheme_optional": ["Schéma d’URL (facultatif)"],
     "admin.app.lanes.sending": ["Envoi au store"],
@@ -21303,6 +21339,18 @@
     "admin.app.lanes.push.android": [
       "Sin ello la app se compila y llega a la tienda, pero Notificaciones no puede enviar a los teléfonos Android. Añádelo antes de compilar la app: una build de Android lleva su configuración de Firebase."
     ],
+    "admin.app.lanes.push.android.app": [
+      "En el proyecto, añade una aplicación Android con el nombre de paquete ",
+      ["appId"],
+      " y descarga su google-services.json. Los pasos que Firebase muestra después de la descarga se pueden omitir."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "En la configuración del proyecto, abre Service accounts y pulsa Generate new private key. Se descarga un archivo .json: la clave de la cuenta de servicio."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Crea un proyecto de Firebase, o abre el que tu organización ya tiene. Firebase es el servicio de Google que envía notificaciones a los teléfonos Android, y es gratuito."
+    ],
+    "admin.app.lanes.push.android.store": ["Guarda aquí los dos archivos."],
     "admin.app.lanes.push.ios": [
       "Sin ello la app se compila y llega a la tienda, pero Notificaciones no puede enviar a los iPhone. Puedes añadirlo en cualquier momento."
     ],
@@ -21326,6 +21374,12 @@
     "admin.app.lanes.running": ["En curso"],
     "admin.app.lanes.running_help": [
       "Esto tarda un rato. Puedes salir de esta página: el paso muestra el resultado cuando vuelvas."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "El Bundle ID de iOS, ya rellenado. Guarda para usarlo también en Android, o escribe otro."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "El ID de aplicación de Android, ya rellenado. Guarda para usarlo también en iOS, o escribe otro."
     ],
     "admin.app.lanes.scheme_optional": ["Esquema de URL (opcional)"],
     "admin.app.lanes.sending": ["Enviando a la tienda"],
@@ -31786,6 +31840,18 @@
     "admin.app.lanes.push.android": [
       "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an Android-Handys gesendet werden. Fügen Sie sie hinzu, bevor die App gebaut wird: Ein Android-Build enthält seine Firebase-Einstellungen."
     ],
+    "admin.app.lanes.push.android.app": [
+      "Fügen Sie dem Projekt eine Android-App mit dem Paketnamen ",
+      ["appId"],
+      " hinzu und laden Sie deren google-services.json herunter. Die Schritte, die Firebase nach dem Download zeigt, können übersprungen werden."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "Öffnen Sie in den Projekteinstellungen Service accounts und klicken Sie auf Generate new private key. Eine .json-Datei wird heruntergeladen: der Dienstkonto-Schlüssel."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Erstellen Sie ein Firebase-Projekt oder öffnen Sie das, das Ihre Organisation bereits hat. Firebase ist Googles Dienst für Benachrichtigungen an Android-Telefone und kostenlos."
+    ],
+    "admin.app.lanes.push.android.store": ["Speichern Sie beide Dateien hier."],
     "admin.app.lanes.push.ios": [
       "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an iPhones gesendet werden. Sie können sie jederzeit hinzufügen."
     ],
@@ -31809,6 +31875,12 @@
     "admin.app.lanes.running": ["Läuft"],
     "admin.app.lanes.running_help": [
       "Das dauert eine Weile. Sie können diese Seite verlassen: Der Schritt zeigt das Ergebnis, wenn Sie zurückkommen."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "Die iOS-Bundle-ID, für Sie eingetragen. Speichern Sie, um sie auch für Android zu verwenden, oder geben Sie eine andere ein."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "Die Android-Application-ID, für Sie eingetragen. Speichern Sie, um sie auch für iOS zu verwenden, oder geben Sie eine andere ein."
     ],
     "admin.app.lanes.scheme_optional": ["URL-Schema (optional)"],
     "admin.app.lanes.sending": ["Wird an den Store gesendet"],
@@ -42409,6 +42481,18 @@
     "admin.app.lanes.push.android": [
       "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare ai telefoni Android. Aggiungilo prima di compilare l’app: una build Android include le sue impostazioni Firebase."
     ],
+    "admin.app.lanes.push.android.app": [
+      "Nel progetto, aggiungi un’app Android con il nome pacchetto ",
+      ["appId"],
+      " e scarica il suo google-services.json. I passaggi che Firebase mostra dopo il download si possono saltare."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "Nelle impostazioni del progetto, apri Service accounts e premi Generate new private key. Viene scaricato un file .json: la chiave del service account."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Crea un progetto Firebase, o apri quello che la tua organizzazione ha già. Firebase è il servizio di Google che invia le notifiche ai telefoni Android, ed è gratuito."
+    ],
+    "admin.app.lanes.push.android.store": ["Salva qui entrambi i file."],
     "admin.app.lanes.push.ios": [
       "Senza, l’app viene compilata e arriva nello store, ma Notifiche non può inviare agli iPhone. Puoi aggiungerlo in qualsiasi momento."
     ],
@@ -42432,6 +42516,12 @@
     "admin.app.lanes.running": ["In corso"],
     "admin.app.lanes.running_help": [
       "Ci vuole un po’. Puoi lasciare questa pagina: il passaggio mostra il risultato quando torni."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "Il bundle id iOS, già inserito. Salva per usarlo anche per Android, o scrivine un altro."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "L’application id Android, già inserito. Salva per usarlo anche per iOS, o scrivine un altro."
     ],
     "admin.app.lanes.scheme_optional": ["Schema URL (facoltativo)"],
     "admin.app.lanes.sending": ["Invio allo store"],
@@ -52897,6 +52987,18 @@
     "admin.app.lanes.push.android": [
       "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar Android-telefoons versturen. Voeg het toe voordat de app wordt gebouwd: een Android-build bevat zijn Firebase-instellingen."
     ],
+    "admin.app.lanes.push.android.app": [
+      "Voeg in het project een Android-app toe met de pakketnaam ",
+      ["appId"],
+      " en download de google-services.json ervan. De stappen die Firebase na de download toont, kun je overslaan."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "Open in de projectinstellingen Service accounts en klik op Generate new private key. Er wordt een .json-bestand gedownload: de sleutel van het serviceaccount."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Maak een Firebase-project, of open het project dat je organisatie al heeft. Firebase is de dienst van Google die meldingen naar Android-telefoons stuurt, en is gratis."
+    ],
+    "admin.app.lanes.push.android.store": ["Sla beide bestanden hier op."],
     "admin.app.lanes.push.ios": [
       "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar iPhones versturen. Je kunt het op elk moment toevoegen."
     ],
@@ -52920,6 +53022,12 @@
     "admin.app.lanes.running": ["Bezig"],
     "admin.app.lanes.running_help": [
       "Dit duurt even. Je kunt deze pagina verlaten: de stap toont het resultaat als je terugkomt."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "De iOS-bundle-id, voor je ingevuld. Sla op om die ook voor Android te gebruiken, of typ een andere."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "De Android-applicatie-id, voor je ingevuld. Sla op om die ook voor iOS te gebruiken, of typ een andere."
     ],
     "admin.app.lanes.scheme_optional": ["URL-schema (optioneel)"],
     "admin.app.lanes.sending": ["Wordt naar de store gestuurd"],
@@ -63389,6 +63497,18 @@
     "admin.app.lanes.push.android": [
       "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para telemóveis Android. Adicione-a antes de gerar a aplicação: uma build Android inclui as suas definições do Firebase."
     ],
+    "admin.app.lanes.push.android.app": [
+      "No projeto, adicione uma aplicação Android com o nome de pacote ",
+      ["appId"],
+      " e descarregue o respetivo google-services.json. Os passos que o Firebase mostra depois da transferência podem ser ignorados."
+    ],
+    "admin.app.lanes.push.android.key": [
+      "Nas definições do projeto, abra Service accounts e clique em Generate new private key. É transferido um ficheiro .json: a chave da conta de serviço."
+    ],
+    "admin.app.lanes.push.android.project": [
+      "Crie um projeto Firebase, ou abra o que a sua organização já tem. O Firebase é o serviço da Google que envia notificações para telemóveis Android, e é gratuito."
+    ],
+    "admin.app.lanes.push.android.store": ["Guarde aqui os dois ficheiros."],
     "admin.app.lanes.push.ios": [
       "Sem ela, a aplicação é gerada e chega à loja, mas as Notificações não podem enviar para iPhones. Pode adicioná-la em qualquer altura."
     ],
@@ -63412,6 +63532,12 @@
     "admin.app.lanes.running": ["Em curso"],
     "admin.app.lanes.running_help": [
       "Isto demora algum tempo. Pode sair desta página: o passo mostra o resultado quando voltar."
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "O Bundle ID iOS, já preenchido. Guarde para o usar também no Android, ou escreva outro."
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "O ID da aplicação Android, já preenchido. Guarde para o usar também no iOS, ou escreva outro."
     ],
     "admin.app.lanes.scheme_optional": ["Esquema de URL (opcional)"],
     "admin.app.lanes.sending": ["A enviar para a loja"],
@@ -73862,6 +73988,18 @@
     "admin.app.lanes.push.android": [
       "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö Åñðŕöîð þĥöñéš. Åðð îţ ƀéƒöŕé ƀûîļðîñĝ ţĥé åþþ: åñ Åñðŕöîð ƀûîļð çåŕŕîéš îţš Ƒîŕéƀåšé šéţţîñĝš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen]"
     ],
+    "admin.app.lanes.push.android.app": [
+      "[Îñ ţĥé þŕöĵéçţ, åðð åñ Åñðŕöîð åþþ ŵîţĥ ţĥé þåçķåĝé ñåɱé ",
+      ["appId"],
+      " åñð ðöŵñļöåð îţš ĝööĝļé-šéŕṽîçéš.ĵšöñ. Ţĥé šţéþš Ƒîŕéƀåšé šĥöŵš åƒţéŕ ţĥé ðöŵñļöåð çåñ ƀé šķîþþéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.lanes.push.android.key": [
+      "[Îñ ţĥé þŕöĵéçţ'š šéţţîñĝš, öþéñ Šéŕṽîçé åççöûñţš åñð þŕéšš Ĝéñéŕåţé ñéŵ þŕîṽåţé ķéý. Å .ĵšöñ ƒîļé ðöŵñļöåðš: ţĥé šéŕṽîçé åççöûñţ ķéý. one two three four five six seven eight nine ten eleven]"
+    ],
+    "admin.app.lanes.push.android.project": [
+      "[Çŕéåţé å Ƒîŕéƀåšé þŕöĵéçţ, öŕ öþéñ ţĥé öñé ýöûŕ öŕĝåñîžåţîöñ åļŕéåðý ĥåš. Ƒîŕéƀåšé îš Ĝööĝļé'š šéŕṽîçé ƒöŕ šéñðîñĝ ñöţîƒîçåţîöñš ţö Åñðŕöîð þĥöñéš, åñð îţ îš ƒŕéé. one two three four five six seven eight nine ten eleven twelve thirteen]"
+    ],
+    "admin.app.lanes.push.android.store": ["[Šţöŕé ƀöţĥ ƒîļéš ĥéŕé. one two three]"],
     "admin.app.lanes.push.ios": [
       "[Ŵîţĥöûţ îţ ţĥé åþþ îš ƀûîļţ åñð ŕéåçĥéš ţĥé šţöŕé, ƀûţ Ñöţîƒîçåţîöñš çåññöţ šéñð ţö îÞĥöñéš. Ýöû çåñ åðð îţ åţ åñý ţîɱé. one two three four five six seven eight nine ten]"
     ],
@@ -73885,6 +74023,12 @@
     "admin.app.lanes.running": ["[Îñ þŕöĝŕéšš one two]"],
     "admin.app.lanes.running_help": [
       "[Ţĥîš ţåķéš å ŵĥîļé. Ýöû çåñ ļéåṽé ţĥîš þåĝé: ţĥé šţéþ šĥöŵš ţĥé ŕéšûļţ ŵĥéñ ýöû çöɱé ƀåçķ. one two three four five six seven eight]"
+    ],
+    "admin.app.lanes.same_app_id.android": [
+      "[Ţĥé îÖŠ ƀûñðļé îð, ƒîļļéð îñ ƒöŕ ýöû. Šåṽé ţö ûšé îţ ƒöŕ Åñðŕöîð ţöö, öŕ ţýþé åñöţĥéŕ. one two three four five six seven eight]"
+    ],
+    "admin.app.lanes.same_app_id.ios": [
+      "[Ţĥé Åñðŕöîð åþþļîçåţîöñ îð, ƒîļļéð îñ ƒöŕ ýöû. Šåṽé ţö ûšé îţ ƒöŕ îÖŠ ţöö, öŕ ţýþé åñöţĥéŕ. one two three four five six seven eight]"
     ],
     "admin.app.lanes.scheme_optional": ["[ÛŔĻ šçĥéɱé (öþţîöñåļ) one two three]"],
     "admin.app.lanes.sending": ["[Šéñðîñĝ ţö ţĥé šţöŕé one two three]"],

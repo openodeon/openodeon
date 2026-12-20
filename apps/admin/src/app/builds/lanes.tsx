@@ -219,6 +219,31 @@ export const LN = {
       "Without it the app is built and reaches the store, but Notifications cannot send to Android phones. Add it before building the app: an Android build carries its Firebase settings.",
     ),
   },
+  pushAndroid: {
+    project: msg(
+      "admin.app.lanes.push.android.project",
+      "Create a Firebase project, or open the one your organization already has. Firebase is Google's service for sending notifications to Android phones, and it is free.",
+    ),
+    app: msg(
+      "admin.app.lanes.push.android.app",
+      "In the project, add an Android app with the package name {appId} and download its google-services.json. The steps Firebase shows after the download can be skipped.",
+    ),
+    key: msg(
+      "admin.app.lanes.push.android.key",
+      "In the project's settings, open Service accounts and press Generate new private key. A .json file downloads: the service account key.",
+    ),
+    store: msg("admin.app.lanes.push.android.store", "Store both files here."),
+  },
+  sameAppId: {
+    ios: msg(
+      "admin.app.lanes.same_app_id.ios",
+      "The Android application id, filled in for you. Save to use it for iOS too, or type another.",
+    ),
+    android: msg(
+      "admin.app.lanes.same_app_id.android",
+      "The iOS bundle id, filled in for you. Save to use it for Android too, or type another.",
+    ),
+  },
   testersHelp: msg(
     "admin.app.lanes.testers.ios",
     "Builds the app, signs it and uploads it to TestFlight. Add your testers in App Store Connect, under TestFlight.",
@@ -669,7 +694,23 @@ function StepBody({
       return (
         <>
           <p className="text-muted-foreground">{t(LN.pushHelp[platform])}</p>
-          {secrets ? <PushCard platform={platform} /> : <CredentialsForbidden />}
+          {platform === "android" ? (
+            <Instructions
+              items={[
+                { text: t(LN.pushAndroid.project), link: "https://console.firebase.google.com" },
+                { text: t(LN.pushAndroid.app, { appId: appIdOf(platform, identity) }) },
+                { text: t(LN.pushAndroid.key) },
+                {
+                  text: t(LN.pushAndroid.store),
+                  extra: secrets ? <PushCard platform={platform} /> : <CredentialsForbidden />,
+                },
+              ]}
+            />
+          ) : secrets ? (
+            <PushCard platform={platform} />
+          ) : (
+            <CredentialsForbidden />
+          )}
         </>
       );
     case "testers":
@@ -771,7 +812,12 @@ function BasicsStep({ platform, identity }: { platform: Platform; identity: AppI
   const paths = useAppPaths();
   const canWrite = can("settings:manage");
   const key = platform === "ios" ? "iosBundleId" : "androidApplicationId";
-  const [appId, setAppId] = useState(identity[key] ?? "");
+  const schema = platform === "ios" ? iosBundleId : androidApplicationId;
+  // The other platform's id, offered while this one has none and it is a valid id here too.
+  const other = identity[platform === "ios" ? "androidApplicationId" : "iosBundleId"];
+  const suggested =
+    canWrite && !identity[key] && other && schema.safeParse(other).success ? other : null;
+  const [appId, setAppId] = useState(identity[key] ?? suggested ?? "");
   const [name, setName] = useState(identity.displayName[ctx.defaultLocale] ?? "");
   const [scheme, setScheme] = useState(identity.urlScheme ?? "");
   const [errors, setErrors] = useState<{ appId?: string; name?: string; scheme?: string }>({});
@@ -782,7 +828,6 @@ function BasicsStep({ platform, identity }: { platform: Platform; identity: AppI
     scheme.trim() !== (identity.urlScheme ?? "");
   const submit = () => {
     const e: typeof errors = {};
-    const schema = platform === "ios" ? iosBundleId : androidApplicationId;
     if (!schema.safeParse(appId.trim()).success) e.appId = t(AI.invalid.appId);
     if (!name.trim()) e.name = t(CC.required);
     if (scheme.trim() && !urlScheme.safeParse(scheme.trim()).success)
@@ -809,7 +854,7 @@ function BasicsStep({ platform, identity }: { platform: Platform; identity: AppI
       <div className="grid items-start gap-4 sm:grid-cols-2">
         <Field
           label={t(platform === "ios" ? AI.iosBundleId : AI.androidApplicationId)}
-          help={t(AI.appIdHelp)}
+          help={t(suggested && appId === suggested ? LN.sameAppId[platform] : AI.appIdHelp)}
           error={errors.appId}
         >
           <Input

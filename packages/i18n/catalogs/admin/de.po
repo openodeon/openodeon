@@ -787,6 +787,18 @@ msgstr "{done} von {total} Schritten"
 msgid "admin.app.lanes.push.android"
 msgstr "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an Android-Handys gesendet werden. Fügen Sie sie hinzu, bevor die App gebaut wird: Ein Android-Build enthält seine Firebase-Einstellungen."
 
+msgid "admin.app.lanes.push.android.app"
+msgstr "Fügen Sie dem Projekt eine Android-App mit dem Paketnamen {appId} hinzu und laden Sie deren google-services.json herunter. Die Schritte, die Firebase nach dem Download zeigt, können übersprungen werden."
+
+msgid "admin.app.lanes.push.android.key"
+msgstr "Öffnen Sie in den Projekteinstellungen Service accounts und klicken Sie auf Generate new private key. Eine .json-Datei wird heruntergeladen: der Dienstkonto-Schlüssel."
+
+msgid "admin.app.lanes.push.android.project"
+msgstr "Erstellen Sie ein Firebase-Projekt oder öffnen Sie das, das Ihre Organisation bereits hat. Firebase ist Googles Dienst für Benachrichtigungen an Android-Telefone und kostenlos."
+
+msgid "admin.app.lanes.push.android.store"
+msgstr "Speichern Sie beide Dateien hier."
+
 msgid "admin.app.lanes.push.ios"
 msgstr "Ohne sie wird die App gebaut und erreicht den Store, aber Benachrichtigungen können nicht an iPhones gesendet werden. Sie können sie jederzeit hinzufügen."
 
@@ -822,6 +834,12 @@ msgstr "Läuft"
 
 msgid "admin.app.lanes.running_help"
 msgstr "Das dauert eine Weile. Sie können diese Seite verlassen: Der Schritt zeigt das Ergebnis, wenn Sie zurückkommen."
+
+msgid "admin.app.lanes.same_app_id.android"
+msgstr "Die iOS-Bundle-ID, für Sie eingetragen. Speichern Sie, um sie auch für Android zu verwenden, oder geben Sie eine andere ein."
+
+msgid "admin.app.lanes.same_app_id.ios"
+msgstr "Die Android-Application-ID, für Sie eingetragen. Speichern Sie, um sie auch für iOS zu verwenden, oder geben Sie eine andere ein."
 
 msgid "admin.app.lanes.scheme_optional"
 msgstr "URL-Schema (optional)"

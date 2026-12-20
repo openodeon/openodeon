@@ -787,6 +787,18 @@ msgstr "{done} van {total} stappen"
 msgid "admin.app.lanes.push.android"
 msgstr "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar Android-telefoons versturen. Voeg het toe voordat de app wordt gebouwd: een Android-build bevat zijn Firebase-instellingen."
 
+msgid "admin.app.lanes.push.android.app"
+msgstr "Voeg in het project een Android-app toe met de pakketnaam {appId} en download de google-services.json ervan. De stappen die Firebase na de download toont, kun je overslaan."
+
+msgid "admin.app.lanes.push.android.key"
+msgstr "Open in de projectinstellingen Service accounts en klik op Generate new private key. Er wordt een .json-bestand gedownload: de sleutel van het serviceaccount."
+
+msgid "admin.app.lanes.push.android.project"
+msgstr "Maak een Firebase-project, of open het project dat je organisatie al heeft. Firebase is de dienst van Google die meldingen naar Android-telefoons stuurt, en is gratis."
+
+msgid "admin.app.lanes.push.android.store"
+msgstr "Sla beide bestanden hier op."
+
 msgid "admin.app.lanes.push.ios"
 msgstr "Zonder wordt de app gebouwd en bereikt hij de store, maar Meldingen kan niet naar iPhones versturen. Je kunt het op elk moment toevoegen."
 
@@ -822,6 +834,12 @@ msgstr "Bezig"
 
 msgid "admin.app.lanes.running_help"
 msgstr "Dit duurt even. Je kunt deze pagina verlaten: de stap toont het resultaat als je terugkomt."
+
+msgid "admin.app.lanes.same_app_id.android"
+msgstr "De iOS-bundle-id, voor je ingevuld. Sla op om die ook voor Android te gebruiken, of typ een andere."
+
+msgid "admin.app.lanes.same_app_id.ios"
+msgstr "De Android-applicatie-id, voor je ingevuld. Sla op om die ook voor iOS te gebruiken, of typ een andere."
 
 msgid "admin.app.lanes.scheme_optional"
 msgstr "URL-schema (optioneel)"
