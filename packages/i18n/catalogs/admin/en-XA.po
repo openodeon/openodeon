@@ -1090,6 +1090,9 @@ msgstr "[Îñ Ĝööĝļé Çļöûð, éñåƀļé ţĥé Ĝööĝļé Þļåý
 msgid "admin.app.lanes.connect.android.app"
 msgstr "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ ţĥé Þļåý Çöñšöļé. Ĝööĝļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven]"
 
+msgid "admin.app.lanes.connect.ios.app_id"
+msgstr "[Éñţéŕ ţĥé åþþ îð öƒ ţĥé åþþ ýöû ĵûšţ çŕéåţéð: ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ. Îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven]"
+
 msgid "admin.app.lanes.connect.ios.key"
 msgstr "[Ûñðéŕ Ûšéŕš åñð Åççéšš, Îñţéĝŕåţîöñš, çŕéåţé å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé åñð šţöŕé îţ ĥéŕé. Îţš ƒîļé ðöŵñļöåðš öñçé. one two three four five six seven eight nine ten eleven]"
 
@@ -1112,7 +1115,7 @@ msgid "admin.app.lanes.connect.ios.registered_already"
 msgstr "[Åþþļé åļŕéåðý ĥåš ţĥîš ƀûñðļé îð. one two three four]"
 
 msgid "admin.app.lanes.connect.ios.team"
-msgstr "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. Ţĥé åþþ îð îš ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ; îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+msgstr "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. one two three four five]"
 
 msgid "admin.app.lanes.continue"
 msgstr "[Çöñţîñûé one two]"

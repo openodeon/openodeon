@@ -710,6 +710,9 @@
     "admin.app.lanes.connect.android.app": [
       "Create the app yourself in the Play Console. Google lets nobody else do this, and no build can be uploaded until the app exists."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Enter the app id of the app you just created: the number under App Information in App Store Connect. It can wait until the app is listed."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "Under Users and Access, Integrations, create a team key with the App Manager role and store it here. Its file downloads once."
     ],
@@ -729,9 +732,7 @@
     "admin.app.lanes.connect.ios.register_run": ["Register with Apple"],
     "admin.app.lanes.connect.ios.registered": ["Registered with Apple."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple already has this bundle id."],
-    "admin.app.lanes.connect.ios.team": [
-      "Enter your team id, shown under Membership details. The app id is the number under App Information in App Store Connect; it can wait until the app is listed."
-    ],
+    "admin.app.lanes.connect.ios.team": ["Enter your team id, shown under Membership details."],
     "admin.app.lanes.continue": ["Continue"],
     "admin.app.lanes.done": ["Done"],
     "admin.app.lanes.download": ["Download ", ["name"]],
@@ -11115,6 +11116,9 @@
     "admin.app.lanes.connect.android.app": [
       "Créez vous-même l’application dans la Play Console. Google ne laisse personne d’autre le faire, et aucun build ne peut être envoyé tant que l’application n’existe pas."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Saisissez l’identifiant de l’app que vous venez de créer : le numéro sous App Information dans App Store Connect. Il peut attendre que l’application soit disponible dans le store."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "Sous Users and Access, Integrations, créez une clé d’équipe avec le rôle App Manager et enregistrez-la ici. Son fichier ne se télécharge qu’une fois."
     ],
@@ -11135,7 +11139,7 @@
     "admin.app.lanes.connect.ios.registered": ["Enregistré auprès d’Apple."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple a déjà ce bundle id."],
     "admin.app.lanes.connect.ios.team": [
-      "Saisissez votre identifiant d’équipe, affiché sous Membership details. L’identifiant de l’app est le numéro sous App Information dans App Store Connect ; il peut attendre que l’application soit disponible dans le store."
+      "Saisissez votre identifiant d’équipe, affiché sous Membership details."
     ],
     "admin.app.lanes.continue": ["Continuer"],
     "admin.app.lanes.done": ["Fait"],
@@ -21929,6 +21933,9 @@
     "admin.app.lanes.connect.android.app": [
       "Crea tú la app en Play Console. Google no deja que nadie más lo haga, y ninguna build se puede subir hasta que la app exista."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Introduce el ID de la app que acabas de crear: el número que aparece en App Information en App Store Connect. Puede esperar hasta que la app esté disponible en la tienda."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "En Users and Access, Integrations, crea una clave de equipo con el rol App Manager y guárdala aquí. Su archivo solo se descarga una vez."
     ],
@@ -21949,7 +21956,7 @@
     "admin.app.lanes.connect.ios.registered": ["Registrado en Apple."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple ya tiene este bundle ID."],
     "admin.app.lanes.connect.ios.team": [
-      "Introduce tu ID de equipo, que aparece en Membership details. El ID de la app es el número que aparece en App Information en App Store Connect; puede esperar hasta que la app esté disponible en la tienda."
+      "Introduce tu ID de equipo, que aparece en Membership details."
     ],
     "admin.app.lanes.continue": ["Continuar"],
     "admin.app.lanes.done": ["Hecho"],
@@ -32629,6 +32636,9 @@
     "admin.app.lanes.connect.android.app": [
       "Legen Sie die App selbst in der Play Console an. Google lässt das niemand anderen tun, und kein Build kann hochgeladen werden, bevor die App existiert."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Tragen Sie die App-ID der App ein, die Sie gerade erstellt haben: die Nummer unter App Information in App Store Connect. Sie kann warten, bis die App im Store verfügbar ist."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "Erstellen Sie unter Users and Access, Integrations einen Team-Schlüssel mit der Rolle App Manager und hinterlegen Sie ihn hier. Seine Datei lässt sich nur einmal herunterladen."
     ],
@@ -32649,7 +32659,7 @@
     "admin.app.lanes.connect.ios.registered": ["Bei Apple registriert."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple kennt diese Bundle-ID bereits."],
     "admin.app.lanes.connect.ios.team": [
-      "Tragen Sie Ihre Team-ID ein, die unter Membership details steht. Die App-ID ist die Nummer unter App Information in App Store Connect; sie kann warten, bis die App im Store verfügbar ist."
+      "Tragen Sie Ihre Team-ID ein, die unter Membership details steht."
     ],
     "admin.app.lanes.continue": ["Weiter"],
     "admin.app.lanes.done": ["Erledigt"],
@@ -43471,6 +43481,9 @@
     "admin.app.lanes.connect.android.app": [
       "Crea tu l’app in Play Console. Google non lo lascia fare a nessun altro, e nessuna build può essere caricata finché l’app non esiste."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Inserisci l’app id dell’app che hai appena creato: il numero in App Information in App Store Connect. Può aspettare finché l’app non è disponibile nello store."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "In Users and Access, Integrations, crea una chiave del team con il ruolo App Manager e salvala qui. Il suo file si scarica una sola volta."
     ],
@@ -43491,7 +43504,7 @@
     "admin.app.lanes.connect.ios.registered": ["Registrato presso Apple."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple ha già questo bundle id."],
     "admin.app.lanes.connect.ios.team": [
-      "Inserisci il tuo team id, mostrato in Membership details. L’app id è il numero in App Information in App Store Connect; può aspettare finché l’app non è disponibile nello store."
+      "Inserisci il tuo team id, mostrato in Membership details."
     ],
     "admin.app.lanes.continue": ["Continua"],
     "admin.app.lanes.done": ["Fatto"],
@@ -54178,6 +54191,9 @@
     "admin.app.lanes.connect.android.app": [
       "Maak de app zelf aan in de Play Console. Google laat dit door niemand anders doen, en er kan geen build worden geüpload voordat de app bestaat."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Vul de app-id in van de app die je net hebt aangemaakt: het nummer onder App Information in App Store Connect. Dat kan wachten tot de app in de store staat."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "Maak onder Users and Access, Integrations een teamsleutel met de rol App Manager en sla die hier op. Het bestand kan maar één keer worden gedownload."
     ],
@@ -54197,9 +54213,7 @@
     "admin.app.lanes.connect.ios.register_run": ["Bij Apple registreren"],
     "admin.app.lanes.connect.ios.registered": ["Bij Apple geregistreerd."],
     "admin.app.lanes.connect.ios.registered_already": ["Apple heeft deze bundle-id al."],
-    "admin.app.lanes.connect.ios.team": [
-      "Vul je team-id in, te vinden onder Membership details. De app-id is het nummer onder App Information in App Store Connect; dat kan wachten tot de app in de store staat."
-    ],
+    "admin.app.lanes.connect.ios.team": ["Vul je team-id in, te vinden onder Membership details."],
     "admin.app.lanes.continue": ["Verdergaan"],
     "admin.app.lanes.done": ["Klaar"],
     "admin.app.lanes.download": [["name"], " downloaden"],
@@ -64891,6 +64905,9 @@
     "admin.app.lanes.connect.android.app": [
       "Crie a aplicação na Play Console. A Google não deixa mais ninguém fazê-lo, e nenhuma build pode ser carregada enquanto a aplicação não existir."
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "Introduza o ID da aplicação que acabou de criar: o número em App Information no App Store Connect. Pode ficar para quando a aplicação estiver disponível na loja."
+    ],
     "admin.app.lanes.connect.ios.key": [
       "Em Users and Access, Integrations, crie uma chave de equipa com a função App Manager e guarde-a aqui. O ficheiro só pode ser descarregado uma vez."
     ],
@@ -64911,7 +64928,7 @@
     "admin.app.lanes.connect.ios.registered": ["Registado na Apple."],
     "admin.app.lanes.connect.ios.registered_already": ["A Apple já tem este bundle ID."],
     "admin.app.lanes.connect.ios.team": [
-      "Introduza o ID da sua equipa, mostrado em Membership details. O ID da aplicação é o número em App Information no App Store Connect; pode ficar para quando a aplicação estiver disponível na loja."
+      "Introduza o ID da sua equipa, mostrado em Membership details."
     ],
     "admin.app.lanes.continue": ["Continuar"],
     "admin.app.lanes.done": ["Feito"],
@@ -75573,6 +75590,9 @@
     "admin.app.lanes.connect.android.app": [
       "[Çŕéåţé ţĥé åþþ ýöûŕšéļƒ îñ ţĥé Þļåý Çöñšöļé. Ĝööĝļé ļéţš ñöƀöðý éļšé ðö ţĥîš, åñð ñö ƀûîļð çåñ ƀé ûþļöåðéð ûñţîļ ţĥé åþþ éẋîšţš. one two three four five six seven eight nine ten eleven]"
     ],
+    "admin.app.lanes.connect.ios.app_id": [
+      "[Éñţéŕ ţĥé åþþ îð öƒ ţĥé åþþ ýöû ĵûšţ çŕéåţéð: ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ. Îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven]"
+    ],
     "admin.app.lanes.connect.ios.key": [
       "[Ûñðéŕ Ûšéŕš åñð Åççéšš, Îñţéĝŕåţîöñš, çŕéåţé å ţéåɱ ķéý ŵîţĥ ţĥé Åþþ Ṁåñåĝéŕ ŕöļé åñð šţöŕé îţ ĥéŕé. Îţš ƒîļé ðöŵñļöåðš öñçé. one two three four five six seven eight nine ten eleven]"
     ],
@@ -75595,7 +75615,7 @@
       "[Åþþļé åļŕéåðý ĥåš ţĥîš ƀûñðļé îð. one two three four]"
     ],
     "admin.app.lanes.connect.ios.team": [
-      "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. Ţĥé åþþ îð îš ţĥé ñûɱƀéŕ ûñðéŕ Åþþ Îñƒöŕɱåţîöñ îñ Åþþ Šţöŕé Çöññéçţ; îţ çåñ ŵåîţ ûñţîļ ţĥé åþþ îš ļîšţéð. one two three four five six seven eight nine ten eleven twelve thirteen]"
+      "[Éñţéŕ ýöûŕ ţéåɱ îð, šĥöŵñ ûñðéŕ Ṁéɱƀéŕšĥîþ ðéţåîļš. one two three four five]"
     ],
     "admin.app.lanes.continue": ["[Çöñţîñûé one two]"],
     "admin.app.lanes.done": ["[Ðöñé one]"],

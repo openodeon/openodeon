@@ -1454,6 +1454,10 @@ msgid "admin.app.lanes.connect.android.app"
 msgstr "Create the app yourself in the Play Console. Google lets nobody else do this, and no build can be uploaded until the app exists."
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.connect.ios.app_id"
+msgstr "Enter the app id of the app you just created: the number under App Information in App Store Connect. It can wait until the app is listed."
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.connect.ios.key"
 msgstr "Under Users and Access, Integrations, create a team key with the App Manager role and store it here. Its file downloads once."
 
@@ -1483,7 +1487,7 @@ msgstr "Apple already has this bundle id."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.connect.ios.team"
-msgstr "Enter your team id, shown under Membership details. The app id is the number under App Information in App Store Connect; it can wait until the app is listed."
+msgstr "Enter your team id, shown under Membership details."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.continue"

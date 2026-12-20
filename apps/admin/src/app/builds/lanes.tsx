@@ -124,7 +124,11 @@ export const LN = {
     ),
     team: msg(
       "admin.app.lanes.connect.ios.team",
-      "Enter your team id, shown under Membership details. The app id is the number under App Information in App Store Connect; it can wait until the app is listed.",
+      "Enter your team id, shown under Membership details.",
+    ),
+    appId: msg(
+      "admin.app.lanes.connect.ios.app_id",
+      "Enter the app id of the app you just created: the number under App Information in App Store Connect. It can wait until the app is listed.",
     ),
     key: msg(
       "admin.app.lanes.connect.ios.key",
@@ -795,17 +799,18 @@ function ConnectApple({ identity }: { identity: AppIdentity }) {
   const [asc, setAsc] = useState(identity.ascAppId ?? "");
   const [errors, setErrors] = useState<{ team?: string; asc?: string }>({});
   const save = useIdentitySave();
-  const dirty =
-    team.trim().toUpperCase() !== (identity.appleTeamId ?? "") ||
-    asc.trim() !== (identity.ascAppId ?? "");
-  const submit = () => {
-    const e: typeof errors = {};
-    const teamId = team.trim().toUpperCase();
-    if (!APPLE_ID.test(teamId)) e.team = t(AI.invalid.team);
-    if (asc.trim() && !/^[0-9]{1,20}$/.test(asc.trim())) e.asc = t(AI.invalid.asc);
-    setErrors(e);
-    if (Object.keys(e).length) return;
-    save.mutate({ appleTeamId: teamId, ascAppId: asc.trim() || null });
+  const teamId = team.trim().toUpperCase();
+  const ascId = asc.trim();
+  const submitTeam = () => {
+    const error = APPLE_ID.test(teamId) ? undefined : t(AI.invalid.team);
+    setErrors((e) => ({ ...e, team: error }));
+    if (!error) save.mutate({ appleTeamId: teamId });
+  };
+  // Asked for last: the app it names only exists once the person has created it.
+  const submitAsc = () => {
+    const error = !ascId || /^[0-9]{1,20}$/.test(ascId) ? undefined : t(AI.invalid.asc);
+    setErrors((e) => ({ ...e, asc: error }));
+    if (!error) save.mutate({ ascAppId: ascId || null });
   };
   return (
     <Instructions
@@ -820,7 +825,7 @@ function ConnectApple({ identity }: { identity: AppIdentity }) {
               className="flex flex-wrap items-end gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                submit();
+                submitTeam();
               }}
             >
               <Field label={t(AI.appleTeamId)} error={errors.team} className="w-44">
@@ -834,21 +839,11 @@ function ConnectApple({ identity }: { identity: AppIdentity }) {
                   onChange={(e) => setTeam(e.target.value)}
                 />
               </Field>
-              <Field label={t(AI.ascAppId)} error={errors.asc} className="w-52">
-                <Input
-                  value={asc}
-                  disabled={!canWrite}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  className="font-mono"
-                  onChange={(e) => setAsc(e.target.value)}
-                />
-              </Field>
               {canWrite ? (
                 <Button
                   type="submit"
                   variant="outline"
-                  disabled={!dirty || save.isPending}
+                  disabled={teamId === (identity.appleTeamId ?? "") || save.isPending}
                   data-testid="lane-team-save"
                 >
                   {t(AI.save)}
@@ -902,6 +897,41 @@ function ConnectApple({ identity }: { identity: AppIdentity }) {
           text: t(LN.connectIos.record, { appId }),
           link: "https://appstoreconnect.apple.com/apps",
           strong: true,
+        },
+        {
+          text: t(LN.connectIos.appId),
+          extra: (
+            <form
+              noValidate
+              className="flex flex-wrap items-end gap-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitAsc();
+              }}
+            >
+              <Field label={t(AI.ascAppId)} error={errors.asc} className="w-52">
+                <Input
+                  value={asc}
+                  disabled={!canWrite}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  className="font-mono"
+                  data-testid="lane-asc-app-id"
+                  onChange={(e) => setAsc(e.target.value)}
+                />
+              </Field>
+              {canWrite ? (
+                <Button
+                  type="submit"
+                  variant="outline"
+                  disabled={ascId === (identity.ascAppId ?? "") || save.isPending}
+                  data-testid="lane-asc-app-id-save"
+                >
+                  {t(AI.save)}
+                </Button>
+              ) : null}
+            </form>
+          ),
         },
       ]}
     />

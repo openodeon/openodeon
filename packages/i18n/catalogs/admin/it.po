@@ -1090,6 +1090,9 @@ msgstr "In Google Cloud, attiva la Google Play Android Developer API e crea un s
 msgid "admin.app.lanes.connect.android.app"
 msgstr "Crea tu l’app in Play Console. Google non lo lascia fare a nessun altro, e nessuna build può essere caricata finché l’app non esiste."
 
+msgid "admin.app.lanes.connect.ios.app_id"
+msgstr "Inserisci l’app id dell’app che hai appena creato: il numero in App Information in App Store Connect. Può aspettare finché l’app non è disponibile nello store."
+
 msgid "admin.app.lanes.connect.ios.key"
 msgstr "In Users and Access, Integrations, crea una chiave del team con il ruolo App Manager e salvala qui. Il suo file si scarica una sola volta."
 
@@ -1112,7 +1115,7 @@ msgid "admin.app.lanes.connect.ios.registered_already"
 msgstr "Apple ha già questo bundle id."
 
 msgid "admin.app.lanes.connect.ios.team"
-msgstr "Inserisci il tuo team id, mostrato in Membership details. L’app id è il numero in App Information in App Store Connect; può aspettare finché l’app non è disponibile nello store."
+msgstr "Inserisci il tuo team id, mostrato in Membership details."
 
 msgid "admin.app.lanes.continue"
 msgstr "Continua"
