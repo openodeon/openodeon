@@ -5,6 +5,11 @@
  * step opens in place: the few fields or credentials it needs with where to find them, the button
  * that makes its build with the right settings, or, for review, the button that sends a build the
  * store already has without building it again. The lanes do not wait for each other.
+ *
+ * A build has no page of its own: its step says that it is in progress, with the button that
+ * cancels it, then how it ended. A start the server refuses says what to fix and where
+ * (refusals.tsx). A build that failed is nothing the organizer set wrong, since those are refused
+ * at the start: the step says so and offers to start again.
  */
 import { msg, type MessageDescriptor } from "@openodeon/i18n";
 import { androidApplicationId, iosBundleId } from "@openodeon/schema";
@@ -23,10 +28,10 @@ import {
   useToast,
 } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronDown, Loader2, Play, TriangleAlert } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Ban, Check, ChevronDown, Loader2, Play, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { api, OdeonApiError } from "../../api/client.ts";
+import { api, errorCode, OdeonApiError } from "../../api/client.ts";
 import { useWrite } from "../../api/write.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
@@ -50,11 +55,11 @@ import { AS, CredentialsForbidden } from "../settings/shared.tsx";
 import { StoreCredentialCard } from "../settings/store.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import { ArtifactDownload } from "./artifact.tsx";
-import { BB } from "./build.tsx";
 import { isFinal, nextBuildNumber, type Platform } from "./model.ts";
 import { buildKeys, latestBuildsQuery } from "./queries.ts";
 import { lane as laneOf, STEP_REQUIREMENTS, type Lane, type Step, type StepId } from "./steps.ts";
-import { BS, useFailureText } from "./strings.tsx";
+import { StartRefusal } from "./refusals.tsx";
+import { BS } from "./strings.tsx";
 
 type ByPlatform = Record<Platform, MessageDescriptor>;
 const both = (m: MessageDescriptor): ByPlatform => ({ ios: m, android: m });
@@ -100,9 +105,36 @@ export const LN = {
       "Choose the application id yourself, like org.myfestival.app. The app's first upload to Google Play gives it this id. Once the app is in the store, it cannot change.",
     ),
   },
-  openBuild: msg("admin.app.lanes.open_build", "Open the build"),
-  lastFailed: msg("admin.app.lanes.last_failed", "The last build of this step failed."),
-  inProgress: msg("admin.app.lanes.in_progress", "A build of this step is in progress."),
+  nextStep: msg("admin.app.builds.next_step", "Next step: {step}"),
+  allSteps: msg("admin.app.builds.all_steps", "Every step of {platform} is done."),
+  notReady: msg("admin.app.builds.not_ready", "This build cannot start yet. Still needed:"),
+  noStart: msg(
+    "admin.app.builds.no_start",
+    "Only the organization's owners and admins start builds, from a signed-in session.",
+  ),
+  startTitle: msg("admin.app.builds.start_title", "Start this build?"),
+  startFreeze: msg(
+    "admin.app.builds.start_freeze",
+    "The build takes the app, its design and content as published now. Later changes need a new build.",
+  ),
+  startConfirm: msg("admin.app.builds.start_confirm", "Start"),
+  notNow: msg("admin.app.builds.not_now", "Not now"),
+  started: msg("admin.app.builds.started", "Build started."),
+  sending: msg("admin.app.lanes.sending", "Sending to the store"),
+  runningHelp: msg(
+    "admin.app.lanes.running_help",
+    "This takes a while. You can leave this page: the step shows the result when you come back.",
+  ),
+  failedHelp: msg(
+    "admin.app.lanes.failed_help",
+    "The build failed. Nothing you set up here caused it. Start it again; if it fails again, tell the operator.",
+  ),
+  cancel: msg("admin.app.builds.cancel", "Cancel the build"),
+  cancelTitle: msg("admin.app.builds.cancel_title", "Cancel this build?"),
+  cancelBody: msg("admin.app.lanes.cancel_body", "It stops, and nothing of it is uploaded."),
+  cancelConfirm: msg("admin.app.builds.cancel_confirm", "Cancel it"),
+  cancelled: msg("admin.app.builds.cancelled", "Build cancelled."),
+  keep: msg("admin.app.builds.keep", "Keep it"),
   connectIos: {
     program: msg(
       "admin.app.lanes.connect.ios.program",
@@ -184,7 +216,7 @@ export const LN = {
   },
   reviewRun: msg("admin.app.lanes.review_run", "Send for review"),
   reviewTitle: msg("admin.app.lanes.review_title", "Send this build for review?"),
-  reviewSent: msg("admin.app.lanes.review_sent", "Review requested: it waits for a build machine."),
+  reviewSent: msg("admin.app.lanes.review_sent", "Review requested."),
   reviewNeeds: {
     ios: msg(
       "admin.app.lanes.review_needs.ios",
@@ -202,15 +234,15 @@ export const LN = {
   again: msg("admin.app.lanes.again", "Build again"),
   confirmReal: msg(
     "admin.app.lanes.confirm.real",
-    "A build machine builds the {platform} app {appId}, version {version} ({build}), signs it with your store account and uploads it to {target}.",
+    "This builds the {platform} app {appId}, version {version} ({build}), signs it with your store account and uploads it to {target}.",
   ),
   confirmFile: msg(
     "admin.app.lanes.confirm.file",
-    "A build machine builds the {platform} app {appId}, version {version} ({build}), signs it with your upload key and keeps the file here for you to download. Nothing is uploaded.",
+    "This builds the {platform} app {appId}, version {version} ({build}), signs it with your upload key and keeps the file here for you to download. Nothing is uploaded.",
   ),
   confirmReview: msg(
     "admin.app.lanes.confirm.review",
-    "A build machine sends the {platform} build {version} ({build}), which is already at {where}, for review. Nothing is built again.",
+    "This sends the {platform} build {version} ({build}), which is already at {where}, for review. Nothing is built again.",
   ),
 };
 
@@ -219,6 +251,10 @@ const BUILD_OF: Partial<Record<StepId, { target: Build["target"] }>> = {
   first: { target: "file" },
   testers: { target: "internal" },
 };
+
+/** The platform's app id, or a dash while the basics are not set. */
+const appIdOf = (platform: Platform, identity: AppIdentity) =>
+  (platform === "ios" ? identity.iosBundleId : identity.androidApplicationId) ?? "–";
 
 /** Which step sets a requirement, for the link of one a build still lacks. */
 function stepSetting(platform: Platform, code: string): StepId {
@@ -325,7 +361,7 @@ function LaneCard({ lane }: { lane: Lane }) {
         {next ? (
           <>
             <p className="flex flex-wrap items-center gap-2 font-medium">
-              {t(BB.nextStep, { step: t(LN.step[next.id][platform]) })}
+              {t(LN.nextStep, { step: t(LN.step[next.id][platform]) })}
               {next.state === "running" ? (
                 <Badge tone="info">{t(LN.running)}</Badge>
               ) : next.state === "failed" ? (
@@ -336,7 +372,7 @@ function LaneCard({ lane }: { lane: Lane }) {
         ) : (
           <p className="flex items-center gap-2 font-medium text-success">
             <Check className="size-4" aria-hidden="true" />
-            {t(BB.allSteps, { platform: name })}
+            {t(LN.allSteps, { platform: name })}
           </p>
         )}
       </div>
@@ -621,7 +657,12 @@ function StepBody({
       return (
         <>
           <p className="text-muted-foreground">{t(LN.reviewHelp[platform])}</p>
-          <ReviewAction step={step} platform={platform} onOpen={onOpen} />
+          <ReviewAction
+            step={step}
+            platform={platform}
+            appId={appIdOf(platform, identity)}
+            onOpen={onOpen}
+          />
           {step.state === "done" ? <Listed platform={platform} identity={identity} /> : null}
         </>
       );
@@ -1007,7 +1048,7 @@ function BuildAction({
       throw e;
     }
   };
-  const appId = (platform === "ios" ? identity.iosBundleId : identity.androidApplicationId) ?? "–";
+  const appId = appIdOf(platform, identity);
   const words = {
     platform: t(platform === "ios" ? AS.ios : AS.android),
     appId,
@@ -1018,12 +1059,13 @@ function BuildAction({
     <StepAction
       step={step}
       platform={platform}
+      appId={appId}
       onOpen={onOpen}
       allowed={can("builds:write") && can("builds:start")}
       label={step.state === "done" ? LN.again : label}
-      title={BB.startTitle}
-      confirmLabel={BB.startConfirm}
-      started={BB.started}
+      title={LN.startTitle}
+      confirmLabel={LN.startConfirm}
+      started={LN.started}
       run={start}
     >
       <p>
@@ -1031,7 +1073,7 @@ function BuildAction({
           ? t(LN.confirmFile, words)
           : t(LN.confirmReal, { ...words, target: t(BS.targetLong[platform][input.target]) })}
       </p>
-      <p className="text-muted-foreground">{t(BB.startFreeze)}</p>
+      <p className="text-muted-foreground">{t(LN.startFreeze)}</p>
     </StepAction>
   );
 }
@@ -1043,10 +1085,12 @@ function BuildAction({
 function ReviewAction({
   step,
   platform,
+  appId,
   onOpen,
 }: {
   step: Step;
   platform: Platform;
+  appId: string;
   onOpen: (id: StepId) => void;
 }) {
   const t = useT();
@@ -1059,6 +1103,7 @@ function ReviewAction({
       <StepAction
         step={step}
         platform={platform}
+        appId={appId}
         onOpen={onOpen}
         allowed={can("builds:start")}
         label={LN.reviewRun}
@@ -1092,14 +1137,16 @@ function ReviewAction({
 }
 
 /**
- * What a step a build machine carries out shows: the state of its latest build, what it still
- * lacks with where to set it, and its button, which starts `run` after a confirmation (the
- * children say what happens) and opens the page of the build `run` answers. Without a `run` the
- * step has nothing to start and only says where it stands.
+ * What a step a build carries out shows: where its latest build is (in progress with the button
+ * that cancels it, failed, or how it ended), what it still lacks with where to set it, and its
+ * button, which starts `run` after a confirmation (the children say what happens). The step
+ * itself then shows the build. Without a `run` the step has nothing to start and only says where
+ * it stands.
  */
 function StepAction({
   step,
   platform,
+  appId,
   onOpen,
   allowed,
   label,
@@ -1111,6 +1158,8 @@ function StepAction({
 }: {
   step: Step;
   platform: Platform;
+  /** The platform's app id, for a refusal that names it. */
+  appId: string;
   onOpen: (id: StepId) => void;
   /** Whether the person may start it. */
   allowed: boolean;
@@ -1124,23 +1173,32 @@ function StepAction({
 }) {
   const t = useT();
   const toast = useToast();
-  const navigate = useNavigate();
   const qc = useQueryClient();
   const { org } = useOrg();
-  const paths = useAppPaths();
-  const failureText = useFailureText();
   const [asking, setAsking] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [refused, setRefused] = useState<unknown>(null);
-  if (!allowed) return <Alert tone="info">{t(BB.noStart)}</Alert>;
+  const reread = () => qc.invalidateQueries({ queryKey: buildKeys.lists(org.id) });
+  const cancel = useWrite({
+    run: (id: string) => api.builds.cancel(id),
+    done: t(LN.cancelled),
+    // A build that ended meanwhile is not an error to show: the step reads what it became.
+    failure: (e) => {
+      if (errorCode(e) !== "build_not_running")
+        toast({ title: errorMessage(t, e), tone: "danger" });
+      void reread();
+    },
+    after: reread,
+  });
+  if (!allowed) return <Alert tone="info">{t(LN.noStart)}</Alert>;
   const start = async () => {
     if (!run) return;
     setRefused(null);
     try {
-      const b = await run();
-      qc.setQueryData(buildKeys.one(org.id, b.id), b);
-      void qc.invalidateQueries({ queryKey: buildKeys.lists(org.id) });
+      await run();
+      // The step shows the build once the builds are read again.
+      await reread();
       toast({ title: t(started), tone: "success" });
-      await navigate({ to: paths.build(b.id) });
     } catch (e) {
       setRefused(e);
     }
@@ -1152,24 +1210,38 @@ function StepAction({
   const b = step.build;
   return (
     <>
-      {b && step.state !== "todo" ? (
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1" data-testid="step-build">
-          <span className={cn(step.state === "failed" && "text-destructive")}>
-            {step.state === "failed"
-              ? ((b.error ? failureText(b.error) : null) ?? t(LN.lastFailed))
-              : step.state === "running"
-                ? t(LN.inProgress)
-                : b.reviewStatus
-                  ? t(BS.review[b.reviewStatus])
-                  : t(BS.state[b.state])}
-          </span>
-          <Link to={paths.build(b.id)} className="ui-link">
-            {t(LN.openBuild)}
-          </Link>
+      {b && step.state === "running" ? (
+        <div
+          className="flex flex-col items-start gap-2"
+          data-testid="step-build"
+          data-state="running"
+        >
+          <p className="flex items-center gap-2 font-medium">
+            <Loader2 className="size-4 animate-spin text-info" aria-hidden="true" />
+            {t(b.promotes && b.state === "building" ? LN.sending : BS.state[b.state])}
+          </p>
+          <p className="text-muted-foreground">{t(LN.runningHelp)}</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setCancelling(true)}
+            data-testid="step-cancel"
+          >
+            <Ban aria-hidden="true" />
+            {t(LN.cancel)}
+          </Button>
+        </div>
+      ) : b && step.state === "failed" ? (
+        <div data-testid="step-build" data-state="failed">
+          <Alert tone="danger">{t(LN.failedHelp)}</Alert>
+        </div>
+      ) : b && step.state === "done" ? (
+        <p data-testid="step-build" data-state="done">
+          {b.reviewStatus ? t(BS.review[b.reviewStatus]) : t(BS.state[b.state])}
         </p>
       ) : null}
       {run && lacking.length ? (
-        <Alert tone="warning" title={t(BB.notReady)}>
+        <Alert tone="warning" title={t(LN.notReady)}>
           <RequirementList
             platform={platform}
             missing={lacking}
@@ -1178,7 +1250,13 @@ function StepAction({
           />
         </Alert>
       ) : refused ? (
-        <Alert tone="danger">{errorMessage(t, refused)}</Alert>
+        <StartRefusal
+          error={refused}
+          platform={platform}
+          appId={appId}
+          stepName={(id) => t(LN.step[id][platform])}
+          onOpen={onOpen}
+        />
       ) : null}
       {run && step.state !== "running" ? (
         <div>
@@ -1198,13 +1276,23 @@ function StepAction({
         onOpenChange={setAsking}
         title={t(title)}
         confirmLabel={t(confirmLabel)}
-        cancelLabel={t(BB.notNow)}
+        cancelLabel={t(LN.notNow)}
         onConfirm={start}
       >
         <div className="flex flex-col gap-3 text-sm" data-testid="step-confirmation">
           {children}
         </div>
       </ConfirmDialog>
+      <ConfirmDialog
+        open={cancelling}
+        onOpenChange={setCancelling}
+        title={t(LN.cancelTitle)}
+        description={t(LN.cancelBody)}
+        confirmLabel={t(LN.cancelConfirm)}
+        cancelLabel={t(LN.keep)}
+        destructive
+        onConfirm={() => (b ? cancel.attempt(b.id) : undefined)}
+      />
     </>
   );
 }

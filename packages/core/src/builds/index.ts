@@ -66,3 +66,9 @@ export {
   type BuildServiceDeps,
 } from "./service.ts";
 export { API_PROBE_TIMEOUT_MS, probeApiAddress, type ApiProbeFetch } from "./api-probe.ts";
+export {
+  storeRefused,
+  type StoreCheck,
+  type StoreCheckInput,
+  type StoreRefusal,
+} from "./store-check.ts";

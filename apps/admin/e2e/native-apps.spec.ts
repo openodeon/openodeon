@@ -1,7 +1,7 @@
 // The native apps' screens: a notification drafted, counted, sent and reported
 // through the fake push transport; push credentials entered without their secret ever showing
 // again; the app's public link shared once it has an id; the builds screen's steps and a build
-// started until it waits for a machine; a build machine's token shown once and revoked.
+// started, listed while it waits; a build machine's token shown once and revoked.
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { base, ownerEmail, signIn, turnOn, url } from "./helpers.ts";
@@ -166,7 +166,7 @@ test("push credentials are checked in the browser and their secrets never shown 
   await expect(page.locator("body")).not.toContainText(body);
 });
 
-test("the builds screen says what each platform lacks, and a started build waits for a machine", async ({
+test("the builds screen says what each platform lacks, and lists a started build", async ({
   page,
 }) => {
   const fx = await createEvent(page, `bd-${Date.now().toString(36)}`);
@@ -211,24 +211,16 @@ test("the builds screen says what each platform lacks, and a started build waits
     .click();
   await expect(ios.getByTestId("step-needs")).toContainText("Build for TestFlight first");
   await expect(ios.getByTestId("step-run-review")).toHaveCount(0);
-  // No store account here, so no build of a step starts: a dry run, which only the API drafts,
-  // is started by a person from its page.
+  // No store account here, so no build of a step starts. A dry run, which only the API makes,
+  // shows among the event's builds while it waits, and has no page of its own.
   const draft = await ok<{ id: string }>(
     await page.request.post(`${base()}/v1/builds?event=${fx.eventId}`, {
       data: { platform: "ios", dryRun: true },
     }),
   );
-  await page.goto(url(`${fx.app}/builds/${draft.id}`));
-  await page.getByTestId("build-start").click();
-  const confirm = page.getByRole("alertdialog", { name: "Start this build?" });
-  await expect(confirm.getByTestId("build-start-confirmation")).toContainText(
-    "of the app org.e2e.app from shell",
-  );
-  await confirm.getByRole("button", { name: "Start the dry run" }).click();
-  await expect(page.locator("header [data-state=requested]")).toBeVisible();
-  await expect(page.getByTestId("build-log")).toContainText(
-    "Lines appear here once a build machine takes the build.",
-  );
-  await expect(page.getByTestId("manifest-summary")).toContainText("org.e2e.app");
-  await expect(page.getByTestId("build-cancel")).toBeVisible();
+  await ok(await page.request.post(`${base()}/v1/builds/${draft.id}/start`));
+  await page.goto(url(`${fx.app}/builds`));
+  const row = page.getByTestId("build-row");
+  await expect(row.locator("[data-state=requested]")).toHaveText("Waiting to start");
+  await expect(row.getByRole("link")).toHaveCount(0);
 });

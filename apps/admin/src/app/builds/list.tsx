@@ -1,26 +1,13 @@
 /**
  * The event's app builds. On top, a card for each platform with how far it is on its way to
- * its store and the link to its steps (lanes.tsx); below, every build: newest first, by platform and state, each with its version and
- * build number, where it goes, who started it and when. Drafts, from a person or an AI agent, wait
- * here for a person to start them. Read again every few seconds while one is in progress.
+ * its store and the link to its steps (lanes.tsx), where builds are started; below, every build
+ * there was: newest first, each with its version and build number, how it ended or where it is,
+ * where it goes, who started it and when. Read again every few seconds while one is in progress.
  */
 import { msg } from "@openodeon/i18n";
-import {
-  Alert,
-  Badge,
-  Button,
-  EmptyState,
-  Select,
-  Table,
-  TBody,
-  Td,
-  Th,
-  THead,
-  Tr,
-} from "@openodeon/ui";
+import { Alert, Badge, EmptyState, Select, Table, TBody, Td, Th, THead, Tr } from "@openodeon/ui";
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { Hammer, Plus } from "lucide-react";
+import { Hammer } from "lucide-react";
 import type { AppIdentity } from "@openodeon/sdk";
 import { useMemo, useState } from "react";
 import { useInstanceAdmin } from "../../auth/instance.ts";
@@ -29,36 +16,25 @@ import { useEventCtx } from "../../content/context.tsx";
 import { useFormat } from "../../i18n/format.ts";
 import { useT } from "../../i18n/i18n.tsx";
 import { DL, ListError, ListFooter } from "../../lists/data-list.tsx";
-import {
-  FilterBar,
-  PageHeader,
-  PrimaryActionButton,
-  useDocumentTitle,
-  Loading,
-} from "../../shell/page.tsx";
+import { FilterBar, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { useMemberNames } from "../../site/publish/versions.tsx";
 import { appIdentityQuery } from "../queries.ts";
 import { AI } from "../settings/identity.tsx";
 import { PlatformMark } from "../settings/platform-icons.tsx";
 import { ShareApp } from "../settings/share-app.tsx";
 import { AS } from "../settings/shared.tsx";
-import { useAppPaths } from "../shell/paths.ts";
-import { sitePaths } from "../../site/publish/paths.ts";
 import { BuildLanes } from "./lanes.tsx";
-import { isFinal, type BuildState } from "./model.ts";
+import { isFinal } from "./model.ts";
 import { buildsQuery } from "./queries.ts";
 import { BS, BuildStateBadge } from "./strings.tsx";
 
 export const BL = {
   ring: msg("admin.app.builds.ring", "Rollout ring: {ring}"),
   platform: msg("admin.app.builds.col.platform", "Platform"),
-  new: msg("admin.app.builds.new", "New build"),
   allPlatforms: msg("admin.app.builds.all_platforms", "All platforms"),
-  allStates: msg("admin.app.builds.all_states", "All states"),
   colBuild: msg("admin.app.builds.col.build", "Build"),
   colState: msg("admin.app.builds.col.state", "State"),
   colTarget: msg("admin.app.builds.col.target", "For"),
-  colShell: msg("admin.app.builds.col.shell", "Shell"),
   colStarted: msg("admin.app.builds.col.started", "Started"),
   versionBuild: msg("admin.app.builds.version_build", "{version} ({build})"),
   versionPending: msg("admin.app.builds.version_pending", "Version set at start"),
@@ -68,72 +44,11 @@ export const BL = {
   empty: msg("admin.app.builds.empty", "No build yet."),
   emptyHint: msg("admin.app.builds.empty_hint", "The steps above make the builds one by one."),
   history: msg("admin.app.builds.history", "All builds"),
-  apiRefusedTitle: msg(
-    "admin.app.builds.api_refused.title",
-    "Your domain does not answer the app's requests",
-  ),
-  apiRefused: {
-    unreachable: msg(
-      "admin.app.builds.api_refused.unreachable",
-      "The app would call {url}, which could not be reached ({detail}).",
-    ),
-    status: msg(
-      "admin.app.builds.api_refused.status",
-      "The app would call {url}, which answered {status} instead of the event.",
-    ),
-    not_this_event: msg(
-      "admin.app.builds.api_refused.not_this_event",
-      "The app would call {url}, which answers, but not with this event from this install.",
-    ),
-  },
-  apiRefusedFix: msg(
-    "admin.app.builds.api_refused.fix",
-    "If a proxy or CDN of yours serves the domain, check that it passes /_/api on to this install; if none does, tell the operator. Or remove the domain: the app then calls this install directly. The build starts once the domain answers.",
-  ),
-  apiDomains: msg("admin.app.builds.api_domains", "Open the domains"),
   apiBuiltElsewhere: msg(
     "admin.app.builds.api_built_elsewhere",
     "Apps already in stores were built on {url}. They move to {next} by themselves once it answers there.",
   ),
 };
-
-/**
- * A build that did not start because the event's domain did not answer the event's pointer
- * (`api_domain_unreachable`): what failed, and the fix.
- */
-export function ApiDomainRefusal({ details }: { details: Record<string, unknown> }) {
-  const t = useT();
-  const { org, can } = useOrg();
-  const ctx = useEventCtx();
-  const reason =
-    details.reason === "status" || details.reason === "not_this_event"
-      ? details.reason
-      : "unreachable";
-  return (
-    <Alert
-      tone="danger"
-      title={t(BL.apiRefusedTitle)}
-      action={
-        can("settings:manage") ? (
-          <Button asChild size="sm" variant="outline">
-            <Link to={sitePaths(org.slug, ctx.event.slug, ctx.edition?.id ?? "").domains}>
-              {t(BL.apiDomains)}
-            </Link>
-          </Button>
-        ) : undefined
-      }
-    >
-      <p data-testid="build-api-refused">
-        {t(BL.apiRefused[reason], {
-          url: String(details.url ?? ""),
-          detail: String(details.detail ?? ""),
-          status: String(details.status ?? ""),
-        })}
-      </p>
-      <p>{t(BL.apiRefusedFix)}</p>
-    </Alert>
-  );
-}
 
 /**
  * A note when uploaded builds have another API address than a build started now: the event's
@@ -146,33 +61,19 @@ export function ApiAddressNotice({ api: a }: { api: AppIdentity["api"] }) {
   return old ? <Alert>{t(BL.apiBuiltElsewhere, { url: old, next: a.url })}</Alert> : null;
 }
 
-const STATES: BuildState[] = [
-  "draft",
-  "requested",
-  "claimed",
-  "building",
-  "built",
-  "uploaded",
-  "failed",
-  "cancelled",
-];
-
 export function BuildsScreen() {
   const instanceAdmin = useInstanceAdmin();
   const t = useT();
   const f = useFormat();
-  const { org, can } = useOrg();
+  const { org } = useOrg();
   const ctx = useEventCtx();
-  const paths = useAppPaths();
   const memberName = useMemberNames();
   useDocumentTitle(t(BS.title));
   const [platform, setPlatform] = useState("");
-  const [state, setState] = useState("");
   const identity = useQuery(appIdentityQuery(org.id, ctx.event.id));
   const params = {
     event: ctx.event.id,
     ...(platform ? { platform: platform as "ios" | "android" } : {}),
-    ...(state ? { state: state as BuildState } : {}),
   };
   const q = useInfiniteQuery({
     ...buildsQuery(org.id, params),
@@ -195,16 +96,6 @@ export function BuildsScreen() {
           ) : undefined
         }
         actions={<ShareApp />}
-        primaryAction={
-          can("builds:write") ? (
-            <PrimaryActionButton asChild>
-              <Link to={paths.build("new")} data-testid="build-new">
-                <Plus aria-hidden="true" />
-                <span>{t(BL.new)}</span>
-              </Link>
-            </PrimaryActionButton>
-          ) : null
-        }
       />
       <div className="flex flex-col gap-3">
         {identity.data ? <ApiAddressNotice api={identity.data.api} /> : null}
@@ -221,19 +112,6 @@ export function BuildsScreen() {
             <option value="ios">{t(AS.ios)}</option>
             <option value="android">{t(AS.android)}</option>
           </Select>
-          <Select
-            aria-label={t(BL.colState)}
-            value={state}
-            onChange={(e) => setState(e.target.value)}
-            className="w-auto"
-          >
-            <option value="">{t(BL.allStates)}</option>
-            {STATES.map((s) => (
-              <option key={s} value={s}>
-                {t(BS.state[s])}
-              </option>
-            ))}
-          </Select>
         </FilterBar>
         {q.isLoading ? (
           <Loading shape="table" />
@@ -242,8 +120,8 @@ export function BuildsScreen() {
         ) : items.length === 0 ? (
           <EmptyState
             icon={<Hammer />}
-            title={platform || state ? t(DL.noMatch) : t(BL.empty)}
-            description={platform || state ? undefined : t(BL.emptyHint)}
+            title={platform ? t(DL.noMatch) : t(BL.empty)}
+            description={platform ? undefined : t(BL.emptyHint)}
           />
         ) : (
           <>
@@ -253,7 +131,6 @@ export function BuildsScreen() {
                   <Th>{t(BL.colBuild)}</Th>
                   <Th>{t(BL.colState)}</Th>
                   <Th className="hidden md:table-cell">{t(BL.colTarget)}</Th>
-                  <Th className="hidden lg:table-cell">{t(BL.colShell)}</Th>
                   <Th>{t(BL.colStarted)}</Th>
                 </Tr>
               </THead>
@@ -263,17 +140,14 @@ export function BuildsScreen() {
                   return (
                     <Tr key={b.id} data-testid="build-row">
                       <Td className="min-w-44">
-                        <Link
-                          to={paths.build(b.id)}
-                          className="flex items-center gap-2 font-medium text-foreground underline-offset-4 hover:underline"
-                        >
+                        <span className="flex items-center gap-2 font-medium">
                           <PlatformMark platform={b.platform} />
                           <span className="tabular-nums">
                             {b.version && b.buildNumber !== null
                               ? t(BL.versionBuild, { version: b.version, build: b.buildNumber })
                               : (b.version ?? t(BL.versionPending))}
                           </span>
-                        </Link>
+                        </span>
                       </Td>
                       <Td>
                         <span className="flex flex-wrap items-center gap-1.5">
@@ -290,7 +164,6 @@ export function BuildsScreen() {
                       <Td className="hidden md:table-cell">
                         {b.dryRun ? "–" : t(BS.target[b.target])}
                       </Td>
-                      <Td className="hidden font-mono text-xs lg:table-cell">{b.shellVersion}</Td>
                       <Td className="text-sm whitespace-nowrap text-muted-foreground">
                         {b.requestedAt
                           ? who

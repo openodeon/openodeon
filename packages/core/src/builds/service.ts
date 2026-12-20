@@ -65,7 +65,14 @@ import {
 import { isoSql, trimInstant } from "../time.ts";
 import { runRead, runWrite, type WriteScope } from "../write/path.ts";
 import { androidFirebaseOf } from "../push/credentials.ts";
-import { credentialRefs, readAppMedia, readIdentityRow, requireEvent } from "./apps.ts";
+import {
+  credentialRefs,
+  openStoreCredentials,
+  readAppMedia,
+  readIdentityRow,
+  requireEvent,
+} from "./apps.ts";
+import { storeCheckInput, type StoreCheck } from "./store-check.ts";
 import {
   buildDraftInputSchema,
   buildDraftUpdateSchema,
@@ -141,6 +148,11 @@ export interface BuildServiceDeps {
    * (`probeApiAddress`); `fetch` by default.
    */
   apiFetch?: ApiProbeFetch;
+  /**
+   * Asks the store whether it takes the event's credential and has the app, before a real build
+   * or a promotion is queued (`store-check.ts`). Absent: no store is asked.
+   */
+  storeCheck?: StoreCheck;
   /** The clock, for tests. */
   now?(): Date;
 }
@@ -282,6 +294,16 @@ export function buildOf(r: BuildRow, artifacts: Build["artifacts"] = []): Build 
     finishedAt: t(r.finished_at),
   };
 }
+
+/**
+ * A build that can be sent for review: one the store has, in TestFlight or on the Play testing
+ * track, where a person put the file of a built Android `file` build.
+ */
+const promotable = (b: BuildRow) =>
+  !b.dry_run &&
+  b.promotes === null &&
+  ((b.state === "uploaded" && b.target === "internal") ||
+    (b.platform === "android" && b.state === "built" && b.target === "file"));
 
 export async function readBuildRow(tx: Tx, id: string, lock = false): Promise<BuildRow | null> {
   if (!uuid.safeParse(id).success) return null;
@@ -556,8 +578,31 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
   }
 
   /**
+   * Asks the store about the credentials a build or a promotion would use (`deps.storeCheck`),
+   * which throws `store_refused`. The credentials are opened for the call and kept nowhere.
+   */
+  async function checkStore(
+    ctx: CallerContext,
+    eventId: string,
+    platform: BuildPlatform,
+    appId: string,
+    uploads: boolean,
+  ): Promise<void> {
+    if (!deps.storeCheck) return;
+    const kinds = uploads ? PLATFORM_CREDENTIALS[platform] : buildCredentials(platform, "file");
+    if (!kinds.length) return;
+    const opened = await runRead(db, ctx, (tx) =>
+      openStoreCredentials(tx, box, ctx.orgId, eventId, kinds),
+    );
+    const input = storeCheckInput(platform, appId, uploads, opened);
+    // Outside a transaction: a call to a store holds no row.
+    if (input) await deps.storeCheck(input);
+  }
+
+  /**
    * Everything a started build is made of, read before its transaction. Throws `build_incomplete`
-   * with the fields still missing.
+   * with the fields still missing, and `store_refused` when the store does not take the event's
+   * credential or lacks the app.
    */
   async function prepare(ctx: CallerContext, id: string) {
     const ready = await runRead(db, ctx, async (tx) => {
@@ -595,6 +640,9 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       }
     }
     if (missing.length) throw new ServiceError("build_incomplete", 409, { missing });
+    if (!row.dry_run) {
+      await checkStore(ctx, row.event_id, row.platform, appId!, row.target !== "file");
+    }
 
     const apiUrl = ready.api.url;
     // An app built on the event's domain calls it for its whole life: the domain answers the
@@ -916,19 +964,28 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       // Refused before anything is read, and recorded like any refusal.
       await runRead(db, ctx, async () => null, "builds:start");
       await requireActive(db, ctx.orgId);
+      // The store is asked before anything is written. What the write below refuses (a build
+      // that is not there, has no manifest, or lacks a credential) it refuses in its own words.
+      const asked = await runRead(db, ctx, async (tx) => {
+        const from = await readBuildRow(tx, id);
+        if (!from) return null;
+        const [stored] = (await tx.execute(sql`SELECT manifest FROM builds WHERE id = ${id}`))
+          .rows as { manifest: BuildManifest | null }[];
+        const creds = await credentialRefs(tx, box, from.event_id);
+        const readable = PLATFORM_CREDENTIALS[from.platform].every((k) => creds.get(k)?.readable);
+        return promotable(from) && stored?.manifest && readable
+          ? { from, appId: stored.manifest.identity.appId }
+          : null;
+      });
+      if (asked) {
+        await checkStore(ctx, asked.from.event_id, asked.from.platform, asked.appId, true);
+      }
       const promotion = await runWrite(db, ctx, "builds:start", async (w) => {
         // The lock makes two promotions of one build wait for each other.
         const from = await readBuildRow(w.tx, id, true);
         if (!from) throw new ServiceError("not_found", 404);
         await assertProduct(w.tx, from.event_id, "app");
-        // The store has it: in TestFlight or on the Play testing track, where a person put the
-        // file of a built Android `file` build.
-        const inStore =
-          (from.state === "uploaded" && from.target === "internal") ||
-          (from.platform === "android" && from.state === "built" && from.target === "file");
-        if (from.dry_run || from.promotes !== null || !inStore) {
-          throw new ServiceError("build_not_promotable", 409);
-        }
+        if (!promotable(from)) throw new ServiceError("build_not_promotable", 409);
         // A promotion that failed or was cancelled may be tried again.
         const [other] = (
           await w.tx.execute(sql`

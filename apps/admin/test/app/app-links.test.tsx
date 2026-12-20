@@ -6,7 +6,7 @@
  * QR code, stores, the hosts the latest builds claim, and the event without an app.
  */
 import type { AppIdentity } from "@openodeon/sdk";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
@@ -16,9 +16,20 @@ import {
   identityPatch,
 } from "../../src/app/settings/identity.tsx";
 import { ShareApp } from "../../src/app/settings/share-app.tsx";
-import { ApiAddressNotice, ApiDomainRefusal } from "../../src/app/builds/list.tsx";
+import { ApiAddressNotice } from "../../src/app/builds/list.tsx";
+import { StartRefusal } from "../../src/app/builds/refusals.tsx";
+import { OdeonApiError } from "../../src/api/client.ts";
 import { renderInApp } from "../render.tsx";
 import { serve, type Served } from "../site/publish/serve.ts";
+
+/** A start the server refused, as the API client throws it. */
+const refusal = (error: { code: string } & Record<string, unknown>) =>
+  new OdeonApiError({
+    status: 409,
+    body: { error },
+    method: "POST",
+    url: "/v1/builds/b/start",
+  });
 
 const FP =
   "14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5";
@@ -306,8 +317,17 @@ describe("where a build's app reaches the API", () => {
 
   it("says why a build on the domain did not start, and how to fix it", async () => {
     renderInApp(
-      <ApiDomainRefusal
-        details={{ url: "https://lakefest.example/_/api", reason: "status", status: 404 }}
+      <StartRefusal
+        error={refusal({
+          code: "api_domain_unreachable",
+          url: "https://lakefest.example/_/api",
+          reason: "status",
+          status: 404,
+        })}
+        platform="ios"
+        appId="org.lake.app"
+        stepName={(id) => id}
+        onOpen={() => {}}
       />,
       { router: true },
     );
@@ -318,6 +338,35 @@ describe("where a build's app reaches the API", () => {
     expect(screen.getByRole("link", { name: "Open the domains" }).getAttribute("href")).toMatch(
       /\/site\/domains$/,
     );
+  });
+
+  it("says what a store refused, and opens the step that sets it right", async () => {
+    const opened: string[] = [];
+    const show = (platform: "ios" | "android", store: string, reason: string) =>
+      renderInApp(
+        <StartRefusal
+          error={refusal({ code: "store_refused", store, reason })}
+          platform={platform}
+          appId="org.lake.app"
+          stepName={(id) => (id === "connect" ? "Connect Apple" : "First upload, by hand")}
+          onOpen={(id) => opened.push(id)}
+        />,
+        { router: true },
+      );
+    const apple = show("ios", "apple", "app");
+    expect((await screen.findByTestId("build-store-refused")).textContent).toBe(
+      "App Store Connect has no app with the bundle id org.lake.app. Create it there yourself: New App. Apple lets nobody else do this.",
+    );
+    expect(screen.getByText("Apple is not ready for this build")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Fix it in Connect Apple" }));
+    apple.unmount();
+    // On Android the app reaches Play by its first upload.
+    show("android", "play", "app");
+    expect((await screen.findByTestId("build-store-refused")).textContent).toMatch(
+      /^Google Play has no app with the application id org\.lake\.app/,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Fix it in First upload, by hand" }));
+    expect(opened).toEqual(["connect", "first"]);
   });
 
   it("says nothing on the event's domain, and notes builds made before it", async () => {

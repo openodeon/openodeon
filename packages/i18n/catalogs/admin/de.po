@@ -220,17 +220,8 @@ msgstr "Typen"
 msgid "admin.activity_types.types_help"
 msgstr "Jeder Beitrag kann einen Typ haben: seine Felder und die Rollen seiner Mitwirkenden. Ziehen Sie, um die Reihenfolge in Listen zu ändern."
 
-msgid "admin.app.builds.advanced"
-msgstr "Versionen und Build-Nummer"
-
-msgid "admin.app.builds.advanced_help"
-msgstr "Jeder Wert hat eine Vorgabe, die für die meisten Builds passt. Ändern Sie einen nur, wenn ein Store es verlangt."
-
 msgid "admin.app.builds.all_platforms"
 msgstr "Alle Plattformen"
-
-msgid "admin.app.builds.all_states"
-msgstr "Alle Status"
 
 msgid "admin.app.builds.all_steps"
 msgstr "Alle Schritte für {platform} sind erledigt."
@@ -256,29 +247,11 @@ msgstr "Ihre Domain beantwortet die Anfragen der App nicht"
 msgid "admin.app.builds.api_refused.unreachable"
 msgstr "Die App würde {url} aufrufen, das nicht erreichbar war ({detail})."
 
-msgid "admin.app.builds.artifacts"
-msgstr "Was gebaut wurde"
-
-msgid "admin.app.builds.artifacts_help"
-msgstr "Die Dateien bleiben auf dem Build-Rechner oder im Store; hier werden ihre Fingerabdrücke aufbewahrt. Ein Build, der als Datei zum Herunterladen erstellt wurde, bewahrt auch seine Store-Datei hier auf."
-
-msgid "admin.app.builds.attempts"
-msgstr "Versuch {count}"
-
-msgid "admin.app.builds.build_number"
-msgstr "Build-Nummer"
-
-msgid "admin.app.builds.build_number_help"
-msgstr "Leer: {next}, eins höher als der letzte Build für die Stores. Eine selbst gewählte Nummer muss höher sein."
-
 msgid "admin.app.builds.by_rollout"
 msgstr "Ein Rollout"
 
 msgid "admin.app.builds.cancel"
 msgstr "Build abbrechen"
-
-msgid "admin.app.builds.cancel_body"
-msgstr "Der Build-Rechner hält beim nächsten Schritt an. Nichts, was er gebaut hat, wird hochgeladen."
 
 msgid "admin.app.builds.cancel_confirm"
 msgstr "Abbrechen"
@@ -292,23 +265,8 @@ msgstr "Build abgebrochen."
 msgid "admin.app.builds.col.build"
 msgstr "Build"
 
-msgid "admin.app.builds.col.kind"
-msgstr "Art"
-
-msgid "admin.app.builds.col.name"
-msgstr "Datei"
-
 msgid "admin.app.builds.col.platform"
 msgstr "Plattform"
-
-msgid "admin.app.builds.col.sha"
-msgstr "SHA-256"
-
-msgid "admin.app.builds.col.shell"
-msgstr "App-Shell"
-
-msgid "admin.app.builds.col.size"
-msgstr "Größe"
 
 msgid "admin.app.builds.col.started"
 msgstr "Gestartet"
@@ -319,32 +277,8 @@ msgstr "Status"
 msgid "admin.app.builds.col.target"
 msgstr "Für"
 
-msgid "admin.app.builds.create"
-msgstr "Entwurf erstellen"
-
-msgid "admin.app.builds.created"
-msgstr "Entwurf erstellt."
-
-msgid "admin.app.builds.delete"
-msgstr "Löschen"
-
-msgid "admin.app.builds.delete_title"
-msgstr "Diesen Entwurf löschen?"
-
-msgid "admin.app.builds.deleted"
-msgstr "Entwurf gelöscht."
-
-msgid "admin.app.builds.discard"
-msgstr "Verwerfen"
-
 msgid "admin.app.builds.dry_run"
 msgstr "Testlauf"
-
-msgid "admin.app.builds.dry_run_field"
-msgstr "Testlauf"
-
-msgid "admin.app.builds.dry_run_help"
-msgstr "Baut ohne Signatur und lädt nichts hoch: kein Store-Konto nötig. So prüfen Sie, ob sich die App mit Ihren Inhalten bauen lässt."
 
 msgid "admin.app.builds.empty"
 msgstr "Noch kein Build."
@@ -352,182 +286,14 @@ msgstr "Noch kein Build."
 msgid "admin.app.builds.empty_hint"
 msgstr "Die Schritte oben erstellen die Builds nacheinander."
 
-msgid "admin.app.builds.failure"
-msgstr "Warum er fehlgeschlagen ist"
-
-msgid "admin.app.builds.failure.agent_error"
-msgstr "Der Build-Rechner ist auf einen unerwarteten Fehler gestoßen. Die Meldung steht im Log."
-
-msgid "admin.app.builds.failure.agent_stopped"
-msgstr "Die Build-Maschine wurde während des Builds gestoppt. Starten Sie einen neuen Build."
-
-msgid "admin.app.builds.failure.claim_expired"
-msgstr "Die Build-Rechner haben während des Builds dreimal nicht mehr geantwortet. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
-
-msgid "admin.app.builds.failure.credentials_missing"
-msgstr "Store-Zugangsdaten wurden nach dem Start des Builds entfernt. Richten Sie sie unter Store-Konten erneut ein und starten Sie einen neuen Build."
-
-msgid "admin.app.builds.failure.credentials_unreadable"
-msgstr "Store-Zugangsdaten müssen neu eingegeben werden (der Geheimschlüssel der Installation hat sich geändert). Ersetzen Sie sie unter Store-Konten."
-
-msgid "admin.app.builds.failure.dist_cert_not_stored"
-msgstr "Der Build hat ein neues Apple-Verteilungszertifikat erstellt und konnte es nicht speichern. Widerrufen Sie dieses Zertifikat im Apple-Entwicklerkonto und starten Sie dann einen neuen Build."
-
-msgid "admin.app.builds.failure.lane_build_failed"
-msgstr "Signieren oder Kompilieren ist fehlgeschlagen. Das Log nennt den Grund: oft ein Zertifikat, ein Profil oder die App-ID im Store-Konto."
-
-msgid "admin.app.builds.failure.lane_dry_run_failed"
-msgstr "Die App ließ sich nicht kompilieren. Das Ende des Logs nennt den Grund."
-
-msgid "admin.app.builds.failure.lane_promote_failed"
-msgstr "Der Store hat den Build nicht zur Prüfung angenommen. Das Log enthält seine Antwort: Oft ist der Store-Eintrag unvollständig oder der Build ist noch nicht beim Store."
-
-msgid "admin.app.builds.failure.lane_upload_failed"
-msgstr "Die App wurde gebaut, aber der Store hat den Upload abgelehnt. Das Log enthält die Antwort des Stores: oft eine bereits verwendete Build-Nummer oder ein fehlender App-Eintrag."
-
-msgid "admin.app.builds.failure.manifest_invalid"
-msgstr "Der Build-Rechner konnte das Manifest des Builds nicht lesen: Er läuft mit einer älteren Version als dieser Server. Informieren Sie den Betreiber."
-
-msgid "admin.app.builds.failure.manifest_mismatch"
-msgstr "Das Manifest, das der Build-Rechner erhalten hat, passte nicht zu seinem Fingerabdruck. Starten Sie einen neuen Build; passiert es wieder, informieren Sie den Betreiber."
-
-msgid "admin.app.builds.failure.rollout_stopped"
-msgstr "Das Rollout, zu dem er gehörte, wurde gestoppt, bevor ein Build-Rechner ihn übernommen hat."
-
-msgid "admin.app.builds.failure.toolchain_mismatch"
-msgstr "Auf dem Build-Rechner sind andere Versionen von Xcode, JDK, Node oder fastlane installiert, als der Build verlangt. Das Log nennt sie."
-
-msgid "admin.app.builds.failure.upload_key_not_stored"
-msgstr "Der Build hat einen neuen Android-Upload-Schlüssel erstellt und konnte ihn nicht speichern, deshalb hat er nichts signiert. Starten Sie einen neuen Build."
-
-msgid "admin.app.builds.failure.uploaded_not_recorded"
-msgstr "Der Build hat den Store erreicht, das konnte hier aber nicht vermerkt werden. Prüfen Sie ihn im Store-Konto, bevor Sie einen weiteren Build starten."
-
-msgid "admin.app.builds.failure_code"
-msgstr "Code: {code}"
-
-msgid "admin.app.builds.file_ready"
-msgstr "Die signierte Datei ist bereit. Laden Sie sie herunter und laden Sie sie in der Konsole des Stores hoch."
-
-msgid "admin.app.builds.from_agent"
-msgstr "Von einem KI-Agenten ({client}) für {person} vorbereitet, {when}. Er wartet darauf, dass ein Mensch ihn prüft und startet."
-
-msgid "admin.app.builds.from_api"
-msgstr "Über die API von {client} für {person} vorbereitet, {when}. Er wartet darauf, dass ein Mensch ihn startet."
-
 msgid "admin.app.builds.history"
 msgstr "Alle Builds"
-
-msgid "admin.app.builds.invalid.number"
-msgstr "Eine ganze Zahl größer als null."
-
-msgid "admin.app.builds.invalid.shell"
-msgstr "Drei Zahlen, z. B. 0.4.0."
-
-msgid "admin.app.builds.invalid.version"
-msgstr "Drei Zahlen, z. B. 1.4.0."
 
 msgid "admin.app.builds.keep"
 msgstr "Behalten"
 
-msgid "admin.app.builds.logs"
-msgstr "Log"
-
-msgid "admin.app.builds.logs.copied"
-msgstr "Log kopiert."
-
-msgid "admin.app.builds.logs.copy"
-msgstr "Log kopieren"
-
-msgid "admin.app.builds.logs.empty"
-msgstr "Noch keine Zeile."
-
-msgid "admin.app.builds.logs.ended"
-msgstr "Vollständig"
-
-msgid "admin.app.builds.logs.follow"
-msgstr "Dem Ende folgen"
-
-msgid "admin.app.builds.logs.lines"
-msgstr "{count, plural, one {# Zeile} other {# Zeilen}}"
-
-msgid "admin.app.builds.logs.live"
-msgstr "Live"
-
-msgid "admin.app.builds.logs.waiting"
-msgstr "Die Zeilen erscheinen hier, sobald ein Build-Rechner den Build übernimmt."
-
-msgid "admin.app.builds.m.api"
-msgstr "Synchronisiert von"
-
-msgid "admin.app.builds.m.app"
-msgstr "App"
-
-msgid "admin.app.builds.m.assets"
-msgstr "Bilder"
-
-msgid "admin.app.builds.m.content"
-msgstr "Inhalte"
-
-msgid "admin.app.builds.m.content_line"
-msgstr "{locales}; App-Version {version}; {files, plural, one {# Datei} other {# Dateien}}, {size}"
-
-msgid "admin.app.builds.m.content_line_default"
-msgstr "{locales}; die Standard-App des Festivals; {files, plural, one {# Datei} other {# Dateien}}, {size}"
-
-msgid "admin.app.builds.m.credential_line"
-msgstr "{name}, gespeichert {when}"
-
-msgid "admin.app.builds.m.credentials"
-msgstr "Zugangsdaten"
-
-msgid "admin.app.builds.m.fingerprint"
-msgstr "Fingerabdruck"
-
-msgid "admin.app.builds.m.icon"
-msgstr "Symbol"
-
-msgid "admin.app.builds.m.names"
-msgstr "Name unter dem Symbol"
-
-msgid "admin.app.builds.m.no_credentials"
-msgstr "Keine (ein Testlauf)"
-
-msgid "admin.app.builds.m.raw"
-msgstr "Das Manifest als JSON"
-
-msgid "admin.app.builds.m.ring"
-msgstr "Ring"
-
-msgid "admin.app.builds.m.splash"
-msgstr "Startbild"
-
-msgid "admin.app.builds.m.store"
-msgstr "Store"
-
-msgid "admin.app.builds.m.toolchain"
-msgstr "Werkzeuge"
-
-msgid "admin.app.builds.m.version_build"
-msgstr "Version"
-
-msgid "admin.app.builds.manifest"
-msgstr "Was eingeflossen ist"
-
-msgid "admin.app.builds.manifest_help"
-msgstr "Beim Start des Builds eingefroren, damit derselbe Build später erneut gebaut werden kann. Es nennt Zugangsdaten, nie ihre Werte."
-
-msgid "admin.app.builds.new"
-msgstr "Neuer Build"
-
-msgid "admin.app.builds.new_title"
-msgstr "Neuer Build"
-
 msgid "admin.app.builds.next_step"
 msgstr "Nächster Schritt: {step}"
-
-msgid "admin.app.builds.no_artifacts"
-msgstr "Noch nichts."
 
 msgid "admin.app.builds.no_start"
 msgstr "Nur Eigentümer und Admins der Organisation starten Builds, aus einer angemeldeten Sitzung."
@@ -541,29 +307,8 @@ msgstr "Dieser Build kann noch nicht starten. Es fehlt noch:"
 msgid "admin.app.builds.not_started"
 msgstr "Nicht gestartet"
 
-msgid "admin.app.builds.notes"
-msgstr "Versionshinweise"
-
-msgid "admin.app.builds.notes_help"
-msgstr "Werden von TestFlight und den Stores angezeigt, in jeder Sprache, in der Sie schreiben."
-
-msgid "admin.app.builds.notes_label"
-msgstr "Was ist neu"
-
-msgid "admin.app.builds.number_taken"
-msgstr "Build-Nummer vergeben: Die bisher höchste ist {highest}. Leeren Sie das Feld oder wählen Sie eine höhere."
-
-msgid "admin.app.builds.platform"
-msgstr "Plattform"
-
-msgid "admin.app.builds.progress"
-msgstr "Fortschritt"
-
 msgid "admin.app.builds.promotion"
 msgstr "Ohne neuen Build eingereicht"
-
-msgid "admin.app.builds.review"
-msgstr "Store-Prüfung"
 
 msgid "admin.app.builds.review.approved"
 msgstr "Freigegeben"
@@ -583,56 +328,20 @@ msgstr "Abgelehnt"
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "Wartet auf Prüfung"
 
-msgid "admin.app.builds.review_updated"
-msgstr "Aktualisiert {when}"
-
-msgid "admin.app.builds.review_waiting"
-msgstr "Hochgeladen. Der Prüfstatus erscheint hier, sobald der Store ihn meldet."
-
 msgid "admin.app.builds.ring"
 msgstr "Rollout-Ring: {ring}"
-
-msgid "admin.app.builds.save"
-msgstr "Speichern"
-
-msgid "admin.app.builds.saved"
-msgstr "Entwurf gespeichert."
-
-msgid "admin.app.builds.saving"
-msgstr "Wird gespeichert…"
-
-msgid "admin.app.builds.shell_help"
-msgstr "Die Version der openodeon-App, die der Build nennt, z. B. 0.4.0. Leer: die Version, mit der diese Installation läuft."
-
-msgid "admin.app.builds.shell_version"
-msgstr "Version der App-Shell"
-
-msgid "admin.app.builds.someone"
-msgstr "jemand"
-
-msgid "admin.app.builds.start"
-msgstr "Build starten…"
 
 msgid "admin.app.builds.start_confirm"
 msgstr "Starten"
 
-msgid "admin.app.builds.start_confirm_dry"
-msgstr "Testlauf starten"
-
-msgid "admin.app.builds.start_dry"
-msgstr "Ein Build-Rechner baut {platform}-Version {version} der App {appId} aus der App-Shell {shell}, ohne Signatur. Nichts wird hochgeladen."
-
 msgid "admin.app.builds.start_freeze"
 msgstr "Der Build übernimmt die App, ihr Design und ihre Inhalte so, wie sie jetzt veröffentlicht sind. Spätere Änderungen brauchen einen neuen Build."
-
-msgid "admin.app.builds.start_real"
-msgstr "Ein Build-Rechner baut {platform}-Version {version} ({build}) der App {appId} aus der App-Shell {shell}, signiert sie mit Ihrem Store-Konto und lädt sie zu {target} hoch."
 
 msgid "admin.app.builds.start_title"
 msgstr "Diesen Build starten?"
 
 msgid "admin.app.builds.started"
-msgstr "Build gestartet: Er wartet auf einen Build-Rechner."
+msgstr "Build gestartet."
 
 msgid "admin.app.builds.started_by"
 msgstr "{who}, {when}"
@@ -647,7 +356,7 @@ msgid "admin.app.builds.state.cancelled"
 msgstr "Abgebrochen"
 
 msgid "admin.app.builds.state.claimed"
-msgstr "Von einem Build-Rechner übernommen"
+msgstr "Startet"
 
 msgid "admin.app.builds.state.draft"
 msgstr "Entwurf"
@@ -656,28 +365,40 @@ msgid "admin.app.builds.state.failed"
 msgstr "Fehlgeschlagen"
 
 msgid "admin.app.builds.state.requested"
-msgstr "Wartet auf einen Build-Rechner"
+msgstr "Wartet auf den Start"
 
 msgid "admin.app.builds.state.uploaded"
 msgstr "Hochgeladen"
 
-msgid "admin.app.builds.step.building"
-msgstr "Wird gebaut"
+msgid "admin.app.builds.store_refused.apple"
+msgstr "Apple ist für diesen Build noch nicht bereit"
 
-msgid "admin.app.builds.step.claimed"
-msgstr "Übernommen von {agent}"
+msgid "admin.app.builds.store_refused.apple.access"
+msgstr "Apple akzeptiert Ihren App Store Connect API-Schlüssel, aber der Schlüssel darf das nicht tun. Erstellen Sie einen Team-Schlüssel mit der Rolle App Manager und hinterlegen Sie ihn hier."
 
-msgid "admin.app.builds.step.claimed_any"
-msgstr "Von einem Build-Rechner übernommen"
+msgid "admin.app.builds.store_refused.apple.app"
+msgstr "In App Store Connect gibt es keine App mit der Bundle-ID {appId}. Legen Sie sie dort selbst an: Neue App. Apple lässt das niemand anderen tun."
 
-msgid "admin.app.builds.step.draft"
-msgstr "Vorbereitet"
+msgid "admin.app.builds.store_refused.apple.bundle_id"
+msgstr "Apple kennt keinen Identifier für die Bundle-ID {appId}. Registrieren Sie sie zuerst bei Apple."
 
-msgid "admin.app.builds.step.requested"
-msgstr "Gestartet"
+msgid "admin.app.builds.store_refused.apple.key"
+msgstr "Apple akzeptiert Ihren App Store Connect API-Schlüssel nicht. Er wurde möglicherweise widerrufen, oder die Issuer-ID oder die Schlüssel-ID gehört nicht zu diesem Schlüssel. Erstellen Sie einen neuen Schlüssel und hinterlegen Sie ihn hier."
 
-msgid "admin.app.builds.target"
-msgstr "Hochladen zu"
+msgid "admin.app.builds.store_refused.open"
+msgstr "In {step} beheben"
+
+msgid "admin.app.builds.store_refused.play"
+msgstr "Google Play ist für diesen Build noch nicht bereit"
+
+msgid "admin.app.builds.store_refused.play.access"
+msgstr "Google Play lässt Ihr Dienstkonto diese App nicht veröffentlichen. Laden Sie in der Play Console unter Nutzer und Berechtigungen dessen Adresse ein, mit dem Recht, in Test-Tracks zu veröffentlichen, und prüfen Sie, ob in Google Cloud die Google Play Android Developer API aktiviert ist."
+
+msgid "admin.app.builds.store_refused.play.app"
+msgstr "Google Play kennt keine App mit der Anwendungs-ID {appId} oder hat ihre erste Datei noch nicht erhalten. Legen Sie die App in der Play Console an und laden Sie die erste Datei von Hand hoch."
+
+msgid "admin.app.builds.store_refused.play.key"
+msgstr "Google akzeptiert den Schlüssel Ihres Dienstkontos nicht. Der Schlüssel oder das Konto wurde möglicherweise gelöscht. Erstellen Sie einen neuen JSON-Schlüssel und hinterlegen Sie ihn hier."
 
 msgid "admin.app.builds.target.android.file"
 msgstr "eine signierte Datei zum Herunterladen, die nirgends hochgeladen wird"
@@ -706,35 +427,11 @@ msgstr "App-Store-Prüfung"
 msgid "admin.app.builds.target.store"
 msgstr "Store-Prüfung"
 
-msgid "admin.app.builds.title"
-msgstr "{platform} {version}"
-
-msgid "admin.app.builds.title_draft"
-msgstr "{platform}-Build"
-
-msgid "admin.app.builds.to_steps"
-msgstr "Zurück zu den Schritten"
-
-msgid "admin.app.builds.unsaved"
-msgstr "Ungespeicherte Änderungen"
-
-msgid "admin.app.builds.version"
-msgstr "Store-Version"
-
 msgid "admin.app.builds.version_build"
 msgstr "{version} ({build})"
 
-msgid "admin.app.builds.version_help"
-msgstr "Leer: {version}, aus Identität."
-
 msgid "admin.app.builds.version_pending"
 msgstr "Version wird beim Start festgelegt"
-
-msgid "admin.app.builds.what"
-msgstr "Was gebaut wird"
-
-msgid "admin.app.builds.where"
-msgstr "Wohin es geht"
 
 msgid "admin.app.conflict.screens"
 msgstr "Ansichten oder App-Einstellungen, die Sie bearbeitet haben, wurden von jemand anderem geändert."
@@ -1075,14 +772,17 @@ msgstr "Wählen Sie die Anwendungs-ID selbst, etwa org.myfestival.app. Der erste
 msgid "admin.app.lanes.basics.ios"
 msgstr "Wählen Sie die Bundle-ID selbst, etwa org.myfestival.app. Im nächsten Schritt wird sie bei Apple registriert. Sobald die App im Store ist, lässt sie sich nicht mehr ändern."
 
+msgid "admin.app.lanes.cancel_body"
+msgstr "Er wird gestoppt, und nichts davon wird hochgeladen."
+
 msgid "admin.app.lanes.confirm.file"
-msgstr "Ein Build-Rechner baut die {platform}-App {appId}, Version {version} ({build}), signiert sie mit Ihrem Upload-Schlüssel und bewahrt die Datei hier zum Herunterladen auf. Nichts wird hochgeladen."
+msgstr "Die {platform}-App {appId}, Version {version} ({build}), wird gebaut, mit Ihrem Upload-Schlüssel signiert und als Datei hier zum Herunterladen aufbewahrt. Nichts wird hochgeladen."
 
 msgid "admin.app.lanes.confirm.real"
-msgstr "Ein Build-Rechner baut die {platform}-App {appId}, Version {version} ({build}), signiert sie mit Ihrem Store-Konto und lädt sie zu {target} hoch."
+msgstr "Die {platform}-App {appId}, Version {version} ({build}), wird gebaut, mit Ihrem Store-Konto signiert und zu {target} hochgeladen."
 
 msgid "admin.app.lanes.confirm.review"
-msgstr "Ein Build-Rechner reicht den {platform}-Build {version} ({build}), der bereits {where} liegt, zur Prüfung ein. Es wird nichts neu gebaut."
+msgstr "Der {platform}-Build {version} ({build}), der bereits {where} liegt, wird zur Prüfung eingereicht. Es wird nichts neu gebaut."
 
 msgid "admin.app.lanes.connect.android.account"
 msgstr "Aktivieren Sie in Google Cloud die Google Play Android Developer API und erstellen Sie ein Dienstkonto mit einem JSON-Schlüssel. Laden Sie in der Play Console unter Nutzer und Berechtigungen dessen Adresse ein, mit dem Recht, in Test-Tracks zu veröffentlichen. Hinterlegen Sie den Schlüssel hier."
@@ -1132,6 +832,9 @@ msgstr "Die Datei wird nicht mehr aufbewahrt: Ein späterer Build hat sie ersetz
 msgid "admin.app.lanes.failed"
 msgstr "Fehlgeschlagen"
 
+msgid "admin.app.lanes.failed_help"
+msgstr "Der Build ist fehlgeschlagen. Das liegt an nichts, was Sie hier eingerichtet haben. Starten Sie ihn erneut; schlägt er wieder fehl, informieren Sie den Betreiber."
+
 msgid "admin.app.lanes.first"
 msgstr "Google Play nimmt die erste Datei einer neuen App nur von einer Person an, nie von einem Build-Rechner. Bauen Sie die Datei, laden Sie sie herunter und laden Sie sie dann in der Play Console unter Testen, Interner Test, Neuen Release erstellen hoch. Die folgenden Builds werden für Sie hochgeladen."
 
@@ -1144,20 +847,11 @@ msgstr "Datei bauen"
 msgid "admin.app.lanes.help"
 msgstr "Jede Plattform hat ihre eigenen Schritte. Schließen Sie erst die eine Plattform ab, dann die andere, oder arbeiten Sie an beiden."
 
-msgid "admin.app.lanes.in_progress"
-msgstr "Ein Build dieses Schritts läuft."
-
-msgid "admin.app.lanes.last_failed"
-msgstr "Der letzte Build dieses Schritts ist fehlgeschlagen."
-
 msgid "admin.app.lanes.next"
 msgstr "Weiter"
 
 msgid "admin.app.lanes.not_started"
 msgstr "Nicht gestartet"
-
-msgid "admin.app.lanes.open_build"
-msgstr "Build öffnen"
 
 msgid "admin.app.lanes.optional"
 msgstr "Optional"
@@ -1193,13 +887,19 @@ msgid "admin.app.lanes.review_run"
 msgstr "Zur Prüfung einreichen"
 
 msgid "admin.app.lanes.review_sent"
-msgstr "Prüfung angefordert: Sie wartet auf einen Build-Rechner."
+msgstr "Prüfung angefordert."
 
 msgid "admin.app.lanes.review_title"
 msgstr "Diesen Build zur Prüfung einreichen?"
 
 msgid "admin.app.lanes.running"
 msgstr "Läuft"
+
+msgid "admin.app.lanes.running_help"
+msgstr "Das dauert eine Weile. Sie können diese Seite verlassen: Der Schritt zeigt das Ergebnis, wenn Sie zurückkommen."
+
+msgid "admin.app.lanes.sending"
+msgstr "Wird an den Store gesendet"
 
 msgid "admin.app.lanes.set_up"
 msgstr "{platform} einrichten"
@@ -4173,6 +3873,9 @@ msgstr "Die Quellsprache der Datei ist nicht die Standardsprache der Veranstaltu
 
 msgid "admin.error.source_required"
 msgstr "Ein Import-Verweis braucht seine Quelle."
+
+msgid "admin.error.store_refused"
+msgstr "Der Store ist für diesen Build noch nicht bereit: Er akzeptiert den Schlüssel Ihres Store-Kontos nicht, oder er hat die App noch nicht."
 
 msgid "admin.error.stripe_app_mode_mismatch"
 msgstr "Die App wurde in einem anderen Modus installiert als dem dieses Kontos. Beginnen Sie erneut und installieren Sie sie im Modus dieses Kontos."

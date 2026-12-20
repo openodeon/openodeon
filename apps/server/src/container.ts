@@ -112,6 +112,7 @@ import { createLogger, type Logger } from "./log.ts";
 import { createMailer, type Mailer } from "./mail.ts";
 import { deviceEmailCodeMail } from "./tickets-mail.ts";
 import { appleBundleIdRegistrar } from "./apple/bundle-ids.ts";
+import { storeCheck } from "./store-check.ts";
 import { productVersion } from "./mcp/version.ts";
 import {
   createMediaRuntime,
@@ -256,6 +257,8 @@ export interface ContainerOverrides {
   apiFetch?: (url: string, init: RequestInit) => Promise<Response>;
   /** Stands in for App Store Connect's API in tests. */
   appleFetch?: typeof fetch;
+  /** Stands in for Google's token endpoint and the Play Developer API in tests. */
+  googleFetch?: typeof fetch;
   /** The payment providers; Stripe's API by default. */
   paymentProviders?: PaymentProviders;
   /** The clock check-in decides and expires devices by; `Date.now` by default. */
@@ -512,6 +515,10 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     ...(buildWake ? { onRequested: (platform) => void buildWake(platform) } : {}),
     ...logos,
     ...(overrides.apiFetch ? { apiFetch: overrides.apiFetch } : {}),
+    storeCheck: storeCheck({
+      ...(overrides.appleFetch ? { appleFetch: overrides.appleFetch } : {}),
+      ...(overrides.googleFetch ? { googleFetch: overrides.googleFetch } : {}),
+    }),
     ...(publicMedia ? { mediaUrl: mediaUrls.url } : {}),
     ...(services.hooks.mapTiles?.url ? { mapTilesUrl: services.hooks.mapTiles.url } : {}),
     readFile: async (key) => {

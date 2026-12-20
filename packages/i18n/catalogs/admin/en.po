@@ -291,23 +291,11 @@ msgstr "Types"
 msgid "admin.activity_types.types_help"
 msgstr "Each activity can have a type: its fields and the roles of its participants. Drag to change the order lists show them in."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.advanced"
-msgstr "Versions and build number"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.advanced_help"
-msgstr "Each has a default that suits most builds. Change one only when a store asks for it."
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.all_platforms"
 msgstr "All platforms"
 
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.all_states"
-msgstr "All states"
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.all_steps"
 msgstr "Every step of {platform} is done."
 
@@ -315,71 +303,47 @@ msgstr "Every step of {platform} is done."
 msgid "admin.app.builds.api_built_elsewhere"
 msgstr "Apps already in stores were built on {url}. They move to {next} by themselves once it answers there."
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_domains"
 msgstr "Open the domains"
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_refused.fix"
 msgstr "If a proxy or CDN of yours serves the domain, check that it passes /_/api on to this install; if none does, tell the operator. Or remove the domain: the app then calls this install directly. The build starts once the domain answers."
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_refused.not_this_event"
 msgstr "The app would call {url}, which answers, but not with this event from this install."
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_refused.status"
 msgstr "The app would call {url}, which answered {status} instead of the event."
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_refused.title"
 msgstr "Your domain does not answer the app's requests"
 
-#: apps/admin/src/app/builds/list.tsx
+#: apps/admin/src/app/builds/refusals.tsx
 msgid "admin.app.builds.api_refused.unreachable"
 msgstr "The app would call {url}, which could not be reached ({detail})."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.artifacts"
-msgstr "What it built"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.artifacts_help"
-msgstr "The files stay on the build machine or in the store, and their fingerprints are kept here. A build made as a file to download keeps its store file here too."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.attempts"
-msgstr "Attempt {count}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.build_number"
-msgstr "Build number"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.build_number_help"
-msgstr "Empty: {next}, one more than the last build for the stores. A number you choose must be higher."
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.by_rollout"
 msgstr "A rollout"
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.cancel"
 msgstr "Cancel the build"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.cancel_body"
-msgstr "The build machine stops at its next step. Nothing it built is uploaded."
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.cancel_confirm"
 msgstr "Cancel it"
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.cancel_title"
 msgstr "Cancel this build?"
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.cancelled"
 msgstr "Build cancelled."
 
@@ -387,29 +351,9 @@ msgstr "Build cancelled."
 msgid "admin.app.builds.col.build"
 msgstr "Build"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.col.kind"
-msgstr "Kind"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.col.name"
-msgstr "File"
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.col.platform"
 msgstr "Platform"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.col.sha"
-msgstr "SHA-256"
-
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.col.shell"
-msgstr "Shell"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.col.size"
-msgstr "Size"
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.col.started"
@@ -423,41 +367,9 @@ msgstr "State"
 msgid "admin.app.builds.col.target"
 msgstr "For"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.create"
-msgstr "Create the draft"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.created"
-msgstr "Draft created."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.delete"
-msgstr "Delete"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.delete_title"
-msgstr "Delete this draft?"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.deleted"
-msgstr "Draft deleted."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.discard"
-msgstr "Discard"
-
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.dry_run"
 msgstr "Dry run"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.dry_run_field"
-msgstr "Dry run"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.dry_run_help"
-msgstr "Builds without signing and uploads nothing: no store account needed. The way to check the app builds with your content."
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.empty"
@@ -467,251 +379,27 @@ msgstr "No build yet."
 msgid "admin.app.builds.empty_hint"
 msgstr "The steps above make the builds one by one."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.failure"
-msgstr "Why it failed"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.agent_error"
-msgstr "The build machine hit an error it did not expect. The log has its message."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.agent_stopped"
-msgstr "The build machine was stopped while building it. Start a new build."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.claim_expired"
-msgstr "The build machines stopped answering three times while building it. Start a new build; if it happens again, tell the operator."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.credentials_missing"
-msgstr "A store credential was removed after the build started. Set it up again in Store accounts and start a new build."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.credentials_unreadable"
-msgstr "A store credential must be entered again (the install's secrets key changed). Replace it in Store accounts."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.dist_cert_not_stored"
-msgstr "The build made a new Apple distribution certificate and could not store it. Revoke that certificate in the Apple developer account, then start a new build."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.lane_build_failed"
-msgstr "Signing or compiling failed. The log says why: often a certificate, a profile or the app id in the store account."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.lane_dry_run_failed"
-msgstr "The app did not compile. The end of the log says why."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.lane_promote_failed"
-msgstr "The store refused to take the build for review. The log has its answer: often the listing is incomplete, or the build is not at the store yet."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.lane_upload_failed"
-msgstr "The app was built but the store refused the upload. The log has the store's answer: often a build number already used or a missing app record."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.manifest_invalid"
-msgstr "The build machine could not read the build's manifest: it runs an older version than this server. Tell the operator."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.manifest_mismatch"
-msgstr "The manifest the build machine received did not match its fingerprint. Start a new build; if it happens again, tell the operator."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.rollout_stopped"
-msgstr "The rollout it belonged to was stopped before a build machine took it."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.toolchain_mismatch"
-msgstr "The build machine has other versions of Xcode, the JDK, Node or fastlane than the build asks for. The log names them."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.upload_key_not_stored"
-msgstr "The build made a new Android upload key and could not store it, so it signed nothing. Start a new build."
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.failure.uploaded_not_recorded"
-msgstr "The build reached the store, but this could not be recorded here. Check it in the store account before starting another build."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.failure_code"
-msgstr "Code: {code}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.file_ready"
-msgstr "The signed file is ready. Download it and upload it in the store's console."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.from_agent"
-msgstr "Prepared by an AI agent ({client}) for {person}, {when}. It waits for a person to check it and start it."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.from_api"
-msgstr "Prepared through the API by {client} for {person}, {when}. It waits for a person to start it."
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.history"
 msgstr "All builds"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.invalid.number"
-msgstr "A whole number above zero."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.invalid.shell"
-msgstr "Three numbers, like 0.4.0."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.invalid.version"
-msgstr "Three numbers, like 1.4.0."
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.keep"
 msgstr "Keep it"
 
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs"
-msgstr "Log"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.copied"
-msgstr "Log copied."
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.copy"
-msgstr "Copy the log"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.empty"
-msgstr "No line yet."
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.ended"
-msgstr "Complete"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.follow"
-msgstr "Follow the end"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.lines"
-msgstr "{count, plural, one {# line} other {# lines}}"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.live"
-msgstr "Live"
-
-#: apps/admin/src/app/builds/logs.tsx
-msgid "admin.app.builds.logs.waiting"
-msgstr "Lines appear here once a build machine takes the build."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.api"
-msgstr "Syncs from"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.app"
-msgstr "App"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.assets"
-msgstr "Images"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.content"
-msgstr "Content"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.content_line"
-msgstr "{locales}; app version {version}; {files, plural, one {# file} other {# files}}, {size}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.content_line_default"
-msgstr "{locales}; the festival's default app; {files, plural, one {# file} other {# files}}, {size}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.credential_line"
-msgstr "{name}, saved {when}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.credentials"
-msgstr "Credentials"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.fingerprint"
-msgstr "Fingerprint"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.icon"
-msgstr "icon"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.names"
-msgstr "Name under the icon"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.no_credentials"
-msgstr "None (a dry run)"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.raw"
-msgstr "The manifest as JSON"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.ring"
-msgstr "Ring"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.splash"
-msgstr "launch image"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.store"
-msgstr "Store"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.toolchain"
-msgstr "Tools"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.m.version_build"
-msgstr "Version"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.manifest"
-msgstr "What went into it"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.manifest_help"
-msgstr "Frozen when the build started, so the same build can be made again later. It names credentials, never their values."
-
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.new"
-msgstr "New build"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.new_title"
-msgstr "New build"
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.next_step"
 msgstr "Next step: {step}"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.no_artifacts"
-msgstr "Nothing yet."
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.no_start"
 msgstr "Only the organization's owners and admins start builds, from a signed-in session."
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.not_now"
 msgstr "Not now"
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.not_ready"
 msgstr "This build cannot start yet. Still needed:"
 
@@ -719,37 +407,9 @@ msgstr "This build cannot start yet. Still needed:"
 msgid "admin.app.builds.not_started"
 msgstr "Not started"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.notes"
-msgstr "Release notes"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.notes_help"
-msgstr "Shown by TestFlight and the stores, in each language you write."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.notes_label"
-msgstr "What is new"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.number_taken"
-msgstr "Build number taken: the highest so far is {highest}. Clear the field or choose a higher one."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.platform"
-msgstr "Platform"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.progress"
-msgstr "Progress"
-
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.promotion"
 msgstr "Sent without rebuilding"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.review"
-msgstr "Store review"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.review.approved"
@@ -775,73 +435,25 @@ msgstr "Rejected"
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "Waiting for review"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.review_updated"
-msgstr "Updated {when}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.review_waiting"
-msgstr "Uploaded. The store's review status shows here once the store reports it."
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.ring"
 msgstr "Rollout ring: {ring}"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.save"
-msgstr "Save"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.saved"
-msgstr "Draft saved."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.saving"
-msgstr "Saving…"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.shell_help"
-msgstr "The release of the openodeon app the build names, like 0.4.0. Empty: the release this install runs."
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.shell_version"
-msgstr "App shell version"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.someone"
-msgstr "someone"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.start"
-msgstr "Start the build…"
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.start_confirm"
 msgstr "Start"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.start_confirm_dry"
-msgstr "Start the dry run"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.start_dry"
-msgstr "A build machine builds {platform} version {version} of the app {appId} from shell {shell}, without signing. Nothing is uploaded."
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.start_freeze"
 msgstr "The build takes the app, its design and content as published now. Later changes need a new build."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.start_real"
-msgstr "A build machine builds {platform} version {version} ({build}) of the app {appId} from shell {shell}, signs it with your store account and uploads it to {target}."
-
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.start_title"
 msgstr "Start this build?"
 
-#: apps/admin/src/app/builds/build.tsx
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.started"
-msgstr "Build started: it waits for a build machine."
+msgstr "Build started."
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.started_by"
@@ -861,7 +473,7 @@ msgstr "Cancelled"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.state.claimed"
-msgstr "A build machine took it"
+msgstr "Starting"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.state.draft"
@@ -873,35 +485,51 @@ msgstr "Failed"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.state.requested"
-msgstr "Waiting for a build machine"
+msgstr "Waiting to start"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.state.uploaded"
 msgstr "Uploaded"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.step.building"
-msgstr "Building"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.apple"
+msgstr "Apple is not ready for this build"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.step.claimed"
-msgstr "Taken by {agent}"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.apple.access"
+msgstr "Apple accepts your App Store Connect API key, but the key may not do this. Create a team key with the App Manager role and store it here."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.step.claimed_any"
-msgstr "Taken by a build machine"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.apple.app"
+msgstr "App Store Connect has no app with the bundle id {appId}. Create it there yourself: New App. Apple lets nobody else do this."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.step.draft"
-msgstr "Prepared"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.apple.bundle_id"
+msgstr "Apple has no identifier for the bundle id {appId}. Register it with Apple first."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.step.requested"
-msgstr "Started"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.apple.key"
+msgstr "Apple does not accept your App Store Connect API key. It may have been revoked, or its issuer id or key id may not be the key's. Create a new key and store it here."
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.target"
-msgstr "Upload to"
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.open"
+msgstr "Fix it in {step}"
+
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.play"
+msgstr "Google Play is not ready for this build"
+
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.play.access"
+msgstr "Google Play does not let your service account release this app. In the Play Console, under Users and permissions, invite its address with the right to release to testing tracks, and check that the Google Play Android Developer API is enabled in Google Cloud."
+
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.play.app"
+msgstr "Google Play has no app with the application id {appId}, or has not received its first file yet. Create the app in the Play Console and make its first upload by hand."
+
+#: apps/admin/src/app/builds/refusals.tsx
+msgid "admin.app.builds.store_refused.play.key"
+msgstr "Google does not accept the key of your service account. The key or the account may have been deleted. Create a new JSON key and store it here."
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.target.android.file"
@@ -939,45 +567,13 @@ msgstr "App Store review"
 msgid "admin.app.builds.target.store"
 msgstr "Store review"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.title"
-msgstr "{platform} {version}"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.title_draft"
-msgstr "{platform} build"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.to_steps"
-msgstr "Back to the steps"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.unsaved"
-msgstr "Unsaved changes"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.version"
-msgstr "Store version"
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.version_build"
 msgstr "{version} ({build})"
 
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.version_help"
-msgstr "Empty: {version}, from Identity."
-
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.version_pending"
 msgstr "Version set at start"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.what"
-msgstr "What to build"
-
-#: apps/admin/src/app/builds/build.tsx
-msgid "admin.app.builds.where"
-msgstr "Where it goes"
 
 #: apps/admin/src/app/shell/header.tsx
 msgid "admin.app.conflict.screens"
@@ -1434,16 +1030,20 @@ msgid "admin.app.lanes.basics.ios"
 msgstr "Choose the bundle id yourself, like org.myfestival.app. It is registered with Apple in the next step. Once the app is in the store, it cannot change."
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.cancel_body"
+msgstr "It stops, and nothing of it is uploaded."
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.confirm.file"
-msgstr "A build machine builds the {platform} app {appId}, version {version} ({build}), signs it with your upload key and keeps the file here for you to download. Nothing is uploaded."
+msgstr "This builds the {platform} app {appId}, version {version} ({build}), signs it with your upload key and keeps the file here for you to download. Nothing is uploaded."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.confirm.real"
-msgstr "A build machine builds the {platform} app {appId}, version {version} ({build}), signs it with your store account and uploads it to {target}."
+msgstr "This builds the {platform} app {appId}, version {version} ({build}), signs it with your store account and uploads it to {target}."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.confirm.review"
-msgstr "A build machine sends the {platform} build {version} ({build}), which is already at {where}, for review. Nothing is built again."
+msgstr "This sends the {platform} build {version} ({build}), which is already at {where}, for review. Nothing is built again."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.connect.android.account"
@@ -1510,6 +1110,10 @@ msgid "admin.app.lanes.failed"
 msgstr "Failed"
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.failed_help"
+msgstr "The build failed. Nothing you set up here caused it. Start it again; if it fails again, tell the operator."
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.first"
 msgstr "Google Play takes the first file of a new app from a person, never from a build machine. Build the file, download it, then upload it in the Play Console under Testing, Internal testing, Create new release. The builds after it are uploaded for you."
 
@@ -1526,24 +1130,12 @@ msgid "admin.app.lanes.help"
 msgstr "Each platform has its own steps. Finish one platform, then the other, or work on both."
 
 #: apps/admin/src/app/builds/lanes.tsx
-msgid "admin.app.lanes.in_progress"
-msgstr "A build of this step is in progress."
-
-#: apps/admin/src/app/builds/lanes.tsx
-msgid "admin.app.lanes.last_failed"
-msgstr "The last build of this step failed."
-
-#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.next"
 msgstr "Next"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.not_started"
 msgstr "Not started"
-
-#: apps/admin/src/app/builds/lanes.tsx
-msgid "admin.app.lanes.open_build"
-msgstr "Open the build"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.optional"
@@ -1591,7 +1183,7 @@ msgstr "Send for review"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.review_sent"
-msgstr "Review requested: it waits for a build machine."
+msgstr "Review requested."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.review_title"
@@ -1600,6 +1192,14 @@ msgstr "Send this build for review?"
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.running"
 msgstr "In progress"
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.running_help"
+msgstr "This takes a while. You can leave this page: the step shows the result when you come back."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.sending"
+msgstr "Sending to the store"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.set_up"
@@ -5593,6 +5193,10 @@ msgstr "The file's source language is not the event's default language."
 #: apps/admin/src/i18n/errors.ts
 msgid "admin.error.source_required"
 msgstr "An import reference needs its source."
+
+#: apps/admin/src/i18n/errors.ts
+msgid "admin.error.store_refused"
+msgstr "The store is not ready for this build: it does not accept your store account's key, or it does not have the app yet."
 
 #: apps/admin/src/i18n/errors.ts
 msgid "admin.error.stripe_app_mode_mismatch"

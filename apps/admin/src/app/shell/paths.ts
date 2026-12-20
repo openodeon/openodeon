@@ -21,7 +21,6 @@ export interface AppPaths {
   notifications: string;
   notification: (id: string) => string;
   builds: string;
-  build: (id: string) => string;
   /** A platform's steps to its store. */
   lane: (platform: "ios" | "android") => string;
   settings: string;
@@ -49,7 +48,6 @@ export function appPaths(org: string, event: string, edition: string): AppPaths 
     notifications: `${app}/notifications`,
     notification: (id) => `${app}/notifications/${id}`,
     builds: `${app}/builds`,
-    build: (id) => `${app}/builds/${id}`,
     lane: (platform) => `${app}/builds/setup/${platform}`,
     settings: `${app}/settings`,
     storeSettings: `${app}/settings/store`,

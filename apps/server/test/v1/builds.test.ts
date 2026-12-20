@@ -22,6 +22,20 @@ const apple = {
   calls: [] as { method: string; url: string; body: unknown }[],
   answer: (_method: string, _url: string): Response => Response.json({ data: [] }),
 };
+/** An Apple that has the identifier and the app of whatever bundle id it is asked for. */
+const appleKnows = (_method: string, url: string): Response => {
+  const id = new URL(url).searchParams.get(
+    url.includes("/apps?") ? "filter[bundleId]" : "filter[identifier]",
+  );
+  return Response.json({ data: [{ id: "A1", attributes: { identifier: id, bundleId: id } }] });
+};
+apple.answer = appleKnows;
+/** Google's token endpoint and the Play Developer API, faked: a Play that has every app. */
+const play = {
+  calls: [] as { method: string; url: string }[],
+  token: (): Response => Response.json({ access_token: "play-token", expires_in: 3600 }),
+  edit: (): Response => Response.json({ id: "E1" }),
+};
 let s: Server;
 let owner: pg.Pool;
 let cookie: string;
@@ -133,6 +147,12 @@ beforeAll(async () => {
     appleFetch: (async (url: string | URL | Request, init?: RequestInit) => {
       apple.calls.push({ method: init?.method ?? "GET", url: String(url), body: init?.body });
       return apple.answer(init?.method ?? "GET", String(url));
+    }) as typeof fetch,
+    googleFetch: (async (url: string | URL | Request, init?: RequestInit) => {
+      const method = init?.method ?? "GET";
+      play.calls.push({ method, url: String(url) });
+      if (String(url).includes("oauth2")) return play.token();
+      return method === "DELETE" ? new Response(null, { status: 204 }) : play.edit();
     }) as typeof fetch,
   });
   owner = new pg.Pool({ connectionString: s.ownerUrl });
@@ -331,6 +351,7 @@ describe("the iOS bundle id", () => {
         })
       ).status,
     ).toBe(403);
+    apple.answer = appleKnows;
   });
 });
 
@@ -920,5 +941,103 @@ describe("builds", () => {
       await owner.query("SELECT summary FROM audit_log WHERE action = 'build.promote'")
     ).rows.map((r: { summary: Record<string, unknown> }) => r.summary.promotes);
     expect(actions).toEqual([d.id, d.id]);
+  });
+
+  it("are refused at the start when the store does not take the credential or lacks the app", async () => {
+    const refusal = async (res: Response) => {
+      expect(res.status, await res.clone().text()).toBe(409);
+      return (await json<{ error: Record<string, unknown> }>(res)).error;
+    };
+    const ios = await draft({ platform: "ios" });
+    // Apple does not take the key.
+    apple.answer = () => Response.json({ errors: [] }, { status: 401 });
+    expect(await refusal(await start(ios.id))).toEqual({
+      code: "store_refused",
+      store: "apple",
+      reason: "key",
+    });
+    apple.answer = () => Response.json({ errors: [] }, { status: 403 });
+    expect(await refusal(await start(ios.id))).toMatchObject({ store: "apple", reason: "access" });
+    // Apple has an identifier that only starts the same, then no app with the bundle id.
+    apple.answer = (_m, url) =>
+      Response.json({
+        data: [
+          {
+            attributes: {
+              identifier: `${new URL(url).searchParams.get("filter[identifier]")}.widget`,
+            },
+          },
+        ],
+      });
+    expect(await refusal(await start(ios.id))).toMatchObject({ reason: "bundle_id" });
+    apple.answer = (m, url) =>
+      url.includes("/apps?") ? Response.json({ data: [] }) : appleKnows(m, url);
+    expect(await refusal(await start(ios.id))).toMatchObject({ store: "apple", reason: "app" });
+    // Refused, it is still a draft, and no machine was asked for.
+    expect((await ok<Build>(await req(`/v1/builds/${ios.id}`))).state).toBe("draft");
+    // A file is only signed: it needs the identifier, not the app.
+    const file = await draft({ platform: "ios", target: "file" });
+    await ok(
+      await req(`/v1/builds/${(await ok<Build>(await start(file.id))).id}/cancel`, {
+        method: "POST",
+      }),
+    );
+    // An Apple that is down says nothing about the organizer: the build starts.
+    apple.answer = () => new Response("down", { status: 503 });
+    await ok(
+      await req(`/v1/builds/${(await ok<Build>(await start(ios.id))).id}/cancel`, {
+        method: "POST",
+      }),
+    );
+    apple.answer = appleKnows;
+
+    // Play: the service account's key, its invitation to the app, and the app itself.
+    await ok(
+      await req(`/v1/app-identity/credentials/play_service_account?event=${eventId}`, {
+        method: "PUT",
+        json: {
+          serviceAccount: {
+            type: "service_account",
+            project_id: "fest-play-123",
+            client_email: "builds@fest-play-123.iam.gserviceaccount.com",
+            private_key: RSA,
+          },
+        },
+      }),
+    );
+    const android = await draft({ platform: "android" });
+    play.token = () => Response.json({ error: "invalid_grant" }, { status: 400 });
+    expect(await refusal(await start(android.id))).toEqual({
+      code: "store_refused",
+      store: "play",
+      reason: "key",
+    });
+    play.token = () => Response.json({ access_token: "play-token" });
+    play.edit = () => Response.json({ error: { status: "PERMISSION_DENIED" } }, { status: 403 });
+    expect(await refusal(await start(android.id))).toMatchObject({
+      store: "play",
+      reason: "access",
+    });
+    play.edit = () => Response.json({ error: { status: "NOT_FOUND" } }, { status: 404 });
+    expect(await refusal(await start(android.id))).toMatchObject({ store: "play", reason: "app" });
+    // Sending a build the store has for review asks the same.
+    const promoted = await s.request(
+      `/v1/builds/${(await owner.query("SELECT id FROM builds WHERE platform = 'android' AND target = 'file' AND state = 'built' LIMIT 1")).rows[0].id}/promote`,
+      { method: "POST", cookie, headers: ADMIN },
+    );
+    expect(await refusal(promoted)).toMatchObject({ store: "play", reason: "app" });
+    // The edit that was opened to ask is dropped.
+    play.edit = () => Response.json({ id: "E1" });
+    play.calls.length = 0;
+    await ok(
+      await req(`/v1/builds/${(await ok<Build>(await start(android.id))).id}/cancel`, {
+        method: "POST",
+      }),
+    );
+    expect(play.calls.map((c) => `${c.method} ${new URL(c.url).pathname}`)).toEqual([
+      "POST /token",
+      "POST /androidpublisher/v3/applications/org.example.fest/edits",
+      "DELETE /androidpublisher/v3/applications/org.example.fest/edits/E1",
+    ]);
   });
 });

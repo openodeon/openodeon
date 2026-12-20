@@ -8,14 +8,7 @@
 import type { Build, PushNotificationResource } from "@openodeon/sdk";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  draftValues as buildDraftValues,
-  draftErrors,
-  draftUpdate,
-  emptyDraft as emptyBuild,
-  nextBuildNumber,
-  timeline,
-} from "../../src/app/builds/model.ts";
+import { nextBuildNumber } from "../../src/app/builds/model.ts";
 import { NotificationScreen } from "../../src/app/notifications/editor.tsx";
 import {
   cleanAudience,
@@ -181,35 +174,6 @@ describe("builds", () => {
     expect(nextBuildNumber(builds, "ios")).toBe(8);
     expect(nextBuildNumber(builds, "android")).toBe(9);
     expect(nextBuildNumber([], "ios")).toBe(1);
-  });
-
-  it("show a build cancelled before an agent took it as never claimed", () => {
-    const steps = timeline(
-      build({
-        state: "cancelled",
-        requestedAt: "2027-07-01T10:01:00Z",
-        finishedAt: "2027-07-01T10:02:00Z",
-      }),
-    );
-    expect(steps.map((s) => [s.step, s.reached])).toEqual([
-      ["draft", true],
-      ["requested", true],
-      ["claimed", false],
-      ["building", false],
-      ["end", true],
-    ]);
-  });
-
-  it("check and patch a draft", () => {
-    const stored = buildDraftValues(build({ releaseNotes: { en: "New" } }));
-    expect(draftErrors({ ...emptyBuild(), shellVersion: "0.4" })).toEqual({
-      shellVersion: "shell",
-    });
-    expect(draftErrors({ ...stored, buildNumber: "0" })).toEqual({ buildNumber: "number" });
-    expect(draftUpdate(stored, { ...stored, buildNumber: "14", dryRun: true })).toEqual({
-      dryRun: true,
-      buildNumber: 14,
-    });
   });
 });
 

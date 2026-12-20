@@ -32,7 +32,6 @@ const NotificationScreen = page(
 );
 const BuildsScreen = page(() => import("../app/builds/list.tsx"), "BuildsScreen");
 const BuildLaneScreen = page(() => import("../app/builds/lanes.tsx"), "BuildLaneScreen");
-const BuildScreen = page(() => import("../app/builds/build.tsx"), "BuildScreen");
 const AppIdentityScreen = page(() => import("../app/settings/identity.tsx"), "AppIdentityScreen");
 const StoreCredentialsScreen = page(
   () => import("../app/settings/store.tsx"),
@@ -114,14 +113,6 @@ const appBuildsRoute = createRoute({
   path: "/app/builds",
   component: BuildsScreen,
 });
-const appBuildRoute = createRoute({
-  getParentRoute: () => editionRoute,
-  path: "/app/builds/$id",
-  component: function AppBuild() {
-    const { id } = appBuildRoute.useParams();
-    return <BuildScreen key={id} id={id} />;
-  },
-});
 const appBuildLaneRoute = createRoute({
   getParentRoute: () => editionRoute,
   path: "/app/builds/setup/$platform",
@@ -161,7 +152,6 @@ export const appSideRoutes = [
   appNotificationsRoute,
   appNotificationRoute,
   appBuildsRoute,
-  appBuildRoute,
   appBuildLaneRoute,
   appSettingsRoute,
   appStoreSettingsRoute,

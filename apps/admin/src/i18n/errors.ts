@@ -39,6 +39,10 @@ const API: Record<string, MessageDescriptor> = {
     "admin.error.apple_refused",
     "Apple refused the request. Check that the App Store Connect API key is still valid and has the App Manager role.",
   ),
+  store_refused: msg(
+    "admin.error.store_refused",
+    "The store is not ready for this build: it does not accept your store account's key, or it does not have the app yet.",
+  ),
   build_not_promotable: msg(
     "admin.error.build_not_promotable",
     "This build cannot be sent for review: the store does not have it yet.",

@@ -71,7 +71,7 @@ It claims one build, builds it and exits: 0 when it built or there was nothing t
 | `--skip-toolchain-check` | builds when the tools differ from the manifest's pins |
 | `--insecure` | allows plain http to another machine (only http to this machine is allowed otherwise) |
 
-The token is read from the environment only, so it never shows in `ps`, and it is removed from the environment fastlane and Gradle see. Logs go to stdout and to the build's log in the admin.
+The token is read from the environment only, so it never shows in `ps`, and it is removed from the environment fastlane and Gradle see. Logs go to stdout and to the build's log on the server (`GET /v1/builds/{id}/logs`).
 
 `node apps/build-agent/src/main.ts bundle ios <api-url> <event-id|event-slug> [out-dir]` fetches an event's bundled content with the shared `scripts/bundle-content.sh`, for building an app by hand. The event's id names it on every request; a slug, the form typed by hand, names it for the first one only, and the manifest holds the event's id.
 
