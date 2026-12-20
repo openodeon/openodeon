@@ -79,10 +79,19 @@ export const JOBS: Record<string, Rule> = {
   },
   // The built admin, served by the server, beside the site (apps/admin/e2e/stack.ts).
   admin_e2e: { packages: ["@openodeon/admin", "@openodeon/server", "@openodeon/site"] },
-  // The cli on the two images. The server's image carries the admin.
+  // The cli on the two images: what an install is made from and upgraded by, not every change to
+  // what the images carry.
   compose: {
-    packages: ["@openodeon/cli", "@openodeon/server", "@openodeon/site", "@openodeon/admin"],
-    paths: ["deploy/compose/", "deploy/releases/", "docs/upgrades/", ".dockerignore"],
+    paths: [
+      "deploy/cli/",
+      "deploy/compose/",
+      "deploy/releases/",
+      "docs/upgrades/",
+      "apps/server/Dockerfile",
+      "apps/site/Dockerfile",
+      ".dockerignore",
+      "packages/db/migrations/",
+    ],
   },
 };
 
@@ -310,13 +319,13 @@ function selfTest() {
   const cases: [string[] | "all", string[], string][] = [
     ["all", [], every],
     [[], [], ""],
-    [["apps/server/src/main.ts"], ["@openodeon/server"], "admin_e2e compose test"],
-    [["apps/admin/src/app.tsx"], ["@openodeon/admin"], "admin_e2e compose test"],
+    [["apps/server/src/main.ts"], ["@openodeon/server"], "admin_e2e test"],
+    [["apps/admin/src/app.tsx"], ["@openodeon/admin"], "admin_e2e test"],
     // A dependency of the admin and the server alone, with the lockfile and the catalog.
     [
       ["apps/admin/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"],
       ["@openodeon/admin", "@openodeon/server"],
-      "admin_e2e compose test",
+      "admin_e2e test",
     ],
     [["apps/ios/Sources/App.swift"], [], "ios"],
     [["apps/ios/Bundle/manifest.json"], [], "rust ios"],
@@ -331,7 +340,7 @@ function selfTest() {
     [
       ["crates/core/src/lib.rs"],
       ["@openodeon/core-node", "@openodeon/core-wasm", "@openodeon/server", "@openodeon/site"],
-      "rust ios android admin_e2e compose test",
+      "rust ios android admin_e2e test",
     ],
     [["crates/core/src/generated/blocks.rs"], [], "rust ios android"],
     [["packages/schema/src/index.ts"], ["@openodeon/schema"], "ios android test"],
@@ -342,6 +351,12 @@ function selfTest() {
       "ios android test",
     ],
     [["deploy/compose/docker-compose.yml"], [], "compose"],
+    [["apps/server/Dockerfile"], ["@openodeon/server"], "admin_e2e compose test"],
+    [
+      ["packages/db/migrations/0001_baseline.sql"],
+      ["@openodeon/db", "@openodeon/server"],
+      "admin_e2e compose test",
+    ],
     [
       ["deploy/cli/src/audit.ts"],
       ["@openodeon/cli", "@openodeon/server"],

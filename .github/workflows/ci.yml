@@ -244,6 +244,8 @@ jobs:
           name: android-goldens
           path: apps/android/app/build/outputs/roborazzi
 
+  # Runs for a change to the cli, the Compose files, the releases, the Dockerfiles or the
+  # migrations, not for every change to what the images carry (scripts/ci/changes.ts).
   compose:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.compose != 'false' }}
