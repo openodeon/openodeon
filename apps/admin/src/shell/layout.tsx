@@ -597,7 +597,7 @@ function SectionRail({
                   ) : state ? (
                     <PublishedDot state={state} />
                   ) : waits ? (
-                    <WaitingDot />
+                    <WaitingCount count={nav.waiting} />
                   ) : null}
                 </span>
                 <span className="w-full hyphens-auto break-words">{t(label)}</span>
@@ -695,16 +695,20 @@ function PublishedDot({ state }: { state: PublishedState }) {
 }
 
 /**
- * The dot on the forms' icon while submissions wait in the inbox, where the published dot of a
- * product is. Its words (how many) are the link's description.
+ * How many submissions wait in the inbox, on the forms' icon: a number in a pill, as an inbox
+ * counts, where a product's published dot is. Past 99 it reads "99+". Its words are the link's
+ * description.
  */
-function WaitingDot() {
+function WaitingCount({ count }: { count: number }) {
+  const f = useFormat();
   return (
     <span
       aria-hidden="true"
       data-testid="rail-waiting"
-      className="absolute end-1.5 top-1 size-2 rounded-full bg-warning ring-2 ring-rail"
-    />
+      className="absolute start-1/2 -top-1 ms-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warning-soft px-1 text-[0.625rem] leading-none font-semibold text-warning tabular-nums ring-2 ring-rail"
+    >
+      {count > 99 ? `${f.number(99)}+` : f.number(count)}
+    </span>
   );
 }
 

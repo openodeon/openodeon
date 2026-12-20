@@ -467,7 +467,7 @@ describe("the forms' section of the sidebar", () => {
     inShell(`${ED}/forms/inbox`);
     const nav = await screen.findByRole("navigation", { name: "Main navigation" });
     await waitFor(() => expect(screen.getByTestId("nav-waiting")).toBeTruthy());
-    expect(screen.getByTestId("rail-waiting")).toBeTruthy();
+    expect(screen.getByTestId("rail-waiting").textContent).toBe("3");
     const entry = await within(nav).findByRole("link", { name: "Inbox 3 submissions to handle" });
     expect(entry.getAttribute("aria-current")).toBe("page");
     expect(within(entry).getByTestId("nav-waiting").textContent).toContain("3");
