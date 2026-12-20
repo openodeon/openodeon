@@ -14,7 +14,7 @@ Builds one native app of an openodeon install, for the organizer's own App Store
 
 A promotion is a build that sends for store review a build the store already has (`POST /v1/builds/{id}/promote`): its manifest names that build in `promotes`. The agent compiles nothing for it. Of the toolchain it checks fastlane only, it downloads no file, writes no tenant directory and signs nothing. It fetches the credentials that talk to the store (`asc_api_key`, or `play_service_account`; no signing key), runs the one lane `fastlane <ios|android> promote` and ends uploaded. On iOS the lane submits the build number, which is in TestFlight, for App Store review. On Android it promotes the version code from the app's testing track to production. An agent run with `--dry-run` fails a promotion (`promotion_in_dry_run`): it sends nothing to a store.
 
-A heartbeat renews the build's lease every few minutes. If a person cancels the build, the running lane is stopped. Any number of machines build at once on one token, each the build it claimed.
+A heartbeat renews the build's lease every thirty seconds. If a person cancels the build, the next heartbeat learns it and the running lane is stopped. Any number of machines build at once on one token, each the build it claimed.
 
 A build is started again by itself only when the machine failed, never when the build did:
 

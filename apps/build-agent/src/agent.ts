@@ -334,7 +334,8 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
         }
       });
     },
-    Math.max(5_000, (job.leaseSeconds * 1000) / 3),
+    // Often enough that a cancelled build stops within half a minute.
+    Math.min(30_000, Math.max(5_000, (job.leaseSeconds * 1000) / 3)),
   );
   beat.unref?.();
   let manifest: BuildManifest | undefined;
