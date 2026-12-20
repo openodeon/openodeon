@@ -378,7 +378,6 @@ describe("a job", () => {
       store: {
         android: {
           packageName: "org.example.fest",
-          track: "internal",
           firebase: {
             appId: "1:1234567890:android:0a1b2c3d4e5f",
             apiKey: "AIzaSyD-example_key-0123456789abcdefghi",
@@ -431,7 +430,7 @@ describe("a job", () => {
     const m = manifest({
       platform: "android",
       dryRun: false,
-      store: { android: { packageName: "org.example.fest", track: "internal", firebase: null } },
+      store: { android: { packageName: "org.example.fest", firebase: null } },
     });
     const { api } = fakeApi({
       credentials: async (): Promise<Credential[]> => [play],
@@ -551,7 +550,6 @@ describe("a promotion", () => {
       ODEON_APP_ID: "org.example.fest",
       ODEON_VERSION: "1.2.0",
       ODEON_BUILD: "7",
-      ODEON_TARGET: "store",
       ASC_KEY_ID: "KEY1234567",
       ASC_KEY_CONTENT: P8,
     });

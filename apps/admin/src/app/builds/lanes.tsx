@@ -3,8 +3,9 @@
  * numbered steps with where the event stands on it (`steps.ts`). The builds screen shows a card
  * for each lane, with its progress and its next step; a lane's steps are a page of their own. A
  * step opens in place: the few fields or credentials it needs with where to find them, the button
- * that makes its build with the right settings, or, for review, the button that sends a build the
- * store already has without building it again. The lanes do not wait for each other.
+ * that makes its first build, or, for review, the button that sends a build the store already has
+ * without building it again. The lanes do not wait for each other. The builds after the first are
+ * started from the builds screen (new-build.tsx).
  *
  * A build has no page of its own: its step says that it is in progress, with the button that
  * cancels it, then how it ended. A start the server refuses says what to fix and where
@@ -12,7 +13,7 @@
  * at the start: the step says so and offers to start again.
  */
 import { msg, type MessageDescriptor } from "@openodeon/i18n";
-import { androidApplicationId, iosBundleId } from "@openodeon/schema";
+import { androidApplicationId, iosBundleId, urlScheme } from "@openodeon/schema";
 import type { AppIdentity, AppIdentityInput, Build } from "@openodeon/sdk";
 import {
   Alert,
@@ -23,6 +24,7 @@ import {
   Input,
   Progress,
   Switch,
+  Textarea,
   cn,
   useFieldControl,
   useToast,
@@ -46,7 +48,7 @@ import {
 } from "../queries.ts";
 import { CC } from "../settings/credential-card.tsx";
 import { identityApi, type StoreCredentialKind } from "../settings/identity-api.ts";
-import { AI } from "../settings/identity.tsx";
+import { AI, fingerprintError, fingerprintList } from "../settings/identity.tsx";
 import { PlatformLogo } from "../settings/platform-icons.tsx";
 import { PushCredentialCard } from "../settings/push.tsx";
 import { RequirementList } from "../settings/requirements.tsx";
@@ -55,8 +57,8 @@ import { AS, CredentialsForbidden } from "../settings/shared.tsx";
 import { StoreCredentialCard } from "../settings/store.tsx";
 import { useAppPaths } from "../shell/paths.ts";
 import { ArtifactDownload } from "./artifact.tsx";
-import { isFinal, nextBuildNumber, type Platform } from "./model.ts";
-import { buildKeys, latestBuildsQuery } from "./queries.ts";
+import { isFinal, nextBuildNumber, nextTarget, type Platform } from "./model.ts";
+import { buildKeys, latestBuildsQuery, startBuild } from "./queries.ts";
 import { lane as laneOf, STEP_REQUIREMENTS, type Lane, type Step, type StepId } from "./steps.ts";
 import { StartRefusal } from "./refusals.tsx";
 import { BS } from "./strings.tsx";
@@ -94,6 +96,8 @@ export const LN = {
       ios: msg("admin.app.lanes.step.review.ios", "Send for App Store review"),
       android: msg("admin.app.lanes.step.review.android", "Send for Play review"),
     },
+    // Only the Android lane has this step.
+    links: both(msg("admin.app.lanes.step.links.android", "Open links directly in the app")),
   } satisfies Record<StepId, ByPlatform>,
   basicsHelp: {
     ios: msg(
@@ -103,6 +107,21 @@ export const LN = {
     android: msg(
       "admin.app.lanes.basics.android",
       "Choose the application id yourself, like org.myfestival.app. The app's first upload to Google Play gives it this id. Once the app is in the store, it cannot change.",
+    ),
+  },
+  schemeOptional: msg("admin.app.lanes.scheme_optional", "URL scheme (optional)"),
+  linksHelp: msg(
+    "admin.app.lanes.links.android",
+    "Without them a tap on the app's link shows a page with a button that opens the app. They exist once Google Play has the app's first file.",
+  ),
+  toSend: {
+    ios: msg(
+      "admin.app.lanes.to_send.ios",
+      "Version {version} ({build}) is in TestFlight and was not sent for review.",
+    ),
+    android: msg(
+      "admin.app.lanes.to_send.android",
+      "Version {version} ({build}) is on the Play testing track and was not sent for review.",
     ),
   },
   nextStep: msg("admin.app.builds.next_step", "Next step: {step}"),
@@ -231,7 +250,6 @@ export const LN = {
     ios: msg("admin.app.lanes.review_at.ios", "TestFlight"),
     android: msg("admin.app.lanes.review_at.android", "the Play testing track"),
   },
-  again: msg("admin.app.lanes.again", "Build again"),
   confirmReal: msg(
     "admin.app.lanes.confirm.real",
     "This builds the {platform} app {appId}, version {version} ({build}), signs it with your store account and uploads it to {target}.",
@@ -244,12 +262,6 @@ export const LN = {
     "admin.app.lanes.confirm.review",
     "This sends the {platform} build {version} ({build}), which is already at {where}, for review. Nothing is built again.",
   ),
-};
-
-/** What a step's button builds. */
-const BUILD_OF: Partial<Record<StepId, { target: Build["target"] }>> = {
-  first: { target: "file" },
-  testers: { target: "internal" },
 };
 
 /** The platform's app id, or a dash while the basics are not set. */
@@ -369,6 +381,13 @@ function LaneCard({ lane }: { lane: Lane }) {
               ) : null}
             </p>
           </>
+        ) : lane.toSend ? (
+          <p className="font-medium" data-testid="lane-to-send">
+            {t(LN.toSend[platform], {
+              version: lane.toSend.version ?? "–",
+              build: String(lane.toSend.buildNumber ?? "–"),
+            })}
+          </p>
         ) : (
           <p className="flex items-center gap-2 font-medium text-success">
             <Check className="size-4" aria-hidden="true" />
@@ -377,9 +396,15 @@ function LaneCard({ lane }: { lane: Lane }) {
         )}
       </div>
       <div>
-        <Button asChild variant={next ? "primary" : "outline"} size="sm">
+        <Button asChild variant={next || lane.toSend ? "primary" : "outline"} size="sm">
           <Link to={paths.lane(platform)} data-testid={`lane-open-${platform}`}>
-            {!lane.started ? t(LN.setUp, { platform: name }) : next ? t(LN.continue) : t(LN.view)}
+            {!lane.started
+              ? t(LN.setUp, { platform: name })
+              : next
+                ? t(LN.continue)
+                : lane.toSend
+                  ? t(LN.reviewRun)
+                  : t(LN.view)}
             <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
           </Link>
         </Button>
@@ -424,7 +449,8 @@ function LaneSteps({
 }) {
   const t = useT();
   const { platform } = lane;
-  const [open, setOpen] = useState<StepId | null>(lane.next);
+  // Once every step is done, a build that waits to be sent for review opens the review step.
+  const [open, setOpen] = useState<StepId | null>(lane.next ?? (lane.toSend ? "review" : null));
   // A step that is finished by saving its form makes way for the next one. Connecting Apple
   // does not: registering the bundle id and creating the app follow in the same step.
   const openState = lane.steps.find((s) => s.id === open)?.state;
@@ -653,6 +679,8 @@ function StepBody({
           <BuildAction {...build} label={LN.step.testers[platform]} />
         </>
       );
+    case "links":
+      return <LinksStep identity={identity} />;
     case "review":
       return (
         <>
@@ -745,21 +773,26 @@ function BasicsStep({ platform, identity }: { platform: Platform; identity: AppI
   const key = platform === "ios" ? "iosBundleId" : "androidApplicationId";
   const [appId, setAppId] = useState(identity[key] ?? "");
   const [name, setName] = useState(identity.displayName[ctx.defaultLocale] ?? "");
-  const [errors, setErrors] = useState<{ appId?: string; name?: string }>({});
+  const [scheme, setScheme] = useState(identity.urlScheme ?? "");
+  const [errors, setErrors] = useState<{ appId?: string; name?: string; scheme?: string }>({});
   const save = useIdentitySave();
   const dirty =
     appId.trim() !== (identity[key] ?? "") ||
-    name.trim() !== (identity.displayName[ctx.defaultLocale] ?? "");
+    name.trim() !== (identity.displayName[ctx.defaultLocale] ?? "") ||
+    scheme.trim() !== (identity.urlScheme ?? "");
   const submit = () => {
     const e: typeof errors = {};
     const schema = platform === "ios" ? iosBundleId : androidApplicationId;
     if (!schema.safeParse(appId.trim()).success) e.appId = t(AI.invalid.appId);
     if (!name.trim()) e.name = t(CC.required);
+    if (scheme.trim() && !urlScheme.safeParse(scheme.trim()).success)
+      e.scheme = t(AI.invalid.scheme);
     setErrors(e);
     if (Object.keys(e).length) return;
     save.mutate({
       [key]: appId.trim(),
       displayName: { ...identity.displayName, [ctx.defaultLocale]: name.trim() },
+      urlScheme: scheme.trim() || null,
     });
   };
   return (
@@ -798,6 +831,18 @@ function BasicsStep({ platform, identity }: { platform: Platform; identity: AppI
             autoComplete="off"
             data-testid={`lane-name-${platform}`}
             onChange={(e) => setName(e.target.value)}
+          />
+        </Field>
+        <Field label={t(LN.schemeOptional)} help={t(AI.urlSchemeHelp)} error={errors.scheme}>
+          <Input
+            value={scheme}
+            disabled={!canWrite}
+            autoComplete="off"
+            spellCheck={false}
+            className="font-mono"
+            placeholder="myfest" // i18n-ignore: an example scheme
+            data-testid={`lane-scheme-${platform}`}
+            onChange={(e) => setScheme(e.target.value)}
           />
         </Field>
       </div>
@@ -979,6 +1024,57 @@ function ConnectApple({ identity }: { identity: AppIdentity }) {
   );
 }
 
+/** The Play signing certificates the app's links name, so that a tap opens the Android app. */
+function LinksStep({ identity }: { identity: AppIdentity }) {
+  const t = useT();
+  const { can } = useOrg();
+  const canWrite = can("settings:manage");
+  const stored = identity.androidCertFingerprints.join("\n");
+  const [text, setText] = useState(stored);
+  const [error, setError] = useState<string>();
+  const save = useIdentitySave();
+  const prints = fingerprintList(text);
+  const dirty = JSON.stringify(prints) !== JSON.stringify(identity.androidCertFingerprints);
+  return (
+    <form
+      noValidate
+      className="flex flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const wrong = fingerprintError(text);
+        setError(wrong ? t(AI.invalid[wrong]) : undefined);
+        if (!wrong) save.mutate({ androidCertFingerprints: prints });
+      }}
+    >
+      <p className="text-muted-foreground">{t(LN.linksHelp)}</p>
+      {!canWrite ? <Alert tone="info">{t(AI.readOnly)}</Alert> : null}
+      <Field label={t(AI.certFingerprints)} help={t(AI.certFingerprintsHelp)} error={error}>
+        <Textarea
+          value={text}
+          disabled={!canWrite}
+          rows={2}
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5" // i18n-ignore: an example fingerprint
+          className="font-mono text-xs"
+          onChange={(e) => {
+            setText(e.target.value);
+            setError(undefined);
+          }}
+          data-testid="lane-fingerprints"
+        />
+      </Field>
+      {canWrite ? (
+        <div>
+          <Button type="submit" disabled={!dirty || save.isPending} data-testid="lane-links-save">
+            {t(AI.save)}
+          </Button>
+        </div>
+      ) : null}
+    </form>
+  );
+}
+
 /** The switch that says a store lists the app, which the app's link then offers. */
 function Listed({ platform, identity }: { platform: Platform; identity: AppIdentity }) {
   const t = useT();
@@ -1017,8 +1113,8 @@ function ListedSwitch(props: {
 }
 
 /**
- * The button of a step a build makes, with the right settings for the step. The draft is made and
- * started in one go; a start the server refuses leaves no draft behind.
+ * The button of a step a build makes: the platform's first build. Once the step is done it only
+ * says how the build ended: the next builds are started from the builds screen.
  */
 function BuildAction({
   step,
@@ -1038,16 +1134,7 @@ function BuildAction({
   const t = useT();
   const { can } = useOrg();
   const { event } = useEventCtx();
-  const input = BUILD_OF[step.id]!;
-  const start = async () => {
-    const draft = await api.builds.prepare({ platform, ...input }, { event: event.id });
-    try {
-      return await api.builds.start(draft.id);
-    } catch (e) {
-      await api.builds.deleteDraft(draft.id).catch(() => undefined);
-      throw e;
-    }
-  };
+  const target = nextTarget(builds, platform, identity.missing[platform]);
   const appId = appIdOf(platform, identity);
   const words = {
     platform: t(platform === "ios" ? AS.ios : AS.android),
@@ -1062,16 +1149,16 @@ function BuildAction({
       appId={appId}
       onOpen={onOpen}
       allowed={can("builds:write") && can("builds:start")}
-      label={step.state === "done" ? LN.again : label}
+      label={label}
       title={LN.startTitle}
       confirmLabel={LN.startConfirm}
       started={LN.started}
-      run={start}
+      run={step.state === "done" ? null : () => startBuild(event.id, platform)}
     >
       <p>
-        {input.target === "file"
+        {target === "file"
           ? t(LN.confirmFile, words)
-          : t(LN.confirmReal, { ...words, target: t(BS.targetLong[platform][input.target]) })}
+          : t(LN.confirmReal, { ...words, target: t(BS.where[platform]) })}
       </p>
       <p className="text-muted-foreground">{t(LN.startFreeze)}</p>
     </StepAction>

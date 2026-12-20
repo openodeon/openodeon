@@ -772,11 +772,11 @@ const BUILD_STATES_TEXT =
 const BUILD_TEXT: Record<string, { title: string; description: string }> = {
   "builds.prepare": {
     title: "Prepare a build request",
-    description: `Creates a draft build of an event's app (\`eventId\`) for \`platform\` (\`ios\`, \`android\`) from the app shell \`shellVersion\`, with optional \`version\` (the store version, else the app identity's), \`buildNumber\` (else the next one), \`releaseNotes\` as \`{locale: text}\`, \`target\` (\`internal\` testing or \`store\` review) and \`dryRun\` (an unsigned build, never uploaded). Returns the build. ${BUILD_DRAFTS} Read \`app_identity_get\` first: its \`missing\` lists what a build still lacks.`,
+    description: `Creates a draft build of an event's app (\`eventId\`) for \`platform\` (\`ios\`, \`android\`) from the app shell \`shellVersion\`, with optional \`buildNumber\` (else the next one), \`releaseNotes\` as \`{locale: text}\` and \`dryRun\` (an unsigned build, never uploaded). The server chooses where it goes (\`target\`: testers, or an Android file to upload by hand while Play does not take the app's builds) and its store \`version\`. Returns the build. ${BUILD_DRAFTS} Read \`app_identity_get\` first: its \`missing\` lists what a build still lacks.`,
   },
   "builds.updateDraft": {
     title: "Change a build request",
-    description: `Changes a draft build (\`id\`): any field of \`builds_prepare\` but the event; \`null\` removes \`version\` or \`buildNumber\`. Only a draft (\`build_not_draft\`). ${BUILD_DRAFTS}`,
+    description: `Changes a draft build (\`id\`): any field of \`builds_prepare\` but the event; \`null\` removes \`buildNumber\`. Only a draft (\`build_not_draft\`). ${BUILD_DRAFTS}`,
   },
   "builds.list": {
     title: "List an event's builds",

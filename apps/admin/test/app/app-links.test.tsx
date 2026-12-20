@@ -1,20 +1,15 @@
 /**
- * App links in the admin against a fake API: the identity's store switches,
- * off and disabled without the store's id and switched off when it is cleared, a refusal of the
- * server shown on its switch; the Play signing certificate fingerprints, normalised from what
- * people paste and checked as the server checks them; and "Share the app" with its link, copy,
- * QR code, stores, the hosts the latest builds claim, and the event without an app.
+ * App links in the admin against a fake API: the Play signing certificate fingerprints, normalised
+ * from what people paste, checked as the server checks them and saved from their step of the
+ * Android lane; and "Share the app" with its link, copy, QR code, stores, the hosts the latest
+ * builds claim, and the event without an app.
  */
 import type { AppIdentity } from "@openodeon/sdk";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import {
-  AppIdentityScreen,
-  fingerprintList,
-  identityErrors,
-  identityPatch,
-} from "../../src/app/settings/identity.tsx";
+import { BuildLaneScreen } from "../../src/app/builds/lanes.tsx";
+import { fingerprintError, fingerprintList } from "../../src/app/settings/identity.tsx";
 import { ShareApp } from "../../src/app/settings/share-app.tsx";
 import { ApiAddressNotice } from "../../src/app/builds/list.tsx";
 import { StartRefusal } from "../../src/app/builds/refusals.tsx";
@@ -49,7 +44,6 @@ const identity = (over: Partial<AppIdentity> = {}): AppIdentity =>
     version: "1.0.0",
     appleTeamId: null,
     ascAppId: null,
-    playTrack: "internal",
     iosStoreListed: false,
     androidStoreListed: false,
     androidCertFingerprints: [],
@@ -65,24 +59,12 @@ const identity = (over: Partial<AppIdentity> = {}): AppIdentity =>
     ...over,
   }) as AppIdentity;
 
+const IDENTITY = "/v1/app-identity";
+
 let api: Served;
 beforeEach(() => {
   api = serve();
 });
-
-const stored = {
-  iosBundleId: "org.lake.app",
-  androidApplicationId: "org.lake.app",
-  displayName: { en: "Lake" },
-  urlScheme: "",
-  version: "1.0.0",
-  appleTeamId: "",
-  ascAppId: "123",
-  playTrack: "internal" as const,
-  iosStoreListed: false,
-  androidStoreListed: false,
-  androidCertFingerprints: "",
-};
 
 describe("the Play signing certificate fingerprints", () => {
   it("are normalised from what people paste", () => {
@@ -90,9 +72,6 @@ describe("the Play signing certificate fingerprints", () => {
       FP,
       FP2,
     ]);
-    expect(
-      identityPatch(stored, { ...stored, androidCertFingerprints: ` ${FP.toLowerCase()} ` }),
-    ).toEqual({ androidCertFingerprints: [FP] });
     // What keytool and other tools print, and what a list in a mail carries.
     const pairs = FP.split(":");
     for (const pasted of [
@@ -106,18 +85,12 @@ describe("the Play signing certificate fingerprints", () => {
       `SHA-256: ${pairs.join("-")},`,
     ])
       expect(fingerprintList(pasted), pasted).toEqual([FP]);
-    // The same list, written differently, changes nothing.
-    expect(
-      identityPatch(
-        { ...stored, androidCertFingerprints: FP },
-        { ...stored, androidCertFingerprints: `${FP.toLowerCase()}\n` },
-      ),
-    ).toEqual({});
+    // The same list, written differently, is the same list.
+    expect(fingerprintList(`${FP.toLowerCase()}\n`)).toEqual([FP]);
   });
 
   it("are checked as the server checks them", () => {
-    const check = (text: string) =>
-      identityErrors({ ...stored, androidCertFingerprints: text }).androidCertFingerprints;
+    const check = fingerprintError;
     expect(check("")).toBeUndefined();
     expect(check(FP)).toBeUndefined();
     expect(check("14:6D:E9")).toBe("fingerprint");
@@ -134,79 +107,28 @@ describe("the Play signing certificate fingerprints", () => {
   });
 });
 
-const IDENTITY = "/v1/app-identity";
-
-async function renderForm(i: AppIdentity, role = "owner") {
-  api.on("GET", IDENTITY, i);
-  renderInApp(<AppIdentityScreen />, { router: true, role });
-  return screen.findByRole("switch", { name: "Listed on the App Store" });
-}
-
-describe("the identity's store switches", () => {
-  it("are disabled with the reason until the store's id is filled in", async () => {
-    const ios = await renderForm(identity({ ascAppId: null, androidApplicationId: null }));
-    expect(ios).toHaveProperty("disabled", true);
-    expect(screen.getByText("Fill in the App Store Connect app id first.")).toBeTruthy();
-    const android = screen.getByRole("switch", { name: "Listed on Google Play" });
-    expect(android).toHaveProperty("disabled", true);
-    expect(screen.getByText("Fill in the Android application id first.")).toBeTruthy();
-
-    await userEvent.type(screen.getByRole("textbox", { name: "App Store Connect app id" }), "42");
-    expect(ios).toHaveProperty("disabled", false);
-    await userEvent.click(ios);
-    expect(ios.getAttribute("aria-checked")).toBe("true");
-  });
-
-  it("switch off when the id is cleared, and save both", async () => {
-    let sent: unknown;
-    api.handle("PATCH", IDENTITY, ({ body }) => {
-      sent = body;
-      return identity({ ascAppId: null, iosStoreListed: false, updatedAt: "2027-01-02T00:00:00Z" });
-    });
-    const ios = await renderForm(identity({ ascAppId: "42", iosStoreListed: true }));
-    expect(ios.getAttribute("aria-checked")).toBe("true");
-    await userEvent.clear(screen.getByRole("textbox", { name: "App Store Connect app id" }));
-    expect(ios.getAttribute("aria-checked")).toBe("false");
-    expect(ios).toHaveProperty("disabled", true);
-    await userEvent.click(screen.getByTestId("identity-save"));
-    await waitFor(() => expect(sent).toEqual({ ascAppId: null, iosStoreListed: false }));
-  });
-
-  it("show the server's refusal on the switch it names", async () => {
-    api.on("PATCH", IDENTITY, {
-      status: 400,
-      code: "invalid_body",
-      details: { field: "androidStoreListed" },
-    });
-    await renderForm(identity());
-    const android = screen.getByRole("switch", { name: "Listed on Google Play" });
-    await userEvent.click(android);
-    await userEvent.click(screen.getByTestId("identity-save"));
-    const error = await screen.findByText(
-      "A store can be marked as listed once the app's id there is filled in.",
-    );
-    expect(android.getAttribute("aria-describedby")).toContain(error.id);
-  });
-});
-
-describe("the fingerprints field", () => {
+describe("the fingerprints step of the Android lane", () => {
   it("refuses a wrong line before saving, and sends the normalised list", async () => {
     let sent: unknown;
+    api.on("GET", IDENTITY, identity());
+    api.on("GET", "/v1/builds", { items: [], nextCursor: null });
     api.handle("PATCH", IDENTITY, ({ body }) => {
       sent = body;
       return identity({ androidCertFingerprints: [FP], updatedAt: "2027-01-02T00:00:00Z" });
     });
-    await renderForm(identity());
-    const field = screen.getByRole("textbox", { name: "Play signing certificate fingerprints" });
-    expect(screen.getByText(/Play Console > Test and release > App integrity/)).toBeTruthy();
+    renderInApp(<BuildLaneScreen platform="android" />, { router: true });
+    const step = within(await screen.findByTestId("step-links"));
+    await userEvent.click(step.getByRole("button", { name: /Open links directly in the app/ }));
+    const field = step.getByRole("textbox", { name: "Play signing certificate fingerprints" });
+    expect(step.getByText(/Play Console > Test and release > App integrity/)).toBeTruthy();
     await userEvent.type(field, "14:6D");
-    await userEvent.click(screen.getByTestId("identity-save"));
-    expect(await screen.findByText(/Each line is a SHA-256 fingerprint/)).toBeTruthy();
+    await userEvent.click(step.getByTestId("lane-links-save"));
+    expect(await step.findByText(/Each line is a SHA-256 fingerprint/)).toBeTruthy();
     expect(api.calls.some((c) => c.method === "PATCH")).toBe(false);
 
     await userEvent.clear(field);
     await userEvent.type(field, `  ${FP.toLowerCase()} `);
-    await userEvent.click(screen.getByTestId("identity-save"));
+    await userEvent.click(step.getByTestId("lane-links-save"));
     await waitFor(() => expect(sent).toEqual({ androidCertFingerprints: [FP] }));
   });
 });
@@ -235,13 +157,13 @@ describe("share the app", () => {
     expect(d.getAllByText("Copied").length).toBeGreaterThan(0);
   });
 
-  it("says no store is offered until one is marked as listed, and leads to the identity", async () => {
+  it("says no store is offered until one is marked as listed, and leads to the steps", async () => {
     const { d } = await openShare(identity());
     const stores = await d.findByTestId("app-share-stores");
     expect(
       within(stores).getByText(/offers no store until the app is marked as listed/),
     ).toBeTruthy();
-    expect(within(stores).getByRole("link", { name: "Open the app's identity" })).toBeTruthy();
+    expect(within(stores).getByRole("link", { name: "Open the steps to the stores" })).toBeTruthy();
   });
 
   it("names the listed stores", async () => {
@@ -286,7 +208,7 @@ describe("share the app", () => {
     expect(d.getByText(/the page shows first until a newer build is installed/)).toBeTruthy();
   });
 
-  it("explains that an event without an app has no link, and leads to the identity", async () => {
+  it("explains that an event without an app has no link, and leads to the steps", async () => {
     const { d } = await openShare(
       identity({
         iosBundleId: null,
@@ -295,7 +217,7 @@ describe("share the app", () => {
       }),
     );
     expect(await d.findByText(/The event has no app yet/)).toBeTruthy();
-    expect(d.getByRole("link", { name: "Open the app's identity" })).toBeTruthy();
+    expect(d.getByRole("link", { name: "Open the steps to the stores" })).toBeTruthy();
     expect(d.queryByTestId("app-share-link")).toBeNull();
     expect(d.queryByRole("img")).toBeNull();
   });

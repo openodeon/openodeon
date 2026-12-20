@@ -170,17 +170,15 @@ test("the builds screen says what each platform lacks, and lists a started build
   page,
 }) => {
   const fx = await createEvent(page, `bd-${Date.now().toString(36)}`);
-  await page.goto(url(`${fx.app}/settings`));
-  await page.getByRole("textbox", { name: "iOS bundle id" }).fill("org.e2e.app");
-  await page.getByRole("textbox", { name: "Name under the icon" }).fill("E2E Fest");
-  await page.getByTestId("identity-save").click();
-  const bundle = page
-    .getByTestId("requirements-ios")
-    .getByRole("listitem")
-    .filter({ hasText: "Bundle id" });
-  await expect(bundle).not.toHaveAttribute("data-missing");
+  // The app's id and name are the first step of a platform's way to its store.
+  await page.goto(url(`${fx.app}/builds/setup/ios`));
+  await page.getByTestId("lane-app-id-ios").fill("org.e2e.app");
+  await page.getByTestId("lane-name-ios").fill("E2E Fest");
+  await page.getByTestId("lane-save-ios").click();
+  await expect(page.getByTestId("lane-save-ios")).toBeDisabled();
 
-  // The event has an app now: its public link is shared from the app's settings.
+  // The event has an app now: its public link is shared from the builds screen.
+  await page.goto(url(`${fx.app}/builds`));
   await page.getByTestId("app-share").click();
   const share = page.getByRole("dialog", { name: "Share the app" });
   await expect(share.getByTestId("app-share-link")).toHaveValue(/\/app\/[0-9a-f-]{36}$/);
@@ -190,8 +188,14 @@ test("the builds screen says what each platform lacks, and lists a started build
 
   // The builds screen leads through each platform's steps: a card for each, and on
   // its own page iOS, which has its id and name and lacks its icon and its store account.
-  await page.goto(url(`${fx.app}/builds`));
   await expect(page.getByTestId("lane-card-ios")).toHaveAttribute("data-next", "basics");
+  // "New build" asks for the platforms alone, and offers none that is not set up.
+  await page.getByTestId("build-new").click();
+  const fresh = page.getByRole("dialog", { name: "New build" });
+  await expect(fresh.getByTestId("new-build-ios")).toHaveAttribute("data-state", "setup");
+  await expect(fresh.getByTestId("new-build-android")).toHaveAttribute("data-state", "setup");
+  await expect(fresh.getByTestId("new-build-start")).toBeDisabled();
+  await page.keyboard.press("Escape");
   await expect(page.getByTestId("lane-open-android")).toHaveText("Set up Android");
   await page.getByTestId("lane-open-ios").click();
   await expect(page).toHaveURL(/builds\/setup\/ios$/);

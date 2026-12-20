@@ -26,12 +26,14 @@
 import { createHash, createPrivateKey, X509Certificate } from "node:crypto";
 import type { Db, Tx } from "@openodeon/db";
 import {
+  APP_RINGS,
+  type AppRing,
+  BUILD_PLATFORMS,
+  type BuildPlatform,
   PLATFORM_CREDENTIALS,
   STORE_CREDENTIAL_KINDS,
-  uuid,
-  type AppRing,
-  type BuildPlatform,
   type StoreCredentialKind,
+  uuid,
 } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
@@ -67,7 +69,6 @@ interface IdentityRow {
   version: string;
   apple_team_id: string | null;
   asc_app_id: string | null;
-  play_track: AppIdentity["playTrack"];
   ring: AppRing;
   ios_store_listed: boolean;
   android_store_listed: boolean;
@@ -80,10 +81,8 @@ const IDENTITY_COLUMNS: Record<string, string> = {
   androidApplicationId: "android_application_id",
   displayName: "display_name",
   urlScheme: "url_scheme",
-  version: "version",
   appleTeamId: "apple_team_id",
   ascAppId: "asc_app_id",
-  playTrack: "play_track",
   iosStoreListed: "ios_store_listed",
   androidStoreListed: "android_store_listed",
   androidCertFingerprints: "android_cert_fingerprints",
@@ -111,7 +110,7 @@ export async function readIdentityRow(
   const [row] = (
     await tx.execute(sql`
       SELECT ios_bundle_id, android_application_id, display_name, url_scheme, version, apple_team_id, asc_app_id,
-        play_track, ring, ios_store_listed, android_store_listed, android_cert_fingerprints,
+        ring, ios_store_listed, android_store_listed, android_cert_fingerprints,
         ${isoSql("updated_at")} AS updated_at
       FROM app_identities WHERE event_id = ${eventId} ${lock ? sql`FOR UPDATE` : sql``}`)
   ).rows as unknown as IdentityRow[];
@@ -237,6 +236,24 @@ async function appLinkOf(
   };
 }
 
+/**
+ * The store version a build started now gets: the identity's (`1.0.0` at first), or the next one
+ * (`1.0.1`) once that version was sent for store review. A store takes a version for review once;
+ * the builds of both platforms started after it share the next.
+ */
+export async function upcomingVersion(tx: Tx, eventId: string, current: string): Promise<string> {
+  const [sent] = (
+    await tx.execute(sql`
+      SELECT 1 FROM builds
+      WHERE event_id = ${eventId} AND target = 'store' AND version = ${current}
+        AND state IN ('requested', 'claimed', 'building', 'uploaded')
+      LIMIT 1`)
+  ).rows;
+  if (!sent) return current;
+  const [major, minor, patch] = current.split(".").map(Number) as [number, number, number];
+  return `${major}.${minor}.${patch + 1}`;
+}
+
 function identityOf(
   eventId: string,
   row: IdentityRow | null,
@@ -244,6 +261,7 @@ function identityOf(
   missing: AppIdentity["missing"],
   appLink: AppIdentity["appLink"],
   api: AppIdentity["api"],
+  version: string,
 ): AppIdentity {
   return {
     eventId,
@@ -255,10 +273,9 @@ function identityOf(
     splashId: media.splashId,
     appVersion: media.version,
     splashColor: media.splashColor,
-    version: row?.version ?? "1.0.0",
+    version,
     appleTeamId: row?.apple_team_id ?? null,
     ascAppId: row?.asc_app_id ?? null,
-    playTrack: row?.play_track ?? "internal",
     iosStoreListed: row?.ios_store_listed ?? false,
     androidStoreListed: row?.android_store_listed ?? false,
     androidCertFingerprints: row?.android_cert_fingerprints ?? [],
@@ -286,6 +303,7 @@ async function readIdentity(
     missingFor(row, media, defaultLocale, await credentialRows(tx, eventId), box),
     await appLinkOf(tx, links, eventId, row),
     await apiOf(tx, links, eventId),
+    await upcomingVersion(tx, eventId, row?.version ?? "1.0.0"),
   );
 }
 
@@ -816,6 +834,48 @@ export async function setAppRing(
       summary: { ring },
     });
   });
+}
+
+export const instanceAppSchema = z
+  .object({
+    orgId: z.string(),
+    orgName: z.string(),
+    eventId: uuid,
+    eventName: z.string().describe("The event's name in its default locale."),
+    ring: z.enum(APP_RINGS),
+    platforms: z
+      .array(z.enum(BUILD_PLATFORMS))
+      .describe("The platforms the app has an id for: those a rollout builds."),
+  })
+  .meta({ id: "InstanceApp" });
+export type InstanceApp = z.infer<typeof instanceAppSchema>;
+
+/**
+ * The apps of the install with their ring, by organization: every live event that has an app
+ * identity. The operator's list: read for an instance admin, across organizations.
+ */
+export async function listInstanceApps(db: Db): Promise<InstanceApp[]> {
+  const rows = (await db.execute(sql`SELECT * FROM odeon_instance_apps()`)).rows as {
+    org_id: string;
+    org_name: string;
+    event_id: string;
+    event_name: Record<string, string>;
+    default_locale: string;
+    ring: AppRing;
+    ios_bundle_id: string | null;
+    android_application_id: string | null;
+  }[];
+  return rows.map((r) => ({
+    orgId: r.org_id,
+    orgName: r.org_name,
+    eventId: r.event_id,
+    eventName: r.event_name[r.default_locale] ?? Object.values(r.event_name)[0] ?? "",
+    ring: r.ring,
+    platforms: [
+      ...(r.ios_bundle_id ? (["ios"] as const) : []),
+      ...(r.android_application_id ? (["android"] as const) : []),
+    ],
+  }));
 }
 
 /** The organization of a live event, found across the install; `not_found` when none. */

@@ -24,8 +24,6 @@ const displayNames = z
     "The name under the icon, `{ locale: name }`, at most 30 characters each. The event's default locale is required to start a build.",
   );
 
-const PLAY_TRACKS = ["internal", "alpha", "beta", "production"] as const;
-
 /** Signing certificates an Android app's links name at most (`assetlinks.json`). */
 const ANDROID_CERT_FINGERPRINTS_MAX = 4;
 
@@ -48,9 +46,6 @@ export const appIdentityInputSchema = z
       .nullable()
       .optional()
       .describe("The scheme links into the app open with (`myfest` for `myfest://`)."),
-    version: appVersion
-      .optional()
-      .describe("The version builds get unless their request names one (`1.4.0`)."),
     appleTeamId: z
       .string()
       .regex(/^[A-Z0-9]{10}$/)
@@ -63,7 +58,6 @@ export const appIdentityInputSchema = z
       .nullable()
       .optional()
       .describe("The app's id in App Store Connect."),
-    playTrack: z.enum(PLAY_TRACKS).optional().describe("The Play track builds go to."),
     iosStoreListed: z
       .boolean()
       .optional()
@@ -111,10 +105,13 @@ export const appIdentitySchema = z
       .string()
       .nullable()
       .describe("The launch screen's background, from the app document like the icon."),
-    version: z.string(),
+    version: z
+      .string()
+      .describe(
+        "The store version a build started now gets (`1.0.0` at first). The server sets it: once a version was sent for store review, the next build takes the next one (`1.0.1`).",
+      ),
     appleTeamId: z.string().nullable(),
     ascAppId: z.string().nullable(),
-    playTrack: z.enum(PLAY_TRACKS),
     iosStoreListed: z.boolean(),
     androidStoreListed: z.boolean(),
     androidCertFingerprints: z.array(z.string()),
@@ -327,9 +324,6 @@ export const buildDraftBodySchema = z
       .describe(
         "The app shell release the build names (`0.4.0`). Absent: the release this server runs.",
       ),
-    version: appVersion
-      .optional()
-      .describe("The version the store shows. Absent: the identity's when the build starts."),
     buildNumber: z
       .int()
       .min(1)
@@ -339,12 +333,6 @@ export const buildDraftBodySchema = z
         "Absent: one more than the event's highest for the platform when the build starts. It must be higher than every earlier one (`build_number_taken`).",
       ),
     releaseNotes: releaseNotes.optional(),
-    target: z
-      .enum(BUILD_TARGETS)
-      .optional()
-      .describe(
-        "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
-      ),
     dryRun: z
       .boolean()
       .optional()
@@ -362,7 +350,6 @@ export const buildDraftInputSchema = buildDraftBodySchema
 export const buildDraftUpdateSchema = buildDraftBodySchema
   .partial()
   .extend({
-    version: appVersion.nullable().optional(),
     buildNumber: z.int().min(1).max(2_100_000_000).nullable().optional(),
     caps: blockTypes.nullable().optional(),
   })
@@ -391,10 +378,17 @@ export const buildSchema = z
     platform: z.enum(BUILD_PLATFORMS),
     state: z.enum(BUILD_STATES),
     shellVersion: z.string(),
-    version: z.string().nullable(),
+    version: z
+      .string()
+      .nullable()
+      .describe("The store version, set when the build starts (the identity's `version`)."),
     buildNumber: z.int().nullable(),
     releaseNotes: z.record(z.string(), z.string()),
-    target: z.enum(BUILD_TARGETS),
+    target: z
+      .enum(BUILD_TARGETS)
+      .describe(
+        "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts.",
+      ),
     dryRun: z.boolean(),
     caps: z.array(z.string()).nullable(),
     rolloutId: uuid.nullable(),

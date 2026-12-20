@@ -1,7 +1,7 @@
 /**
  * The app screens' paths under `/admin`, for `<Link to>`: the screens editor at a screen and a
  * block, navigation, theme, versions, operations, the app texts, the translation view,
- * notifications, builds and the app's settings (identity, store accounts, push, usage statistics).
+ * notifications, builds and the app's settings (store accounts, push, usage statistics).
  */
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
@@ -23,8 +23,8 @@ export interface AppPaths {
   builds: string;
   /** A platform's steps to its store. */
   lane: (platform: "ios" | "android") => string;
+  /** The app's settings, which open on the store accounts. */
   settings: string;
-  storeSettings: string;
   pushSettings: string;
   /** The app document's `measurement`, a tab of the settings inside the app's layout. */
   statisticsSettings: string;
@@ -50,7 +50,6 @@ export function appPaths(org: string, event: string, edition: string): AppPaths 
     builds: `${app}/builds`,
     lane: (platform) => `${app}/builds/setup/${platform}`,
     settings: `${app}/settings`,
-    storeSettings: `${app}/settings/store`,
     pushSettings: `${app}/settings/push`,
     statisticsSettings: `${app}/settings/statistics`,
   };

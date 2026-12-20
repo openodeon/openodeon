@@ -409,8 +409,19 @@ describe("builds", () => {
     expect(JSON.stringify(manifest)).not.toContain(P8.split("\n")[1]!);
     // A started build is frozen.
     expect(
-      (await req(`/v1/builds/${d.id}`, { method: "PATCH", json: { target: "store" } })).status,
+      (await req(`/v1/builds/${d.id}`, { method: "PATCH", json: { releaseNotes: {} } })).status,
     ).toBe(409);
+    // Nobody chooses where a build goes, or its store version.
+    for (const chosen of [{ target: "store" }, { version: "2.0.0" }]) {
+      expect(
+        (
+          await req(`/v1/builds?event=${eventId}`, {
+            method: "POST",
+            json: { platform: "ios", ...chosen },
+          })
+        ).status,
+      ).toBe(400);
+    }
   });
 
   it("go through the agent protocol, with credentials only for the job", async () => {
@@ -689,20 +700,60 @@ describe("builds", () => {
         json: { ring: "canary" },
       }),
     );
-    const r = await ok<{ rollout: { id: string; builds: number }; started: unknown[] }>(
-      await req("/v1/instance/build-rollouts", {
-        method: "POST",
-        json: { ring: "canary", shellVersion: "0.2.0", platforms: ["ios", "android"] },
-      }),
-      201,
+    type Rolled = {
+      rollout: { id: string; builds: number };
+      started: unknown[];
+      skipped: { platform: string; error: string }[];
+    };
+    const roll = async () =>
+      ok<Rolled>(
+        await req("/v1/instance/build-rollouts", {
+          method: "POST",
+          json: { ring: "canary", shellVersion: "0.2.0", platforms: ["ios", "android"] },
+        }),
+        201,
+      );
+    // No store has the app yet: a rollout leaves an app that is still being set up alone.
+    const early = await roll();
+    expect(early.rollout.builds).toBe(0);
+    expect(early.skipped.map((x) => [x.platform, x.error])).toEqual([
+      ["ios", "not_in_store"],
+      ["android", "not_in_store"],
+    ]);
+    // Once a store has the iOS app, the rollout builds it, and still not the Android one.
+    const {
+      rows: [was],
+    } = await owner.query(
+      "SELECT id, state FROM builds WHERE platform = 'ios' AND NOT dry_run AND state IN ('failed', 'cancelled') LIMIT 1",
     );
-    expect(r.rollout.builds).toBe(2);
+    await owner.query("UPDATE builds SET state = 'uploaded' WHERE id = $1", [was.id]);
+    const r = await roll();
+    await owner.query("UPDATE builds SET state = $2 WHERE id = $1", [was.id, was.state]);
+    expect(r.rollout.builds).toBe(1);
+    expect(r.skipped.map((x) => [x.platform, x.error])).toEqual([["android", "not_in_store"]]);
+    // The operator's list of the install's apps names it with its ring.
+    const apps = await ok<{ items: { eventId: string; ring: string; platforms: string[] }[] }>(
+      await req("/v1/instance/apps"),
+    );
+    expect(apps.items.find((a) => a.eventId === eventId)).toMatchObject({
+      ring: "canary",
+      platforms: ["ios", "android"],
+    });
+    // A rollout goes to testers like any build: it names no target.
+    expect(
+      (
+        await req("/v1/instance/build-rollouts", {
+          method: "POST",
+          json: { ring: "canary", shellVersion: "0.2.0", platforms: ["ios"], target: "store" },
+        })
+      ).status,
+    ).toBe(400);
     await ok(await req(`/v1/instance/build-rollouts/${r.rollout.id}/stop`, { method: "POST" }));
     expect(await claim(agentToken)).toBeNull();
     const list = await ok<{ items: Build[] }>(
       await req(`/v1/builds?event=${eventId}&state=cancelled`),
     );
-    expect(list.items.filter((b) => b.rolloutId === r.rollout.id)).toHaveLength(2);
+    expect(list.items.filter((b) => b.rolloutId === r.rollout.id)).toHaveLength(1);
     // An editor is not an instance admin.
     expect((await s.request("/v1/instance/build-rollouts", { cookie: editor })).status).toBe(403);
   });
@@ -734,12 +785,11 @@ describe("builds", () => {
         })
       ).status,
     ).toBe(204);
-    // A build for a store still needs the Play account; one that is only signed does not.
-    const refused = await start((await draft({ platform: "android" })).id);
-    expect(refused.status).toBe(409);
-    expect(await refused.text()).toContain('"missing":["credentials.play_service_account"]');
-    const d = await draft({ platform: "android", target: "file" });
+    // Without the Play account an Android build is a file, which is only signed.
+    const d = await draft({ platform: "android" });
+    expect(d.target).toBe("file");
     const started = await ok<Build>(await start(d.id));
+    expect(started.target).toBe("file");
     const c = (await claim(agentToken))!;
     expect(c.buildId).toBe(d.id);
     const creds = await ok<{ credentials: { kind: string }[] }>(
@@ -781,12 +831,12 @@ describe("builds", () => {
     expect((await req(`/v1/builds/${d.id}/artifacts/mapping.txt/file`)).status).toBe(404);
     // A person uploads the file to Play: its number is taken.
     const again = await start(
-      (await draft({ platform: "android", target: "file", buildNumber: started.buildNumber })).id,
+      (await draft({ platform: "android", buildNumber: started.buildNumber })).id,
     );
     expect(again.status).toBe(409);
     expect(await again.text()).toContain("build_number_taken");
     // The next file build of the platform replaces the file kept.
-    const d2 = await draft({ platform: "android", target: "file" });
+    const d2 = await draft({ platform: "android" });
     await ok(await start(d2.id));
     const c2 = (await claim(agentToken))!;
     await ok(await job(agentToken, c2, "/status", { method: "POST", json: { state: "building" } }));
@@ -921,6 +971,13 @@ describe("builds", () => {
     // The number it carries is its source's: the next build takes the one after.
     const next = await ok<Build>(await start((await draft({ platform: "ios" })).id));
     expect(next.buildNumber).toBe(source.buildNumber! + 1);
+    // The version it carries was sent for review: the next build takes the next one, which the
+    // identity names from then on.
+    const [major, minor, patch] = source.version!.split(".").map(Number);
+    expect(next.version).toBe(`${major}.${minor}.${patch! + 1}`);
+    expect(
+      (await ok<{ version: string }>(await req(`/v1/app-identity?event=${eventId}`))).version,
+    ).toBe(next.version);
     await ok(await req(`/v1/builds/${next.id}/cancel`, { method: "POST" }));
 
     // A promotion that was cancelled may be made again.
@@ -931,7 +988,7 @@ describe("builds", () => {
     // An Android file build that ended built is on the testing track by a person's hand. Sending
     // it for review needs the Play account, which this event no longer has.
     const file = await promote(
-      await one("platform = 'android' AND target = 'file' AND state = 'built'"),
+      await one("platform = 'android' AND target = 'file' AND state = 'built' AND NOT dry_run"),
     );
     expect(file.status).toBe(409);
     expect(await json(file)).toEqual({
@@ -975,13 +1032,6 @@ describe("builds", () => {
     expect(await refusal(await start(ios.id))).toMatchObject({ store: "apple", reason: "app" });
     // Refused, it is still a draft, and no machine was asked for.
     expect((await ok<Build>(await req(`/v1/builds/${ios.id}`))).state).toBe("draft");
-    // A file is only signed: it needs the identifier, not the app.
-    const file = await draft({ platform: "ios", target: "file" });
-    await ok(
-      await req(`/v1/builds/${(await ok<Build>(await start(file.id))).id}/cancel`, {
-        method: "POST",
-      }),
-    );
     // An Apple that is down says nothing about the organizer: the build starts.
     apple.answer = () => new Response("down", { status: 503 });
     await ok(
@@ -1018,22 +1068,24 @@ describe("builds", () => {
       store: "play",
       reason: "access",
     });
+    // Play has no such app yet: it waits for its first file from a person, so the build is one.
     play.edit = () => Response.json({ error: { status: "NOT_FOUND" } }, { status: 404 });
-    expect(await refusal(await start(android.id))).toMatchObject({ store: "play", reason: "app" });
+    const fell = await ok<Build>(await start(android.id));
+    expect(fell.target).toBe("file");
+    await ok(await req(`/v1/builds/${fell.id}/cancel`, { method: "POST" }));
     // Sending a build the store has for review asks the same.
     const promoted = await s.request(
-      `/v1/builds/${(await owner.query("SELECT id FROM builds WHERE platform = 'android' AND target = 'file' AND state = 'built' LIMIT 1")).rows[0].id}/promote`,
+      `/v1/builds/${(await owner.query("SELECT id FROM builds WHERE platform = 'android' AND target = 'file' AND state = 'built' AND NOT dry_run LIMIT 1")).rows[0].id}/promote`,
       { method: "POST", cookie, headers: ADMIN },
     );
     expect(await refusal(promoted)).toMatchObject({ store: "play", reason: "app" });
     // The edit that was opened to ask is dropped.
+    // Play has the app: the build goes to its internal testing track.
     play.edit = () => Response.json({ id: "E1" });
     play.calls.length = 0;
-    await ok(
-      await req(`/v1/builds/${(await ok<Build>(await start(android.id))).id}/cancel`, {
-        method: "POST",
-      }),
-    );
+    const uploads = await ok<Build>(await start((await draft({ platform: "android" })).id));
+    expect(uploads.target).toBe("internal");
+    await ok(await req(`/v1/builds/${uploads.id}/cancel`, { method: "POST" }));
     expect(play.calls.map((c) => `${c.method} ${new URL(c.url).pathname}`)).toEqual([
       "POST /token",
       "POST /androidpublisher/v3/applications/org.example.fest/edits",

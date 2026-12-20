@@ -73137,17 +73137,14 @@
             "description": "The launch screen's background, from the app document like the icon."
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "description": "The store version a build started now gets (`1.0.0` at first). The server sets it: once a version was sent for store review, the next build takes the next one (`1.0.1`)."
           },
           "appleTeamId": {
             "type": ["string", "null"]
           },
           "ascAppId": {
             "type": ["string", "null"]
-          },
-          "playTrack": {
-            "type": "string",
-            "enum": ["internal", "alpha", "beta", "production"]
           },
           "iosStoreListed": {
             "type": "boolean"
@@ -73273,7 +73270,6 @@
           "version",
           "appleTeamId",
           "ascAppId",
-          "playTrack",
           "iosStoreListed",
           "androidStoreListed",
           "androidCertFingerprints",
@@ -73313,11 +73309,6 @@
             "pattern": "^[a-z][a-z0-9+.-]{0,63}$",
             "description": "The scheme links into the app open with (`myfest` for `myfest://`)."
           },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
-            "description": "The version builds get unless their request names one (`1.4.0`)."
-          },
           "appleTeamId": {
             "type": ["string", "null"],
             "pattern": "^[A-Z0-9]{10}$",
@@ -73327,11 +73318,6 @@
             "type": ["string", "null"],
             "pattern": "^[0-9]{1,20}$",
             "description": "The app's id in App Store Connect."
-          },
-          "playTrack": {
-            "type": "string",
-            "enum": ["internal", "alpha", "beta", "production"],
-            "description": "The Play track builds go to."
           },
           "iosStoreListed": {
             "type": "boolean",
@@ -73641,7 +73627,8 @@
             "type": "string"
           },
           "version": {
-            "type": ["string", "null"]
+            "type": ["string", "null"],
+            "description": "The store version, set when the build starts (the identity's `version`)."
           },
           "buildNumber": {
             "type": ["integer", "null"]
@@ -73654,7 +73641,8 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store", "file"]
+            "enum": ["internal", "store", "file"],
+            "description": "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts."
           },
           "dryRun": {
             "type": "boolean"
@@ -73809,11 +73797,6 @@
             "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
             "description": "The app shell release the build names (`0.4.0`). Absent: the release this server runs."
           },
-          "version": {
-            "type": "string",
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
-            "description": "The version the store shows. Absent: the identity's when the build starts."
-          },
           "buildNumber": {
             "type": "integer",
             "minimum": 1,
@@ -73827,11 +73810,6 @@
               "maxLength": 4000
             },
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
-          },
-          "target": {
-            "type": "string",
-            "enum": ["internal", "store", "file"],
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account."
           },
           "dryRun": {
             "type": "boolean",
@@ -73863,10 +73841,6 @@
             "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$",
             "description": "The app shell release the build names (`0.4.0`). Absent: the release this server runs."
           },
-          "version": {
-            "type": ["string", "null"],
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
-          },
           "buildNumber": {
             "type": ["integer", "null"],
             "minimum": 1,
@@ -73879,11 +73853,6 @@
               "maxLength": 4000
             },
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
-          },
-          "target": {
-            "type": "string",
-            "enum": ["internal", "store", "file"],
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account."
           },
           "dryRun": {
             "type": "boolean",
@@ -74158,10 +74127,6 @@
                     "maxLength": 150,
                     "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$"
                   },
-                  "track": {
-                    "type": "string",
-                    "enum": ["internal", "alpha", "beta", "production"]
-                  },
                   "firebase": {
                     "type": ["object", "null"],
                     "properties": {
@@ -74190,7 +74155,7 @@
                     "required": ["appId", "apiKey", "projectId", "projectNumber"]
                   }
                 },
-                "required": ["packageName", "track", "firebase"]
+                "required": ["packageName", "firebase"]
               }
             }
           },
@@ -74403,6 +74368,54 @@
         },
         "required": ["state"]
       },
+      "InstanceAppList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceApp"
+            }
+          },
+          "nextCursor": {
+            "type": ["string", "null"],
+            "description": "Pass as `cursor` for the next page; null on the last page."
+          }
+        },
+        "required": ["items", "nextCursor"]
+      },
+      "InstanceApp": {
+        "type": "object",
+        "properties": {
+          "orgId": {
+            "type": "string"
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventName": {
+            "type": "string",
+            "description": "The event's name in its default locale."
+          },
+          "ring": {
+            "type": "string",
+            "enum": ["internal", "canary", "general"]
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["ios", "android"]
+            },
+            "description": "The platforms the app has an id for: those a rollout builds."
+          }
+        },
+        "required": ["orgId", "orgName", "eventId", "eventName", "ring", "platforms"]
+      },
       "AppRing": {
         "type": "object",
         "properties": {
@@ -74450,10 +74463,6 @@
               "enum": ["ios", "android"]
             }
           },
-          "target": {
-            "type": "string",
-            "enum": ["internal", "store"]
-          },
           "builds": {
             "type": "integer",
             "description": "Builds the rollout started."
@@ -74465,16 +74474,7 @@
             "type": ["string", "null"]
           }
         },
-        "required": [
-          "id",
-          "ring",
-          "shellVersion",
-          "platforms",
-          "target",
-          "builds",
-          "createdAt",
-          "stoppedAt"
-        ]
+        "required": ["id", "ring", "shellVersion", "platforms", "builds", "createdAt", "stoppedAt"]
       },
       "BuildRolloutResult": {
         "type": "object",
@@ -74554,10 +74554,6 @@
             },
             "minItems": 1,
             "maxItems": 2
-          },
-          "target": {
-            "type": "string",
-            "enum": ["internal", "store"]
           }
         },
         "required": ["ring", "shellVersion", "platforms"],
@@ -164200,7 +164196,7 @@
         "operationId": "builds.prepare",
         "tags": ["builds"],
         "summary": "Prepare a build request (a draft)",
-        "description": "Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`).",
+        "description": "Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`). Nobody chooses where a build goes or its store version: the server does (`target` and `version` of the build).",
         "security": [
           {
             "session": []
@@ -164699,7 +164695,7 @@
         "operationId": "builds.start",
         "tags": ["builds"],
         "summary": "Start a build",
-        "description": "Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.",
+        "description": "Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). The build goes to testers (TestFlight, or Play's internal testing track), or is an Android `file` while Play does not take the app's builds (the build's `target`); it reaches store review by a promotion (`POST /builds/{id}/promote`). Its `version` is the identity's, raised to the next one when that version was already sent for review. Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.",
         "security": [
           {
             "session": []
@@ -167031,6 +167027,81 @@
         }
       }
     },
+    "/instance/apps": {
+      "get": {
+        "operationId": "instance.listApps",
+        "tags": ["instance"],
+        "summary": "The install's apps with their rollout ring",
+        "description": "An instance admin, signed in. Every event that has an app identity, of every organization, by organization.",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "x-odeon-access": {
+          "caller": "instanceAdmin"
+        },
+        "responses": {
+          "200": {
+            "description": "Apps",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAppList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/X-Request-Id"
+              },
+              "X-Odeon-Proto": {
+                "$ref": "#/components/headers/X-Odeon-Proto"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/instance/app-identity/ring": {
       "put": {
         "operationId": "instance.setAppRing",
@@ -167249,7 +167320,7 @@
         "operationId": "instance.createBuildRollout",
         "tags": ["instance"],
         "summary": "Roll a shell version out to the apps of a ring",
-        "description": "An instance admin, signed in. Starts a build of `shellVersion` for every app of `ring` on each platform, in each app's organization with you as the actor. Apps a build cannot start for are listed in `skipped` with why.",
+        "description": "An instance admin, signed in. Starts a build of `shellVersion` for every app of `ring` on each platform a store already has it for, in each app's organization with you as the actor. The builds go to testers, like any build. Apps that got no build are listed in `skipped` with why: `not_in_store` for one whose platform no store has yet, which a rollout leaves alone.",
         "security": [
           {
             "session": []

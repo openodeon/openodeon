@@ -363,10 +363,6 @@ msgstr "Started"
 msgid "admin.app.builds.col.state"
 msgstr "State"
 
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.col.target"
-msgstr "For"
-
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.dry_run"
 msgstr "Dry run"
@@ -377,7 +373,11 @@ msgstr "No build yet."
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.empty_hint"
-msgstr "The steps above make the builds one by one."
+msgstr "The steps above make each platform's first build."
+
+#: apps/admin/src/app/builds/list.tsx
+msgid "admin.app.builds.file"
+msgstr "To upload by hand"
 
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.history"
@@ -386,6 +386,54 @@ msgstr "All builds"
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.keep"
 msgstr "Keep it"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new"
+msgstr "New build"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_busy"
+msgstr "A build is in progress."
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_cancel"
+msgstr "Cancel"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_file_help"
+msgstr "Google Play does not take this app's builds from here yet. Download the file from the list of builds when it is built."
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_help"
+msgstr "Choose what to build. The build takes the app, its design and content as published now."
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_makes"
+msgstr "Version {version} ({build}) · {where}"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_not_set_up"
+msgstr "Not set up yet."
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_start"
+msgstr "{count, plural, =0 {Start the build} one {Start the build} other {Start # builds}}"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_started"
+msgstr "{count, plural, one {Build started.} other {# builds started.}}"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_started_one"
+msgstr "Started."
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_starting"
+msgstr "Starting…"
+
+#: apps/admin/src/app/builds/new-build.tsx
+msgid "admin.app.builds.new_title"
+msgstr "New build"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.next_step"
@@ -434,10 +482,6 @@ msgstr "Rejected"
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "Waiting for review"
-
-#: apps/admin/src/app/builds/list.tsx
-msgid "admin.app.builds.ring"
-msgstr "Rollout ring: {ring}"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.builds.start_confirm"
@@ -532,36 +576,12 @@ msgid "admin.app.builds.store_refused.play.key"
 msgstr "Google does not accept the key of your service account. The key or the account may have been deleted. Create a new JSON key and store it here."
 
 #: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.android.file"
-msgstr "a signed file to download, uploaded nowhere"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.android.internal"
-msgstr "the Play track set in Identity"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.android.store"
-msgstr "Play production, for review"
-
-#: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.target.file"
 msgstr "A file to download"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.target.internal"
 msgstr "Testers"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.ios.file"
-msgstr "a signed file to download, uploaded nowhere"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.ios.internal"
-msgstr "TestFlight, internal testing"
-
-#: apps/admin/src/app/builds/strings.tsx
-msgid "admin.app.builds.target.ios.store"
-msgstr "App Store review"
 
 #: apps/admin/src/app/builds/strings.tsx
 msgid "admin.app.builds.target.store"
@@ -574,6 +594,18 @@ msgstr "{version} ({build})"
 #: apps/admin/src/app/builds/list.tsx
 msgid "admin.app.builds.version_pending"
 msgstr "Version set at start"
+
+#: apps/admin/src/app/builds/strings.tsx
+msgid "admin.app.builds.where.android"
+msgstr "Play internal testing"
+
+#: apps/admin/src/app/builds/strings.tsx
+msgid "admin.app.builds.where.file"
+msgstr "A file you upload to Google Play by hand"
+
+#: apps/admin/src/app/builds/strings.tsx
+msgid "admin.app.builds.where.ios"
+msgstr "TestFlight"
 
 #: apps/admin/src/app/shell/header.tsx
 msgid "admin.app.conflict.screens"
@@ -778,32 +810,12 @@ msgid "admin.app.identity.asc_app_id"
 msgstr "App Store Connect app id"
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.asc_app_id_help"
-msgstr "The number in App Store Connect > App Information (Apple ID)."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.bundled"
-msgstr "Builds carry the published app, version {version}, so a first launch works offline."
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.cert_fingerprints"
 msgstr "Play signing certificate fingerprints"
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.cert_fingerprints_help"
 msgstr "With them, a tap on the app's link opens the Android app directly, without the page in between. Copy the SHA-256 certificate fingerprint from Play Console > Test and release > App integrity > App signing. One per line, at most four."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.checklist"
-msgstr "Before a real build"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.checklist_help"
-msgstr "A build for the stores needs everything below."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.discard"
-msgstr "Discard"
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.display_name"
@@ -814,32 +826,12 @@ msgid "admin.app.identity.display_name_help"
 msgstr "At most 30 characters; phones cut it shorter, about 12 fit under an icon."
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.fix"
-msgstr "Some values need fixing before saving."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.icon"
-msgstr "Icon and launch screen"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.icon_help"
-msgstr "They come from the app's Design, in its published version, else its draft."
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.icon_missing"
 msgstr "No icon yet"
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.icon_set"
 msgstr "Icon chosen"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ids"
-msgstr "Identity"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ids_help"
-msgstr "The ids are the ones you registered with Apple and Google. Once an app is in a store, its id cannot change."
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.invalid.app_id"
@@ -862,24 +854,12 @@ msgid "admin.app.identity.invalid.fingerprints"
 msgstr "At most four fingerprints."
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.invalid.listed"
-msgstr "A store can be marked as listed once the app's id there is filled in."
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.invalid.scheme"
 msgstr "Lowercase letters, digits, plus, dot and dash, starting with a letter."
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.invalid.server"
-msgstr "The server refused this value."
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.invalid.team"
 msgstr "Ten capital letters and digits."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.invalid.version"
-msgstr "Three numbers, like 1.4.0."
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.ios_bundle_id"
@@ -898,36 +878,12 @@ msgid "admin.app.identity.ios_store_listed_needs"
 msgstr "Fill in the App Store Connect app id first."
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.not_published"
-msgstr "The app is not published yet: a build would carry the festival's default app."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.not_ready"
-msgstr "{count, plural, one {# thing missing} other {# things missing}}"
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.open_design"
 msgstr "Open Design"
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.play_track"
-msgstr "Play track"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.play_track_help"
-msgstr "Where Android builds for testers go. Builds for review go to production."
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.read_only"
 msgstr "Only the organization's owners and admins can change the app's identity."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ready"
-msgstr "Ready"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ring"
-msgstr "Rollout ring"
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.ring.canary"
@@ -942,14 +898,6 @@ msgid "admin.app.identity.ring.internal"
 msgstr "Internal"
 
 #: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ring_help"
-msgstr "New versions of the app shell reach apps ring by ring: internal first, then canary, then everyone else. Instance admins set it."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.ring_save"
-msgstr "Move to this ring"
-
-#: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.ring_saved"
 msgstr "The app is now in the {ring} ring."
 
@@ -959,43 +907,7 @@ msgstr "Save"
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.saved"
-msgstr "Identity saved."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.saving"
-msgstr "Saving…"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.splash_missing"
-msgstr "No launch image"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.splash_set"
-msgstr "Launch image chosen"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.stores"
-msgstr "Stores"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.track.alpha"
-msgstr "Closed testing (alpha)"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.track.beta"
-msgstr "Open testing (beta)"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.track.internal"
-msgstr "Internal testing"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.track.production"
-msgstr "Production"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.unsaved"
-msgstr "Unsaved changes"
+msgstr "Saved."
 
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.url_scheme"
@@ -1004,22 +916,6 @@ msgstr "URL scheme"
 #: apps/admin/src/app/settings/identity.tsx
 msgid "admin.app.identity.url_scheme_help"
 msgstr "Links starting with this open the app: myfest gives myfest://."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.version"
-msgstr "Store version"
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.version_help"
-msgstr "Three numbers, like 1.4.0: what the stores show, unless a build names another. Each build also gets a build number one higher than the last."
-
-#: apps/admin/src/app/settings/identity.tsx
-msgid "admin.app.identity.versions"
-msgstr "Version"
-
-#: apps/admin/src/app/builds/lanes.tsx
-msgid "admin.app.lanes.again"
-msgstr "Build again"
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.basics.android"
@@ -1130,6 +1026,10 @@ msgid "admin.app.lanes.help"
 msgstr "Each platform has its own steps. Finish one platform, then the other, or work on both."
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.links.android"
+msgstr "Without them a tap on the app's link shows a page with a button that opens the app. They exist once Google Play has the app's first file."
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.next"
 msgstr "Next"
 
@@ -1198,6 +1098,10 @@ msgid "admin.app.lanes.running_help"
 msgstr "This takes a while. You can leave this page: the step shows the result when you come back."
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.scheme_optional"
+msgstr "URL scheme (optional)"
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.sending"
 msgstr "Sending to the store"
 
@@ -1222,6 +1126,10 @@ msgid "admin.app.lanes.step.first"
 msgstr "First upload, by hand"
 
 #: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.step.links.android"
+msgstr "Open links directly in the app"
+
+#: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.step.push"
 msgstr "Notifications"
 
@@ -1244,6 +1152,14 @@ msgstr "Builds the app, signs it and uploads it to TestFlight. Add your testers 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.title"
 msgstr "Get the app into the stores"
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.to_send.android"
+msgstr "Version {version} ({build}) is on the Play testing track and was not sent for review."
+
+#: apps/admin/src/app/builds/lanes.tsx
+msgid "admin.app.lanes.to_send.ios"
+msgstr "Version {version} ({build}) is in TestFlight and was not sent for review."
 
 #: apps/admin/src/app/builds/lanes.tsx
 msgid "admin.app.lanes.view"
@@ -2539,8 +2455,8 @@ msgid "admin.app.requirement.place.design"
 msgstr "Design"
 
 #: apps/admin/src/app/settings/requirements.tsx
-msgid "admin.app.requirement.place.identity"
-msgstr "Identity"
+msgid "admin.app.requirement.place.steps"
+msgstr "the steps to the store"
 
 #: apps/admin/src/app/settings/requirements.tsx
 msgid "admin.app.requirement.place.store"
@@ -2835,10 +2751,6 @@ msgid "admin.app.settings.platform.ios"
 msgstr "iOS"
 
 #: apps/admin/src/app/settings/shared.tsx
-msgid "admin.app.settings.tab.identity"
-msgstr "Identity"
-
-#: apps/admin/src/app/settings/shared.tsx
 msgid "admin.app.settings.tab.push"
 msgstr "Push"
 
@@ -2899,8 +2811,8 @@ msgid "admin.app.share.no_store"
 msgstr "The page offers no store until the app is marked as listed on the App Store or Google Play in its identity."
 
 #: apps/admin/src/app/settings/share-app.tsx
-msgid "admin.app.share.open_identity"
-msgstr "Open the app's identity"
+msgid "admin.app.share.open_steps"
+msgstr "Open the steps to the stores"
 
 #: apps/admin/src/app/settings/share-app.tsx
 msgid "admin.app.share.qr"
@@ -3541,12 +3453,28 @@ msgid "admin.audit.via"
 msgstr "via {client}"
 
 #: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.apps"
+msgstr "Apps"
+
+#: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.apps_help"
+msgstr "New versions of the app shell reach apps ring by ring: internal first, then canary, then everyone else. Organizations do not see their ring."
+
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.cancel"
 msgstr "Cancel"
 
 #: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.col.app"
+msgstr "App"
+
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
+
+#: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.col.organization"
+msgstr "Organization"
 
 #: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.col.ring"
@@ -3561,16 +3489,16 @@ msgid "admin.build_agents.col.state"
 msgstr "State"
 
 #: apps/admin/src/routes/app-rollouts.tsx
-msgid "admin.build_agents.col.target"
-msgstr "For"
-
-#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.forbidden_rollouts"
 msgstr "Only the install's instance admins start and stop rollouts."
 
 #: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.new_rollout"
 msgstr "Start a rollout"
+
+#: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.no_apps"
+msgstr "No app yet."
 
 #: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.no_rollouts"
@@ -3589,8 +3517,12 @@ msgid "admin.build_agents.ring"
 msgstr "Ring"
 
 #: apps/admin/src/routes/app-rollouts.tsx
+msgid "admin.build_agents.ring_of"
+msgstr "Ring of {app}"
+
+#: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollout_body"
-msgstr "Every app of the ring with an id for a chosen platform gets a real build, started in its organization with you as the person who started it."
+msgstr "Every app of the ring that a store already has on a chosen platform gets a build, started in its organization with you as the person who started it. An app that is still being set up is left alone. The builds go to testers: each is sent for review from its app's builds."
 
 #: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.rollout_confirm"
@@ -3639,10 +3571,6 @@ msgstr "Rollout stopped."
 #: apps/admin/src/routes/app-rollouts.tsx
 msgid "admin.build_agents.stopped_at"
 msgstr "Stopped {when}"
-
-#: apps/admin/src/routes/app-rollouts.tsx
-msgid "admin.build_agents.target"
-msgstr "Upload to"
 
 #: apps/admin/src/calendar/strings.ts
 msgid "admin.calendar.all_day"

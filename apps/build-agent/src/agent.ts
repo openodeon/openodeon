@@ -226,7 +226,6 @@ function storeEnv(m: BuildManifest, creds: Credential[]): Record<string, string>
   return {
     // upload_to_play_store(json_key_data:).
     ODEON_PLAY_JSON_KEY_DATA: play.serviceAccount ?? "",
-    ODEON_PLAY_TRACK: m.store.android?.track ?? "internal",
   };
 }
 
@@ -374,7 +373,6 @@ export async function runJob(job: Claim, opts: AgentOptions, deps: AgentDeps): P
       ODEON_APP_ID: m.identity.appId,
       ODEON_VERSION: m.version,
       ODEON_BUILD: String(m.buildNumber),
-      ODEON_TARGET: m.target,
       FASTLANE_SKIP_UPDATE_CHECK: "1",
       FASTLANE_HIDE_CHANGELOG: "1",
       FASTLANE_OPT_OUT_USAGE: "1",

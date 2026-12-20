@@ -254,9 +254,8 @@ test.describe(`in ${locale}`, () => {
       `${ed}/app/notifications`,
       `${ed}/app/notifications/new`,
       `${ed}/app/builds`,
-      `${ed}/app/builds/new`,
+      `${ed}/app/builds/setup/android`,
       `${ed}/app/settings`,
-      `${ed}/app/settings/store`,
       `${ed}/app/settings/push`,
       `/o/${org}/app-rollouts`,
     ];

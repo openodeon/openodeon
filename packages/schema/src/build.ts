@@ -35,15 +35,15 @@ export type BuildState = (typeof BUILD_STATES)[number];
 export const BUILD_FINAL_STATES = ["built", "uploaded", "failed", "cancelled"] as const;
 
 /**
- * `internal`: TestFlight internal testing or Play's internal track. `store`: submitted for review.
- * `file`: signed and uploaded nowhere; the server keeps the store file (the `.aab` or the `.ipa`)
- * for a person to download, which is how the first upload of a new Play app is made.
+ * Where a build went, which the server chooses and nobody asks for. `internal`: TestFlight
+ * internal testing or Play's internal track, where every build that compiles goes. `file`: signed
+ * and uploaded nowhere; the server keeps the store file (the `.aab`) for a person to download,
+ * which is how the first upload of a new Play app is made, so an Android build is one while Play
+ * does not take the app's builds yet. `store`: a promotion, which sends a build the store already
+ * has for review.
  */
 export const BUILD_TARGETS = ["internal", "store", "file"] as const;
 export type BuildTarget = (typeof BUILD_TARGETS)[number];
-
-/** The targets an agent uploads to: what a rollout builds for. */
-export const STORE_TARGETS = ["internal", "store"] as const;
 
 /** Where a store has an uploaded build. */
 export const REVIEW_STATUSES = [
@@ -335,7 +335,6 @@ export const buildManifestSchema = z.object({
     android: z
       .object({
         packageName: androidApplicationId,
-        track: z.enum(["internal", "alpha", "beta", "production"]),
         /**
          * The app's Firebase client, which the build agent writes as the tenant's
          * `google-services.json`: with it the app registers for push (FCM). Null: the build has no

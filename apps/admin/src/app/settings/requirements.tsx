@@ -32,7 +32,7 @@ export const RQ = {
   todo: msg("admin.app.requirement.todo", "Still needed"),
   setIn: msg("admin.app.requirement.set_in", "Set it in {place}"),
   design: msg("admin.app.requirement.place.design", "Design"),
-  identity: msg("admin.app.requirement.place.identity", "Identity"),
+  steps: msg("admin.app.requirement.place.steps", "the steps to the store"),
   store: msg("admin.app.requirement.place.store", "Store accounts"),
   open: msg("admin.app.requirement.open", "Set it now"),
 } satisfies Record<string, MessageDescriptor>;
@@ -63,11 +63,12 @@ export function requirementLabel(t: (m: MessageDescriptor) => string, code: stri
 /** Where a requirement is set. */
 export function requirementPlace(
   paths: AppPaths,
+  platform: BuildPlatform,
   code: string,
 ): { to: string; label: MessageDescriptor } | null {
   if (code === "icon") return { to: paths.theme, label: RQ.design };
-  if (code.startsWith("credentials.")) return { to: paths.storeSettings, label: RQ.store };
-  return { to: paths.settings, label: RQ.identity };
+  if (code.startsWith("credentials.")) return { to: paths.settings, label: RQ.store };
+  return { to: paths.lane(platform), label: RQ.steps };
 }
 
 /**
@@ -99,7 +100,7 @@ export function RequirementList({
     <ul className="flex flex-col gap-1.5 text-sm" data-testid={`requirements-${platform}`}>
       {codes.map((code) => {
         const ok = !missing.includes(code);
-        const place = requirementPlace(paths, code);
+        const place = requirementPlace(paths, platform, code);
         return (
           <li key={code} className="flex items-start gap-2" data-missing={!ok || undefined}>
             {ok ? (

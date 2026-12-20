@@ -14,6 +14,7 @@ const identity = {
   androidApplicationId: "org.lake.app",
   displayName: { en: "Lake" },
   version: "1.0.0",
+  androidCertFingerprints: [],
   missing: { ios: [], android: [] },
 };
 
@@ -74,5 +75,16 @@ describe("a step's build", () => {
     );
     expect(step.queryByText(/log/)).toBeNull();
     expect(step.getByTestId("step-run-testers").textContent).toBe("Build for TestFlight");
+  });
+
+  it("offers no second build once the first is uploaded: the next ones start from Builds", async () => {
+    lane(build({ state: "uploaded" }));
+    renderInApp(<BuildLaneScreen platform="ios" />, { router: true });
+    const review = await screen.findByTestId("step-review");
+    expect(review.getAttribute("data-next")).toBe("true");
+    fireEvent.click(within(screen.getByTestId("step-testers")).getByRole("button"));
+    const step = within(screen.getByTestId("step-testers"));
+    expect(step.getByTestId("step-build").textContent).toBe("Uploaded");
+    expect(step.queryByTestId("step-run-testers")).toBeNull();
   });
 });

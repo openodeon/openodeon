@@ -227,7 +227,7 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
       tags: ["builds"],
       summary: "Prepare a build request (a draft)",
       description:
-        "Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`).",
+        "Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`). Nobody chooses where a build goes or its store version: the server does (`target` and `version` of the build).",
       ...access.member("builds:write"),
       request: { query: eventQuery, body: body(buildDraftBodySchema) },
       responses: { 201: json(buildSchema, "The draft"), ...errors(400, 401, 403, 404) },
@@ -306,7 +306,7 @@ export function buildRoutes(app: OpenAPIHono<V1Env>, deps: Pick<Container, "buil
       tags: ["builds"],
       summary: "Start a build",
       description:
-        "Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.",
+        "Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). The build goes to testers (TestFlight, or Play's internal testing track), or is an Android `file` while Play does not take the app's builds (the build's `target`); it reaches store review by a promotion (`POST /builds/{id}/promote`). Its `version` is the identity's, raised to the next one when that version was already sent for review. Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.",
       ...access.member("builds:start"),
       request: { params: idParam },
       responses: { 200: json(buildSchema, "The build, requested"), ...errors(401, 403, 404, 409) },

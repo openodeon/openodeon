@@ -274,9 +274,6 @@ msgstr "[Šţåŕţéð one]"
 msgid "admin.app.builds.col.state"
 msgstr "[Šţåţé one]"
 
-msgid "admin.app.builds.col.target"
-msgstr "[Ƒöŕ one]"
-
 msgid "admin.app.builds.dry_run"
 msgstr "[Ðŕý ŕûñ one]"
 
@@ -284,13 +281,52 @@ msgid "admin.app.builds.empty"
 msgstr "[Ñö ƀûîļð ýéţ. one two]"
 
 msgid "admin.app.builds.empty_hint"
-msgstr "[Ţĥé šţéþš åƀöṽé ɱåķé ţĥé ƀûîļðš öñé ƀý öñé. one two three four]"
+msgstr "[Ţĥé šţéþš åƀöṽé ɱåķé éåçĥ þļåţƒöŕɱ''š ƒîŕšţ ƀûîļð. one two three four five]"
+
+msgid "admin.app.builds.file"
+msgstr "[Ţö ûþļöåð ƀý ĥåñð one two]"
 
 msgid "admin.app.builds.history"
 msgstr "[Åļļ ƀûîļðš one two]"
 
 msgid "admin.app.builds.keep"
 msgstr "[Ķééþ îţ one]"
+
+msgid "admin.app.builds.new"
+msgstr "[Ñéŵ ƀûîļð one two]"
+
+msgid "admin.app.builds.new_busy"
+msgstr "[Å ƀûîļð îš îñ þŕöĝŕéšš. one two three]"
+
+msgid "admin.app.builds.new_cancel"
+msgstr "[Çåñçéļ one]"
+
+msgid "admin.app.builds.new_file_help"
+msgstr "[Ĝööĝļé Þļåý ðöéš ñöţ ţåķé ţĥîš åþþ''š ƀûîļðš ƒŕöɱ ĥéŕé ýéţ. Ðöŵñļöåð ţĥé ƒîļé ƒŕöɱ ţĥé ļîšţ öƒ ƀûîļðš ŵĥéñ îţ îš ƀûîļţ. one two three four five six seven eight nine ten]"
+
+msgid "admin.app.builds.new_help"
+msgstr "[Çĥööšé ŵĥåţ ţö ƀûîļð. Ţĥé ƀûîļð ţåķéš ţĥé åþþ, îţš ðéšîĝñ åñð çöñţéñţ åš þûƀļîšĥéð ñöŵ. one two three four five six seven eight]"
+
+msgid "admin.app.builds.new_makes"
+msgstr "[Ṽéŕšîöñ {version} ({build}) · {where} one two]"
+
+msgid "admin.app.builds.new_not_set_up"
+msgstr "[Ñöţ šéţ ûþ ýéţ. one two]"
+
+msgid "admin.app.builds.new_start"
+msgstr "[{count, plural, =0 {Šţåŕţ ţĥé ƀûîļð} one {Šţåŕţ ţĥé ƀûîļð} other {Šţåŕţ # ƀûîļðš}} one two]"
+
+msgid "admin.app.builds.new_started"
+msgstr "[{count, plural, one {Ɓûîļð šţåŕţéð.} other {# ƀûîļðš šţåŕţéð.}} one two]"
+
+msgid "admin.app.builds.new_started_one"
+msgstr "[Šţåŕţéð. one two]"
+
+msgid "admin.app.builds.new_starting"
+msgstr "[Šţåŕţîñĝ… one two]"
+
+msgid "admin.app.builds.new_title"
+msgstr "[Ñéŵ ƀûîļð one two]"
 
 msgid "admin.app.builds.next_step"
 msgstr "[Ñéẋţ šţéþ: {step} one two]"
@@ -327,9 +363,6 @@ msgstr "[Ŕéĵéçţéð one two]"
 
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "[Ŵåîţîñĝ ƒöŕ ŕéṽîéŵ one two three]"
-
-msgid "admin.app.builds.ring"
-msgstr "[Ŕöļļöûţ ŕîñĝ: {ring} one two]"
 
 msgid "admin.app.builds.start_confirm"
 msgstr "[Šţåŕţ one]"
@@ -400,29 +433,11 @@ msgstr "[Ĝööĝļé Þļåý ĥåš ñö åþþ ŵîţĥ ţĥé åþþļîçå
 msgid "admin.app.builds.store_refused.play.key"
 msgstr "[Ĝööĝļé ðöéš ñöţ åççéþţ ţĥé ķéý öƒ ýöûŕ šéŕṽîçé åççöûñţ. Ţĥé ķéý öŕ ţĥé åççöûñţ ɱåý ĥåṽé ƀééñ ðéļéţéð. Çŕéåţé å ñéŵ ĴŠÖÑ ķéý åñð šţöŕé îţ ĥéŕé. one two three four five six seven eight nine ten eleven twelve]"
 
-msgid "admin.app.builds.target.android.file"
-msgstr "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
-
-msgid "admin.app.builds.target.android.internal"
-msgstr "[ţĥé Þļåý ţŕåçķ šéţ îñ Îðéñţîţý one two three]"
-
-msgid "admin.app.builds.target.android.store"
-msgstr "[Þļåý þŕöðûçţîöñ, ƒöŕ ŕéṽîéŵ one two three]"
-
 msgid "admin.app.builds.target.file"
 msgstr "[Å ƒîļé ţö ðöŵñļöåð one two three]"
 
 msgid "admin.app.builds.target.internal"
 msgstr "[Ţéšţéŕš one]"
-
-msgid "admin.app.builds.target.ios.file"
-msgstr "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
-
-msgid "admin.app.builds.target.ios.internal"
-msgstr "[ŢéšţƑļîĝĥţ, îñţéŕñåļ ţéšţîñĝ one two three]"
-
-msgid "admin.app.builds.target.ios.store"
-msgstr "[Åþþ Šţöŕé ŕéṽîéŵ one two]"
 
 msgid "admin.app.builds.target.store"
 msgstr "[Šţöŕé ŕéṽîéŵ one two]"
@@ -432,6 +447,15 @@ msgstr "[{version} ({build}) one]"
 
 msgid "admin.app.builds.version_pending"
 msgstr "[Ṽéŕšîöñ šéţ åţ šţåŕţ one two three]"
+
+msgid "admin.app.builds.where.android"
+msgstr "[Þļåý îñţéŕñåļ ţéšţîñĝ one two three]"
+
+msgid "admin.app.builds.where.file"
+msgstr "[Å ƒîļé ýöû ûþļöåð ţö Ĝööĝļé Þļåý ƀý ĥåñð one two three four]"
+
+msgid "admin.app.builds.where.ios"
+msgstr "[ŢéšţƑļîĝĥţ one two]"
 
 msgid "admin.app.conflict.screens"
 msgstr "[Šçŕééñš öŕ åþþ šéţţîñĝš ýöû éðîţéð ŵéŕé çĥåñĝéð ƀý šöɱéöñé éļšé. one two three four five six]"
@@ -583,26 +607,11 @@ msgstr "[Åþþļé ţéåɱ îð one two]"
 msgid "admin.app.identity.asc_app_id"
 msgstr "[Åþþ Šţöŕé Çöññéçţ åþþ îð one two three]"
 
-msgid "admin.app.identity.asc_app_id_help"
-msgstr "[Ţĥé ñûɱƀéŕ îñ Åþþ Šţöŕé Çöññéçţ > Åþþ Îñƒöŕɱåţîöñ (Åþþļé ÎÐ). one two three four five six]"
-
-msgid "admin.app.identity.bundled"
-msgstr "[Ɓûîļðš çåŕŕý ţĥé þûƀļîšĥéð åþþ, ṽéŕšîöñ {version}, šö å ƒîŕšţ ļåûñçĥ ŵöŕķš öƒƒļîñé. one two three four five six seven]"
-
 msgid "admin.app.identity.cert_fingerprints"
 msgstr "[Þļåý šîĝñîñĝ çéŕţîƒîçåţé ƒîñĝéŕþŕîñţš one two three four]"
 
 msgid "admin.app.identity.cert_fingerprints_help"
 msgstr "[Ŵîţĥ ţĥéɱ, å ţåþ öñ ţĥé åþþ''š ļîñķ öþéñš ţĥé Åñðŕöîð åþþ ðîŕéçţļý, ŵîţĥöûţ ţĥé þåĝé îñ ƀéţŵééñ. Çöþý ţĥé ŠĤÅ-256 çéŕţîƒîçåţé ƒîñĝéŕþŕîñţ ƒŕöɱ Þļåý Çöñšöļé > Ţéšţ åñð ŕéļéåšé > Åþþ îñţéĝŕîţý > Åþþ šîĝñîñĝ. Öñé þéŕ ļîñé, åţ ɱöšţ ƒöûŕ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen]"
-
-msgid "admin.app.identity.checklist"
-msgstr "[Ɓéƒöŕé å ŕéåļ ƀûîļð one two three]"
-
-msgid "admin.app.identity.checklist_help"
-msgstr "[Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five]"
-
-msgid "admin.app.identity.discard"
-msgstr "[Ðîšçåŕð one]"
 
 msgid "admin.app.identity.display_name"
 msgstr "[Ñåɱé ûñðéŕ ţĥé îçöñ one two three]"
@@ -610,26 +619,11 @@ msgstr "[Ñåɱé ûñðéŕ ţĥé îçöñ one two three]"
 msgid "admin.app.identity.display_name_help"
 msgstr "[Åţ ɱöšţ 30 çĥåŕåçţéŕš; þĥöñéš çûţ îţ šĥöŕţéŕ, åƀöûţ 12 ƒîţ ûñðéŕ åñ îçöñ. one two three four five six seven]"
 
-msgid "admin.app.identity.fix"
-msgstr "[Šöɱé ṽåļûéš ñééð ƒîẋîñĝ ƀéƒöŕé šåṽîñĝ. one two three four]"
-
-msgid "admin.app.identity.icon"
-msgstr "[Îçöñ åñð ļåûñçĥ šçŕééñ one two three]"
-
-msgid "admin.app.identity.icon_help"
-msgstr "[Ţĥéý çöɱé ƒŕöɱ ţĥé åþþ''š Ðéšîĝñ, îñ îţš þûƀļîšĥéð ṽéŕšîöñ, éļšé îţš ðŕåƒţ. one two three four five six seven]"
-
 msgid "admin.app.identity.icon_missing"
 msgstr "[Ñö îçöñ ýéţ one two]"
 
 msgid "admin.app.identity.icon_set"
 msgstr "[Îçöñ çĥöšéñ one two]"
-
-msgid "admin.app.identity.ids"
-msgstr "[Îðéñţîţý one two]"
-
-msgid "admin.app.identity.ids_help"
-msgstr "[Ţĥé îðš åŕé ţĥé öñéš ýöû ŕéĝîšţéŕéð ŵîţĥ Åþþļé åñð Ĝööĝļé. Öñçé åñ åþþ îš îñ å šţöŕé, îţš îð çåññöţ çĥåñĝé. one two three four five six seven eight nine]"
 
 msgid "admin.app.identity.invalid.app_id"
 msgstr "[Å ŕéṽéŕšé ðöɱåîñ ñåɱé, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. one two three four five]"
@@ -646,20 +640,11 @@ msgstr "[Ţĥé šåɱé ƒîñĝéŕþŕîñţ îš öñ ţŵö ļîñéš. one
 msgid "admin.app.identity.invalid.fingerprints"
 msgstr "[Åţ ɱöšţ ƒöûŕ ƒîñĝéŕþŕîñţš. one two three]"
 
-msgid "admin.app.identity.invalid.listed"
-msgstr "[Å šţöŕé çåñ ƀé ɱåŕķéð åš ļîšţéð öñçé ţĥé åþþ''š îð ţĥéŕé îš ƒîļļéð îñ. one two three four five six seven]"
-
 msgid "admin.app.identity.invalid.scheme"
 msgstr "[Ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš, þļûš, ðöţ åñð ðåšĥ, šţåŕţîñĝ ŵîţĥ å ļéţţéŕ. one two three four five six seven]"
 
-msgid "admin.app.identity.invalid.server"
-msgstr "[Ţĥé šéŕṽéŕ ŕéƒûšéð ţĥîš ṽåļûé. one two three]"
-
 msgid "admin.app.identity.invalid.team"
 msgstr "[Ţéñ çåþîţåļ ļéţţéŕš åñð ðîĝîţš. one two three]"
-
-msgid "admin.app.identity.invalid.version"
-msgstr "[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0. one two three]"
 
 msgid "admin.app.identity.ios_bundle_id"
 msgstr "[îÖŠ ƀûñðļé îð one two]"
@@ -673,29 +658,11 @@ msgstr "[Ţûŕñ ţĥîš öñ öñçé åñýöñé çåñ ƒîñð ţĥé å�
 msgid "admin.app.identity.ios_store_listed_needs"
 msgstr "[Ƒîļļ îñ ţĥé Åþþ Šţöŕé Çöññéçţ åþþ îð ƒîŕšţ. one two three four]"
 
-msgid "admin.app.identity.not_published"
-msgstr "[Ţĥé åþþ îš ñöţ þûƀļîšĥéð ýéţ: å ƀûîļð ŵöûļð çåŕŕý ţĥé ƒéšţîṽåļ''š ðéƒåûļţ åþþ. one two three four five six seven]"
-
-msgid "admin.app.identity.not_ready"
-msgstr "[{count, plural, one {# ţĥîñĝ ɱîššîñĝ} other {# ţĥîñĝš ɱîššîñĝ}} one two]"
-
 msgid "admin.app.identity.open_design"
 msgstr "[Öþéñ Ðéšîĝñ one two]"
 
-msgid "admin.app.identity.play_track"
-msgstr "[Þļåý ţŕåçķ one two]"
-
-msgid "admin.app.identity.play_track_help"
-msgstr "[Ŵĥéŕé Åñðŕöîð ƀûîļðš ƒöŕ ţéšţéŕš ĝö. Ɓûîļðš ƒöŕ ŕéṽîéŵ ĝö ţö þŕöðûçţîöñ. one two three four five six seven]"
-
 msgid "admin.app.identity.read_only"
 msgstr "[Öñļý ţĥé öŕĝåñîžåţîöñ''š öŵñéŕš åñð åðɱîñš çåñ çĥåñĝé ţĥé åþþ''š îðéñţîţý. one two three four five six seven]"
-
-msgid "admin.app.identity.ready"
-msgstr "[Ŕéåðý one]"
-
-msgid "admin.app.identity.ring"
-msgstr "[Ŕöļļöûţ ŕîñĝ one two]"
 
 msgid "admin.app.identity.ring.canary"
 msgstr "[Çåñåŕý one]"
@@ -706,12 +673,6 @@ msgstr "[Ĝéñéŕåļ one]"
 msgid "admin.app.identity.ring.internal"
 msgstr "[Îñţéŕñåļ one two]"
 
-msgid "admin.app.identity.ring_help"
-msgstr "[Ñéŵ ṽéŕšîöñš öƒ ţĥé åþþ šĥéļļ ŕéåçĥ åþþš ŕîñĝ ƀý ŕîñĝ: îñţéŕñåļ ƒîŕšţ, ţĥéñ çåñåŕý, ţĥéñ éṽéŕýöñé éļšé. Îñšţåñçé åðɱîñš šéţ îţ. one two three four five six seven eight nine ten eleven]"
-
-msgid "admin.app.identity.ring_save"
-msgstr "[Ṁöṽé ţö ţĥîš ŕîñĝ one two]"
-
 msgid "admin.app.identity.ring_saved"
 msgstr "[Ţĥé åþþ îš ñöŵ îñ ţĥé {ring} ŕîñĝ. one two three]"
 
@@ -719,52 +680,13 @@ msgid "admin.app.identity.save"
 msgstr "[Šåṽé one]"
 
 msgid "admin.app.identity.saved"
-msgstr "[Îðéñţîţý šåṽéð. one two]"
-
-msgid "admin.app.identity.saving"
-msgstr "[Šåṽîñĝ… one]"
-
-msgid "admin.app.identity.splash_missing"
-msgstr "[Ñö ļåûñçĥ îɱåĝé one two]"
-
-msgid "admin.app.identity.splash_set"
-msgstr "[Ļåûñçĥ îɱåĝé çĥöšéñ one two three]"
-
-msgid "admin.app.identity.stores"
-msgstr "[Šţöŕéš one]"
-
-msgid "admin.app.identity.track.alpha"
-msgstr "[Çļöšéð ţéšţîñĝ (åļþĥå) one two three]"
-
-msgid "admin.app.identity.track.beta"
-msgstr "[Öþéñ ţéšţîñĝ (ƀéţå) one two three]"
-
-msgid "admin.app.identity.track.internal"
-msgstr "[Îñţéŕñåļ ţéšţîñĝ one two]"
-
-msgid "admin.app.identity.track.production"
-msgstr "[Þŕöðûçţîöñ one two]"
-
-msgid "admin.app.identity.unsaved"
-msgstr "[Ûñšåṽéð çĥåñĝéš one two]"
+msgstr "[Šåṽéð. one]"
 
 msgid "admin.app.identity.url_scheme"
 msgstr "[ÛŔĻ šçĥéɱé one two]"
 
 msgid "admin.app.identity.url_scheme_help"
 msgstr "[Ļîñķš šţåŕţîñĝ ŵîţĥ ţĥîš öþéñ ţĥé åþþ: ɱýƒéšţ ĝîṽéš ɱýƒéšţ://. one two three four five six]"
-
-msgid "admin.app.identity.version"
-msgstr "[Šţöŕé ṽéŕšîöñ one two]"
-
-msgid "admin.app.identity.version_help"
-msgstr "[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0: ŵĥåţ ţĥé šţöŕéš šĥöŵ, ûñļéšš å ƀûîļð ñåɱéš åñöţĥéŕ. Éåçĥ ƀûîļð åļšö ĝéţš å ƀûîļð ñûɱƀéŕ öñé ĥîĝĥéŕ ţĥåñ ţĥé ļåšţ. one two three four five six seven eight nine ten eleven twelve]"
-
-msgid "admin.app.identity.versions"
-msgstr "[Ṽéŕšîöñ one]"
-
-msgid "admin.app.lanes.again"
-msgstr "[Ɓûîļð åĝåîñ one two]"
 
 msgid "admin.app.lanes.basics.android"
 msgstr "[Çĥööšé ţĥé åþþļîçåţîöñ îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Ţĥé åþþ''š ƒîŕšţ ûþļöåð ţö Ĝööĝļé Þļåý ĝîṽéš îţ ţĥîš îð. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve thirteen]"
@@ -847,6 +769,9 @@ msgstr "[Ɓûîļð ţĥé ƒîļé one two]"
 msgid "admin.app.lanes.help"
 msgstr "[Éåçĥ þļåţƒöŕɱ ĥåš îţš öŵñ šţéþš. Ƒîñîšĥ öñé þļåţƒöŕɱ, ţĥéñ ţĥé öţĥéŕ, öŕ ŵöŕķ öñ ƀöţĥ. one two three four five six seven eight]"
 
+msgid "admin.app.lanes.links.android"
+msgstr "[Ŵîţĥöûţ ţĥéɱ å ţåþ öñ ţĥé åþþ''š ļîñķ šĥöŵš å þåĝé ŵîţĥ å ƀûţţöñ ţĥåţ öþéñš ţĥé åþþ. Ţĥéý éẋîšţ öñçé Ĝööĝļé Þļåý ĥåš ţĥé åþþ''š ƒîŕšţ ƒîļé. one two three four five six seven eight nine ten eleven]"
+
 msgid "admin.app.lanes.next"
 msgstr "[Ñéẋţ one]"
 
@@ -898,6 +823,9 @@ msgstr "[Îñ þŕöĝŕéšš one two]"
 msgid "admin.app.lanes.running_help"
 msgstr "[Ţĥîš ţåķéš å ŵĥîļé. Ýöû çåñ ļéåṽé ţĥîš þåĝé: ţĥé šţéþ šĥöŵš ţĥé ŕéšûļţ ŵĥéñ ýöû çöɱé ƀåçķ. one two three four five six seven eight]"
 
+msgid "admin.app.lanes.scheme_optional"
+msgstr "[ÛŔĻ šçĥéɱé (öþţîöñåļ) one two three]"
+
 msgid "admin.app.lanes.sending"
 msgstr "[Šéñðîñĝ ţö ţĥé šţöŕé one two three]"
 
@@ -916,6 +844,9 @@ msgstr "[Çöññéçţ Åþþļé one two]"
 msgid "admin.app.lanes.step.first"
 msgstr "[Ƒîŕšţ ûþļöåð, ƀý ĥåñð one two three]"
 
+msgid "admin.app.lanes.step.links.android"
+msgstr "[Öþéñ ļîñķš ðîŕéçţļý îñ ţĥé åþþ one two three]"
+
 msgid "admin.app.lanes.step.push"
 msgstr "[Ñöţîƒîçåţîöñš one two]"
 
@@ -933,6 +864,12 @@ msgstr "[Ɓûîļðš ţĥé åþþ, šîĝñš îţ åñð ûþļöåðš îţ 
 
 msgid "admin.app.lanes.title"
 msgstr "[Ĝéţ ţĥé åþþ îñţö ţĥé šţöŕéš one two three]"
+
+msgid "admin.app.lanes.to_send.android"
+msgstr "[Ṽéŕšîöñ {version} ({build}) îš öñ ţĥé Þļåý ţéšţîñĝ ţŕåçķ åñð ŵåš ñöţ šéñţ ƒöŕ ŕéṽîéŵ. one two three four five six seven]"
+
+msgid "admin.app.lanes.to_send.ios"
+msgstr "[Ṽéŕšîöñ {version} ({build}) îš îñ ŢéšţƑļîĝĥţ åñð ŵåš ñöţ šéñţ ƒöŕ ŕéṽîéŵ. one two three four five]"
 
 msgid "admin.app.lanes.view"
 msgstr "[Ṽîéŵ ţĥé šţéþš one two]"
@@ -1903,8 +1840,8 @@ msgstr "[Šéţ îţ ñöŵ one two]"
 msgid "admin.app.requirement.place.design"
 msgstr "[Ðéšîĝñ one]"
 
-msgid "admin.app.requirement.place.identity"
-msgstr "[Îðéñţîţý one two]"
+msgid "admin.app.requirement.place.steps"
+msgstr "[ţĥé šţéþš ţö ţĥé šţöŕé one two three]"
 
 msgid "admin.app.requirement.place.store"
 msgstr "[Šţöŕé åççöûñţš one two]"
@@ -2125,9 +2062,6 @@ msgstr "[Åñðŕöîð one]"
 msgid "admin.app.settings.platform.ios"
 msgstr "[îÖŠ one]"
 
-msgid "admin.app.settings.tab.identity"
-msgstr "[Îðéñţîţý one two]"
-
 msgid "admin.app.settings.tab.push"
 msgstr "[Þûšĥ one]"
 
@@ -2173,8 +2107,8 @@ msgstr "[Ţĥé éṽéñţ ĥåš ñö åððŕéšš öƒ îţš öŵñ öñ �
 msgid "admin.app.share.no_store"
 msgstr "[Ţĥé þåĝé öƒƒéŕš ñö šţöŕé ûñţîļ ţĥé åþþ îš ɱåŕķéð åš ļîšţéð öñ ţĥé Åþþ Šţöŕé öŕ Ĝööĝļé Þļåý îñ îţš îðéñţîţý. one two three four five six seven eight nine]"
 
-msgid "admin.app.share.open_identity"
-msgstr "[Öþéñ ţĥé åþþ''š îðéñţîţý one two three]"
+msgid "admin.app.share.open_steps"
+msgstr "[Öþéñ ţĥé šţéþš ţö ţĥé šţöŕéš one two three]"
 
 msgid "admin.app.share.qr"
 msgstr "[ǪŔ çöðé öƒ ţĥé åþþ''š ļîñķ one two three]"
@@ -2653,11 +2587,23 @@ msgstr "[Ûšéŕ one]"
 msgid "admin.audit.via"
 msgstr "[ṽîå {client} one]"
 
+msgid "admin.build_agents.apps"
+msgstr "[Åþþš one]"
+
+msgid "admin.build_agents.apps_help"
+msgstr "[Ñéŵ ṽéŕšîöñš öƒ ţĥé åþþ šĥéļļ ŕéåçĥ åþþš ŕîñĝ ƀý ŕîñĝ: îñţéŕñåļ ƒîŕšţ, ţĥéñ çåñåŕý, ţĥéñ éṽéŕýöñé éļšé. Öŕĝåñîžåţîöñš ðö ñöţ šéé ţĥéîŕ ŕîñĝ. one two three four five six seven eight nine ten eleven twelve]"
+
 msgid "admin.build_agents.cancel"
 msgstr "[Çåñçéļ one]"
 
+msgid "admin.build_agents.col.app"
+msgstr "[Åþþ one]"
+
 msgid "admin.build_agents.col.builds"
 msgstr "[Ɓûîļðš one]"
+
+msgid "admin.build_agents.col.organization"
+msgstr "[Öŕĝåñîžåţîöñ one two]"
 
 msgid "admin.build_agents.col.ring"
 msgstr "[Ŕîñĝ one]"
@@ -2668,14 +2614,14 @@ msgstr "[Šĥéļļ one]"
 msgid "admin.build_agents.col.state"
 msgstr "[Šţåţé one]"
 
-msgid "admin.build_agents.col.target"
-msgstr "[Ƒöŕ one]"
-
 msgid "admin.build_agents.forbidden_rollouts"
 msgstr "[Öñļý ţĥé îñšţåļļ''š îñšţåñçé åðɱîñš šţåŕţ åñð šţöþ ŕöļļöûţš. one two three four five six]"
 
 msgid "admin.build_agents.new_rollout"
 msgstr "[Šţåŕţ å ŕöļļöûţ one two]"
+
+msgid "admin.build_agents.no_apps"
+msgstr "[Ñö åþþ ýéţ. one two]"
 
 msgid "admin.build_agents.no_rollouts"
 msgstr "[Ñö ŕöļļöûţ ýéţ. one two]"
@@ -2689,8 +2635,11 @@ msgstr "[Çĥööšé åţ ļéåšţ öñé. one two three]"
 msgid "admin.build_agents.ring"
 msgstr "[Ŕîñĝ one]"
 
+msgid "admin.build_agents.ring_of"
+msgstr "[Ŕîñĝ öƒ {app} one two]"
+
 msgid "admin.build_agents.rollout_body"
-msgstr "[Éṽéŕý åþþ öƒ ţĥé ŕîñĝ ŵîţĥ åñ îð ƒöŕ å çĥöšéñ þļåţƒöŕɱ ĝéţš å ŕéåļ ƀûîļð, šţåŕţéð îñ îţš öŕĝåñîžåţîöñ ŵîţĥ ýöû åš ţĥé þéŕšöñ ŵĥö šţåŕţéð îţ. one two three four five six seven eight nine ten eleven twelve]"
+msgstr "[Éṽéŕý åþþ öƒ ţĥé ŕîñĝ ţĥåţ å šţöŕé åļŕéåðý ĥåš öñ å çĥöšéñ þļåţƒöŕɱ ĝéţš å ƀûîļð, šţåŕţéð îñ îţš öŕĝåñîžåţîöñ ŵîţĥ ýöû åš ţĥé þéŕšöñ ŵĥö šţåŕţéð îţ. Åñ åþþ ţĥåţ îš šţîļļ ƀéîñĝ šéţ ûþ îš ļéƒţ åļöñé. Ţĥé ƀûîļðš ĝö ţö ţéšţéŕš: éåçĥ îš šéñţ ƒöŕ ŕéṽîéŵ ƒŕöɱ îţš åþþ''š ƀûîļðš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen]"
 
 msgid "admin.build_agents.rollout_confirm"
 msgstr "[Šţåŕţ ţĥé ŕöļļöûţ one two]"
@@ -2727,9 +2676,6 @@ msgstr "[Ŕöļļöûţ šţöþþéð. one two]"
 
 msgid "admin.build_agents.stopped_at"
 msgstr "[Šţöþþéð {when} one two]"
-
-msgid "admin.build_agents.target"
-msgstr "[Ûþļöåð ţö one two]"
 
 msgid "admin.calendar.all_day"
 msgstr "[Ñö ţîɱé ýéţ one two]"

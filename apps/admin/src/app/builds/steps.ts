@@ -6,11 +6,13 @@
  *
  * A platform needs one build to reach its store: the one for TestFlight on iOS, the file a person
  * uploads by hand on Android. Review compiles nothing: it sends a build the store already has.
+ * The builds after the first are started from the builds screen (`new-build.tsx`), and each is
+ * sent for review from the review step.
  */
 import type { AppIdentity, Build } from "@openodeon/sdk";
 import type { Platform } from "./model.ts";
 
-export type StepId = "basics" | "connect" | "first" | "push" | "testers" | "review";
+export type StepId = "basics" | "connect" | "first" | "push" | "testers" | "review" | "links";
 
 /** `running` and `failed` are the latest build's of a step a build makes. */
 type StepState = "todo" | "running" | "failed" | "done";
@@ -41,6 +43,8 @@ export interface Lane {
   total: number;
   /** Something of this platform exists: its app id, or a build. */
   started: boolean;
+  /** The newest build the store has that was not sent for review yet. */
+  toSend: Build | null;
 }
 
 /** The requirements each step's form sets, by platform. */
@@ -59,7 +63,7 @@ const ORDER: Record<Platform, StepId[]> = {
   ios: ["basics", "connect", "push", "testers", "review"],
   // The first file needs no Play account, so it comes before connecting one. It is the build
   // that reaches the store, and an Android build carries its push settings: push comes before it.
-  android: ["basics", "push", "first", "connect", "review"],
+  android: ["basics", "push", "first", "connect", "review", "links"],
 };
 
 /** The credential that sends a build the store has for review. */
@@ -99,7 +103,10 @@ function fromBuilds(
  */
 export function lane(
   platform: Platform,
-  identity: Pick<AppIdentity, "missing" | "iosBundleId" | "androidApplicationId">,
+  identity: Pick<
+    AppIdentity,
+    "missing" | "iosBundleId" | "androidApplicationId" | "androidCertFingerprints"
+  >,
   builds: readonly Build[],
   push: boolean | null,
 ): Lane {
@@ -112,6 +119,15 @@ export function lane(
   const uploaded = (b: Build) => b.state === "uploaded";
   // A build for a store needs everything; the file of a first upload needs no Play account.
   const forFile = lacks.filter((code) => code !== "credentials.play_service_account");
+  const promotions = real.filter((b) => b.target === "store");
+  const source = real.find(promotable) ?? null;
+  // Where the newest build the store has is on its way to review, if it was sent at all.
+  const sending = source
+    ? fromBuilds(
+        promotions.filter((b) => b.promotes === source.id),
+        uploaded,
+      )
+    : null;
   const steps = ORDER[platform].map((id): Step => {
     const base = {
       id,
@@ -151,14 +167,18 @@ export function lane(
           ),
           blocked: lacks,
         };
-      case "review": {
-        const source = real.find(promotable) ?? null;
+      case "links":
         return {
           ...base,
-          ...fromBuilds(
-            real.filter((b) => b.target === "store"),
-            uploaded,
-          ),
+          optional: true,
+          state: identity.androidCertFingerprints.length ? "done" : "todo",
+        };
+      case "review": {
+        return {
+          ...base,
+          // The newest build's own promotion says where the step is; before it is sent, an
+          // earlier build that was reviewed keeps the step done.
+          ...(sending && sending.state !== "todo" ? sending : fromBuilds(promotions, uploaded)),
           // What the source build needed, it had: sending it takes the store's credential only.
           blocked: lacks.filter((code) => code === UPLOAD_CREDENTIAL[platform]),
           source,
@@ -177,5 +197,6 @@ export function lane(
     started:
       mine.length > 0 ||
       !!(platform === "ios" ? identity.iosBundleId : identity.androidApplicationId),
+    toSend: source && sending?.state === "todo" ? source : null,
   };
 }

@@ -274,9 +274,6 @@ msgstr "Démarré"
 msgid "admin.app.builds.col.state"
 msgstr "État"
 
-msgid "admin.app.builds.col.target"
-msgstr "Pour"
-
 msgid "admin.app.builds.dry_run"
 msgstr "Build d’essai"
 
@@ -284,13 +281,52 @@ msgid "admin.app.builds.empty"
 msgstr "Aucun build pour l’instant."
 
 msgid "admin.app.builds.empty_hint"
-msgstr "Les étapes ci-dessus créent les builds un par un."
+msgstr "Les étapes ci-dessus créent le premier build de chaque plateforme."
+
+msgid "admin.app.builds.file"
+msgstr "À envoyer à la main"
 
 msgid "admin.app.builds.history"
 msgstr "Tous les builds"
 
 msgid "admin.app.builds.keep"
 msgstr "Le garder"
+
+msgid "admin.app.builds.new"
+msgstr "Nouveau build"
+
+msgid "admin.app.builds.new_busy"
+msgstr "Un build est en cours."
+
+msgid "admin.app.builds.new_cancel"
+msgstr "Annuler"
+
+msgid "admin.app.builds.new_file_help"
+msgstr "Google Play ne prend pas encore les builds de cette application depuis ici. Téléchargez le fichier depuis la liste des builds une fois qu’il est compilé."
+
+msgid "admin.app.builds.new_help"
+msgstr "Choisissez ce qu’il faut compiler. Le build prend l’application, son design et son contenu tels qu’ils sont publiés maintenant."
+
+msgid "admin.app.builds.new_makes"
+msgstr "Version {version} ({build}) · {where}"
+
+msgid "admin.app.builds.new_not_set_up"
+msgstr "Pas encore configuré."
+
+msgid "admin.app.builds.new_start"
+msgstr "{count, plural, =0 {Démarrer le build} one {Démarrer le build} other {Démarrer # builds}}"
+
+msgid "admin.app.builds.new_started"
+msgstr "{count, plural, one {Build démarré.} other {# builds démarrés.}}"
+
+msgid "admin.app.builds.new_started_one"
+msgstr "Démarré."
+
+msgid "admin.app.builds.new_starting"
+msgstr "Démarrage…"
+
+msgid "admin.app.builds.new_title"
+msgstr "Nouveau build"
 
 msgid "admin.app.builds.next_step"
 msgstr "Étape suivante : {step}"
@@ -327,9 +363,6 @@ msgstr "Refusé"
 
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "En attente de validation"
-
-msgid "admin.app.builds.ring"
-msgstr "Cercle de déploiement : {ring}"
 
 msgid "admin.app.builds.start_confirm"
 msgstr "Démarrer"
@@ -400,29 +433,11 @@ msgstr "Google Play n’a aucune application avec l’identifiant d’applicatio
 msgid "admin.app.builds.store_refused.play.key"
 msgstr "Google n’accepte pas la clé de votre compte de service. La clé ou le compte ont peut-être été supprimés. Créez une nouvelle clé JSON et enregistrez-la ici."
 
-msgid "admin.app.builds.target.android.file"
-msgstr "un fichier signé à télécharger, envoyé nulle part"
-
-msgid "admin.app.builds.target.android.internal"
-msgstr "la voie Play définie dans Identité"
-
-msgid "admin.app.builds.target.android.store"
-msgstr "Production Play, pour validation"
-
 msgid "admin.app.builds.target.file"
 msgstr "Un fichier à télécharger"
 
 msgid "admin.app.builds.target.internal"
 msgstr "Testeurs"
-
-msgid "admin.app.builds.target.ios.file"
-msgstr "un fichier signé à télécharger, envoyé nulle part"
-
-msgid "admin.app.builds.target.ios.internal"
-msgstr "TestFlight, tests internes"
-
-msgid "admin.app.builds.target.ios.store"
-msgstr "Validation App Store"
 
 msgid "admin.app.builds.target.store"
 msgstr "Validation par le store"
@@ -432,6 +447,15 @@ msgstr "{version} ({build})"
 
 msgid "admin.app.builds.version_pending"
 msgstr "Version fixée au démarrage"
+
+msgid "admin.app.builds.where.android"
+msgstr "Test interne Play"
+
+msgid "admin.app.builds.where.file"
+msgstr "Un fichier que vous envoyez à la main sur Google Play"
+
+msgid "admin.app.builds.where.ios"
+msgstr "TestFlight"
 
 msgid "admin.app.conflict.screens"
 msgstr "Des écrans ou des réglages de l’application que vous avez modifiés ont été changés par quelqu’un d’autre."
@@ -583,26 +607,11 @@ msgstr "Identifiant d’équipe Apple"
 msgid "admin.app.identity.asc_app_id"
 msgstr "Identifiant de l’app dans App Store Connect"
 
-msgid "admin.app.identity.asc_app_id_help"
-msgstr "Le numéro dans App Store Connect > App Information (Apple ID)."
-
-msgid "admin.app.identity.bundled"
-msgstr "Les builds embarquent l’application publiée, version {version}, pour qu’un premier lancement fonctionne hors ligne."
-
 msgid "admin.app.identity.cert_fingerprints"
 msgstr "Empreintes du certificat de signature Play"
 
 msgid "admin.app.identity.cert_fingerprints_help"
 msgstr "Avec elles, un appui sur le lien de l’app ouvre directement l’app Android, sans passer par la page. Copiez l’empreinte du certificat SHA-256 depuis Play Console > Tester et publier > Intégrité de l’app > Signature d’application. Une par ligne, quatre au plus."
-
-msgid "admin.app.identity.checklist"
-msgstr "Avant un vrai build"
-
-msgid "admin.app.identity.checklist_help"
-msgstr "Un build pour les stores demande tout ce qui suit."
-
-msgid "admin.app.identity.discard"
-msgstr "Abandonner"
 
 msgid "admin.app.identity.display_name"
 msgstr "Nom sous l’icône"
@@ -610,26 +619,11 @@ msgstr "Nom sous l’icône"
 msgid "admin.app.identity.display_name_help"
 msgstr "30 caractères au plus ; les téléphones le raccourcissent, environ 12 tiennent sous une icône."
 
-msgid "admin.app.identity.fix"
-msgstr "Certaines valeurs doivent être corrigées avant d’enregistrer."
-
-msgid "admin.app.identity.icon"
-msgstr "Icône et écran de lancement"
-
-msgid "admin.app.identity.icon_help"
-msgstr "Elles viennent du Design de l’application, dans sa version publiée, sinon dans son brouillon."
-
 msgid "admin.app.identity.icon_missing"
 msgstr "Pas encore d’icône"
 
 msgid "admin.app.identity.icon_set"
 msgstr "Icône choisie"
-
-msgid "admin.app.identity.ids"
-msgstr "Identité"
-
-msgid "admin.app.identity.ids_help"
-msgstr "Les identifiants sont ceux que vous avez enregistrés auprès d’Apple et de Google. Une fois une application dans un store, son identifiant ne peut plus changer."
 
 msgid "admin.app.identity.invalid.app_id"
 msgstr "Un nom de domaine inversé, comme org.myfestival.app."
@@ -646,20 +640,11 @@ msgstr "La même empreinte figure sur deux lignes."
 msgid "admin.app.identity.invalid.fingerprints"
 msgstr "Quatre empreintes au plus."
 
-msgid "admin.app.identity.invalid.listed"
-msgstr "Un store peut être marqué comme disponible une fois l’identifiant de l’app dans ce store renseigné."
-
 msgid "admin.app.identity.invalid.scheme"
 msgstr "Lettres minuscules, chiffres, plus, point et tiret, en commençant par une lettre."
 
-msgid "admin.app.identity.invalid.server"
-msgstr "Le serveur a refusé cette valeur."
-
 msgid "admin.app.identity.invalid.team"
 msgstr "Dix lettres majuscules et chiffres."
-
-msgid "admin.app.identity.invalid.version"
-msgstr "Trois nombres, comme 1.4.0."
 
 msgid "admin.app.identity.ios_bundle_id"
 msgstr "Bundle id iOS"
@@ -673,29 +658,11 @@ msgstr "Activez-le dès que l’app est trouvable par tous dans l’App Store : 
 msgid "admin.app.identity.ios_store_listed_needs"
 msgstr "Renseignez d’abord l’identifiant de l’app dans App Store Connect."
 
-msgid "admin.app.identity.not_published"
-msgstr "L’application n’est pas encore publiée : un build embarquerait l’application par défaut du festival."
-
-msgid "admin.app.identity.not_ready"
-msgstr "{count, plural, one {# élément manquant} other {# éléments manquants}}"
-
 msgid "admin.app.identity.open_design"
 msgstr "Ouvrir Design"
 
-msgid "admin.app.identity.play_track"
-msgstr "Voie Play"
-
-msgid "admin.app.identity.play_track_help"
-msgstr "Où vont les builds Android pour les testeurs. Les builds pour validation vont en production."
-
 msgid "admin.app.identity.read_only"
 msgstr "Seuls les propriétaires et les administrateurs de l’organisation peuvent modifier l’identité de l’application."
-
-msgid "admin.app.identity.ready"
-msgstr "Prêt"
-
-msgid "admin.app.identity.ring"
-msgstr "Cercle de déploiement"
 
 msgid "admin.app.identity.ring.canary"
 msgstr "Canary"
@@ -706,12 +673,6 @@ msgstr "Général"
 msgid "admin.app.identity.ring.internal"
 msgstr "Interne"
 
-msgid "admin.app.identity.ring_help"
-msgstr "Les nouvelles versions de la coque de l’application atteignent les applications cercle par cercle : d’abord interne, puis canary, puis tous les autres. Les administrateurs de l’instance le définissent."
-
-msgid "admin.app.identity.ring_save"
-msgstr "Passer dans ce cercle"
-
 msgid "admin.app.identity.ring_saved"
 msgstr "L’application est maintenant dans le cercle {ring}."
 
@@ -719,52 +680,13 @@ msgid "admin.app.identity.save"
 msgstr "Enregistrer"
 
 msgid "admin.app.identity.saved"
-msgstr "Identité enregistrée."
-
-msgid "admin.app.identity.saving"
-msgstr "Enregistrement…"
-
-msgid "admin.app.identity.splash_missing"
-msgstr "Pas d’image de lancement"
-
-msgid "admin.app.identity.splash_set"
-msgstr "Image de lancement choisie"
-
-msgid "admin.app.identity.stores"
-msgstr "Stores"
-
-msgid "admin.app.identity.track.alpha"
-msgstr "Test fermé (alpha)"
-
-msgid "admin.app.identity.track.beta"
-msgstr "Test ouvert (bêta)"
-
-msgid "admin.app.identity.track.internal"
-msgstr "Test interne"
-
-msgid "admin.app.identity.track.production"
-msgstr "Production"
-
-msgid "admin.app.identity.unsaved"
-msgstr "Modifications non enregistrées"
+msgstr "Enregistré."
 
 msgid "admin.app.identity.url_scheme"
 msgstr "Schéma d’URL"
 
 msgid "admin.app.identity.url_scheme_help"
 msgstr "Les liens qui commencent ainsi ouvrent l’application : myfest donne myfest://."
-
-msgid "admin.app.identity.version"
-msgstr "Version dans le store"
-
-msgid "admin.app.identity.version_help"
-msgstr "Trois nombres, comme 1.4.0 : ce qu’affichent les stores, sauf si un build en indique une autre. Chaque build reçoit aussi un numéro de build supérieur d’un au précédent."
-
-msgid "admin.app.identity.versions"
-msgstr "Version"
-
-msgid "admin.app.lanes.again"
-msgstr "Refaire un build"
 
 msgid "admin.app.lanes.basics.android"
 msgstr "Choisissez vous-même l’identifiant d’application, par exemple org.myfestival.app. Le premier envoi de l’application sur Google Play lui donne cet identifiant. Une fois l’application dans le store, il ne peut plus changer."
@@ -847,6 +769,9 @@ msgstr "Compiler le fichier"
 msgid "admin.app.lanes.help"
 msgstr "Chaque plateforme a ses propres étapes. Terminez une plateforme, puis l’autre, ou avancez sur les deux."
 
+msgid "admin.app.lanes.links.android"
+msgstr "Sans elles, un appui sur le lien de l’application affiche une page avec un bouton qui ouvre l’application. Elles existent dès que Google Play a le premier fichier de l’application."
+
 msgid "admin.app.lanes.next"
 msgstr "Suivant"
 
@@ -898,6 +823,9 @@ msgstr "En cours"
 msgid "admin.app.lanes.running_help"
 msgstr "Cela prend un moment. Vous pouvez quitter cette page : l’étape affiche le résultat à votre retour."
 
+msgid "admin.app.lanes.scheme_optional"
+msgstr "Schéma d’URL (facultatif)"
+
 msgid "admin.app.lanes.sending"
 msgstr "Envoi au store"
 
@@ -916,6 +844,9 @@ msgstr "Connecter Apple"
 msgid "admin.app.lanes.step.first"
 msgstr "Premier envoi, à la main"
 
+msgid "admin.app.lanes.step.links.android"
+msgstr "Ouvrir les liens directement dans l’application"
+
 msgid "admin.app.lanes.step.push"
 msgstr "Notifications"
 
@@ -933,6 +864,12 @@ msgstr "Compile l’application, la signe et l’envoie vers TestFlight. Ajoutez
 
 msgid "admin.app.lanes.title"
 msgstr "Mettre l’application dans les stores"
+
+msgid "admin.app.lanes.to_send.android"
+msgstr "La version {version} ({build}) est sur la voie de test Play et n’a pas été envoyée en validation."
+
+msgid "admin.app.lanes.to_send.ios"
+msgstr "La version {version} ({build}) est dans TestFlight et n’a pas été envoyée en validation."
 
 msgid "admin.app.lanes.view"
 msgstr "Voir les étapes"
@@ -1903,8 +1840,8 @@ msgstr "Le définir maintenant"
 msgid "admin.app.requirement.place.design"
 msgstr "Design"
 
-msgid "admin.app.requirement.place.identity"
-msgstr "Identité"
+msgid "admin.app.requirement.place.steps"
+msgstr "les étapes vers le store"
 
 msgid "admin.app.requirement.place.store"
 msgstr "Comptes de store"
@@ -2125,9 +2062,6 @@ msgstr "Android"
 msgid "admin.app.settings.platform.ios"
 msgstr "iOS"
 
-msgid "admin.app.settings.tab.identity"
-msgstr "Identité"
-
 msgid "admin.app.settings.tab.push"
 msgstr "Push"
 
@@ -2173,8 +2107,8 @@ msgstr "L’événement n’a pas d’adresse propre sur cette installation : le
 msgid "admin.app.share.no_store"
 msgstr "La page ne propose aucun store tant que l’app n’est pas marquée comme disponible sur l’App Store ou Google Play dans son identité."
 
-msgid "admin.app.share.open_identity"
-msgstr "Ouvrir l’identité de l’app"
+msgid "admin.app.share.open_steps"
+msgstr "Ouvrir les étapes vers les stores"
 
 msgid "admin.app.share.qr"
 msgstr "QR code du lien de l’app"
@@ -2653,11 +2587,23 @@ msgstr "Utilisateur"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
+msgid "admin.build_agents.apps"
+msgstr "Applications"
+
+msgid "admin.build_agents.apps_help"
+msgstr "Les nouvelles versions de la coque de l’application atteignent les applications cercle par cercle : d’abord interne, puis canary, puis tous les autres. Les organisations ne voient pas leur cercle."
+
 msgid "admin.build_agents.cancel"
 msgstr "Annuler"
 
+msgid "admin.build_agents.col.app"
+msgstr "Application"
+
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
+
+msgid "admin.build_agents.col.organization"
+msgstr "Organisation"
 
 msgid "admin.build_agents.col.ring"
 msgstr "Cercle"
@@ -2668,14 +2614,14 @@ msgstr "Coque"
 msgid "admin.build_agents.col.state"
 msgstr "État"
 
-msgid "admin.build_agents.col.target"
-msgstr "Pour"
-
 msgid "admin.build_agents.forbidden_rollouts"
 msgstr "Seuls les administrateurs de l’instance lancent et arrêtent les déploiements."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Lancer un déploiement"
+
+msgid "admin.build_agents.no_apps"
+msgstr "Aucune application pour l’instant."
 
 msgid "admin.build_agents.no_rollouts"
 msgstr "Aucun déploiement pour l’instant."
@@ -2689,8 +2635,11 @@ msgstr "Choisissez-en au moins une."
 msgid "admin.build_agents.ring"
 msgstr "Cercle"
 
+msgid "admin.build_agents.ring_of"
+msgstr "Cercle de {app}"
+
 msgid "admin.build_agents.rollout_body"
-msgstr "Chaque application du cercle ayant un identifiant pour une plateforme choisie reçoit un vrai build, démarré dans son organisation, avec vous comme personne qui l’a démarré."
+msgstr "Chaque application du cercle qu’un store a déjà sur une plateforme choisie reçoit un build, démarré dans son organisation, avec vous comme personne qui l’a démarré. Une application encore en cours de configuration n’est pas touchée. Les builds vont aux testeurs : chacun est envoyé en validation depuis les builds de son application."
 
 msgid "admin.build_agents.rollout_confirm"
 msgstr "Lancer le déploiement"
@@ -2727,9 +2676,6 @@ msgstr "Déploiement arrêté."
 
 msgid "admin.build_agents.stopped_at"
 msgstr "Arrêté {when}"
-
-msgid "admin.build_agents.target"
-msgstr "Envoyer vers"
 
 msgid "admin.calendar.all_day"
 msgstr "Pas encore d’heure"

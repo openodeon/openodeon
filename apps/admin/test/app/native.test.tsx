@@ -23,7 +23,6 @@ import {
 } from "../../src/app/notifications/model.ts";
 import { SendDialog } from "../../src/app/notifications/send.tsx";
 import { CredentialCard } from "../../src/app/settings/credential-card.tsx";
-import { identityErrors, identityPatch } from "../../src/app/settings/identity.tsx";
 import {
   checkKeystore,
   checkP8,
@@ -209,39 +208,6 @@ describe("pasted secrets", () => {
     expect(checkKeystore(new Uint8Array([0xfe, 0xed, 0xfe, 0xed, 0]))).toBeNull();
     expect(checkKeystore(new Uint8Array([0x30, 0x82, 0x0a, 0x0b]))).toBeNull();
     expect(checkKeystore(new Uint8Array([0x7b, 0x22, 0x61, 0x22]))).toBe("not_keystore");
-  });
-});
-
-describe("the app identity", () => {
-  const stored = {
-    iosBundleId: "org.fest.app",
-    androidApplicationId: "",
-    displayName: { en: "Fest" },
-    urlScheme: "",
-    version: "1.0.0",
-    appleTeamId: "",
-    ascAppId: "",
-    playTrack: "internal" as const,
-    iosStoreListed: false,
-    androidStoreListed: false,
-    androidCertFingerprints: "",
-  };
-
-  it("patches what changed, an emptied field as null", () => {
-    expect(
-      identityPatch(stored, {
-        ...stored,
-        iosBundleId: "",
-        displayName: { en: "Fest", fr: " Fête " },
-      }),
-    ).toEqual({ iosBundleId: null, displayName: { en: "Fest", fr: "Fête" } });
-  });
-
-  it("checks the patterns the server applies", () => {
-    expect(identityErrors({ ...stored, iosBundleId: "fest", version: "1.0" })).toEqual({
-      iosBundleId: "appId",
-      version: "version",
-    });
   });
 });
 

@@ -1,8 +1,9 @@
 /**
- * The event's app builds. On top, a card for each platform with how far it is on its way to
- * its store and the link to its steps (lanes.tsx), where builds are started; below, every build
- * there was: newest first, each with its version and build number, how it ended or where it is,
- * where it goes, who started it and when. Read again every few seconds while one is in progress.
+ * The event's app builds. The button on top starts a build of one platform or both
+ * (new-build.tsx). Then a card for each platform with how far it is on its way to its store and
+ * the link to its steps (lanes.tsx); below, every build there was: newest first, each with its
+ * version and build number, how it ended or where it is, the file to download when it kept one,
+ * who started it and when. Read again every few seconds while one is in progress.
  */
 import { msg } from "@openodeon/i18n";
 import { Alert, Badge, EmptyState, Select, Table, TBody, Td, Th, THead, Tr } from "@openodeon/ui";
@@ -10,7 +11,6 @@ import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-qu
 import { Hammer } from "lucide-react";
 import type { AppIdentity } from "@openodeon/sdk";
 import { useMemo, useState } from "react";
-import { useInstanceAdmin } from "../../auth/instance.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { useEventCtx } from "../../content/context.tsx";
 import { useFormat } from "../../i18n/format.ts";
@@ -19,22 +19,22 @@ import { DL, ListError, ListFooter } from "../../lists/data-list.tsx";
 import { FilterBar, PageHeader, useDocumentTitle, Loading } from "../../shell/page.tsx";
 import { useMemberNames } from "../../site/publish/versions.tsx";
 import { appIdentityQuery } from "../queries.ts";
-import { AI } from "../settings/identity.tsx";
 import { PlatformMark } from "../settings/platform-icons.tsx";
 import { ShareApp } from "../settings/share-app.tsx";
 import { AS } from "../settings/shared.tsx";
+import { ArtifactDownload } from "./artifact.tsx";
 import { BuildLanes } from "./lanes.tsx";
 import { isFinal } from "./model.ts";
+import { NewBuild } from "./new-build.tsx";
 import { buildsQuery } from "./queries.ts";
 import { BS, BuildStateBadge } from "./strings.tsx";
 
 export const BL = {
-  ring: msg("admin.app.builds.ring", "Rollout ring: {ring}"),
   platform: msg("admin.app.builds.col.platform", "Platform"),
   allPlatforms: msg("admin.app.builds.all_platforms", "All platforms"),
   colBuild: msg("admin.app.builds.col.build", "Build"),
   colState: msg("admin.app.builds.col.state", "State"),
-  colTarget: msg("admin.app.builds.col.target", "For"),
+  file: msg("admin.app.builds.file", "To upload by hand"),
   colStarted: msg("admin.app.builds.col.started", "Started"),
   versionBuild: msg("admin.app.builds.version_build", "{version} ({build})"),
   versionPending: msg("admin.app.builds.version_pending", "Version set at start"),
@@ -42,7 +42,10 @@ export const BL = {
   notStarted: msg("admin.app.builds.not_started", "Not started"),
   startedBy: msg("admin.app.builds.started_by", "{who}, {when}"),
   empty: msg("admin.app.builds.empty", "No build yet."),
-  emptyHint: msg("admin.app.builds.empty_hint", "The steps above make the builds one by one."),
+  emptyHint: msg(
+    "admin.app.builds.empty_hint",
+    "The steps above make each platform's first build.",
+  ),
   history: msg("admin.app.builds.history", "All builds"),
   apiBuiltElsewhere: msg(
     "admin.app.builds.api_built_elsewhere",
@@ -62,7 +65,6 @@ export function ApiAddressNotice({ api: a }: { api: AppIdentity["api"] }) {
 }
 
 export function BuildsScreen() {
-  const instanceAdmin = useInstanceAdmin();
   const t = useT();
   const f = useFormat();
   const { org } = useOrg();
@@ -90,12 +92,12 @@ export function BuildsScreen() {
     <>
       <PageHeader
         title={t(BS.title)}
-        badge={
-          instanceAdmin && identity.data ? (
-            <Badge tone="neutral">{t(BL.ring, { ring: t(AI.ringName[identity.data.ring]) })}</Badge>
-          ) : undefined
+        actions={
+          <>
+            <ShareApp />
+            <NewBuild />
+          </>
         }
-        actions={<ShareApp />}
       />
       <div className="flex flex-col gap-3">
         {identity.data ? <ApiAddressNotice api={identity.data.api} /> : null}
@@ -130,13 +132,17 @@ export function BuildsScreen() {
                 <Tr>
                   <Th>{t(BL.colBuild)}</Th>
                   <Th>{t(BL.colState)}</Th>
-                  <Th className="hidden md:table-cell">{t(BL.colTarget)}</Th>
                   <Th>{t(BL.colStarted)}</Th>
                 </Tr>
               </THead>
               <TBody>
                 {items.map((b) => {
                   const who = b.rolloutId ? t(BL.byRollout) : memberName(b.requestedBy);
+                  // The store file a build kept, for a person to upload.
+                  const kept =
+                    b.target === "file" && b.state === "built"
+                      ? b.artifacts.find((a) => a.stored)
+                      : undefined;
                   return (
                     <Tr key={b.id} data-testid="build-row">
                       <Td className="min-w-44">
@@ -154,15 +160,20 @@ export function BuildsScreen() {
                           <BuildStateBadge state={b.state} />
                           {b.dryRun ? <Badge tone="neutral">{t(BS.dryRun)}</Badge> : null}
                           {b.promotes ? <Badge tone="neutral">{t(BS.promotion)}</Badge> : null}
+                          {b.target === "file" && !b.dryRun ? (
+                            <Badge tone="neutral">{t(BL.file)}</Badge>
+                          ) : null}
                           {b.reviewStatus ? (
                             <Badge tone={b.reviewStatus === "rejected" ? "danger" : "info"}>
                               {t(BS.review[b.reviewStatus])}
                             </Badge>
                           ) : null}
                         </span>
-                      </Td>
-                      <Td className="hidden md:table-cell">
-                        {b.dryRun ? "–" : t(BS.target[b.target])}
+                        {kept ? (
+                          <div className="mt-2">
+                            <ArtifactDownload build={b} name={kept.name} />
+                          </div>
+                        ) : null}
                       </Td>
                       <Td className="text-sm whitespace-nowrap text-muted-foreground">
                         {b.requestedAt

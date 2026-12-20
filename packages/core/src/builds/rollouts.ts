@@ -3,9 +3,11 @@
  * at a time, internal, then canary, then general, with a manual stop. This is the generic hook an
  * operator, or fleet automation outside this repository, drives:
  *
- * - an instance admin starts a rollout of a shell version to a ring: every app of that ring with
- *   an id for the platform gets a build, started at once in the app's organization, recorded in
- *   its audit log with the instance admin as the actor;
+ * - an instance admin starts a rollout of a shell version to a ring: every app of that ring that
+ *   a store already has for the platform gets a build (an app still being set up is skipped,
+ *   `not_in_store`: its first build is its organizer's to make), started at once in the app's organization, recorded in
+ *   its audit log with the instance admin as the actor. It goes where any build goes: to testers
+ *   (TestFlight, Play's internal testing track), and to store review by a promotion after;
  * - stopping a rollout cancels its builds no agent has claimed, and the queue never hands out a
  *   build of a stopped rollout. Builds already claimed finish.
  *
@@ -13,7 +15,7 @@
  * business and stay out of the product.
  */
 import type { Db } from "@openodeon/db";
-import { APP_RINGS, appVersion, BUILD_PLATFORMS, STORE_TARGETS, uuid } from "@openodeon/schema";
+import { APP_RINGS, appVersion, BUILD_PLATFORMS, uuid } from "@openodeon/schema";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { CallerContext } from "../access/context.ts";
@@ -29,7 +31,6 @@ export const rolloutInputSchema = z
     ring: z.enum(APP_RINGS),
     shellVersion: appVersion,
     platforms: z.array(z.enum(BUILD_PLATFORMS)).min(1).max(2),
-    target: z.enum(STORE_TARGETS).optional(),
   })
   .strict()
   .meta({ id: "BuildRolloutInput" });
@@ -40,7 +41,6 @@ export const rolloutSchema = z
     ring: z.enum(APP_RINGS),
     shellVersion: z.string(),
     platforms: z.array(z.enum(BUILD_PLATFORMS)),
-    target: z.enum(STORE_TARGETS),
     builds: z.int().describe("Builds the rollout started."),
     createdAt: z.string(),
     stoppedAt: z.string().nullable(),
@@ -72,13 +72,12 @@ interface RolloutRow {
   ring: Rollout["ring"];
   shell_version: string;
   platforms: Rollout["platforms"];
-  target: Rollout["target"];
   builds: number;
   created_at: string;
   stopped_at: string | null;
 }
 
-const COLUMNS = sql`id, ring, shell_version, platforms, target, builds,
+const COLUMNS = sql`id, ring, shell_version, platforms, builds,
   ${isoSql("created_at")} AS created_at, ${isoSql("stopped_at")} AS stopped_at`;
 
 const rolloutOf = (r: RolloutRow): Rollout => ({
@@ -86,7 +85,6 @@ const rolloutOf = (r: RolloutRow): Rollout => ({
   ring: r.ring,
   shellVersion: r.shell_version,
   platforms: r.platforms,
-  target: r.target,
   builds: r.builds,
   createdAt: trimInstant(r.created_at),
   stoppedAt: r.stopped_at ? trimInstant(r.stopped_at) : null,
@@ -115,11 +113,10 @@ export function createRolloutService(deps: { db: Db; builds: BuildService }): Ro
 
     async create(userId, input, requestId) {
       const r = rolloutInputSchema.parse(input);
-      const target = r.target ?? "internal";
       const [row] = (
         await db.execute(sql`
           INSERT INTO build_rollouts (ring, shell_version, platforms, target, created_by)
-          VALUES (${r.ring}, ${r.shellVersion}, ${pgArray(r.platforms)}::text[], ${target}, ${userId})
+          VALUES (${r.ring}, ${r.shellVersion}, ${pgArray(r.platforms)}::text[], 'internal', ${userId})
           RETURNING id`)
       ).rows as { id: string }[];
       const rolloutId = row!.id;
@@ -132,11 +129,14 @@ export function createRolloutService(deps: { db: Db; builds: BuildService }): Ro
         for (const platform of r.platforms) {
           let draftId: string | null = null;
           try {
+            // A new shell goes to apps that are out: an app no store has yet is left alone.
+            if (!(await builds.inStore(ctx, app.event_id, platform))) {
+              throw new ServiceError("not_in_store", 409);
+            }
             const draft = await builds.createDraft(ctx, {
               event: app.event_id,
               platform,
               shellVersion: r.shellVersion,
-              target,
             });
             draftId = draft.id;
             await runWrite(db, ctx, [], async (w) => {

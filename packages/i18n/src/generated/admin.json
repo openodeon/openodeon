@@ -184,12 +184,47 @@
     "admin.app.builds.col.platform": ["Platform"],
     "admin.app.builds.col.started": ["Started"],
     "admin.app.builds.col.state": ["State"],
-    "admin.app.builds.col.target": ["For"],
     "admin.app.builds.dry_run": ["Dry run"],
     "admin.app.builds.empty": ["No build yet."],
-    "admin.app.builds.empty_hint": ["The steps above make the builds one by one."],
+    "admin.app.builds.empty_hint": ["The steps above make each platform's first build."],
+    "admin.app.builds.file": ["To upload by hand"],
     "admin.app.builds.history": ["All builds"],
     "admin.app.builds.keep": ["Keep it"],
+    "admin.app.builds.new": ["New build"],
+    "admin.app.builds.new_busy": ["A build is in progress."],
+    "admin.app.builds.new_cancel": ["Cancel"],
+    "admin.app.builds.new_file_help": [
+      "Google Play does not take this app's builds from here yet. Download the file from the list of builds when it is built."
+    ],
+    "admin.app.builds.new_help": [
+      "Choose what to build. The build takes the app, its design and content as published now."
+    ],
+    "admin.app.builds.new_makes": ["Version ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Not set up yet."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Start the build"],
+          "one": ["Start the build"],
+          "other": ["Start ", "#", " builds"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build started."],
+          "other": ["#", " builds started."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Started."],
+    "admin.app.builds.new_starting": ["Starting…"],
+    "admin.app.builds.new_title": ["New build"],
     "admin.app.builds.next_step": ["Next step: ", ["step"]],
     "admin.app.builds.no_start": [
       "Only the organization's owners and admins start builds, from a signed-in session."
@@ -204,7 +239,6 @@
     "admin.app.builds.review.processing": ["Processing at the store"],
     "admin.app.builds.review.rejected": ["Rejected"],
     "admin.app.builds.review.waiting_for_review": ["Waiting for review"],
-    "admin.app.builds.ring": ["Rollout ring: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Start"],
     "admin.app.builds.start_freeze": [
       "The build takes the app, its design and content as published now. Later changes need a new build."
@@ -250,17 +284,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google does not accept the key of your service account. The key or the account may have been deleted. Create a new JSON key and store it here."
     ],
-    "admin.app.builds.target.android.file": ["a signed file to download, uploaded nowhere"],
-    "admin.app.builds.target.android.internal": ["the Play track set in Identity"],
-    "admin.app.builds.target.android.store": ["Play production, for review"],
     "admin.app.builds.target.file": ["A file to download"],
     "admin.app.builds.target.internal": ["Testers"],
-    "admin.app.builds.target.ios.file": ["a signed file to download, uploaded nowhere"],
-    "admin.app.builds.target.ios.internal": ["TestFlight, internal testing"],
-    "admin.app.builds.target.ios.store": ["App Store review"],
     "admin.app.builds.target.store": ["Store review"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Version set at start"],
+    "admin.app.builds.where.android": ["Play internal testing"],
+    "admin.app.builds.where.file": ["A file you upload to Google Play by hand"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Screens or app settings you edited were changed by someone else."
     ],
@@ -343,36 +374,16 @@
     "admin.app.identity.app_id_help": ["Like org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["Apple team id"],
     "admin.app.identity.asc_app_id": ["App Store Connect app id"],
-    "admin.app.identity.asc_app_id_help": [
-      "The number in App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Builds carry the published app, version ",
-      ["version"],
-      ", so a first launch works offline."
-    ],
     "admin.app.identity.cert_fingerprints": ["Play signing certificate fingerprints"],
     "admin.app.identity.cert_fingerprints_help": [
       "With them, a tap on the app's link opens the Android app directly, without the page in between. Copy the SHA-256 certificate fingerprint from Play Console > Test and release > App integrity > App signing. One per line, at most four."
     ],
-    "admin.app.identity.checklist": ["Before a real build"],
-    "admin.app.identity.checklist_help": ["A build for the stores needs everything below."],
-    "admin.app.identity.discard": ["Discard"],
     "admin.app.identity.display_name": ["Name under the icon"],
     "admin.app.identity.display_name_help": [
       "At most 30 characters; phones cut it shorter, about 12 fit under an icon."
     ],
-    "admin.app.identity.fix": ["Some values need fixing before saving."],
-    "admin.app.identity.icon": ["Icon and launch screen"],
-    "admin.app.identity.icon_help": [
-      "They come from the app's Design, in its published version, else its draft."
-    ],
     "admin.app.identity.icon_missing": ["No icon yet"],
     "admin.app.identity.icon_set": ["Icon chosen"],
-    "admin.app.identity.ids": ["Identity"],
-    "admin.app.identity.ids_help": [
-      "The ids are the ones you registered with Apple and Google. Once an app is in a store, its id cannot change."
-    ],
     "admin.app.identity.invalid.app_id": ["A reverse domain name, like org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Digits only."],
     "admin.app.identity.invalid.fingerprint": [
@@ -380,73 +391,30 @@
     ],
     "admin.app.identity.invalid.fingerprint_twice": ["The same fingerprint is on two lines."],
     "admin.app.identity.invalid.fingerprints": ["At most four fingerprints."],
-    "admin.app.identity.invalid.listed": [
-      "A store can be marked as listed once the app's id there is filled in."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Lowercase letters, digits, plus, dot and dash, starting with a letter."
     ],
-    "admin.app.identity.invalid.server": ["The server refused this value."],
     "admin.app.identity.invalid.team": ["Ten capital letters and digits."],
-    "admin.app.identity.invalid.version": ["Three numbers, like 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["iOS bundle id"],
     "admin.app.identity.ios_store_listed": ["Listed on the App Store"],
     "admin.app.identity.ios_store_listed_help": [
       "Turn this on once anyone can find the app in the App Store: the app's link then offers it to people who do not have the app."
     ],
     "admin.app.identity.ios_store_listed_needs": ["Fill in the App Store Connect app id first."],
-    "admin.app.identity.not_published": [
-      "The app is not published yet: a build would carry the festival's default app."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " thing missing"],
-          "other": ["#", " things missing"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Open Design"],
-    "admin.app.identity.play_track": ["Play track"],
-    "admin.app.identity.play_track_help": [
-      "Where Android builds for testers go. Builds for review go to production."
-    ],
     "admin.app.identity.read_only": [
       "Only the organization's owners and admins can change the app's identity."
     ],
-    "admin.app.identity.ready": ["Ready"],
-    "admin.app.identity.ring": ["Rollout ring"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["General"],
     "admin.app.identity.ring.internal": ["Internal"],
-    "admin.app.identity.ring_help": [
-      "New versions of the app shell reach apps ring by ring: internal first, then canary, then everyone else. Instance admins set it."
-    ],
-    "admin.app.identity.ring_save": ["Move to this ring"],
     "admin.app.identity.ring_saved": ["The app is now in the ", ["ring"], " ring."],
     "admin.app.identity.save": ["Save"],
-    "admin.app.identity.saved": ["Identity saved."],
-    "admin.app.identity.saving": ["Saving…"],
-    "admin.app.identity.splash_missing": ["No launch image"],
-    "admin.app.identity.splash_set": ["Launch image chosen"],
-    "admin.app.identity.stores": ["Stores"],
-    "admin.app.identity.track.alpha": ["Closed testing (alpha)"],
-    "admin.app.identity.track.beta": ["Open testing (beta)"],
-    "admin.app.identity.track.internal": ["Internal testing"],
-    "admin.app.identity.track.production": ["Production"],
-    "admin.app.identity.unsaved": ["Unsaved changes"],
+    "admin.app.identity.saved": ["Saved."],
     "admin.app.identity.url_scheme": ["URL scheme"],
     "admin.app.identity.url_scheme_help": [
       "Links starting with this open the app: myfest gives myfest://."
     ],
-    "admin.app.identity.version": ["Store version"],
-    "admin.app.identity.version_help": [
-      "Three numbers, like 1.4.0: what the stores show, unless a build names another. Each build also gets a build number one higher than the last."
-    ],
-    "admin.app.identity.versions": ["Version"],
-    "admin.app.lanes.again": ["Build again"],
     "admin.app.lanes.basics.android": [
       "Choose the application id yourself, like org.myfestival.app. The app's first upload to Google Play gives it this id. Once the app is in the store, it cannot change."
     ],
@@ -534,6 +502,9 @@
     "admin.app.lanes.help": [
       "Each platform has its own steps. Finish one platform, then the other, or work on both."
     ],
+    "admin.app.lanes.links.android": [
+      "Without them a tap on the app's link shows a page with a button that opens the app. They exist once Google Play has the app's first file."
+    ],
     "admin.app.lanes.next": ["Next"],
     "admin.app.lanes.not_started": ["Not started"],
     "admin.app.lanes.optional": ["Optional"],
@@ -565,12 +536,14 @@
     "admin.app.lanes.running_help": [
       "This takes a while. You can leave this page: the step shows the result when you come back."
     ],
+    "admin.app.lanes.scheme_optional": ["URL scheme (optional)"],
     "admin.app.lanes.sending": ["Sending to the store"],
     "admin.app.lanes.set_up": ["Set up ", ["platform"]],
     "admin.app.lanes.step.basics": ["App basics"],
     "admin.app.lanes.step.connect.android": ["Connect Google Play"],
     "admin.app.lanes.step.connect.ios": ["Connect Apple"],
     "admin.app.lanes.step.first": ["First upload, by hand"],
+    "admin.app.lanes.step.links.android": ["Open links directly in the app"],
     "admin.app.lanes.step.push": ["Notifications"],
     "admin.app.lanes.step.review.android": ["Send for Play review"],
     "admin.app.lanes.step.review.ios": ["Send for App Store review"],
@@ -579,6 +552,20 @@
       "Builds the app, signs it and uploads it to TestFlight. Add your testers in App Store Connect, under TestFlight."
     ],
     "admin.app.lanes.title": ["Get the app into the stores"],
+    "admin.app.lanes.to_send.android": [
+      "Version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") is on the Play testing track and was not sent for review."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "Version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") is in TestFlight and was not sent for review."
+    ],
     "admin.app.lanes.view": ["View the steps"],
     "admin.app.navigation.add_more": ["Add an entry"],
     "admin.app.navigation.add_tab": ["Add a tab"],
@@ -1249,7 +1236,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
     "admin.app.requirement.open": ["Set it now"],
     "admin.app.requirement.place.design": ["Design"],
-    "admin.app.requirement.place.identity": ["Identity"],
+    "admin.app.requirement.place.steps": ["the steps to the store"],
     "admin.app.requirement.place.store": ["Store accounts"],
     "admin.app.requirement.play_service_account": ["Play service account"],
     "admin.app.requirement.set_in": ["Set it in ", ["place"]],
@@ -1367,7 +1354,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identity"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Usage statistics"],
     "admin.app.settings.tab.store": ["Store accounts"],
@@ -1391,7 +1377,7 @@
     "admin.app.share.no_store": [
       "The page offers no store until the app is marked as listed on the App Store or Google Play in its identity."
     ],
-    "admin.app.share.open_identity": ["Open the app's identity"],
+    "admin.app.share.open_steps": ["Open the steps to the stores"],
     "admin.app.share.qr": ["QR code of the app's link"],
     "admin.app.share.scan": ["A phone's camera opens the link from this code."],
     "admin.app.share.stores": ["Stores"],
@@ -1602,22 +1588,29 @@
     "admin.audit.type.site_domain": ["Website domain"],
     "admin.audit.type.user": ["User"],
     "admin.audit.via": ["via ", ["client"]],
+    "admin.build_agents.apps": ["Apps"],
+    "admin.build_agents.apps_help": [
+      "New versions of the app shell reach apps ring by ring: internal first, then canary, then everyone else. Organizations do not see their ring."
+    ],
     "admin.build_agents.cancel": ["Cancel"],
+    "admin.build_agents.col.app": ["App"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organization"],
     "admin.build_agents.col.ring": ["Ring"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["State"],
-    "admin.build_agents.col.target": ["For"],
     "admin.build_agents.forbidden_rollouts": [
       "Only the install's instance admins start and stop rollouts."
     ],
     "admin.build_agents.new_rollout": ["Start a rollout"],
+    "admin.build_agents.no_apps": ["No app yet."],
     "admin.build_agents.no_rollouts": ["No rollout yet."],
     "admin.build_agents.platforms": ["Platforms it builds"],
     "admin.build_agents.platforms_none": ["Choose at least one."],
     "admin.build_agents.ring": ["Ring"],
+    "admin.build_agents.ring_of": ["Ring of ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Every app of the ring with an id for a chosen platform gets a real build, started in its organization with you as the person who started it."
+      "Every app of the ring that a store already has on a chosen platform gets a build, started in its organization with you as the person who started it. An app that is still being set up is left alone. The builds go to testers: each is sent for review from its app's builds."
     ],
     "admin.build_agents.rollout_confirm": ["Start the rollout"],
     "admin.build_agents.rollout_result": [
@@ -1660,7 +1653,6 @@
     ],
     "admin.build_agents.stopped": ["Rollout stopped."],
     "admin.build_agents.stopped_at": ["Stopped ", ["when"]],
-    "admin.build_agents.target": ["Upload to"],
     "admin.calendar.all_day": ["No time yet"],
     "admin.calendar.clash": ["Overlaps ", ["names"], " at the same place"],
     "admin.calendar.clash_row": [["first"], " and ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -10368,12 +10360,49 @@
     "admin.app.builds.col.platform": ["Plateforme"],
     "admin.app.builds.col.started": ["Démarré"],
     "admin.app.builds.col.state": ["État"],
-    "admin.app.builds.col.target": ["Pour"],
     "admin.app.builds.dry_run": ["Build d’essai"],
     "admin.app.builds.empty": ["Aucun build pour l’instant."],
-    "admin.app.builds.empty_hint": ["Les étapes ci-dessus créent les builds un par un."],
+    "admin.app.builds.empty_hint": [
+      "Les étapes ci-dessus créent le premier build de chaque plateforme."
+    ],
+    "admin.app.builds.file": ["À envoyer à la main"],
     "admin.app.builds.history": ["Tous les builds"],
     "admin.app.builds.keep": ["Le garder"],
+    "admin.app.builds.new": ["Nouveau build"],
+    "admin.app.builds.new_busy": ["Un build est en cours."],
+    "admin.app.builds.new_cancel": ["Annuler"],
+    "admin.app.builds.new_file_help": [
+      "Google Play ne prend pas encore les builds de cette application depuis ici. Téléchargez le fichier depuis la liste des builds une fois qu’il est compilé."
+    ],
+    "admin.app.builds.new_help": [
+      "Choisissez ce qu’il faut compiler. Le build prend l’application, son design et son contenu tels qu’ils sont publiés maintenant."
+    ],
+    "admin.app.builds.new_makes": ["Version ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Pas encore configuré."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Démarrer le build"],
+          "one": ["Démarrer le build"],
+          "other": ["Démarrer ", "#", " builds"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build démarré."],
+          "other": ["#", " builds démarrés."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Démarré."],
+    "admin.app.builds.new_starting": ["Démarrage…"],
+    "admin.app.builds.new_title": ["Nouveau build"],
     "admin.app.builds.next_step": ["Étape suivante : ", ["step"]],
     "admin.app.builds.no_start": [
       "Seuls les propriétaires et les administrateurs de l’organisation démarrent des builds, depuis une session connectée."
@@ -10388,7 +10417,6 @@
     "admin.app.builds.review.processing": ["En traitement au store"],
     "admin.app.builds.review.rejected": ["Refusé"],
     "admin.app.builds.review.waiting_for_review": ["En attente de validation"],
-    "admin.app.builds.ring": ["Cercle de déploiement : ", ["ring"]],
     "admin.app.builds.start_confirm": ["Démarrer"],
     "admin.app.builds.start_freeze": [
       "Le build prend l’application, son design et son contenu tels qu’ils sont publiés maintenant. Les modifications ultérieures demandent un nouveau build."
@@ -10434,17 +10462,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google n’accepte pas la clé de votre compte de service. La clé ou le compte ont peut-être été supprimés. Créez une nouvelle clé JSON et enregistrez-la ici."
     ],
-    "admin.app.builds.target.android.file": ["un fichier signé à télécharger, envoyé nulle part"],
-    "admin.app.builds.target.android.internal": ["la voie Play définie dans Identité"],
-    "admin.app.builds.target.android.store": ["Production Play, pour validation"],
     "admin.app.builds.target.file": ["Un fichier à télécharger"],
     "admin.app.builds.target.internal": ["Testeurs"],
-    "admin.app.builds.target.ios.file": ["un fichier signé à télécharger, envoyé nulle part"],
-    "admin.app.builds.target.ios.internal": ["TestFlight, tests internes"],
-    "admin.app.builds.target.ios.store": ["Validation App Store"],
     "admin.app.builds.target.store": ["Validation par le store"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Version fixée au démarrage"],
+    "admin.app.builds.where.android": ["Test interne Play"],
+    "admin.app.builds.where.file": ["Un fichier que vous envoyez à la main sur Google Play"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Des écrans ou des réglages de l’application que vous avez modifiés ont été changés par quelqu’un d’autre."
     ],
@@ -10533,36 +10558,16 @@
     "admin.app.identity.app_id_help": ["Comme org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["Identifiant d’équipe Apple"],
     "admin.app.identity.asc_app_id": ["Identifiant de l’app dans App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "Le numéro dans App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Les builds embarquent l’application publiée, version ",
-      ["version"],
-      ", pour qu’un premier lancement fonctionne hors ligne."
-    ],
     "admin.app.identity.cert_fingerprints": ["Empreintes du certificat de signature Play"],
     "admin.app.identity.cert_fingerprints_help": [
       "Avec elles, un appui sur le lien de l’app ouvre directement l’app Android, sans passer par la page. Copiez l’empreinte du certificat SHA-256 depuis Play Console > Tester et publier > Intégrité de l’app > Signature d’application. Une par ligne, quatre au plus."
     ],
-    "admin.app.identity.checklist": ["Avant un vrai build"],
-    "admin.app.identity.checklist_help": ["Un build pour les stores demande tout ce qui suit."],
-    "admin.app.identity.discard": ["Abandonner"],
     "admin.app.identity.display_name": ["Nom sous l’icône"],
     "admin.app.identity.display_name_help": [
       "30 caractères au plus ; les téléphones le raccourcissent, environ 12 tiennent sous une icône."
     ],
-    "admin.app.identity.fix": ["Certaines valeurs doivent être corrigées avant d’enregistrer."],
-    "admin.app.identity.icon": ["Icône et écran de lancement"],
-    "admin.app.identity.icon_help": [
-      "Elles viennent du Design de l’application, dans sa version publiée, sinon dans son brouillon."
-    ],
     "admin.app.identity.icon_missing": ["Pas encore d’icône"],
     "admin.app.identity.icon_set": ["Icône choisie"],
-    "admin.app.identity.ids": ["Identité"],
-    "admin.app.identity.ids_help": [
-      "Les identifiants sont ceux que vous avez enregistrés auprès d’Apple et de Google. Une fois une application dans un store, son identifiant ne peut plus changer."
-    ],
     "admin.app.identity.invalid.app_id": ["Un nom de domaine inversé, comme org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Chiffres uniquement."],
     "admin.app.identity.invalid.fingerprint": [
@@ -10570,15 +10575,10 @@
     ],
     "admin.app.identity.invalid.fingerprint_twice": ["La même empreinte figure sur deux lignes."],
     "admin.app.identity.invalid.fingerprints": ["Quatre empreintes au plus."],
-    "admin.app.identity.invalid.listed": [
-      "Un store peut être marqué comme disponible une fois l’identifiant de l’app dans ce store renseigné."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Lettres minuscules, chiffres, plus, point et tiret, en commençant par une lettre."
     ],
-    "admin.app.identity.invalid.server": ["Le serveur a refusé cette valeur."],
     "admin.app.identity.invalid.team": ["Dix lettres majuscules et chiffres."],
-    "admin.app.identity.invalid.version": ["Trois nombres, comme 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["Bundle id iOS"],
     "admin.app.identity.ios_store_listed": ["Disponible sur l’App Store"],
     "admin.app.identity.ios_store_listed_help": [
@@ -10587,62 +10587,24 @@
     "admin.app.identity.ios_store_listed_needs": [
       "Renseignez d’abord l’identifiant de l’app dans App Store Connect."
     ],
-    "admin.app.identity.not_published": [
-      "L’application n’est pas encore publiée : un build embarquerait l’application par défaut du festival."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " élément manquant"],
-          "other": ["#", " éléments manquants"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Ouvrir Design"],
-    "admin.app.identity.play_track": ["Voie Play"],
-    "admin.app.identity.play_track_help": [
-      "Où vont les builds Android pour les testeurs. Les builds pour validation vont en production."
-    ],
     "admin.app.identity.read_only": [
       "Seuls les propriétaires et les administrateurs de l’organisation peuvent modifier l’identité de l’application."
     ],
-    "admin.app.identity.ready": ["Prêt"],
-    "admin.app.identity.ring": ["Cercle de déploiement"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["Général"],
     "admin.app.identity.ring.internal": ["Interne"],
-    "admin.app.identity.ring_help": [
-      "Les nouvelles versions de la coque de l’application atteignent les applications cercle par cercle : d’abord interne, puis canary, puis tous les autres. Les administrateurs de l’instance le définissent."
-    ],
-    "admin.app.identity.ring_save": ["Passer dans ce cercle"],
     "admin.app.identity.ring_saved": [
       "L’application est maintenant dans le cercle ",
       ["ring"],
       "."
     ],
     "admin.app.identity.save": ["Enregistrer"],
-    "admin.app.identity.saved": ["Identité enregistrée."],
-    "admin.app.identity.saving": ["Enregistrement…"],
-    "admin.app.identity.splash_missing": ["Pas d’image de lancement"],
-    "admin.app.identity.splash_set": ["Image de lancement choisie"],
-    "admin.app.identity.stores": ["Stores"],
-    "admin.app.identity.track.alpha": ["Test fermé (alpha)"],
-    "admin.app.identity.track.beta": ["Test ouvert (bêta)"],
-    "admin.app.identity.track.internal": ["Test interne"],
-    "admin.app.identity.track.production": ["Production"],
-    "admin.app.identity.unsaved": ["Modifications non enregistrées"],
+    "admin.app.identity.saved": ["Enregistré."],
     "admin.app.identity.url_scheme": ["Schéma d’URL"],
     "admin.app.identity.url_scheme_help": [
       "Les liens qui commencent ainsi ouvrent l’application : myfest donne myfest://."
     ],
-    "admin.app.identity.version": ["Version dans le store"],
-    "admin.app.identity.version_help": [
-      "Trois nombres, comme 1.4.0 : ce qu’affichent les stores, sauf si un build en indique une autre. Chaque build reçoit aussi un numéro de build supérieur d’un au précédent."
-    ],
-    "admin.app.identity.versions": ["Version"],
-    "admin.app.lanes.again": ["Refaire un build"],
     "admin.app.lanes.basics.android": [
       "Choisissez vous-même l’identifiant d’application, par exemple org.myfestival.app. Le premier envoi de l’application sur Google Play lui donne cet identifiant. Une fois l’application dans le store, il ne peut plus changer."
     ],
@@ -10736,6 +10698,9 @@
     "admin.app.lanes.help": [
       "Chaque plateforme a ses propres étapes. Terminez une plateforme, puis l’autre, ou avancez sur les deux."
     ],
+    "admin.app.lanes.links.android": [
+      "Sans elles, un appui sur le lien de l’application affiche une page avec un bouton qui ouvre l’application. Elles existent dès que Google Play a le premier fichier de l’application."
+    ],
     "admin.app.lanes.next": ["Suivant"],
     "admin.app.lanes.not_started": ["Non démarré"],
     "admin.app.lanes.optional": ["Facultatif"],
@@ -10767,12 +10732,14 @@
     "admin.app.lanes.running_help": [
       "Cela prend un moment. Vous pouvez quitter cette page : l’étape affiche le résultat à votre retour."
     ],
+    "admin.app.lanes.scheme_optional": ["Schéma d’URL (facultatif)"],
     "admin.app.lanes.sending": ["Envoi au store"],
     "admin.app.lanes.set_up": ["Configurer ", ["platform"]],
     "admin.app.lanes.step.basics": ["Bases de l’application"],
     "admin.app.lanes.step.connect.android": ["Connecter Google Play"],
     "admin.app.lanes.step.connect.ios": ["Connecter Apple"],
     "admin.app.lanes.step.first": ["Premier envoi, à la main"],
+    "admin.app.lanes.step.links.android": ["Ouvrir les liens directement dans l’application"],
     "admin.app.lanes.step.push": ["Notifications"],
     "admin.app.lanes.step.review.android": ["Envoyer en validation Play"],
     "admin.app.lanes.step.review.ios": ["Envoyer en validation App Store"],
@@ -10781,6 +10748,20 @@
       "Compile l’application, la signe et l’envoie vers TestFlight. Ajoutez vos testeurs dans App Store Connect, sous TestFlight."
     ],
     "admin.app.lanes.title": ["Mettre l’application dans les stores"],
+    "admin.app.lanes.to_send.android": [
+      "La version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") est sur la voie de test Play et n’a pas été envoyée en validation."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "La version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") est dans TestFlight et n’a pas été envoyée en validation."
+    ],
     "admin.app.lanes.view": ["Voir les étapes"],
     "admin.app.navigation.add_more": ["Ajouter une entrée"],
     "admin.app.navigation.add_tab": ["Ajouter un onglet"],
@@ -11498,7 +11479,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
     "admin.app.requirement.open": ["Le définir maintenant"],
     "admin.app.requirement.place.design": ["Design"],
-    "admin.app.requirement.place.identity": ["Identité"],
+    "admin.app.requirement.place.steps": ["les étapes vers le store"],
     "admin.app.requirement.place.store": ["Comptes de store"],
     "admin.app.requirement.play_service_account": ["Compte de service Play"],
     "admin.app.requirement.set_in": ["À définir dans ", ["place"]],
@@ -11620,7 +11601,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identité"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Statistiques d’utilisation"],
     "admin.app.settings.tab.store": ["Comptes de store"],
@@ -11646,7 +11626,7 @@
     "admin.app.share.no_store": [
       "La page ne propose aucun store tant que l’app n’est pas marquée comme disponible sur l’App Store ou Google Play dans son identité."
     ],
-    "admin.app.share.open_identity": ["Ouvrir l’identité de l’app"],
+    "admin.app.share.open_steps": ["Ouvrir les étapes vers les stores"],
     "admin.app.share.qr": ["QR code du lien de l’app"],
     "admin.app.share.scan": ["L’appareil photo d’un téléphone ouvre le lien à partir de ce code."],
     "admin.app.share.stores": ["Stores"],
@@ -11861,22 +11841,29 @@
     "admin.audit.type.site_domain": ["Domaine du site web"],
     "admin.audit.type.user": ["Utilisateur"],
     "admin.audit.via": ["via ", ["client"]],
+    "admin.build_agents.apps": ["Applications"],
+    "admin.build_agents.apps_help": [
+      "Les nouvelles versions de la coque de l’application atteignent les applications cercle par cercle : d’abord interne, puis canary, puis tous les autres. Les organisations ne voient pas leur cercle."
+    ],
     "admin.build_agents.cancel": ["Annuler"],
+    "admin.build_agents.col.app": ["Application"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organisation"],
     "admin.build_agents.col.ring": ["Cercle"],
     "admin.build_agents.col.shell": ["Coque"],
     "admin.build_agents.col.state": ["État"],
-    "admin.build_agents.col.target": ["Pour"],
     "admin.build_agents.forbidden_rollouts": [
       "Seuls les administrateurs de l’instance lancent et arrêtent les déploiements."
     ],
     "admin.build_agents.new_rollout": ["Lancer un déploiement"],
+    "admin.build_agents.no_apps": ["Aucune application pour l’instant."],
     "admin.build_agents.no_rollouts": ["Aucun déploiement pour l’instant."],
     "admin.build_agents.platforms": ["Plateformes compilées"],
     "admin.build_agents.platforms_none": ["Choisissez-en au moins une."],
     "admin.build_agents.ring": ["Cercle"],
+    "admin.build_agents.ring_of": ["Cercle de ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Chaque application du cercle ayant un identifiant pour une plateforme choisie reçoit un vrai build, démarré dans son organisation, avec vous comme personne qui l’a démarré."
+      "Chaque application du cercle qu’un store a déjà sur une plateforme choisie reçoit un build, démarré dans son organisation, avec vous comme personne qui l’a démarré. Une application encore en cours de configuration n’est pas touchée. Les builds vont aux testeurs : chacun est envoyé en validation depuis les builds de son application."
     ],
     "admin.build_agents.rollout_confirm": ["Lancer le déploiement"],
     "admin.build_agents.rollout_result": [
@@ -11919,7 +11906,6 @@
     ],
     "admin.build_agents.stopped": ["Déploiement arrêté."],
     "admin.build_agents.stopped_at": ["Arrêté ", ["when"]],
-    "admin.build_agents.target": ["Envoyer vers"],
     "admin.calendar.all_day": ["Pas encore d’heure"],
     "admin.calendar.clash": ["Chevauche ", ["names"], " au même lieu"],
     "admin.calendar.clash_row": [["first"], " et ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -20975,12 +20961,49 @@
     "admin.app.builds.col.platform": ["Plataforma"],
     "admin.app.builds.col.started": ["Iniciada"],
     "admin.app.builds.col.state": ["Estado"],
-    "admin.app.builds.col.target": ["Destino"],
     "admin.app.builds.dry_run": ["Build sin firmar"],
     "admin.app.builds.empty": ["Aún no hay ninguna build."],
-    "admin.app.builds.empty_hint": ["Los pasos de arriba crean las builds una a una."],
+    "admin.app.builds.empty_hint": [
+      "Los pasos de arriba crean la primera build de cada plataforma."
+    ],
+    "admin.app.builds.file": ["Para subir a mano"],
     "admin.app.builds.history": ["Todas las builds"],
     "admin.app.builds.keep": ["Conservarla"],
+    "admin.app.builds.new": ["Nueva build"],
+    "admin.app.builds.new_busy": ["Hay una build en curso."],
+    "admin.app.builds.new_cancel": ["Cancelar"],
+    "admin.app.builds.new_file_help": [
+      "Google Play todavía no acepta desde aquí las builds de esta app. Descarga el archivo desde la lista de builds cuando esté compilado."
+    ],
+    "admin.app.builds.new_help": [
+      "Elige qué compilar. La build toma la app, su diseño y su contenido tal como están publicados ahora."
+    ],
+    "admin.app.builds.new_makes": ["Versión ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Aún sin configurar."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Iniciar la build"],
+          "one": ["Iniciar la build"],
+          "other": ["Iniciar ", "#", " builds"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build iniciada."],
+          "other": ["#", " builds iniciadas."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Iniciada."],
+    "admin.app.builds.new_starting": ["Iniciando…"],
+    "admin.app.builds.new_title": ["Nueva build"],
     "admin.app.builds.next_step": ["Siguiente paso: ", ["step"]],
     "admin.app.builds.no_start": [
       "Solo los propietarios y administradores de la organización inician builds, desde una sesión iniciada."
@@ -20995,7 +21018,6 @@
     "admin.app.builds.review.processing": ["Procesándose en la tienda"],
     "admin.app.builds.review.rejected": ["Rechazada"],
     "admin.app.builds.review.waiting_for_review": ["Esperando revisión"],
-    "admin.app.builds.ring": ["Anillo de despliegue: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Iniciar"],
     "admin.app.builds.start_freeze": [
       "La build toma la app, su diseño y su contenido tal como están publicados ahora. Los cambios posteriores necesitan una build nueva."
@@ -21041,21 +21063,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google no acepta la clave de tu cuenta de servicio. Puede que la clave o la cuenta se hayan eliminado. Crea una clave JSON nueva y guárdala aquí."
     ],
-    "admin.app.builds.target.android.file": [
-      "un archivo firmado para descargar, que no se sube a ningún sitio"
-    ],
-    "admin.app.builds.target.android.internal": ["el canal de Play elegido en Identidad"],
-    "admin.app.builds.target.android.store": ["Producción de Play, para revisión"],
     "admin.app.builds.target.file": ["Un archivo para descargar"],
     "admin.app.builds.target.internal": ["Testers"],
-    "admin.app.builds.target.ios.file": [
-      "un archivo firmado para descargar, que no se sube a ningún sitio"
-    ],
-    "admin.app.builds.target.ios.internal": ["TestFlight, pruebas internas"],
-    "admin.app.builds.target.ios.store": ["Revisión de App Store"],
     "admin.app.builds.target.store": ["Revisión de la tienda"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Versión fijada al iniciar"],
+    "admin.app.builds.where.android": ["Prueba interna de Play"],
+    "admin.app.builds.where.file": ["Un archivo que subes a mano a Google Play"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Otra persona cambió pantallas o ajustes de la app que editaste."
     ],
@@ -21142,36 +21157,16 @@
     "admin.app.identity.app_id_help": ["Como org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["ID de equipo de Apple"],
     "admin.app.identity.asc_app_id": ["ID de la app en App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "El número que aparece en App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Las builds llevan la app publicada, versión ",
-      ["version"],
-      ", para que el primer inicio funcione sin conexión."
-    ],
     "admin.app.identity.cert_fingerprints": ["Huellas del certificado de firma de Play"],
     "admin.app.identity.cert_fingerprints_help": [
       "Con ellas, un toque en el enlace de la app abre directamente la app de Android, sin pasar por la página. Copia la huella digital del certificado SHA-256 en Play Console > Probar y publicar > Integridad de la app > Firma de apps. Una por línea, como máximo cuatro."
     ],
-    "admin.app.identity.checklist": ["Antes de una build real"],
-    "admin.app.identity.checklist_help": ["Una build para las tiendas necesita todo lo de abajo."],
-    "admin.app.identity.discard": ["Descartar"],
     "admin.app.identity.display_name": ["Nombre bajo el icono"],
     "admin.app.identity.display_name_help": [
       "Como máximo 30 caracteres; los teléfonos lo acortan más: caben unos 12 bajo un icono."
     ],
-    "admin.app.identity.fix": ["Hay valores que corregir antes de guardar."],
-    "admin.app.identity.icon": ["Icono y pantalla de inicio"],
-    "admin.app.identity.icon_help": [
-      "Vienen del Diseño de la app, de su versión publicada o, si no la hay, de su borrador."
-    ],
     "admin.app.identity.icon_missing": ["Aún no hay icono"],
     "admin.app.identity.icon_set": ["Icono elegido"],
-    "admin.app.identity.ids": ["Identidad"],
-    "admin.app.identity.ids_help": [
-      "Los ID son los que registraste en Apple y Google. Cuando una app ya está en una tienda, su ID no puede cambiar."
-    ],
     "admin.app.identity.invalid.app_id": [
       "Un nombre de dominio invertido, como org.myfestival.app."
     ],
@@ -21181,15 +21176,10 @@
     ],
     "admin.app.identity.invalid.fingerprint_twice": ["La misma huella aparece en dos líneas."],
     "admin.app.identity.invalid.fingerprints": ["Como máximo cuatro huellas."],
-    "admin.app.identity.invalid.listed": [
-      "Una tienda puede marcarse como disponible cuando el ID de la app en ella está rellenado."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Letras minúsculas, dígitos, más, punto y guion, empezando por una letra."
     ],
-    "admin.app.identity.invalid.server": ["El servidor rechazó este valor."],
     "admin.app.identity.invalid.team": ["Diez letras mayúsculas y dígitos."],
-    "admin.app.identity.invalid.version": ["Tres números, como 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["Bundle ID de iOS"],
     "admin.app.identity.ios_store_listed": ["Disponible en el App Store"],
     "admin.app.identity.ios_store_listed_help": [
@@ -21198,58 +21188,20 @@
     "admin.app.identity.ios_store_listed_needs": [
       "Primero rellena el ID de la app en App Store Connect."
     ],
-    "admin.app.identity.not_published": [
-      "La app aún no está publicada: una build llevaría la app predeterminada del festival."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["Falta ", "#", " cosa"],
-          "other": ["Faltan ", "#", " cosas"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Abrir Diseño"],
-    "admin.app.identity.play_track": ["Canal de Play"],
-    "admin.app.identity.play_track_help": [
-      "Adónde van las builds de Android para testers. Las builds para revisión van a producción."
-    ],
     "admin.app.identity.read_only": [
       "Solo los propietarios y administradores de la organización pueden cambiar la identidad de la app."
     ],
-    "admin.app.identity.ready": ["Lista"],
-    "admin.app.identity.ring": ["Anillo de despliegue"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["General"],
     "admin.app.identity.ring.internal": ["Interno"],
-    "admin.app.identity.ring_help": [
-      "Las nuevas versiones del shell de la app llegan a las apps anillo por anillo: primero Interno, luego Canary y después todas las demás. Lo deciden los administradores de la instancia."
-    ],
-    "admin.app.identity.ring_save": ["Mover a este anillo"],
     "admin.app.identity.ring_saved": ["La app está ahora en el anillo ", ["ring"], "."],
     "admin.app.identity.save": ["Guardar"],
-    "admin.app.identity.saved": ["Identidad guardada."],
-    "admin.app.identity.saving": ["Guardando…"],
-    "admin.app.identity.splash_missing": ["Sin imagen de inicio"],
-    "admin.app.identity.splash_set": ["Imagen de inicio elegida"],
-    "admin.app.identity.stores": ["Tiendas"],
-    "admin.app.identity.track.alpha": ["Prueba cerrada (alfa)"],
-    "admin.app.identity.track.beta": ["Prueba abierta (beta)"],
-    "admin.app.identity.track.internal": ["Prueba interna"],
-    "admin.app.identity.track.production": ["Producción"],
-    "admin.app.identity.unsaved": ["Cambios sin guardar"],
+    "admin.app.identity.saved": ["Guardado."],
     "admin.app.identity.url_scheme": ["Esquema de URL"],
     "admin.app.identity.url_scheme_help": [
       "Los enlaces que empiezan así abren la app: myfest da myfest://."
     ],
-    "admin.app.identity.version": ["Versión en la tienda"],
-    "admin.app.identity.version_help": [
-      "Tres números, como 1.4.0: lo que muestran las tiendas, salvo que una build indique otra. Cada build recibe además un número de build uno más alto que la anterior."
-    ],
-    "admin.app.identity.versions": ["Versión"],
-    "admin.app.lanes.again": ["Compilar de nuevo"],
     "admin.app.lanes.basics.android": [
       "Elige tú el ID de aplicación, por ejemplo org.myfestival.app. La primera subida de la app a Google Play le da este ID. Una vez que la app está en la tienda, no se puede cambiar."
     ],
@@ -21341,6 +21293,9 @@
     "admin.app.lanes.help": [
       "Cada plataforma tiene sus propios pasos. Termina una plataforma y luego la otra, o avanza con las dos."
     ],
+    "admin.app.lanes.links.android": [
+      "Sin ellas, al tocar el enlace de la app se muestra una página con un botón que abre la app. Existen una vez que Google Play tiene el primer archivo de la app."
+    ],
     "admin.app.lanes.next": ["Siguiente"],
     "admin.app.lanes.not_started": ["Sin iniciar"],
     "admin.app.lanes.optional": ["Opcional"],
@@ -21372,12 +21327,14 @@
     "admin.app.lanes.running_help": [
       "Esto tarda un rato. Puedes salir de esta página: el paso muestra el resultado cuando vuelvas."
     ],
+    "admin.app.lanes.scheme_optional": ["Esquema de URL (opcional)"],
     "admin.app.lanes.sending": ["Enviando a la tienda"],
     "admin.app.lanes.set_up": ["Configurar ", ["platform"]],
     "admin.app.lanes.step.basics": ["Datos básicos de la app"],
     "admin.app.lanes.step.connect.android": ["Conectar Google Play"],
     "admin.app.lanes.step.connect.ios": ["Conectar Apple"],
     "admin.app.lanes.step.first": ["Primera subida, a mano"],
+    "admin.app.lanes.step.links.android": ["Abrir los enlaces directamente en la app"],
     "admin.app.lanes.step.push": ["Notificaciones"],
     "admin.app.lanes.step.review.android": ["Enviar a revisión de Play"],
     "admin.app.lanes.step.review.ios": ["Enviar a revisión de App Store"],
@@ -21386,6 +21343,20 @@
       "Compila la app, la firma y la sube a TestFlight. Añade a tus testers en App Store Connect, en TestFlight."
     ],
     "admin.app.lanes.title": ["Llevar la app a las tiendas"],
+    "admin.app.lanes.to_send.android": [
+      "La versión ",
+      ["version"],
+      " (",
+      ["build"],
+      ") está en el canal de prueba de Play y no se ha enviado a revisión."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "La versión ",
+      ["version"],
+      " (",
+      ["build"],
+      ") está en TestFlight y no se ha enviado a revisión."
+    ],
     "admin.app.lanes.view": ["Ver los pasos"],
     "admin.app.navigation.add_more": ["Añadir una entrada"],
     "admin.app.navigation.add_tab": ["Añadir una pestaña"],
@@ -22107,7 +22078,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle ID"],
     "admin.app.requirement.open": ["Configurarlo ahora"],
     "admin.app.requirement.place.design": ["Diseño"],
-    "admin.app.requirement.place.identity": ["Identidad"],
+    "admin.app.requirement.place.steps": ["los pasos hacia la tienda"],
     "admin.app.requirement.place.store": ["Cuentas de tienda"],
     "admin.app.requirement.play_service_account": ["Cuenta de servicio de Play"],
     "admin.app.requirement.set_in": ["Configúralo en ", ["place"]],
@@ -22229,7 +22200,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identidad"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Estadísticas de uso"],
     "admin.app.settings.tab.store": ["Cuentas de tienda"],
@@ -22255,7 +22225,7 @@
     "admin.app.share.no_store": [
       "La página no ofrece ninguna tienda hasta que la app se marque como disponible en el App Store o Google Play en su identidad."
     ],
-    "admin.app.share.open_identity": ["Abrir la identidad de la app"],
+    "admin.app.share.open_steps": ["Abrir los pasos hacia las tiendas"],
     "admin.app.share.qr": ["Código QR del enlace de la app"],
     "admin.app.share.scan": ["La cámara de un teléfono abre el enlace desde este código."],
     "admin.app.share.stores": ["Tiendas"],
@@ -22470,22 +22440,29 @@
     "admin.audit.type.site_domain": ["Dominio del sitio web"],
     "admin.audit.type.user": ["Usuario"],
     "admin.audit.via": ["mediante ", ["client"]],
+    "admin.build_agents.apps": ["Apps"],
+    "admin.build_agents.apps_help": [
+      "Las nuevas versiones del shell de la app llegan a las apps anillo por anillo: primero Interno, luego Canary y después todas las demás. Las organizaciones no ven su anillo."
+    ],
     "admin.build_agents.cancel": ["Cancelar"],
+    "admin.build_agents.col.app": ["App"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organización"],
     "admin.build_agents.col.ring": ["Anillo"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Estado"],
-    "admin.build_agents.col.target": ["Destino"],
     "admin.build_agents.forbidden_rollouts": [
       "Solo los administradores de la instancia inician y detienen los despliegues."
     ],
     "admin.build_agents.new_rollout": ["Iniciar un despliegue"],
+    "admin.build_agents.no_apps": ["Aún no hay ninguna app."],
     "admin.build_agents.no_rollouts": ["Aún no hay ningún despliegue."],
     "admin.build_agents.platforms": ["Plataformas que compila"],
     "admin.build_agents.platforms_none": ["Elige al menos una."],
     "admin.build_agents.ring": ["Anillo"],
+    "admin.build_agents.ring_of": ["Anillo de ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Cada app del anillo con un ID para una plataforma elegida recibe una build real, iniciada en su organización contigo como la persona que la inició."
+      "Cada app del anillo que una tienda ya tiene en una plataforma elegida recibe una build, iniciada en su organización contigo como la persona que la inició. Una app que aún se está configurando no se toca. Las builds van a los testers: cada una se envía a revisión desde las builds de su app."
     ],
     "admin.build_agents.rollout_confirm": ["Iniciar el despliegue"],
     "admin.build_agents.rollout_result": [
@@ -22528,7 +22505,6 @@
     ],
     "admin.build_agents.stopped": ["Despliegue detenido."],
     "admin.build_agents.stopped_at": ["Detenido ", ["when"]],
-    "admin.build_agents.target": ["Subir a"],
     "admin.calendar.all_day": ["Aún sin hora"],
     "admin.calendar.clash": ["Se solapa con ", ["names"], " en el mismo lugar"],
     "admin.calendar.clash_row": [["first"], " y ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -31462,12 +31438,49 @@
     "admin.app.builds.col.platform": ["Plattform"],
     "admin.app.builds.col.started": ["Gestartet"],
     "admin.app.builds.col.state": ["Status"],
-    "admin.app.builds.col.target": ["Für"],
     "admin.app.builds.dry_run": ["Testlauf"],
     "admin.app.builds.empty": ["Noch kein Build."],
-    "admin.app.builds.empty_hint": ["Die Schritte oben erstellen die Builds nacheinander."],
+    "admin.app.builds.empty_hint": [
+      "Die Schritte oben erstellen den ersten Build jeder Plattform."
+    ],
+    "admin.app.builds.file": ["Von Hand hochzuladen"],
     "admin.app.builds.history": ["Alle Builds"],
     "admin.app.builds.keep": ["Behalten"],
+    "admin.app.builds.new": ["Neuer Build"],
+    "admin.app.builds.new_busy": ["Ein Build läuft gerade."],
+    "admin.app.builds.new_cancel": ["Abbrechen"],
+    "admin.app.builds.new_file_help": [
+      "Google Play nimmt die Builds dieser App von hier noch nicht an. Laden Sie die Datei aus der Liste der Builds herunter, sobald sie gebaut ist."
+    ],
+    "admin.app.builds.new_help": [
+      "Wählen Sie, was gebaut wird. Der Build übernimmt die App, ihr Design und ihre Inhalte so, wie sie jetzt veröffentlicht sind."
+    ],
+    "admin.app.builds.new_makes": ["Version ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Noch nicht eingerichtet."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Build starten"],
+          "one": ["Build starten"],
+          "other": ["#", " Builds starten"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build gestartet."],
+          "other": ["#", " Builds gestartet."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Gestartet."],
+    "admin.app.builds.new_starting": ["Wird gestartet…"],
+    "admin.app.builds.new_title": ["Neuer Build"],
     "admin.app.builds.next_step": ["Nächster Schritt: ", ["step"]],
     "admin.app.builds.no_start": [
       "Nur Eigentümer und Admins der Organisation starten Builds, aus einer angemeldeten Sitzung."
@@ -31482,7 +31495,6 @@
     "admin.app.builds.review.processing": ["Wird im Store verarbeitet"],
     "admin.app.builds.review.rejected": ["Abgelehnt"],
     "admin.app.builds.review.waiting_for_review": ["Wartet auf Prüfung"],
-    "admin.app.builds.ring": ["Rollout-Ring: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Starten"],
     "admin.app.builds.start_freeze": [
       "Der Build übernimmt die App, ihr Design und ihre Inhalte so, wie sie jetzt veröffentlicht sind. Spätere Änderungen brauchen einen neuen Build."
@@ -31528,21 +31540,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google akzeptiert den Schlüssel Ihres Dienstkontos nicht. Der Schlüssel oder das Konto wurde möglicherweise gelöscht. Erstellen Sie einen neuen JSON-Schlüssel und hinterlegen Sie ihn hier."
     ],
-    "admin.app.builds.target.android.file": [
-      "eine signierte Datei zum Herunterladen, die nirgends hochgeladen wird"
-    ],
-    "admin.app.builds.target.android.internal": ["dem unter Identität festgelegten Play-Track"],
-    "admin.app.builds.target.android.store": ["Play-Produktion, zur Prüfung"],
     "admin.app.builds.target.file": ["Eine Datei zum Herunterladen"],
     "admin.app.builds.target.internal": ["Tester"],
-    "admin.app.builds.target.ios.file": [
-      "eine signierte Datei zum Herunterladen, die nirgends hochgeladen wird"
-    ],
-    "admin.app.builds.target.ios.internal": ["TestFlight, interner Test"],
-    "admin.app.builds.target.ios.store": ["App-Store-Prüfung"],
     "admin.app.builds.target.store": ["Store-Prüfung"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Version wird beim Start festgelegt"],
+    "admin.app.builds.where.android": ["Interner Test bei Play"],
+    "admin.app.builds.where.file": ["Eine Datei, die Sie von Hand zu Google Play hochladen"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Ansichten oder App-Einstellungen, die Sie bearbeitet haben, wurden von jemand anderem geändert."
     ],
@@ -31633,38 +31638,16 @@
     "admin.app.identity.app_id_help": ["Z. B. org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["Apple-Team-ID"],
     "admin.app.identity.asc_app_id": ["App-ID in App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "Die Nummer unter App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Builds enthalten die veröffentlichte App, Version ",
-      ["version"],
-      ", damit der erste Start auch offline funktioniert."
-    ],
     "admin.app.identity.cert_fingerprints": ["Fingerabdrücke des Play-Signaturzertifikats"],
     "admin.app.identity.cert_fingerprints_help": [
       "Mit ihnen öffnet ein Tippen auf den Link der App direkt die Android-App, ohne die Seite dazwischen. Kopieren Sie den SHA-256-Zertifikatfingerabdruck aus der Play Console > Testen und veröffentlichen > App-Integrität > App-Signatur. Einer pro Zeile, höchstens vier."
     ],
-    "admin.app.identity.checklist": ["Vor einem echten Build"],
-    "admin.app.identity.checklist_help": [
-      "Ein Build für die Stores braucht alles unten Aufgeführte."
-    ],
-    "admin.app.identity.discard": ["Verwerfen"],
     "admin.app.identity.display_name": ["Name unter dem Symbol"],
     "admin.app.identity.display_name_help": [
       "Höchstens 30 Zeichen; Handys kürzen ihn, etwa 12 passen unter ein Symbol."
     ],
-    "admin.app.identity.fix": ["Einige Werte müssen vor dem Speichern korrigiert werden."],
-    "admin.app.identity.icon": ["Symbol und Startbildschirm"],
-    "admin.app.identity.icon_help": [
-      "Sie stammen aus dem Design der App, in der veröffentlichten Version, sonst aus dem Entwurf."
-    ],
     "admin.app.identity.icon_missing": ["Noch kein Symbol"],
     "admin.app.identity.icon_set": ["Symbol gewählt"],
-    "admin.app.identity.ids": ["Identität"],
-    "admin.app.identity.ids_help": [
-      "Die IDs sind die, die Sie bei Apple und Google registriert haben. Sobald eine App in einem Store ist, kann sich ihre ID nicht mehr ändern."
-    ],
     "admin.app.identity.invalid.app_id": ["Ein umgekehrter Domainname, z. B. org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Nur Ziffern."],
     "admin.app.identity.invalid.fingerprint": [
@@ -31674,15 +31657,10 @@
       "Derselbe Fingerabdruck steht in zwei Zeilen."
     ],
     "admin.app.identity.invalid.fingerprints": ["Höchstens vier Fingerabdrücke."],
-    "admin.app.identity.invalid.listed": [
-      "Ein Store kann als verfügbar markiert werden, sobald die ID der App dort eingetragen ist."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Kleinbuchstaben, Ziffern, Plus, Punkt und Bindestrich, beginnend mit einem Buchstaben."
     ],
-    "admin.app.identity.invalid.server": ["Der Server hat diesen Wert abgelehnt."],
     "admin.app.identity.invalid.team": ["Zehn Großbuchstaben und Ziffern."],
-    "admin.app.identity.invalid.version": ["Drei Zahlen, z. B. 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["iOS-Bundle-ID"],
     "admin.app.identity.ios_store_listed": ["Im App Store verfügbar"],
     "admin.app.identity.ios_store_listed_help": [
@@ -31691,58 +31669,20 @@
     "admin.app.identity.ios_store_listed_needs": [
       "Tragen Sie zuerst die App-ID in App Store Connect ein."
     ],
-    "admin.app.identity.not_published": [
-      "Die App ist noch nicht veröffentlicht: Ein Build würde die Standard-App des Festivals enthalten."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " Punkt fehlt"],
-          "other": ["#", " Punkte fehlen"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Design öffnen"],
-    "admin.app.identity.play_track": ["Play-Track"],
-    "admin.app.identity.play_track_help": [
-      "Wohin Android-Builds für Tester gehen. Builds zur Prüfung gehen in die Produktion."
-    ],
     "admin.app.identity.read_only": [
       "Nur Eigentümer und Admins der Organisation können die Identität der App ändern."
     ],
-    "admin.app.identity.ready": ["Bereit"],
-    "admin.app.identity.ring": ["Rollout-Ring"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["Allgemein"],
     "admin.app.identity.ring.internal": ["Intern"],
-    "admin.app.identity.ring_help": [
-      "Neue Versionen der App-Shell erreichen die Apps Ring für Ring: zuerst Intern, dann Canary, dann alle anderen. Die Instanz-Admins legen ihn fest."
-    ],
-    "admin.app.identity.ring_save": ["In diesen Ring verschieben"],
     "admin.app.identity.ring_saved": ["Die App ist jetzt im Ring ", ["ring"], "."],
     "admin.app.identity.save": ["Speichern"],
-    "admin.app.identity.saved": ["Identität gespeichert."],
-    "admin.app.identity.saving": ["Wird gespeichert…"],
-    "admin.app.identity.splash_missing": ["Kein Startbild"],
-    "admin.app.identity.splash_set": ["Startbild gewählt"],
-    "admin.app.identity.stores": ["Stores"],
-    "admin.app.identity.track.alpha": ["Geschlossener Test (Alpha)"],
-    "admin.app.identity.track.beta": ["Offener Test (Beta)"],
-    "admin.app.identity.track.internal": ["Interner Test"],
-    "admin.app.identity.track.production": ["Produktion"],
-    "admin.app.identity.unsaved": ["Ungespeicherte Änderungen"],
+    "admin.app.identity.saved": ["Gespeichert."],
     "admin.app.identity.url_scheme": ["URL-Schema"],
     "admin.app.identity.url_scheme_help": [
       "Links, die damit beginnen, öffnen die App: myfest ergibt myfest://."
     ],
-    "admin.app.identity.version": ["Store-Version"],
-    "admin.app.identity.version_help": [
-      "Drei Zahlen, z. B. 1.4.0: was die Stores anzeigen, sofern ein Build keine andere nennt. Jeder Build erhält außerdem eine Build-Nummer, die eins höher ist als die letzte."
-    ],
-    "admin.app.identity.versions": ["Version"],
-    "admin.app.lanes.again": ["Erneut bauen"],
     "admin.app.lanes.basics.android": [
       "Wählen Sie die Anwendungs-ID selbst, etwa org.myfestival.app. Der erste Upload der App zu Google Play gibt ihr diese ID. Sobald die App im Store ist, lässt sie sich nicht mehr ändern."
     ],
@@ -31836,6 +31776,9 @@
     "admin.app.lanes.help": [
       "Jede Plattform hat ihre eigenen Schritte. Schließen Sie erst die eine Plattform ab, dann die andere, oder arbeiten Sie an beiden."
     ],
+    "admin.app.lanes.links.android": [
+      "Ohne sie zeigt ein Tippen auf den Link der App eine Seite mit einer Schaltfläche, die die App öffnet. Es gibt sie, sobald Google Play die erste Datei der App hat."
+    ],
     "admin.app.lanes.next": ["Weiter"],
     "admin.app.lanes.not_started": ["Nicht gestartet"],
     "admin.app.lanes.optional": ["Optional"],
@@ -31867,12 +31810,14 @@
     "admin.app.lanes.running_help": [
       "Das dauert eine Weile. Sie können diese Seite verlassen: Der Schritt zeigt das Ergebnis, wenn Sie zurückkommen."
     ],
+    "admin.app.lanes.scheme_optional": ["URL-Schema (optional)"],
     "admin.app.lanes.sending": ["Wird an den Store gesendet"],
     "admin.app.lanes.set_up": [["platform"], " einrichten"],
     "admin.app.lanes.step.basics": ["Grundangaben der App"],
     "admin.app.lanes.step.connect.android": ["Google Play verbinden"],
     "admin.app.lanes.step.connect.ios": ["Apple verbinden"],
     "admin.app.lanes.step.first": ["Erster Upload, von Hand"],
+    "admin.app.lanes.step.links.android": ["Links direkt in der App öffnen"],
     "admin.app.lanes.step.push": ["Benachrichtigungen"],
     "admin.app.lanes.step.review.android": ["Zur Play-Prüfung einreichen"],
     "admin.app.lanes.step.review.ios": ["Zur App-Store-Prüfung einreichen"],
@@ -31881,6 +31826,20 @@
       "Baut die App, signiert sie und lädt sie zu TestFlight hoch. Fügen Sie Ihre Tester in App Store Connect unter TestFlight hinzu."
     ],
     "admin.app.lanes.title": ["Die App in die Stores bringen"],
+    "admin.app.lanes.to_send.android": [
+      "Version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") ist im Play-Test-Track und wurde nicht zur Prüfung eingereicht."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "Version ",
+      ["version"],
+      " (",
+      ["build"],
+      ") ist in TestFlight und wurde nicht zur Prüfung eingereicht."
+    ],
     "admin.app.lanes.view": ["Schritte ansehen"],
     "admin.app.navigation.add_more": ["Eintrag hinzufügen"],
     "admin.app.navigation.add_tab": ["Tab hinzufügen"],
@@ -32576,7 +32535,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle-ID"],
     "admin.app.requirement.open": ["Jetzt festlegen"],
     "admin.app.requirement.place.design": ["Design"],
-    "admin.app.requirement.place.identity": ["Identität"],
+    "admin.app.requirement.place.steps": ["den Schritten zum Store"],
     "admin.app.requirement.place.store": ["Store-Konten"],
     "admin.app.requirement.play_service_account": ["Play-Dienstkonto"],
     "admin.app.requirement.set_in": ["Festlegen unter ", ["place"]],
@@ -32698,7 +32657,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identität"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Nutzungsstatistiken"],
     "admin.app.settings.tab.store": ["Store-Konten"],
@@ -32724,7 +32682,7 @@
     "admin.app.share.no_store": [
       "Die Seite bietet keinen Store an, bis die App in ihrer Identität als im App Store oder bei Google Play verfügbar markiert ist."
     ],
-    "admin.app.share.open_identity": ["Identität der App öffnen"],
+    "admin.app.share.open_steps": ["Die Schritte zu den Stores öffnen"],
     "admin.app.share.qr": ["QR-Code des Links der App"],
     "admin.app.share.scan": ["Die Kamera eines Telefons öffnet den Link über diesen Code."],
     "admin.app.share.stores": ["Stores"],
@@ -32935,22 +32893,29 @@
     "admin.audit.type.site_domain": ["Website-Domain"],
     "admin.audit.type.user": ["Nutzer:in"],
     "admin.audit.via": ["über ", ["client"]],
+    "admin.build_agents.apps": ["Apps"],
+    "admin.build_agents.apps_help": [
+      "Neue Versionen der App-Shell erreichen die Apps Ring für Ring: zuerst Intern, dann Canary, dann alle anderen. Organisationen sehen ihren Ring nicht."
+    ],
     "admin.build_agents.cancel": ["Abbrechen"],
+    "admin.build_agents.col.app": ["App"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organisation"],
     "admin.build_agents.col.ring": ["Ring"],
     "admin.build_agents.col.shell": ["App-Shell"],
     "admin.build_agents.col.state": ["Status"],
-    "admin.build_agents.col.target": ["Für"],
     "admin.build_agents.forbidden_rollouts": [
       "Nur die Instanz-Admins der Installation starten und stoppen Rollouts."
     ],
     "admin.build_agents.new_rollout": ["Rollout starten"],
+    "admin.build_agents.no_apps": ["Noch keine App."],
     "admin.build_agents.no_rollouts": ["Noch kein Rollout."],
     "admin.build_agents.platforms": ["Plattformen, die er baut"],
     "admin.build_agents.platforms_none": ["Wählen Sie mindestens eine."],
     "admin.build_agents.ring": ["Ring"],
+    "admin.build_agents.ring_of": ["Ring von ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Jede App des Rings mit einer ID für eine gewählte Plattform erhält einen echten Build, gestartet in ihrer Organisation mit Ihnen als startender Person."
+      "Jede App des Rings, die ein Store auf einer gewählten Plattform bereits hat, erhält einen Build, gestartet in ihrer Organisation mit Ihnen als startender Person. Eine App, die noch eingerichtet wird, bleibt unberührt. Die Builds gehen an die Tester: Jeder wird bei den Builds seiner App zur Prüfung eingereicht."
     ],
     "admin.build_agents.rollout_confirm": ["Rollout starten"],
     "admin.build_agents.rollout_result": [
@@ -32993,7 +32958,6 @@
     ],
     "admin.build_agents.stopped": ["Rollout gestoppt."],
     "admin.build_agents.stopped_at": ["Gestoppt ", ["when"]],
-    "admin.build_agents.target": ["Hochladen zu"],
     "admin.calendar.all_day": ["Noch ohne Uhrzeit"],
     "admin.calendar.clash": ["Überschneidet sich am selben Ort mit ", ["names"]],
     "admin.calendar.clash_row": [["first"], " und ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -42107,12 +42071,49 @@
     "admin.app.builds.col.platform": ["Piattaforma"],
     "admin.app.builds.col.started": ["Avviata"],
     "admin.app.builds.col.state": ["Stato"],
-    "admin.app.builds.col.target": ["Per"],
     "admin.app.builds.dry_run": ["Build di prova"],
     "admin.app.builds.empty": ["Ancora nessuna build."],
-    "admin.app.builds.empty_hint": ["I passaggi qui sopra creano le build una alla volta."],
+    "admin.app.builds.empty_hint": [
+      "I passaggi qui sopra creano la prima build di ogni piattaforma."
+    ],
+    "admin.app.builds.file": ["Da caricare a mano"],
     "admin.app.builds.history": ["Tutte le build"],
     "admin.app.builds.keep": ["Mantienila"],
+    "admin.app.builds.new": ["Nuova build"],
+    "admin.app.builds.new_busy": ["Una build è in corso."],
+    "admin.app.builds.new_cancel": ["Annulla"],
+    "admin.app.builds.new_file_help": [
+      "Google Play non accetta ancora da qui le build di questa app. Scarica il file dall’elenco delle build quando è compilato."
+    ],
+    "admin.app.builds.new_help": [
+      "Scegli che cosa compilare. La build prende l’app, il suo tema e i suoi contenuti come sono pubblicati ora."
+    ],
+    "admin.app.builds.new_makes": ["Versione ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Non ancora configurato."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Avvia la build"],
+          "one": ["Avvia la build"],
+          "other": ["Avvia ", "#", " build"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build avviata."],
+          "other": ["#", " build avviate."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Avviata."],
+    "admin.app.builds.new_starting": ["Avvio…"],
+    "admin.app.builds.new_title": ["Nuova build"],
     "admin.app.builds.next_step": ["Passaggio successivo: ", ["step"]],
     "admin.app.builds.no_start": [
       "Solo i proprietari e gli amministratori dell’organizzazione avviano le build, da una sessione con accesso effettuato."
@@ -42127,7 +42128,6 @@
     "admin.app.builds.review.processing": ["In elaborazione nello store"],
     "admin.app.builds.review.rejected": ["Rifiutata"],
     "admin.app.builds.review.waiting_for_review": ["In attesa di revisione"],
-    "admin.app.builds.ring": ["Anello di rilascio: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Avvia"],
     "admin.app.builds.start_freeze": [
       "La build prende l’app, il suo tema e i suoi contenuti come sono pubblicati ora. Le modifiche successive richiedono una nuova build."
@@ -42173,21 +42173,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google non accetta la chiave del tuo service account. La chiave o l’account potrebbero essere stati eliminati. Crea una nuova chiave JSON e salvala qui."
     ],
-    "admin.app.builds.target.android.file": [
-      "un file firmato da scaricare, non caricato da nessuna parte"
-    ],
-    "admin.app.builds.target.android.internal": ["il canale Play impostato in Identità"],
-    "admin.app.builds.target.android.store": ["produzione Play, per la revisione"],
     "admin.app.builds.target.file": ["Un file da scaricare"],
     "admin.app.builds.target.internal": ["Tester"],
-    "admin.app.builds.target.ios.file": [
-      "un file firmato da scaricare, non caricato da nessuna parte"
-    ],
-    "admin.app.builds.target.ios.internal": ["TestFlight, test interni"],
-    "admin.app.builds.target.ios.store": ["Revisione App Store"],
     "admin.app.builds.target.store": ["Revisione dello store"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Versione fissata all’avvio"],
+    "admin.app.builds.where.android": ["Test interno di Play"],
+    "admin.app.builds.where.file": ["Un file che carichi a mano su Google Play"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Schermate o impostazioni dell’app che hai modificato sono state cambiate da qualcun altro."
     ],
@@ -42274,36 +42267,16 @@
     "admin.app.identity.app_id_help": ["Come org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["Team id Apple"],
     "admin.app.identity.asc_app_id": ["App id di App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "Il numero in App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Le build includono l’app pubblicata, versione ",
-      ["version"],
-      ", così il primo avvio funziona offline."
-    ],
     "admin.app.identity.cert_fingerprints": ["Impronte del certificato di firma Play"],
     "admin.app.identity.cert_fingerprints_help": [
       "Con esse, un tocco sul link dell’app apre direttamente l’app Android, senza la pagina in mezzo. Copia l’impronta del certificato SHA-256 da Play Console > Test e rilascio > Integrità dell’app > Firma dell’app. Una per riga, al massimo quattro."
     ],
-    "admin.app.identity.checklist": ["Prima di una build reale"],
-    "admin.app.identity.checklist_help": ["Una build per gli store richiede tutto ciò che segue."],
-    "admin.app.identity.discard": ["Scarta"],
     "admin.app.identity.display_name": ["Nome sotto l’icona"],
     "admin.app.identity.display_name_help": [
       "Al massimo 30 caratteri; i telefoni lo accorciano, sotto un’icona ne stanno circa 12."
     ],
-    "admin.app.identity.fix": ["Alcuni valori vanno corretti prima di salvare."],
-    "admin.app.identity.icon": ["Icona e schermata di avvio"],
-    "admin.app.identity.icon_help": [
-      "Provengono dal Tema dell’app, nella versione pubblicata, altrimenti dalla bozza."
-    ],
     "admin.app.identity.icon_missing": ["Ancora nessuna icona"],
     "admin.app.identity.icon_set": ["Icona scelta"],
-    "admin.app.identity.ids": ["Identità"],
-    "admin.app.identity.ids_help": [
-      "Gli id sono quelli che hai registrato presso Apple e Google. Quando un’app è in uno store, il suo id non può cambiare."
-    ],
     "admin.app.identity.invalid.app_id": ["Un nome di dominio inverso, come org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Solo cifre."],
     "admin.app.identity.invalid.fingerprint": [
@@ -42311,73 +42284,30 @@
     ],
     "admin.app.identity.invalid.fingerprint_twice": ["La stessa impronta è su due righe."],
     "admin.app.identity.invalid.fingerprints": ["Al massimo quattro impronte."],
-    "admin.app.identity.invalid.listed": [
-      "Uno store può essere segnato come disponibile quando l’id dell’app in quello store è inserito."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Lettere minuscole, cifre, più, punto e trattino, iniziando con una lettera."
     ],
-    "admin.app.identity.invalid.server": ["Il server ha rifiutato questo valore."],
     "admin.app.identity.invalid.team": ["Dieci lettere maiuscole e cifre."],
-    "admin.app.identity.invalid.version": ["Tre numeri, come 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["Bundle id iOS"],
     "admin.app.identity.ios_store_listed": ["Disponibile sull’App Store"],
     "admin.app.identity.ios_store_listed_help": [
       "Attivalo quando chiunque può trovare l’app nell’App Store: il link dell’app la propone allora a chi non ce l’ha."
     ],
     "admin.app.identity.ios_store_listed_needs": ["Inserisci prima l’app id di App Store Connect."],
-    "admin.app.identity.not_published": [
-      "L’app non è ancora pubblicata: una build includerebbe l’app predefinita del festival."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " elemento mancante"],
-          "other": ["#", " elementi mancanti"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Apri Tema"],
-    "admin.app.identity.play_track": ["Canale Play"],
-    "admin.app.identity.play_track_help": [
-      "Dove vanno le build Android per i tester. Le build per la revisione vanno in produzione."
-    ],
     "admin.app.identity.read_only": [
       "Solo i proprietari e gli amministratori dell’organizzazione possono modificare l’identità dell’app."
     ],
-    "admin.app.identity.ready": ["Pronta"],
-    "admin.app.identity.ring": ["Anello di rilascio"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["Generale"],
     "admin.app.identity.ring.internal": ["Interno"],
-    "admin.app.identity.ring_help": [
-      "Le nuove versioni della shell dell’app arrivano alle app un anello alla volta: prima interno, poi canary, poi tutti gli altri. Lo impostano gli amministratori dell’istanza."
-    ],
-    "admin.app.identity.ring_save": ["Sposta in questo anello"],
     "admin.app.identity.ring_saved": ["L’app ora è nell’anello ", ["ring"], "."],
     "admin.app.identity.save": ["Salva"],
-    "admin.app.identity.saved": ["Identità salvata."],
-    "admin.app.identity.saving": ["Salvataggio…"],
-    "admin.app.identity.splash_missing": ["Nessuna immagine di avvio"],
-    "admin.app.identity.splash_set": ["Immagine di avvio scelta"],
-    "admin.app.identity.stores": ["Store"],
-    "admin.app.identity.track.alpha": ["Test chiuso (alpha)"],
-    "admin.app.identity.track.beta": ["Test aperto (beta)"],
-    "admin.app.identity.track.internal": ["Test interno"],
-    "admin.app.identity.track.production": ["Produzione"],
-    "admin.app.identity.unsaved": ["Modifiche non salvate"],
+    "admin.app.identity.saved": ["Salvato."],
     "admin.app.identity.url_scheme": ["Schema URL"],
     "admin.app.identity.url_scheme_help": [
       "I link che iniziano così aprono l’app: myfest dà myfest://."
     ],
-    "admin.app.identity.version": ["Versione nello store"],
-    "admin.app.identity.version_help": [
-      "Tre numeri, come 1.4.0: ciò che mostrano gli store, salvo che una build ne indichi un’altra. Ogni build riceve anche un numero di build più alto di uno rispetto all’ultimo."
-    ],
-    "admin.app.identity.versions": ["Versione"],
-    "admin.app.lanes.again": ["Compila di nuovo"],
     "admin.app.lanes.basics.android": [
       "Scegli tu l’id dell’applicazione, ad esempio org.myfestival.app. Il primo caricamento dell’app su Google Play le assegna questo id. Quando l’app è nello store, non può più cambiare."
     ],
@@ -42469,6 +42399,9 @@
     "admin.app.lanes.help": [
       "Ogni piattaforma ha i suoi passaggi. Completa una piattaforma e poi l’altra, oppure lavora su entrambe."
     ],
+    "admin.app.lanes.links.android": [
+      "Senza di esse, un tocco sul link dell’app mostra una pagina con un pulsante che apre l’app. Esistono da quando Google Play ha il primo file dell’app."
+    ],
     "admin.app.lanes.next": ["Avanti"],
     "admin.app.lanes.not_started": ["Non iniziato"],
     "admin.app.lanes.optional": ["Facoltativo"],
@@ -42500,12 +42433,14 @@
     "admin.app.lanes.running_help": [
       "Ci vuole un po’. Puoi lasciare questa pagina: il passaggio mostra il risultato quando torni."
     ],
+    "admin.app.lanes.scheme_optional": ["Schema URL (facoltativo)"],
     "admin.app.lanes.sending": ["Invio allo store"],
     "admin.app.lanes.set_up": ["Configura ", ["platform"]],
     "admin.app.lanes.step.basics": ["Dati di base dell’app"],
     "admin.app.lanes.step.connect.android": ["Collega Google Play"],
     "admin.app.lanes.step.connect.ios": ["Collega Apple"],
     "admin.app.lanes.step.first": ["Primo caricamento, a mano"],
+    "admin.app.lanes.step.links.android": ["Apri i link direttamente nell’app"],
     "admin.app.lanes.step.push": ["Notifiche"],
     "admin.app.lanes.step.review.android": ["Invia per la revisione Play"],
     "admin.app.lanes.step.review.ios": ["Invia per la revisione App Store"],
@@ -42514,6 +42449,20 @@
       "Compila l’app, la firma e la carica su TestFlight. Aggiungi i tester in App Store Connect, in TestFlight."
     ],
     "admin.app.lanes.title": ["Porta l’app negli store"],
+    "admin.app.lanes.to_send.android": [
+      "La versione ",
+      ["version"],
+      " (",
+      ["build"],
+      ") è nel canale di test di Play e non è stata inviata per la revisione."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "La versione ",
+      ["version"],
+      " (",
+      ["build"],
+      ") è in TestFlight e non è stata inviata per la revisione."
+    ],
     "admin.app.lanes.view": ["Vedi i passaggi"],
     "admin.app.navigation.add_more": ["Aggiungi una voce"],
     "admin.app.navigation.add_tab": ["Aggiungi una scheda"],
@@ -43223,7 +43172,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle id"],
     "admin.app.requirement.open": ["Impostalo ora"],
     "admin.app.requirement.place.design": ["Tema"],
-    "admin.app.requirement.place.identity": ["Identità"],
+    "admin.app.requirement.place.steps": ["i passaggi verso lo store"],
     "admin.app.requirement.place.store": ["Account degli store"],
     "admin.app.requirement.play_service_account": ["Service account Play"],
     "admin.app.requirement.set_in": ["Impostalo in ", ["place"]],
@@ -43345,7 +43294,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identità"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Statistiche di utilizzo"],
     "admin.app.settings.tab.store": ["Account degli store"],
@@ -43371,7 +43319,7 @@
     "admin.app.share.no_store": [
       "La pagina non propone alcuno store finché l’app non è segnata come disponibile sull’App Store o su Google Play nella sua identità."
     ],
-    "admin.app.share.open_identity": ["Apri l’identità dell’app"],
+    "admin.app.share.open_steps": ["Apri i passaggi verso gli store"],
     "admin.app.share.qr": ["Codice QR del link dell’app"],
     "admin.app.share.scan": ["La fotocamera di un telefono apre il link da questo codice."],
     "admin.app.share.stores": ["Store"],
@@ -43584,22 +43532,29 @@
     "admin.audit.type.site_domain": ["Dominio del sito web"],
     "admin.audit.type.user": ["Utente"],
     "admin.audit.via": ["tramite ", ["client"]],
+    "admin.build_agents.apps": ["App"],
+    "admin.build_agents.apps_help": [
+      "Le nuove versioni della shell dell’app arrivano alle app un anello alla volta: prima interno, poi canary, poi tutti gli altri. Le organizzazioni non vedono il proprio anello."
+    ],
     "admin.build_agents.cancel": ["Annulla"],
+    "admin.build_agents.col.app": ["App"],
     "admin.build_agents.col.builds": ["Build"],
+    "admin.build_agents.col.organization": ["Organizzazione"],
     "admin.build_agents.col.ring": ["Anello"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Stato"],
-    "admin.build_agents.col.target": ["Per"],
     "admin.build_agents.forbidden_rollouts": [
       "Solo gli amministratori dell’istanza avviano e fermano i rilasci."
     ],
     "admin.build_agents.new_rollout": ["Avvia un rilascio"],
+    "admin.build_agents.no_apps": ["Ancora nessuna app."],
     "admin.build_agents.no_rollouts": ["Ancora nessun rilascio."],
     "admin.build_agents.platforms": ["Piattaforme che compila"],
     "admin.build_agents.platforms_none": ["Scegline almeno una."],
     "admin.build_agents.ring": ["Anello"],
+    "admin.build_agents.ring_of": ["Anello di ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Ogni app dell’anello con un id per una piattaforma scelta riceve una build reale, avviata nella sua organizzazione con te come persona che l’ha avviata."
+      "Ogni app dell’anello che uno store ha già su una piattaforma scelta riceve una build, avviata nella sua organizzazione con te come persona che l’ha avviata. Un’app ancora in configurazione non viene toccata. Le build vanno ai tester: ognuna si invia per la revisione dalle build della sua app."
     ],
     "admin.build_agents.rollout_confirm": ["Avvia il rilascio"],
     "admin.build_agents.rollout_result": [
@@ -43642,7 +43597,6 @@
     ],
     "admin.build_agents.stopped": ["Rilascio fermato."],
     "admin.build_agents.stopped_at": ["Fermato ", ["when"]],
-    "admin.build_agents.target": ["Carica su"],
     "admin.calendar.all_day": ["Ancora senza orario"],
     "admin.calendar.clash": ["Si sovrappone a ", ["names"], " nello stesso luogo"],
     "admin.calendar.clash_row": [["first"], " e ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -52605,12 +52559,47 @@
     "admin.app.builds.col.platform": ["Platform"],
     "admin.app.builds.col.started": ["Gestart"],
     "admin.app.builds.col.state": ["Status"],
-    "admin.app.builds.col.target": ["Voor"],
     "admin.app.builds.dry_run": ["Proefbuild"],
     "admin.app.builds.empty": ["Nog geen build."],
-    "admin.app.builds.empty_hint": ["De stappen hierboven maken de builds een voor een."],
+    "admin.app.builds.empty_hint": ["De stappen hierboven maken de eerste build van elk platform."],
+    "admin.app.builds.file": ["Met de hand te uploaden"],
     "admin.app.builds.history": ["Alle builds"],
     "admin.app.builds.keep": ["Behouden"],
+    "admin.app.builds.new": ["Nieuwe build"],
+    "admin.app.builds.new_busy": ["Er is een build bezig."],
+    "admin.app.builds.new_cancel": ["Annuleren"],
+    "admin.app.builds.new_file_help": [
+      "Google Play neemt de builds van deze app nog niet van hier aan. Download het bestand uit de lijst met builds zodra het gebouwd is."
+    ],
+    "admin.app.builds.new_help": [
+      "Kies wat er gebouwd wordt. De build neemt de app, de vormgeving en de inhoud zoals ze nu gepubliceerd zijn."
+    ],
+    "admin.app.builds.new_makes": ["Versie ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Nog niet ingesteld."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Build starten"],
+          "one": ["Build starten"],
+          "other": ["#", " builds starten"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build gestart."],
+          "other": ["#", " builds gestart."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Gestart."],
+    "admin.app.builds.new_starting": ["Bezig met starten…"],
+    "admin.app.builds.new_title": ["Nieuwe build"],
     "admin.app.builds.next_step": ["Volgende stap: ", ["step"]],
     "admin.app.builds.no_start": [
       "Alleen eigenaren en beheerders van de organisatie starten builds, vanuit een ingelogde sessie."
@@ -52625,7 +52614,6 @@
     "admin.app.builds.review.processing": ["Wordt verwerkt door de store"],
     "admin.app.builds.review.rejected": ["Afgewezen"],
     "admin.app.builds.review.waiting_for_review": ["Wacht op beoordeling"],
-    "admin.app.builds.ring": ["Uitrolring: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Starten"],
     "admin.app.builds.start_freeze": [
       "De build neemt de app, de vormgeving en de inhoud zoals ze nu gepubliceerd zijn. Latere wijzigingen hebben een nieuwe build nodig."
@@ -52671,21 +52659,14 @@
     "admin.app.builds.store_refused.play.key": [
       "Google accepteert de sleutel van je serviceaccount niet. De sleutel of het account is mogelijk verwijderd. Maak een nieuwe JSON-sleutel en sla die hier op."
     ],
-    "admin.app.builds.target.android.file": [
-      "een ondertekend bestand om te downloaden, nergens geüpload"
-    ],
-    "admin.app.builds.target.android.internal": ["de Play-track die bij Identiteit is ingesteld"],
-    "admin.app.builds.target.android.store": ["Play-productie, ter beoordeling"],
     "admin.app.builds.target.file": ["Een bestand om te downloaden"],
     "admin.app.builds.target.internal": ["Testers"],
-    "admin.app.builds.target.ios.file": [
-      "een ondertekend bestand om te downloaden, nergens geüpload"
-    ],
-    "admin.app.builds.target.ios.internal": ["TestFlight, interne tests"],
-    "admin.app.builds.target.ios.store": ["Beoordeling in de App Store"],
     "admin.app.builds.target.store": ["Beoordeling door de store"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Versie wordt bij de start bepaald"],
+    "admin.app.builds.where.android": ["Interne test van Play"],
+    "admin.app.builds.where.file": ["Een bestand dat je met de hand naar Google Play uploadt"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Schermen of app-instellingen die je hebt bewerkt, zijn door iemand anders gewijzigd."
     ],
@@ -52772,38 +52753,18 @@
     "admin.app.identity.app_id_help": ["Zoals org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["Apple-team-id"],
     "admin.app.identity.asc_app_id": ["App-id in App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "Het nummer bij App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "Builds bevatten de gepubliceerde app, versie ",
-      ["version"],
-      ", zodat de eerste keer opstarten offline werkt."
-    ],
     "admin.app.identity.cert_fingerprints": [
       "Vingerafdrukken van het Play-ondertekeningscertificaat"
     ],
     "admin.app.identity.cert_fingerprints_help": [
       "Hiermee opent een tik op de link van de app direct de Android-app, zonder de pagina ertussen. Kopieer de SHA-256-certificaatvingerafdruk uit Play Console > Testen en releasen > App-integriteit > App-ondertekening. Eén per regel, hoogstens vier."
     ],
-    "admin.app.identity.checklist": ["Voor een echte build"],
-    "admin.app.identity.checklist_help": ["Een build voor de stores heeft alles hieronder nodig."],
-    "admin.app.identity.discard": ["Verwerpen"],
     "admin.app.identity.display_name": ["Naam onder het pictogram"],
     "admin.app.identity.display_name_help": [
       "Maximaal 30 tekens; telefoons korten hem verder in, onder een pictogram passen er ongeveer 12."
     ],
-    "admin.app.identity.fix": ["Sommige waarden moeten worden verbeterd voordat je kunt opslaan."],
-    "admin.app.identity.icon": ["Pictogram en opstartscherm"],
-    "admin.app.identity.icon_help": [
-      "Ze komen uit de Vormgeving van de app, uit de gepubliceerde versie of anders uit het concept."
-    ],
     "admin.app.identity.icon_missing": ["Nog geen pictogram"],
     "admin.app.identity.icon_set": ["Pictogram gekozen"],
-    "admin.app.identity.ids": ["Identiteit"],
-    "admin.app.identity.ids_help": [
-      "De id's zijn die je bij Apple en Google hebt geregistreerd. Zodra een app in een store staat, kan de id niet meer veranderen."
-    ],
     "admin.app.identity.invalid.app_id": ["Een omgekeerde domeinnaam, zoals org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Alleen cijfers."],
     "admin.app.identity.invalid.fingerprint": [
@@ -52811,73 +52772,30 @@
     ],
     "admin.app.identity.invalid.fingerprint_twice": ["Dezelfde vingerafdruk staat op twee regels."],
     "admin.app.identity.invalid.fingerprints": ["Hoogstens vier vingerafdrukken."],
-    "admin.app.identity.invalid.listed": [
-      "Een store kan als beschikbaar worden gemarkeerd zodra de id van de app daar is ingevuld."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Kleine letters, cijfers, plus, punt en streepje, beginnend met een letter."
     ],
-    "admin.app.identity.invalid.server": ["De server weigerde deze waarde."],
     "admin.app.identity.invalid.team": ["Tien hoofdletters en cijfers."],
-    "admin.app.identity.invalid.version": ["Drie getallen, zoals 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["iOS-bundle-id"],
     "admin.app.identity.ios_store_listed": ["Beschikbaar in de App Store"],
     "admin.app.identity.ios_store_listed_help": [
       "Zet dit aan zodra iedereen de app in de App Store kan vinden: de link van de app biedt hem dan aan wie hem niet heeft."
     ],
     "admin.app.identity.ios_store_listed_needs": ["Vul eerst de app-id in App Store Connect in."],
-    "admin.app.identity.not_published": [
-      "De app is nog niet gepubliceerd: een build zou de standaardapp van het festival bevatten."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " ding ontbreekt"],
-          "other": ["#", " dingen ontbreken"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Vormgeving openen"],
-    "admin.app.identity.play_track": ["Play-track"],
-    "admin.app.identity.play_track_help": [
-      "Waar Android-builds voor testers naartoe gaan. Builds ter beoordeling gaan naar productie."
-    ],
     "admin.app.identity.read_only": [
       "Alleen eigenaren en beheerders van de organisatie kunnen de identiteit van de app wijzigen."
     ],
-    "admin.app.identity.ready": ["Klaar"],
-    "admin.app.identity.ring": ["Uitrolring"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["Algemeen"],
     "admin.app.identity.ring.internal": ["Intern"],
-    "admin.app.identity.ring_help": [
-      "Nieuwe versies van de app-shell bereiken apps ring voor ring: eerst intern, dan canary, dan alle andere. De instantiebeheerders stellen dit in."
-    ],
-    "admin.app.identity.ring_save": ["Naar deze ring verplaatsen"],
     "admin.app.identity.ring_saved": ["De app zit nu in de ring ", ["ring"], "."],
     "admin.app.identity.save": ["Opslaan"],
-    "admin.app.identity.saved": ["Identiteit opgeslagen."],
-    "admin.app.identity.saving": ["Opslaan…"],
-    "admin.app.identity.splash_missing": ["Geen opstartafbeelding"],
-    "admin.app.identity.splash_set": ["Opstartafbeelding gekozen"],
-    "admin.app.identity.stores": ["Stores"],
-    "admin.app.identity.track.alpha": ["Gesloten test (alfa)"],
-    "admin.app.identity.track.beta": ["Open test (bèta)"],
-    "admin.app.identity.track.internal": ["Interne test"],
-    "admin.app.identity.track.production": ["Productie"],
-    "admin.app.identity.unsaved": ["Niet-opgeslagen wijzigingen"],
+    "admin.app.identity.saved": ["Opgeslagen."],
     "admin.app.identity.url_scheme": ["URL-schema"],
     "admin.app.identity.url_scheme_help": [
       "Links die hiermee beginnen, openen de app: myfest geeft myfest://."
     ],
-    "admin.app.identity.version": ["Storeversie"],
-    "admin.app.identity.version_help": [
-      "Drie getallen, zoals 1.4.0: wat de stores tonen, tenzij een build een andere noemt. Elke build krijgt ook een buildnummer dat één hoger is dan het vorige."
-    ],
-    "admin.app.identity.versions": ["Versie"],
-    "admin.app.lanes.again": ["Opnieuw bouwen"],
     "admin.app.lanes.basics.android": [
       "Kies de applicatie-id zelf, bijvoorbeeld org.myfestival.app. De eerste upload van de app naar Google Play geeft de app deze id. Zodra de app in de store staat, kan hij niet meer veranderen."
     ],
@@ -52969,6 +52887,9 @@
     "admin.app.lanes.help": [
       "Elk platform heeft zijn eigen stappen. Rond eerst het ene platform af en dan het andere, of werk aan beide."
     ],
+    "admin.app.lanes.links.android": [
+      "Zonder deze toont een tik op de link van de app een pagina met een knop die de app opent. Ze bestaan zodra Google Play het eerste bestand van de app heeft."
+    ],
     "admin.app.lanes.next": ["Volgende"],
     "admin.app.lanes.not_started": ["Niet gestart"],
     "admin.app.lanes.optional": ["Optioneel"],
@@ -53000,12 +52921,14 @@
     "admin.app.lanes.running_help": [
       "Dit duurt even. Je kunt deze pagina verlaten: de stap toont het resultaat als je terugkomt."
     ],
+    "admin.app.lanes.scheme_optional": ["URL-schema (optioneel)"],
     "admin.app.lanes.sending": ["Wordt naar de store gestuurd"],
     "admin.app.lanes.set_up": [["platform"], " instellen"],
     "admin.app.lanes.step.basics": ["Basisgegevens van de app"],
     "admin.app.lanes.step.connect.android": ["Google Play koppelen"],
     "admin.app.lanes.step.connect.ios": ["Apple koppelen"],
     "admin.app.lanes.step.first": ["Eerste upload, met de hand"],
+    "admin.app.lanes.step.links.android": ["Links direct in de app openen"],
     "admin.app.lanes.step.push": ["Meldingen"],
     "admin.app.lanes.step.review.android": ["Indienen ter beoordeling door Play"],
     "admin.app.lanes.step.review.ios": ["Indienen ter beoordeling door de App Store"],
@@ -53014,6 +52937,20 @@
       "Bouwt de app, ondertekent hem en uploadt hem naar TestFlight. Voeg je testers toe in App Store Connect, onder TestFlight."
     ],
     "admin.app.lanes.title": ["De app in de stores krijgen"],
+    "admin.app.lanes.to_send.android": [
+      "Versie ",
+      ["version"],
+      " (",
+      ["build"],
+      ") staat op de Play-testtrack en is niet ter beoordeling ingediend."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "Versie ",
+      ["version"],
+      " (",
+      ["build"],
+      ") staat in TestFlight en is niet ter beoordeling ingediend."
+    ],
     "admin.app.lanes.view": ["Stappen bekijken"],
     "admin.app.navigation.add_more": ["Item toevoegen"],
     "admin.app.navigation.add_tab": ["Tab toevoegen"],
@@ -53707,7 +53644,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle-id"],
     "admin.app.requirement.open": ["Nu instellen"],
     "admin.app.requirement.place.design": ["Vormgeving"],
-    "admin.app.requirement.place.identity": ["Identiteit"],
+    "admin.app.requirement.place.steps": ["de stappen naar de store"],
     "admin.app.requirement.place.store": ["Store-accounts"],
     "admin.app.requirement.play_service_account": ["Play-serviceaccount"],
     "admin.app.requirement.set_in": ["Stel het in bij ", ["place"]],
@@ -53829,7 +53766,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identiteit"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Gebruiksstatistieken"],
     "admin.app.settings.tab.store": ["Store-accounts"],
@@ -53855,7 +53791,7 @@
     "admin.app.share.no_store": [
       "De pagina biedt geen store aan totdat de app in haar identiteit als beschikbaar in de App Store of Google Play is gemarkeerd."
     ],
-    "admin.app.share.open_identity": ["Identiteit van de app openen"],
+    "admin.app.share.open_steps": ["De stappen naar de stores openen"],
     "admin.app.share.qr": ["QR-code van de link van de app"],
     "admin.app.share.scan": ["De camera van een telefoon opent de link via deze code."],
     "admin.app.share.stores": ["Stores"],
@@ -54066,22 +54002,29 @@
     "admin.audit.type.site_domain": ["Websitedomein"],
     "admin.audit.type.user": ["Gebruiker"],
     "admin.audit.via": ["via ", ["client"]],
+    "admin.build_agents.apps": ["Apps"],
+    "admin.build_agents.apps_help": [
+      "Nieuwe versies van de app-shell bereiken apps ring voor ring: eerst intern, dan canary, dan alle andere. Organisaties zien hun ring niet."
+    ],
     "admin.build_agents.cancel": ["Annuleren"],
+    "admin.build_agents.col.app": ["App"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organisatie"],
     "admin.build_agents.col.ring": ["Ring"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Status"],
-    "admin.build_agents.col.target": ["Voor"],
     "admin.build_agents.forbidden_rollouts": [
       "Alleen de instance-beheerders van de installatie starten en stoppen uitrollen."
     ],
     "admin.build_agents.new_rollout": ["Uitrol starten"],
+    "admin.build_agents.no_apps": ["Nog geen app."],
     "admin.build_agents.no_rollouts": ["Nog geen uitrol."],
     "admin.build_agents.platforms": ["Platforms die hij bouwt"],
     "admin.build_agents.platforms_none": ["Kies er minstens één."],
     "admin.build_agents.ring": ["Ring"],
+    "admin.build_agents.ring_of": ["Ring van ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Elke app in de ring met een id voor een gekozen platform krijgt een echte build, gestart in de eigen organisatie met jou als degene die hem startte."
+      "Elke app in de ring die een store al heeft op een gekozen platform krijgt een build, gestart in de eigen organisatie met jou als degene die hem startte. Een app die nog wordt ingesteld, blijft ongemoeid. De builds gaan naar de testers: elke build wordt bij de builds van zijn app ter beoordeling ingediend."
     ],
     "admin.build_agents.rollout_confirm": ["Uitrol starten"],
     "admin.build_agents.rollout_result": [
@@ -54124,7 +54067,6 @@
     ],
     "admin.build_agents.stopped": ["Uitrol gestopt."],
     "admin.build_agents.stopped_at": ["Gestopt ", ["when"]],
-    "admin.build_agents.target": ["Uploaden naar"],
     "admin.calendar.all_day": ["Nog zonder tijd"],
     "admin.calendar.clash": ["Overlapt met ", ["names"], " op dezelfde locatie"],
     "admin.calendar.clash_row": [["first"], " en ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -63103,12 +63045,47 @@
     "admin.app.builds.col.platform": ["Plataforma"],
     "admin.app.builds.col.started": ["Iniciada"],
     "admin.app.builds.col.state": ["Estado"],
-    "admin.app.builds.col.target": ["Para"],
     "admin.app.builds.dry_run": ["Ensaio"],
     "admin.app.builds.empty": ["Ainda não há builds."],
-    "admin.app.builds.empty_hint": ["Os passos acima fazem as builds uma a uma."],
+    "admin.app.builds.empty_hint": ["Os passos acima fazem a primeira build de cada plataforma."],
+    "admin.app.builds.file": ["Para carregar à mão"],
     "admin.app.builds.history": ["Todas as builds"],
     "admin.app.builds.keep": ["Manter"],
+    "admin.app.builds.new": ["Nova build"],
+    "admin.app.builds.new_busy": ["Há uma build em curso."],
+    "admin.app.builds.new_cancel": ["Cancelar"],
+    "admin.app.builds.new_file_help": [
+      "O Google Play ainda não aceita daqui as builds desta aplicação. Descarregue o ficheiro na lista de builds quando estiver gerado."
+    ],
+    "admin.app.builds.new_help": [
+      "Escolha o que gerar. A build usa a aplicação, o seu design e os conteúdos tal como estão publicados agora."
+    ],
+    "admin.app.builds.new_makes": ["Versão ", ["version"], " (", ["build"], ") · ", ["where"]],
+    "admin.app.builds.new_not_set_up": ["Ainda não configurado."],
+    "admin.app.builds.new_start": [
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Iniciar a build"],
+          "one": ["Iniciar a build"],
+          "other": ["Iniciar ", "#", " builds"]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Build iniciada."],
+          "other": ["#", " builds iniciadas."]
+        }
+      ]
+    ],
+    "admin.app.builds.new_started_one": ["Iniciada."],
+    "admin.app.builds.new_starting": ["A iniciar…"],
+    "admin.app.builds.new_title": ["Nova build"],
     "admin.app.builds.next_step": ["Passo seguinte: ", ["step"]],
     "admin.app.builds.no_start": [
       "Só os proprietários e administradores da organização iniciam builds, a partir de uma sessão iniciada."
@@ -63123,7 +63100,6 @@
     "admin.app.builds.review.processing": ["Em processamento na loja"],
     "admin.app.builds.review.rejected": ["Rejeitada"],
     "admin.app.builds.review.waiting_for_review": ["A aguardar revisão"],
-    "admin.app.builds.ring": ["Anel de distribuição: ", ["ring"]],
     "admin.app.builds.start_confirm": ["Iniciar"],
     "admin.app.builds.start_freeze": [
       "A build usa a aplicação, o seu design e os conteúdos tal como estão publicados agora. Alterações posteriores precisam de uma nova build."
@@ -63169,21 +63145,14 @@
     "admin.app.builds.store_refused.play.key": [
       "A Google não aceita a chave da sua conta de serviço. A chave ou a conta podem ter sido eliminadas. Crie uma chave JSON nova e guarde-a aqui."
     ],
-    "admin.app.builds.target.android.file": [
-      "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
-    ],
-    "admin.app.builds.target.android.internal": ["a faixa do Play definida em Identidade"],
-    "admin.app.builds.target.android.store": ["Produção do Play, para revisão"],
     "admin.app.builds.target.file": ["Um ficheiro para descarregar"],
     "admin.app.builds.target.internal": ["Testadores"],
-    "admin.app.builds.target.ios.file": [
-      "um ficheiro assinado para descarregar, que não é carregado em lado nenhum"
-    ],
-    "admin.app.builds.target.ios.internal": ["TestFlight, testes internos"],
-    "admin.app.builds.target.ios.store": ["Revisão da App Store"],
     "admin.app.builds.target.store": ["Revisão da loja"],
     "admin.app.builds.version_build": [["version"], " (", ["build"], ")"],
     "admin.app.builds.version_pending": ["Versão definida no início"],
+    "admin.app.builds.where.android": ["Teste interno do Play"],
+    "admin.app.builds.where.file": ["Um ficheiro que carrega à mão no Google Play"],
+    "admin.app.builds.where.ios": ["TestFlight"],
     "admin.app.conflict.screens": [
       "Ecrãs ou definições da aplicação que editou foram alterados por outra pessoa."
     ],
@@ -63270,40 +63239,18 @@
     "admin.app.identity.app_id_help": ["Como org.myfestival.app."],
     "admin.app.identity.apple_team_id": ["ID da equipa Apple"],
     "admin.app.identity.asc_app_id": ["ID da aplicação no App Store Connect"],
-    "admin.app.identity.asc_app_id_help": [
-      "O número em App Store Connect > App Information (Apple ID)."
-    ],
-    "admin.app.identity.bundled": [
-      "As builds incluem a aplicação publicada, versão ",
-      ["version"],
-      ", para que o primeiro arranque funcione sem ligação."
-    ],
     "admin.app.identity.cert_fingerprints": [
       "Impressões digitais do certificado de assinatura do Play"
     ],
     "admin.app.identity.cert_fingerprints_help": [
       "Com elas, um toque na ligação da aplicação abre diretamente a aplicação Android, sem passar pela página. Copie a impressão digital do certificado SHA-256 em Play Console > Testar e lançar > Integridade da app > Assinatura da app. Uma por linha, no máximo quatro."
     ],
-    "admin.app.identity.checklist": ["Antes de uma build real"],
-    "admin.app.identity.checklist_help": [
-      "Uma build para as lojas precisa de tudo o que está abaixo."
-    ],
-    "admin.app.identity.discard": ["Descartar"],
     "admin.app.identity.display_name": ["Nome por baixo do ícone"],
     "admin.app.identity.display_name_help": [
       "No máximo 30 caracteres; os telemóveis cortam-no mais cedo, cabem cerca de 12 por baixo de um ícone."
     ],
-    "admin.app.identity.fix": ["Alguns valores têm de ser corrigidos antes de guardar."],
-    "admin.app.identity.icon": ["Ícone e ecrã de arranque"],
-    "admin.app.identity.icon_help": [
-      "Vêm do Design da aplicação, na versão publicada ou, na sua falta, no rascunho."
-    ],
     "admin.app.identity.icon_missing": ["Ainda sem ícone"],
     "admin.app.identity.icon_set": ["Ícone escolhido"],
-    "admin.app.identity.ids": ["Identidade"],
-    "admin.app.identity.ids_help": [
-      "Os IDs são os que registou na Apple e na Google. Depois de uma aplicação estar numa loja, o seu ID não pode mudar."
-    ],
     "admin.app.identity.invalid.app_id": ["Um nome de domínio invertido, como org.myfestival.app."],
     "admin.app.identity.invalid.asc": ["Apenas algarismos."],
     "admin.app.identity.invalid.fingerprint": [
@@ -63313,15 +63260,10 @@
       "A mesma impressão digital está em duas linhas."
     ],
     "admin.app.identity.invalid.fingerprints": ["No máximo quatro impressões digitais."],
-    "admin.app.identity.invalid.listed": [
-      "Uma loja pode ser marcada como disponível depois de preenchido o ID da aplicação nessa loja."
-    ],
     "admin.app.identity.invalid.scheme": [
       "Letras minúsculas, algarismos, mais, ponto e hífen, a começar por uma letra."
     ],
-    "admin.app.identity.invalid.server": ["O servidor recusou este valor."],
     "admin.app.identity.invalid.team": ["Dez letras maiúsculas e algarismos."],
-    "admin.app.identity.invalid.version": ["Três números, como 1.4.0."],
     "admin.app.identity.ios_bundle_id": ["Bundle ID iOS"],
     "admin.app.identity.ios_store_listed": ["Disponível na App Store"],
     "admin.app.identity.ios_store_listed_help": [
@@ -63330,58 +63272,20 @@
     "admin.app.identity.ios_store_listed_needs": [
       "Preencha primeiro o ID da aplicação no App Store Connect."
     ],
-    "admin.app.identity.not_published": [
-      "A aplicação ainda não está publicada: uma build incluiria a aplicação predefinida do festival."
-    ],
-    "admin.app.identity.not_ready": [
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " elemento em falta"],
-          "other": ["#", " elementos em falta"]
-        }
-      ]
-    ],
     "admin.app.identity.open_design": ["Abrir Design"],
-    "admin.app.identity.play_track": ["Faixa do Play"],
-    "admin.app.identity.play_track_help": [
-      "Para onde vão as builds Android para testadores. As builds para revisão vão para produção."
-    ],
     "admin.app.identity.read_only": [
       "Só os proprietários e administradores da organização podem alterar a identidade da aplicação."
     ],
-    "admin.app.identity.ready": ["Pronto"],
-    "admin.app.identity.ring": ["Anel de distribuição"],
     "admin.app.identity.ring.canary": ["Canary"],
     "admin.app.identity.ring.general": ["Geral"],
     "admin.app.identity.ring.internal": ["Interno"],
-    "admin.app.identity.ring_help": [
-      "As novas versões da shell da aplicação chegam às aplicações anel a anel: primeiro o interno, depois o canary, depois todos os outros. Quem o define são os administradores da instância."
-    ],
-    "admin.app.identity.ring_save": ["Mudar para este anel"],
     "admin.app.identity.ring_saved": ["A aplicação está agora no anel ", ["ring"], "."],
     "admin.app.identity.save": ["Guardar"],
-    "admin.app.identity.saved": ["Identidade guardada."],
-    "admin.app.identity.saving": ["A guardar…"],
-    "admin.app.identity.splash_missing": ["Sem imagem de arranque"],
-    "admin.app.identity.splash_set": ["Imagem de arranque escolhida"],
-    "admin.app.identity.stores": ["Lojas"],
-    "admin.app.identity.track.alpha": ["Testes fechados (alfa)"],
-    "admin.app.identity.track.beta": ["Testes abertos (beta)"],
-    "admin.app.identity.track.internal": ["Testes internos"],
-    "admin.app.identity.track.production": ["Produção"],
-    "admin.app.identity.unsaved": ["Alterações não guardadas"],
+    "admin.app.identity.saved": ["Guardado."],
     "admin.app.identity.url_scheme": ["Esquema de URL"],
     "admin.app.identity.url_scheme_help": [
       "As ligações que começam por isto abrem a aplicação: myfest dá myfest://."
     ],
-    "admin.app.identity.version": ["Versão na loja"],
-    "admin.app.identity.version_help": [
-      "Três números, como 1.4.0: o que as lojas mostram, salvo se uma build indicar outra. Cada build recebe também um número de build mais alto do que o anterior."
-    ],
-    "admin.app.identity.versions": ["Versão"],
-    "admin.app.lanes.again": ["Gerar de novo"],
     "admin.app.lanes.basics.android": [
       "Escolha o ID da aplicação, por exemplo org.myfestival.app. O primeiro carregamento da aplicação no Google Play atribui-lhe este ID. Depois de a aplicação estar na loja, não pode ser alterado."
     ],
@@ -63475,6 +63379,9 @@
     "admin.app.lanes.help": [
       "Cada plataforma tem os seus próprios passos. Conclua uma plataforma e depois a outra, ou avance nas duas."
     ],
+    "admin.app.lanes.links.android": [
+      "Sem elas, um toque na ligação da aplicação mostra uma página com um botão que abre a aplicação. Existem assim que o Google Play tem o primeiro ficheiro da aplicação."
+    ],
     "admin.app.lanes.next": ["Seguinte"],
     "admin.app.lanes.not_started": ["Não iniciado"],
     "admin.app.lanes.optional": ["Opcional"],
@@ -63506,12 +63413,14 @@
     "admin.app.lanes.running_help": [
       "Isto demora algum tempo. Pode sair desta página: o passo mostra o resultado quando voltar."
     ],
+    "admin.app.lanes.scheme_optional": ["Esquema de URL (opcional)"],
     "admin.app.lanes.sending": ["A enviar para a loja"],
     "admin.app.lanes.set_up": ["Configurar ", ["platform"]],
     "admin.app.lanes.step.basics": ["Dados básicos da aplicação"],
     "admin.app.lanes.step.connect.android": ["Ligar o Google Play"],
     "admin.app.lanes.step.connect.ios": ["Ligar a Apple"],
     "admin.app.lanes.step.first": ["Primeiro carregamento, à mão"],
+    "admin.app.lanes.step.links.android": ["Abrir as ligações diretamente na aplicação"],
     "admin.app.lanes.step.push": ["Notificações"],
     "admin.app.lanes.step.review.android": ["Enviar para revisão do Play"],
     "admin.app.lanes.step.review.ios": ["Enviar para revisão da App Store"],
@@ -63520,6 +63429,20 @@
       "Gera a aplicação, assina-a e carrega-a para o TestFlight. Adicione os seus testadores no App Store Connect, em TestFlight."
     ],
     "admin.app.lanes.title": ["Pôr a aplicação nas lojas"],
+    "admin.app.lanes.to_send.android": [
+      "A versão ",
+      ["version"],
+      " (",
+      ["build"],
+      ") está na faixa de teste do Play e não foi enviada para revisão."
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "A versão ",
+      ["version"],
+      " (",
+      ["build"],
+      ") está no TestFlight e não foi enviada para revisão."
+    ],
     "admin.app.lanes.view": ["Ver os passos"],
     "admin.app.navigation.add_more": ["Adicionar uma entrada"],
     "admin.app.navigation.add_tab": ["Adicionar um separador"],
@@ -64223,7 +64146,7 @@
     "admin.app.requirement.ios_bundle_id": ["Bundle ID"],
     "admin.app.requirement.open": ["Definir agora"],
     "admin.app.requirement.place.design": ["Design"],
-    "admin.app.requirement.place.identity": ["Identidade"],
+    "admin.app.requirement.place.steps": ["os passos para a loja"],
     "admin.app.requirement.place.store": ["Contas das lojas"],
     "admin.app.requirement.play_service_account": ["Conta de serviço do Play"],
     "admin.app.requirement.set_in": ["Defina-o em ", ["place"]],
@@ -64343,7 +64266,6 @@
     ],
     "admin.app.settings.platform.android": ["Android"],
     "admin.app.settings.platform.ios": ["iOS"],
-    "admin.app.settings.tab.identity": ["Identidade"],
     "admin.app.settings.tab.push": ["Push"],
     "admin.app.settings.tab.statistics": ["Estatísticas de utilização"],
     "admin.app.settings.tab.store": ["Contas das lojas"],
@@ -64369,7 +64291,7 @@
     "admin.app.share.no_store": [
       "A página não oferece nenhuma loja até a aplicação ser marcada como disponível na App Store ou no Google Play na sua identidade."
     ],
-    "admin.app.share.open_identity": ["Abrir a identidade da aplicação"],
+    "admin.app.share.open_steps": ["Abrir os passos para as lojas"],
     "admin.app.share.qr": ["Código QR da ligação da aplicação"],
     "admin.app.share.scan": ["A câmara de um telefone abre a ligação a partir deste código."],
     "admin.app.share.stores": ["Lojas"],
@@ -64582,22 +64504,29 @@
     "admin.audit.type.site_domain": ["Domínio do site"],
     "admin.audit.type.user": ["Utilizador"],
     "admin.audit.via": ["via ", ["client"]],
+    "admin.build_agents.apps": ["Aplicações"],
+    "admin.build_agents.apps_help": [
+      "As novas versões da shell da aplicação chegam às aplicações anel a anel: primeiro o interno, depois o canary, depois todos os outros. As organizações não veem o seu anel."
+    ],
     "admin.build_agents.cancel": ["Cancelar"],
+    "admin.build_agents.col.app": ["Aplicação"],
     "admin.build_agents.col.builds": ["Builds"],
+    "admin.build_agents.col.organization": ["Organização"],
     "admin.build_agents.col.ring": ["Anel"],
     "admin.build_agents.col.shell": ["Shell"],
     "admin.build_agents.col.state": ["Estado"],
-    "admin.build_agents.col.target": ["Para"],
     "admin.build_agents.forbidden_rollouts": [
       "Só os administradores da instância iniciam e param as distribuições."
     ],
     "admin.build_agents.new_rollout": ["Iniciar uma distribuição"],
+    "admin.build_agents.no_apps": ["Ainda sem aplicações."],
     "admin.build_agents.no_rollouts": ["Ainda não há distribuições."],
     "admin.build_agents.platforms": ["Plataformas que gera"],
     "admin.build_agents.platforms_none": ["Escolha pelo menos uma."],
     "admin.build_agents.ring": ["Anel"],
+    "admin.build_agents.ring_of": ["Anel de ", ["app"]],
     "admin.build_agents.rollout_body": [
-      "Cada aplicação do anel com um ID para uma plataforma escolhida recebe uma build real, iniciada na sua organização, com o seu nome como pessoa que a iniciou."
+      "Cada aplicação do anel que uma loja já tem numa plataforma escolhida recebe uma build, iniciada na sua organização, com o seu nome como pessoa que a iniciou. Uma aplicação ainda em configuração não é alterada. As builds vão para os testadores: cada uma é enviada para revisão a partir das builds da sua aplicação."
     ],
     "admin.build_agents.rollout_confirm": ["Iniciar a distribuição"],
     "admin.build_agents.rollout_result": [
@@ -64640,7 +64569,6 @@
     ],
     "admin.build_agents.stopped": ["Distribuição parada."],
     "admin.build_agents.stopped_at": ["Parada ", ["when"]],
-    "admin.build_agents.target": ["Carregar para"],
     "admin.calendar.all_day": ["Ainda sem hora"],
     "admin.calendar.clash": ["Sobrepõe-se a ", ["names"], " no mesmo local"],
     "admin.calendar.clash_row": [["first"], " e ", ["second"], ", ", ["place"], ", ", ["when"]],
@@ -73556,14 +73484,61 @@
     "admin.app.builds.col.platform": ["[Þļåţƒöŕɱ one two]"],
     "admin.app.builds.col.started": ["[Šţåŕţéð one]"],
     "admin.app.builds.col.state": ["[Šţåţé one]"],
-    "admin.app.builds.col.target": ["[Ƒöŕ one]"],
     "admin.app.builds.dry_run": ["[Ðŕý ŕûñ one]"],
     "admin.app.builds.empty": ["[Ñö ƀûîļð ýéţ. one two]"],
     "admin.app.builds.empty_hint": [
-      "[Ţĥé šţéþš åƀöṽé ɱåķé ţĥé ƀûîļðš öñé ƀý öñé. one two three four]"
+      "[Ţĥé šţéþš åƀöṽé ɱåķé éåçĥ þļåţƒöŕɱ'š ƒîŕšţ ƀûîļð. one two three four five]"
     ],
+    "admin.app.builds.file": ["[Ţö ûþļöåð ƀý ĥåñð one two]"],
     "admin.app.builds.history": ["[Åļļ ƀûîļðš one two]"],
     "admin.app.builds.keep": ["[Ķééþ îţ one]"],
+    "admin.app.builds.new": ["[Ñéŵ ƀûîļð one two]"],
+    "admin.app.builds.new_busy": ["[Å ƀûîļð îš îñ þŕöĝŕéšš. one two three]"],
+    "admin.app.builds.new_cancel": ["[Çåñçéļ one]"],
+    "admin.app.builds.new_file_help": [
+      "[Ĝööĝļé Þļåý ðöéš ñöţ ţåķé ţĥîš åþþ'š ƀûîļðš ƒŕöɱ ĥéŕé ýéţ. Ðöŵñļöåð ţĥé ƒîļé ƒŕöɱ ţĥé ļîšţ öƒ ƀûîļðš ŵĥéñ îţ îš ƀûîļţ. one two three four five six seven eight nine ten]"
+    ],
+    "admin.app.builds.new_help": [
+      "[Çĥööšé ŵĥåţ ţö ƀûîļð. Ţĥé ƀûîļð ţåķéš ţĥé åþþ, îţš ðéšîĝñ åñð çöñţéñţ åš þûƀļîšĥéð ñöŵ. one two three four five six seven eight]"
+    ],
+    "admin.app.builds.new_makes": [
+      "[Ṽéŕšîöñ ",
+      ["version"],
+      " (",
+      ["build"],
+      ") · ",
+      ["where"],
+      " one two]"
+    ],
+    "admin.app.builds.new_not_set_up": ["[Ñöţ šéţ ûþ ýéţ. one two]"],
+    "admin.app.builds.new_start": [
+      "[",
+      [
+        "count",
+        "plural",
+        {
+          "0": ["Šţåŕţ ţĥé ƀûîļð"],
+          "one": ["Šţåŕţ ţĥé ƀûîļð"],
+          "other": ["Šţåŕţ ", "#", " ƀûîļðš"]
+        }
+      ],
+      " one two]"
+    ],
+    "admin.app.builds.new_started": [
+      "[",
+      [
+        "count",
+        "plural",
+        {
+          "one": ["Ɓûîļð šţåŕţéð."],
+          "other": ["#", " ƀûîļðš šţåŕţéð."]
+        }
+      ],
+      " one two]"
+    ],
+    "admin.app.builds.new_started_one": ["[Šţåŕţéð. one two]"],
+    "admin.app.builds.new_starting": ["[Šţåŕţîñĝ… one two]"],
+    "admin.app.builds.new_title": ["[Ñéŵ ƀûîļð one two]"],
     "admin.app.builds.next_step": ["[Ñéẋţ šţéþ: ", ["step"], " one two]"],
     "admin.app.builds.no_start": [
       "[Öñļý ţĥé öŕĝåñîžåţîöñ'š öŵñéŕš åñð åðɱîñš šţåŕţ ƀûîļðš, ƒŕöɱ å šîĝñéð-îñ šéššîöñ. one two three four five six seven]"
@@ -73580,7 +73555,6 @@
     "admin.app.builds.review.processing": ["[Þŕöçéššîñĝ åţ ţĥé šţöŕé one two three]"],
     "admin.app.builds.review.rejected": ["[Ŕéĵéçţéð one two]"],
     "admin.app.builds.review.waiting_for_review": ["[Ŵåîţîñĝ ƒöŕ ŕéṽîéŵ one two three]"],
-    "admin.app.builds.ring": ["[Ŕöļļöûţ ŕîñĝ: ", ["ring"], " one two]"],
     "admin.app.builds.start_confirm": ["[Šţåŕţ one]"],
     "admin.app.builds.start_freeze": [
       "[Ţĥé ƀûîļð ţåķéš ţĥé åþþ, îţš ðéšîĝñ åñð çöñţéñţ åš þûƀļîšĥéð ñöŵ. Ļåţéŕ çĥåñĝéš ñééð å ñéŵ ƀûîļð. one two three four five six seven eight]"
@@ -73630,21 +73604,16 @@
     "admin.app.builds.store_refused.play.key": [
       "[Ĝööĝļé ðöéš ñöţ åççéþţ ţĥé ķéý öƒ ýöûŕ šéŕṽîçé åççöûñţ. Ţĥé ķéý öŕ ţĥé åççöûñţ ɱåý ĥåṽé ƀééñ ðéļéţéð. Çŕéåţé å ñéŵ ĴŠÖÑ ķéý åñð šţöŕé îţ ĥéŕé. one two three four five six seven eight nine ten eleven twelve]"
     ],
-    "admin.app.builds.target.android.file": [
-      "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
-    ],
-    "admin.app.builds.target.android.internal": ["[ţĥé Þļåý ţŕåçķ šéţ îñ Îðéñţîţý one two three]"],
-    "admin.app.builds.target.android.store": ["[Þļåý þŕöðûçţîöñ, ƒöŕ ŕéṽîéŵ one two three]"],
     "admin.app.builds.target.file": ["[Å ƒîļé ţö ðöŵñļöåð one two three]"],
     "admin.app.builds.target.internal": ["[Ţéšţéŕš one]"],
-    "admin.app.builds.target.ios.file": [
-      "[å šîĝñéð ƒîļé ţö ðöŵñļöåð, ûþļöåðéð ñöŵĥéŕé one two three four]"
-    ],
-    "admin.app.builds.target.ios.internal": ["[ŢéšţƑļîĝĥţ, îñţéŕñåļ ţéšţîñĝ one two three]"],
-    "admin.app.builds.target.ios.store": ["[Åþþ Šţöŕé ŕéṽîéŵ one two]"],
     "admin.app.builds.target.store": ["[Šţöŕé ŕéṽîéŵ one two]"],
     "admin.app.builds.version_build": ["[", ["version"], " (", ["build"], ") one]"],
     "admin.app.builds.version_pending": ["[Ṽéŕšîöñ šéţ åţ šţåŕţ one two three]"],
+    "admin.app.builds.where.android": ["[Þļåý îñţéŕñåļ ţéšţîñĝ one two three]"],
+    "admin.app.builds.where.file": [
+      "[Å ƒîļé ýöû ûþļöåð ţö Ĝööĝļé Þļåý ƀý ĥåñð one two three four]"
+    ],
+    "admin.app.builds.where.ios": ["[ŢéšţƑļîĝĥţ one two]"],
     "admin.app.conflict.screens": [
       "[Šçŕééñš öŕ åþþ šéţţîñĝš ýöû éðîţéð ŵéŕé çĥåñĝéð ƀý šöɱéöñé éļšé. one two three four five six]"
     ],
@@ -73737,40 +73706,18 @@
     "admin.app.identity.app_id_help": ["[Ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. one two three]"],
     "admin.app.identity.apple_team_id": ["[Åþþļé ţéåɱ îð one two]"],
     "admin.app.identity.asc_app_id": ["[Åþþ Šţöŕé Çöññéçţ åþþ îð one two three]"],
-    "admin.app.identity.asc_app_id_help": [
-      "[Ţĥé ñûɱƀéŕ îñ Åþþ Šţöŕé Çöññéçţ > Åþþ Îñƒöŕɱåţîöñ (Åþþļé ÎÐ). one two three four five six]"
-    ],
-    "admin.app.identity.bundled": [
-      "[Ɓûîļðš çåŕŕý ţĥé þûƀļîšĥéð åþþ, ṽéŕšîöñ ",
-      ["version"],
-      ", šö å ƒîŕšţ ļåûñçĥ ŵöŕķš öƒƒļîñé. one two three four five six seven]"
-    ],
     "admin.app.identity.cert_fingerprints": [
       "[Þļåý šîĝñîñĝ çéŕţîƒîçåţé ƒîñĝéŕþŕîñţš one two three four]"
     ],
     "admin.app.identity.cert_fingerprints_help": [
       "[Ŵîţĥ ţĥéɱ, å ţåþ öñ ţĥé åþþ'š ļîñķ öþéñš ţĥé Åñðŕöîð åþþ ðîŕéçţļý, ŵîţĥöûţ ţĥé þåĝé îñ ƀéţŵééñ. Çöþý ţĥé ŠĤÅ-256 çéŕţîƒîçåţé ƒîñĝéŕþŕîñţ ƒŕöɱ Þļåý Çöñšöļé > Ţéšţ åñð ŕéļéåšé > Åþþ îñţéĝŕîţý > Åþþ šîĝñîñĝ. Öñé þéŕ ļîñé, åţ ɱöšţ ƒöûŕ. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen]"
     ],
-    "admin.app.identity.checklist": ["[Ɓéƒöŕé å ŕéåļ ƀûîļð one two three]"],
-    "admin.app.identity.checklist_help": [
-      "[Å ƀûîļð ƒöŕ ţĥé šţöŕéš ñééðš éṽéŕýţĥîñĝ ƀéļöŵ. one two three four five]"
-    ],
-    "admin.app.identity.discard": ["[Ðîšçåŕð one]"],
     "admin.app.identity.display_name": ["[Ñåɱé ûñðéŕ ţĥé îçöñ one two three]"],
     "admin.app.identity.display_name_help": [
       "[Åţ ɱöšţ 30 çĥåŕåçţéŕš; þĥöñéš çûţ îţ šĥöŕţéŕ, åƀöûţ 12 ƒîţ ûñðéŕ åñ îçöñ. one two three four five six seven]"
     ],
-    "admin.app.identity.fix": ["[Šöɱé ṽåļûéš ñééð ƒîẋîñĝ ƀéƒöŕé šåṽîñĝ. one two three four]"],
-    "admin.app.identity.icon": ["[Îçöñ åñð ļåûñçĥ šçŕééñ one two three]"],
-    "admin.app.identity.icon_help": [
-      "[Ţĥéý çöɱé ƒŕöɱ ţĥé åþþ'š Ðéšîĝñ, îñ îţš þûƀļîšĥéð ṽéŕšîöñ, éļšé îţš ðŕåƒţ. one two three four five six seven]"
-    ],
     "admin.app.identity.icon_missing": ["[Ñö îçöñ ýéţ one two]"],
     "admin.app.identity.icon_set": ["[Îçöñ çĥöšéñ one two]"],
-    "admin.app.identity.ids": ["[Îðéñţîţý one two]"],
-    "admin.app.identity.ids_help": [
-      "[Ţĥé îðš åŕé ţĥé öñéš ýöû ŕéĝîšţéŕéð ŵîţĥ Åþþļé åñð Ĝööĝļé. Öñçé åñ åþþ îš îñ å šţöŕé, îţš îð çåññöţ çĥåñĝé. one two three four five six seven eight nine]"
-    ],
     "admin.app.identity.invalid.app_id": [
       "[Å ŕéṽéŕšé ðöɱåîñ ñåɱé, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. one two three four five]"
     ],
@@ -73782,15 +73729,10 @@
       "[Ţĥé šåɱé ƒîñĝéŕþŕîñţ îš öñ ţŵö ļîñéš. one two three four]"
     ],
     "admin.app.identity.invalid.fingerprints": ["[Åţ ɱöšţ ƒöûŕ ƒîñĝéŕþŕîñţš. one two three]"],
-    "admin.app.identity.invalid.listed": [
-      "[Å šţöŕé çåñ ƀé ɱåŕķéð åš ļîšţéð öñçé ţĥé åþþ'š îð ţĥéŕé îš ƒîļļéð îñ. one two three four five six seven]"
-    ],
     "admin.app.identity.invalid.scheme": [
       "[Ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš, þļûš, ðöţ åñð ðåšĥ, šţåŕţîñĝ ŵîţĥ å ļéţţéŕ. one two three four five six seven]"
     ],
-    "admin.app.identity.invalid.server": ["[Ţĥé šéŕṽéŕ ŕéƒûšéð ţĥîš ṽåļûé. one two three]"],
     "admin.app.identity.invalid.team": ["[Ţéñ çåþîţåļ ļéţţéŕš åñð ðîĝîţš. one two three]"],
-    "admin.app.identity.invalid.version": ["[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0. one two three]"],
     "admin.app.identity.ios_bundle_id": ["[îÖŠ ƀûñðļé îð one two]"],
     "admin.app.identity.ios_store_listed": ["[Ļîšţéð öñ ţĥé Åþþ Šţöŕé one two three]"],
     "admin.app.identity.ios_store_listed_help": [
@@ -73799,60 +73741,20 @@
     "admin.app.identity.ios_store_listed_needs": [
       "[Ƒîļļ îñ ţĥé Åþþ Šţöŕé Çöññéçţ åþþ îð ƒîŕšţ. one two three four]"
     ],
-    "admin.app.identity.not_published": [
-      "[Ţĥé åþþ îš ñöţ þûƀļîšĥéð ýéţ: å ƀûîļð ŵöûļð çåŕŕý ţĥé ƒéšţîṽåļ'š ðéƒåûļţ åþþ. one two three four five six seven]"
-    ],
-    "admin.app.identity.not_ready": [
-      "[",
-      [
-        "count",
-        "plural",
-        {
-          "one": ["#", " ţĥîñĝ ɱîššîñĝ"],
-          "other": ["#", " ţĥîñĝš ɱîššîñĝ"]
-        }
-      ],
-      " one two]"
-    ],
     "admin.app.identity.open_design": ["[Öþéñ Ðéšîĝñ one two]"],
-    "admin.app.identity.play_track": ["[Þļåý ţŕåçķ one two]"],
-    "admin.app.identity.play_track_help": [
-      "[Ŵĥéŕé Åñðŕöîð ƀûîļðš ƒöŕ ţéšţéŕš ĝö. Ɓûîļðš ƒöŕ ŕéṽîéŵ ĝö ţö þŕöðûçţîöñ. one two three four five six seven]"
-    ],
     "admin.app.identity.read_only": [
       "[Öñļý ţĥé öŕĝåñîžåţîöñ'š öŵñéŕš åñð åðɱîñš çåñ çĥåñĝé ţĥé åþþ'š îðéñţîţý. one two three four five six seven]"
     ],
-    "admin.app.identity.ready": ["[Ŕéåðý one]"],
-    "admin.app.identity.ring": ["[Ŕöļļöûţ ŕîñĝ one two]"],
     "admin.app.identity.ring.canary": ["[Çåñåŕý one]"],
     "admin.app.identity.ring.general": ["[Ĝéñéŕåļ one]"],
     "admin.app.identity.ring.internal": ["[Îñţéŕñåļ one two]"],
-    "admin.app.identity.ring_help": [
-      "[Ñéŵ ṽéŕšîöñš öƒ ţĥé åþþ šĥéļļ ŕéåçĥ åþþš ŕîñĝ ƀý ŕîñĝ: îñţéŕñåļ ƒîŕšţ, ţĥéñ çåñåŕý, ţĥéñ éṽéŕýöñé éļšé. Îñšţåñçé åðɱîñš šéţ îţ. one two three four five six seven eight nine ten eleven]"
-    ],
-    "admin.app.identity.ring_save": ["[Ṁöṽé ţö ţĥîš ŕîñĝ one two]"],
     "admin.app.identity.ring_saved": ["[Ţĥé åþþ îš ñöŵ îñ ţĥé ", ["ring"], " ŕîñĝ. one two three]"],
     "admin.app.identity.save": ["[Šåṽé one]"],
-    "admin.app.identity.saved": ["[Îðéñţîţý šåṽéð. one two]"],
-    "admin.app.identity.saving": ["[Šåṽîñĝ… one]"],
-    "admin.app.identity.splash_missing": ["[Ñö ļåûñçĥ îɱåĝé one two]"],
-    "admin.app.identity.splash_set": ["[Ļåûñçĥ îɱåĝé çĥöšéñ one two three]"],
-    "admin.app.identity.stores": ["[Šţöŕéš one]"],
-    "admin.app.identity.track.alpha": ["[Çļöšéð ţéšţîñĝ (åļþĥå) one two three]"],
-    "admin.app.identity.track.beta": ["[Öþéñ ţéšţîñĝ (ƀéţå) one two three]"],
-    "admin.app.identity.track.internal": ["[Îñţéŕñåļ ţéšţîñĝ one two]"],
-    "admin.app.identity.track.production": ["[Þŕöðûçţîöñ one two]"],
-    "admin.app.identity.unsaved": ["[Ûñšåṽéð çĥåñĝéš one two]"],
+    "admin.app.identity.saved": ["[Šåṽéð. one]"],
     "admin.app.identity.url_scheme": ["[ÛŔĻ šçĥéɱé one two]"],
     "admin.app.identity.url_scheme_help": [
       "[Ļîñķš šţåŕţîñĝ ŵîţĥ ţĥîš öþéñ ţĥé åþþ: ɱýƒéšţ ĝîṽéš ɱýƒéšţ://. one two three four five six]"
     ],
-    "admin.app.identity.version": ["[Šţöŕé ṽéŕšîöñ one two]"],
-    "admin.app.identity.version_help": [
-      "[Ţĥŕéé ñûɱƀéŕš, ļîķé 1.4.0: ŵĥåţ ţĥé šţöŕéš šĥöŵ, ûñļéšš å ƀûîļð ñåɱéš åñöţĥéŕ. Éåçĥ ƀûîļð åļšö ĝéţš å ƀûîļð ñûɱƀéŕ öñé ĥîĝĥéŕ ţĥåñ ţĥé ļåšţ. one two three four five six seven eight nine ten eleven twelve]"
-    ],
-    "admin.app.identity.versions": ["[Ṽéŕšîöñ one]"],
-    "admin.app.lanes.again": ["[Ɓûîļð åĝåîñ one two]"],
     "admin.app.lanes.basics.android": [
       "[Çĥööšé ţĥé åþþļîçåţîöñ îð ýöûŕšéļƒ, ļîķé öŕĝ.ɱýƒéšţîṽåļ.åþþ. Ţĥé åþþ'š ƒîŕšţ ûþļöåð ţö Ĝööĝļé Þļåý ĝîṽéš îţ ţĥîš îð. Öñçé ţĥé åþþ îš îñ ţĥé šţöŕé, îţ çåññöţ çĥåñĝé. one two three four five six seven eight nine ten eleven twelve thirteen]"
     ],
@@ -73950,6 +73852,9 @@
     "admin.app.lanes.help": [
       "[Éåçĥ þļåţƒöŕɱ ĥåš îţš öŵñ šţéþš. Ƒîñîšĥ öñé þļåţƒöŕɱ, ţĥéñ ţĥé öţĥéŕ, öŕ ŵöŕķ öñ ƀöţĥ. one two three four five six seven eight]"
     ],
+    "admin.app.lanes.links.android": [
+      "[Ŵîţĥöûţ ţĥéɱ å ţåþ öñ ţĥé åþþ'š ļîñķ šĥöŵš å þåĝé ŵîţĥ å ƀûţţöñ ţĥåţ öþéñš ţĥé åþþ. Ţĥéý éẋîšţ öñçé Ĝööĝļé Þļåý ĥåš ţĥé åþþ'š ƒîŕšţ ƒîļé. one two three four five six seven eight nine ten eleven]"
+    ],
     "admin.app.lanes.next": ["[Ñéẋţ one]"],
     "admin.app.lanes.not_started": ["[Ñöţ šţåŕţéð one two]"],
     "admin.app.lanes.optional": ["[Öþţîöñåļ one two]"],
@@ -73981,12 +73886,14 @@
     "admin.app.lanes.running_help": [
       "[Ţĥîš ţåķéš å ŵĥîļé. Ýöû çåñ ļéåṽé ţĥîš þåĝé: ţĥé šţéþ šĥöŵš ţĥé ŕéšûļţ ŵĥéñ ýöû çöɱé ƀåçķ. one two three four five six seven eight]"
     ],
+    "admin.app.lanes.scheme_optional": ["[ÛŔĻ šçĥéɱé (öþţîöñåļ) one two three]"],
     "admin.app.lanes.sending": ["[Šéñðîñĝ ţö ţĥé šţöŕé one two three]"],
     "admin.app.lanes.set_up": ["[Šéţ ûþ ", ["platform"], " one]"],
     "admin.app.lanes.step.basics": ["[Åþþ ƀåšîçš one two]"],
     "admin.app.lanes.step.connect.android": ["[Çöññéçţ Ĝööĝļé Þļåý one two three]"],
     "admin.app.lanes.step.connect.ios": ["[Çöññéçţ Åþþļé one two]"],
     "admin.app.lanes.step.first": ["[Ƒîŕšţ ûþļöåð, ƀý ĥåñð one two three]"],
+    "admin.app.lanes.step.links.android": ["[Öþéñ ļîñķš ðîŕéçţļý îñ ţĥé åþþ one two three]"],
     "admin.app.lanes.step.push": ["[Ñöţîƒîçåţîöñš one two]"],
     "admin.app.lanes.step.review.android": ["[Šéñð ƒöŕ Þļåý ŕéṽîéŵ one two three]"],
     "admin.app.lanes.step.review.ios": ["[Šéñð ƒöŕ Åþþ Šţöŕé ŕéṽîéŵ one two three]"],
@@ -73995,6 +73902,20 @@
       "[Ɓûîļðš ţĥé åþþ, šîĝñš îţ åñð ûþļöåðš îţ ţö ŢéšţƑļîĝĥţ. Åðð ýöûŕ ţéšţéŕš îñ Åþþ Šţöŕé Çöññéçţ, ûñðéŕ ŢéšţƑļîĝĥţ. one two three four five six seven eight nine ten]"
     ],
     "admin.app.lanes.title": ["[Ĝéţ ţĥé åþþ îñţö ţĥé šţöŕéš one two three]"],
+    "admin.app.lanes.to_send.android": [
+      "[Ṽéŕšîöñ ",
+      ["version"],
+      " (",
+      ["build"],
+      ") îš öñ ţĥé Þļåý ţéšţîñĝ ţŕåçķ åñð ŵåš ñöţ šéñţ ƒöŕ ŕéṽîéŵ. one two three four five six seven]"
+    ],
+    "admin.app.lanes.to_send.ios": [
+      "[Ṽéŕšîöñ ",
+      ["version"],
+      " (",
+      ["build"],
+      ") îš îñ ŢéšţƑļîĝĥţ åñð ŵåš ñöţ šéñţ ƒöŕ ŕéṽîéŵ. one two three four five]"
+    ],
     "admin.app.lanes.view": ["[Ṽîéŵ ţĥé šţéþš one two]"],
     "admin.app.navigation.add_more": ["[Åðð åñ éñţŕý one two]"],
     "admin.app.navigation.add_tab": ["[Åðð å ţåƀ one two]"],
@@ -74768,7 +74689,7 @@
     "admin.app.requirement.ios_bundle_id": ["[Ɓûñðļé îð one two]"],
     "admin.app.requirement.open": ["[Šéţ îţ ñöŵ one two]"],
     "admin.app.requirement.place.design": ["[Ðéšîĝñ one]"],
-    "admin.app.requirement.place.identity": ["[Îðéñţîţý one two]"],
+    "admin.app.requirement.place.steps": ["[ţĥé šţéþš ţö ţĥé šţöŕé one two three]"],
     "admin.app.requirement.place.store": ["[Šţöŕé åççöûñţš one two]"],
     "admin.app.requirement.play_service_account": ["[Þļåý šéŕṽîçé åççöûñţ one two three]"],
     "admin.app.requirement.set_in": ["[Šéţ îţ îñ ", ["place"], " one two]"],
@@ -74894,7 +74815,6 @@
     ],
     "admin.app.settings.platform.android": ["[Åñðŕöîð one]"],
     "admin.app.settings.platform.ios": ["[îÖŠ one]"],
-    "admin.app.settings.tab.identity": ["[Îðéñţîţý one two]"],
     "admin.app.settings.tab.push": ["[Þûšĥ one]"],
     "admin.app.settings.tab.statistics": ["[Ûšåĝé šţåţîšţîçš one two]"],
     "admin.app.settings.tab.store": ["[Šţöŕé åççöûñţš one two]"],
@@ -74920,7 +74840,7 @@
     "admin.app.share.no_store": [
       "[Ţĥé þåĝé öƒƒéŕš ñö šţöŕé ûñţîļ ţĥé åþþ îš ɱåŕķéð åš ļîšţéð öñ ţĥé Åþþ Šţöŕé öŕ Ĝööĝļé Þļåý îñ îţš îðéñţîţý. one two three four five six seven eight nine]"
     ],
-    "admin.app.share.open_identity": ["[Öþéñ ţĥé åþþ'š îðéñţîţý one two three]"],
+    "admin.app.share.open_steps": ["[Öþéñ ţĥé šţéþš ţö ţĥé šţöŕéš one two three]"],
     "admin.app.share.qr": ["[ǪŔ çöðé öƒ ţĥé åþþ'š ļîñķ one two three]"],
     "admin.app.share.scan": [
       "[Å þĥöñé'š çåɱéŕå öþéñš ţĥé ļîñķ ƒŕöɱ ţĥîš çöðé. one two three four five]"
@@ -75143,22 +75063,29 @@
     "admin.audit.type.site_domain": ["[Ŵéƀšîţé ðöɱåîñ one two]"],
     "admin.audit.type.user": ["[Ûšéŕ one]"],
     "admin.audit.via": ["[ṽîå ", ["client"], " one]"],
+    "admin.build_agents.apps": ["[Åþþš one]"],
+    "admin.build_agents.apps_help": [
+      "[Ñéŵ ṽéŕšîöñš öƒ ţĥé åþþ šĥéļļ ŕéåçĥ åþþš ŕîñĝ ƀý ŕîñĝ: îñţéŕñåļ ƒîŕšţ, ţĥéñ çåñåŕý, ţĥéñ éṽéŕýöñé éļšé. Öŕĝåñîžåţîöñš ðö ñöţ šéé ţĥéîŕ ŕîñĝ. one two three four five six seven eight nine ten eleven twelve]"
+    ],
     "admin.build_agents.cancel": ["[Çåñçéļ one]"],
+    "admin.build_agents.col.app": ["[Åþþ one]"],
     "admin.build_agents.col.builds": ["[Ɓûîļðš one]"],
+    "admin.build_agents.col.organization": ["[Öŕĝåñîžåţîöñ one two]"],
     "admin.build_agents.col.ring": ["[Ŕîñĝ one]"],
     "admin.build_agents.col.shell": ["[Šĥéļļ one]"],
     "admin.build_agents.col.state": ["[Šţåţé one]"],
-    "admin.build_agents.col.target": ["[Ƒöŕ one]"],
     "admin.build_agents.forbidden_rollouts": [
       "[Öñļý ţĥé îñšţåļļ'š îñšţåñçé åðɱîñš šţåŕţ åñð šţöþ ŕöļļöûţš. one two three four five six]"
     ],
     "admin.build_agents.new_rollout": ["[Šţåŕţ å ŕöļļöûţ one two]"],
+    "admin.build_agents.no_apps": ["[Ñö åþþ ýéţ. one two]"],
     "admin.build_agents.no_rollouts": ["[Ñö ŕöļļöûţ ýéţ. one two]"],
     "admin.build_agents.platforms": ["[Þļåţƒöŕɱš îţ ƀûîļðš one two three]"],
     "admin.build_agents.platforms_none": ["[Çĥööšé åţ ļéåšţ öñé. one two three]"],
     "admin.build_agents.ring": ["[Ŕîñĝ one]"],
+    "admin.build_agents.ring_of": ["[Ŕîñĝ öƒ ", ["app"], " one two]"],
     "admin.build_agents.rollout_body": [
-      "[Éṽéŕý åþþ öƒ ţĥé ŕîñĝ ŵîţĥ åñ îð ƒöŕ å çĥöšéñ þļåţƒöŕɱ ĝéţš å ŕéåļ ƀûîļð, šţåŕţéð îñ îţš öŕĝåñîžåţîöñ ŵîţĥ ýöû åš ţĥé þéŕšöñ ŵĥö šţåŕţéð îţ. one two three four five six seven eight nine ten eleven twelve]"
+      "[Éṽéŕý åþþ öƒ ţĥé ŕîñĝ ţĥåţ å šţöŕé åļŕéåðý ĥåš öñ å çĥöšéñ þļåţƒöŕɱ ĝéţš å ƀûîļð, šţåŕţéð îñ îţš öŕĝåñîžåţîöñ ŵîţĥ ýöû åš ţĥé þéŕšöñ ŵĥö šţåŕţéð îţ. Åñ åþþ ţĥåţ îš šţîļļ ƀéîñĝ šéţ ûþ îš ļéƒţ åļöñé. Ţĥé ƀûîļðš ĝö ţö ţéšţéŕš: éåçĥ îš šéñţ ƒöŕ ŕéṽîéŵ ƒŕöɱ îţš åþþ'š ƀûîļðš. one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen]"
     ],
     "admin.build_agents.rollout_confirm": ["[Šţåŕţ ţĥé ŕöļļöûţ one two]"],
     "admin.build_agents.rollout_result": [
@@ -75202,7 +75129,6 @@
     ],
     "admin.build_agents.stopped": ["[Ŕöļļöûţ šţöþþéð. one two]"],
     "admin.build_agents.stopped_at": ["[Šţöþþéð ", ["when"], " one two]"],
-    "admin.build_agents.target": ["[Ûþļöåð ţö one two]"],
     "admin.calendar.all_day": ["[Ñö ţîɱé ýéţ one two]"],
     "admin.calendar.clash": ["[Öṽéŕļåþš ", ["names"], " åţ ţĥé šåɱé þļåçé one two three]"],
     "admin.calendar.clash_row": [

@@ -24577,10 +24577,12 @@ export type AppIdentity = {
    * The launch screen's background, from the app document like the icon.
    */
   splashColor: string | null;
+  /**
+   * The store version a build started now gets (`1.0.0` at first). The server sets it: once a version was sent for store review, the next build takes the next one (`1.0.1`).
+   */
   version: string;
   appleTeamId: string | null;
   ascAppId: string | null;
-  playTrack: "internal" | "alpha" | "beta" | "production";
   iosStoreListed: boolean;
   androidStoreListed: boolean;
   androidCertFingerprints: Array<string>;
@@ -24665,10 +24667,6 @@ export type AppIdentityInput = {
    */
   urlScheme?: string | null;
   /**
-   * The version builds get unless their request names one (`1.4.0`).
-   */
-  version?: string;
-  /**
    * The Apple developer team the iOS app belongs to.
    */
   appleTeamId?: string | null;
@@ -24676,10 +24674,6 @@ export type AppIdentityInput = {
    * The app's id in App Store Connect.
    */
   ascAppId?: string | null;
-  /**
-   * The Play track builds go to.
-   */
-  playTrack?: "internal" | "alpha" | "beta" | "production";
   /**
    * The App Store lists the app publicly: app links offer it. Needs `ascAppId`; removing that clears it.
    */
@@ -24845,11 +24839,17 @@ export type Build = {
     | "failed"
     | "cancelled";
   shellVersion: string;
+  /**
+   * The store version, set when the build starts (the identity's `version`).
+   */
   version: string | null;
   buildNumber: number | null;
   releaseNotes: {
     [key: string]: string;
   };
+  /**
+   * Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts.
+   */
   target: "internal" | "store" | "file";
   dryRun: boolean;
   caps: Array<string> | null;
@@ -24909,10 +24909,6 @@ export type BuildDraftInput = {
    */
   shellVersion?: string;
   /**
-   * The version the store shows. Absent: the identity's when the build starts.
-   */
-  version?: string;
-  /**
    * Absent: one more than the event's highest for the platform when the build starts. It must be higher than every earlier one (`build_number_taken`).
    */
   buildNumber?: number;
@@ -24922,10 +24918,6 @@ export type BuildDraftInput = {
   releaseNotes?: {
     [key: string]: string;
   };
-  /**
-   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.
-   */
-  target?: "internal" | "store" | "file";
   /**
    * An unsigned build, never uploaded and given no credentials.
    */
@@ -24942,7 +24934,6 @@ export type BuildDraftUpdate = {
    * The app shell release the build names (`0.4.0`). Absent: the release this server runs.
    */
   shellVersion?: string;
-  version?: string | null;
   buildNumber?: number | null;
   /**
    * What is new, `{ locale: text }`, shown by TestFlight and the stores.
@@ -24950,10 +24941,6 @@ export type BuildDraftUpdate = {
   releaseNotes?: {
     [key: string]: string;
   };
-  /**
-   * `internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.
-   */
-  target?: "internal" | "store" | "file";
   /**
    * An unsigned build, never uploaded and given no credentials.
    */
@@ -25034,7 +25021,6 @@ export type BuildManifest = {
     };
     android?: {
       packageName: string;
-      track: "internal" | "alpha" | "beta" | "production";
       firebase: {
         appId: string;
         apiKey: string;
@@ -25118,6 +25104,29 @@ export type BuildStateAck = {
   state: string;
 };
 
+export type InstanceAppList = {
+  items: Array<InstanceApp>;
+  /**
+   * Pass as `cursor` for the next page; null on the last page.
+   */
+  nextCursor: string | null;
+};
+
+export type InstanceApp = {
+  orgId: string;
+  orgName: string;
+  eventId: string;
+  /**
+   * The event's name in its default locale.
+   */
+  eventName: string;
+  ring: "internal" | "canary" | "general";
+  /**
+   * The platforms the app has an id for: those a rollout builds.
+   */
+  platforms: Array<"ios" | "android">;
+};
+
 export type AppRing = {
   ring: "internal" | "canary" | "general";
 };
@@ -25135,7 +25144,6 @@ export type BuildRollout = {
   ring: "internal" | "canary" | "general";
   shellVersion: string;
   platforms: Array<"ios" | "android">;
-  target: "internal" | "store";
   /**
    * Builds the rollout started.
    */
@@ -25167,7 +25175,6 @@ export type BuildRolloutInput = {
   ring: "internal" | "canary" | "general";
   shellVersion: string;
   platforms: Array<"ios" | "android">;
-  target?: "internal" | "store";
 };
 
 export type InstanceInfo = {
@@ -39558,7 +39565,7 @@ export interface Api {
     /**
      * Prepare a build request (a draft)
      *
-     * Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`).
+     * Needs `builds:write`. A draft changes nothing until a person starts it (`POST /builds/{id}/start`). Nobody chooses where a build goes or its store version: the server does (`target` and `version` of the build).
      *
      * `POST /v1/builds`
      *
@@ -39623,7 +39630,7 @@ export interface Api {
     /**
      * Start a build
      *
-     * Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.
+     * Needs `builds:start`, held by a signed-in person: a token or an MCP client is refused (`403`). The build goes to testers (TestFlight, or Play's internal testing track), or is an Android `file` while Play does not take the app's builds (the build's `target`); it reaches store review by a promotion (`POST /builds/{id}/promote`). Its `version` is the identity's, raised to the next one when that version was already sent for review. Freezes the manifest (identity, icon and splash, the bundled content of every enabled locale, credential references, toolchain) and queues the build for an agent. `409 build_incomplete` lists what is `missing`; `409 build_number_taken` gives the `highest` build number so far. On an event with a domain the app would call the API there: the domain is first asked for the event's pointer, and `409 api_domain_unreachable` gives the `url` and the `reason` (`unreachable` with a `detail`, `status` with the `status`, or `not_this_event`) when it does not answer it from this install. A build that is signed first asks the store, with the event's credential: `409 store_refused` gives the `store` (`apple` or `play`) and the `reason`: `key` (the store does not take the credential), `access` (the credential may not do this), `bundle_id` (Apple has no identifier with the bundle id) or `app` (the store has no app with this id). A store that does not answer refuses nothing.
      *
      * `POST /v1/builds/{id}/start`
      *
@@ -40001,6 +40008,18 @@ export interface Api {
   };
   instance: {
     /**
+     * The install's apps with their rollout ring
+     *
+     * An instance admin, signed in. Every event that has an app identity, of every organization, by organization.
+     *
+     * `GET /v1/instance/apps`
+     *
+     * Fails with an `OdeonApiError`:
+     * - 401: Not signed in
+     * - 403: No active organization, not a member of it, missing a permission (`forbidden`), or refused by the operator's terms (`limit_reached`, `product_disabled`)
+     */
+    listApps(options?: RequestOptions): Promise<InstanceAppList>;
+    /**
      * Put an event's apps in a rollout ring
      *
      * An instance admin, signed in. `internal`, `canary` or `general`. Recorded in the event's organization's audit log.
@@ -40040,7 +40059,7 @@ export interface Api {
     /**
      * Roll a shell version out to the apps of a ring
      *
-     * An instance admin, signed in. Starts a build of `shellVersion` for every app of `ring` on each platform, in each app's organization with you as the actor. Apps a build cannot start for are listed in `skipped` with why.
+     * An instance admin, signed in. Starts a build of `shellVersion` for every app of `ring` on each platform a store already has it for, in each app's organization with you as the actor. The builds go to testers, like any build. Apps that got no build are listed in `skipped` with why: `not_in_store` for one whose platform no store has yet, which a rollout leaves alone.
      *
      * `POST /v1/instance/build-rollouts`
      *

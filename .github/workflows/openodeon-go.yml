@@ -55,7 +55,6 @@ env:
   ODEON_APP_ID: com.openodeon.go
   ODEON_VERSION: ${{ inputs.version }}
   ODEON_BUILD: ${{ github.run_number }}
-  ODEON_TARGET: internal
 
 jobs:
   version:
@@ -390,7 +389,6 @@ jobs:
         working-directory: apps/build-agent
         env:
           ODEON_PLAY_JSON_KEY_DATA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          ODEON_PLAY_TRACK: internal
           # `draft` until Play has reviewed the app once (the repository variable GO_PLAY_RELEASE_STATUS).
           ODEON_PLAY_RELEASE_STATUS: ${{ vars.GO_PLAY_RELEASE_STATUS || 'completed' }}
         run: bundle exec fastlane android upload

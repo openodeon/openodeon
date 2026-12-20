@@ -10,6 +10,20 @@ export const buildKeys = {
   lists: (orgId: string) => [orgId, "builds"] as const,
 };
 
+/**
+ * Starts a build of a platform: the draft is made and started in one go, and a start the server
+ * refuses leaves no draft behind. The server chooses where the build goes and its version.
+ */
+export async function startBuild(eventId: string, platform: Build["platform"]): Promise<Build> {
+  const draft = await api.builds.prepare({ platform }, { event: eventId });
+  try {
+    return await api.builds.start(draft.id);
+  } catch (e) {
+    await api.builds.deleteDraft(draft.id).catch(() => undefined);
+    throw e;
+  }
+}
+
 /** The builds of an event under a platform and a state, a page at a time. */
 export const buildsQuery = (orgId: string, params: ListParams) =>
   infiniteQueryOptions({

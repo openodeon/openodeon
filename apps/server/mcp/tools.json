@@ -210783,7 +210783,7 @@
     {
       "name": "builds_prepare",
       "title": "Prepare a build request",
-      "description": "Creates a draft build of an event's app (`eventId`) for `platform` (`ios`, `android`) from the app shell `shellVersion`, with optional `version` (the store version, else the app identity's), `buildNumber` (else the next one), `releaseNotes` as `{locale: text}`, `target` (`internal` testing or `store` review) and `dryRun` (an unsigned build, never uploaded). Returns the build. Agents only prepare builds: no tool starts or cancels one, and store credentials and signing keys are never reachable here. A person starts a draft from the admin, which freezes its manifest and queues it for a build agent. Read `app_identity_get` first: its `missing` lists what a build still lacks. Needs `builds:write`.",
+      "description": "Creates a draft build of an event's app (`eventId`) for `platform` (`ios`, `android`) from the app shell `shellVersion`, with optional `buildNumber` (else the next one), `releaseNotes` as `{locale: text}` and `dryRun` (an unsigned build, never uploaded). The server chooses where it goes (`target`: testers, or an Android file to upload by hand while Play does not take the app's builds) and its store `version`. Returns the build. Agents only prepare builds: no tool starts or cancels one, and store credentials and signing keys are never reachable here. A person starts a draft from the admin, which freezes its manifest and queues it for a build agent. Read `app_identity_get` first: its `missing` lists what a build still lacks. Needs `builds:write`.",
       "operation": {
         "kind": "builds",
         "name": "builds.prepare"
@@ -210808,11 +210808,6 @@
             "type": "string",
             "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
           },
-          "version": {
-            "description": "The version the store shows. Absent: the identity's when the build starts.",
-            "type": "string",
-            "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
-          },
           "buildNumber": {
             "description": "Absent: one more than the event's highest for the platform when the build starts. It must be higher than every earlier one (`build_number_taken`).",
             "type": "integer",
@@ -210830,11 +210825,6 @@
               "maxLength": 4000
             },
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
-          },
-          "target": {
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
-            "type": "string",
-            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "description": "An unsigned build, never uploaded and given no credentials.",
@@ -210891,6 +210881,7 @@
             "type": "string"
           },
           "version": {
+            "description": "The store version, set when the build starts (the identity's `version`).",
             "type": ["string", "null"]
           },
           "buildNumber": {
@@ -210914,7 +210905,8 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store", "file"]
+            "enum": ["internal", "store", "file"],
+            "description": "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts."
           },
           "dryRun": {
             "type": "boolean"
@@ -211097,7 +211089,7 @@
     {
       "name": "builds_update_draft",
       "title": "Change a build request",
-      "description": "Changes a draft build (`id`): any field of `builds_prepare` but the event; `null` removes `version` or `buildNumber`. Only a draft (`build_not_draft`). Agents only prepare builds: no tool starts or cancels one, and store credentials and signing keys are never reachable here. A person starts a draft from the admin, which freezes its manifest and queues it for a build agent. Needs `builds:write`.",
+      "description": "Changes a draft build (`id`): any field of `builds_prepare` but the event; `null` removes `buildNumber`. Only a draft (`build_not_draft`). Agents only prepare builds: no tool starts or cancels one, and store credentials and signing keys are never reachable here. A person starts a draft from the admin, which freezes its manifest and queues it for a build agent. Needs `builds:write`.",
       "operation": {
         "kind": "builds",
         "name": "builds.updateDraft"
@@ -211122,17 +211114,6 @@
             "type": "string",
             "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
           },
-          "version": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "buildNumber": {
             "anyOf": [
               {
@@ -211156,11 +211137,6 @@
               "maxLength": 4000
             },
             "description": "What is new, `{ locale: text }`, shown by TestFlight and the stores."
-          },
-          "target": {
-            "description": "`internal` (default): TestFlight internal testing or Play's internal track. `store`: submitted for review. `file`: signed and uploaded nowhere; the store file (`.aab`, `.ipa`) is kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`), which is how the first upload of a new Play app is made. An Android `file` build needs no Play service account.",
-            "type": "string",
-            "enum": ["internal", "store", "file"]
           },
           "dryRun": {
             "description": "An unsigned build, never uploaded and given no credentials.",
@@ -211223,6 +211199,7 @@
             "type": "string"
           },
           "version": {
+            "description": "The store version, set when the build starts (the identity's `version`).",
             "type": ["string", "null"]
           },
           "buildNumber": {
@@ -211246,7 +211223,8 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store", "file"]
+            "enum": ["internal", "store", "file"],
+            "description": "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts."
           },
           "dryRun": {
             "type": "boolean"
@@ -211525,6 +211503,7 @@
                 "type": "string"
               },
               "version": {
+                "description": "The store version, set when the build starts (the identity's `version`).",
                 "type": ["string", "null"]
               },
               "buildNumber": {
@@ -211548,7 +211527,8 @@
               },
               "target": {
                 "type": "string",
-                "enum": ["internal", "store", "file"]
+                "enum": ["internal", "store", "file"],
+                "description": "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts."
               },
               "dryRun": {
                 "type": "boolean"
@@ -211786,6 +211766,7 @@
             "type": "string"
           },
           "version": {
+            "description": "The store version, set when the build starts (the identity's `version`).",
             "type": ["string", "null"]
           },
           "buildNumber": {
@@ -211809,7 +211790,8 @@
           },
           "target": {
             "type": "string",
-            "enum": ["internal", "store", "file"]
+            "enum": ["internal", "store", "file"],
+            "description": "Where the build goes, which the server chooses. `internal`: TestFlight internal testing or Play's internal testing track. `file`: an Android build while Play does not take the app's builds (no Play service account, no earlier build, or Play has no app with this id): signed and uploaded nowhere, its `.aab` kept for download (`GET /v1/builds/{id}/artifacts/{name}/file`) and uploaded by a person, which is how a new Play app gets its first build. `store`: a promotion (`promotes`). Chosen again when the build starts."
           },
           "dryRun": {
             "type": "boolean"
@@ -212145,17 +212127,14 @@
             "type": ["string", "null"]
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "description": "The store version a build started now gets (`1.0.0` at first). The server sets it: once a version was sent for store review, the next build takes the next one (`1.0.1`)."
           },
           "appleTeamId": {
             "type": ["string", "null"]
           },
           "ascAppId": {
             "type": ["string", "null"]
-          },
-          "playTrack": {
-            "type": "string",
-            "enum": ["internal", "alpha", "beta", "production"]
           },
           "iosStoreListed": {
             "type": "boolean"
@@ -212295,7 +212274,6 @@
           "version",
           "appleTeamId",
           "ascAppId",
-          "playTrack",
           "iosStoreListed",
           "androidStoreListed",
           "androidCertFingerprints",

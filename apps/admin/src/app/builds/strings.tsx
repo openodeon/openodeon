@@ -1,4 +1,4 @@
-/** What the build screens share: state and review badges, and targets. */
+/** What the build screens share: state and review badges, and where a build goes. */
 import { msg, type MessageDescriptor } from "@openodeon/i18n";
 import { Badge } from "@openodeon/ui";
 import { Loader2 } from "lucide-react";
@@ -22,20 +22,11 @@ export const BS = {
     store: msg("admin.app.builds.target.store", "Store review"),
     file: msg("admin.app.builds.target.file", "A file to download"),
   },
-  targetLong: {
-    ios: {
-      internal: msg("admin.app.builds.target.ios.internal", "TestFlight, internal testing"),
-      store: msg("admin.app.builds.target.ios.store", "App Store review"),
-      file: msg("admin.app.builds.target.ios.file", "a signed file to download, uploaded nowhere"),
-    },
-    android: {
-      internal: msg("admin.app.builds.target.android.internal", "the Play track set in Identity"),
-      store: msg("admin.app.builds.target.android.store", "Play production, for review"),
-      file: msg(
-        "admin.app.builds.target.android.file",
-        "a signed file to download, uploaded nowhere",
-      ),
-    },
+  /** Where a build that compiles goes: nobody chooses, the server does. */
+  where: {
+    ios: msg("admin.app.builds.where.ios", "TestFlight"),
+    android: msg("admin.app.builds.where.android", "Play internal testing"),
+    file: msg("admin.app.builds.where.file", "A file you upload to Google Play by hand"),
   },
   dryRun: msg("admin.app.builds.dry_run", "Dry run"),
   promotion: msg("admin.app.builds.promotion", "Sent without rebuilding"),

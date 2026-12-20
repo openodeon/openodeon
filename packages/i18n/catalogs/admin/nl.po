@@ -274,9 +274,6 @@ msgstr "Gestart"
 msgid "admin.app.builds.col.state"
 msgstr "Status"
 
-msgid "admin.app.builds.col.target"
-msgstr "Voor"
-
 msgid "admin.app.builds.dry_run"
 msgstr "Proefbuild"
 
@@ -284,13 +281,52 @@ msgid "admin.app.builds.empty"
 msgstr "Nog geen build."
 
 msgid "admin.app.builds.empty_hint"
-msgstr "De stappen hierboven maken de builds een voor een."
+msgstr "De stappen hierboven maken de eerste build van elk platform."
+
+msgid "admin.app.builds.file"
+msgstr "Met de hand te uploaden"
 
 msgid "admin.app.builds.history"
 msgstr "Alle builds"
 
 msgid "admin.app.builds.keep"
 msgstr "Behouden"
+
+msgid "admin.app.builds.new"
+msgstr "Nieuwe build"
+
+msgid "admin.app.builds.new_busy"
+msgstr "Er is een build bezig."
+
+msgid "admin.app.builds.new_cancel"
+msgstr "Annuleren"
+
+msgid "admin.app.builds.new_file_help"
+msgstr "Google Play neemt de builds van deze app nog niet van hier aan. Download het bestand uit de lijst met builds zodra het gebouwd is."
+
+msgid "admin.app.builds.new_help"
+msgstr "Kies wat er gebouwd wordt. De build neemt de app, de vormgeving en de inhoud zoals ze nu gepubliceerd zijn."
+
+msgid "admin.app.builds.new_makes"
+msgstr "Versie {version} ({build}) · {where}"
+
+msgid "admin.app.builds.new_not_set_up"
+msgstr "Nog niet ingesteld."
+
+msgid "admin.app.builds.new_start"
+msgstr "{count, plural, =0 {Build starten} one {Build starten} other {# builds starten}}"
+
+msgid "admin.app.builds.new_started"
+msgstr "{count, plural, one {Build gestart.} other {# builds gestart.}}"
+
+msgid "admin.app.builds.new_started_one"
+msgstr "Gestart."
+
+msgid "admin.app.builds.new_starting"
+msgstr "Bezig met starten…"
+
+msgid "admin.app.builds.new_title"
+msgstr "Nieuwe build"
 
 msgid "admin.app.builds.next_step"
 msgstr "Volgende stap: {step}"
@@ -327,9 +363,6 @@ msgstr "Afgewezen"
 
 msgid "admin.app.builds.review.waiting_for_review"
 msgstr "Wacht op beoordeling"
-
-msgid "admin.app.builds.ring"
-msgstr "Uitrolring: {ring}"
 
 msgid "admin.app.builds.start_confirm"
 msgstr "Starten"
@@ -400,29 +433,11 @@ msgstr "Google Play heeft geen app met de applicatie-id {appId}, of heeft het ee
 msgid "admin.app.builds.store_refused.play.key"
 msgstr "Google accepteert de sleutel van je serviceaccount niet. De sleutel of het account is mogelijk verwijderd. Maak een nieuwe JSON-sleutel en sla die hier op."
 
-msgid "admin.app.builds.target.android.file"
-msgstr "een ondertekend bestand om te downloaden, nergens geüpload"
-
-msgid "admin.app.builds.target.android.internal"
-msgstr "de Play-track die bij Identiteit is ingesteld"
-
-msgid "admin.app.builds.target.android.store"
-msgstr "Play-productie, ter beoordeling"
-
 msgid "admin.app.builds.target.file"
 msgstr "Een bestand om te downloaden"
 
 msgid "admin.app.builds.target.internal"
 msgstr "Testers"
-
-msgid "admin.app.builds.target.ios.file"
-msgstr "een ondertekend bestand om te downloaden, nergens geüpload"
-
-msgid "admin.app.builds.target.ios.internal"
-msgstr "TestFlight, interne tests"
-
-msgid "admin.app.builds.target.ios.store"
-msgstr "Beoordeling in de App Store"
 
 msgid "admin.app.builds.target.store"
 msgstr "Beoordeling door de store"
@@ -432,6 +447,15 @@ msgstr "{version} ({build})"
 
 msgid "admin.app.builds.version_pending"
 msgstr "Versie wordt bij de start bepaald"
+
+msgid "admin.app.builds.where.android"
+msgstr "Interne test van Play"
+
+msgid "admin.app.builds.where.file"
+msgstr "Een bestand dat je met de hand naar Google Play uploadt"
+
+msgid "admin.app.builds.where.ios"
+msgstr "TestFlight"
 
 msgid "admin.app.conflict.screens"
 msgstr "Schermen of app-instellingen die je hebt bewerkt, zijn door iemand anders gewijzigd."
@@ -583,26 +607,11 @@ msgstr "Apple-team-id"
 msgid "admin.app.identity.asc_app_id"
 msgstr "App-id in App Store Connect"
 
-msgid "admin.app.identity.asc_app_id_help"
-msgstr "Het nummer bij App Store Connect > App Information (Apple ID)."
-
-msgid "admin.app.identity.bundled"
-msgstr "Builds bevatten de gepubliceerde app, versie {version}, zodat de eerste keer opstarten offline werkt."
-
 msgid "admin.app.identity.cert_fingerprints"
 msgstr "Vingerafdrukken van het Play-ondertekeningscertificaat"
 
 msgid "admin.app.identity.cert_fingerprints_help"
 msgstr "Hiermee opent een tik op de link van de app direct de Android-app, zonder de pagina ertussen. Kopieer de SHA-256-certificaatvingerafdruk uit Play Console > Testen en releasen > App-integriteit > App-ondertekening. Eén per regel, hoogstens vier."
-
-msgid "admin.app.identity.checklist"
-msgstr "Voor een echte build"
-
-msgid "admin.app.identity.checklist_help"
-msgstr "Een build voor de stores heeft alles hieronder nodig."
-
-msgid "admin.app.identity.discard"
-msgstr "Verwerpen"
 
 msgid "admin.app.identity.display_name"
 msgstr "Naam onder het pictogram"
@@ -610,26 +619,11 @@ msgstr "Naam onder het pictogram"
 msgid "admin.app.identity.display_name_help"
 msgstr "Maximaal 30 tekens; telefoons korten hem verder in, onder een pictogram passen er ongeveer 12."
 
-msgid "admin.app.identity.fix"
-msgstr "Sommige waarden moeten worden verbeterd voordat je kunt opslaan."
-
-msgid "admin.app.identity.icon"
-msgstr "Pictogram en opstartscherm"
-
-msgid "admin.app.identity.icon_help"
-msgstr "Ze komen uit de Vormgeving van de app, uit de gepubliceerde versie of anders uit het concept."
-
 msgid "admin.app.identity.icon_missing"
 msgstr "Nog geen pictogram"
 
 msgid "admin.app.identity.icon_set"
 msgstr "Pictogram gekozen"
-
-msgid "admin.app.identity.ids"
-msgstr "Identiteit"
-
-msgid "admin.app.identity.ids_help"
-msgstr "De id's zijn die je bij Apple en Google hebt geregistreerd. Zodra een app in een store staat, kan de id niet meer veranderen."
 
 msgid "admin.app.identity.invalid.app_id"
 msgstr "Een omgekeerde domeinnaam, zoals org.myfestival.app."
@@ -646,20 +640,11 @@ msgstr "Dezelfde vingerafdruk staat op twee regels."
 msgid "admin.app.identity.invalid.fingerprints"
 msgstr "Hoogstens vier vingerafdrukken."
 
-msgid "admin.app.identity.invalid.listed"
-msgstr "Een store kan als beschikbaar worden gemarkeerd zodra de id van de app daar is ingevuld."
-
 msgid "admin.app.identity.invalid.scheme"
 msgstr "Kleine letters, cijfers, plus, punt en streepje, beginnend met een letter."
 
-msgid "admin.app.identity.invalid.server"
-msgstr "De server weigerde deze waarde."
-
 msgid "admin.app.identity.invalid.team"
 msgstr "Tien hoofdletters en cijfers."
-
-msgid "admin.app.identity.invalid.version"
-msgstr "Drie getallen, zoals 1.4.0."
 
 msgid "admin.app.identity.ios_bundle_id"
 msgstr "iOS-bundle-id"
@@ -673,29 +658,11 @@ msgstr "Zet dit aan zodra iedereen de app in de App Store kan vinden: de link va
 msgid "admin.app.identity.ios_store_listed_needs"
 msgstr "Vul eerst de app-id in App Store Connect in."
 
-msgid "admin.app.identity.not_published"
-msgstr "De app is nog niet gepubliceerd: een build zou de standaardapp van het festival bevatten."
-
-msgid "admin.app.identity.not_ready"
-msgstr "{count, plural, one {# ding ontbreekt} other {# dingen ontbreken}}"
-
 msgid "admin.app.identity.open_design"
 msgstr "Vormgeving openen"
 
-msgid "admin.app.identity.play_track"
-msgstr "Play-track"
-
-msgid "admin.app.identity.play_track_help"
-msgstr "Waar Android-builds voor testers naartoe gaan. Builds ter beoordeling gaan naar productie."
-
 msgid "admin.app.identity.read_only"
 msgstr "Alleen eigenaren en beheerders van de organisatie kunnen de identiteit van de app wijzigen."
-
-msgid "admin.app.identity.ready"
-msgstr "Klaar"
-
-msgid "admin.app.identity.ring"
-msgstr "Uitrolring"
 
 msgid "admin.app.identity.ring.canary"
 msgstr "Canary"
@@ -706,12 +673,6 @@ msgstr "Algemeen"
 msgid "admin.app.identity.ring.internal"
 msgstr "Intern"
 
-msgid "admin.app.identity.ring_help"
-msgstr "Nieuwe versies van de app-shell bereiken apps ring voor ring: eerst intern, dan canary, dan alle andere. De instantiebeheerders stellen dit in."
-
-msgid "admin.app.identity.ring_save"
-msgstr "Naar deze ring verplaatsen"
-
 msgid "admin.app.identity.ring_saved"
 msgstr "De app zit nu in de ring {ring}."
 
@@ -719,52 +680,13 @@ msgid "admin.app.identity.save"
 msgstr "Opslaan"
 
 msgid "admin.app.identity.saved"
-msgstr "Identiteit opgeslagen."
-
-msgid "admin.app.identity.saving"
-msgstr "Opslaan…"
-
-msgid "admin.app.identity.splash_missing"
-msgstr "Geen opstartafbeelding"
-
-msgid "admin.app.identity.splash_set"
-msgstr "Opstartafbeelding gekozen"
-
-msgid "admin.app.identity.stores"
-msgstr "Stores"
-
-msgid "admin.app.identity.track.alpha"
-msgstr "Gesloten test (alfa)"
-
-msgid "admin.app.identity.track.beta"
-msgstr "Open test (bèta)"
-
-msgid "admin.app.identity.track.internal"
-msgstr "Interne test"
-
-msgid "admin.app.identity.track.production"
-msgstr "Productie"
-
-msgid "admin.app.identity.unsaved"
-msgstr "Niet-opgeslagen wijzigingen"
+msgstr "Opgeslagen."
 
 msgid "admin.app.identity.url_scheme"
 msgstr "URL-schema"
 
 msgid "admin.app.identity.url_scheme_help"
 msgstr "Links die hiermee beginnen, openen de app: myfest geeft myfest://."
-
-msgid "admin.app.identity.version"
-msgstr "Storeversie"
-
-msgid "admin.app.identity.version_help"
-msgstr "Drie getallen, zoals 1.4.0: wat de stores tonen, tenzij een build een andere noemt. Elke build krijgt ook een buildnummer dat één hoger is dan het vorige."
-
-msgid "admin.app.identity.versions"
-msgstr "Versie"
-
-msgid "admin.app.lanes.again"
-msgstr "Opnieuw bouwen"
 
 msgid "admin.app.lanes.basics.android"
 msgstr "Kies de applicatie-id zelf, bijvoorbeeld org.myfestival.app. De eerste upload van de app naar Google Play geeft de app deze id. Zodra de app in de store staat, kan hij niet meer veranderen."
@@ -847,6 +769,9 @@ msgstr "Het bestand bouwen"
 msgid "admin.app.lanes.help"
 msgstr "Elk platform heeft zijn eigen stappen. Rond eerst het ene platform af en dan het andere, of werk aan beide."
 
+msgid "admin.app.lanes.links.android"
+msgstr "Zonder deze toont een tik op de link van de app een pagina met een knop die de app opent. Ze bestaan zodra Google Play het eerste bestand van de app heeft."
+
 msgid "admin.app.lanes.next"
 msgstr "Volgende"
 
@@ -898,6 +823,9 @@ msgstr "Bezig"
 msgid "admin.app.lanes.running_help"
 msgstr "Dit duurt even. Je kunt deze pagina verlaten: de stap toont het resultaat als je terugkomt."
 
+msgid "admin.app.lanes.scheme_optional"
+msgstr "URL-schema (optioneel)"
+
 msgid "admin.app.lanes.sending"
 msgstr "Wordt naar de store gestuurd"
 
@@ -916,6 +844,9 @@ msgstr "Apple koppelen"
 msgid "admin.app.lanes.step.first"
 msgstr "Eerste upload, met de hand"
 
+msgid "admin.app.lanes.step.links.android"
+msgstr "Links direct in de app openen"
+
 msgid "admin.app.lanes.step.push"
 msgstr "Meldingen"
 
@@ -933,6 +864,12 @@ msgstr "Bouwt de app, ondertekent hem en uploadt hem naar TestFlight. Voeg je te
 
 msgid "admin.app.lanes.title"
 msgstr "De app in de stores krijgen"
+
+msgid "admin.app.lanes.to_send.android"
+msgstr "Versie {version} ({build}) staat op de Play-testtrack en is niet ter beoordeling ingediend."
+
+msgid "admin.app.lanes.to_send.ios"
+msgstr "Versie {version} ({build}) staat in TestFlight en is niet ter beoordeling ingediend."
 
 msgid "admin.app.lanes.view"
 msgstr "Stappen bekijken"
@@ -1903,8 +1840,8 @@ msgstr "Nu instellen"
 msgid "admin.app.requirement.place.design"
 msgstr "Vormgeving"
 
-msgid "admin.app.requirement.place.identity"
-msgstr "Identiteit"
+msgid "admin.app.requirement.place.steps"
+msgstr "de stappen naar de store"
 
 msgid "admin.app.requirement.place.store"
 msgstr "Store-accounts"
@@ -2125,9 +2062,6 @@ msgstr "Android"
 msgid "admin.app.settings.platform.ios"
 msgstr "iOS"
 
-msgid "admin.app.settings.tab.identity"
-msgstr "Identiteit"
-
 msgid "admin.app.settings.tab.push"
 msgstr "Push"
 
@@ -2173,8 +2107,8 @@ msgstr "Het evenement heeft op deze installatie geen eigen adres, dus builds cla
 msgid "admin.app.share.no_store"
 msgstr "De pagina biedt geen store aan totdat de app in haar identiteit als beschikbaar in de App Store of Google Play is gemarkeerd."
 
-msgid "admin.app.share.open_identity"
-msgstr "Identiteit van de app openen"
+msgid "admin.app.share.open_steps"
+msgstr "De stappen naar de stores openen"
 
 msgid "admin.app.share.qr"
 msgstr "QR-code van de link van de app"
@@ -2653,11 +2587,23 @@ msgstr "Gebruiker"
 msgid "admin.audit.via"
 msgstr "via {client}"
 
+msgid "admin.build_agents.apps"
+msgstr "Apps"
+
+msgid "admin.build_agents.apps_help"
+msgstr "Nieuwe versies van de app-shell bereiken apps ring voor ring: eerst intern, dan canary, dan alle andere. Organisaties zien hun ring niet."
+
 msgid "admin.build_agents.cancel"
 msgstr "Annuleren"
 
+msgid "admin.build_agents.col.app"
+msgstr "App"
+
 msgid "admin.build_agents.col.builds"
 msgstr "Builds"
+
+msgid "admin.build_agents.col.organization"
+msgstr "Organisatie"
 
 msgid "admin.build_agents.col.ring"
 msgstr "Ring"
@@ -2668,14 +2614,14 @@ msgstr "Shell"
 msgid "admin.build_agents.col.state"
 msgstr "Status"
 
-msgid "admin.build_agents.col.target"
-msgstr "Voor"
-
 msgid "admin.build_agents.forbidden_rollouts"
 msgstr "Alleen de instance-beheerders van de installatie starten en stoppen uitrollen."
 
 msgid "admin.build_agents.new_rollout"
 msgstr "Uitrol starten"
+
+msgid "admin.build_agents.no_apps"
+msgstr "Nog geen app."
 
 msgid "admin.build_agents.no_rollouts"
 msgstr "Nog geen uitrol."
@@ -2689,8 +2635,11 @@ msgstr "Kies er minstens één."
 msgid "admin.build_agents.ring"
 msgstr "Ring"
 
+msgid "admin.build_agents.ring_of"
+msgstr "Ring van {app}"
+
 msgid "admin.build_agents.rollout_body"
-msgstr "Elke app in de ring met een id voor een gekozen platform krijgt een echte build, gestart in de eigen organisatie met jou als degene die hem startte."
+msgstr "Elke app in de ring die een store al heeft op een gekozen platform krijgt een build, gestart in de eigen organisatie met jou als degene die hem startte. Een app die nog wordt ingesteld, blijft ongemoeid. De builds gaan naar de testers: elke build wordt bij de builds van zijn app ter beoordeling ingediend."
 
 msgid "admin.build_agents.rollout_confirm"
 msgstr "Uitrol starten"
@@ -2727,9 +2676,6 @@ msgstr "Uitrol gestopt."
 
 msgid "admin.build_agents.stopped_at"
 msgstr "Gestopt {when}"
-
-msgid "admin.build_agents.target"
-msgstr "Uploaden naar"
 
 msgid "admin.calendar.all_day"
 msgstr "Nog zonder tijd"

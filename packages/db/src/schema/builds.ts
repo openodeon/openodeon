@@ -35,6 +35,7 @@ export const appIdentities = pgTable(
     version: text().notNull().default("1.0.0"),
     appleTeamId: text("apple_team_id"),
     ascAppId: text("asc_app_id"),
+    // Not read: an Android build for testers always goes to Play's internal testing track.
     playTrack: text("play_track").notNull().default("internal"),
     ring: text().$type<"internal" | "canary" | "general">().notNull().default("general"),
     iosStoreListed: boolean("ios_store_listed").notNull().default(false),
@@ -85,6 +86,7 @@ export const buildRollouts = pgTable("build_rollouts", {
   ring: text().notNull(),
   shellVersion: text("shell_version").notNull(),
   platforms: text().array().notNull(),
+  // Always `internal`: a rollout's builds go to testers, like any build.
   target: text().notNull(),
   builds: integer().notNull().default(0),
   createdBy: text("created_by").references(() => users.id, { onDelete: "set null" }),

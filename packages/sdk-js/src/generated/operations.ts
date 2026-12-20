@@ -1020,6 +1020,7 @@ export const OPERATIONS: Record<string, Record<string, OperationSpec>> = {
     review: { m: "POST", p: "/build-agent/builds/{id}/review", b: "json" },
   },
   instance: {
+    listApps: { m: "GET", p: "/instance/apps" },
     setAppRing: { m: "PUT", p: "/instance/app-identity/ring", b: "json", q: 1 },
     listBuildRollouts: { m: "GET", p: "/instance/build-rollouts" },
     createBuildRollout: { m: "POST", p: "/instance/build-rollouts", b: "json" },

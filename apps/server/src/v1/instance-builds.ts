@@ -3,6 +3,7 @@
  * (a session, never a token). The build agents' tokens are not here: the operator issues and
  * revokes them with `odeon build-agents`, and no route of the API does:
  *
+ *   GET  /v1/instance/apps                            the install's apps with their rollout ring
  *   PUT  /v1/instance/app-identity/ring?event=        the rollout ring of an event's apps
  *   GET  /v1/instance/build-rollouts
  *   POST /v1/instance/build-rollouts                  builds a shell version for every app of a ring
@@ -11,6 +12,8 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import {
   eventOrg,
+  instanceAppSchema,
+  listInstanceApps,
   listSchema,
   operatorCaller,
   rolloutInputSchema,
@@ -32,6 +35,23 @@ export function instanceBuildRoutes(
   app: OpenAPIHono<V1Env>,
   deps: Pick<Container, "db" | "builds">,
 ) {
+  app.openapi(
+    createRoute({
+      method: "get",
+      path: "/instance/apps",
+      operationId: "instance.listApps",
+      tags: ["instance"],
+      summary: "The install's apps with their rollout ring",
+      description: `${needs} Every event that has an app identity, of every organization, by organization.`,
+      ...access.instanceAdmin,
+      responses: {
+        200: json(listSchema(instanceAppSchema, "InstanceAppList"), "Apps"),
+        ...errors(401, 403),
+      },
+    }),
+    async (c) => c.json({ items: await listInstanceApps(deps.db), nextCursor: null }, 200),
+  );
+
   app.openapi(
     createRoute({
       method: "put",
@@ -88,7 +108,7 @@ export function instanceBuildRoutes(
       operationId: "instance.createBuildRollout",
       tags: ["instance"],
       summary: "Roll a shell version out to the apps of a ring",
-      description: `${needs} Starts a build of \`shellVersion\` for every app of \`ring\` on each platform, in each app's organization with you as the actor. Apps a build cannot start for are listed in \`skipped\` with why.`,
+      description: `${needs} Starts a build of \`shellVersion\` for every app of \`ring\` on each platform a store already has it for, in each app's organization with you as the actor. The builds go to testers, like any build. Apps that got no build are listed in \`skipped\` with why: \`not_in_store\` for one whose platform no store has yet, which a rollout leaves alone.`,
       ...access.instanceAdmin,
       request: { body: body(rolloutInputSchema) },
       responses: { 201: json(rolloutResultSchema, "The rollout"), ...errors(400, 401, 403) },

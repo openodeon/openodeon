@@ -253,7 +253,6 @@ async function main() {
     androidApplicationId: "com.openodeon.e2e.cannessurmeuse",
     displayName: { fr: "Cannes-sur-Meuse", en: "Cannes-sur-Meuse" },
     urlScheme: "cannessurmeusee2e",
-    version: "2.3.0",
   });
   say(
     `event cannes-sur-meuse (fr, en), 3 sessions; identity ${identity.iosBundleId} "${identity.displayName.fr}" icon ${identity.iconId} (app version ${identity.appVersion}); missing for a real iOS build: ${identity.missing.ios.join(", ")}`,

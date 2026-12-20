@@ -70,6 +70,7 @@ import {
   openStoreCredentials,
   readAppMedia,
   readIdentityRow,
+  upcomingVersion,
   requireEvent,
 } from "./apps.ts";
 import { storeCheckInput, type StoreCheck } from "./store-check.ts";
@@ -171,6 +172,11 @@ export interface BuildService {
     id: string,
     name: string,
   ): Promise<{ body: ReadableStream<Uint8Array>; size: number; name: string }>;
+  /**
+   * Whether a store has a build of the event's app for the platform: one a build machine
+   * uploaded, or a promotion that went through. An app that is still being set up has none.
+   */
+  inStore(ctx: CallerContext, eventId: string, platform: BuildPlatform): Promise<boolean>;
   createDraft(ctx: CallerContext, input: unknown): Promise<Build>;
   updateDraft(ctx: CallerContext, id: string, patch: unknown): Promise<Build>;
   deleteDraft(ctx: CallerContext, id: string): Promise<void>;
@@ -387,6 +393,45 @@ async function highestBuildNumber(tx: Tx, eventId: string, platform: BuildPlatfo
   return Number(row?.n ?? 0);
 }
 
+/**
+ * Where a build that compiles goes, which nobody chooses. An iOS build goes to TestFlight. An
+ * Android build goes to Play's internal testing track once Play takes the app's builds: the event
+ * has a Play service account (`account`) and an earlier Android build that Play has or that a
+ * person uploads (uploaded, or built as a file). Until then it is a `file`, signed and kept for a
+ * person to download and upload, since Play takes the first build of a new app from a person only.
+ */
+async function targetOf(
+  tx: Tx,
+  eventId: string,
+  platform: BuildPlatform,
+  account: boolean,
+): Promise<"internal" | "file"> {
+  if (platform === "ios") return "internal";
+  if (!account) return "file";
+  const [earlier] = (
+    await tx.execute(sql`
+      SELECT 1 FROM builds
+      WHERE event_id = ${eventId} AND platform = 'android' AND NOT dry_run AND promotes IS NULL
+        AND (state = 'uploaded' OR (state = 'built' AND target = 'file'))
+      LIMIT 1`)
+  ).rows;
+  return earlier ? "internal" : "file";
+}
+
+/**
+ * The store version of a build that starts (`upcomingVersion`), written to the identity when it
+ * is a new one.
+ */
+async function storeVersion(tx: Tx, eventId: string, current: string): Promise<string> {
+  const next = await upcomingVersion(tx, eventId, current);
+  if (next !== current) {
+    await tx.execute(
+      sql`UPDATE app_identities SET version = ${next}, updated_at = now() WHERE event_id = ${eventId}`,
+    );
+  }
+  return next;
+}
+
 export function createBuildService(deps: BuildServiceDeps): BuildService {
   const { db, core, box } = deps;
   const now = () => deps.now?.() ?? new Date();
@@ -577,6 +622,15 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
     return frozen(Buffer.from(bytes), row.content_type);
   }
 
+  /** The target a draft shows, with the event's credentials as they are; a start chooses again. */
+  const draftTarget = async (tx: Tx, eventId: string, platform: BuildPlatform) =>
+    targetOf(
+      tx,
+      eventId,
+      platform,
+      !!(await credentialRefs(tx, box, eventId)).get("play_service_account")?.readable,
+    );
+
   /**
    * Asks the store about the credentials a build or a promotion would use (`deps.storeCheck`),
    * which throws `store_refused`. The credentials are opened for the call and kept nowhere.
@@ -624,9 +678,16 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       const links = await appLinkAddress(tx, addressing, row.event_id);
       // The API address the app calls: on the event's domain when it has one.
       const api = await eventApiAddress(tx, addressing, row.event_id);
-      return { row, defaultLocale, identity, media, creds, links, api, firebase };
+      const chosen = await targetOf(
+        tx,
+        row.event_id,
+        row.platform,
+        !!creds.get("play_service_account")?.readable,
+      );
+      return { row, defaultLocale, identity, media, creds, links, api, firebase, chosen };
     });
     const { row, defaultLocale, identity, media, creds } = ready;
+    let target = ready.chosen;
     const appId =
       row.platform === "ios" ? identity?.ios_bundle_id : identity?.android_application_id;
     const missing: string[] = [];
@@ -635,13 +696,24 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
     if (!row.dry_run) {
       if (!media.iconId) missing.push("icon");
       if (row.platform === "ios" && !identity?.apple_team_id) missing.push("appleTeamId");
-      for (const k of buildCredentials(row.platform, row.target)) {
+      for (const k of buildCredentials(row.platform, target)) {
         if (!creds.get(k)?.readable) missing.push(`credentials.${k}`);
       }
     }
     if (missing.length) throw new ServiceError("build_incomplete", 409, { missing });
     if (!row.dry_run) {
-      await checkStore(ctx, row.event_id, row.platform, appId!, row.target !== "file");
+      try {
+        await checkStore(ctx, row.event_id, row.platform, appId!, target !== "file");
+      } catch (e) {
+        // Play has no app with this id: it still waits for its first build, from a person.
+        const noApp =
+          e instanceof ServiceError &&
+          e.code === "store_refused" &&
+          e.details.store === "play" &&
+          e.details.reason === "app";
+        if (!noApp) throw e;
+        target = "file";
+      }
     }
 
     const apiUrl = ready.api.url;
@@ -666,7 +738,15 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
     if (media.splashId) {
       assets.push({ role: "splash", file: await mediaFile(ctx.orgId, media.splashId) });
     }
-    return { ...ready, appId: appId!, apiUrl, content, assets, splashColor: media.splashColor };
+    return {
+      ...ready,
+      appId: appId!,
+      apiUrl,
+      content,
+      assets,
+      splashColor: media.splashColor,
+      target,
+    };
   }
 
   return {
@@ -753,6 +833,19 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
       return { ...file, name };
     },
 
+    inStore(ctx, eventId, platform) {
+      return runRead(db, ctx, async (tx) => {
+        const [row] = (
+          await tx.execute(sql`
+            SELECT 1 FROM builds
+            WHERE event_id = ${eventId} AND platform = ${platform} AND NOT dry_run
+              AND state = 'uploaded'
+            LIMIT 1`)
+        ).rows;
+        return !!row;
+      });
+    },
+
     createDraft(ctx, input) {
       const d = buildDraftInputSchema.parse(input);
       const shellVersion = d.shellVersion ?? ownShell;
@@ -760,13 +853,14 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         await requireEvent(w.tx, d.event);
         await assertProduct(w.tx, d.event, "app");
         if (d.caps) capabilitySetOrFail(d.caps);
+        const target = await draftTarget(w.tx, d.event, d.platform);
         const [row] = (
           await w.tx.execute(sql`
-            INSERT INTO builds (org_id, event_id, platform, shell_version, version, build_number,
+            INSERT INTO builds (org_id, event_id, platform, shell_version, build_number,
               release_notes, target, dry_run, caps, created_by)
             VALUES (${ctx.orgId}, ${d.event}, ${d.platform}, ${shellVersion},
-              ${d.version ?? null}, ${d.buildNumber ?? null},
-              ${JSON.stringify(d.releaseNotes ?? {})}::jsonb, ${d.target ?? "internal"},
+              ${d.buildNumber ?? null},
+              ${JSON.stringify(d.releaseNotes ?? {})}::jsonb, ${target},
               ${d.dryRun ?? false}, ${d.caps ? sql`${pgArray(d.caps)}::text[]` : null}, ${ctx.userId})
             RETURNING id`)
         ).rows as { id: string }[];
@@ -774,9 +868,8 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         auditBuild(w, "create", build, {
           eventId: d.event,
           shellVersion,
-          ...(d.version ? { version: d.version } : {}),
           ...(d.buildNumber ? { buildNumber: d.buildNumber } : {}),
-          target: d.target ?? "internal",
+          target,
           dryRun: d.dryRun ?? false,
         });
         return readBuild(w.tx, row!.id);
@@ -792,14 +885,15 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         await assertProduct(w.tx, row.event_id, "app");
         if (p.caps) capabilitySetOrFail(p.caps);
         const sets = [];
-        if (p.platform !== undefined) sets.push(sql`platform = ${p.platform}`);
+        if (p.platform !== undefined) {
+          sets.push(sql`platform = ${p.platform}`);
+          sets.push(sql`target = ${await draftTarget(w.tx, row.event_id, p.platform)}`);
+        }
         if (p.shellVersion !== undefined) sets.push(sql`shell_version = ${p.shellVersion}`);
-        if (p.version !== undefined) sets.push(sql`version = ${p.version}`);
         if (p.buildNumber !== undefined) sets.push(sql`build_number = ${p.buildNumber}`);
         if (p.releaseNotes !== undefined) {
           sets.push(sql`release_notes = ${JSON.stringify(p.releaseNotes)}::jsonb`);
         }
-        if (p.target !== undefined) sets.push(sql`target = ${p.target}`);
         if (p.dryRun !== undefined) sets.push(sql`dry_run = ${p.dryRun}`);
         if (p.caps !== undefined)
           sets.push(sql`caps = ${p.caps ? sql`${pgArray(p.caps)}::text[]` : null}`);
@@ -850,6 +944,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         }
         const buildNumber = row.build_number ?? highest + 1;
         const identity = p.identity!;
+        const version = await storeVersion(w.tx, row.event_id, identity.version);
         const manifest: BuildManifest = {
           manifestVersion: MANIFEST_VERSION,
           buildId: id,
@@ -857,9 +952,9 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
           eventId: row.event_id,
           platform: row.platform,
           shellVersion: row.shell_version,
-          version: row.version ?? identity.version,
+          version,
           buildNumber,
-          target: row.target,
+          target: p.target,
           dryRun: row.dry_run,
           ring: identity.ring,
           identity: {
@@ -893,7 +988,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
           releaseNotes: row.release_notes,
           credentials: row.dry_run
             ? []
-            : buildCredentials(row.platform, row.target).map((kind) => ({
+            : buildCredentials(row.platform, p.target).map((kind) => ({
                 kind,
                 updatedAt: p.creds.get(kind)!.updatedAt,
               })),
@@ -905,7 +1000,6 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
               : {
                   android: {
                     packageName: p.appId,
-                    track: identity.play_track,
                     firebase: p.firebase,
                   },
                 },
@@ -943,7 +1037,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
         }
         await w.tx.execute(sql`
           UPDATE builds SET state = 'requested', version = ${manifest.version},
-            build_number = ${buildNumber}, manifest = ${JSON.stringify(manifest)}::jsonb,
+            target = ${p.target}, build_number = ${buildNumber}, manifest = ${JSON.stringify(manifest)}::jsonb,
             manifest_sha256 = ${name}, requested_by = ${ctx.userId}, requested_at = now(),
             updated_at = now()
           WHERE id = ${id}`);
@@ -951,6 +1045,7 @@ export function createBuildService(deps: BuildServiceDeps): BuildService {
           version: manifest.version,
           buildNumber,
           manifestSha256: name,
+          target: p.target,
           dryRun: row.dry_run,
         });
         return readBuild(w.tx, id);

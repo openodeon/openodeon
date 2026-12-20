@@ -55,7 +55,7 @@ export const SA = {
     "admin.app.share.no_store",
     "The page offers no store until the app is marked as listed on the App Store or Google Play in its identity.",
   ),
-  openIdentity: msg("admin.app.share.open_identity", "Open the app's identity"),
+  openSteps: msg("admin.app.share.open_steps", "Open the steps to the stores"),
   hosts: msg("admin.app.share.hosts", "Addresses"),
   hostsHelp: msg(
     "admin.app.share.hosts_help",
@@ -124,16 +124,16 @@ function Share({ identity, close }: { identity: AppIdentity; close: () => void }
   const t = useT();
   const paths = useAppPaths();
   const { url, hosts, claimed } = identity.appLink;
-  const toIdentity = (
-    <Link to={paths.settings} onClick={close} className="text-sm ui-link">
-      {t(SA.openIdentity)}
+  const toSteps = (
+    <Link to={paths.builds} onClick={close} className="text-sm ui-link">
+      {t(SA.openSteps)}
     </Link>
   );
   if (!url) {
     return (
       <div className="flex flex-col gap-3" data-testid="app-share-no-app">
         <p className="text-sm">{t(SA.noApp)}</p>
-        <div>{toIdentity}</div>
+        <div>{toSteps}</div>
       </div>
     );
   }
@@ -170,7 +170,7 @@ function Share({ identity, close }: { identity: AppIdentity; close: () => void }
         ) : (
           <Alert tone="warning">
             <p>{t(SA.noStore)}</p>
-            <p className="mt-1">{toIdentity}</p>
+            <p className="mt-1">{toSteps}</p>
           </Alert>
         )}
       </section>

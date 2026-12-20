@@ -10,12 +10,12 @@
 #            signed with the distribution certificate given (ODEON_DIST_CERT_KEY and
 #            ODEON_DIST_CERT_CER, or ODEON_DIST_CERT_P12); given none, or one Apple no longer
 #            knows, the lane makes one and names it in the result for the agent to store.
-#   upload   TestFlight internal testing or App Store review; a Play track. Play takes only draft
+#   upload   TestFlight internal testing, or Play's internal testing track. Play takes only draft
 #            releases for an app it has not reviewed yet: a release it refuses for that is sent
 #            again as a draft, which a person then rolls out in the Play Console.
 #   promote  builds nothing: sends for review a build the store has. Submits build ODEON_BUILD of
 #            version ODEON_VERSION, which is in TestFlight, for App Store review; promotes version
-#            code ODEON_BUILD from the Play track ODEON_PLAY_TRACK to production.
+#            code ODEON_BUILD from Play's internal testing track to production.
 #
 # Both apps are built for the tenant in ODEON_TENANT_DIR through their tenant seams
 # (apps/ios/scripts/apply-tenant.sh, apps/android/app/tenant.gradle). A promotion has no tenant
@@ -191,14 +191,8 @@ platform :ios do
     key = api_key
     ipa = read_result["ipa"] || UI.user_error!("no .ipa from build")
     notes = ENV.fetch("ODEON_RELEASE_NOTES", "")
-    if ENV.fetch("ODEON_TARGET") == "store"
-      upload_to_app_store(api_key: key, ipa: ipa, submit_for_review: true, force: true,
-                          skip_metadata: true, skip_screenshots: true, precheck_include_in_app_purchases: false,
-                          automatic_release: false)
-    else
-      upload_to_testflight(api_key: key, ipa: ipa, changelog: notes, distribute_external: false,
-                           skip_waiting_for_build_processing: true)
-    end
+    upload_to_testflight(api_key: key, ipa: ipa, changelog: notes, distribute_external: false,
+                         skip_waiting_for_build_processing: true)
   end
 
   # Submits a build that is in TestFlight for App Store review: no binary is uploaded.
@@ -241,9 +235,8 @@ platform :android do
 
   lane :upload do
     aab = read_result["aab"] || UI.user_error!("no .aab from build")
-    track = ENV.fetch("ODEON_TARGET") == "store" ? "production" : ENV.fetch("ODEON_PLAY_TRACK", "internal")
     with_play_release_status do |status|
-      upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"), track: track, aab: aab,
+      upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"), track: "internal", aab: aab,
                            json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),
                            release_status: status,
                            skip_upload_metadata: true, skip_upload_changelogs: true,
@@ -255,7 +248,7 @@ platform :android do
   lane :promote do
     with_play_release_status do |status|
       upload_to_play_store(package_name: ENV.fetch("ODEON_APP_ID"),
-                           track: ENV.fetch("ODEON_PLAY_TRACK", "internal"), track_promote_to: "production",
+                           track: "internal", track_promote_to: "production",
                            version_code: Integer(ENV.fetch("ODEON_BUILD")),
                            skip_upload_aab: true, skip_upload_apk: true,
                            json_key_data: ENV.fetch("ODEON_PLAY_JSON_KEY_DATA"),

@@ -1,6 +1,6 @@
 /**
- * What the app's settings screens share: their tabs (identity, store accounts, push, usage
- * statistics), each a route of its own, and the notice for a role that may not see credentials.
+ * What the app's settings screens share: their tabs (store accounts, push, usage statistics),
+ * each a route of its own, and the notice for a role that may not see credentials.
  */
 import { msg } from "@openodeon/i18n";
 import { Alert, cn } from "@openodeon/ui";
@@ -12,7 +12,6 @@ import { useAppPaths } from "../shell/paths.ts";
 export const AS = {
   title: msg("admin.nav.app_settings", "Settings"),
   tabs: msg("admin.app.settings.tabs", "App settings"),
-  tabIdentity: msg("admin.app.settings.tab.identity", "Identity"),
   tabStore: msg("admin.app.settings.tab.store", "Store accounts"),
   tabPush: msg("admin.app.settings.tab.push", "Push"),
   tabStatistics: msg("admin.app.settings.tab.statistics", "Usage statistics"),
@@ -28,14 +27,13 @@ export const AS = {
   android: msg("admin.app.settings.platform.android", "Android"),
 };
 
-export type SettingsTab = "identity" | "store" | "push" | "statistics";
+export type SettingsTab = "store" | "push" | "statistics";
 
 export function AppSettingsTabs({ current }: { current: SettingsTab }) {
   const t = useT();
   const paths = useAppPaths();
   const tabs: { id: SettingsTab; label: string; to: string }[] = [
-    { id: "identity", label: t(AS.tabIdentity), to: paths.settings },
-    { id: "store", label: t(AS.tabStore), to: paths.storeSettings },
+    { id: "store", label: t(AS.tabStore), to: paths.settings },
     { id: "push", label: t(AS.tabPush), to: paths.pushSettings },
     { id: "statistics", label: t(AS.tabStatistics), to: paths.statisticsSettings },
   ];

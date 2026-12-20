@@ -1,6 +1,6 @@
 /**
- * What the build screens compute without the network: the build number a start would take, and
- * which states are over.
+ * What the build screens compute without the network: the build number a start would take, where
+ * the build would go, and which states are over.
  */
 import type { Build } from "@openodeon/sdk";
 
@@ -27,4 +27,27 @@ export function nextBuildNumber(builds: readonly Build[], platform: Platform): n
     highest = Math.max(highest, b.buildNumber);
   }
   return highest + 1;
+}
+
+/**
+ * Where a build started now goes (the server's rule, which chooses again at the start): an iOS
+ * build to TestFlight, an Android build to Play's internal testing track once the event has a Play
+ * service account and an earlier Android build that Play has or a person uploads. Until then it
+ * is a file to download and upload by hand. `missing` is what a real Android build still lacks.
+ */
+export function nextTarget(
+  builds: readonly Build[],
+  platform: Platform,
+  missing: readonly string[],
+): "internal" | "file" {
+  if (platform === "ios") return "internal";
+  if (missing.includes("credentials.play_service_account")) return "file";
+  const earlier = builds.some(
+    (b) =>
+      b.platform === "android" &&
+      !b.dryRun &&
+      b.promotes === null &&
+      (b.state === "uploaded" || (b.state === "built" && b.target === "file")),
+  );
+  return earlier ? "internal" : "file";
 }

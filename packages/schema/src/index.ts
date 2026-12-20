@@ -1038,7 +1038,6 @@ export {
   REVIEW_STATUSES,
   sha256Digest,
   STORE_CREDENTIAL_KINDS,
-  STORE_TARGETS,
   urlScheme,
   type AppRing,
   type BuildFile,
