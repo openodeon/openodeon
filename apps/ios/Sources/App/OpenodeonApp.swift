@@ -7,6 +7,8 @@ struct OpenodeonApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     #if !ODEON_GO
     @State private var launch: AppLaunch?
+    /// The build's launch image is still inside its least time (`BuiltLaunchScreen.shown`).
+    @State private var launchHeld = BuiltLaunchScreen.view()?.image != nil
     #endif
     @Environment(\.scenePhase) private var scenePhase
 
@@ -19,7 +21,7 @@ struct OpenodeonApp: App {
             Group {
                 switch launch?.state {
                 case .open(let model)?:
-                    RootView(model: model)
+                    RootView(model: model, launchHeld: launchHeld)
                         .task {
                             await model.start()
                             model.setActive(scenePhase == .active)
@@ -45,6 +47,11 @@ struct OpenodeonApp: App {
                 }
             }
             .task { await ensureLaunch()?.open() }
+            .task {
+                guard launchHeld else { return }
+                try? await Task.sleep(for: BuiltLaunchScreen.shown)
+                launchHeld = false
+            }
             // A scheme link, or the Smart App Banner's `app-argument` (an app link).
             .onOpenURL { ensureLaunch()?.openURL($0) }
             // A universal link: an app link on one of the build's link hosts.

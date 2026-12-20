@@ -35,9 +35,14 @@ struct LaunchScreenView: View {
 /// The launch screen the build was made with: the tenant's launch image (the asset `Splash`) and
 /// launch background (the Info.plist's `OdeonLaunchBackground`, `#RRGGBB`), which the system
 /// showed before the app's first frame (scripts/apply-tenant.sh). The event's app keeps it up
-/// until its content shows. Nil in a build without either.
+/// until its content shows, and one with a launch image for `shown` at least. Nil in a build
+/// without either.
 enum BuiltLaunchScreen {
     static let imageName = "Splash"
+    /// How long a launch screen with a launch image stays at least, from the app's first frame:
+    /// the content is ready within a few frames, too soon for the image to be seen. A launch
+    /// background alone has nothing to look at and goes when the content is ready.
+    static let shown: Duration = .seconds(1)
     static let backgroundKey = "OdeonLaunchBackground"
 
     @MainActor

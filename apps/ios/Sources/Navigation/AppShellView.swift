@@ -4,6 +4,8 @@ import SwiftUI
 /// read put in the environment.
 struct RootView: View {
     @Bindable var model: AppModel
+    /// The build's launch screen stays up, whatever is ready under it.
+    var launchHeld = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -11,6 +13,8 @@ struct RootView: View {
         let theme = model.theme
         Group {
             switch model.phase {
+            case .ready where launchHeld:
+                if let launchScreen = BuiltLaunchScreen.view() { launchScreen }
             case .starting:
                 if let launchScreen = BuiltLaunchScreen.view() {
                     launchScreen
@@ -28,7 +32,7 @@ struct RootView: View {
                 }
             }
         }
-        .sheet(isPresented: Binding(get: { if case .recommendUpdate = model.gate, model.phase == .ready { true } else { false } },
+        .sheet(isPresented: Binding(get: { if case .recommendUpdate = model.gate, model.phase == .ready, !launchHeld { true } else { false } },
                                     set: { if !$0 { model.dismissRecommendedUpdate() } })) {
             RecommendUpdateSheet { model.dismissRecommendedUpdate() }
                 .odeonTheme(theme)

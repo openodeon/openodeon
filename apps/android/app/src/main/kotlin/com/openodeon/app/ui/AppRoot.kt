@@ -37,10 +37,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
@@ -190,9 +192,18 @@ fun AppRoot(
             }
             return@OpenodeonTheme
         }
-        if (!state.ready) {
-            // The launch screen the build was made with stays up until the content shows.
-            val launch = remember(context) { BuiltLaunchScreen.of(context) }
+        // The launch screen the build was made with stays up until the content shows, and one
+        // with a launch image for LAUNCH_SHOWN_MS at least. Saved, so an Activity made again does
+        // not show it again.
+        val launch = remember(context) { BuiltLaunchScreen.of(context) }
+        var launchHeld by rememberSaveable { mutableStateOf(launch?.hasImage == true) }
+        if (launchHeld) {
+            LaunchedEffect(Unit) {
+                delay(LAUNCH_SHOWN_MS)
+                launchHeld = false
+            }
+        }
+        if (!state.ready || launchHeld) {
             if (launch != null) {
                 launch.Show(fallback = MaterialTheme.colorScheme.background)
             } else {

@@ -22,6 +22,13 @@ import androidx.compose.ui.unit.dp
 const val LAUNCH_IMAGE_DP = 136
 
 /**
+ * How long the launch screen of a build with a launch image stays at least, from the app's first
+ * frame: the content is ready within a few frames, too soon for the image to be seen. A launch
+ * background alone has nothing to look at and goes when the content is ready.
+ */
+const val LAUNCH_SHOWN_MS = 1_000L
+
+/**
  * The launch screen: the launch image inside a centred square of [LAUNCH_IMAGE_DP], on the launch
  * background, over the whole screen. A tenant build's window and system splash screen
  * (tenant.gradle) and iOS (`UI/LaunchScreen.swift`) draw the same.
@@ -40,6 +47,9 @@ fun LaunchScreen(background: Color, modifier: Modifier = Modifier, image: @Compo
  * neither.
  */
 class BuiltLaunchScreen private constructor(private val image: Int, private val color: Int) {
+    /** The build ships a launch image, not a launch background alone. */
+    val hasImage: Boolean get() = image != 0
+
     @Composable
     fun Show(fallback: Color) {
         LaunchScreen(if (color != 0) colorResource(color) else fallback) {
