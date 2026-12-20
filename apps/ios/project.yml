@@ -268,7 +268,7 @@ targets:
         BUNDLE_LOADER: $(TEST_HOST)
         GENERATE_INFOPLIST_FILE: YES
 
-  # Golden tests of every block fixture (README: pinned simulator).
+  # Golden tests (README: pinned simulator).
   OpenodeonSnapshotTests:
     type: bundle.unit-test
     platform: iOS

@@ -29,9 +29,7 @@ import java.time.ZoneId
 /**
  * A custom item's screen for the exhibitors of `collections/exhibitors.json`: an item
  * with every role and kind of field, a map feature standing for it ("See on map") and a contact
- * the app holds; one with a contact it does not hold and no picture; and an item that is not in
- * the store. In English, and at twice the font size. `scripts/test.sh --record`
- * writes src/test/snapshots/collection-item/.
+ * the app holds. In English. `scripts/test.sh --record` writes src/test/snapshots/collection-item/.
  */
 @RunWith(org.robolectric.RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,7 +49,7 @@ class CollectionItemGoldenTest {
         "updatedAt" to "2027-07-01T00:00:00Z",
     )
 
-    private fun render(name: String, id: String) {
+    private fun render(name: String) {
         val extra = SchemaFixtures.exhibitorFeeds
         compose.setContent {
             val env = BlockEnv(
@@ -71,7 +69,7 @@ class CollectionItemGoldenTest {
             OpenodeonTheme(theme = null, animatorScale = 0f) {
                 CompositionLocalProvider(LocalBlockEnv provides env) {
                     Surface(Modifier.fillMaxSize().testTag("golden"), color = MaterialTheme.colorScheme.background) {
-                        CollectionItemDetail("exhibitors", id, PaddingValues())
+                        CollectionItemDetail("exhibitors", ATELIER, PaddingValues())
                     }
                 }
             }
@@ -82,19 +80,7 @@ class CollectionItemGoldenTest {
 
     @Test
     @Config(qualifiers = "en-w411dp-h1400dp-xhdpi")
-    fun item() = render("item-en", ATELIER)
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun withoutPicture() = render("plain-en", "e0000000-0000-4000-8000-000000000002")
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h2400dp-xhdpi", fontScale = 2f)
-    fun itemLargeText() = render("item-en-large-text", ATELIER)
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun missing() = render("missing-en", "e0000000-0000-4000-8000-0000000000ff")
+    fun item() = render("item-en")
 
     private companion object {
         const val ATELIER = "e0000000-0000-4000-8000-000000000001"

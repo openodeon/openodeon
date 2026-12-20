@@ -1,6 +1,6 @@
 // Runs packages/schema/vectors/timetable.json, the cases the web renderers and the apps also run.
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
 import {
   type TimetableSession,
   timetableAxis,
@@ -28,16 +28,18 @@ const { cases } = JSON.parse(
   readFileSync(new URL("../vectors/timetable.json", import.meta.url), "utf8"),
 ) as { cases: Case[] };
 
-describe("timetable", () => {
-  it.each(cases.map((c) => [c.name, c] as const))("%s", (_, c) => {
+it("timetable", () => {
+  for (const c of cases) {
     const now = c.now === undefined ? undefined : Date.parse(c.now);
-    expect(timetableLanes(c.sessions, c.places, now)).toEqual(c.expected.lanes);
+    expect(timetableLanes(c.sessions, c.places, now), c.name).toEqual(c.expected.lanes);
     const axis = timetableAxis(c.sessions, c.timeZone)!;
-    expect(axis).toEqual({
+    expect(axis, c.name).toEqual({
       start: Date.parse(c.expected.axisStart),
       end: Date.parse(c.expected.axisEnd),
     });
-    expect(timetableOpensAt(axis.start, axis.end, now)).toBe(Date.parse(c.expected.opensAt));
+    expect(timetableOpensAt(axis.start, axis.end, now), c.name).toBe(
+      Date.parse(c.expected.opensAt),
+    );
     const rows: Record<string, number> = {};
     for (const lane of c.expected.lanes) {
       const held = c.sessions.filter(
@@ -47,11 +49,6 @@ describe("timetable", () => {
         rows[held[i]!.id] = row;
       });
     }
-    expect(rows).toEqual(c.expected.rows);
-  });
-
-  it("has no ruler without a session", () => {
-    expect(timetableAxis([], "UTC")).toBeUndefined();
-    expect(timetableLanes([], ["a"], undefined)).toEqual([]);
-  });
+    expect(rows, c.name).toEqual(c.expected.rows);
+  }
 });

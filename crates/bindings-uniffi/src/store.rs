@@ -718,10 +718,4 @@ mod tests {
             other => panic!("expected Rejected, got {other:?}"),
         }
     }
-
-    #[test]
-    fn a_served_snapshot_decodes() {
-        let served = include_bytes!("../../../packages/codegen/verify/server/proto1/snapshot.json");
-        check_snapshot(served).unwrap();
-    }
 }

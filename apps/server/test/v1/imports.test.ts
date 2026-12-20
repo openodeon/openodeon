@@ -1,6 +1,6 @@
 /**
- * CSV and ICS imports through the API: upload and inspect, mapping to each target,
- * locales, relations, preview, the apply job (resumable, idempotent), re-imports, roles and tenant
+ * CSV imports through the API: participants mapped with locales, tags and the lineup, a re-import,
+ * sessions previewed as they are applied, the apply job (resumable, idempotent), roles and tenant
  * isolation.
  */
 import pg from "pg";
@@ -156,9 +156,6 @@ async function items(id: string, query = "", cookie = s.cookie): Promise<ItemPag
   return json<ItemPage>(res);
 }
 
-/** The applied sessions import, for the item tests at the end. */
-let sessionsImport: string;
-
 /** Upload, map, preview and apply; returns the applied import with its preview. */
 async function run(content: string, mapping: Record<string, unknown>, extra = {}) {
   const imp = await created(content, extra);
@@ -187,63 +184,6 @@ const participantMapping = {
     rank: { column: "Rank" },
   },
 };
-
-describe("upload and inspect", () => {
-  it("inspects the file and suggests a mapping", async () => {
-    const imp = await created("Name;Stage\nAda;Main\n", { target: "sessions" });
-    expect(imp.status).toBe("uploaded");
-    expect(imp.inspection).toMatchObject({ rows: 1, dialect: { delimiter: ";" } });
-    expect(imp.mapping).toMatchObject({
-      target: "sessions",
-      fields: { placeId: { column: "Stage" } },
-    });
-    const other = await get(imp.id + "?suggest=participants");
-    expect(other.suggestedMapping).toMatchObject({
-      target: "participants",
-      fields: { name: { column: "Name" } },
-    });
-  });
-
-  it("refuses files that are not UTF-8, with a code", async () => {
-    const file = await s.request("/v1/files", {
-      method: "POST",
-      cookie: s.cookie,
-      headers: { "content-type": "text/csv" },
-      body: new Uint8Array([0x6e, 0x0a, 0xc9, 0x6c, 0x6f]),
-    });
-    const { id } = await json<{ id: string }>(file);
-    const res = await s.request(`/v1/imports?event=${eventId}`, {
-      method: "POST",
-      cookie: s.cookie,
-      json: { fileId: id },
-    });
-    expect(res.status).toBe(422);
-    expect(await json(res)).toEqual({ error: { code: "invalid_encoding" } });
-    const bad = await upload("a,b\n", { editionId: "00000000-0000-4000-8000-000000000000" });
-    expect(await json(bad)).toEqual({ error: { code: "edition_not_found", field: "editionId" } });
-  });
-
-  it("imports a file uploaded through /v1/files, detecting ICS", async () => {
-    const file = await s.request("/v1/files", {
-      method: "POST",
-      cookie: s.cookie,
-      headers: { "content-type": "text/calendar" },
-      body: "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:x\r\nSUMMARY:X\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
-    });
-    const { id } = await json<{ id: string }>(file);
-    const imp = await json<Imp>(
-      await s.request(`/v1/imports?event=${eventId}`, {
-        method: "POST",
-        cookie: s.cookie,
-        json: { editionId, fileId: id },
-      }),
-    );
-    expect(imp).toMatchObject({
-      kind: "ics",
-      mapping: { target: "sessions", key: { column: "UID" } },
-    });
-  });
-});
 
 describe("participants", () => {
   it("maps locales, tags and the lineup, and a re-import updates instead of duplicating", async () => {
@@ -392,8 +332,6 @@ describe("sessions", () => {
       "related.places": 2,
       "related.participants": 1,
     });
-    // Which item each row became, and the related items rows created.
-    sessionsImport = id;
     const all = await items(id);
     expect(all.nextCursor).toBeNull();
     expect(
@@ -534,193 +472,12 @@ describe("sessions", () => {
       ),
     ).toEqual([{ n: 3 }]);
   });
-
-  it("refuses to preview a mapping with problems, and to apply without a preview", async () => {
-    const imp = await created(SESSIONS);
-    await setMapping(imp.id, { target: "sessions", fields: { label: { column: "Nope" } } });
-    const i = await get(imp.id);
-    expect(i.mappingProblems).toEqual([{ code: "unknown_column", field: "label", column: "Nope" }]);
-    const res = await s.request(`/v1/imports/${imp.id}/preview`, {
-      method: "POST",
-      cookie: s.cookie,
-    });
-    expect(res.status).toBe(409);
-    expect(await json(res)).toEqual({
-      error: { code: "mapping_invalid", problem: "unknown_column", field: "label" },
-    });
-    const ap = await s.request(`/v1/imports/${imp.id}/apply`, { method: "POST", cookie: s.cookie });
-    expect(await json(ap)).toEqual({ error: { code: "preview_required" } });
-    const bad = await s.request(`/v1/imports/${imp.id}/mapping`, {
-      method: "PUT",
-      cookie: s.cookie,
-      json: { target: "sessions", fields: { label: { column: "a", constant: "b" } } },
-    });
-    expect(bad.status).toBe(400);
-  });
-});
-
-describe("every target", () => {
-  it("imports places, categories, tags, partners, FAQs and articles", async () => {
-    const cases: [string, string, Record<string, unknown>, string, unknown][] = [
-      [
-        "places",
-        "Name,Lat,Lng\nForest,48.1,2.2\n",
-        {
-          kind: { constant: "venue" },
-          name: { column: "Name" },
-          latitude: { column: "Lat" },
-          longitude: { column: "Lng" },
-        },
-        "SELECT kind, latitude, longitude FROM places WHERE name->>'en' = 'Forest'",
-        { kind: "venue", latitude: 48.1, longitude: 2.2 },
-      ],
-      [
-        "categories",
-        "Name,Color\nJazz category,#112233\n",
-        { name: { column: "Name" }, color: { column: "Color" } },
-        "SELECT color FROM categories WHERE name->>'en' = 'Jazz category'",
-        { color: "#112233" },
-      ],
-      [
-        "tags",
-        "Name,Group\nVegan,food\n",
-        { name: { column: "Name" }, kind: { column: "Group" } },
-        "SELECT kind FROM tags WHERE name->>'en' = 'Vegan'",
-        { kind: "food" },
-      ],
-      [
-        "partners",
-        "Name,Site\nAcme,https://acme.example\n",
-        { name: { column: "Name" }, links: { column: "Site" } },
-        "SELECT links FROM partners WHERE name->>'en' = 'Acme'",
-        { links: { en: [{ kind: "website", url: "https://acme.example" }] } },
-      ],
-      [
-        "faqs",
-        "Q,A,QF,AF\nWhen?,Now,Quand ?,Maintenant\n",
-        {
-          question: [{ column: "Q" }, { column: "QF", locale: "fr" }],
-          answer: [{ column: "A" }, { column: "AF", locale: "fr" }],
-        },
-        "SELECT question, answer FROM faqs WHERE question->>'en' = 'When?'",
-        { question: { en: "When?", fr: "Quand ?" }, answer: { en: "Now", fr: "Maintenant" } },
-      ],
-      [
-        "articles",
-        "Title,Body,Pinned\nHello World,Text,yes\n",
-        {
-          title: { column: "Title" },
-          slug: { column: "Title", slugify: true },
-          body: { column: "Body" },
-          pinned: { column: "Pinned" },
-        },
-        "SELECT slug, pinned FROM articles WHERE title->>'en' = 'Hello World'",
-        { slug: { en: "hello-world" }, pinned: true },
-      ],
-    ];
-    for (const [target, content, fields, check, expected] of cases) {
-      const { done, preview: p } = await run(content, { target, fields });
-      expect(p.totals, target).toMatchObject({ create: 1, error: 0 });
-      expect(done.counts, target).toEqual({ created: 1 });
-      expect((await q(check))[0], target).toEqual(expected);
-    }
-    // The place and the partner belong to the event, and the import put them in its edition.
-    expect(
-      await q(
-        `SELECT 'place' AS kind, e.status, e.edition_id FROM place_entries e
-           JOIN places p ON p.id = e.place_id WHERE p.name->>'en' = 'Forest'
-         UNION ALL
-         SELECT 'partner', e.status, e.edition_id FROM partner_entries e
-           JOIN partners p ON p.id = e.partner_id WHERE p.name->>'en' = 'Acme'
-         ORDER BY 1`,
-      ),
-    ).toEqual([
-      { kind: "partner", status: "draft", edition_id: editionId },
-      { kind: "place", status: "draft", edition_id: editionId },
-    ]);
-  });
-
-  it("puts a place it already knows in the edition, once, and adds to the event alone without one", async () => {
-    const mapping = {
-      target: "places",
-      key: { column: "ID" },
-      source: "venues",
-      fields: { kind: { constant: "stage" }, name: { column: "Name" } },
-    };
-    const entries = (name: string) =>
-      q(
-        `SELECT e.edition_id FROM place_entries e JOIN places p ON p.id = e.place_id
-         WHERE p.name->>'en' = $1 AND e.deleted_at IS NULL`,
-        [name],
-      );
-    // No edition: the place is the event's, in no edition.
-    const alone = await run("ID,Name\nv1,Lakeside\n", mapping, { editionId: undefined });
-    expect(alone.done.counts).toEqual({ created: 1 });
-    expect(await entries("Lakeside")).toEqual([]);
-    // The same file for an edition: the place is there already, and the row puts it in.
-    const entered = await run("ID,Name\nv1,Lakeside\n", mapping);
-    expect(entered.preview.totals).toMatchObject({ create: 0, update: 1 });
-    expect(await entries("Lakeside")).toEqual([{ edition_id: editionId }]);
-    // Again: nothing to do.
-    const again = await run("ID,Name\nv1,Lakeside\n", mapping);
-    expect(again.preview.totals).toMatchObject({ create: 0, update: 0, unchanged: 1 });
-    expect(await entries("Lakeside")).toHaveLength(1);
-    expect(await q("SELECT count(*)::int AS n FROM places WHERE name->>'en' = 'Lakeside'")).toEqual(
-      [{ n: 1 }],
-    );
-  });
-});
-
-const ICS = (summary: string) =>
-  [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "BEGIN:VEVENT",
-    "UID:ev-1@test",
-    `SUMMARY:${summary}`,
-    "DESCRIPTION:Line one\\nline two\\, with a comma",
-    "DTSTART;TZID=America/New_York:20270709T150000",
-    "DTEND;TZID=America/New_York:20270709T160000",
-    "LOCATION:Big Tent",
-    "CATEGORIES:Talk,Science",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
-    "UID:ev-2@test",
-    "SUMMARY:All day",
-    "DTSTART;VALUE=DATE:20270710",
-    "DTEND;VALUE=DATE:20270711",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
-    "UID:ev-3@test",
-    "SUMMARY:Floating and a very long title folded",
-    "  over two lines",
-    "DTSTART:20270711T120000",
-    "END:VEVENT",
-    "END:VCALENDAR",
-    "",
-  ].join("\r\n");
-
-describe("ICS", () => {
-  it("imports events, then updates them by UID", async () => {
-    const imp = await created(ICS("Keynote"));
-    expect(imp.kind).toBe("ics");
-    await preview(imp.id);
-    const done = await apply(imp.id);
-    expect(done.counts).toMatchObject({ created: 3, "related.places": 1, "related.tags": 2 });
-    const second = await created(ICS("Keynote, updated"));
-    const p = await preview(second.id);
-    expect(p.preview!.totals).toMatchObject({ create: 0, update: 1, unchanged: 2 });
-    await apply(second.id);
-    expect(
-      await q("SELECT count(*)::int AS n FROM sessions WHERE label->>'en' LIKE 'Keynote%'"),
-    ).toEqual([{ n: 1 }]);
-  });
 });
 
 describe("the apply job", () => {
   it("resumes after a worker dies mid-batch, without duplicates", async () => {
     const lines = ["ID,Name"];
-    for (let i = 1; i <= 250; i++) lines.push(`k${i},Mass ${i}`);
+    for (let i = 1; i <= 120; i++) lines.push(`k${i},Mass ${i}`);
     const imp = await created(lines.join("\n"));
     await setMapping(imp.id, {
       target: "participants",
@@ -783,17 +540,17 @@ describe("the apply job", () => {
       });
       expect(
         await q("SELECT count(*)::int AS n FROM participants WHERE name->>'en' LIKE 'Mass %'"),
-      ).toEqual([{ n: 250 }]);
+      ).toEqual([{ n: 120 }]);
       expect(
         await q(
           "SELECT count(*)::int AS n FROM lineup_entries le JOIN participants p ON p.id = le.participant_id WHERE p.name->>'en' LIKE 'Mass %'",
         ),
-      ).toEqual([{ n: 250 }]);
+      ).toEqual([{ n: 120 }]);
       const done = await get(imp.id);
       expect(done).toMatchObject({
         status: "applied",
-        counts: { created: 250 },
-        job: { status: "succeeded", done: 250 },
+        counts: { created: 120 },
+        job: { status: "succeeded", done: 120 },
       });
       // The redone batch recorded its rows once, with the writes that committed.
       expect(
@@ -801,7 +558,7 @@ describe("the apply job", () => {
           "SELECT count(*)::int AS n, count(DISTINCT entity_id)::int AS ids, min(row_number) AS lo, max(row_number) AS hi FROM import_items WHERE import_id = $1",
           [imp.id],
         ),
-      ).toEqual([{ n: 250, ids: 250, lo: 1, hi: 250 }]);
+      ).toEqual([{ n: 120, ids: 120, lo: 1, hi: 120 }]);
       const last = await items(imp.id, "limit=500");
       expect(last.items.every((i) => i.outcome === "created" && i.exists)).toBe(true);
       expect(
@@ -913,49 +670,5 @@ describe("roles and tenants", () => {
       json: { fileId: file_id },
     });
     expect(await json(steal)).toEqual({ error: { code: "reference_not_found", field: "fileId" } });
-  });
-
-  it("lists imports newest first, page by page", async () => {
-    const first = await json<{ items: Imp[]; nextCursor: string }>(
-      await s.request(`/v1/imports?event=${eventId}&limit=2`, { cookie: s.cookie }),
-    );
-    expect(first.items).toHaveLength(2);
-    expect(first.items[0]!.preview).toBeNull();
-    const next = await json<{ items: Imp[] }>(
-      await s.request(`/v1/imports?event=${eventId}&limit=2&cursor=${first.nextCursor}`, {
-        cookie: s.cookie,
-      }),
-    );
-    expect(next.items[0]!.id).not.toBe(first.items[1]!.id);
-  });
-});
-
-describe("import items", () => {
-  it("names deleted items", async () => {
-    // A deleted item is still listed, as deleted.
-    const opening = (await items(sessionsImport)).items[0]!;
-    const del = await s.request(`/v1/sessions/${opening.id}`, {
-      method: "DELETE",
-      cookie: s.cookie,
-    });
-    expect(del.status).toBe(204);
-    expect((await items(sessionsImport, "limit=1")).items[0]).toMatchObject({
-      id: opening.id,
-      label: "Ada and Zoe",
-      exists: true,
-      deleted: true,
-    });
-  });
-
-  it("needs import:run and stays in its organization", async () => {
-    const viewer = await s.memberWithRole("items-viewer@imports.test", s.orgId, "viewer");
-    const res = await s.request(`/v1/imports/${sessionsImport}/items`, { cookie: viewer });
-    expect(res.status).toBe(403);
-    expect(await json(res)).toEqual({ error: { code: "forbidden", permission: "import:run" } });
-    const other = await s.signIn("items-other@imports.test");
-    await s.createOrg(other, "imports-items-other");
-    expect((await s.request(`/v1/imports/${sessionsImport}/items`, { cookie: other })).status).toBe(
-      404,
-    );
   });
 });

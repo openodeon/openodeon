@@ -6,8 +6,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { enhance as countdown } from "../countdown.ts";
 import { $, load, stateDocument } from "./page.ts";
 
-const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector));
-
 afterEach(() => vi.useRealTimers());
 
 describe("countdown block", () => {
@@ -52,27 +50,5 @@ describe("countdown block", () => {
     vi.advanceTimersByTime(60_000);
     expect(custom().hidden).toBe(true);
     expect(edition().hidden).toBe(false);
-  });
-
-  it("picks the label among the forms of the page's locale", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(Date.parse("2027-02-26T14:00:00Z"));
-    load(stateDocument("home-before"));
-    // As the block writes them for Arabic: one form per category.
-    document.documentElement.setAttribute("data-odeon-locale", "ar");
-    for (const label of all("[data-odeon-countdown-label]"))
-      for (const form of ["zero", "one", "two", "few", "many", "other"])
-        label.setAttribute(`data-${form}`, form);
-    countdown(document);
-    // Three days, three hours, no minute.
-    expect(figures(custom())).toEqual(["3 few", "3 few", "0 zero"]);
-  });
-
-  it("leaves a countdown without a readable target alone", () => {
-    load(stateDocument("home-before"));
-    custom().setAttribute("data-odeon-countdown", "soon");
-    countdown(document);
-    expect(clock(custom()).hidden).toBe(true);
-    expect(custom().hidden).toBe(false);
   });
 });

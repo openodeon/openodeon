@@ -16,8 +16,7 @@
       ],
       "outputs": ["*.node", "index.js", "index.d.ts"]
     },
-    // The binding's tests load what its build writes, and read the schema's vectors and the map
-    // style's sources.
+    // The binding's tests load what its build writes, and read the schema's sources and vectors.
     "test": {
       "dependsOn": ["build", "^build"],
       "inputs": [
@@ -28,8 +27,7 @@
         "$TURBO_ROOT$/Cargo.toml",
         "$TURBO_ROOT$/Cargo.lock",
         "$TURBO_ROOT$/rust-toolchain.toml",
-        "$TURBO_ROOT$/packages/schema/**",
-        "$TURBO_ROOT$/packages/map-style/src/**"
+        "$TURBO_ROOT$/packages/schema/**"
       ]
     }
   }

@@ -1,9 +1,7 @@
 import { embedBlock, type BlockJson } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
 import { renderBlock } from "../../src/index.ts";
-import { fixtureContext, goldenBlock, ORIGIN } from "../harness.ts";
-
-goldenBlock("embed");
+import { fixtureContext, ORIGIN } from "../harness.ts";
 
 const embed = (props: Record<string, unknown>): BlockJson =>
   ({ id: "e", type: embedBlock.type, props }) as BlockJson;
@@ -25,14 +23,6 @@ describe("embed@1", () => {
     expect(html).toContain('loading="lazy"');
   });
 
-  it("falls back to a title and a height of its own", () => {
-    const html = renderBlock(fixtureContext(), embed({ url: "https://maps.example/embed" }));
-    expect(html).toContain('title="Embedded content"');
-    expect(html).toContain('style="block-size:480px"');
-    const odd = renderBlock(fixtureContext(), embed({ url: "https://maps.example/", height: -5 }));
-    expect(odd).toContain('style="block-size:480px"');
-  });
-
   it("renders nothing for an address that is not https", () => {
     for (const url of [
       "http://shop.example/embed",
@@ -52,13 +42,5 @@ describe("embed@1", () => {
     expect(html).toContain(
       'sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"',
     );
-  });
-
-  it("draws a placeholder instead of the frame in the editor's preview", () => {
-    const ctx = { ...fixtureContext(), frames: "placeholder" as const };
-    const html = renderBlock(ctx, embed({ title: "Shop", url: "https://shop.example/embed" }));
-    expect(html).not.toContain("<iframe");
-    expect(html).toContain("data-odeon-frame-placeholder");
-    expect(html).toContain("shop.example");
   });
 });

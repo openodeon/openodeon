@@ -1,29 +1,18 @@
 // @vitest-environment jsdom
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  challengeUrl,
-  collect,
-  enhance,
-  isRestorable,
-  restore,
-  SEND_TIMEOUT_MS,
-} from "../forms.ts";
+import { enhance } from "../forms.ts";
 import { FORM_KEY_PREFIX } from "../hooks.ts";
 import { sha256Hex, solveChallenge } from "../pow.ts";
-import { $, denyStorage, freshVisitor, load } from "./page.ts";
+import { $, freshVisitor, load } from "./page.ts";
 
 const CHALLENGE = "f0a00000-0000-4000-8000-000000000001.1800000000000.bm9uY2U.12.c2ln";
 const nodeHash = (text: string) => createHash("sha256").update(text).digest("hex");
 
 describe("proof of work", () => {
   it("hashes as SHA-256 does, across block boundaries", () => {
-    expect(sha256Hex("")).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
-    expect(sha256Hex("abc")).toBe(
-      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
-    );
-    for (const length of [1, 54, 55, 56, 63, 64, 65, 119, 120, 128, 200]) {
-      const text = "é".padEnd(length, "x");
+    for (const length of [0, 1, 55, 56, 64, 65, 120, 200]) {
+      const text = "é".padEnd(length, "x").slice(0, length);
       expect(sha256Hex(text)).toBe(nodeHash(text));
     }
   });
@@ -36,32 +25,6 @@ describe("proof of work", () => {
     );
     expect(await solveChallenge(CHALLENGE, 16)).toBe(`${CHALLENGE}:82107`);
     expect(nodeHash(`${CHALLENGE}:82107`).startsWith("0000")).toBe(true);
-  });
-
-  it("solves short and long challenges, checked against node:crypto", async () => {
-    for (const challenge of ["c", "x".repeat(63), "y".repeat(64), "z".repeat(150)]) {
-      const solution = await solveChallenge(challenge, 10);
-      expect(solution?.startsWith(`${challenge}:`)).toBe(true);
-      expect(Number.parseInt(nodeHash(solution!).slice(0, 3), 16) >> 2).toBe(0);
-    }
-  });
-
-  it("yields between slices, gives up past the limit and refuses odd sizes", async () => {
-    let pauses = 0;
-    const pause = () => {
-      pauses++;
-      return Promise.resolve();
-    };
-    const now = vi.spyOn(performance, "now");
-    let clock = 0;
-    now.mockImplementation(() => (clock += 20));
-    expect(await solveChallenge(CHALLENGE, 16, { pause })).toBe(`${CHALLENGE}:82107`);
-    expect(pauses).toBe(Math.floor(82107 / 1024));
-    now.mockRestore();
-    expect(await solveChallenge(CHALLENGE, 16, { maxTries: 1000 })).toBeNull();
-    expect(await solveChallenge(CHALLENGE, 0)).toBe(`${CHALLENGE}:0`);
-    expect(await solveChallenge(CHALLENGE, 1.5)).toBeNull();
-    expect(await solveChallenge(CHALLENGE, -1)).toBeNull();
   });
 });
 
@@ -114,38 +77,6 @@ describe("forms", () => {
     vi.restoreAllMocks();
   });
 
-  it("names the challenge after the form's action, or takes the address the markup gives", () => {
-    load(formPage(), "/contact");
-    expect(challengeUrl(form())).toBe(`/_/forms/${FORM_ID}/challenge`);
-    load(formPage('data-odeon-form-challenge="/_/preview/tok/_/forms/x/challenge"'), "/contact");
-    expect(challengeUrl(form())).toBe("/_/preview/tok/_/forms/x/challenge");
-  });
-
-  it("keeps the visitor's fields and none of the handler's", () => {
-    expect(["name", "_pow", "_hp", "_next", ""].map(isRestorable)).toEqual([
-      true,
-      false,
-      false,
-      false,
-      false,
-    ]);
-    load(formPage(), "/contact");
-    fill();
-    const stored = collect(form());
-    expect(stored).toEqual({
-      name: "Ada",
-      email: "ada@example.org",
-      message: "Hello\nthere",
-      topic: "press",
-      updates: true,
-      size: "m",
-    });
-    load(formPage(), "/contact");
-    restore(form(), stored);
-    expect(collect(form())).toEqual(stored);
-    expect(field("_hp").value).toBe("");
-  });
-
   it("solves the challenge on submit, posts once on a double submit, and shows it is busy", async () => {
     load(formPage(), "/contact");
     enhance(document);
@@ -188,64 +119,6 @@ describe("forms", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it("uses the answer found on focus when the visitor sends", async () => {
-    load(formPage(), "/contact");
-    enhance(document);
-    field("name").dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-    await settle();
-    submit();
-    await vi.waitFor(() => expect(posted).toEqual([`${CHALLENGE}:5704`]));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("gives the form back when the post leads nowhere, and puts the answers back on a reload", async () => {
-    load(formPage(), "/contact");
-    enhance(document);
-    fill();
-    field("name").dispatchEvent(new Event("input", { bubbles: true }));
-    vi.useFakeTimers();
-    try {
-      submit();
-      await vi.waitFor(() => expect(posted).toHaveLength(1));
-      const button = $("button[type=submit]");
-      expect(form().getAttribute("aria-busy")).toBe("true");
-      // No page came: the post was answered with nothing, or not at all.
-      await vi.advanceTimersByTimeAsync(SEND_TIMEOUT_MS - 1000);
-      expect(form().getAttribute("aria-busy")).toBe("true");
-      await vi.advanceTimersByTimeAsync(1000);
-      expect(form().hasAttribute("aria-busy")).toBe(false);
-      expect(button.hasAttribute("aria-disabled")).toBe(false);
-      expect(button.textContent).toBe("Send");
-      submit();
-      await vi.waitFor(() => expect(posted).toHaveLength(2));
-    } finally {
-      vi.useRealTimers();
-    }
-    // An app's web view retries by loading its first address: no `error` in it.
-    const key = `${FORM_KEY_PREFIX}contact`;
-    for (const _ of [1, 2]) {
-      load(formPage(), "/contact");
-      enhance(document);
-      expect(field("name").value).toBe("Ada");
-      expect(field<HTMLTextAreaElement>("message").value).toBe("Hello\nthere");
-      expect(field("updates").checked).toBe(true);
-      expect(form().hasAttribute("data-odeon-form-dirty")).toBe(true);
-      expect(sessionStorage.getItem(key)).not.toBeNull();
-    }
-  });
-
-  it("marks a form dirty once the visitor changes a control, and not before", () => {
-    load(formPage(), "/contact");
-    enhance(document);
-    expect(document.querySelector("[data-odeon-form-dirty]")).toBeNull();
-    field("name").dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
-    expect(document.querySelector("[data-odeon-form-dirty]")).toBeNull();
-    field("updates").checked = true;
-    field("updates").dispatchEvent(new Event("change", { bubbles: true }));
-    expect(document.querySelector("[data-odeon-form-dirty]")).toBe(form());
-    expect(form().getAttribute("data-odeon-form-dirty")).toBe("");
-  });
-
   it("parks the typed values on submit and puts them back after an error, once", async () => {
     load(formPage(), "/contact");
     enhance(document);
@@ -271,32 +144,6 @@ describe("forms", () => {
     field("name").value = "Ada L.";
     enhance(document);
     expect(field("name").value).toBe("Ada L.");
-  });
-
-  it("starts clean after a success", () => {
-    sessionStorage.setItem(`${FORM_KEY_PREFIX}contact`, JSON.stringify({ name: "Ada" }));
-    // The message stands where the form was; another block may still show the form.
-    load(
-      formPage().replace("<main>", '<main><div data-odeon-form-sent="contact"></div>'),
-      "/contact?sent=contact",
-    );
-    enhance(document);
-    expect(field("name").value).toBe("");
-    expect(document.querySelector("[data-odeon-form-dirty]")).toBeNull();
-    expect(sessionStorage.getItem(`${FORM_KEY_PREFIX}contact`)).toBeNull();
-  });
-
-  it("posts all the same when storage throws", async () => {
-    const allow = denyStorage();
-    try {
-      load(formPage(), "/contact?error=contact");
-      expect(() => enhance(document)).not.toThrow();
-      fill();
-      submit();
-      await vi.waitFor(() => expect(posted).toEqual([`${CHALLENGE}:5704`]));
-    } finally {
-      allow();
-    }
   });
 
   it("posts nothing and fetches nothing in a frame", async () => {

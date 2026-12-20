@@ -12,7 +12,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { resourceCatalog } from "@openodeon/core";
-import { contractJsonSchema, fixtureSiteSnapshot } from "@openodeon/schema";
+import { contractJsonSchema } from "@openodeon/schema";
 import { format } from "oxfmt";
 import { emitKotlin } from "./kotlin.ts";
 import { emitMcpTools, type CatalogJson } from "./mcp.ts";
@@ -29,9 +29,6 @@ export const PATHS = {
   /** The MCP tool list; `deprecations.json` next to it is hand-written. */
   mcp: "apps/server/mcp",
 } as const;
-
-/** A decoder check case written from the schema's fixtures (see `verify/`). */
-const SITE_FIXTURE_CASE = "packages/codegen/verify/cases/site-fixture.json";
 
 /** Directories fully owned by codegen: files it doesn't produce are stale. */
 export const OWNED_DIRS = [PATHS.swift, "apps/android/generated", PATHS.rust, PATHS.schema];
@@ -67,8 +64,6 @@ export async function generateAll(root: string): Promise<Record<string, string>>
   for (const [f, c] of Object.entries(emitRust(model))) out[`${PATHS.rust}/${f}`] = c;
   out[`${PATHS.schema}/schema.json`] = await json("schema.json", contractJsonSchema());
   out[`${PATHS.schema}/ir.json`] = await json("ir.json", irJson(model));
-  // The schema's web fixture, for the decoder checks: every fixture of every block.
-  out[SITE_FIXTURE_CASE] = await json("site-fixture.json", fixtureSiteSnapshot);
   Object.assign(out, await generateAppStrings(root));
   const deprecationsFile = join(root, PATHS.mcp, "deprecations.json");
   const deprecations = existsSync(deprecationsFile)

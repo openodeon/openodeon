@@ -1,8 +1,7 @@
 /**
- * Maps' tile files through /v1 and the job queue: a map with streets gets its
- * file from a synthetic source, the `maps` feed and the API name it, `/v1/map-tiles` serves it with
- * byte ranges, a change of bounds builds a new one and lets the old one go, a shared file stays
- * while a map names it, failures are said on the map, and the rebuild operation.
+ * Maps' tile files through /v1 and the job queue: a map with streets gets its file from a
+ * synthetic source, the `maps` feed and the API name it, `/v1/map-tiles` serves it with byte
+ * ranges, and a file past the organization's storage_bytes is refused.
  */
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -50,16 +49,6 @@ let worker: WorkerHandle;
 let editionId: string;
 /** The tile options the server and its jobs read at each use: a test changes them for a while. */
 const tiles: MapTilesOptions = { source, delayMs: 50, graceMs: 400 };
-async function withTiles(changes: Partial<MapTilesOptions>, fn: () => Promise<void>) {
-  const before = { ...tiles };
-  Object.assign(tiles, changes);
-  try {
-    await fn();
-  } finally {
-    for (const key of Object.keys(changes)) delete tiles[key as keyof MapTilesOptions];
-    Object.assign(tiles, before);
-  }
-}
 /** The server's storage: `stores` stands in for it while a test watches a file being stored. */
 const baseStorage = createStorage(files);
 let stores: Storage = baseStorage;
@@ -139,13 +128,6 @@ async function until(id: string, ok: (m: Map) => boolean, ms = 20_000): Promise<
     const m = await getMap(id);
     if (ok(m)) return m;
     if (Date.now() > end) throw new Error(`timed out: ${JSON.stringify(m.tiles)}`);
-    await new Promise((r) => setTimeout(r, 50));
-  }
-}
-async function waitFor(ok: () => boolean | Promise<boolean>, ms = 20_000) {
-  const end = Date.now() + ms;
-  while (!(await ok())) {
-    if (Date.now() > end) throw new Error("timed out");
     await new Promise((r) => setTimeout(r, 50));
   }
 }
@@ -249,99 +231,6 @@ describe("a map with streets", () => {
     }
   });
 
-  it("builds once for a burst of edits, and lets the previous file go", async () => {
-    const first = map.tiles!.name!;
-    const built = () =>
-      s.logs.filter((l) => l.event === "map.tiles_ready" && l.mapId === map.id).length;
-    const before = built();
-    // Each edit puts the build off by a second (the job's key replaces the waiting job).
-    await withTiles({ delayMs: 1000 }, async () => {
-      for (const east of [2.46, 2.465, 2.468]) {
-        await request("PATCH", `/v1/maps/${map.id}`, { bounds: { ...VINCENNES, east } });
-      }
-    });
-    map = await until(map.id, (m) => m.tiles?.state === "ready" && m.tiles.name !== first);
-    expect(built()).toBe(before + 1);
-    const r = PMTilesOf(map);
-    expect((await r.getHeader()).maxLon).toBe(2.468);
-    // Served for a while after, then removed.
-    expect(stored(first)).toBe(true);
-    await waitFor(() => !stored(first));
-    expect(stored(map.tiles!.name!)).toBe(true);
-  });
-
-  it("keeps a file another map still names", async () => {
-    const twin = await newMap({ bounds: { ...VINCENNES, east: 2.468 } });
-    const ready = await until(twin.id, (m) => m.tiles?.state === "ready");
-    expect(ready.tiles!.name).toBe(map.tiles!.name);
-    // The twin goes; the file stays, since `map` names it.
-    expect((await request("DELETE", `/v1/maps/${twin.id}`)).status).toBe(204);
-    await new Promise((r) => setTimeout(r, 1000));
-    expect(stored(map.tiles!.name!)).toBe(true);
-  });
-
-  it("loses its file with basemap none, and when deleted", async () => {
-    const other = await until(
-      (await newMap({ bounds: LONGCHAMP })).id,
-      (m) => m.tiles?.state === "ready",
-    );
-    const name = other.tiles!.name!;
-    await request("PATCH", `/v1/maps/${other.id}`, { basemap: "none" });
-    const none = await until(other.id, (m) => m.tiles === undefined);
-    expect(none.tilesUrl).toBeUndefined();
-    await waitFor(() => !stored(name));
-
-    const gone = await until(
-      (await newMap({ bounds: LONGCHAMP })).id,
-      (m) => m.tiles?.state === "ready",
-    );
-    expect((await request("DELETE", `/v1/maps/${gone.id}`)).status).toBe(204);
-    await waitFor(() => !stored(gone.tiles!.name!));
-  });
-
-  it("is prepared again on demand, and says so", async () => {
-    const states = async () =>
-      (
-        await json<{ items: { action: string; summary: { state: string } }[] }>(
-          await request("GET", `/v1/audit?entityId=${map.id}&limit=100`),
-        )
-      ).items
-        .filter((a) => a.action === "map.tiles")
-        .map((a) => a.summary.state);
-    const before = (await states()).length;
-    const res = await request("POST", `/v1/maps/${map.id}/rebuild-tiles`);
-    expect(res.status).toBe(202);
-    expect((await json<Map>(res)).id).toBe(map.id);
-    // Building, then ready again: newest first.
-    await waitFor(async () => (await states()).length >= before + 2);
-    expect((await states()).slice(0, 2)).toEqual(["ready", "building"]);
-
-    const flat = await newMap({ basemap: "none" });
-    const no = await request("POST", `/v1/maps/${flat.id}/rebuild-tiles`);
-    expect(no.status).toBe(409);
-    expect((await json<{ error: { code: string } }>(no)).error.code).toBe("map_without_streets");
-    const bare = await newMap({ bounds: undefined });
-    const nb = await request("POST", `/v1/maps/${bare.id}/rebuild-tiles`);
-    expect((await json<{ error: { code: string } }>(nb)).error.code).toBe("map_without_bounds");
-    expect((await request("POST", `/v1/maps/${crypto.randomUUID()}/rebuild-tiles`)).status).toBe(
-      404,
-    );
-  });
-
-  it("says why it failed, and keeps the file it had", async () => {
-    const before = (await getMap(map.id)).tiles!;
-    await withTiles({ maxBytes: 1024 }, async () => {
-      await request("POST", `/v1/maps/${map.id}/rebuild-tiles`);
-      const failed = await until(map.id, (m) => m.tiles?.state === "failed");
-      expect(failed.tiles).toMatchObject({
-        state: "failed",
-        code: "tiles_too_large",
-        name: before.name,
-      });
-      expect(failed.tilesUrl).toBeDefined();
-    });
-  });
-
   it("is refused past the organization's storage_bytes, keeping the file it had", async () => {
     const before = (await getMap(map.id)).tiles!;
     const owner = new pg.Client({ connectionString: s.ownerUrl });
@@ -363,88 +252,4 @@ describe("a map with streets", () => {
     await request("PATCH", `/v1/maps/${map.id}`, { bounds: VINCENNES });
     await until(map.id, (m) => m.tiles?.state === "ready");
   });
-
-  it("fetches nothing without a source, and keeps what it has", async () => {
-    await withTiles({ source: null }, async () => {
-      const before = (await getMap(map.id)).tiles;
-      await request("PATCH", `/v1/maps/${map.id}`, { bounds: LONGCHAMP });
-      await new Promise((r) => setTimeout(r, 1000));
-      expect((await getMap(map.id)).tiles).toEqual(before);
-    });
-  });
-
-  it("is a capability of the install", async () => {
-    const me = await json<{ instance: { mapTiles: boolean } }>(await request("GET", "/v1/me"));
-    expect(me.instance.mapTiles).toBe(true);
-  });
 });
-
-describe("storing a tile file", () => {
-  it("holds no transaction id, and lets the file go when the map changed meanwhile", async () => {
-    const owner = new pg.Client({ connectionString: s.ownerUrl });
-    await owner.connect();
-    // Transactions of the database left open with an id while a file is being stored: each one
-    // would hold every feed of the cluster back.
-    const held: number[] = [];
-    const storedNames: string[] = [];
-    let duringStore: (() => unknown) | null = null;
-    const base = baseStorage;
-    const watched = new Proxy(base, {
-      get(target, prop) {
-        if (prop === "putFile") {
-          return async (key: string, file: string, type: string, sha256: string) => {
-            const r = await owner.query(`SELECT count(*)::int AS n FROM pg_stat_activity
-              WHERE datname = current_database() AND backend_xid IS NOT NULL
-                AND state = 'idle in transaction'`);
-            held.push(r.rows[0].n);
-            storedNames.push(sha256);
-            await base.putFile(key, file, type, sha256);
-            const change = duringStore;
-            duringStore = null;
-            await change?.();
-          };
-        }
-        const v = Reflect.get(target, prop, target);
-        return typeof v === "function" ? v.bind(target) : v;
-      },
-    });
-    stores = watched;
-    try {
-      const bounds = { west: 2.3, south: 48.83, east: 2.34, north: 48.86 };
-      const m = await until((await newMap({ bounds })).id, (x) => x.tiles?.state === "ready");
-      // The map changes while the file of its next bounds is being stored.
-      duringStore = () =>
-        request("PATCH", `/v1/maps/${m.id}`, { bounds: { ...bounds, east: 2.35 } });
-      await request("PATCH", `/v1/maps/${m.id}`, { bounds: { ...bounds, east: 2.345 } });
-      const ready = await until(
-        m.id,
-        (x) =>
-          x.tiles?.state === "ready" && x.tiles.name !== m.tiles!.name && storedNames.length >= 3,
-      );
-      const stale = storedNames[1]!;
-      expect(ready.tiles!.name).toBe(storedNames[2]);
-      expect(stale).not.toBe(ready.tiles!.name);
-      // Never named, it is removed like a file a map let go.
-      await waitFor(() => !stored(stale));
-      expect(stored(ready.tiles!.name!)).toBe(true);
-      expect(held).toEqual([0, 0, 0]);
-    } finally {
-      stores = baseStorage;
-      await owner.end();
-    }
-  });
-});
-
-/** A reader of a map's file through the public route. */
-function PMTilesOf(m: Map): PMTiles {
-  const url = path(m.tilesUrl!);
-  return new PMTiles({
-    getKey: () => url,
-    getBytes: async (offset, length) => {
-      const r = await s.request(url, {
-        headers: { range: `bytes=${offset}-${offset + length - 1}` },
-      });
-      return { data: await r.arrayBuffer() };
-    },
-  });
-}

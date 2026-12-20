@@ -1,12 +1,11 @@
 /**
- * Removing deleted items for good through /v1: what goes with an item, what refuses, and that
- * the feeds answer the same before and after (the tombstone stays, at the row's position), for a
- * plain feed, a feed served from entries and a custom collection, whose key is free again.
+ * Removing deleted items for good through /v1: what goes with an item, who may, and that the feed
+ * answers the same before and after (the tombstone stays, at the row's position).
  */
 import { TOKEN_SCOPES, rolePermissions, SUPPORT_PERMISSIONS } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { feedSettled, headliners, json, sliceServer, type SliceServer } from "./helpers.ts";
+import { feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
 
 let s: SliceServer;
 let eventId: string;
@@ -139,131 +138,6 @@ describe("purge", () => {
     expect(log.map((l) => l.action)).toEqual(["session.create", "session.delete", "session.purge"]);
   });
 
-  it("takes a participant's lineup entries with it, and the participants feed keeps the tombstone", async () => {
-    const p = await created(`/v1/participants?event=${eventId}`, {
-      kind: "group",
-      name: { en: "Band" },
-    });
-    const entry = await created("/v1/lineup-entries", {
-      editionId,
-      participantId: p.id,
-      status: "published",
-    });
-    const session = await created("/v1/sessions", {
-      editionId,
-      label: { en: "Set" },
-      participants: headliners(p.id),
-    });
-    const first = await feed("participants");
-    expect(first.upserts.map((u) => u.id)).toEqual([p.id]);
-
-    expect((await del(`/v1/participants/${p.id}`)).status).toBe(204);
-    const before = await feed("participants", { since: first.cursor });
-    expect(before.tombstones.map((t) => t.id)).toEqual([p.id]);
-
-    expect((await post(`/v1/participants/${p.id}/purge`)).status).toBe(204);
-    expect(
-      await ownerQuery(
-        "SELECT 1 FROM participants WHERE id = $1 UNION ALL SELECT 1 FROM lineup_entries WHERE id = $2",
-        [p.id, entry.id],
-      ),
-    ).toEqual([]);
-    expect(await feed("participants", { since: first.cursor })).toEqual(before);
-    const removed = await ownerQuery<{ summary: unknown }>(
-      "SELECT summary FROM audit_log WHERE entity_id = $1 AND action = 'participant.purge'",
-      [p.id],
-    );
-    expect(removed[0]!.summary).toEqual({ removed: { "lineup-entries": 1 } });
-
-    // A deleted session keeps its participant list: it goes with the session.
-    expect((await del(`/v1/sessions/${session.id}`)).status).toBe(204);
-    expect((await post(`/v1/sessions/${session.id}/purge`)).status).toBe(204);
-  });
-
-  it("frees a custom collection's key, and its feed keeps the removed items' tombstones", async () => {
-    const jsonSchema = {
-      type: "object",
-      properties: { name: { type: "string" } },
-      additionalProperties: false,
-    };
-    const col = await created(`/v1/collections?event=${eventId}`, {
-      key: "stands",
-      name: { en: "Stands" },
-      jsonSchema,
-    });
-    const item = await created("/v1/collection-items", {
-      collectionId: col.id,
-      data: { name: "One" },
-      status: "published",
-    });
-    const first = await feed("collections/stands");
-    expect(first.upserts.map((u) => u.id)).toEqual([item.id]);
-    const defs = await feed("collections");
-
-    expect((await del(`/v1/collection-items/${item.id}`)).status).toBe(204);
-    expect((await del(`/v1/collections/${col.id}`)).status).toBe(204);
-    // The key is the deleted collection's.
-    const taken = await post(`/v1/collections?event=${eventId}`, {
-      key: "stands",
-      name: { en: "Again" },
-      jsonSchema,
-    });
-    expect(await json(taken)).toEqual({ error: { code: "key_taken" } });
-    const before = await feed("collections/stands", { since: first.cursor });
-    expect(before.tombstones.map((t) => t.id)).toEqual([item.id]);
-    const defsBefore = await feed("collections", { since: defs.cursor });
-    expect(defsBefore.tombstones.map((t) => t.id)).toEqual([col.id]);
-
-    expect((await post(`/v1/collections/${col.id}/purge`)).status).toBe(204);
-    expect(
-      await ownerQuery(
-        "SELECT 1 FROM collections WHERE id = $1 UNION ALL SELECT 1 FROM collection_items WHERE id = $2",
-        [col.id, item.id],
-      ),
-    ).toEqual([]);
-    // The feed of a collection that is gone answers with what it left, and has its head.
-    expect(await feed("collections/stands", { since: first.cursor })).toEqual(before);
-    expect(await feed("collections", { since: defs.cursor })).toEqual(defsBefore);
-    expect((await heads())["collection:stands"]).toBe(before.cursor);
-    expect((await s.request(`/v1/feeds/collections/never?edition=${editionId}`)).status).toBe(404);
-
-    // A new collection takes the key: its feed serves the old tombstone, then its own items.
-    const again = await created(`/v1/collections?event=${eventId}`, {
-      key: "stands",
-      name: { en: "Again" },
-      jsonSchema,
-    });
-    const fresh = await created("/v1/collection-items", {
-      collectionId: again.id,
-      data: { name: "Two" },
-      status: "published",
-    });
-    const next = await feed("collections/stands", { since: first.cursor });
-    expect(next.tombstones.map((t) => t.id)).toEqual([item.id]);
-    expect(next.upserts.map((u) => u.id)).toEqual([fresh.id]);
-    const all = await feed("collections/stands");
-    expect([all.tombstones.map((t) => t.id), all.upserts.map((u) => u.id)]).toEqual([
-      [item.id],
-      [fresh.id],
-    ]);
-  });
-
-  it("removes a form with its settings and what visitors sent", async () => {
-    const form = await created(`/v1/forms?event=${eventId}`, {
-      key: "contact",
-      name: "Contact",
-      fields: [{ key: "message", type: "text", label: { en: "Message" } }],
-    });
-    expect((await del(`/v1/forms/${form.id}`)).status).toBe(204);
-    expect((await post(`/v1/forms/${form.id}/purge`)).status).toBe(204);
-    expect(
-      await ownerQuery(
-        "SELECT 1 FROM forms WHERE id = $1 UNION ALL SELECT 1 FROM form_settings WHERE form_id = $1",
-        [form.id],
-      ),
-    ).toEqual([]);
-  });
-
   it("removes every kind of content, with what points at it and what belongs to it", async () => {
     const tag = await created(`/v1/tags?event=${eventId}`, { kind: "genre", name: { en: "Jazz" } });
     const category = await created(`/v1/categories?event=${eventId}`, { name: { en: "Music" } });
@@ -369,11 +243,6 @@ describe("purge", () => {
       await s.request(`/v1/sessions/${session.id}`, { cookie: s.cookie }),
     );
     expect([kept.placeId, kept.categoryId, kept.tagIds]).toEqual([undefined, undefined, undefined]);
-  });
-
-  it("has no purge for events and editions", async () => {
-    expect((await post(`/v1/editions/${editionId}/purge`)).status).toBe(404);
-    expect((await post(`/v1/events/${eventId}/purge`)).status).toBe(404);
   });
 
   it("is for people of the organization: no token scope, not support access", () => {

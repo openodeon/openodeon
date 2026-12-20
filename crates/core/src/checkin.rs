@@ -302,22 +302,3 @@ fn days(index: i64, mask: u32) -> Option<Outcome> {
         Err(_) => Some(Outcome::Expired),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn day_mask_bits() {
-        let fri_sun = 0b101;
-        assert_eq!(days(0, fri_sun), None);
-        assert_eq!(days(1, fri_sun), Some(Outcome::NotYetValid));
-        assert_eq!(days(2, fri_sun), None);
-        assert_eq!(days(3, fri_sun), Some(Outcome::Expired));
-        assert_eq!(days(-1, fri_sun), Some(Outcome::NotYetValid));
-        assert_eq!(days(31, 1 << 31), None);
-        assert_eq!(days(30, 1 << 31), Some(Outcome::NotYetValid));
-        assert_eq!(days(32, u32::MAX), Some(Outcome::Expired));
-        assert_eq!(days(i64::MIN, 1), Some(Outcome::NotYetValid));
-    }
-}

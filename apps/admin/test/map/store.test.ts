@@ -6,7 +6,7 @@
 import { MAP_FEATURES_MAX } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
 import { MapEditError, dragPayload, readDragPayload } from "../../src/map/model.ts";
-import { settle } from "../site/fakes.tsx";
+import { settle } from "../site/fakes.ts";
 import { fakeMap, feature } from "./fakes.ts";
 
 const square = (lng: number, lat: number, d = 0.0005) => ({

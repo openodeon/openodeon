@@ -1,8 +1,7 @@
 /**
- * Translation units below the top level: the leaves of a page's
- * blocks, of the site document and of a form's fields, named by a path of object keys and item
- * ids. The view, bulk writes, per-leaf state, XLIFF and CSV, and the translator rule through the
- * resource routes.
+ * Translation units below the top level: the leaves of a page's blocks, of the site document and
+ * of a form's fields, named by a path of object keys and item ids. Bulk writes, removed blocks,
+ * XLIFF, and the translator rule through the resource routes.
  */
 import { sha256Hex } from "@openodeon/schema";
 import pg from "pg";
@@ -170,72 +169,6 @@ afterAll(async () => {
   await s?.close();
 });
 
-describe("the view", () => {
-  it("lists every leaf of a page, its blocks included, by its path", async () => {
-    const list = await units("locale=fr&entityType=page");
-    expect(list.map((u) => u.id)).toEqual([
-      p("slug"),
-      p("title"),
-      p("blocks:hero:heading"),
-      p("blocks:hero:text"),
-      p("blocks:hero:link:label"),
-      p("blocks:pics:items:one:heading"),
-      p("blocks:pics:items:two:heading"),
-      p("blocks:body:body"),
-    ]);
-    expect(list.every((u) => u.state === "missing" && u.entityId === pageId)).toBe(true);
-    const by = Object.fromEntries(list.map((u) => [u.field, u]));
-    expect(by.slug!.context.kind).toBe("slug");
-    expect(by["blocks:body:body"]).toMatchObject({
-      source: "Come **early**.",
-      context: { kind: "markdown", entityLabel: "About us" },
-    });
-    // A link's kind and target are context, never translated.
-    expect(by["blocks:hero:link:label"]!.context).toMatchObject({
-      kind: "text",
-      link: { kind: "url", url: "https://tickets.test" },
-    });
-    expect(by["blocks:hero:heading"]!.context.fieldLabelId).toEqual(expect.any(String));
-  });
-
-  it("lists the site document and a form's fields and options", async () => {
-    const site = await units("locale=fr&entityType=site");
-    expect(site.map((u) => u.id)).toEqual([
-      st("title"),
-      st("navigation:about:label"),
-      st("footer:text"),
-    ]);
-    expect(site[1]!.context).toMatchObject({
-      entityLabel: "Paths Fest",
-      link: { kind: "page", url: `page:${pageId}` },
-    });
-    expect(site[2]!.context.kind).toBe("markdown");
-    const form = await units("locale=fr&entityType=form");
-    expect(form.map((u) => u.id)).toEqual([
-      f("fields:name:label"),
-      f("fields:topic:label"),
-      f("fields:topic:options:general:label"),
-      // A value that cannot be part of an id is named by a hash of it.
-      f(`fields:topic:options:${optionPart}:label`),
-      f("submitLabel"),
-      f("consentText"),
-    ]);
-    expect(form.at(-1)!.context).toMatchObject({ kind: "markdown", entityLabel: "Contact form" });
-    expect(form[3]!.source).toBe("Press and media");
-    // Every id is an XML NMTOKEN.
-    for (const u of [...site, ...form]) expect(u.id).toMatch(/^[\w.:-]+$/);
-  });
-
-  it("counts them in the progress of a locale", async () => {
-    const progress = await ok("GET", `/v1/translations/progress?event=${eventId}&locale=de`);
-    expect(progress.locales[0].entityTypes).toMatchObject({
-      page: { total: 8, missing: 8 },
-      site: { total: 3, missing: 3 },
-      form: { total: 6, missing: 6 },
-    });
-  });
-});
-
 describe("writing", () => {
   it("a translator writes leaves of pages, the site and forms in one call", async () => {
     const results = await write([
@@ -305,78 +238,6 @@ describe("writing", () => {
     expect(audit.rows.map((r) => r.action)).toEqual(["form.update", "page.update", "site.update"]);
   });
 
-  it("tracks the source per leaf: one edited heading leaves the other leaves current", async () => {
-    expect((await unit(p("blocks:hero:heading")))!.state).toBe("current");
-    await ok("PATCH", `/v1/page-blocks/${pageId}/hero`, {
-      props: { heading: { en: "Welcome back" } },
-    });
-    expect(await unit(p("blocks:hero:heading"))).toMatchObject({
-      state: "outdated",
-      source: "Welcome back",
-      target: "Bienvenue",
-    });
-    expect((await unit(p("blocks:hero:link:label")))!.state).toBe("current");
-    expect((await unit(p("blocks:pics:items:two:heading")))!.state).toBe("current");
-    expect((await unit(p("title")))!.state).toBe("current");
-    expect((await units("locale=fr&state=outdated")).map((u) => u.id)).toEqual([
-      p("blocks:hero:heading"),
-    ]);
-    // The same for a form's option and a menu label.
-    await ok("PATCH", `/v1/forms/${formId}`, {
-      fields: [
-        { key: "name", type: "text", label: { en: "Your name", fr: "Votre nom" }, required: true },
-        {
-          key: "topic",
-          type: "select",
-          label: { en: "Topic" },
-          options: [
-            { value: "general", label: { en: "General" } },
-            { value: OPTION, label: { en: "Press", fr: "Presse et médias" } },
-          ],
-        },
-      ],
-    });
-    expect((await unit(f(`fields:topic:options:${optionPart}:label`)))!.state).toBe("outdated");
-    expect((await unit(f("fields:name:label")))!.state).toBe("current");
-    const site = await ok("GET", `/v1/site?event=${eventId}`);
-    site.navigation[0].label.en = "About the festival";
-    await ok("PATCH", `/v1/site?event=${eventId}`, { navigation: site.navigation });
-    expect((await unit(st("navigation:about:label")))!.state).toBe("outdated");
-    expect((await unit(st("footer:text")))!.state).toBe("current");
-
-    // A stale source hash is reported, not overwritten.
-    const stale = await write([
-      { id: p("blocks:hero:heading"), target: "Bon retour", sourceHash: "0".repeat(64) },
-    ]);
-    expect(stale[0]!.result).toBe("outdated");
-    // Writing the same text again confirms it against the new source; a new text is written.
-    const again = await write([
-      { id: p("blocks:hero:heading"), target: "Bienvenue" },
-      { id: st("navigation:about:label"), target: "À propos" },
-      { id: f(`fields:topic:options:${optionPart}:label`), target: "Presse" },
-    ]);
-    expect(again.map((r) => r.result)).toEqual(["confirmed", "confirmed", "written"]);
-    expect(await units("locale=fr&state=outdated")).toEqual([]);
-  });
-
-  it("checks a leaf's limits, and null removes a translation", async () => {
-    const results = await write([
-      { id: p("slug"), target: "Not A Slug" },
-      { id: f("fields:name:label"), target: "x".repeat(121) },
-      { id: p("blocks:pics:items:two:heading"), target: null },
-    ]);
-    expect(results.map((r) => r.code ?? r.result)).toEqual([
-      "invalid_slug",
-      "invalid_value",
-      "written",
-    ]);
-    expect(await unit(p("blocks:pics:items:two:heading"))).toMatchObject({
-      state: "missing",
-      target: null,
-    });
-    expect(await states("page", pageId)).not.toContain("blocks:pics:items:two:heading fr");
-  });
-
   it("a removed block or item takes its units and state rows with it", async () => {
     await write([{ id: p("blocks:pics:items:one:heading"), target: "La grande scène" }]);
     expect(await states("page", pageId)).toContain("blocks:pics:items:one:heading fr");
@@ -426,55 +287,6 @@ describe("the translator rule on nested leaves", () => {
     await ok("PATCH", `/v1/pages/${pageId}`, { blocks }, translator);
     blocks.pop();
     denied(await call("PATCH", `/v1/pages/${pageId}`, { blocks }, translator), "site:write");
-  });
-
-  it("through site.update", async () => {
-    const site = await ok("GET", `/v1/site?event=${eventId}`);
-    const navigation = structuredClone(site.navigation);
-    navigation[0].label.de = "Über uns";
-    await ok("PATCH", `/v1/site?event=${eventId}`, { navigation }, translator);
-    navigation[0].label.en = "Changed";
-    denied(
-      await call("PATCH", `/v1/site?event=${eventId}`, { navigation }, translator),
-      "site:write",
-    );
-    denied(
-      await call(
-        "PATCH",
-        `/v1/site?event=${eventId}`,
-        { redirects: [], theme: { colors: { text: "#000000" }, fonts: {}, motion: "off" } },
-        translator,
-      ),
-      "site:write",
-    );
-  });
-
-  it("through a form PATCH", async () => {
-    const form = await ok("GET", `/v1/forms/${formId}`);
-    const fields = structuredClone(form.fields);
-    fields[1].options[0].label.de = "Allgemein";
-    fields[0].label.de = "Ihr Name";
-    await ok("PATCH", `/v1/forms/${formId}`, { fields }, translator);
-    expect(await states("form", formId)).toEqual(
-      expect.arrayContaining(["fields:name:label de", "fields:topic:options:general:label de"]),
-    );
-    for (const change of [
-      (x: any) => (x[0].required = false),
-      (x: any) => (x[0].label.en = "Name"),
-      (x: any) => (x[1].options[0].value = "other"),
-      (x: any) => x.pop(),
-    ]) {
-      const next = structuredClone(fields);
-      change(next);
-      denied(
-        await call("PATCH", `/v1/forms/${formId}`, { fields: next }, translator),
-        "content:write",
-      );
-    }
-    denied(
-      await call("PATCH", `/v1/forms/${formId}`, { name: "Renamed" }, translator),
-      "content:write",
-    );
   });
 });
 

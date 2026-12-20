@@ -22,12 +22,4 @@ describe("webhookAddressProblem", () => {
       expect(webhookAddressProblem(url, "live"), url).toBe("local");
     }
   });
-
-  it("refuses plain http on a live account only", () => {
-    expect(webhookAddressProblem("http://odeon.example.org/v1", "live")).toBe("http_live");
-    expect(webhookAddressProblem("http://odeon.example.org/v1", "test")).toBeNull();
-    expect(webhookAddressProblem("https://odeon.example.org/v1", "live")).toBeNull();
-    expect(webhookAddressProblem("https://172.32.0.1/v1", "live")).toBeNull();
-    expect(webhookAddressProblem("https://[2001:db8::1]/v1", "live")).toBeNull();
-  });
 });

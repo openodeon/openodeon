@@ -15,19 +15,12 @@ import {
   type LayoutSnapshot,
   type StoredBlock,
 } from "@openodeon/schema";
-import {
-  appContext,
-  appDocument,
-  renderAppBlock,
-  type AppContext,
-  type AppRenderInput,
-} from "../../src/app/index.ts";
+import { appContext, type AppContext, type AppRenderInput } from "../../src/app/index.ts";
 import type { Translate } from "../../src/index.ts";
 import type { SiteData } from "../../src/types.ts";
 import { chainOf, fixtureData, promoDrawer, URLS, venueEvent, wireBlock } from "../harness.ts";
 
-/** The app's golden images are taken at this width, and at this instant. */
-export const STAGE_WIDTH = 393;
+/** The app's golden images are taken at this instant. */
 export const STAGE_NOW = new Date("2027-07-02T10:00:00Z");
 export const STAGE_FAVORITES = ["session:5e550000-0000-4000-8000-000000000004"];
 /** The dark palette of the app's golden images. */
@@ -47,14 +40,6 @@ export interface StageConfig {
   /** The fixture event as a venue, with its shows (a fixture marked `venue`). */
   venue?: boolean;
 }
-/** The configurations of the app's golden images, named as their files are. */
-export const STAGE_CONFIGS: StageConfig[] = [
-  { locale: "en" },
-  { locale: "en", dark: true },
-  { locale: "de" },
-];
-export const configName = (c: StageConfig) => `${c.locale}-${c.dark ? "dark" : "light"}`;
-
 /** The apps' strings of a locale from the real catalog. */
 export function appTranslator(locale: string, overrides?: Record<string, string>): Translate {
   const i18n = createI18n("app", locale, overrides);
@@ -211,15 +196,5 @@ export function stageContext(
       },
       ...more,
     }),
-  );
-}
-
-/** One block fixture on the stage, as a document: the block with 16 points above and below. */
-export function stageDocument(block: StoredBlock, config: StageConfig = { locale: "en" }): string {
-  const ctx = stageContext([block], config);
-  const html = renderAppBlock(ctx, ctx.screen!.blocks[0]!);
-  return appDocument(
-    ctx,
-    `<main class="oa-screen" data-stage="" style="padding-block:16px">${html}</main>`,
   );
 }

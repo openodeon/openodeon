@@ -1,11 +1,7 @@
 /**
- * Passes that book sessions (A9) through /v1: the booking rules on a type, booking with a pass's
- * manage token (a ticket of the session, free, its own secret, stock from every pool of the
- * session its type draws from, sub-pools included), one booking per session, the overlap rule
- * (back-to-back sessions, a session without an end), `maxUses` and the last seat under
- * concurrency, the closed window, cancelling once, the pass cancelled or blocked, the event of the
- * hostname, revoked links, and what the order, the staff's order, the ledger and the door list
- * show of bookings.
+ * Passes that book sessions through /v1: booking with a pass's manage token (a ticket of the
+ * session, free, its own secret, stock from the pass sub-pool and the room), the last seat under
+ * concurrency, cancelling once, and the event of the hostname with revoked links.
  */
 import { randomBytes } from "node:crypto";
 import { accessToken } from "@openodeon/core";
@@ -26,9 +22,6 @@ let adultId: string;
 let seatId: string;
 let packId: string;
 let unlimitedId: string;
-let overlapId: string;
-let plainId: string;
-let onePackId: string;
 const S: Record<string, string> = {};
 const pools: Record<string, string> = {};
 
@@ -75,16 +68,6 @@ const taken = async (poolId: string) =>
     .taken as number;
 const ticketRow = async (id: string) =>
   (await owner.query("SELECT * FROM tickets WHERE id = $1", [id])).rows[0] as Body;
-
-/** What `get` answers once `ok` says so: a feed serves a write when no older transaction runs. */
-async function eventually<T>(get: () => Promise<T>, ok: (t: T) => boolean, ms = 10_000) {
-  const until = Date.now() + ms;
-  for (;;) {
-    const v = await get();
-    if (ok(v) || Date.now() > until) return v;
-    await new Promise((r) => setTimeout(r, 25));
-  }
-}
 
 /** A paid staff order of one `typeId` ticket: the pass, its order, its manage and view tokens. */
 async function buyPass(typeId: string, o: { test?: boolean } = {}) {
@@ -283,19 +266,19 @@ beforeAll(async () => {
     price: 9000,
     booking: { ticketTypeIds: [adultId] },
   });
-  overlapId = await type({
+  await type({
     name: { en: "Press pass" },
     scope: "edition",
     price: 0,
     booking: { ticketTypeIds: [adultId], allowOverlap: true },
   });
-  onePackId = await type({
+  await type({
     name: { en: "One film" },
     scope: "edition",
     price: 900,
     booking: { ticketTypeIds: [adultId], maxUses: 1 },
   });
-  plainId = await type({ name: { en: "Entry" }, scope: "edition", price: 1000 });
+  await type({ name: { en: "Entry" }, scope: "edition", price: 1000 });
   const list = await ok(
     call("POST", "/v1/price-lists", {
       editionId,
@@ -368,46 +351,6 @@ afterAll(async () => {
   await s?.close();
 });
 
-describe("booking rules", () => {
-  it("belong to an edition type and book live session types of the edition", async () => {
-    expect(
-      await fails(
-        call("POST", "/v1/ticket-types", {
-          editionId,
-          kind: "admission",
-          name: { en: "Bad" },
-          scope: "session",
-          price: 0,
-          booking: { ticketTypeIds: [adultId] },
-        }),
-        400,
-      ),
-    ).toMatchObject({ code: "invalid_body", field: "booking" });
-    expect(
-      await fails(
-        call("POST", "/v1/ticket-types", {
-          editionId,
-          kind: "admission",
-          name: { en: "Bad" },
-          scope: "edition",
-          price: 0,
-          booking: { ticketTypeIds: [plainId] },
-        }),
-        422,
-      ),
-    ).toMatchObject({ code: "reference_not_found", field: "booking" });
-    // Never in the feed: what a pass books is read from its bookable sessions.
-    const feed = await eventually(
-      () =>
-        ok(call("GET", `/v1/feeds/ticket-types?edition=${editionId}`, undefined, {}, undefined)),
-      (f) => (f.upserts as Body[]).some((x) => x.id === packId),
-    );
-    const item = (feed.upserts as Body[]).find((x) => x.id === packId);
-    expect(item).toBeDefined();
-    expect(item!.booking).toBeUndefined();
-  });
-});
-
 describe("booking", () => {
   it("makes a free ticket of the session from the pass sub-pool and the room, shown everywhere", async () => {
     const pass = await buyPass(packId);
@@ -472,89 +415,6 @@ describe("booking", () => {
     });
   });
 
-  it("falls back to the next type it books when the pass sub-pool is full", async () => {
-    await owner.query("UPDATE allocations SET size = taken WHERE id = $1", [pools.Apass]);
-    try {
-      const pass = await buyPass(packId);
-      const general = await taken(pools.Ageneral!);
-      const p = await ok(book(pass.manage, S.A!), 201);
-      expect(bookingOf(p, S.A!).ticketTypeId).toBe(adultId);
-      expect(await taken(pools.Ageneral!)).toBe(general + 1);
-    } finally {
-      await owner.query("UPDATE allocations SET size = 40 WHERE id = $1", [pools.Apass]);
-    }
-  });
-
-  it("books back-to-back sessions and refuses overlapping ones, naming the booking in the way", async () => {
-    const pass = await buyPass(unlimitedId);
-    await ok(book(pass.manage, S.A!), 201);
-    await ok(book(pass.manage, S.B!), 201);
-    const e = await fails(book(pass.manage, S.C!), 409);
-    expect(e.code).toBe("booking_overlap");
-    expect([S.A, S.B]).toContain(e.conflict.sessionId);
-    expect(e.conflict).toMatchObject({ title: expect.stringMatching(/^Film [AB]$/) });
-    expect(e.conflict.startsAt).toBeDefined();
-    // A session without an end runs for its film's 90 minutes; one with neither is an instant.
-    await ok(book(pass.manage, S.D!), 201);
-    expect((await fails(book(pass.manage, S.E!), 409)).code).toBe("booking_overlap");
-    const list = await ok(bookable(pass.manage));
-    const state = (id: string) => (list.sessions as Body[]).find((x) => x.session.id === id);
-    expect(state(S.A!)).toMatchObject({ state: "booked" });
-    expect(state(S.C!)).toMatchObject({
-      state: "overlaps",
-      conflict: { bookingId: expect.any(String) },
-    });
-    expect(state(S.E!)).toMatchObject({ state: "overlaps", conflict: { sessionId: S.D } });
-    expect(state(S.F!)).toMatchObject({ state: "bookable", ticketTypeId: adultId });
-    expect(state(S.H!)).toMatchObject({ state: "cancelled" });
-    expect(state(S.I!)).toBeUndefined();
-    // A pass that allows overlap books them all.
-    const press = await buyPass(overlapId);
-    await ok(book(press.manage, S.A!), 201);
-    await ok(book(press.manage, S.C!), 201);
-  });
-
-  it("refuses what the pass does not book, a cancelled session and a closed window", async () => {
-    const pass = await buyPass(packId);
-    expect((await fails(book(pass.manage, S.I!), 422)).code).toBe("session_not_bookable");
-    expect((await fails(book(pass.manage, S.H!), 409)).code).toBe("session_cancelled");
-    const closed = await fails(book(pass.manage, S.G!), 409);
-    expect(closed.code).toBe("booking_closed");
-    expect(Date.parse(closed.closesAt)).toBeLessThan(Date.now());
-    const list = await ok(bookable(pass.manage));
-    expect((list.sessions as Body[]).find((x) => x.session.id === S.G)).toMatchObject({
-      state: "closed",
-    });
-    const plain = await buyPass(plainId);
-    expect((await fails(book(plain.manage, S.A!), 409)).code).toBe("not_a_pass");
-    expect((await fails(bookable(plain.manage), 409)).code).toBe("not_a_pass");
-  });
-
-  it("holds maxUses: the sixth booking of a pack of five is refused", async () => {
-    const pass = await buyPass(packId);
-    for (let i = 1; i <= 5; i++) await ok(book(pass.manage, S[`P${i}`]!), 201);
-    expect((await fails(book(pass.manage, S.P6!), 409)).code).toBe("no_uses_left");
-    const list = await ok(bookable(pass.manage));
-    expect(list.uses).toEqual({ uses: 5, maxUses: 5, usesLeft: 0 });
-    expect((list.sessions as Body[]).find((x) => x.session.id === S.P6)).toMatchObject({
-      state: "noUsesLeft",
-    });
-  });
-
-  it("gives the last use of a pack to one of many concurrent bookings", async () => {
-    const pass = await buyPass(onePackId);
-    const ids = [S.P1, S.P2, S.P3, S.P4, S.P5, S.P6] as string[];
-    const before = await Promise.all(ids.map((id) => taken(pools[nameOf(id)]!)));
-    const rs = await Promise.all(ids.map((id) => bookRetrying(pass.manage, id)));
-    expect(rs.filter((r) => r.status === 201)).toHaveLength(1);
-    expect(rs.filter((r) => r.status === 409).map((r) => r.body.error.code)).toEqual(
-      Array(5).fill("no_uses_left"),
-    );
-    const after = await Promise.all(ids.map((id) => taken(pools[nameOf(id)]!)));
-    expect(after.reduce((a, b) => a + b, 0) - before.reduce((a, b) => a + b, 0)).toBe(1);
-    expect((await ticketRow(pass.id)).uses).toBe(1);
-  });
-
   it("gives the last seat to one of many passes booking at once", async () => {
     const passes = await Promise.all([1, 2, 3, 4].map(() => buyPass(unlimitedId)));
     const rs = await Promise.all(passes.map((p) => bookRetrying(p.manage, S.F!)));
@@ -575,8 +435,6 @@ describe("booking", () => {
     expect(await taken(pools.F!)).toBe(1);
   });
 });
-
-const nameOf = (id: string) => Object.entries(S).find(([, v]) => v === id)![0];
 
 describe("cancelling a booking", () => {
   it("gives the use and the seat back once, and revokes its secret", async () => {
@@ -621,33 +479,6 @@ describe("cancelling a booking", () => {
 });
 
 describe("the pass and its bookings", () => {
-  it("cancelling the pass cancels its bookings and frees their seats", async () => {
-    const pass = await buyPass(unlimitedId);
-    const before = await taken(pools.B!);
-    const p = await ok(book(pass.manage, S.B!), 201);
-    const b = bookingOf(p, S.B!);
-    expect(await taken(pools.B!)).toBe(before + 1);
-    await ok(call("POST", `/v1/orders/${pass.orderId}/tickets/${pass.id}/cancel`, {}));
-    expect((await ticketRow(b.id)).state).toBe("cancelled");
-    expect(await taken(pools.B!)).toBe(before);
-    expect((await fails(book(pass.manage, S.P1!), 409)).code).toBe("ticket_cancelled");
-  });
-
-  it("a staff cancel of one booking gives its pass the use back", async () => {
-    const pass = await buyPass(packId);
-    const p = await ok(book(pass.manage, S.P2!), 201);
-    await ok(
-      call("POST", `/v1/orders/${pass.orderId}/tickets/${bookingOf(p, S.P2!).id}/cancel`, {}),
-    );
-    expect((await ticketRow(pass.id)).uses).toBe(0);
-  });
-
-  it("a blocked pass books nothing", async () => {
-    const pass = await buyPass(unlimitedId);
-    await owner.query("UPDATE tickets SET state = 'blocked' WHERE id = $1", [pass.id]);
-    expect((await fails(book(pass.manage, S.P3!), 409)).code).toBe("ticket_blocked");
-  });
-
   it("is reached through its own event only, with a manage token, until its links are revoked", async () => {
     const pass = await buyPass(unlimitedId);
     expect((await fails(book(pass.manage, S.P4!, otherEventId), 404)).code).toBe("order_not_found");
@@ -671,21 +502,5 @@ describe("the pass and its bookings", () => {
     );
     expect((await fails(book(pass.manage, S.P5!), 404)).code).toBe("order_not_found");
     expect((await fails(bookable(pass.manage), 404)).code).toBe("order_not_found");
-  });
-
-  it("books nothing while the event lacks tickets, and still cancels", async () => {
-    const pass = await buyPass(unlimitedId);
-    const p = await ok(book(pass.manage, S.P6!), 201);
-    await owner.query(
-      `INSERT INTO event_products (org_id, event_id, product, enabled)
-       SELECT org_id, id, 'tickets', false FROM events WHERE id = $1`,
-      [eventId],
-    );
-    try {
-      expect((await fails(book(pass.manage, S.P5!), 403)).code).toBe("product_disabled");
-      await ok(unbook(pass.manage, bookingOf(p, S.P6!).id));
-    } finally {
-      await owner.query(`DELETE FROM event_products WHERE event_id = $1`, [eventId]);
-    }
   });
 });

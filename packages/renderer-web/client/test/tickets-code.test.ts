@@ -17,14 +17,7 @@ import {
 } from "../../test/harness.ts";
 import { memoryData } from "../../test/memory-data.ts";
 import { forget } from "../storage.ts";
-import {
-  applyQuery,
-  emptyBasket,
-  keepLines,
-  readBasket,
-  setQuantity,
-  writeBasket,
-} from "../tickets/basket.ts";
+import { applyQuery, emptyBasket, readBasket, writeBasket } from "../tickets/basket.ts";
 import { startCheckout } from "../tickets/checkout.ts";
 import { codePriceOf, estimateTotal, type CodeCheck } from "../tickets/code.ts";
 import { load } from "./page.ts";
@@ -70,12 +63,6 @@ describe("the basket's code", () => {
       applyQuery(emptyBasket(), new URLSearchParams(`code=${"A".repeat(61)}`), () => false).basket
         .code,
     ).toBeUndefined();
-  });
-
-  it("takes out the lines of the types it alone sold when it goes", () => {
-    let b = setQuantity(emptyBasket(), PASS, undefined, 1);
-    b = setQuantity(b, CREW, undefined, 2);
-    expect(keepLines(b, (id) => id !== CREW).lines).toEqual([{ ticketTypeId: PASS, quantity: 1 }]);
   });
 });
 

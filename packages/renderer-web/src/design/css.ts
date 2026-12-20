@@ -3,8 +3,7 @@
  * menu, the footer, text, the detail pages and the pieces every block shares. A block's own rules
  * live with the block (`blocks/<name>.css.ts`).
  *
- * Logical properties only (`margin-inline`, `inset-inline-start`, `inline-size`):
- * `test/css.test.ts` refuses physical ones.
+ * Logical properties only (`margin-inline`, `inset-inline-start`, `inline-size`).
  *
  * `.js` is on `<html>` once the client runtime runs. Without it the menu is open under the bar.
  */

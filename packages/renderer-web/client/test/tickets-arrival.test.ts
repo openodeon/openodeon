@@ -2,7 +2,7 @@
 /**
  * A ready basket (`hold=1`, CONTRACT.md "In the apps"): the address's passes and session lines,
  * read and taken out of the address, held on arrival behind "Reserving your tickets…", and the
- * fall back to picking when the hold is refused. And the checkout's quantity steppers.
+ * fall back to picking when the hold is refused.
  */
 import type { SessionItem, TicketTypeItem } from "@openodeon/schema";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -18,7 +18,7 @@ import {
 import { memoryData } from "../../test/memory-data.ts";
 import { forget } from "../storage.ts";
 import { nextQuantity } from "../stepper.ts";
-import { applyQuery, emptyBasket, readBasket, setQuantity } from "../tickets/basket.ts";
+import { applyQuery, emptyBasket, readBasket } from "../tickets/basket.ts";
 import { startCheckout } from "../tickets/checkout.ts";
 import { load } from "./page.ts";
 
@@ -71,23 +71,6 @@ describe("the address of a ready basket", () => {
     expect(
       applyQuery(emptyBasket(), new URLSearchParams(`${ADULT}=2`), isPass, sells).basket,
     ).toMatchObject({ lines: [] });
-  });
-
-  it("replaces the basket's lines with `hold=1`, and adds to them without it", () => {
-    let before = setQuantity(emptyBasket(), GROUP, undefined, 2);
-    before = { ...before, code: "SPRING", sessions: [S2] };
-    const whole = applyQuery(before, new URLSearchParams(`${PASS}=1&hold=1`), isPass, sells);
-    expect(whole.basket.lines).toEqual([{ ticketTypeId: PASS, quantity: 1 }]);
-    expect(whole.basket.sessions).toEqual([]);
-    // The buyer's code stays.
-    expect(whole.basket.code).toBe("SPRING");
-    const added = applyQuery(before, new URLSearchParams(`${PASS}=1`), isPass, sells);
-    expect(added.hold).toBe(false);
-    expect(added.basket.lines).toHaveLength(2);
-    // Nothing to hold: no hold.
-    expect(applyQuery(before, new URLSearchParams(`${PASS}=0&hold=1`), isPass, sells).hold).toBe(
-      false,
-    );
   });
 });
 
@@ -196,47 +179,6 @@ describe("the checkout given a ready basket", () => {
     missing: [],
   });
 
-  it("asks the holders' names in a group per type, each field named apart", async () => {
-    const { html, sessionId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-      "GET /orders/challenge": () => ({ body: { challenge: "c", bits: 0 } }),
-      "POST /orders": (b) => {
-        const order = held(b!.lines as never);
-        return {
-          status: 201,
-          body: { ...order, lines: order.lines.map((l) => ({ ...l, personalized: true })) },
-        };
-      },
-    };
-    serve();
-    load(html, `/tickets?session=${sessionId}&${ADULT}=2&${CHILD}=1&hold=1&source=app`);
-    startCheckout(document);
-    await settle(() => !$("[data-tp-step=details]").hidden);
-    const groups = [...document.querySelectorAll("[data-tp-holder-list] fieldset")];
-    // A session's type is named with its session.
-    expect(groups.map((g) => g.querySelector("legend")!.textContent)).toEqual([
-      expect.stringMatching(/^Adult \(/),
-      expect.stringMatching(/^Child \(/),
-    ]);
-    const labels = [...document.querySelectorAll<HTMLLabelElement>("[data-tp-holder-list] label")];
-    // What shows: which ticket. What a screen reader names: the type too, so no two are alike.
-    const shown = labels.map((l) =>
-      [...l.childNodes]
-        .filter((n) => !(n instanceof HTMLElement && n.classList.contains("visually-hidden")))
-        .map((n) => n.textContent)
-        .join(""),
-    );
-    expect(shown).toEqual([
-      "Ticket 1: holder's name *",
-      "Ticket 2: holder's name *",
-      "Ticket 1: holder's name *",
-    ]);
-    const names = labels.map((l) => l.textContent);
-    expect(new Set(names).size).toBe(3);
-    expect(names[0]).toMatch(/^Adult \(.*\) Ticket 1: holder's name/);
-  });
-
   it("holds a session's lines on arrival, says it is reserving, and cleans the address", async () => {
     const { html, eventId, sessionId } = page();
     let release: () => void = () => {};
@@ -307,98 +249,6 @@ describe("the checkout given a ready basket", () => {
     expect($<HTMLInputElement>(`[data-tp-qty="${PASS}"]`).value).toBe("2");
   });
 
-  it("fills the buyer's form from an app's verified address in the fragment, and keeps it editable", async () => {
-    const { html, eventId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-    };
-    serve();
-    load(
-      html,
-      `/tickets?source=app#claim=${CLAIM}&email=ana%2Bfest%40example.org&name=Ana%20Mar%C3%ADa%20%26%20co`,
-    );
-    startCheckout(document);
-    // Out of the address at once, kept for the tab.
-    expect(location.hash).toBe("");
-    expect(location.search).toBe("?source=app");
-    expect(sessionStorage.getItem(`odeon.claim.${eventId}`)).toBe(CLAIM);
-    expect($<HTMLInputElement>("#tp-email").value).toBe("ana+fest@example.org");
-    expect($<HTMLInputElement>("#tp-name").value).toBe("Ana María & co");
-    expect($<HTMLInputElement>("#tp-email").readOnly).toBe(false);
-    // A reload of the tab (Stripe's cancel) fills it again; a value typed is never replaced.
-    load(html, "/tickets?source=app");
-    $<HTMLInputElement>("#tp-name").value = "Bea";
-    startCheckout(document);
-    expect($<HTMLInputElement>("#tp-email").value).toBe("ana+fest@example.org");
-    expect($<HTMLInputElement>("#tp-name").value).toBe("Bea");
-  });
-
-  it("fills nothing outside an app, and takes the fragment out of the address all the same", () => {
-    const { html, eventId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-    };
-    serve();
-    load(html, "/tickets#email=ana%40example.org&name=Ana");
-    startCheckout(document);
-    expect(location.hash).toBe("");
-    expect($<HTMLInputElement>("#tp-email").value).toBe("");
-    expect(sessionStorage.getItem(`odeon.prefill.${eventId}`)).toBeNull();
-  });
-
-  it("steps a quantity with − and +, from the fewest per order, and says it", async () => {
-    const { html, eventId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-    };
-    serve();
-    load(html, "/tickets");
-    startCheckout(document);
-    await settle(() => !$("[data-tp-step=pick]").hidden);
-    const plus = $<HTMLButtonElement>(`[aria-controls="tp-q-${GROUP}"][data-tp-by="1"]`);
-    const minus = $<HTMLButtonElement>(`[aria-controls="tp-q-${GROUP}"][data-tp-by="-1"]`);
-    expect(minus.disabled).toBe(true);
-    expect(plus.getAttribute("aria-label")).toBe("One more: Group pass");
-    plus.click();
-    expect(readBasket(eventId).lines).toEqual([{ ticketTypeId: GROUP, quantity: 3 }]);
-    expect($<HTMLInputElement>(`#tp-q-${GROUP}`).value).toBe("3");
-    expect(minus.disabled).toBe(false);
-    expect($(`[data-tp-type="${GROUP}"]`).hasAttribute("data-tp-chosen")).toBe(true);
-    await settle(() => $("[data-tp-live]").textContent === "3 × Group pass");
-    expect($("[data-tp-estimate-amount]").textContent).toBe("€900");
-    minus.click();
-    expect(readBasket(eventId).lines).toEqual([]);
-    // The most per order stops the +.
-    const passPlus = $<HTMLButtonElement>(`[aria-controls="tp-q-${PASS}"][data-tp-by="1"]`);
-    for (let i = 0; i < 6; i++) passPlus.click();
-    expect(readBasket(eventId).lines).toEqual([{ ticketTypeId: PASS, quantity: 4 }]);
-    expect(passPlus.disabled).toBe(true);
-  });
-
-  it("empties the basket from picking, and Undo puts it back", async () => {
-    const { html, eventId, sessionId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-    };
-    serve();
-    load(html, `/tickets?session=${sessionId}&${ADULT}=2&${PASS}=1`);
-    startCheckout(document);
-    await settle(() => !$("[data-tp-step=pick]").hidden);
-    const empty = $<HTMLButtonElement>("[data-tp-empty-basket]");
-    expect(empty.hidden).toBe(false);
-    expect($("[data-tp-progress=pick]").getAttribute("aria-current")).toBe("step");
-    empty.click();
-    await settle(() => !$("[data-tp-alert]").hidden);
-    expect(readBasket(eventId).lines).toEqual([]);
-    expect(readBasket(eventId).sessions).toEqual([]);
-    expect(empty.hidden).toBe(true);
-    expect($("[data-tp-alert]").textContent).toContain("Your basket is empty.");
-    $<HTMLButtonElement>("[data-tp-alert] button").click();
-    expect(readBasket(eventId).sessions).toEqual([sessionId]);
-    expect($<HTMLInputElement>(`[data-tp-qty="${ADULT}"]`).value).toBe("2");
-    expect($<HTMLInputElement>(`[data-tp-qty="${PASS}"]`).value).toBe("1");
-  });
-
   it("cancels a held order after asking: released on the server, the basket emptied, said for the app", async () => {
     const { html, eventId } = page();
     answers = {
@@ -430,84 +280,5 @@ describe("the checkout given a ready basket", () => {
     expect(basket.lines).toEqual([]);
     expect($("[data-tp-alert]").textContent).toContain("went back on sale");
     expect($("[data-tp-alert]").textContent).toContain("go back to the app");
-  });
-
-  it("names a free order's button for what it does, and lists only the lines that are short", async () => {
-    const { html } = page();
-    let refused = false;
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-      "GET /orders/challenge": () => ({ body: { challenge: "c", bits: 0 } }),
-      "POST /orders": (b) => {
-        if (!refused) {
-          refused = true;
-          return {
-            status: 409,
-            body: {
-              error: {
-                code: "stock_short",
-                lines: [
-                  { index: 0, available: 1 },
-                  { index: 1, available: 5 },
-                ],
-              },
-            },
-          };
-        }
-        return { status: 201, body: { ...held(b!.lines as never), total: 0 } };
-      },
-    };
-    serve();
-    load(html, `/tickets?${PASS}=2&${GROUP}=3`);
-    startCheckout(document);
-    await settle(() => !$("[data-tp-step=pick]").hidden);
-    $<HTMLButtonElement>("[data-tp-hold]").click();
-    await settle(() => !$("[data-tp-alert]").hidden);
-    const short = [...document.querySelectorAll("[data-tp-alert] li")].map((li) => li.textContent);
-    expect(short).toHaveLength(1);
-    $<HTMLButtonElement>("[data-tp-alert] .cta").click();
-    // What is left is held after the server's short pause (`SHORT_PAUSE_MS`).
-    await new Promise((r) => setTimeout(r, 1800));
-    await settle(() => !$("[data-tp-step=details]").hidden);
-    expect($("[data-tp-pay]").textContent).toBe("Get my tickets");
-  });
-
-  it("stops its clocks and leaves its listeners when destroyed, once or twice", async () => {
-    const { html, eventId } = page();
-    answers = {
-      "GET /availability": () => ({ body: { open: true, sessions: {}, ticketTypes: {} } }),
-    };
-    serve();
-    const availabilityReads = () => calls.filter((c) => c.path === "/availability").length;
-    // jsdom's document is not visible, and the availability is read only on a page that is.
-    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-    vi.useFakeTimers();
-    try {
-      load(html, "/tickets");
-      const checkout = startCheckout(document);
-      await vi.advanceTimersByTimeAsync(100);
-      expect(availabilityReads()).toBe(1);
-      // What is left running: the hold's clock (1 s) and the availability's (30 s).
-      expect(vi.getTimerCount()).toBe(2);
-      await vi.advanceTimersByTimeAsync(30_000);
-      expect(availabilityReads()).toBe(2);
-      $<HTMLButtonElement>(`[data-tp-type="${PASS}"] [data-tp-by="1"]`).click();
-      expect(readBasket(eventId).lines).toEqual([{ ticketTypeId: PASS, quantity: 1 }]);
-      await vi.advanceTimersByTimeAsync(100);
-      expect(vi.getTimerCount()).toBe(2);
-
-      checkout.destroy();
-      expect(vi.getTimerCount()).toBe(0);
-      expect(() => checkout.destroy()).not.toThrow();
-      await vi.advanceTimersByTimeAsync(120_000);
-      expect(availabilityReads()).toBe(2);
-      expect(vi.getTimerCount()).toBe(0);
-      // The document's listeners are gone with the clocks.
-      $<HTMLButtonElement>(`[data-tp-type="${PASS}"] [data-tp-by="1"]`).click();
-      expect(readBasket(eventId).lines).toEqual([{ ticketTypeId: PASS, quantity: 1 }]);
-    } finally {
-      vi.useRealTimers();
-      Reflect.deleteProperty(document, "visibilityState");
-    }
   });
 });

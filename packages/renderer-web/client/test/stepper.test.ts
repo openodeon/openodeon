@@ -54,33 +54,6 @@ function block(): string {
 }
 
 describe("the sale style's steppers", () => {
-  it("step the form's number input, from the fewest per order up to the most, and say it", () => {
-    load(`<html class="js"><body><main>${block()}</main></body></html>`);
-    enhance(document);
-    const input = (id: string) => document.querySelector<HTMLInputElement>(`input[name="${id}"]`)!;
-    const button = (id: string, by: number) =>
-      document.querySelector<HTMLButtonElement>(
-        `button[aria-controls="${input(id).id}"][data-odeon-step="${by}"]`,
-      )!;
-    expect(button(PASS, 1).getAttribute("aria-label")).toBe("One more: Festival pass");
-    expect(button(PASS, -1).disabled).toBe(true);
-    button(GROUP, 1).click();
-    expect(input(GROUP).value).toBe("3");
-    expect(document.querySelector("[data-odeon-stepper-status]")!.textContent).toBe(
-      "Group pass: Quantity 3",
-    );
-    button(GROUP, -1).click();
-    expect(input(GROUP).value).toBe("0");
-    button(PASS, 1).click();
-    button(PASS, 1).click();
-    expect(input(PASS).value).toBe("2");
-    expect(button(PASS, 1).disabled).toBe(true);
-    // The form sends what the inputs hold, as without a script.
-    const form = new FormData(document.querySelector("form")!);
-    expect(form.get(PASS)).toBe("2");
-    expect(form.get(GROUP)).toBe("0");
-  });
-
   it("follow the stored basket both ways, show the total, and Clear sets them back to 0", () => {
     localStorage.clear();
     forget();

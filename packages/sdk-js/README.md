@@ -61,4 +61,4 @@ pnpm sdk:generate   # regenerate the SDK
 pnpm sdk:check      # fails when src/generated is stale
 ```
 
-`pnpm --filter @openodeon/sdk test` runs the runtime against a mock fetch, and the integration test against the server app in process (Postgres through testcontainers, so Docker).
+`pnpm --filter @openodeon/sdk test` runs the runtime against a mock fetch.

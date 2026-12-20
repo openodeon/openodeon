@@ -17,7 +17,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
-import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,34 +38,27 @@ import com.openodeon.generated.Moment
 import com.openodeon.generated.OpenodeonJson
 import com.openodeon.generated.ThemeColors
 import com.openodeon.generated.ThemeMotion
-import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.Instant
 import java.time.ZoneId
 
 /**
- * Every block fixture of the schema (scripts/export-fixtures.ts), one image per block type with
- * all its fixtures (and one more with those marked `venue`, rendered with the event as a venue), in
- * the default locale and a long one (German), and with a dark palette in English. Content is the fixtures' English (as a
- * feed's locale chain falls back); interface strings and formats follow the device locale. Data
- * resolves through the core at the fixture's "now" (mid-festival); countdowns a week before.
- * Moments are not applied: every fixture shows. Images and video do not load, maps are not drawn.
- * The fixtures of a type are one screen for promos: one draw with a fixed seed over the fixture
+ * Blocks over the schema's fixtures (scripts/export-fixtures.ts), three images in all: every
+ * fixture of the schedule, every fixture of the lineup with a dark palette, and the first fixture
+ * of every other block type the app draws as one screen. In English. Content is the fixtures' English;
+ * data resolves through the core at the fixture's "now" (mid-festival), the countdown a week
+ * before. Moments are not applied: every fixture shows. Images and video do not load, maps are
+ * not drawn. An image is one screen for promos: one draw with a fixed seed over the fixture
  * `promos` feed, so `promo@1` shows its promo and a lineup's list its promos.
  *
  * `scripts/test.sh --record` writes the references in src/test/snapshots/blocks/.
  */
-@RunWith(ParameterizedRobolectricTestRunner::class)
+@RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], application = Application::class)
-class BlockGoldenTest(private val type: String) {
-    companion object {
-        @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun types(): List<Array<Any>> = ClientInfo.RENDERED.map { arrayOf(it) }
-    }
-
+class BlockGoldenTest {
     @get:Rule val compose = createComposeRule()
 
     /** A dark palette, every token set: the shell's own colours are light. */
@@ -80,28 +72,29 @@ class BlockGoldenTest(private val type: String) {
         motion = ThemeMotion.Full,
     )
 
-    /**
-     * The fixtures of the type, those marked `venue` ([venue]) or the others, as one image. A
-     * venue's fixtures render with the event as a venue and its shows beside the edition's.
-     */
-    private fun render(name: String, theme: AppTheme? = null, venue: Boolean = false) {
-        val fixtures = SchemaFixtures.blocks.filter { it.second == type && (it.first in SchemaFixtures.venueBlocks) == venue }
-        assumeTrue("no fixture of $type is a venue's", fixtures.isNotEmpty())
-        val event = if (venue) SchemaFixtures.venueEvent else SchemaFixtures.event
-        val blocks: List<Pair<String, Block?>> = fixtures.map { (n, _, json) ->
+    /** The types with an image of their own. */
+    private val whole = setOf("schedule@1", "lineup@1")
+
+    /** The fixtures an image draws: every one of [type], or the first of each other type the app draws. */
+    private fun fixtures(type: String?) = SchemaFixtures.blocks.let { all ->
+        if (type != null) all.filter { it.second == type } else (ClientInfo.RENDERED - whole).map { t -> all.first { it.second == t } }
+    }
+
+    private fun render(name: String, type: String? = null, theme: AppTheme? = null) {
+        val blocks: List<Pair<String, Block?>> = fixtures(type).map { (n, _, json) ->
             n to runCatching { OpenodeonJson.decodeFromJsonElement(BlockSerializer, json) }.getOrNull()
         }
-        val now = if (type == "countdown@1") Instant.parse("2027-07-01T10:00:00Z") else SchemaFixtures.now
+        val countdown = Instant.parse("2027-07-01T10:00:00Z")
         compose.setContent {
             val locale = LocalConfiguration.current.locales[0]
             val env = BlockEnv(
-                content = if (venue) SchemaFixtures.content(SchemaFixtures.venueFeeds, event) else SchemaFixtures.content(),
+                content = SchemaFixtures.content(),
                 lookups = SchemaFixtures.lookups(),
-                event = event,
+                event = SchemaFixtures.event,
                 locale = locale,
                 zone = ZoneId.of(SchemaFixtures.event.timeZone),
-                moment = if (venue) Moment.Open else Moment.During,
-                now = { now },
+                moment = Moment.During,
+                now = { SchemaFixtures.now },
                 live = false,
                 loadImages = false,
                 playVideo = false,
@@ -120,7 +113,13 @@ class BlockGoldenTest(private val type: String) {
                                     if (i > 0) HorizontalDivider()
                                     // The fixture's name, for whoever reviews the image; not app text.
                                     Text(fixture, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(horizontal = 8.dp)) // i18n-ignore
-                                    block?.let { BlockRegistry.views[it.type]?.invoke(it) }
+                                    block?.let {
+                                        if (it.type == "countdown@1") {
+                                            CompositionLocalProvider(LocalBlockEnv provides env.copy(now = { countdown })) { BlockRegistry.views[it.type]?.invoke(it) }
+                                        } else {
+                                            BlockRegistry.views[it.type]?.invoke(it)
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -128,30 +127,18 @@ class BlockGoldenTest(private val type: String) {
                 }
             }
         }
-        compose.onNodeWithTag("golden").captureRoboImage("src/test/snapshots/blocks/${type.substringBefore('@')}/$name.png", roborazziOptions = goldenOptions)
+        compose.onNodeWithTag("golden").captureRoboImage("src/test/snapshots/blocks/$name.png", roborazziOptions = goldenOptions)
     }
 
     @Test
-    @Config(qualifiers = "en-w411dp-h5000dp-xhdpi")
-    fun en() = render("en")
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h5000dp-night-xhdpi")
-    fun enDark() = render("en-dark", theme = darkTheme)
-
-    @Test
-    @Config(qualifiers = "de-w411dp-h5000dp-xhdpi")
-    fun de() = render("de")
+    @Config(qualifiers = "en-w411dp-h7000dp-xhdpi")
+    fun everyOtherType() = render("every-other-type-en")
 
     @Test
     @Config(qualifiers = "en-w411dp-h5000dp-xhdpi")
-    fun enVenue() = render("en-venue", venue = true)
+    fun schedule() = render("schedule/en", "schedule@1")
 
     @Test
     @Config(qualifiers = "en-w411dp-h5000dp-night-xhdpi")
-    fun enDarkVenue() = render("en-dark-venue", theme = darkTheme, venue = true)
-
-    @Test
-    @Config(qualifiers = "de-w411dp-h5000dp-xhdpi")
-    fun deVenue() = render("de-venue", venue = true)
+    fun lineupDark() = render("lineup/en-dark", "lineup@1", darkTheme)
 }

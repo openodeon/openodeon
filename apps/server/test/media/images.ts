@@ -23,10 +23,6 @@ export const webp = async (w = 800, h = 600) => make((await canvas(w, h)).webp()
 export const avif = async (w = 64, h = 48) => make((await canvas(w, h)).avif());
 export const gif = async (w = 80, h = 60) => make((await canvas(w, h)).gif());
 
-/** A JPEG stored 40x20 with EXIF orientation 6: displayed 20x40. */
-export const rotatedJpeg = async () =>
-  make((await canvas(400, 200)).jpeg().withMetadata({ orientation: 6 }));
-
 export const svg = (w = 200, h = 100) =>
   new TextEncoder().encode(
     `<?xml version="1.0" encoding="UTF-8"?>\n<!-- logo -->\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#00ff00"/><script>alert(1)</script></svg>`,

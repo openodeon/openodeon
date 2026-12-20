@@ -1141,7 +1141,7 @@ A ticket's dates are written one way in both apps and on the website's ticket pa
 
 ## Ticket secrets and check-in decision
 
-Every ticket carries a signed secret, the text of its QR code. One implementation reads, signs and verifies secrets and decides every scan: the Rust core's `ticket` and `checkin` modules, held to `packages/schema/vectors/ticket-secrets.json` and `packages/schema/vectors/checkin.json` by the core's, the napi binding's, the UniFFI binding's and the Swift package's tests. The vectors are written from Node's Ed25519 and a Base45 of their own, not from the core.
+Every ticket carries a signed secret, the text of its QR code. One implementation reads, signs and verifies secrets and decides every scan: the Rust core's `ticket` and `checkin` modules, held to `packages/schema/vectors/ticket-secrets.json` and `packages/schema/vectors/checkin.json` by the core's tests, and by the store's for the check-in decisions. The vectors are written from Node's Ed25519 and a Base45 of their own, not from the core.
 
 A secret is a payload and its Ed25519 signature, in Base45 (RFC 9285), so a QR code holds it in alphanumeric mode. Integers are big-endian.
 

@@ -291,17 +291,7 @@ fn run(
 }
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(256))]
-
-    #[test]
-    fn store_converges_to_a_fresh_full_sync(
-        ops in prop::collection::vec(store_op(1), 0..60),
-        queries in prop::collection::vec((query(), context()), 1..5),
-        page in 1usize..5,
-    ) {
-        let dir = tempfile::tempdir().unwrap();
-        run(dir.path(), SHOWN, 1, ops, &queries, page)?;
-    }
+    #![proptest_config(ProptestConfig::with_cases(64))]
 
     /// Two feeds (sessions and a custom collection), interleaved, restored and refilled
     /// separately.

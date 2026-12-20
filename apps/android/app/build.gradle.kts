@@ -6,7 +6,9 @@
 // - apps/fonts: the families a theme can name, packaged as assets under fonts/.
 // - crates/bindings-uniffi/build/android/OpenodeonCore.aar (build-aar.sh): the Rust core.
 // - For unit tests, the core built for the host (`cargo build -p openodeon-bindings-uniffi`),
-//   loaded by JNA from target/debug.
+//   loaded by JNA from target/debug. scripts/test.sh runs them with -PcoreBindings=<dir>: the
+//   core's Kotlin bindings as sources, generated from that host build, in place of the AAR, whose
+//   Android libraries no unit test loads. An APK is never built that way.
 // - crates/bindings-uniffi/licenses.json (scripts/licenses/licenses.ts): the core's Rust crates,
 //   for the list of what the app ships (openSourceLicenses).
 plugins {
@@ -23,6 +25,7 @@ providers.gradleProperty("odeonBuildDir").orNull?.let { layout.buildDirectory.se
 
 val repoRoot: File = rootProject.projectDir.resolve("../..").canonicalFile
 val coreAar: File = repoRoot.resolve("crates/bindings-uniffi/build/android/OpenodeonCore.aar")
+val coreBindings: File? = providers.gradleProperty("coreBindings").orNull?.let(rootProject::file)
 val hostCoreDir: File = (System.getenv("CARGO_TARGET_DIR")?.let(::File) ?: repoRoot.resolve("target")).resolve("debug")
 val bundleDir: File = rootProject.projectDir.resolve("bundle")
 val generatedDir: File = rootProject.projectDir.resolve("generated")
@@ -212,6 +215,7 @@ androidComponents {
     onVariants { variant ->
         // Kotlin sources under org/, Android resources under res/.
         variant.sources.kotlin?.addStaticSourceDirectory(generatedDir.path)
+        coreBindings?.let { variant.sources.kotlin?.addStaticSourceDirectory(it.path) }
         variant.sources.res?.addStaticSourceDirectory(generatedDir.resolve("res").path)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleAssets, BundleAssetsTask::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(mapAssets, MapAssetsTask::outputDir)
@@ -224,12 +228,12 @@ roborazzi {
     outputDir.set(file("src/test/snapshots"))
 }
 
-if (!coreAar.exists()) {
+if (coreBindings == null && !coreAar.exists()) {
     logger.warn("OpenodeonCore.aar is missing: run scripts/test.sh or crates/bindings-uniffi/scripts/build-aar.sh")
 }
 
 dependencies {
-    implementation(files(coreAar))
+    if (coreBindings == null) implementation(files(coreAar))
     // The core's bindings call it through JNA; the AAR carries the Android native libraries.
     implementation(libs.jna) { artifact { type = "aar" } }
 
@@ -258,7 +262,6 @@ dependencies {
     // JNA's jar carries the host's native dispatch library, for the core on the JVM.
     testImplementation(libs.jna)
     testImplementation(libs.junit)
-    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(platform(libs.compose.bom))

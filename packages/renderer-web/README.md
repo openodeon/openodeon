@@ -2,7 +2,7 @@
 
 The website renderer: one path of a site to an HTML document. Hono JSX rendered to a string, no client framework. The website serves its pages with it, and the admin's site editor previews with the same renderer.
 
-The renderer is pure. The snapshot, the data, the clock, the strings and every URL prefix are inputs. It imports no Node module and no core binding, so it runs in Bun (the site) and in the browser (the admin). `test/browser.test.ts` bundles it for the browser and fails on a Node import.
+The renderer is pure. The snapshot, the data, the clock, the strings and every URL prefix are inputs. It imports no Node module and no core binding, so it runs in Bun (the site) and in the browser (the admin).
 
 ## Rendering a path
 
@@ -251,11 +251,11 @@ renderSite({ ..., assets: { js: manifest.js, trackers: manifest.trackers, insigh
 
 One built-in design, `DESIGN_ID` (`"default"`). `designManifest` gives its colours (`DESIGN_COLORS`, the fallback of the theme's contrast check) and its settings (`DESIGN_SETTINGS`: `wideHeader`). `designSettings(settings)` reads a snapshot's settings leniently and `designSettingsProblems(settings)` says what a write should refuse. A snapshot that names another design renders with this one.
 
-The theme sets these custom properties over the design's own: `--bg --surface --surface-2 --line --text --muted --primary --on-primary --accent --on-accent --radius --font-display --font-body`, and the foregrounds of its colours (`themeForegrounds`): `--primary-text --accent-text` for text and a label with its icon, `--primary-icon --accent-icon` for an icon or a mark alone. CSS draws `--primary` and `--accent` only as fills; `test/foregrounds.test.ts` refuses them as a foreground. Motion is `data-motion` on `<html>`. CSS uses logical properties only. `test/css.test.ts` refuses a physical one in the design, the theme and every block.
+The theme sets these custom properties over the design's own: `--bg --surface --surface-2 --line --text --muted --primary --on-primary --accent --on-accent --radius --font-display --font-body`, and the foregrounds of its colours (`themeForegrounds`): `--primary-text --accent-text` for text and a label with its icon, `--primary-icon --accent-icon` for an icon or a mark alone. CSS draws `--primary` and `--accent` only as fills, never as a foreground. Motion is `data-motion` on `<html>`. CSS uses logical properties only, in the design, the theme and every block.
 
 ## Writing a block
 
-A block is `src/blocks/<name>.tsx`, with its CSS in `src/blocks/<name>.css.ts` and its tests in `test/blocks/<name>.test.ts`. The registry already imports all 21 files. Nothing else needs a change.
+A block is `src/blocks/<name>.tsx`, with its CSS in `src/blocks/<name>.css.ts`. Its fixtures in the schema are on the home page of the tests' fixture site, which `test/pages.test.ts` renders; a block with rules of its own (time, money, an address it frames) has a file in `test/blocks/`. The registry already imports all 21 files. Nothing else needs a change.
 
 ```tsx
 // src/blocks/hero.tsx
@@ -278,13 +278,6 @@ export default defineBlockRenderer({
 });
 ```
 
-```ts
-// test/blocks/hero.test.ts
-import { goldenBlock } from "../harness.ts";
-
-goldenBlock("hero");                // every fixture in en, de and en-XA
-```
-
 Rules:
 
 - The default export is `defineBlockRenderer(...)`. Every registered type is in `SUPPORTED_BLOCKS`.
@@ -304,7 +297,6 @@ Rules:
 - CSS: logical properties only, the theme's tokens for every colour, class names prefixed with the block's name. Shared classes: `band`, `wrap`, `display`, `lede`, `meta`, `empty`, `small-heading`, `cta`, `cta-secondary`, `links`, `md`, `pager`, `frame-placeholder`, `filters`, `chips`, `filter-*` (`Filters` and `FilterEmpty`, `src/filters.tsx`), `quick` (`QuickView`), `promo` (`PromoView`), and `data-card` with `data-card-link` for a card that is one link.
 - A block inside a `section` loses its own band padding and gutter (`.section-inner .wrap`): the section's own wrap keeps the page's. Do not rely on being full width.
 - A block that holds a promo slot gives `promo`, which returns its request (`{ slot: "lineup", rows }` or `{ ..., groups }`) as the block will render, and renders what `ctx.promos` drew for its id (`listParts`, `groupPromo` of `src/promo-view.tsx`).
-- Update goldens with `pnpm --filter @openodeon/renderer-web exec vitest -u test/blocks/<name>.test.ts`.
 
 ## The DOM contract of the client runtime
 
@@ -409,7 +401,7 @@ const { html, layout, heroFirst, errors } = renderAppScreen({
 
 - The document holds the screen's content and its own stylesheet, none of the website's. The bars over it (status, title, tabs) are the caller's, which reads `layout` (`blocks`, `schedule`, `map`, `empty`), `heroFirst` and `bar` (the buttons a schedule's screen has in the title bar) to draw them as the app does, and passes `insets`, what its bars cover of the screen: the content keeps clear of them and scrolls under them, and a hero that opens the screen runs up under the top ones. In the frame the document says how far it is scrolled (`odeon:scroll`), and opens at its top when it becomes another screen (`data-app-screen`).
 - The theme is the app's: `src/app/tokens.ts` resolves the palette over the shell's colours, the radius, the spacing scale of the density (text keeps its size) and the fonts. One CSS pixel is one point.
-- Fonts: `theme.fonts.display` draws the titles (`text()` of `largeTitle`, `title`, `title2`, `title3`, and what a block sets in `var(--font-display)`), `theme.fonts.body` everything else; a role without a family is the system font in the theme's `fontDesign`. The document declares the families the theme names, the website's files (`assets.fonts`), and the theme's own font files, and no other. The apps carry the same eight families as TrueType files in `apps/fonts`: each is the `.woff2` here decompressed (`fontTools`: `TTFont(file)`, `flavor = None`, `save`), the same glyphs under the same licence, whose text is beside it. A family added to `THEME_FONTS` needs its file in both places (`test/app/tokens.test.ts` checks).
+- Fonts: `theme.fonts.display` draws the titles (`text()` of `largeTitle`, `title`, `title2`, `title3`, and what a block sets in `var(--font-display)`), `theme.fonts.body` everything else; a role without a family is the system font in the theme's `fontDesign`. The document declares the families the theme names, the website's files (`assets.fonts`), and the theme's own font files, and no other. The apps carry the same eight families as TrueType files in `apps/fonts`: each is the `.woff2` here decompressed (`fontTools`: `TTFont(file)`, `flavor = None`, `save`), the same glyphs under the same licence, whose text is beside it. A family added to `THEME_FONTS` needs its file in both places.
 - A block is one file, `src/app/blocks/<name>.tsx`, whose default export is `defineAppBlock(...)` (`src/app/contract.ts`). It returns one root element, or `null` when the app shows nothing. The shared views are in `src/app/ui.tsx`: headings, the card, pictures with the app's placeholder art, the favorite heart, filter chips, the button label, the empty state. A block that is a whole screen in the app (a schedule alone on its screen, a full map) also gives `screen`.
 - Strings are the apps' own ids (`app.*`), declared with `msg` in the block's file.
 - `tickets@1` in its `sale` style lists the `ticket-types` feed's passes and day tickets while the snapshot's event sells (`event.ticketsUrl`), as the app opens the block: nothing chosen, and none of the states the app asks the server about (few left, sold out, all in checkouts).
@@ -417,26 +409,17 @@ const { html, layout, heroFirst, errors } = renderAppScreen({
 - The frame runs the website's client runtime, so a block uses its hooks for what moves: the countdown, what is on now, the map. Visitor filters are drawn as the app opens them, the bar or the chips without picks, and the runtime does not filter them. A pick the screen is drawn by is a link to `selfHref(ctx, { day })`, a path under `/screens/` that the frame hands to the editor (`odeon:open`), which renders again with it in `query`.
 - A link to a screen of the app is `/screens/<id>`. A link to an item, which the app opens on a detail screen, and a link to a public form or a `form@1` block's button, which the app opens as the form's own web page in a sheet (`{event.formsUrl}/{key}?source=app&theme=light|dark`, the address the app snapshot gives), are drawn and lead nowhere.
 
-### Parity with the iPhone app
-
-The iPhone app keeps a golden image of every app block fixture (`apps/ios/OpenodeonSnapshotTests`). `test/app/parity.test.ts` draws the same fixtures on the same stage in WebKit and compares:
-
-```sh
-APP_PARITY=1 pnpm vitest run test/app/parity.test.ts          # every block
-APP_PARITY=schedule pnpm vitest run test/app/parity.test.ts   # one block
-```
-
-It writes each picture, a page with every pair side by side (`.parity/index.html`) and the figures (`.parity/report.json`), and fails when a block's height differs from the app's by more than 12 points or 4%. It needs Playwright's WebKit and a Mac's fonts, so it is not part of `pnpm test`. Run it after changing a block here or its view in the app; when the app's golden images are recorded again, run it whole.
-
-`test/app/tokens.test.ts` holds the tokens against `ThemeEngine.swift` and runs with the other tests.
-
 ## Tests
 
-- `test/render.test.ts`: behaviour of the shell.
-- `test/pages.test.ts` and `test/golden/`: whole documents in `en`, `de` and `en-XA`, the home page, which holds every block, among them.
-- `test/documents.ts`: the home page in the states the runtime acts on (before the edition, a carousel, a refused and an accepted form post). They have no golden file: `stateDocument(name)` renders one, and `pages.test.ts` checks each renders without an error.
+`pnpm test` runs two vitest projects (`vitest.config.ts`): `renderer`, the files of `test/`, which share one copy of the modules, and `client`, the files of `client/test/`, each in a jsdom window of its own.
+
+- `test/pages.test.ts`: whole documents of the fixture site, the home page, which holds every block's fixtures, among them. Each renders without an error, and markup typed into the content comes out as text.
+- `test/render.test.ts`: the shell's routing, redirects, drafts and previews, markdown, structured data and sitemap.
+- `test/blocks/<name>.test.ts`: the rules of the blocks that have some: a schedule's days and filters, a countdown's time zone, prices, the addresses an embed or a video frames, a form's outcomes, which promo shows.
+- `test/timetable-vectors.test.ts`: the timetable's lanes and ruler against `packages/schema/vectors/timetable.json`, which the apps read too.
+- `test/filter-lists.test.ts`: a page with promos against the filter lists' rules.
+- `test/documents.ts`: the documents the runtime's tests load, the home page in the states the runtime acts on (before the edition, a carousel, a refused and an accepted form post) among them. `stateDocument(name)` renders one.
 - `client/test/`: the runtime with jsdom, over those documents.
-- `test/blocks/<name>.test.ts` and `test/blocks/golden/<name>/`: every fixture of a block in the same locales.
 - `test/harness.ts`: the schema's fixtures as a snapshot and feeds of any locale, resolved by the Rust core.
 - `test/memory-data.ts`: `memoryData({ feeds, resolve?, locales? })`, a `SiteData` over arrays.
-- `test/app/`: the app screen. `harness.ts` is the stage of the iPhone app's golden images; `blocks.test.ts` and `golden/` hold every fixture's HTML; `render.test.ts` the shell; `parity.test.ts` the comparison with the app.
+- `test/app/`: the app screen. `harness.ts` is the stage of the iPhone app's golden images; `render.test.ts` draws every fixture on it, and the shell.

@@ -55,31 +55,37 @@ const doc = JSON.parse(
 };
 
 describe("ticket prices", () => {
-  it.each(doc.exponents)("exponent of $currency", (v) => {
-    expect(currencyExponent(v.currency)).toBe(v.expected);
+  it("currencies: exponent, minimum charge and format", () => {
+    for (const v of doc.exponents) {
+      expect(currencyExponent(v.currency), v.currency).toBe(v.expected);
+    }
+    for (const v of doc.minimums) expect(minimumCharge(v.currency), v.currency).toBe(v.expected);
+    for (const v of doc.formats) {
+      expect(formatMinor(v.amount, v.currency), `${v.amount} ${v.currency}`).toBe(v.expected);
+    }
   });
-  it.each(doc.discounts)("discount: $name", (v) => {
-    expect(applyDiscount(v.listPrice, v.discount)).toBe(v.expected);
+
+  it("discounts and taxes", () => {
+    for (const v of doc.discounts) {
+      expect(applyDiscount(v.listPrice, v.discount), v.name).toBe(v.expected);
+    }
+    for (const v of doc.taxes) expect(taxOf(v.price, v.taxRate), v.name).toBe(v.expected);
   });
-  it.each(doc.taxes)("tax: $name", (v) => {
-    expect(taxOf(v.price, v.taxRate)).toBe(v.expected);
+
+  it("tickets, lines and receipts", () => {
+    for (const v of doc.tickets) {
+      expect(ticketPrice(v.listPrice, v.taxRate, v.discount), v.name).toEqual(v.expected);
+    }
+    for (const v of doc.lines) {
+      const line = priceLine(v.listPrice, v.quantity, v.taxRate, v.discount);
+      expect(line, v.name).toEqual(v.expected);
+    }
+    for (const v of doc.receipts) expect(receiptTotals(v.tickets), v.name).toEqual(v.expected);
   });
-  it.each(doc.tickets)("ticket: $name", (v) => {
-    expect(ticketPrice(v.listPrice, v.taxRate, v.discount)).toEqual(v.expected);
-  });
-  it.each(doc.lines)("line: $name", (v) => {
-    expect(priceLine(v.listPrice, v.quantity, v.taxRate, v.discount)).toEqual(v.expected);
-  });
-  it.each(doc.receipts)("receipt: $name", (v) => {
-    expect(receiptTotals(v.tickets)).toEqual(v.expected);
-  });
-  it.each(doc.formats)("format $amount $currency", (v) => {
-    expect(formatMinor(v.amount, v.currency)).toBe(v.expected);
-  });
-  it.each(doc.codes)("code: $name", (v) => {
-    expect(applyCode(v.lines, v.code, v.usesLeft)).toEqual(v.expected);
-  });
-  it.each(doc.minimums)("minimum charge of $currency", (v) => {
-    expect(minimumCharge(v.currency)).toBe(v.expected);
+
+  it("codes", () => {
+    for (const v of doc.codes) {
+      expect(applyCode(v.lines, v.code, v.usesLeft), v.name).toEqual(v.expected);
+    }
   });
 });

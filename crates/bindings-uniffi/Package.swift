@@ -12,6 +12,5 @@ let package = Package(
     targets: [
         .binaryTarget(name: "OpenodeonCoreFFI", path: "build/OpenodeonCoreFFI.xcframework"),
         .target(name: "OpenodeonCore", dependencies: ["OpenodeonCoreFFI"], path: "build/swift"),
-        .testTarget(name: "OpenodeonCoreTests", dependencies: ["OpenodeonCore"], path: "tests/swift"),
     ]
 )

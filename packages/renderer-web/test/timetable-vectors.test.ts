@@ -39,8 +39,8 @@ const sessionsOf = (c: Case) =>
 const placesOf = (c: Case) =>
   c.places.map((id) => ({ id, name: id, kind: "place" }) as unknown as PlaceItem);
 
-describe("timetable vectors on the website", () => {
-  it.each(cases.map((c) => [c.name, c] as const))("%s", (_, c) => {
+describe("timetable vectors", () => {
+  it.each(cases.map((c) => [c.name, c] as const))("on the website: %s", (_, c) => {
     const base = fixtureContext("en", {
       now: c.now ? new Date(c.now) : BEFORE,
       change: (s) => {
@@ -70,10 +70,8 @@ describe("timetable vectors on the website", () => {
     const minutes = (Date.parse(c.expected.axisEnd) - Date.parse(c.expected.axisStart)) / 60_000;
     expect(html).toContain(`data-odeon-axis-minutes="${minutes}"`);
   });
-});
 
-describe("timetable vectors in the preview", () => {
-  it.each(cases.map((c) => [c.name, c] as const))("%s", (_, c) => {
+  it.each(cases.map((c) => [c.name, c] as const))("in the preview: %s", (_, c) => {
     const plan = timetableLayout({
       sessions: sessionsOf(c).sort((a, b) => Date.parse(a.startsAt!) - Date.parse(b.startsAt!)),
       places: placesOf(c),

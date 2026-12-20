@@ -40,7 +40,7 @@ Pick the first row that matches the change; do no more than it says.
 
 | The change | While iterating | Before the commit |
 | --- | --- | --- |
-| text, colour, spacing, size, order: layout only | `test.sh --quick` on the golden suites that draw it; look at the images that changed | nothing more: ci runs the full `test.sh` |
+| text, colour, spacing, size, order: layout only | `test.sh --quick` on the golden suite that draws it, if one does (about ten images per app, of composite screens); look at the images that changed, or at the app with `run.sh` | nothing more: ci runs the full `test.sh` |
 | a gesture, scrolling, navigation, a sheet, the keyboard, animation, anything a still image cannot show | the row above, then `run.sh` it on the simulator or emulator, drive it with a Maestro flow and screenshot the result | the same |
 | no pixels: logic, sync, parsing | `test.sh --quick` on the test class | the same |
 
@@ -56,6 +56,8 @@ it is a bug, not something to record.
 | everything (CI runs this), 1 to 2 min once built | `scripts/test.sh` | `scripts/test.sh` |
 | record every golden | `ODEON_RECORD=1 scripts/test.sh` | `scripts/test.sh --record` |
 
+- Android's `test.sh` compiles the core's bindings from the host build (`-PcoreBindings`) and builds
+  no APK; an APK needs the AAR, which `run.sh` builds.
 - iOS names are test classes, not files: one file can hold several. `--quick` refuses a name
   that is no class or test and lists the classes.
 - Recording writes only the images that differ from their reference (iOS: `Golden.swift`; Android
@@ -171,8 +173,8 @@ maestro --device <id> test apps/maestro/demo.yaml   # one flow for both apps, af
 - Where the apps differ: the settings choices (`settings.language`, `settings.timeFormat`,
   `settings.reminders`) are a menu button on iOS and a group of rows on Android, where the option
   is tapped by its text; Android's code scanner is Google's and has no ids; `back` is Android only.
-- `apps/ios/maestro/` and `apps/android/maestro/` hold each app's offline flows over its own
-  bundled content (`scripts/test.sh --maestro` on Android).
+- `apps/android/maestro/` holds the Android app's offline flows over its own bundled content
+  (`scripts/test.sh --maestro`); the iOS app has none.
 - Without Maestro, on Android: `adb shell input tap <x> <y>` from a screenshot's pixels,
   `adb shell input swipe x1 y1 x2 y2 300`, `adb shell input keyevent KEYCODE_BACK`.
 

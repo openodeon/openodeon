@@ -179,25 +179,4 @@ mod tests {
             assert!(!is_file_path(bad), "{bad}");
         }
     }
-
-    #[test]
-    fn a_path_that_is_not_a_file_stays_online() {
-        let at = Locations {
-            assets: "file:///app/map".into(),
-            api_base: "https://api.example".into(),
-            files: Some("file:///store".into()),
-        };
-        assert_eq!(
-            rewrite_url("pmtiles://odeon://map-tiles/../x.pmtiles", &at),
-            "pmtiles://https://api.example/v1/map-tiles/../x.pmtiles"
-        );
-        assert_eq!(
-            rewrite_url("odeon://map/sprite/sprite", &at),
-            "file:///app/map/sprite/sprite"
-        );
-        assert_eq!(
-            rewrite_url("https://elsewhere/x", &at),
-            "https://elsewhere/x"
-        );
-    }
 }

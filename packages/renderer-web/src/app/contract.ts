@@ -51,7 +51,7 @@ export interface AppContext {
   frames: "live" | "placeholder";
   /**
    * `placeholder` draws the app's placeholder art in place of every picture, as the app does
-   * while one loads: what the parity check compares with the app's golden images.
+   * while one loads.
    */
   media: "live" | "placeholder";
   /** The apps' strings (`app` catalog) in `locale`, with the event's overrides. */

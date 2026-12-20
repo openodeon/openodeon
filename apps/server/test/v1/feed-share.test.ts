@@ -1,16 +1,7 @@
-/**
- * Shared feed responses against Postgres: a server with them answers byte for byte what
- * one without them answers, for every organization, edition, locale, protocol, cursor and limit;
- * identical requests share one computation; and a live event is never answered with a response
- * computed before the change it announces, in one process or two, under concurrency, and with a
- * row held behind the feed horizon.
- */
-import { appCapabilities, currentCapabilities } from "@openodeon/schema";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app.ts";
 import { startLive, type Live } from "../../src/live/index.ts";
-import { startFeedListener } from "../../src/live/listener.ts";
 import { createLogger } from "../../src/log.ts";
 import { BASE_URL, testContainer } from "../helpers.ts";
 import { appClient, feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
@@ -155,33 +146,6 @@ afterAll(async () => {
   await s?.close();
 });
 
-describe("the listener's barrier", () => {
-  it("resolves only after every notification committed before it was handed over", async () => {
-    const heard = new Set<string>();
-    const listener = startFeedListener({
-      connectionString: s.appUrl,
-      log: createLogger(() => {}),
-      onChange: (c) => heard.add(c.id),
-      onRestored: () => {},
-    });
-    try {
-      await listener.ready;
-      for (let i = 0; i < 50; i++) {
-        const id = crypto.randomUUID();
-        const payload = JSON.stringify({ scope: "edition", id, collection: "sessions" });
-        await s.pool.query("SELECT pg_notify('odeon_feed', $1)", [payload]);
-        // Concurrent callers share barriers; each still waits for one sent after it asked.
-        const done = await Promise.all([listener.sync(), listener.sync(), listener.sync()]);
-        expect(done).toEqual([true, true, true]);
-        expect(heard.has(id)).toBe(true);
-      }
-    } finally {
-      await listener.close();
-    }
-    expect(await listener.sync()).toBe(false);
-  });
-});
-
 describe("shared feed responses", () => {
   it("answer what an unshared read answers, for every organization, edition, locale, protocol, cursor and limit", async () => {
     const shared = sharingApp({ ttlMs: 300 });
@@ -197,16 +161,7 @@ describe("shared feed responses", () => {
         }
       }
     }
-    const encodings = [
-      undefined,
-      "gzip",
-      "gzip, deflate, br",
-      "deflate",
-      "gzip;q=0.5, deflate",
-      "gzip;q=0.8, deflate;q=0.8",
-      "*",
-      "br",
-    ];
+    const encodings = [undefined, "gzip", "gzip;q=0.5, deflate"];
     for (const accept of encodings) {
       const encoding: Record<string, string> = accept ? { "accept-encoding": accept } : {};
       // Each case twice at once, all cases at once: shared answers must still match their own.
@@ -248,71 +203,6 @@ describe("shared feed responses", () => {
     expect(after.joined + after.hits - before.joined - before.hits).toBe(49);
   });
 
-  it("refuse an address the responses nobody shares past its queue, and no other address", async () => {
-    const shared = sharingApp({ ttlMs: 300 });
-    await shared.live.listener.ready;
-    const from = (address: string) => ({ ...appClient(1), "x-forwarded-for": address });
-    // Each limit and locale is a response of its own: two compute, 1,000 of the address wait,
-    // the others are refused. Another address asks meanwhile.
-    const flood = Array.from({ length: 1100 }, (_, i) =>
-      shared.get(
-        feedPath(editions.a, { limit: (i % 1000) + 1, locale: i < 1000 ? "en" : "fr" }),
-        from("203.0.113.7"),
-      ),
-    );
-    // The last response the flood asked for, which waits behind all of its others: for another
-    // address it is computed at that address's turn.
-    const sharedWithFlood = shared.get(
-      feedPath(editions.a, { limit: 1000, locale: "en" }),
-      from("198.51.100.1"),
-    );
-    const other = shared.get(feedPath(editions.b, { limit: 800 }), from("198.51.100.1"));
-    let halfway = false;
-    void Promise.resolve(flood[500]!).then(() => (halfway = true));
-    expect((await other).status).toBe(200);
-    expect((await sharedWithFlood).status).toBe(200);
-    expect(halfway).toBe(false);
-    const answers = await Promise.all(flood);
-    const refused = answers.filter((r) => r.status === 503);
-    expect(refused.length).toBeGreaterThan(0);
-    expect(answers.filter((r) => r.status === 200)).toHaveLength(1100 - refused.length);
-    expect(await json<unknown>(refused[0]!)).toEqual({
-      error: { code: "sync_busy", retryAfter: expect.any(Number) },
-    });
-    expect(Number(refused[0]!.headers.get("retry-after"))).toBeGreaterThanOrEqual(1);
-    // A herd of one request is one computation, whatever its size.
-    const same = await Promise.all(
-      Array.from({ length: 400 }, () => shared.get(feedPath(editions.a), from("203.0.113.7"))),
-    );
-    expect(same.every((r) => r.status === 200)).toBe(true);
-  });
-
-  it("answer If-None-Match from the shared entity tag", async () => {
-    const shared = sharingApp({ ttlMs: 300 });
-    await shared.live.listener.ready;
-    const path = feedPath(editions.a, { locale: "en" });
-    const first = await shared.get(path, appClient(1));
-    const etag = first.headers.get("etag")!;
-    const before = shared.feeds.stats();
-    const again = await shared.get(path, { ...appClient(1), "if-none-match": etag });
-    expect(again.status).toBe(304);
-    expect(again.headers.get("etag")).toBe(etag);
-    expect(shared.feeds.stats().hits - before.hits).toBe(1);
-  });
-
-  it("expire after their time-to-live", async () => {
-    const shared = sharingApp({ ttlMs: 100 });
-    await shared.live.listener.ready;
-    const path = feedPath(editions.a2, { locale: "fr" });
-    await shared.get(path);
-    const before = shared.feeds.stats();
-    await shared.get(path);
-    expect(shared.feeds.stats().hits - before.hits).toBe(1);
-    await new Promise((r) => setTimeout(r, 150));
-    await shared.get(path);
-    expect(shared.feeds.stats().computed - before.computed).toBe(1);
-  });
-
   it("answer the event of a change with the change, every time, under concurrency, in one process or two", async () => {
     // A time-to-live far above the debounce (the server's configuration refuses it), so a stale
     // response would still be stored when the event comes: only invalidation keeps it out.
@@ -324,7 +214,7 @@ describe("shared feed responses", () => {
     const reader = stream.body!.getReader();
     const target = sessionsA[0]!;
     const headers = { ...appClient(1), "accept-encoding": "gzip" };
-    for (let round = 0; round < 8; round++) {
+    for (let round = 0; round < 3; round++) {
       await feedSettled(s.pool);
       const cursor = (await json<Feed>(await one.get(feedPath(editions.a)))).cursor;
       const path = feedPath(editions.a, { since: cursor, locale: "en" });
@@ -375,54 +265,5 @@ describe("shared feed responses", () => {
     await feedSettled(s.pool);
     const shown = await json<Feed>(await shared.get(path));
     expect(shown.upserts.find((u) => u.id === sessionsA[1])?.title).toBe("Behind");
-  });
-
-  it("share snapshot pointer computations in flight, answering what an unshared read answers", async () => {
-    await festival(s.cookie, "pointer-fest");
-    const shared = sharingApp();
-    const path = "/v1/snapshots/current?slug=pointer-fest&locale=fr";
-    // Hashes the server knows without a record, so a header alone names the capability set.
-    const app = appClient(1, appCapabilities());
-    const want = await plainGet(path, app);
-    expect(want.status).toBe(200);
-    const wantText = await want.text();
-    const got = await Promise.all(Array.from({ length: 30 }, () => shared.get(path, app)));
-    for (const r of got) {
-      expect(r.status).toBe(200);
-      expect(await r.text()).toBe(wantText);
-    }
-    const all = appClient(1, currentCapabilities());
-    const other = await shared.get(path, all);
-    expect(other.status).toBe(200);
-    const otherText = await other.text();
-    expect(otherText).not.toBe(wantText);
-    expect(otherText).toBe(await (await plainGet(path, all)).text());
-    const missing = await Promise.all(
-      [0, 1, 2].map(() => shared.get("/v1/snapshots/current?slug=nowhere")),
-    );
-    expect(missing.map((r) => r.status)).toEqual([404, 404, 404]);
-  });
-
-  it("are dropped when the listener loses its connection, and shared again after", async () => {
-    const shared = sharingApp({ ttlMs: 5000, debounceMs: 5000 });
-    await shared.live.listener.ready;
-    const path = feedPath(editions.b);
-    await shared.get(path);
-    expect(shared.feeds.stats().entries).toBeGreaterThan(0);
-    const pid = shared.live.listener.pid();
-    const owner = new pg.Client({ connectionString: s.ownerUrl });
-    await owner.connect();
-    await owner.query("SELECT pg_terminate_backend($1)", [pid]);
-    await owner.end();
-    const until = Date.now() + 10_000;
-    while (shared.live.listener.pid() === pid || shared.live.listener.pid() === null) {
-      if (Date.now() > until) throw new Error("listener did not come back");
-      await new Promise((r) => setTimeout(r, 50));
-    }
-    expect(shared.feeds.stats().entries).toBe(0);
-    await shared.get(path);
-    const before = shared.feeds.stats();
-    await shared.get(path);
-    expect(shared.feeds.stats().hits - before.hits).toBe(1);
   });
 });

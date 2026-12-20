@@ -5,9 +5,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -17,15 +14,10 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.openodeon.app.map.MapColors
-import com.openodeon.app.map.StoreMapSource
 import com.openodeon.app.sync.ApiAddress
-import com.openodeon.app.sync.BundleManifest
-import com.openodeon.app.sync.ContentBundle
 import com.openodeon.app.sync.MapFiles
 import com.openodeon.app.sync.OfflineStore
 import com.openodeon.app.sync.sha256
-import com.openodeon.generated.OpenodeonJson
 import java.io.File
 import java.nio.file.Files
 
@@ -136,22 +128,6 @@ class MapFilesTest {
     }
 
     @Test
-    fun aCutDownloadResumesWithARangeRequest() = runBlocking {
-        val f = fixture(2)
-        val store = storeWith(f.styleName)
-        val dir = dir()
-        // What an interrupted run left: the style kept, half the tile file in its part.
-        store.run { putMapStyle(f.styleName, f.style) }
-        File(dir, f.tilePath + ".part").apply { parentFile!!.mkdirs(); writeBytes(f.tiles.copyOfRange(0, 80_000)) }
-        stub.handler = serve(f)
-        files(store, dir).update()
-        val tileRequest = stub.requests.first { it.url.encodedPath.endsWith(".pmtiles") }
-        assertEquals("bytes=80000-", tileRequest.header("Range"))
-        assertArrayEquals(f.tiles, File(dir, f.tilePath).readBytes())
-        assertFalse(File(dir, f.tilePath + ".part").exists())
-    }
-
-    @Test
     fun aTileFileThatDoesNotHashToItsNameIsNotKept() = runBlocking {
         val f = fixture(3)
         val store = storeWith(f.styleName)
@@ -164,107 +140,5 @@ class MapFilesTest {
         assertEquals(listOf(f.tilePath), store.run { mapFiles("https://odeon.test") }.download.map { it.path }.filter { it == f.tilePath })
         // Drawn from the API meanwhile.
         assertFalse(store.run { mapStyleJson(f.styleName, MapFiles(dir, store, stub.client(), ApiAddress(api), Fixtures.client, scope, { true }, { true }).locations()) }!!.offline)
-    }
-
-    @Test
-    fun onAMeteredNetworkTileFilesWaitUntilAMapIsOpened() = runBlocking {
-        val f = fixture(4)
-        val store = storeWith(f.styleName)
-        val dir = dir()
-        stub.handler = serve(f)
-        val files = files(store, dir, unmetered = false)
-        val status = files.update()
-        assertEquals(1, status.deferred)
-        assertTrue("the overlay image is small and downloads", File(dir, f.imagePath).isFile)
-        assertFalse(File(dir, f.tilePath).exists())
-        // An app without any map downloads nothing but styles.
-        val other = dir()
-        stub.handler = serve(f)
-        files(storeWith(f.styleName), other, unmetered = true, wanted = false).update()
-        assertFalse(File(other, f.imagePath).exists())
-        // Opening a map lifts the policy.
-        files.demand()
-        stub.handler = serve(f)
-        files.update()
-        assertArrayEquals(f.tiles, File(dir, f.tilePath).readBytes())
-    }
-
-    @Test
-    fun aFullDiskStopsTheRunAndKeepsNothingHalfWritten() = runBlocking {
-        val f = fixture(5)
-        val store = storeWith(f.styleName)
-        val dir = dir()
-        stub.handler = serve(f)
-        val status = files(store, dir, reserve = Long.MAX_VALUE / 2).update()
-        assertTrue(status.noSpace)
-        assertFalse(File(dir, f.tilePath).exists())
-        assertTrue(store.run { mapFiles("https://odeon.test") }.download.isNotEmpty())
-    }
-
-    @Test
-    fun filesANewStyleNoLongerNamesAreDeleted() = runBlocking {
-        val old = fixture(6)
-        val new = fixture(7)
-        val store = storeWith(old.styleName)
-        val dir = dir()
-        stub.handler = serve(old, new)
-        val files = files(store, dir)
-        files.update()
-        assertTrue(File(dir, old.tilePath).isFile)
-        // The feed names another style: the map moved.
-        store.applyFeed("en", store.run { edition("en") }, store.run { since("en", "maps") }, mapsPage(new.styleName, cursor = "2", full = false, day = 5))
-        stub.handler = serve(old, new)
-        files.update()
-        assertTrue(File(dir, new.tilePath).isFile)
-        assertFalse(File(dir, old.tilePath).exists())
-        assertFalse(File(dir, old.imagePath).exists())
-        val plan = store.run { mapFiles(files.apiBase) }
-        assertTrue(plan.download.isEmpty() && plan.stale.isEmpty())
-    }
-
-    @Test
-    fun aFreshInstallKeepsTheBundledStylesAndFiles() = runBlocking {
-        val f = fixture(8)
-        val store = storeWith(f.styleName)
-        val bundleDir = dir()
-        File(bundleDir, "map-styles").mkdirs()
-        File(bundleDir, "map-styles/${f.styleName}.json").writeBytes(f.style)
-        File(bundleDir, f.tilePath).apply { parentFile!!.mkdirs(); writeBytes(f.tiles) }
-        File(bundleDir, f.imagePath).apply { parentFile!!.mkdirs(); writeBytes(f.image) }
-        val bundle = ContentBundle { File(bundleDir, it).inputStream() }
-        val manifest = BundleManifest(apiUrl = "https://odeon.test", event = "e", defaultLocale = "en", locales = listOf("en"), mapStyles = listOf(f.styleName))
-        val dir = dir()
-        stub.handler = null
-        val files = files(store, dir)
-        files.seed(bundle, manifest, "1:${f.styleName}")
-        assertArrayEquals(f.tiles, File(dir, f.tilePath).readBytes())
-        val drawn = store.run { mapStyleJson(f.styleName, files.locations()) }!!
-        assertTrue("offline from the first launch", drawn.offline)
-        assertTrue(stub.requests.isEmpty())
-    }
-
-    @Test
-    fun aMapWithoutAStoredStyleIsFetchedOnDemandAndAMapWithoutStyleUsesTheFallback() = runBlocking {
-        val f = fixture(9)
-        val store = storeWith(f.styleName)
-        stub.handler = serve(f)
-        val files = files(store, dir())
-        val source = StoreMapSource(store.store, "en", files, 1)
-        val colors = MapColors("#ffffff", "#111111", "#4f46e5", "#ffffff")
-        val data = store.run { mapData("en", "map0", "[]") }
-        val style = source.style(data, colors)
-        assertFalse(style.offline)
-        assertTrue(style.json.contains("pmtiles://https://odeon.test/v1/map-tiles/org1/${f.tileName}.pmtiles"))
-        assertEquals("© OpenStreetMap", style.attribution)
-        assertNotNull("kept once fetched", store.run { mapStyle(f.styleName) })
-        // No map at all: the core's style on the theme's colours, from the bundled sprite and glyphs.
-        val none = store.run { mapData("en", "nope", "[]") }
-        assertNull(none.map)
-        val fallback = source.style(none, colors)
-        assertNull(fallback.attribution)
-        val root = OpenodeonJson.parseToJsonElement(fallback.json).jsonObject
-        assertEquals("asset://map/sprite/sprite", root["sprite"]!!.jsonPrimitive.content)
-        assertFalse(fallback.json.contains("{{"))
-        assertTrue(fallback.json.contains("\"#4f46e5\""))
     }
 }

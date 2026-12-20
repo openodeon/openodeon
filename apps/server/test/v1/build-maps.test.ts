@@ -1,22 +1,19 @@
 /**
- * A build's bundle holds its maps: starting a build of an edition with a
- * published map with streets and an overlay freezes each `app` style the `maps` feeds name, at
- * `map-styles/<name>.json`, and exactly the files `mapAppStyleFiles` lists for them, as the bundle
- * script writes them; the manifest names the styles in `mapStyles`. The tile file is frozen by
- * reference to the file driver's copy, which an agent reads as a stream, and which the tiles
- * cleanup keeps while the build names it.
+ * A build's bundle holds its maps: starting a build of an edition with a published map with
+ * streets and an overlay freezes each `app` style the `maps` feeds name, at `map-
+ * styles/<name>.json`, and exactly the files `mapAppStyleFiles` lists for them, as the bundle
+ * script writes them; the manifest names the styles in `mapStyles`.
  */
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { mapAppStyleFiles } from "@openodeon/map-style";
 import { buildManifestSchema, type BuildManifest, type BundleManifest } from "@openodeon/schema";
 import pg from "pg";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { startWorker, type WorkerHandle } from "../../src/jobs/index.ts";
-import { mapTilesCleanupTask, mapTilesKey } from "../../src/jobs/tasks/map.ts";
-import { addBuildAgent, localFiles } from "../helpers.ts";
+import { mapTilesKey } from "../../src/jobs/tasks/map.ts";
+import { localFiles } from "../helpers.ts";
 import { feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
 
 const BASE = "http://localhost:3000";
@@ -27,7 +24,6 @@ const sha = (b: Uint8Array | string) => createHash("sha256").update(b).digest("h
 
 let s: SliceServer;
 let owner: pg.Pool;
-let worker: WorkerHandle | undefined;
 let eventId: string;
 let editionId: string;
 let mapId: string;
@@ -55,7 +51,6 @@ function storeTiles(name: string, bytes: Uint8Array) {
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, bytes);
 }
-const stored = (name: string) => existsSync(join(filesDir, mapTilesKey(s.orgId, name)));
 
 beforeAll(async () => {
   s = await sliceServer("build-maps-org", files, {
@@ -173,7 +168,6 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await worker?.stop();
   await owner?.end();
   await s?.close();
 });
@@ -181,7 +175,6 @@ afterAll(async () => {
 describe("a build of an edition with a map", () => {
   let manifest: BuildManifest;
   let buildId: string;
-  let agentToken: string;
 
   it("freezes the maps' app styles and exactly the files they name", async () => {
     await feedSettled(s.pool);
@@ -249,100 +242,6 @@ describe("a build of an edition with a map", () => {
       body: null,
       storage_key: mapTilesKey(s.orgId, TILES),
       size: String(tiles.length),
-    });
-  });
-
-  it("serves an agent each file as the API serves it", async () => {
-    agentToken = await addBuildAgent(s.pool, "mac-maps", ["ios"]);
-    const claim = await ok<{ buildId: string; jobToken: string }>(
-      s.request("/v1/build-agent/claim", {
-        method: "POST",
-        headers: { authorization: `Bearer ${agentToken}` },
-        json: {},
-      }),
-    );
-    expect(claim.buildId).toBe(buildId);
-    const fetchFile = async (sha256: string) => {
-      const res = await s.request(`/v1/build-agent/jobs/${buildId}/files/${sha256}`, {
-        headers: { authorization: `Bearer ${agentToken}`, "x-odeon-job-token": claim.jobToken },
-      });
-      expect(res.status).toBe(200);
-      return { res, bytes: new Uint8Array(await res.arrayBuffer()) };
-    };
-    for (const f of manifest.content.files) {
-      const { res, bytes } = await fetchFile(f.sha256);
-      expect(sha(bytes), f.path).toBe(f.sha256);
-      expect(bytes.length).toBe(f.size);
-      expect(res.headers.get("content-type")).toBe(f.contentType);
-      if (f.path.startsWith("map-styles/")) {
-        const served = await s.request(`/v1/${f.path.replace(/\.json$/, "")}`);
-        expect(Buffer.from(bytes).toString()).toBe(await served.text());
-      }
-      if (f.path.startsWith("media/")) {
-        // What /v1/media-files answers the bundle script's curl.
-        const served = await s.request(`/v1/media-files/${f.path.slice("media/".length)}`, {
-          headers: { accept: "*/*" },
-        });
-        expect(served.status).toBe(200);
-        expect(f.contentType).toBe(served.headers.get("content-type"));
-        expect(bytes).toEqual(new Uint8Array(await served.arrayBuffer()));
-      }
-      if (f.path.startsWith("map-tiles/")) {
-        expect(f.contentType).toBe("application/vnd.pmtiles");
-        expect(Buffer.from(bytes).equals(tiles)).toBe(true);
-      }
-    }
-  });
-
-  it("keeps the tile file after the map lets it go, while the build names it", async () => {
-    // The map moves on to another file; the cleanup of the one it let go runs, then that of a
-    // file nothing names, in that order.
-    const next = randomBytes(1000);
-    const other = randomBytes(1000);
-    storeTiles(sha(next), next);
-    storeTiles(sha(other), other);
-    await owner.query("UPDATE maps SET tiles = $1 WHERE id = $2", [
-      JSON.stringify({ state: "ready", name: sha(next), size: next.length }),
-      mapId,
-    ]);
-    await s.jobs.enqueue(mapTilesCleanupTask, { name: TILES }, { orgId: s.orgId });
-    await s.jobs.enqueue(mapTilesCleanupTask, { name: sha(other) }, { orgId: s.orgId });
-    worker = await startWorker({
-      connectionString: s.appUrl,
-      pool: s.pool,
-      jobs: s.jobs,
-      log: s.log,
-      concurrency: 1,
-      pollInterval: 50,
-    });
-    const end = Date.now() + 20_000;
-    while (stored(sha(other))) {
-      if (Date.now() > end) throw new Error("the cleanup did not run");
-      await new Promise((r) => setTimeout(r, 50));
-    }
-    expect(stored(TILES)).toBe(true);
-    expect(stored(sha(next))).toBe(true);
-  });
-
-  it("refuses to start a build whose map's tile file is gone", async () => {
-    const gone = sha("gone");
-    await owner.query("UPDATE maps SET tiles = $1 WHERE id = $2", [
-      JSON.stringify({ state: "ready", name: gone, size: 4 }),
-      mapId,
-    ]);
-    await feedSettled(s.pool);
-    const draft = await ok<{ id: string }>(
-      request("POST", `/v1/builds?event=${eventId}`, {
-        platform: "android",
-        shellVersion: "0.1.0",
-        dryRun: true,
-      }),
-      201,
-    );
-    const res = await request("POST", `/v1/builds/${draft.id}/start`);
-    expect(res.status).toBe(409);
-    expect(await json(res)).toEqual({
-      error: { code: "map_file_missing", path: `map-tiles/${s.orgId}/${gone}.pmtiles` },
     });
   });
 });

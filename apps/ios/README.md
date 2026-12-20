@@ -18,7 +18,7 @@ scripts/run.sh shot.png                       # build, install on the pinned sim
 scripts/simulator.sh                          # the pinned simulator's udid, created when missing
 xcodegen generate                             # the Xcode project alone, after adding or removing a file
 scripts/bundle-content.sh http://localhost:3000 festival-demo   # refresh Bundle/, the content a fresh install shows
-node apps/ios/scripts/block-fixtures.ts       # (repo root) block fixtures for the goldens, after a schema change
+node apps/ios/scripts/block-fixtures.ts       # (repo root) the block fixtures the golden screens draw, after a schema change
 scripts/install-go.sh                         # openodeon Go on the iPhone connected by cable
 scripts/run-scan.sh shot.png                  # openodeon Scan on the pinned simulator (--reset: erased first)
 ```
@@ -85,12 +85,12 @@ opens; a draft it has left changes no file.
 - `OpenodeonScanTests/`: openodeon Scan's flows over the real engine and a fake server, and its
   golden images (`__Snapshots__/ScanGoldenTests/`), in the scheme `OpenodeonScan`; `test.sh` runs
   both schemes and `--quick` takes their classes alike.
-- `OpenodeonSnapshotTests/`: golden images of every block fixture and of the screens the suites
-  build, compared with `__Snapshots__/<Suite>/`. The references are valid on the pinned simulator
+- `OpenodeonSnapshotTests/`: ten golden images, compared with `__Snapshots__/<Suite>/`: two
+  screens of block fixtures that between them draw every block type (`BlockGoldenTests`, the
+  fixtures named in `scripts/block-fixtures.ts`), and one screen per suite of the others (a
+  session, a custom item, the filters, the map's sheet, My tickets, a ticket, choosing tickets). The references are valid on the pinned simulator
   only, an iPhone 16 Pro on iOS 27.2. Every suite records through `Golden.record`
   (`Golden.swift`): with `ODEON_RECORD=1` only an image that fails its comparison is written again.
-- `maestro/smoke.yaml`, `maestro/map.yaml`: flows over the bundled content, offline.
-  `maestro --device <simulator udid> test maestro/smoke.yaml`.
 
 ## Tickets
 

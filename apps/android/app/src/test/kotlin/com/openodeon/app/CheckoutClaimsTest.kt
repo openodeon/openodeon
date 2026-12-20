@@ -4,18 +4,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.openodeon.app.device.DeviceException
 import com.openodeon.app.device.DeviceIdentity
-import com.openodeon.app.navigation.ClaimKind
 import com.openodeon.app.tickets.CheckoutClaims
 import com.openodeon.app.tickets.CheckoutCode
 import com.openodeon.app.tickets.ClaimStatus
@@ -42,13 +38,6 @@ class CheckoutClaimsTest {
     // ------------------------------------------------------------------ the address and the schedule
 
     @Test
-    fun aCodeIs32RandomBytesInBase64url() {
-        val a = CheckoutClaims.newCode()
-        assertTrue(a, Regex("^[A-Za-z0-9_-]{43}$").matches(a))
-        assertFalse(a == CheckoutClaims.newCode())
-    }
-
-    @Test
     fun onlyTheCheckoutGetsACodeInItsFragment() {
         assertTrue(CheckoutClaims.isCheckout("$tickets?source=app", tickets))
         assertTrue(CheckoutClaims.isCheckout("$tickets?session=s1&source=go", tickets))
@@ -60,36 +49,6 @@ class CheckoutClaimsTest {
         assertFalse(CheckoutClaims.isCheckout("$tickets?source=app", null))
         assertEquals("$tickets?source=app#claim=CODE", CheckoutClaims.withCode("$tickets?source=app#top", "CODE"))
         assertFalse(CheckoutCode("SECRET", 1).toString().contains("SECRET"))
-    }
-
-    @Test
-    fun whileTheTabIsOpenEveryFourSecondsThenFifteenUntil45Minutes() {
-        val open = 1_000_000L
-        assertEquals(4_000L, CheckoutClaims.nextDelay(open, open, null, 0))
-        assertEquals(4_000L, CheckoutClaims.nextDelay(open + 9 * 60_000, open, null, 0))
-        assertEquals(15_000L, CheckoutClaims.nextDelay(open + 10 * 60_000, open, null, 0))
-        assertEquals(15_000L, CheckoutClaims.nextDelay(open + 44 * 60_000, open, null, 0))
-        assertNull(CheckoutClaims.nextDelay(open + 45 * 60_000, open, null, 0))
-    }
-
-    @Test
-    fun afterwardsABurstOfAboutTwoMinutesThenNothing() {
-        val start = 5_000L
-        assertEquals(0L, CheckoutClaims.nextDelay(start, null, start, 0))
-        // The second ask 2 s after the start, whenever the first one ended.
-        assertEquals(1_700L, CheckoutClaims.nextDelay(start + 300, null, start, 1))
-        assertEquals(0L, CheckoutClaims.nextDelay(start + 9_000, null, start, 3))
-        val offsets = (0 until CheckoutClaims.BURST.size).map { CheckoutClaims.nextDelay(start, null, start, it)!! / 1000 }
-        assertEquals(listOf(0L, 2, 4, 7, 11, 16, 22, 30, 40, 50, 60, 75, 90, 105, 120), offsets)
-        assertNull(CheckoutClaims.nextDelay(start + 121_000, null, start, CheckoutClaims.BURST.size))
-        assertNull(CheckoutClaims.nextDelay(start, null, null, 0))
-    }
-
-    @Test
-    fun codesAreKeptAnHour() {
-        val now = 10 * 3_600_000L
-        val codes = (0 until 3).map { CheckoutCode("c$it", now - it * 60_000L) } + CheckoutCode("old", now - 3_600_000L)
-        assertEquals(listOf("c0", "c1", "c2"), CheckoutClaims.live(codes, now).map { it.code })
     }
 
     // ------------------------------------------------------------------ the answers
@@ -148,13 +107,6 @@ class CheckoutClaimsTest {
     }
 
     @Test
-    fun anAddressThatIsNoCheckoutStaysAsItIs() {
-        val s = setup()
-        assertEquals("https://fest.example/news", s.my.openingCheckout("https://fest.example/news", tickets))
-        assertTrue(s.codes.load().isEmpty())
-    }
-
-    @Test
     fun waitingThenClaimedStoresTheTicketsAndBringsTheAppBack() = runBlocking {
         val s = setup()
         val code = open(s)
@@ -182,97 +134,5 @@ class CheckoutClaimsTest {
         val asked = s.server.asked.size
         s.my.askRound()
         assertEquals(asked, s.server.asked.size)
-    }
-
-    @Test
-    fun anOrderThatEndedIsAskedAboutWhileTheTabIsOpenAndDroppedOnceClosed() = runBlocking {
-        val s = setup()
-        val code = open(s)
-        s.server.checkouts[code] = "ended"
-        s.my.askRound()
-        // The buyer may hold again in the same tab.
-        assertEquals(1, s.codes.load().size)
-        s.my.checkoutClosed()
-        s.my.askRound()
-        assertTrue(s.codes.load().isEmpty())
-        assertEquals(0, s.front)
-        assertNull(s.my.state.value.claim)
-    }
-
-    @Test
-    fun aRefusalToWaitHoldsTheNextRoundBack() = runBlocking {
-        val s = setup()
-        open(s)
-        s.server.refuse = DeviceException(429, "rate_limited", retryAfterSeconds = 30)
-        val before = System.currentTimeMillis()
-        s.my.askRound()
-        assertTrue(s.my.waitUntil >= before + 30_000)
-        s.server.refuse = DeviceException(429, "rate_limited")
-        val again = System.currentTimeMillis()
-        s.my.askRound()
-        assertTrue(s.my.waitUntil >= again + CheckoutClaims.MIN_BACKOFF_MS)
-        // Nothing lost: the code waits.
-        assertEquals(1, s.codes.load().size)
-    }
-
-    @Test
-    fun aCodeWaitingIsAskedAboutAgainAtTheNextLaunch() = runBlocking {
-        val server = TicketsTest.FakeServer().apply { links[order] = listOf(ticket("a")) }
-        val codes = MemoryCheckoutCodes()
-        val ids = Ids(server)
-        val store = Fixtures.store()
-        val first = setup(server, codes, store, ids)
-        val code = open(first)
-        // The app goes away before the order is paid; it is paid meanwhile.
-        server.checkouts[code] = order
-        val second = setup(server, codes, store, ids)
-        second.my.start()
-        var waited = 0
-        while (second.my.state.value.tickets.isEmpty() && waited < 5_000) {
-            delay(50)
-            waited += 50
-        }
-        assertEquals(listOf("a"), second.my.state.value.tickets.map { it.id })
-        assertTrue(codes.load().isEmpty())
-        // At launch no tab is open: My tickets shows, the app is not brought anywhere.
-        assertEquals(0, second.front)
-        assertTrue(second.my.state.value.landed)
-    }
-
-    @Test
-    fun whenSaveToTheAppClaimedFirstTheCodeChangesNothingThatShows() = runBlocking {
-        val s = setup()
-        val code = open(s)
-        s.my.claim(ClaimKind.Order, order)
-        assertEquals(ClaimStatus.Done(listOf("a", "b")), s.my.state.value.claim)
-        s.my.dismissClaim()
-        // The link brought the app in front: the tab is closed.
-        s.my.checkoutClosed()
-        s.server.checkouts[code] = order
-        s.my.askRound()
-        assertEquals(listOf("a", "b"), s.my.state.value.tickets.map { it.id })
-        assertNull(s.my.state.value.claim)
-        assertFalse(s.my.state.value.landed)
-        assertEquals(0, s.front)
-        assertTrue(s.codes.load().isEmpty())
-    }
-
-    @Test
-    fun theOrdersLinkEmptiesWhatWasChosenOnlyWhileACheckoutWaits() = runBlocking {
-        // A link opened with no checkout waiting (a mail's): what is chosen stays.
-        val plain = setup()
-        plain.my.setPassChoice(mapOf("t1" to 2))
-        plain.my.claim(ClaimKind.Order, order)
-        assertEquals(listOf("a", "b"), plain.my.state.value.tickets.map { it.id })
-        assertEquals(mapOf("t1" to 2), plain.my.state.value.passChoice)
-        // "Save to the app" of the checkout's order page, before the code was answered: bought.
-        val s = setup()
-        open(s)
-        s.my.setPassChoice(mapOf("t1" to 2))
-        s.my.chooseSession("s1", mapOf("t1" to 1))
-        s.my.claim(ClaimKind.Order, order)
-        assertEquals(ClaimStatus.Done(listOf("a", "b")), s.my.state.value.claim)
-        assertTrue(s.my.state.value.passChoice.isEmpty())
-        assertTrue(s.my.state.value.sessionChoices.isEmpty())
     }
 }

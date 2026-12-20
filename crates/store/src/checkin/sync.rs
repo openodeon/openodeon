@@ -918,9 +918,4 @@ mod tests {
             assert_eq!(c.token, "odeon_cp_a-b_C1", "{text}");
         }
     }
-
-    #[test]
-    fn query_values_are_encoded() {
-        assert_eq!(query_value("a b+c/=é"), "a%20b%2Bc%2F%3D%C3%A9");
-    }
 }

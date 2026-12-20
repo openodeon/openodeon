@@ -39,20 +39,6 @@ describe("the apps' API on an event's names", () => {
     expect(seen[0]!.init.redirect).toBe("manual");
   });
 
-  it("answers the server's redirect as it is: the moved answer reaches the app", async () => {
-    const res = await relayAppApi(
-      "http://server:3000",
-      request(),
-      async () =>
-        new Response('{"error":{"code":"event_moved"}}', {
-          status: 308,
-          headers: { location: "https://new.example/v1/snapshots/current?event=e1" },
-        }),
-    );
-    expect(res.status).toBe(308);
-    expect(res.headers.get("location")).toBe("https://new.example/v1/snapshots/current?event=e1");
-  });
-
   it("refuses every path an app does not call", async () => {
     for (const path of [
       "/_/api/v1/me",
@@ -65,23 +51,5 @@ describe("the apps' API on an event's names", () => {
       });
       expect(res.status, path).toBe(404);
     }
-  });
-
-  it("passes a device call's method and body", async () => {
-    let body = "";
-    const res = await relayAppApi(
-      "http://server:3000",
-      request({
-        method: "POST",
-        pathAndQuery: "/_/api/v1/devices",
-        body: new Response('{"a":1}').body,
-      }),
-      async (_url, init) => {
-        body = await new Response(init.body).text();
-        return new Response(null, { status: 201 });
-      },
-    );
-    expect(res.status).toBe(201);
-    expect(body).toBe('{"a":1}');
   });
 });

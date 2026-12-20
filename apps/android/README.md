@@ -8,10 +8,10 @@ rounds and the live channel.
 ## Commands
 
 ```sh
-scripts/test.sh                       # AAR if missing, host core, detekt (detekt.yml), unit tests, golden check, debug APK (CI runs this)
+scripts/test.sh                       # host core and its bindings, detekt (detekt.yml), unit tests, golden check, license gate; no AAR, no APK (CI runs this)
 scripts/test.sh --record              # re-record the golden images (review the PNGs before committing)
 scripts/test.sh --quick FilterGoldenTest   # only the named test classes, golden images compared (about 10 s); ODEON_RECORD=1 records them
-scripts/test.sh --maestro             # install the debug APK on the standard emulator and run maestro/ offline
+scripts/test.sh --maestro             # AAR if missing, install the debug APK on the standard emulator and run maestro/ offline
 scripts/run.sh shot.png               # build, install on the standard emulator, start, screenshot (--demo: against `pnpm demo`)
 scripts/emulator.sh                   # the standard emulator's serial, created and started when needed (AVD "openodeon", Pixel 6, API 36)
 ./gradlew :app:installDebug -PapiUrl=http://10.0.2.2:3000 -Pevent=5adb5d25-9de6-45f9-992c-8ec6772c2dd5   # against `pnpm demo` (chanclachella's id)
@@ -28,7 +28,7 @@ adb shell am start -a android.intent.action.VIEW -d "openodeon-go://open?link=ht
 Toolchain: Gradle 9.8.1 (wrapper) on JDK 17, AGP 9.4.1 with its built-in Kotlin, Kotlin 2.4.21, Compose BOM
 2026.09.00, kotlinx-serialization 1.11.0, OkHttp 5.5.0, Coil 3.6.3, Media3 1.11.1, androidx.browser
 1.10.0, the system's `android.webkit.WebView` (a form's page), MapLibre Native 13.6.1, ZXing core 3.5.3 (Apache-2.0, a ticket's QR code; R8 keeps its encoder alone), Play Install Referrer 2.2 (a tenant with link hosts only), JNA 5.19.1, Robolectric 4.17 (SDK 34), Roborazzi 1.77.0. `ANDROID_HOME` or
-`local.properties` with `sdk.dir`; the Rust toolchain from `rust-toolchain.toml` and cargo-ndk for the AAR.
+`local.properties` with `sdk.dir`; the Rust toolchain from `rust-toolchain.toml`, and cargo-ndk for the AAR (an APK needs it, the tests do not).
 
 Gradle properties: `versionName` and `versionCode` (gradle.properties), for development `-PapiUrl` and
 `-Pevent` (an event id; replace the bundle manifest's), `-Ptenant=<dir>` (the tenant seam, `app/tenant.gradle`)
@@ -52,6 +52,7 @@ view's iOS counterpart is: [`../DEVELOPING.md`](../DEVELOPING.md).
 | `packages/map-style/assets/{sprite,glyphs}` | the map's SDF sprite and glyphs, copied into the APK's `map/` assets at build time (`mapAssets`) | `@openodeon/map-style` |
 | `crates/bindings-uniffi/build/android/OpenodeonCore.aar` | the Rust core and store with their Kotlin bindings | `crates/bindings-uniffi/scripts/build-aar.sh` |
 | `target/debug/libopenodeon_ffi.{dylib,so}` | the core for the JVM tests | `cargo build -p openodeon-bindings-uniffi` |
+| `build/core-bindings` | the core's Kotlin bindings as sources, which the tests' build compiles in place of the AAR (`-PcoreBindings`) | `scripts/test.sh` |
 
 Every user-facing string is an `R.string` / `R.plurals` from `generated/res` (`app.search.placeholder` is
 `R.string.app_search_placeholder`); `pnpm i18n:check` maps them back to catalog ids. The
@@ -355,12 +356,11 @@ runs its tests, compares its goldens and gates its licenses with the app's.
 - **Debug builds** take a code as if the camera read it (pairing or a ticket):
   `adb shell am start -n com.openodeon.scan/.ScanActivity --es scan '<text>'`. A release build ignores it.
 - **Tests** (`scan/src/test`): `ScanFlowTest` drives the controller over the real engine (the host
-  core through the Kotlin bindings) against a fake server: pairing and its errors, an invite link (on the pairing screen, on a paired
-  scanner, while the store opens), an online answer,
-  a timeout decided on the device and uploaded under the same nonce, local-first after three misses
-  and the offline switch, undo, counts, a revoked device back on pairing without its token, and the
-  token never in the store file. `golden/ScanGoldenTest` (Roborazzi): every kind of result, pairing,
-  the lists, the scanner offline, the device and search, in `scan/src/test/snapshots/`.
+  core through the Kotlin bindings) against a fake server: pairing, an invite link on a paired
+  scanner, an online answer, a timeout decided on the device and uploaded under the same nonce, a
+  revoked device back on pairing without its token, and the token never in the store file.
+  `golden/ScanGoldenTest` (Roborazzi): a ticket already used and the lists, in
+  `scan/src/test/snapshots/`.
 - The launcher icon is the openodeon symbol on green (`res/drawable/scan_launcher_foreground.xml`).
   Not built: an install script for a phone (`scripts/run-scan.sh` is the emulator's).
 
@@ -485,68 +485,35 @@ is public, its key, its title and its button's label.
 
 ## Tests (`app/src/test`)
 
-- `SyncTest`: seeding every locale and feed once, offline, the caps retry, cursors and deltas, a refused
-  snapshot, a new one, live events, a round asked for while another hangs (the foreground miss), call
-  cancellation, the network callback, a forced update across restarts, the language switch, favorites,
-  a participant's and a place's sessions by the core query.
-- `DeviceTest`: the proof of work, registration, favorites written before it uploaded once under the
-  install id, a crash mid-switch, `401` and registering again, offline toggles, the server's newer entry,
-  a toggle during an upload, batches of 500, refused entries, the profile `PATCH`, the
-  HTTP client's requests and errors.
-- `NotificationTest`: push payloads for every link kind and unknown versions and kinds, links resolved
-  against the bundle and opened through the navigator (a custom item's included), deep links (the
-  collection form and its key's checks), app links (every target, the home, hosts and their case,
-  look-alike paths, a link path with an event id, percent-encoding), the grammar shared with iOS and
-  the server (ids, segment counts, the lenient forms), an item's shared app link, the install
-  referrer's `odeon_link`, a tapped link winning over it, and the first-launch read (a link, none, a
-  failure, a hang, a late answer, once),
-  reminder rules and scheduling.
-- `LogicTest`: gates, kill switches, the shared moment vectors, theme mapping and motion, the registry
-  against `Capabilities` and lenient decoding, feeds, festival days, timetable lanes, a session row's place,
-  a lineup row's next performance, links, markdown, media, navigation.
-- `FormTest`: the page's address from each shape of `formsUrl` and none without it (the bundle
-  names none), a debug build's `localhost`; the rules as tables of addresses (the page exactly:
-  the host's case and port, a trailing dot, a user, a backslash, `%2e%2e`, the key's case; the
-  post of the page's own shape only); what one load does (a tapped link out, nothing without a
-  tap or after a redirect, a redirect to the same page on another host followed, any other
-  navigation before the page has drawn a failure, a redirect to itself, frames, a main-frame
-  request that is not the form's refused, `404`/`410` missing); the client leaves
-  `onReceivedSslError` alone; a `form` link resolving and not, the kill switch, the `forms` feed
-  a block or a link brings and the bundle's read with this build's types; the card and its
-  button drawn (Robolectric), nothing drawn for a missing form or without an address; and the
-  sheet: the screen under it not shown again, the web view's address and settings, a link out
-  handed to the opener, a failed page and "Try again", "not found", the web view hidden from
-  TalkBack while not shown, an untouched form closing at once, a form with answers asking on
-  Close, Back and the sheet's dismissal, and the web view kept through a new configuration.
-- `TicketsTest`: buyers' links in both forms and the bad tokens and the referrer they refuse, a token never in a link's text, a claim through the store under an identity registered on the way, a link kept offline and claimed later, a busy server and refusals, `401` and registering again, revoked links and removal, a rebuilt store restored, the availability kept offline, the groups, a session's button, the `sale` style's cards, and the QR code read back by ZXing's reader with its quiet zone.
-- `GoTest`: preview links in both forms, http and https, path prefixes and junk; the draft client's 200,
-  ETag mismatch, 304, 401/404/410 and caps retry; the draft as a round's snapshot through the store,
-  `draft` events and an expired link.
-- `StringsTest` (Robolectric): the generated strings and plurals in every locale, and the platform's
-  abbreviated lengths (`Formats.duration`).
-- `SearchTest`: what a search result row shows for a session, a participant, an article, a partner,
-  a question and a custom item; sections in order, custom collections by name.
-- `LauncherIconTest`: the tenant's adaptive launcher icon (`app/tenant/LauncherIcon.java`), opaque tiles
-  and icons on a colour, and the resources it writes.
-- `CollectionTest`: the feeds a collection block and a map's custom features make a round read; a
-  block's query and its collection's definition resolved over the fixtures and over the store seeded
-  offline from a bundle; presentation, ref names, an item without its definition; what a card shows
-  of its values in two locales; a map feature's custom item and where its "See details" leads; an
-  item's screen (every field, refs that open, a title from the collection); a link's collection read
-  in a round the snapshot does not need, and a key the server does not have.
-- `MapTest`: the sheet's rows, chips and search, map links and routes, the shared map link in both forms, the fallback style against the
-  shared vectors, the camera, attribution, the feeds a map reads. `MapFilesTest`: styles and files kept,
-  resuming, a bad hash, the metered policy, a full disk, stale files, the bundle.
-- `golden/BlockGoldenTest` (Roborazzi): every block fixture, one image per type, in en, en dark and de,
-  in `src/test/snapshots/blocks/`, and one more per type (`-venue`) of the fixtures marked `venue`,
-  with the event as a venue. `golden/CollectionGoldenTest`: `collection@1` over
-  `resources/collections/exhibitors.json` (every role and kind of field), both variants, at the
-  largest font size, in `src/test/snapshots/collection/`. `golden/MapGoldenTest`: the
-  map screen's sheet over the stand-in, a custom item's included, in `src/test/snapshots/map/`.
-  `golden/TicketGoldenTest`: the `sale` style, My tickets (and empty, and at twice the font size), a ticket, a cancelled one, a pass with its bookings, and a session's button, tickets and booking in each state, in `src/test/snapshots/tickets/`.
-  `golden/CollectionItemGoldenTest`: a custom item's screen with every kind of field, one without a
-  picture and a missing one, at twice the font size, in
-  `src/test/snapshots/collection-item/`.
+What only this app's Kotlin can show, a few cases each. Business rules are the server's API tests';
+the store, sync's rules and decoding are the Rust crates' tests.
+
+- `SyncTest`, `ResilienceTest`, `ApiAddressTest`: a first launch seeded from the bundle, offline,
+  cursors and deltas, a refused snapshot, a new one, a forced update across a restart; a store that
+  does not open, a suspended organization, which notifications open outside targets; an install
+  that moves to another address, an `http` offer refused, the fallback to the built address.
+- `DeviceTest`: registration, favorites toggled offline and uploaded, the server's newer entry, `401`.
+- `NotificationTest`, `NotificationAskTest`: push payloads, links resolved to what the app holds, deep
+  links and app links, the grammar shared with iOS and the server, reminders for favorite
+  sessions; when the app asks for notifications.
+- `LogicTest`: kill switches, the registry against `Capabilities`, a block that does not decode,
+  festival days after midnight, a schedule's days, the timetable's shared vectors, links, tabs and
+  back stacks.
+- `TicketsTest`, `CheckoutClaimsTest`: bad tokens, a token never in a link's text, a claim, one made
+  offline, revoked links, tickets never wiped by an identity that knows none, a state that is never
+  sold, a choice's total, the QR code read back; the checkout's code and its claim.
+- `FormTest` (Robolectric): what the form's web view may load, post and open, a certificate the
+  system does not trust, the sheet, and the question before answers are discarded.
+- `GoTest`: preview links, a draft whose body does not hash to its ETag, the draft as a round's snapshot.
+- `InsightsTest`, `PromoTest`: counting only after a yes, the switch off, a send; a promo's draws
+  against the shared vectors, a tap's click and an impression counted once.
+- `FiltersTest`, `ThemeForegroundsTest`: the vectors shared with the other clients.
+- `MapFilesTest`: a map's style and files kept for offline, a file that does not hash to its name.
+- `golden/` (Roborazzi), ten images in `src/test/snapshots/`: `BlockGoldenTest` (the schedule,
+  the lineup in dark, the first fixture of every other block type as one screen), `FontGoldenTest` (a theme's
+  family), `TicketGoldenTest` (My tickets, a session's ticket parts in each state),
+  `CollectionItemGoldenTest` (a custom item's screen), `FilterGoldenTest` (a filter's sheet),
+  `MapGoldenTest` (the map screen's sheet).
 - `maestro/smoke.yaml`: offline from the bundle through tabs, a participant, a favorite and search.
   `maestro/map.yaml`: offline, a place's "See on map", the sheet's list, a feature picked from it and
   its page.

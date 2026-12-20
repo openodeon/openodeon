@@ -1,15 +1,13 @@
 /**
- * Real installs for the end-to-end tests: Postgres 17 in Docker (a container named `adm-e2e-pg-*`
+ * A real install for the end-to-end tests: Postgres 17 in Docker (a container named `adm-e2e-pg-*`
  * on a free loopback port), the migrate step, an owner and an organization written as `odeon init`
  * does, and a server process (`apps/server/src/main.ts`) serving the built admin at /admin.
  *
- * There are several installs, so that spec files run side by side without reading each other's
- * rows or sign-in codes: one database each in the one Postgres, copied from the migrated first,
- * and one server each. A worker has its own, and the specs that build on each other's data
- * (CHAIN) share one more, which they use one after the other.
+ * The run has one install: global-setup.ts starts it and puts its address in ADMIN_E2E_BASE_URL
+ * and its log file in ADMIN_E2E_LOG_FILE. Each spec makes an event of its own in it.
  *
- * With ADMIN_E2E_BASE_URL set, the tests run against an install that is already up (the Compose
- * test), and read sign-in codes with the command in ADMIN_E2E_LOGS_CMD.
+ * With ADMIN_E2E_BASE_URL set beforehand, the tests run against an install that is already up
+ * (the Compose test), and read sign-in codes with the command in ADMIN_E2E_LOGS_CMD.
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -17,19 +15,16 @@ import { createWriteStream, existsSync, mkdtempSync, readFileSync } from "node:f
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "@playwright/test";
 
 export const repo = join(import.meta.dirname, "..", "..", "..");
 
-export interface StackInfo {
+export interface LocalStack {
   baseUrl: string;
   ownerEmail: string;
   orgSlug: string;
-  orgName: string;
-  /** Where the server writes its log (local stack only). */
-  logFile?: string;
-  /** The Postgres container (local stack only). */
-  container?: string;
+  /** Where the server writes its log. */
+  logFile: string;
+  stop: () => Promise<void>;
 }
 
 const sh = (cmd: string, args: string[], input?: string) =>
@@ -66,36 +61,7 @@ async function waitFor(check: () => boolean | Promise<boolean>, what: string, ms
   }
 }
 
-export interface LocalStack extends StackInfo {
-  stop: () => Promise<void>;
-}
-
-/**
- * The spec files that build on each other's data, in the order they run (playwright.config.ts
- * makes each a project that depends on the one before): admin.spec.ts makes summer-fest, the next
- * two fill it, and the last two read every screen of it.
- */
-export const CHAIN = ["admin", "organizer", "program", "pseudo", "screens"];
-
-/** The install the running test uses: its address, and where its server logs. */
-export function install(): { baseUrl: string; logFile?: string } {
-  const stacks = process.env.ADMIN_E2E_STACKS;
-  if (!stacks) return { baseUrl: process.env.ADMIN_E2E_BASE_URL! };
-  const all = JSON.parse(stacks) as { baseUrl: string; logFile: string }[];
-  const info = test.info();
-  // The chain's install is the last one; a worker's is the one of its number.
-  return all[CHAIN.includes(info.project.name) ? all.length - 1 : info.parallelIndex]!;
-}
-
 export async function startStack(): Promise<LocalStack> {
-  const { stacks, stop } = await startStacks(1);
-  return { ...stacks[0]!, stop };
-}
-
-/** `count` installs on one Postgres, and what stops them all. */
-export async function startStacks(
-  count: number,
-): Promise<{ stacks: StackInfo[]; stop: () => Promise<void> }> {
   const tag = randomBytes(3).toString("hex");
   // ADMIN_E2E_PREFIX names the container when several worktrees share one Docker.
   const container = `${process.env.ADMIN_E2E_PREFIX ?? "adm"}-e2e-pg-${tag}`;
@@ -118,9 +84,6 @@ export async function startStacks(
     "-p",
     "127.0.0.1::5432",
     "postgres:17",
-    // Every install's server keeps a pool of its own.
-    "-c",
-    "max_connections=500",
   ]);
   const stopPg = () => {
     try {
@@ -155,28 +118,6 @@ export async function startStacks(
     .split("\n")[0]!
     .split(":")
     .at(-1)!;
-  const psql = (database: string, sql: string) =>
-    sh(
-      "docker",
-      [
-        "exec",
-        "-i",
-        container,
-        "psql",
-        "-v",
-        "ON_ERROR_STOP=1",
-        "-U",
-        "odeon_owner",
-        "-d",
-        database,
-      ],
-      sql,
-    );
-  const started: LocalStack[] = [];
-  const stop = async () => {
-    await Promise.all(started.map((s) => s.stop()));
-    stopPg();
-  };
   try {
     const ownerUrl = `postgres://odeon_owner:${ownerPassword}@127.0.0.1:${pgPort}/openodeon`;
     execFileSync("bun", [join(repo, "packages/db/scripts/migrate.ts")], {
@@ -189,8 +130,20 @@ export async function startStacks(
       stdio: "pipe",
     });
     const ids = { user: newId(), org: newId(), member: newId() };
-    psql(
-      "openodeon",
+    sh(
+      "docker",
+      [
+        "exec",
+        "-i",
+        container,
+        "psql",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-U",
+        "odeon_owner",
+        "-d",
+        "openodeon",
+      ],
       `BEGIN;
 INSERT INTO users (id, name, email, email_verified) VALUES ('${ids.user}', 'owner', '${OWNER_EMAIL}', false);
 INSERT INTO organizations (id, name, slug, created_at) VALUES ('${ids.org}', '${ORG_NAME}', '${ORG_SLUG}', now());
@@ -198,63 +151,48 @@ INSERT INTO members (id, organization_id, user_id, role, created_at) VALUES ('${
 INSERT INTO instance_admins (user_id) VALUES ('${ids.user}');
 COMMIT;`,
     );
-    // The other installs' databases are copies of the first, made before any server connects.
-    const databases = ["openodeon"];
-    for (let i = 1; i < count; i++) {
-      databases.push(`openodeon_${i}`);
-      psql("postgres", `CREATE DATABASE openodeon_${i} TEMPLATE openodeon;`);
-    }
-    const servers = await Promise.allSettled(
-      databases.map((database) =>
-        startServer({
-          container,
-          databaseUrl: `postgres://odeon_server:${appPassword}@127.0.0.1:${pgPort}/${database}`,
-        }),
-      ),
+    const server = await startServer(
+      `postgres://odeon_server:${appPassword}@127.0.0.1:${pgPort}/openodeon`,
     );
-    for (const s of servers) if (s.status === "fulfilled") started.push(s.value);
-    const failed = servers.find((s) => s.status === "rejected");
-    if (failed) throw failed.reason;
+    return {
+      ...server,
+      stop: async () => {
+        await server.stop();
+        stopPg();
+      },
+    };
   } catch (e) {
-    await stop();
+    stopPg();
     throw e;
   }
-  return { stacks: started.map(({ stop: _, ...info }) => info), stop };
 }
 
 const ORG_SLUG = "e2e-fest";
 const ORG_NAME = "E2E Fest";
 const OWNER_EMAIL = "owner@e2e.test";
 
-/** A server process on its own database, files and port. */
-async function startServer(o: { container: string; databaseUrl: string }): Promise<LocalStack> {
-  const { container } = o;
+/** The server process, on files and a port of its own. */
+async function startServer(databaseUrl: string): Promise<LocalStack> {
   const port = await freePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const dir = mkdtempSync(join(tmpdir(), "adm-e2e-"));
   const logFile = join(dir, "server.log");
   const log = createWriteStream(logFile);
-  // The URL import test fetches from a server on this machine, which the server refuses.
-  const allowLocal = join(import.meta.dirname, "allow-local-fetch.ts");
   const server: ChildProcess = spawn(
     "bun",
-    ["--no-env-file", "--preload", allowLocal, join(repo, "apps/server/src/main.ts")],
+    ["--no-env-file", join(repo, "apps/server/src/main.ts")],
     {
       env: {
         ...process.env,
         NODE_ENV: "test",
         ODEON_CONFIG_VERSION: "1",
-        ODEON_DATABASE_URL: o.databaseUrl,
+        ODEON_DATABASE_URL: databaseUrl,
         ODEON_BASE_URL: baseUrl,
         ODEON_PORT: String(port),
         ODEON_AUTH_SECRET: randomBytes(24).toString("hex"),
         ODEON_SECRETS_KEY: randomBytes(32).toString("hex"),
         ODEON_FILES_DIR: join(dir, "files"),
         ODEON_SMTP_URL: "",
-        // Where preview links point: the journey spec opens their path on startSite().
-        ODEON_SITE_URL: "http://site.e2e.test",
-        // Push notifications complete without APNs or FCM credentials (the fake transport).
-        ODEON_PUSH_TRANSPORT: "fake",
         ODEON_SIGN_IN_LIMITS: "false",
       },
       stdio: ["ignore", "pipe", "pipe"],
@@ -275,21 +213,13 @@ async function startServer(o: { container: string; databaseUrl: string }): Promi
       `${(e as Error).message}\n${existsSync(logFile) ? readFileSync(logFile, "utf8") : ""}`,
     );
   }
-  return {
-    baseUrl,
-    ownerEmail: OWNER_EMAIL,
-    orgSlug: ORG_SLUG,
-    orgName: ORG_NAME,
-    logFile,
-    container,
-    stop,
-  };
+  return { baseUrl, ownerEmail: OWNER_EMAIL, orgSlug: ORG_SLUG, logFile, stop };
 }
 
-/** What the server of the running test's install logged so far. */
+/** What the install's server logged so far. */
 function serverLog(): string {
   if (process.env.ADMIN_E2E_LOGS_CMD) return sh("sh", ["-c", process.env.ADMIN_E2E_LOGS_CMD]);
-  const { logFile } = install();
+  const logFile = process.env.ADMIN_E2E_LOG_FILE;
   return logFile && existsSync(logFile) ? readFileSync(logFile, "utf8") : "";
 }
 
@@ -318,10 +248,9 @@ export function codesSent(email: string): number {
     .filter((l) => l.includes('"auth.otp"') && l.includes(`"${email}"`)).length;
 }
 
-export interface SiteProcess {
+interface SiteProcess {
   /** The site's address: `http://127.0.0.1:{port}`. */
   url: string;
-  logFile: string;
   stop: () => Promise<void>;
 }
 
@@ -369,5 +298,5 @@ export async function startSite(o: { apiUrl: string; event: string }): Promise<S
     await stop();
     throw new Error(`${(e as Error).message}\n${readFileSync(logFile, "utf8")}`);
   }
-  return { url, logFile, stop };
+  return { url, stop };
 }

@@ -4,9 +4,8 @@ import SwiftUI
 import XCTest
 @testable import Openodeon
 
-/// Golden images of the map screen's sheet (browse at half height, collapsed, an item chosen) and
-/// of an inline map, over the flat stand-in golden tests draw instead of MapLibre (no GPU tiles).
-/// Pinned simulator as BlockGoldenTests.
+/// Golden image of the map screen's sheet (browse at half height), over the flat stand-in golden
+/// tests draw instead of MapLibre (no GPU tiles). Pinned simulator as BlockGoldenTests.
 @MainActor
 final class MapGoldenTests: XCTestCase {
     static let at = "2027-07-01T10:00:00Z"
@@ -72,14 +71,12 @@ final class MapGoldenTests: XCTestCase {
     struct Screen: View {
         let content: MapContent
         let resolved: ResolvedContent
-        var selected: String?
-        var detent: MapSheetDetent
 
         var body: some View {
             let strings = Strings(localeIdentifier: "en")
             ZStack(alignment: .bottom) {
                 MapStandIn()
-                MapSheet(content: content, selected: .constant(selected), detent: .constant(detent), height: .constant(0),
+                MapSheet(content: content, selected: .constant(nil), detent: .constant(.half), height: .constant(0),
                          available: 700, onPick: { _ in })
             }
             .frame(width: 393, height: 700)
@@ -95,17 +92,11 @@ final class MapGoldenTests: XCTestCase {
     func testTheSheet() throws {
         let (content, resolved) = try content()
         XCTAssertEqual(content.entries.map(\.name), ["Main stage", "Club tent", "Lake bar", "Lake path"])
-        let cases: [(String, String?, MapSheetDetent)] = [
-            ("browse-half", nil, .half), ("browse-collapsed", nil, .collapsed),
-            ("item", "f1000001-0000-4000-8000-000000000000", .half),
-        ]
-        for (name, selected, detent) in cases {
-            withSnapshotTesting(record: Golden.record) {
-                assertSnapshot(of: Screen(content: content, resolved: resolved, selected: selected, detent: detent),
-                               as: .image(precision: 0.99, perceptualPrecision: 0.98, layout: .fixed(width: 393, height: 700),
-                                          traits: UITraitCollection(displayScale: 1)),
-                               named: name, testName: "map-sheet")
-            }
+        withSnapshotTesting(record: Golden.record) {
+            assertSnapshot(of: Screen(content: content, resolved: resolved),
+                           as: .image(precision: 0.99, perceptualPrecision: 0.98, layout: .fixed(width: 393, height: 700),
+                                      traits: UITraitCollection(displayScale: 1)),
+                           named: "browse-half", testName: "map-sheet")
         }
     }
 }

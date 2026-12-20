@@ -1,9 +1,8 @@
 // Writes app/src/test/resources/fixtures/en.json: the schema's block fixtures (packages/schema,
 // `defineBlock` fixtures) as an app snapshot of the default locale carries them, and the fixture
 // entities as the feeds serve them at the fixture's "now" (Saturday of the fixture festival,
-// 14:00 in Paris). The golden tests render every block fixture from it; German falls back to
-// this English content, as a feed's locale chain does. `venue` holds what a fixture marked `venue`
-// renders with: the event as a venue with its seasons, and its shows beside the edition's sessions.
+// 14:00 in Paris). The golden tests draw blocks from it. A fixture marked `venue`, which renders
+// with the event as a venue, is left out.
 //
 //   node apps/android/scripts/export-fixtures.ts        (from the repository root)
 //
@@ -42,9 +41,7 @@ import {
   fixturePlaces,
   fixturePromoEntries,
   fixturePromos,
-  fixtureSeasons,
   fixtureSessions,
-  fixtureVenueSessions,
   fixtureTags,
   fixtureTicketTypes,
   fixtureCategories,
@@ -255,34 +252,15 @@ const blocks = blockRegistry
   .all()
   .filter((def) => def.surfaces.includes("app") && !NOT_RENDERED.has(def.type))
   .flatMap((def) =>
-    def.fixtures.map((f) => ({
-      name: f.name,
-      type: def.type,
-      block: wire(f.block as unknown as Json),
-      ...(f.venue ? { venue: true } : {}),
-    })),
+    def.fixtures
+      .filter((f) => !f.venue)
+      .map((f) => ({ name: f.name, type: def.type, block: wire(f.block as unknown as Json) })),
   );
-
-const { startsOn: _startsOn, endsOn: _endsOn, ...dateless } = event;
-const venue = {
-  event: {
-    ...dateless,
-    name: "Demo Festival",
-    perpetual: true,
-    seasons: Object.fromEntries(
-      fixtureSeasons.map((s) => [
-        s.id,
-        { name: pick(s.name), startsOn: s.startsOn, endsOn: s.endsOn },
-      ]),
-    ),
-  },
-  sessions: sessionItems(fixtureVenueSessions),
-};
 
 const out = join(import.meta.dirname, "../app/src/test/resources/fixtures/en.json");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(
   out,
-  `${JSON.stringify({ now: NOW.toISOString(), event: { ...event, name: "Demo Festival 2027" }, blocks, feeds, venue }, null, 2)}\n`,
+  `${JSON.stringify({ now: NOW.toISOString(), event: { ...event, name: "Demo Festival 2027" }, blocks, feeds }, null, 2)}\n`,
 );
 console.log(`export-fixtures: ${blocks.length} block fixtures, wrote ${out}`);

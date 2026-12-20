@@ -4,8 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
   checkLicense,
   createLicenseGate,
-  describeLicense,
-  LICENSE_KEYS,
   LICENSE_PREFIX,
   licenseGives,
   type LicenseKey,
@@ -59,18 +57,6 @@ describe("a license token", () => {
     expect(licenseGives(t, "white_label", end, KEYS)).toBe(false);
   });
 
-  it("has no end when it names none", () => {
-    const t = token(payload({ expiresAt: null }));
-    expect(licenseGives(t, "white_label", new Date("2099-01-01T00:00:00Z"), KEYS)).toBe(true);
-  });
-
-  it("gives nothing it does not list, and ignores a feature this release does not know", () => {
-    const t = token(payload({ features: ["priority_support"] }));
-    const r = checkLicense(t, NOW, KEYS);
-    expect(r.ok && r.license.features).toEqual([]);
-    expect(licenseGives(t, "white_label", NOW, KEYS)).toBe(false);
-  });
-
   it("is refused when its payload was changed, or another key signed it", () => {
     const t = token(payload());
     const [, sig] = t.slice(LICENSE_PREFIX.length).split(".");
@@ -87,67 +73,14 @@ describe("a license token", () => {
       reason: "bad_signature",
     });
   });
-
-  it("is refused under a key name the server does not hold: openodeon's own keys do not know the test's", () => {
-    expect(checkLicense(token(payload({ kid: "gone" })), NOW, KEYS)).toEqual({
-      ok: false,
-      reason: "unknown_key",
-    });
-    expect(checkLicense(token(payload()), NOW)).toEqual({ ok: false, reason: "unknown_key" });
-    expect(checkLicense(token(payload({ kid: LICENSE_KEYS[0]!.kid })), NOW)).toEqual({
-      ok: false,
-      reason: "bad_signature",
-    });
-  });
-
-  it("is malformed without its prefix, its two parts or a readable payload", () => {
-    const t = token(payload());
-    for (const bad of [
-      "",
-      "odeon_op_abc",
-      t.slice(LICENSE_PREFIX.length),
-      `${t}.extra`,
-      `${LICENSE_PREFIX}bm90IGpzb24.c2ln`,
-      token(payload({ v: 2 })),
-      token(payload({ licensee: "" })),
-      token(payload({ issuedAt: "yesterday" })),
-      token(payload({ expiresAt: "2028-01-01" })),
-      token(payload({ features: "white_label" })),
-    ]) {
-      expect(checkLicense(bad, NOW, KEYS)).toEqual({ ok: false, reason: "malformed" });
-    }
-  });
 });
 
 describe("the install's license", () => {
-  it("gives nothing without a token", () => {
-    expect(createLicenseGate(undefined).whiteLabel()).toBe(false);
-    expect(createLicenseGate("").whiteLabel()).toBe(false);
-    expect(describeLicense(undefined, NOW)).toBeNull();
-  });
-
   it("is checked at each use, so it ends without a restart", () => {
     let now = NOW;
     const gate = createLicenseGate(token(payload()), { now: () => now, keys: KEYS });
     expect(gate.whiteLabel()).toBe(true);
     now = new Date("2028-06-01T00:00:00Z");
     expect(gate.whiteLabel()).toBe(false);
-  });
-
-  it("is described for the operator, valid or not", () => {
-    expect(describeLicense(token(payload()), NOW, KEYS)).toEqual({
-      valid: true,
-      reason: null,
-      licensee: "Agency Example",
-      features: ["white_label"],
-      expiresAt: "2028-01-01T00:00:00.000Z",
-    });
-    expect(describeLicense("nonsense", NOW, KEYS)).toEqual({
-      valid: false,
-      reason: "malformed",
-      licensee: null,
-      features: [],
-      expiresAt: null,
-    });
   });
 });

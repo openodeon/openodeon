@@ -42,12 +42,10 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@openodeon/core-node": "workspace:*",
     "@openodeon/demo": "workspace:*",
     "@playwright/test": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@testing-library/react": "catalog:",
-    "@testing-library/user-event": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

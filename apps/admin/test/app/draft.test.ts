@@ -5,8 +5,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { AppEditError, appModel, inverseAppEdit, type AppDoc } from "../../src/app/draft/edits.ts";
-import { settle } from "../site/fakes.tsx";
-import { appDoc, fakeApp, FakeAppSource } from "./fakes.tsx";
+import { settle } from "../site/fakes.ts";
+import { appDoc, fakeApp, FakeAppSource } from "./fakes.ts";
 
 const hero = (id: string, heading: string) => ({
   id,

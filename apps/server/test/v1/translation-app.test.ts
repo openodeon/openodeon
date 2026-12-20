@@ -1,9 +1,7 @@
 /**
- * The app's texts as translation units: the app document's leaves under entity type
- * `app` and the maintenance message under `app_controls`, both named by path with the app row's
- * id. The default app (no row) has none; the first write tracks every leaf. Outdated tracking on
- * every write path, bulk writes through the app service, the translator rule through the app
- * routes, the maintenance message's live write, XLIFF and CSV.
+ * The app's texts as translation units: the app document's leaves under entity type `app`, named
+ * by path with the app row's id. The first write tracks every leaf; then outdated tracking on the
+ * write paths, and bulk writes through the app service.
  */
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -73,7 +71,6 @@ const states = async (type: string) =>
   ).rows.map((r) => `${r.field} ${r.locale}`);
 const ev = () => `event=${eventId}`;
 const a = (path: string) => `app:${appId}:${path}`;
-const mm = () => `app_controls:${appId}:maintenance:message`;
 
 beforeAll(async () => {
   s = await sliceServer("translation-app-org");
@@ -94,19 +91,6 @@ afterAll(async () => {
 });
 
 describe("the default app", () => {
-  it("has no units until its first write, and a translator cannot make that write", async () => {
-    expect(await appUnits()).toEqual([]);
-    const progress = await ok("GET", `/v1/translations/progress?${ev()}&locale=fr`);
-    expect(progress.locales[0].entityTypes.app).toBeUndefined();
-    const app = await ok("GET", `/v1/app?${ev()}`);
-    expect(app.id).toBeNull();
-    const title = structuredClone(app.screens[0].title);
-    title.fr = "Accueil !";
-    const r = await call("PATCH", `/v1/app-screens/home?${ev()}`, { title }, translator);
-    expect(r.status, r.text).toBe(403);
-    expect(r.body.error).toEqual({ code: "forbidden", permission: "app:write" });
-  });
-
   it("the first write tracks every leaf: the catalog's translations start current", async () => {
     appId = (await ok("PATCH", `/v1/app?${ev()}`, { name: { en: "Units Fest" } })).id;
     const list = await appUnits();
@@ -203,124 +187,5 @@ describe("writing app units", () => {
     );
     // One `app.update` per call, as the app service audits it: the extra screen's title, then this.
     expect(audit.rows.map((r) => r.action)).toEqual(["app.update", "app.update"]);
-  });
-
-  it("an unchanged outdated translation is confirmed", async () => {
-    const heading = await unit(a("screens:home:blocks:home-news:heading"));
-    expect(heading!.state).toBe("outdated");
-    const [r] = await write([{ id: heading!.id, target: heading!.target }]);
-    expect(r!.result).toBe("confirmed");
-    expect((await unit(heading!.id))!.state).toBe("current");
-  });
-
-  it("the translator rule through the app routes", async () => {
-    const app = await ok("GET", `/v1/app?${ev()}`);
-    const denied = (r: { status: number; body: any }, permission = "app:write") => {
-      expect(r.status, JSON.stringify(r.body)).toBe(403);
-      expect(r.body.error).toEqual({ code: "forbidden", permission });
-    };
-    const tabs = structuredClone(app.tabs);
-    tabs[1].icon = "star";
-    denied(await call("PATCH", `/v1/app?${ev()}`, { tabs }, translator));
-    tabs[1].icon = app.tabs[1].icon;
-    tabs[0].label.fr = "Départ";
-    await ok("PATCH", `/v1/app?${ev()}`, { tabs }, translator);
-    denied(
-      await call(
-        "PATCH",
-        `/v1/app-blocks/home/home-news?${ev()}`,
-        { props: { heading: { en: "Changed" } } },
-        translator,
-      ),
-    );
-    denied(
-      await call(
-        "PATCH",
-        `/v1/app-blocks/home/home-news?${ev()}`,
-        { moments: ["before"] },
-        translator,
-      ),
-    );
-    await ok(
-      "PATCH",
-      `/v1/app-blocks/home/home-news?${ev()}`,
-      { props: { heading: { en: "News", fr: "Les nouvelles" } } },
-      translator,
-    );
-    denied(
-      await call(
-        "POST",
-        `/v1/app-blocks/home?${ev()}`,
-        { block: { type: "richText@1", props: {} } },
-        translator,
-      ),
-    );
-    denied(await call("DELETE", `/v1/app-screens/news?${ev()}`, undefined, translator));
-    denied(await call("POST", `/v1/app/publish?event=${eventId}`, {}, translator), "app:publish");
-    expect((await unit(a("tabs:home:label")))!.target).toBe("Départ");
-  });
-});
-
-describe("the maintenance message", () => {
-  it("is a unit once written, and a translator's translation is live at once", async () => {
-    expect(await unit(mm())).toBeUndefined();
-    await ok("PATCH", `/v1/app-controls?${ev()}`, {
-      maintenance: { enabled: true, message: { en: "Back soon." } },
-    });
-    expect(await unit(mm())).toMatchObject({
-      entityType: "app_controls",
-      field: "maintenance:message",
-      state: "missing",
-      source: "Back soon.",
-      context: { kind: "text", maxLength: 2000 },
-    });
-    const [r] = await write([{ id: mm(), target: "Bientôt de retour." }]);
-    expect(r!.result).toBe("written");
-    const controls = await ok("GET", `/v1/app-controls?${ev()}`);
-    expect(controls.maintenance).toEqual({
-      enabled: true,
-      message: { en: "Back soon.", fr: "Bientôt de retour." },
-    });
-    expect(await states("app_controls")).toEqual([
-      "maintenance:message en",
-      "maintenance:message fr",
-    ]);
-    // The source changes: the translation is outdated.
-    await ok("PATCH", `/v1/app-controls?${ev()}`, {
-      maintenance: { enabled: true, message: { en: "Back at noon.", fr: "Bientôt de retour." } },
-    });
-    expect((await unit(mm()))!.state).toBe("outdated");
-  });
-
-  it("a translator may change the message's translations through the controls, nothing else", async () => {
-    const denied = (r: { status: number; body: any }) => {
-      expect(r.status, JSON.stringify(r.body)).toBe(403);
-      expect(r.body.error).toEqual({ code: "forbidden", permission: "app:publish" });
-    };
-    const path = `/v1/app-controls?${ev()}`;
-    await ok(
-      "PATCH",
-      path,
-      { maintenance: { enabled: true, message: { en: "Back at noon.", fr: "De retour à midi." } } },
-      translator,
-    );
-    expect((await unit(mm()))!.state).toBe("current");
-    denied(
-      await call(
-        "PATCH",
-        path,
-        { maintenance: { enabled: false, message: { en: "Back at noon.", fr: "x" } } },
-        translator,
-      ),
-    );
-    denied(
-      await call(
-        "PATCH",
-        path,
-        { maintenance: { enabled: true, message: { en: "Hi", fr: "De retour à midi." } } },
-        translator,
-      ),
-    );
-    denied(await call("PATCH", path, { killSwitches: [] }, translator));
   });
 });

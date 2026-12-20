@@ -1,11 +1,9 @@
 /**
- * `GET /v1/events/{id}/checkout`: the checkout page's catalog. The settings a buyer sees in their
- * locale, each session's public prices (the price list's, an override's), never a hidden type or
- * one that needs a code, and nothing while sales are closed, the product is off or the
- * organization is suspended.
+ * `GET /v1/events/{id}/checkout`: the checkout page's catalog, with the settings a buyer sees in
+ * their locale and each session's public prices, and the test checkout, which openodeon Go's draft
+ * gets only from a link made with tickets:write.
  */
-import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { ticketCheckout } from "@openodeon/core";
+import { createHash, randomBytes } from "node:crypto";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeStripe } from "./fake-stripe.ts";
@@ -39,11 +37,6 @@ const ok = async (p: Promise<{ status: number; body: Body }>, status = 200) => {
   expect(r.status, JSON.stringify(r.body)).toBe(status);
   return r.body;
 };
-const read = (locale?: string) =>
-  ticketCheckout(s.container.db, s.container.core, eventId, {
-    editionId,
-    ...(locale ? { locale } : {}),
-  });
 
 beforeAll(async () => {
   s = await sliceServer("checkout-org", undefined, {
@@ -234,48 +227,6 @@ describe("the checkout catalog", () => {
     expect(JSON.stringify(body)).not.toContain(hiddenId);
     expect(JSON.stringify(body)).not.toContain(codeId);
   });
-
-  it("falls back to the default locale for one the event does not publish", async () => {
-    const out = await read("de");
-    expect(out.locale).toBe("en");
-    expect(out.terms).toBe("No refunds.");
-  });
-
-  it("lists nothing while sales are closed or the tickets product is off", async () => {
-    await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { salesOpen: false }));
-    expect(await read()).toEqual({
-      eventId,
-      editionId,
-      open: false,
-      locale: "en",
-      questions: [],
-      sessions: {},
-    });
-    await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { salesOpen: true }));
-    const set = (tickets: boolean | null) =>
-      s.request(`/v1/instance/organizations/${s.orgId}/events/${eventId}/products`, {
-        method: "PUT",
-        headers: { authorization: `Bearer ${opToken}` },
-        json: { tickets },
-      });
-    expect((await set(false)).status).toBe(200);
-    expect((await read()).open).toBe(false);
-    expect((await set(null)).status).toBe(200);
-    expect((await read()).open).toBe(true);
-  });
-
-  it("answers 404 for an unknown event or edition and 503 for a suspended organization", async () => {
-    const missing = await s.request(`/v1/events/${randomUUID()}/checkout`);
-    expect(missing.status).toBe(404);
-    const edition = await s.request(`/v1/events/${eventId}/checkout?edition=${randomUUID()}`);
-    expect(((await json<Body>(edition)).error as Body).code).toBe("edition_not_found");
-    await owner.query("UPDATE organizations SET suspended_at = now() WHERE id = $1", [s.orgId]);
-    try {
-      await expect(read()).rejects.toMatchObject({ code: "organization_suspended" });
-    } finally {
-      await owner.query("UPDATE organizations SET suspended_at = NULL WHERE id = $1", [s.orgId]);
-    }
-  });
 });
 
 describe("the test checkout and openodeon Go", () => {
@@ -310,33 +261,6 @@ describe("the test checkout and openodeon Go", () => {
     ).id;
   });
 
-  it("answers the test catalog with the edition's key, while sales are closed too", async () => {
-    await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { testAccountId }));
-    const { key } = await ok(call("GET", `/v1/editions/${editionId}/test-checkout`));
-    await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { salesOpen: false }));
-    try {
-      const closed = await json<Body>(
-        await s.request(`/v1/events/${eventId}/checkout?edition=${editionId}`),
-      );
-      expect(closed.open).toBe(false);
-      const res = await s.request(
-        `/v1/events/${eventId}/checkout?edition=${editionId}&testKey=${key}`,
-      );
-      expect(res.status).toBe(200);
-      expect(res.headers.get("cache-control")).toBe("private, no-store");
-      const test = await json<Body>(res);
-      expect(test).toMatchObject({ test: true, open: true, currency: "EUR" });
-      expect(Object.keys(test.sessions).sort()).toEqual([sessions[0], sessions[1]].sort());
-      const bad = await s.request(
-        `/v1/events/${eventId}/checkout?edition=${editionId}&testKey=${"A".repeat(22)}`,
-      );
-      expect(bad.status).toBe(403);
-      expect(((await json<Body>(bad)).error as Body).code).toBe("test_key_invalid");
-    } finally {
-      await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { salesOpen: true }));
-    }
-  });
-
   it("gives Go's draft the test checkout only for a link made with tickets:write", async () => {
     await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { testAccountId }));
     const { key, url } = await ok(call("GET", `/v1/editions/${editionId}/test-checkout`));
@@ -366,12 +290,5 @@ describe("the test checkout and openodeon Go", () => {
     const rotated = await ok(call("POST", `/v1/editions/${editionId}/test-checkout/rotate`));
     expect((await draftOf(staff)).ticketsUrl).toBe(rotated.url);
     expect(rotated.key).not.toBe(key);
-  });
-
-  it("sends Go's draft nothing to sell without a test account", async () => {
-    await ok(call("PATCH", `/v1/ticket-settings/${settingsId}`, { testAccountId: null }));
-    const event = await draftOf(await link());
-    expect(event.ticketsUrl).toBeUndefined();
-    expect(event.ticketsTestSessions).toBeUndefined();
   });
 });

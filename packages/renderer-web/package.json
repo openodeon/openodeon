@@ -42,7 +42,6 @@
   "devDependencies": {
     "@openodeon/core-node": "workspace:*",
     "@openodeon/i18n": "workspace:*",
-    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "esbuild": "catalog:",
     "idiomorph": "catalog:",

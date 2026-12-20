@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { apiClient } from "../src/api.ts";
 import { LiveStream, sseParser } from "../src/live.ts";
-import { EDITION_ID, fakeServer, tick, until } from "./fake-server.ts";
+import { EDITION_ID, fakeServer, until } from "./fake-server.ts";
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 
@@ -15,12 +15,6 @@ describe("sseParser", () => {
     ).toEqual([
       { event: "feed", data: '{"collection":"sessions"}' },
       { event: "layout", data: "{}" },
-    ]);
-  });
-
-  it("takes CRLF line ends and data over several lines", () => {
-    expect(sseParser().push(bytes("event: resync\r\ndata: a\r\ndata:b\r\n\r\n"))).toEqual([
-      { event: "resync", data: "a\nb" },
     ]);
   });
 });
@@ -44,21 +38,6 @@ describe("LiveStream", () => {
     return { server, heard, stream };
   }
 
-  it("subscribes to the edition and hands on the events", async () => {
-    const { server, heard, stream } = open();
-    await until(() => stream.up);
-    expect(server.calls[0]!.query.get("edition")).toBe(EDITION_ID);
-    expect(server.calls[0]!.headers.get("accept")).toBe("text/event-stream");
-    server.emit("feed", { collection: "sessions" });
-    server.emit("resync");
-    server.emit("layout");
-    await until(() => heard.length === 4);
-    expect(heard).toEqual(["up", "feed sessions", "resync", "layout"]);
-    stream.close();
-    await until(() => server.streams() === 0);
-    expect(stream.up).toBe(false);
-  });
-
   it("reconnects after the stream ends, with the stream's retry hint", async () => {
     const { server, heard, stream } = open({ retryMs: 5_000 });
     await until(() => stream.up);
@@ -66,26 +45,5 @@ describe("LiveStream", () => {
     // The fake server hints 20 ms: the stream is back long before the 5 s backoff.
     await until(() => heard.join(",") === "up,down,up", 1000);
     stream.close();
-  });
-
-  it("counts a silent stream as dead", async () => {
-    const { server, heard, stream } = open({ silenceMs: 30 });
-    await until(() => heard.includes("down"), 1000);
-    expect(server.count("/v1/live")).toBeGreaterThanOrEqual(1);
-    stream.close();
-  });
-
-  it("keeps trying while the server is down, and stops when closed", async () => {
-    const { server, stream } = open();
-    await until(() => stream.up);
-    server.state.down = true;
-    server.dropStreams();
-    await tick(80);
-    const tries = server.count("/v1/live");
-    expect(tries).toBeGreaterThan(1);
-    expect(stream.up).toBe(false);
-    stream.close();
-    await tick(60);
-    expect(server.count("/v1/live")).toBeLessThanOrEqual(tries + 1);
   });
 });

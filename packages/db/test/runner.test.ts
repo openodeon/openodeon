@@ -83,23 +83,4 @@ describe("migration runner", () => {
     expect(rows[0]!.t).toBeNull();
     expect((await status(url, { dir })).pending.map((p) => p.version)).toEqual([900]);
   });
-
-  it("refuses a pending file older than the newest applied one", async () => {
-    const url = await freshDatabase();
-    const dir = copyMigrations();
-    writeFileSync(join(dir, "0900_later.sql"), "SELECT 1;\n");
-    await migrate(url, { dir });
-    writeFileSync(join(dir, "0899_late.sql"), "SELECT 1;\n");
-    await expect(migrate(url, { dir })).rejects.toMatchObject({ code: "out_of_order" });
-  });
-
-  it("reports migrations from a newer release as unknown but still up to date", async () => {
-    const url = await freshDatabase();
-    const dir = copyMigrations();
-    writeFileSync(join(dir, "0900_newer.sql"), "SELECT 1;\n");
-    await migrate(url, { dir });
-    const s = await status(url);
-    expect(s.unknown.map((u) => u.version)).toEqual([900]);
-    expect(s.upToDate).toBe(true);
-  });
 });

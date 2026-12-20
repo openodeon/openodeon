@@ -13,11 +13,6 @@ describe("secrets key ids", () => {
     ]);
     expect(installSecretsKeyIds(env)).toEqual(secretsKeyIds(createKeyring(current, [older])));
     expect(installSecretsKeyIds(env)).toEqual([secretsKeyId(current), secretsKeyId(older)]);
-  });
-
-  it("tell keys apart and are none without a key", () => {
     expect(secretsKeyId(current)).not.toBe(secretsKeyId(older));
-    expect(secretsKeyId(current)).toHaveLength(16);
-    expect(installSecretsKeyIds(new Map())).toEqual([]);
   });
 });

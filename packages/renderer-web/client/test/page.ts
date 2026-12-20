@@ -1,19 +1,9 @@
 /** What the client tests share: loading a document into the test window, and real shell markup. */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { forget } from "../storage.ts";
 
 /**
- * A document the renderer wrote: a golden file of the shell's own tests (`test/golden/`), so the
- * runtime is tested against the markup the shell emits and not against a copy of it.
- */
-export function golden(name: string): string {
-  return readFileSync(join(import.meta.dirname, `../../test/golden/${name}.html.golden`), "utf8");
-}
-
-/**
- * The home page in a state the runtime acts on, rendered here: such a document has no golden
- * file.
+ * A document of the fixture site as the renderer writes it, rendered here, so the runtime is
+ * tested against the markup the shell emits and not against a copy of it.
  */
 export { stateDocument } from "../../test/documents.ts";
 
@@ -64,21 +54,3 @@ export const $ = <E extends HTMLElement = HTMLElement>(selector: string): E => {
   if (!el) throw new Error(`no ${selector}`);
   return el;
 };
-
-/** Makes both storages throw on access, as in a sandboxed frame. Returns the way back. */
-export function denyStorage(): () => void {
-  const saved = (["localStorage", "sessionStorage"] as const).map(
-    (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
-  );
-  for (const [name] of saved)
-    Object.defineProperty(globalThis, name, {
-      configurable: true,
-      get() {
-        throw new DOMException("The operation is insecure.", "SecurityError");
-      },
-    });
-  return () => {
-    for (const [name, descriptor] of saved)
-      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
-  };
-}

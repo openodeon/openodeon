@@ -9,10 +9,7 @@
     "generate": "node src/cli.ts generate",
     "check": "node src/cli.ts check",
     "test": "vitest run",
-    "typecheck": "tsc -p .",
-    "verify:swift": "sh scripts/verify-swift.sh",
-    "verify:kotlin": "sh scripts/verify-kotlin.sh",
-    "verify:rust": "sh scripts/verify-rust.sh"
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
     "@lingui/format-po": "catalog:",

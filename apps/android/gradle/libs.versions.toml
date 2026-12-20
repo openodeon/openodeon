@@ -1,7 +1,7 @@
 [versions]
 # Gradle 9.8.1 (wrapper) on JDK 17. Unit and golden tests run on the same JDK (Robolectric SDK 34).
 agp = "9.4.1"
-# The Kotlin that packages/codegen/scripts/verify-kotlin.sh and build-aar.sh compile with.
+# The Kotlin that build-aar.sh compiles with.
 kotlin = "2.4.21"
 serialization = "1.11.0"
 coroutines = "1.11.0"

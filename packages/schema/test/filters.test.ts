@@ -28,33 +28,30 @@ const vectors = JSON.parse(
 ) as Vectors;
 
 describe("visitor filters", () => {
-  it.each(vectors.layout.map((c) => [c.options.join(" "), c] as const))(
-    "layout of [%s]",
-    (_, c) => {
-      expect(filterLayout(c.options)).toBe(c.expected);
-    },
-  );
-
-  it.each(vectors.picks.map((c) => [String(c.written), c] as const))("pick %s", (_, c) => {
-    const kept = parseFilterPick(c.written, c.options);
-    expect(kept).toEqual(c.kept);
-    expect(writeFilterPick(kept, c.options)).toBe(c.rewritten);
+  it("lay their options out", () => {
+    for (const c of vectors.layout) {
+      expect(filterLayout(c.options), c.options.join(" ")).toBe(c.expected);
+    }
   });
 
-  it.each(vectors.lists.map((c) => [c.name, c] as const))("%s", (_, c) => {
-    expect(c.items.filter((i) => filterKeeps(i.values, c.picks)).map((i) => i.id)).toEqual(
-      c.expected.kept,
-    );
-    expect(
-      filterCounts(
-        c.options,
-        c.items.map((i) => i.values),
-        c.picks,
-      ),
-    ).toEqual(c.expected.counts);
+  it("read a pick and write it back", () => {
+    for (const c of vectors.picks) {
+      const kept = parseFilterPick(c.written, c.options);
+      expect(kept, String(c.written)).toEqual(c.kept);
+      expect(writeFilterPick(kept, c.options), String(c.written)).toBe(c.rewritten);
+    }
   });
 
-  it.each(vectors.labels.map((c) => [c.kind, c] as const))("label of %s", (_, c) => {
-    expect(tagKindLabel(c.kind)).toBe(c.expected);
+  it("keep and count the items of a list", () => {
+    for (const c of vectors.lists) {
+      const kept = c.items.filter((i) => filterKeeps(i.values, c.picks)).map((i) => i.id);
+      expect(kept, c.name).toEqual(c.expected.kept);
+      const values = c.items.map((i) => i.values);
+      expect(filterCounts(c.options, values, c.picks), c.name).toEqual(c.expected.counts);
+    }
+  });
+
+  it("label a kind of tag", () => {
+    for (const c of vectors.labels) expect(tagKindLabel(c.kind), c.kind).toBe(c.expected);
   });
 });

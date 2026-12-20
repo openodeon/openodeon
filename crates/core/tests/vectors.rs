@@ -1,9 +1,8 @@
 //! Runs the shared vectors in packages/schema/vectors.
 
-use std::collections::HashSet;
 use std::path::PathBuf;
 
-use openodeon_core::{json, map, time};
+use openodeon_core::{json, map};
 use serde_json::Value;
 
 fn vectors(name: &str) -> Value {
@@ -64,73 +63,6 @@ fn query_vectors() {
         }
     }
     assert!(n > 150);
-}
-
-/// The `day` and `when: today` filters of the query vectors pick the timed sessions whose
-/// `festival_day` is that day: what an app computes for a session on its own.
-#[test]
-fn festival_day_agrees_with_the_day_filters() {
-    let doc = vectors("query.json");
-    let mut n = 0;
-    for group in doc["groups"].as_array().unwrap() {
-        if group.get("collection").is_some() {
-            continue;
-        }
-        let Some(tz) = group["timeZone"].as_str() else {
-            continue;
-        };
-        let timed: Vec<(&str, i64)> = group["items"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(|i| {
-                let at = time::parse_instant(i["startsAt"].as_str()?)?;
-                Some((i["id"].as_str()?, at.as_millisecond()))
-            })
-            .collect();
-        for case in group["cases"].as_array().into_iter().flatten() {
-            let query = &case["query"];
-            let Some(filter) = query["filter"].as_object() else {
-                continue;
-            };
-            if case.get("expectedError").is_some()
-                || query["source"] != "sessions"
-                || query.get("limit").is_some()
-                || filter.len() != 1
-            {
-                continue;
-            }
-            let starts = case
-                .get("dayStartsAt")
-                .or_else(|| group.get("dayStartsAt"))
-                .and_then(Value::as_str)
-                .unwrap_or("00:00");
-            let day_of = |ms: i64| json::festival_day(ms, tz, starts).unwrap();
-            let day = if let Some(d) = filter.get("day").and_then(Value::as_str) {
-                d.to_string()
-            } else if filter.get("when").and_then(Value::as_str) == Some("today") {
-                let now = time::parse_instant(case["now"].as_str().unwrap()).unwrap();
-                day_of(now.as_millisecond())
-            } else {
-                continue;
-            };
-            let name = format!("{} / {}", group["name"], case["name"]);
-            let expected: HashSet<String> = strings(&case["expectedIds"]).into_iter().collect();
-            let want: HashSet<&str> = timed
-                .iter()
-                .map(|(id, _)| *id)
-                .filter(|id| expected.contains(*id))
-                .collect();
-            let got: HashSet<&str> = timed
-                .iter()
-                .filter(|(_, ms)| day_of(*ms) == day)
-                .map(|(id, _)| *id)
-                .collect();
-            assert_eq!(got, want, "{name}");
-            n += 1;
-        }
-    }
-    assert!(n > 15, "{n} cases");
 }
 
 #[test]

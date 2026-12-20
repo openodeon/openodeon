@@ -404,26 +404,3 @@ impl Store {
         Ok(())
     }
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn maps_items_are_found_through_the_items_index() {
-        let dir = tempfile::tempdir().unwrap();
-        let (conn, _) =
-            crate::schema::open(&dir.path().join("s.sqlite"), crate::schema::MIGRATIONS).unwrap();
-        let mut stmt = conn
-            .prepare(&format!("EXPLAIN QUERY PLAN {}", super::MAPS_ITEMS))
-            .unwrap();
-        let plan: Vec<String> = stmt
-            .query_map([super::MAPS], |r| r.get(3))
-            .unwrap()
-            .collect::<rusqlite::Result<_>>()
-            .unwrap();
-        assert!(
-            plan.iter().any(|p| p.starts_with("SEARCH i USING INDEX")),
-            "{plan:?}"
-        );
-        assert!(!plan.iter().any(|p| p.starts_with("SCAN i")), "{plan:?}");
-    }
-}

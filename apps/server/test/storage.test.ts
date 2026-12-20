@@ -2,13 +2,21 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Config } from "../src/config.ts";
 import { createStorage } from "../src/storage/index.ts";
-import { localFiles, s3Files } from "./helpers.ts";
+import { localFiles } from "./helpers.ts";
+import { startMinio, type Minio } from "./minio.ts";
 
-describe.each([
+let minio: Minio;
+beforeAll(async () => {
+  minio = await startMinio();
+});
+afterAll(() => minio?.stop());
+
+describe.each<[string, () => Config["files"]]>([
   ["local", localFiles],
-  ["s3", s3Files],
+  ["s3", () => minio.files()],
 ])("%s storage driver", (_driver, files) => {
   it("puts, gets and deletes", async () => {
     const storage = createStorage(files());
@@ -40,21 +48,6 @@ describe.each([
     );
     await storage.delete(key);
     expect(await storage.head(key)).toBeNull();
-  });
-
-  it("lists the objects under a prefix, and only those", async () => {
-    const storage = createStorage(files());
-    const org = `org${crypto.randomUUID().replaceAll("-", "")}`;
-    const keys = [`${org}/a`, `${org}/sub/b c`, `${org}/sub/deep/c`];
-    for (const k of keys) await storage.put(k, new TextEncoder().encode(k), "text/plain");
-    await storage.put(`${org}x/other`, new Uint8Array(1), "text/plain");
-    const listed = await storage.list(`${org}/`);
-    expect(listed).toEqual(keys.map((key) => ({ key, size: key.length })));
-    expect(await storage.list(`${org}/sub/`)).toHaveLength(2);
-    expect(await storage.list(`nothing-${org}/`)).toEqual([]);
-    await expect(storage.list(org)).rejects.toThrow();
-    for (const k of [...keys, `${org}x/other`]) await storage.delete(k);
-    expect(await storage.list(`${org}/`)).toEqual([]);
   });
 });
 

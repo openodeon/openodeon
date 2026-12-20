@@ -2,7 +2,6 @@
  * The app theme as the iPhone app draws it (`apps/ios/Sources/ThemeEngine/ThemeEngine.swift`):
  * the palette with the shell's colours where the theme sets none, the corner radius, the spacing
  * scale of a density, the fonts and the motion level. Sizes are CSS pixels, one per point.
- * `test/app/tokens.test.ts` holds these against the Swift source.
  */
 import {
   APP_SHELL_COLORS,

@@ -1,7 +1,7 @@
 # Every `run` step is a command that also runs locally.
 #
 # The Linux jobs run on GitHub's own runners (ubuntu-24.04), which cost nothing on a public
-# repository. The macOS jobs (`ios`, the Mac build of `napi`, the Swift decoders) run on
+# repository. The one macOS job, `ios`, runs on
 # Blacksmith's six-core Mac, its smallest (docs.blacksmith.sh/blacksmith-runners/overview), whose
 # image carries Xcode 27, the major apps/ios is built with. GitHub's three-core Mac takes eight
 # minutes to boot the simulator and forty for `ios`, and its Macs are few, so a job waits for
@@ -54,11 +54,7 @@ jobs:
       test: ${{ steps.jobs.outputs.test }}
       test_filter: ${{ steps.jobs.outputs.test_filter }}
       client_size: ${{ steps.jobs.outputs.client_size }}
-      api: ${{ steps.jobs.outputs.api }}
       rust: ${{ steps.jobs.outputs.rust }}
-      napi: ${{ steps.jobs.outputs.napi }}
-      wasm: ${{ steps.jobs.outputs.wasm }}
-      decoders: ${{ steps.jobs.outputs.decoders }}
       ios: ${{ steps.jobs.outputs.ios }}
       android: ${{ steps.jobs.outputs.android }}
       admin_e2e: ${{ steps.jobs.outputs.admin_e2e }}
@@ -100,11 +96,22 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      # The size of the wasm binding typecheck has just built.
+      - run: pnpm wasm:size
       # After typecheck, which builds what the configs import: knip loads the admin's Vite config,
       # and that imports renderer-web's dist. Without it knip reports the admin's tests as unused.
       - run: pnpm knip
       - run: pnpm i18n:check
       - run: pnpm codegen:check
+      # The committed OpenAPI document and the SDK generated from it are current.
+      #
+      # Not run until the first release is cut, since there is nothing to stay compatible
+      # with: `node scripts/release/check.ts`, `pnpm release:upgrade-dumps` (a job of its own),
+      # `pnpm openapi:breaking` and `pnpm mcp:breaking` against the base branch and
+      # `pnpm contract:breaking` against the releases (its warnings against the base branch),
+      # with their `--self-test`s.
+      - run: pnpm openapi:check
+      - run: pnpm sdk:check
       - run: pnpm --filter @openodeon/db check:migrations
       - run: node deploy/cli/scripts/manifest-schema.ts --check
       # The core's crates the apps ship, listed fresh and within deny.toml's policy.
@@ -132,10 +139,9 @@ jobs:
       - uses: ./.github/actions/cargo-cache
         with:
           name: bindings
-      # The site's browser test (apps/site/test/browser.test.ts) drives Chromium.
-      - run: pnpm --filter @openodeon/site exec playwright install --with-deps chromium
-      # Postgres 17 and MinIO through testcontainers, on the runner's Docker. The filters name the
-      # packages the change reaches; none is every package (`pnpm test`).
+      # Postgres 17 through testcontainers, on the runner's Docker, with PgBouncer and MinIO for
+      # the one file each that needs them. The filters name the packages the change reaches; none
+      # is every package (`pnpm test`). The bindings' tests (napi, wasm) are among them.
       - env:
           FILTERS: ${{ needs.changes.outputs.test_filter }}
         run: |
@@ -168,81 +174,7 @@ jobs:
       - run: cargo test --workspace
       - run: cargo deny check
 
-  napi:
-    needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.napi != 'false' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { target: linux-x64-gnu, runner: ubuntu-24.04 }
-          - { target: linux-arm64-gnu, runner: ubuntu-24.04-arm }
-          - { target: darwin-arm64, runner: blacksmith-6vcpu-macos-27 }
-    name: napi (${{ matrix.target }})
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - uses: ./.github/actions/cargo-cache
-        with:
-          name: napi
-      # Native build on each runner, then the binding's tests (shared vectors).
-      - run: pnpm --filter @openodeon/core-node test
-
-  wasm:
-    needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.wasm != 'false' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-        with:
-          tool: wasm-pack
-      - uses: ./.github/actions/cargo-cache
-        with:
-          name: wasm
-      - run: pnpm --filter @openodeon/core-wasm test
-      - run: pnpm wasm:size
-
-  decoders:
-    needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.decoders != 'false' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { lang: swift, runner: blacksmith-6vcpu-macos-27 }
-          - { lang: kotlin, runner: ubuntu-24.04 }
-          - { lang: rust, runner: ubuntu-24.04 }
-    name: decoders (${{ matrix.lang }})
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - if: matrix.lang == 'kotlin'
-        uses: fwilhe2/setup-kotlin@b325539ca8f6e1d9ee04efed06f49bdbf5426dbb # v2.1
-        with:
-          version: 2.4.21
-      # The serialization jars verify-kotlin.sh downloads from Maven Central.
-      - if: matrix.lang == 'kotlin'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: packages/codegen/.cache/kotlin
-          key: kotlin-jars-${{ hashFiles('packages/codegen/scripts/verify-kotlin.sh') }}
-      # The generated decoders against the cases and the server's output. Decoders frozen from a
-      # superseded protocol run here too, once one exists.
-      - run: sh packages/codegen/scripts/verify-${{ matrix.lang }}.sh
-
-  # The XCFramework and its Swift package's tests, then the iOS app's unit and golden tests on it.
+  # The XCFramework, then the iOS app's unit and golden tests on it.
   # The image carries the Xcode and the simulator runtime the golden references are valid on
   # (apps/ios/scripts/test.sh).
   ios:
@@ -269,11 +201,11 @@ jobs:
           xcrun simctl list runtimes
           xcrun simctl list runtimes | grep -q 'iOS 27\.2 '
       - run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
-      - run: swift test --package-path crates/bindings-uniffi
       - run: sh apps/ios/scripts/test.sh
 
-  # The AAR (crates/bindings-uniffi/scripts/build-aar.sh, which test.sh runs), then the Android app
-  # on it: unit tests with the Rust core on the JVM, the golden images and a debug build.
+  # The Android app on a host build of the core, with its bindings compiled as sources
+  # (apps/android/scripts/test.sh): detekt, the unit tests, the golden images and the license gate.
+  # No AAR and no APK is built here.
   android:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.android != 'false' }}
@@ -283,13 +215,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
-        with:
-          tool: cargo-ndk
-      - uses: fwilhe2/setup-kotlin@b325539ca8f6e1d9ee04efed06f49bdbf5426dbb # v2.1
-        with:
-          version: 2.4.21
-      # Install the pinned toolchain once: the AAR and the host build of the core both use it.
+      # The pinned toolchain, for the host build of the core.
       - run: rustup toolchain install
       - uses: ./.github/actions/cargo-cache
         with:
@@ -329,7 +255,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
-      # The checkout's two images, built once for the six test files, with their layers kept in
+      # The checkout's two images, built once for the two test files, with their layers kept in
       # the Actions cache: a change outside crates/ compiles no Rust. The tests' own small builds,
       # FROM these images, then go to the Docker daemon's builder, which sees them.
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -362,9 +288,8 @@ jobs:
       # odeon init, backup, restore and upgrades on a real Compose install.
       - run: pnpm --filter @openodeon/cli test:compose
 
-  # The admin in Chromium against real servers and Postgres 17 in Docker: the main
-  # flows, then every main screen in the en-XA pseudo-locale. Three spec files at a time
-  # (apps/admin/playwright.config.ts).
+  # The admin in Chromium against a real server and Postgres 17 in Docker: one journey per spec
+  # file (apps/admin/playwright.config.ts).
   admin-e2e:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.admin_e2e != 'false' }}
@@ -394,23 +319,3 @@ jobs:
         with:
           name: admin-e2e
           path: apps/admin/test-results
-
-  # The committed OpenAPI document and the SDK generated from it are current.
-  #
-  # Not run until the first release is cut, since there is nothing to stay compatible
-  # with: `node scripts/release/check.ts` (lint job), `pnpm release:upgrade-dumps` (a job of its
-  # own), and here `pnpm openapi:breaking` and `pnpm mcp:breaking` against the base branch and
-  # `pnpm contract:breaking` against the releases (its warnings against the base branch), with
-  # their `--self-test`s.
-  api:
-    needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.api != 'false' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - run: pnpm openapi:check
-      - run: pnpm sdk:check

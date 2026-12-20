@@ -52,35 +52,38 @@ const doc = JSON.parse(
 ) as Doc;
 
 describe("ticket availability", () => {
-  it.each(doc.pools.map((c) => [c.name, c] as const))("pool: %s", (_, c) => {
-    expect(poolState(c.pool, c.previous)).toBe(c.expected);
+  it("pools and stock", () => {
+    for (const c of doc.pools) expect(poolState(c.pool, c.previous), c.name).toBe(c.expected);
+    for (const c of doc.stock) expect(stockState(c.pools, c.previous), c.name).toBe(c.expected);
   });
 
-  it.each(doc.stock.map((c) => [c.name, c] as const))("stock: %s", (_, c) => {
-    expect(stockState(c.pools, c.previous)).toBe(c.expected);
-  });
-
-  it.each(doc.at.map((c) => [c.name, c] as const))("at: %s", (_, c) => {
-    expect(availabilityAt(c.sale, Date.parse(c.now))).toBe(c.expected);
-  });
-
-  it.each(doc.sessions.map((c) => [c.name, c] as const))("session: %s", (_, c) => {
-    const sale = sessionSales(c.input);
-    expect(sale).toEqual(c.expected);
-    for (const a of c.at) {
-      expect(sessionAvailabilityAt(sale, a.cancelled, Date.parse(a.now))).toEqual(a.expected);
+  it("a sale at a moment, and when a pass's sale ends", () => {
+    for (const c of doc.at) {
+      expect(availabilityAt(c.sale, Date.parse(c.now)), c.name).toBe(c.expected);
+    }
+    for (const c of doc.saleEnds) {
+      expect(passSaleUntil(c.type, c.edition) ?? null, c.name).toBe(c.expected);
+    }
+    for (const c of doc.editionTypes) {
+      const got = editionTypeAvailability(c.type, c.edition, c.pools, Date.parse(c.now));
+      expect(got, c.name).toBe(c.expected);
     }
   });
 
-  it.each(doc.saleEnds.map((c) => [c.name, c] as const))("sale end: %s", (_, c) => {
-    expect(passSaleUntil(c.type, c.edition) ?? null).toBe(c.expected);
+  it("sessions", () => {
+    for (const c of doc.sessions) {
+      const sale = sessionSales(c.input);
+      expect(sale, c.name).toEqual(c.expected);
+      for (const a of c.at) {
+        const got = sessionAvailabilityAt(sale, a.cancelled, Date.parse(a.now));
+        expect(got, `${c.name} at ${a.now}`).toEqual(a.expected);
+      }
+    }
   });
 
-  it.each(doc.editionTypes.map((c) => [c.name, c] as const))("edition type: %s", (_, c) => {
-    expect(editionTypeAvailability(c.type, c.edition, c.pools, Date.parse(c.now))).toBe(c.expected);
-  });
-
-  it.each(doc.money.map((c) => [`${c.amount} ${c.currency}`, c] as const))("money: %s", (_, c) => {
-    expect(minorToDecimal(c.amount, c.currency)).toBe(c.expected);
+  it("money as a decimal", () => {
+    for (const c of doc.money) {
+      expect(minorToDecimal(c.amount, c.currency), `${c.amount} ${c.currency}`).toBe(c.expected);
+    }
   });
 });

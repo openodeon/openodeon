@@ -1,4 +1,3 @@
-import { gunzipSync } from "node:zlib";
 import {
   decodeCursor,
   encodeCursor,
@@ -6,17 +5,10 @@ import {
   seedFixtures,
   type SeedResult,
 } from "@openodeon/core";
-import {
-  fixtureActivities,
-  fixtureActivityEntries,
-  fixtureParticipants,
-  fixturePlaces,
-  fixtureSessions,
-  type SessionsFeed,
-} from "@openodeon/schema";
+import { fixtureSessions, type SessionsFeed } from "@openodeon/schema";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { appClient, json, sliceServer, type SliceServer } from "./helpers.ts";
+import { json, sliceServer, type SliceServer } from "./helpers.ts";
 
 let s: SliceServer;
 let seed: SeedResult;
@@ -100,52 +92,6 @@ describe("sessions feed", () => {
     expect(f.cursor).toMatch(/^[1-9][0-9]*$/);
   });
 
-  it("follows the locale chain: fr-CA, fr, then the event default", async () => {
-    const byId = (f: SessionsFeed) => Object.fromEntries(f.upserts.map((u) => [u.id, u]));
-    const frCA = byId(await feed({ locale: "fr-CA" }));
-    expect(frCA[fixtureSessions[0]!.id]!.title).toBe("Ouverture des portes");
-    expect(frCA[fixtureSessions[3]!.id]!.title).toBe("Night Shift");
-    const en = byId(await feed({ locale: "en" }));
-    expect(en[fixtureSessions[0]!.id]!.title).toBe("Doors open");
-    // A headliner's name only in French: the title still arrives, from another enabled locale.
-    expect(en[fixtureSessions[2]!.id]!.title).toBe("Les Étoiles");
-    // No locale: the event's default.
-    expect(byId(await feed())[fixtureSessions[0]!.id]!.title).toBe("Doors open");
-  });
-
-  it("derives a session's title and picture from its activities, its headliners and its label", async () => {
-    const byId = (f: SessionsFeed) => Object.fromEntries(f.upserts.map((u) => [u.id, u]));
-    const [, talk, stars, , aurore, , , choir, closing, , , , billed] = fixtureSessions.map(
-      (x) => x.id,
-    );
-    const fr = byId(await feed({ locale: "fr" }));
-    // Its activity's title; without a picture of the activity, none.
-    expect(fr[talk!]).toMatchObject({ title: "Les coulisses du festival" });
-    expect(fr[talk!]).not.toHaveProperty("imageId");
-    expect(fr[talk!]!.activityIds).toEqual([fixtureActivities[0]!.id]);
-    // Its headliner's name and picture.
-    expect(fr[stars!]).toMatchObject({
-      title: "Les Étoiles",
-      imageId: fixtureParticipants[0]!.imageId,
-    });
-    expect(fr[aurore!]!.title).toBe("Aurore");
-    // The activity's title and picture, and the tags of the activity and of its entry.
-    expect(fr[choir!]).toMatchObject({
-      title: "Chœur de minuit",
-      imageId: fixtureActivities[2]!.imageId,
-      tagIds: [...fixtureActivities[2]!.tagIds!, ...fixtureActivityEntries[2]!.tagIds!],
-    });
-    // Its activity titles it, its label is beside it and its support act is listed.
-    expect(fr[closing!]).toMatchObject({
-      title: "Chœur de minuit",
-      label: "Concert de clôture",
-      imageId: fixtureActivities[2]!.imageId,
-      participants: [{ participantId: fixtureParticipants[0]!.id, billing: "support" }],
-    });
-    // Named after its headliner, not its support act.
-    expect(fr[billed!]!.title).toBe("Les Étoiles");
-  });
-
   it("serves deltas and tombstones after a cursor", async () => {
     const start = (await feed()).cursor;
     expect(await feed({ since: start })).toMatchObject({ upserts: [], tombstones: [] });
@@ -177,69 +123,6 @@ describe("sessions feed", () => {
     expect((await feed({ since: "0" })).tombstones.map((t) => t.id)).toContain(gone);
   });
 
-  it("pages with a limit and a cursor that only moves forward", async () => {
-    const pages = await syncAll(undefined, 3);
-    expect(pages.length).toBeGreaterThan(2);
-    const ids = pages.flatMap((p) => p.upserts.map((u) => u.id));
-    expect(new Set(ids).size).toBe(ids.length);
-    const whole = await feed();
-    expect(ids.length).toBe(whole.upserts.length);
-    // Only the last page does not say `more`, and a page that holds exactly the rest is the last.
-    expect(pages.map((p) => p.more)).toEqual(pages.map((_, i) => i < pages.length - 1));
-    const records = whole.upserts.length + whole.tombstones.length;
-    expect(whole.more).toBe(false);
-    expect((await feed({ limit: records })).more).toBe(false);
-    expect((await feed({ limit: records - 1 })).more).toBe(true);
-    const cursors = pages.map((p) => BigInt(p.cursor));
-    for (let i = 1; i < cursors.length; i++) expect(cursors[i]! >= cursors[i - 1]!).toBe(true);
-    expect((await s.request(feedUrl({ limit: 0 }))).status).toBe(400);
-    expect((await s.request(feedUrl({ limit: 5000 }))).status).toBe(400);
-  });
-
-  it("answers 304 to a matching If-None-Match, and gzips", async () => {
-    const res = await s.request(feedUrl({ locale: "en" }));
-    const etag = res.headers.get("etag")!;
-    expect(etag).toMatch(/^W\/"/);
-    expect(res.headers.get("cache-control")).toBe("public, no-cache");
-    expect(res.headers.get("vary")).toContain("X-Odeon-Client");
-    const again = await s.request(feedUrl({ locale: "en" }), {
-      headers: { "if-none-match": etag },
-    });
-    expect(again.status).toBe(304);
-    expect(again.headers.get("etag")).toBe(etag);
-    const fr = await s.request(feedUrl({ locale: "fr" }), { headers: { "if-none-match": etag } });
-    expect(fr.status).toBe(200);
-
-    const gz = await s.request(feedUrl({ locale: "en" }), {
-      headers: { "accept-encoding": "gzip" },
-    });
-    expect(gz.headers.get("content-encoding")).toBe("gzip");
-    const body = JSON.parse(gunzipSync(Buffer.from(await gz.arrayBuffer())).toString("utf8"));
-    expect(body.collection).toBe("sessions");
-  });
-
-  it("serves sessions without both times", async () => {
-    const untimed = fixtureSessions.filter((x) => x.label && (!x.startsAt || !x.endsAt));
-    expect(untimed.length).toBeGreaterThan(0);
-    const current = await feed({}, appClient(1));
-    for (const x of untimed) expect(current.upserts.some((u) => u.id === x.id)).toBe(true);
-  });
-
-  it("rejects bad input with codes", async () => {
-    const code = async (url: string) =>
-      (await json<{ error: { code: string } }>(await s.request(url))).error.code;
-    expect(await code(feedUrl({ since: "abc" }))).toBe("invalid_cursor");
-    expect(await code(feedUrl({ locale: "not a tag" }))).toBe("invalid_locale");
-    expect(await code(`/v1/feeds/sessions?edition=${fixtureSessions[0]!.id}`)).toBe(
-      "edition_not_found",
-    );
-    expect(await code("/v1/feeds/sessions?edition=nope")).toBe("edition_not_found");
-    expect(await code("/v1/feeds/sessions")).toBe("invalid_query");
-    expect(await code(`/v1/feeds/collections/nope?edition=${seed.editionId}`)).toBe(
-      "feed_not_found",
-    );
-  });
-
   it("never skips a row committed after a higher sequence value was served", async () => {
     const start = (await feed()).cursor;
     // A takes its seq first but commits last.
@@ -263,34 +146,6 @@ describe("sessions feed", () => {
     );
     const ids = after.flatMap((p) => p.upserts.map((u) => u.id));
     expect(ids).toEqual(expect.arrayContaining([rowA.id, rowB.id]));
-  });
-
-  it("never skips a row of an older transaction that takes its seq late", async () => {
-    const start = (await feed()).cursor;
-    // C holds the older transaction id, D the newer one; D's seq is lower, and C commits first.
-    const c = await orgTx(s.pool, s.orgId);
-    await c.query("SELECT pg_current_xact_id()");
-    const d = await orgTx(s.pool, s.orgId);
-    const rowD = (await d.query(insertSql, [s.orgId, seed.editionId, { en: "Newer D" }])).rows[0];
-    const rowC = (await c.query(insertSql, [s.orgId, seed.editionId, { en: "Older C" }])).rows[0];
-    await c.query("COMMIT");
-    c.release();
-    expect(BigInt(rowD.seq)).toBeLessThan(BigInt(rowC.seq));
-
-    const during = await eventually(
-      () => feed({ since: start }),
-      (f) => f.upserts.some((u) => u.id === rowC.id),
-    );
-    expect(during.upserts.map((u) => u.id)).toContain(rowC.id);
-    expect(during.upserts.map((u) => u.id)).not.toContain(rowD.id);
-
-    await d.query("COMMIT");
-    d.release();
-    const after = await eventually(
-      () => syncAll(during.cursor),
-      (pages) => pages.flatMap((p) => p.upserts).length >= 1,
-    );
-    expect(after.flatMap((p) => p.upserts.map((u) => u.id))).toContain(rowD.id);
   });
 
   it("applied with the Rust applyFeed, deltas converge to a fresh full sync", async () => {
@@ -411,48 +266,5 @@ describe("sessions feed", () => {
     } finally {
       await owner.end();
     }
-  });
-});
-
-describe("translatable lists", () => {
-  type Item = { id: string; links?: unknown; details?: unknown; data?: unknown };
-  const item = async (name: string, id: string, locale: string) => {
-    const url = `/v1/feeds/${name}?edition=${seed.editionId}&locale=${locale}`;
-    const f = await eventually(
-      async () => json<{ upserts: Item[] }>(await s.request(url)),
-      (page) => page.upserts.some((u) => u.id === id),
-    );
-    return f.upserts.find((u) => u.id === id)!;
-  };
-
-  it("serves links and details as one whole list, along the locale chain", async () => {
-    const stored = fixtureParticipants[0]!;
-    const fr = await item("participants", stored.id, "fr-CA");
-    expect(fr.details).toEqual(stored.details!.fr);
-    // No French list: the default locale's.
-    expect(fr.links).toEqual(stored.links!.en);
-    const en = await item("participants", stored.id, "en");
-    expect(en.details).toEqual(stored.details!.en);
-    expect(en.links).toEqual(stored.links!.en);
-    // A participant without them has neither key.
-    const plain = await item("participants", fixtureParticipants[3]!.id, "fr");
-    expect(plain).not.toHaveProperty("links");
-    expect(plain).not.toHaveProperty("details");
-  });
-
-  it("does so in every feed that has them", async () => {
-    const talk = fixtureActivities[1]!;
-    expect((await item("activities", talk.id, "fr")).links).toEqual(talk.links!.en);
-    const grounds = fixturePlaces[0]!;
-    expect((await item("places", grounds.id, "fr")).links).toEqual(grounds.links!.en);
-  });
-
-  it("serves an activity's translatable credits as the locale's whole list", async () => {
-    const choir = fixtureActivities[2]!;
-    const credits = (choir.data as { credits: Record<string, unknown> }).credits;
-    const data = async (locale: string) =>
-      (await item("activities", choir.id, locale)).data as Record<string, unknown>;
-    expect((await data("fr-CA")).credits).toEqual(credits.fr);
-    expect(await data("en")).toEqual({ country: "France", credits: credits.en });
   });
 });

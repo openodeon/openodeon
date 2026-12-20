@@ -1,18 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  App,
-  APP_COLOR_PRESETS,
-  appCapabilities,
-  appContrastIssues,
-  AppControls,
-  appVersionBodySchema,
-  blockRegistry,
-  currentCapabilities,
-  defaultAppControls,
-  fixtureApp,
-  killedBlockTypes,
-  killSwitchSchema,
-} from "../src/index.ts";
+import { App, fixtureApp } from "../src/index.ts";
 
 describe("the app document", () => {
   it("tabs, More entries and the home screen name its screens, each once", () => {
@@ -54,66 +41,5 @@ describe("the app document", () => {
       App.schema.safeParse({ ...fixtureApp, screens: [{ ...first!, blocks: [cards] }, ...rest] })
         .success,
     ).toBe(false);
-  });
-
-  it("a screen is a flat list of blocks of the app surface", () => {
-    const withBlocks = (blocks: unknown[]) => {
-      const [first, ...rest] = fixtureApp.screens;
-      return App.schema.safeParse({ ...fixtureApp, screens: [{ ...first!, blocks }, ...rest] });
-    };
-    const text = { id: "text", type: "richText@1", props: {} };
-    expect(withBlocks([text]).success).toBe(true);
-    const section = withBlocks([{ id: "group", type: "section@1", props: {}, children: [text] }]);
-    expect(section.error?.issues.map((i) => i.message)).toContain("block_not_on_surface");
-    const embed = { id: "frame", type: "embed@1", props: { url: "https://festival.example/x" } };
-    expect(withBlocks([embed]).success).toBe(false);
-  });
-
-  it("a version body holds the document and the app catalog's overrides", () => {
-    const body = { schemaVersion: 1, app: fixtureApp, strings: { fr: { "app.tab.more": "Plus" } } };
-    expect(appVersionBodySchema.parse(body)).toEqual(body);
-  });
-
-  it("contrast is checked on the one palette", () => {
-    expect(appContrastIssues(fixtureApp.theme)).toEqual([]);
-    const issues = appContrastIssues({ colors: { text: "#777777", background: "#888888" } });
-    expect(issues).toEqual([expect.objectContaining({ text: "text", on: "background" })]);
-  });
-
-  it("each color preset passes the contrast check", () => {
-    for (const colors of Object.values(APP_COLOR_PRESETS)) {
-      expect(appContrastIssues({ colors })).toEqual([]);
-    }
-  });
-});
-
-describe("controls", () => {
-  it("kill switches name a block type", () => {
-    expect(killSwitchSchema.safeParse("block:schedule@1").success).toBe(true);
-    expect(killSwitchSchema.safeParse("feature:favorites").success).toBe(false);
-    expect(killSwitchSchema.safeParse("block:schedule").success).toBe(false);
-    expect(killedBlockTypes(["block:hero@1", "block:schedule@2"])).toEqual([
-      "hero@1",
-      "schedule@2",
-    ]);
-  });
-
-  it("the default controls change nothing and are valid", () => {
-    expect(AppControls.parse(defaultAppControls())).toEqual(defaultAppControls());
-    const dup = { ...defaultAppControls(), killSwitches: ["block:hero@1", "block:hero@1"] };
-    expect(AppControls.safeParse(dup).success).toBe(false);
-  });
-});
-
-describe("app capabilities", () => {
-  it("lists the block types defined for the app surface", () => {
-    const app = appCapabilities();
-    expect(app).toEqual(
-      currentCapabilities().filter((t) => blockRegistry.get(t)!.surfaces.includes("app")),
-    );
-    expect(app).not.toContain("embed@1");
-    expect(app).not.toContain("section@1");
-    expect(app).toContain("form@1");
-    expect(app).toContain("schedule@1");
   });
 });

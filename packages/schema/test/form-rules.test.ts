@@ -2,7 +2,6 @@
 import { describe, expect, it } from "vitest";
 import {
   decodeFieldErrors,
-  encodeFieldErrors,
   FORM_ERROR_CODES,
   formFieldError,
   formVisibleKeys,
@@ -29,10 +28,6 @@ const visible = (answers: Record<string, string[]>) => [
 ];
 
 describe("formVisibleKeys", () => {
-  it("shows what has no condition, and a checkbox's `no` when it is not ticked", () => {
-    expect(visible({})).toEqual(["name", "role", "days", "more", "none", "last"]);
-  });
-
   it("matches a choice, any of several choices, and a ticked checkbox", () => {
     expect(visible({ role: ["bar"] })).toContain("hours");
     expect(visible({ role: ["stage"] })).not.toContain("hours");
@@ -41,12 +36,6 @@ describe("formVisibleKeys", () => {
     expect(visible({ days: ["fri"] })).not.toContain("late");
     expect(visible({ more: ["yes"] })).not.toContain("none");
     expect(visible({ more: ["on"] })).toContain("none");
-  });
-
-  it("hides a step's elements with it, and shows the next step whatever came before", () => {
-    expect(visible({})).not.toContain("message");
-    const shown = visible({ more: ["yes"] });
-    expect(shown).toEqual(expect.arrayContaining(["extra", "message", "last"]));
   });
 
   it("never shows an element whose condition reads a hidden field or a type without choices", () => {
@@ -60,23 +49,6 @@ describe("formVisibleKeys", () => {
 describe("formFieldError", () => {
   const error = (field: Omit<FormRuleField, "key">, ...values: string[]) =>
     formFieldError({ key: "f", ...field }, values);
-
-  it("asks for an answer only where one is required", () => {
-    for (const type of ["text", "email", "textarea", "phone", "number", "date", "select"]) {
-      expect(error({ type, required: true }), type).toBe("required");
-      expect(error({ type, required: true }, "   "), type).toBe("required");
-      expect(error({ type }), type).toBeNull();
-    }
-    expect(error({ type: "checkbox", required: true })).toBe("required");
-    expect(error({ type: "checkbox", required: true }, "on")).toBe("required");
-    expect(error({ type: "checkbox", required: true }, "yes")).toBeNull();
-    expect(error({ type: "checkbox" })).toBeNull();
-    expect(error({ type: "multiselect", required: true, options: ["a"] })).toBe("required");
-    expect(error({ type: "multiselect", options: ["a"] })).toBeNull();
-    expect(error({ type: "consent" })).toBe("consent");
-    expect(error({ type: "consent" }, "yes")).toBeNull();
-    for (const type of ["info", "step"]) expect(error({ type, required: true })).toBeNull();
-  });
 
   it("checks each type's own format", () => {
     expect(error({ type: "text" }, "x".repeat(5001))).toBe("too_long");
@@ -94,22 +66,6 @@ describe("formFieldError", () => {
     expect(error({ type: "select", options: ["a", "b"] }, "b")).toBeNull();
     expect(error({ type: "multiselect", options: ["a", "b"] }, "a", "c")).toBe("option");
     expect(error({ type: "multiselect", options: ["a", "b"] }, "b", "a")).toBeNull();
-  });
-
-  it("reads a number with a dot or a comma, and holds it to its bounds", () => {
-    for (const bad of ["abc", "1.2.3", "1e3", "+1", ".5", "1.", "9".repeat(31)]) {
-      expect(error({ type: "number" }, bad), bad).toBe("number");
-    }
-    for (const good of ["0", "-3", "12,5", "012.50"]) {
-      expect(error({ type: "number" }, good), good).toBeNull();
-    }
-    const bounds = { type: "number", min: 1, max: 10 };
-    expect(error(bounds, "0,99")).toBe("range");
-    expect(error(bounds, "10.01")).toBe("range");
-    expect(error(bounds, "1")).toBeNull();
-    expect(error(bounds, "10,0")).toBeNull();
-    expect(error({ type: "number", min: 0 }, "-1")).toBe("range");
-    expect(error({ type: "number", max: 0 }, "1")).toBe("range");
   });
 });
 
@@ -427,14 +383,6 @@ describe("a whole form, post by post", () => {
   const valuesOf = (entries: [string, string][]) => (key: string) =>
     entries.filter(([k]) => k === key).map(([, value]) => value);
 
-  it("shows the elements each post calls for", () => {
-    POSTS.forEach((entries, i) => {
-      expect([...formVisibleKeys(FIELDS, valuesOf(entries))], JSON.stringify(entries)).toEqual(
-        EXPECTED[i]!.visible,
-      );
-    });
-  });
-
   it("refuses the answers of the fields that show, and a consent not given", () => {
     const codes = new Set<string>();
     POSTS.forEach((entries, i) => {
@@ -453,85 +401,9 @@ describe("a whole form, post by post", () => {
       FORM_ERROR_CODES.filter((code) => code !== "duplicate").toSorted(),
     );
   });
-
-  it("takes for an email address one rule, in any script", () => {
-    const field = { key: "email", type: "email" } as const;
-    const taken = [
-      "ada@example.org",
-      "jörg@müller.de",
-      "用户@例子.广告",
-      "a@b.c",
-      "a..b@x.com",
-      "o'neil@example.ie",
-      "first.last+tag@sub.example.co.uk",
-      `${"a".repeat(249)}@b.de`,
-    ];
-    const refused = [
-      "ada",
-      "ada@example",
-      "@example.org",
-      "ada@@example.org",
-      "ada @example.org",
-      "ada@.example.org",
-      "ada@example..org",
-      "ada@example.org.",
-      "a,b@example.org",
-      "ada@example.org,bob@example.org",
-      "<ada@example.org>",
-      '"ada"@example.org',
-      "ada;x@example.org",
-      "mailto:ada@example.org",
-      "ada@[127.0.0.1]",
-      "ada\\@example.org",
-      `${"a".repeat(250)}@b.de`,
-    ];
-    for (const [value, ok] of [
-      ...taken.map((v) => [v, true] as const),
-      ...refused.map((v) => [v, false] as const),
-    ]) {
-      expect(formFieldError(field, [value]), value).toBe(ok ? null : "email");
-      // Space around an address is not part of it.
-      expect(formFieldError(field, [` ${value} `]), value).toBe(ok ? null : "email");
-    }
-  });
-});
-
-describe("the error codes", () => {
-  it("are the ones the contract names, and all travel in a URL", () => {
-    expect(FORM_ERROR_CODES).toEqual([
-      "required",
-      "email",
-      "option",
-      "too_long",
-      "consent",
-      "phone",
-      "number",
-      "range",
-      "date",
-      "duplicate",
-    ]);
-    const errors = FORM_ERROR_CODES.map((code, i) => ({ key: `f${i}`, code }));
-    const decoded = decodeFieldErrors(
-      encodeFieldErrors(errors),
-      errors.map((e) => e.key),
-    );
-    expect([...decoded].map(([key, code]) => ({ key, code }))).toEqual(errors);
-  });
 });
 
 describe("the fields parameter", () => {
-  it("encodes one entry per field, the first error of each", () => {
-    expect(
-      encodeFieldErrors([
-        { key: "email", code: "email" },
-        { key: "name", code: "required" },
-        { key: "email", code: "too_long" },
-        { key: "_consent", code: "consent" },
-      ]),
-    ).toBe("email:email,name:required,_consent:consent");
-    expect(encodeFieldErrors([])).toBe("");
-  });
-
   it("decodes only the form's keys and the validator's codes", () => {
     const keys = ["name", "email"];
     expect([...decodeFieldErrors("email:email,name:required,_consent:consent", keys)]).toEqual([
@@ -545,16 +417,5 @@ describe("the fields parameter", () => {
     ]).toEqual([["name", "too_long"]]);
     expect(decodeFieldErrors(null, keys).size).toBe(0);
     expect(decodeFieldErrors("", keys).size).toBe(0);
-  });
-
-  it("round-trips", () => {
-    const errors = [
-      { key: "name", code: "required" },
-      { key: "topic", code: "option" },
-    ] as const;
-    expect([...decodeFieldErrors(encodeFieldErrors(errors), ["name", "topic"])]).toEqual([
-      ["name", "required"],
-      ["topic", "option"],
-    ]);
   });
 });

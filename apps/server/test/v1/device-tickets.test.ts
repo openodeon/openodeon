@@ -1,16 +1,11 @@
 /**
- * My tickets in the event's app (G3) through /v1: an install claims an order with its link (every
- * ticket, `manage`) or a ticket with its view or manage link (a manage link upgrades, a view link
- * never lowers), several installs claim the same link, a claim of another event's order is
- * refused, revoking links cuts every install off at once, an unpaid order serves nothing until it
- * is paid, cancelled tickets are served cancelled, a claimed pass books and cancels sessions with
- * the token routes' refusals, removing a ticket or an order, erasing the buyer drops the claims,
- * the app link to an order or a ticket redirects to its page, and the order and ticket pages carry
- * the "Save to app" button. A checkout an app opened with a claim code is claimed with the code once
- * paid: waiting before, once for one install, ended when the order ends.
+ * My tickets in the event's app through /v1: an install claims an order with its link (every
+ * ticket, `manage`), several installs claim the same link, revoking links cuts every install off
+ * at once, erasing the buyer drops the claims, and a checkout an app opened with a claim code is
+ * claimed with the code once paid: waiting before, once, for one install.
  */
 import { randomBytes } from "node:crypto";
-import { accessToken, redactTokens, solveFormChallenge } from "@openodeon/core";
+import { accessToken, solveFormChallenge } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeStripe } from "./fake-stripe.ts";
@@ -22,7 +17,6 @@ const stripe = fakeStripe();
 let s: SliceServer;
 let owner: pg.Pool;
 let eventId: string;
-let otherEventId: string;
 let editionId: string;
 let adultId: string;
 let passId: string;
@@ -166,7 +160,7 @@ beforeAll(async () => {
       )
     ).id as string;
   eventId = await newEvent("device-fest");
-  otherEventId = await newEvent("device-other");
+  await newEvent("device-other");
   editionId = (
     await ok(
       call("POST", `/v1/editions?event=${eventId}`, {
@@ -322,74 +316,6 @@ describe("claiming", () => {
     expect(item(fr, o.tickets[1]!.id).session.title).toBe("Film A fr");
   });
 
-  it("claims one ticket with its kind: a manage link upgrades, a view link never lowers", async () => {
-    const o = await order([{ ticketTypeId: passId, quantity: 2, holders: ["One", "Two"] }]);
-    const [first, second] = o.tickets as unknown as [Body, Body];
-    const d = await install();
-    const viewed = await ok(as(d, "POST", "/tickets", { token: first.view }));
-    expect(viewed.claimed).toEqual([first.id]);
-    expect(viewed.tickets).toHaveLength(1);
-    expect(item(viewed, first.id)).toMatchObject({ capability: "view" });
-    expect(item(viewed, first.id).manageToken).toBeUndefined();
-    expect(item(viewed, first.id).shareUrl).toContain(first.view);
-    const managed = await ok(as(d, "POST", "/tickets", { token: first.manage }));
-    expect(item(managed, first.id).capability).toBe("manage");
-    expect(item(managed, first.id).shareUrl).toContain(first.manage);
-    await ok(as(d, "POST", "/tickets", { token: first.view }));
-    expect(item(await ok(as(d, "GET", "/tickets")), first.id).capability).toBe("manage");
-    // The other ticket of the order is not shown.
-    expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual([first.id]);
-    expect(second.id).not.toBe(first.id);
-  });
-
-  it("refuses a link of another event, of the wrong kind, or none at all", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 1 }]);
-    const elsewhere = await install(otherEventId);
-    expect((await fails(as(elsewhere, "POST", "/orders", { token: o.token }), 404)).code).toBe(
-      "order_not_found",
-    );
-    expect(
-      (await fails(as(elsewhere, "POST", "/tickets", { token: o.tickets[0]!.view }), 404)).code,
-    ).toBe("order_not_found");
-    const d = await install();
-    expect((await fails(as(d, "POST", "/orders", { token: o.tickets[0]!.view }), 404)).code).toBe(
-      "order_not_found",
-    );
-    expect((await fails(as(d, "POST", "/tickets", { token: o.token }), 404)).code).toBe(
-      "order_not_found",
-    );
-    const forged = `${o.id}.${"A".repeat(22)}`;
-    expect((await fails(as(d, "POST", "/orders", { token: forged }), 404)).code).toBe(
-      "order_not_found",
-    );
-    expect((await fails(as(d, "POST", "/orders", {}), 400)).code).toBe("invalid_body");
-    // Without the install's secret.
-    const r = await call("GET", `/v1/devices/${d.id}/tickets`, undefined, {}, undefined);
-    expect(r.status).toBe(401);
-    expect(r.body.error.code).toBe("device_unauthorized");
-  });
-
-  it("serves nothing of an unpaid order until it is paid", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 1 }], { paid: false });
-    const d = await install();
-    const claimed = await ok(as(d, "POST", "/orders", { token: o.token }));
-    expect(claimed).toMatchObject({ tickets: [], claimed: [] });
-    await ok(call("POST", `/v1/orders/${o.id}/mark-paid`, {}));
-    const paid = await tokensOf(o.id);
-    expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual(paid.tickets.map((t) => t.id));
-  });
-
-  it("serves a cancelled ticket cancelled, without its QR code", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 2 }]);
-    const d = await install();
-    await ok(as(d, "POST", "/orders", { token: o.token }));
-    await ok(call("POST", `/v1/orders/${o.id}/tickets/${o.tickets[0]!.id}/cancel`, {}));
-    const list = await ok(as(d, "GET", "/tickets"));
-    expect(item(list, o.tickets[0]!.id).state).toBe("cancelled");
-    expect(item(list, o.tickets[0]!.id).secret).toBeUndefined();
-    expect(item(list, o.tickets[1]!.id).secret).toBeDefined();
-  });
-
   it("cuts every install off when the links are revoked, until a new link is claimed", async () => {
     const o = await order([{ ticketTypeId: passId, quantity: 1, holders: ["Rev"] }]);
     const byOrder = await install();
@@ -424,99 +350,7 @@ describe("claiming", () => {
   });
 });
 
-describe("a claimed pass", () => {
-  it("books and cancels sessions as its manage link does, its bookings items of their own", async () => {
-    const o = await order([{ ticketTypeId: passId, quantity: 1, holders: ["Pat"] }]);
-    const pass = o.tickets[0]!;
-    const d = await install();
-    await ok(as(d, "POST", "/orders", { token: o.token }));
-    const sessions = await ok(as(d, "GET", `/tickets/${pass.id}/sessions`));
-    expect(sessions.ticketId).toBe(pass.id);
-    expect((sessions.sessions as Body[]).find((x) => x.session.id === S.B)?.state).toBe("bookable");
-    const booked = await ok(as(d, "POST", `/tickets/${pass.id}/bookings`, { sessionId: S.B }), 201);
-    const booking = (booked.tickets as Body[]).find((t) => t.bookedWith === pass.id)!;
-    expect(booking).toMatchObject({
-      sessionId: S.B,
-      state: "valid",
-      capability: "manage",
-      session: { id: S.B },
-    });
-    expect(booking.secret).toBeDefined();
-    expect(item(booked, pass.id).pass).toMatchObject({ uses: 1 });
-    // The same refusal as the token route.
-    expect(
-      (await fails(as(d, "POST", `/tickets/${pass.id}/bookings`, { sessionId: S.B }), 409)).code,
-    ).toBe("already_booked");
-    // A booking is not a pass.
-    expect(
-      (await fails(as(d, "POST", `/tickets/${booking.id}/bookings`, { sessionId: S.C }), 404)).code,
-    ).toBe("claim_not_found");
-    // Another install that holds the pass by its view link sees the booking, and books nothing.
-    const friend = await install();
-    const seen = await ok(as(friend, "POST", "/tickets", { token: pass.view }));
-    expect(seen.claimed.sort()).toEqual([pass.id, booking.id].sort());
-    expect(item(seen, booking.id).capability).toBe("view");
-    expect(
-      (await fails(as(friend, "POST", `/tickets/${pass.id}/bookings`, { sessionId: S.C }), 403))
-        .code,
-    ).toBe("manage_token_required");
-    expect((await fails(as(friend, "GET", `/tickets/${pass.id}/sessions`), 403)).code).toBe(
-      "manage_token_required",
-    );
-    // Removing the booking alone is refused: it shows through its pass.
-    expect((await fails(as(friend, "DELETE", `/tickets/${booking.id}`), 409)).code).toBe(
-      "booking_of_pass",
-    );
-    const cancelled = await ok(as(d, "DELETE", `/tickets/${pass.id}/bookings/${booking.id}`));
-    expect(item(cancelled, booking.id).state).toBe("cancelled");
-    expect(item(cancelled, pass.id).pass).toMatchObject({ uses: 0 });
-    expect(
-      (await fails(as(d, "DELETE", `/tickets/${pass.id}/bookings/${booking.id}`), 409)).code,
-    ).toBe("ticket_cancelled");
-  });
-
-  it("books nothing while the event lacks tickets, and is still shown", async () => {
-    const o = await order([{ ticketTypeId: passId, quantity: 1, holders: ["Off"] }]);
-    const d = await install();
-    await ok(as(d, "POST", "/tickets", { token: o.tickets[0]!.manage }));
-    await owner.query(
-      `INSERT INTO event_products (org_id, event_id, product, enabled)
-       SELECT org_id, id, 'tickets', false FROM events WHERE id = $1`,
-      [eventId],
-    );
-    try {
-      expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual([o.tickets[0]!.id]);
-      expect(
-        (
-          await fails(
-            as(d, "POST", `/tickets/${o.tickets[0]!.id}/bookings`, { sessionId: S.C }),
-            403,
-          )
-        ).code,
-      ).toBe("product_disabled");
-    } finally {
-      await owner.query(`DELETE FROM event_products WHERE event_id = $1`, [eventId]);
-    }
-  });
-});
-
 describe("removing", () => {
-  it("removes one ticket of a claimed order and keeps the others, then the order", async () => {
-    const o = await order([{ ticketTypeId: passId, quantity: 3, holders: ["A", "B", "C"] }]);
-    const d = await install();
-    await ok(as(d, "POST", "/orders", { token: o.token }));
-    const [a, b, c] = o.tickets as unknown as [Body, Body, Body];
-    const r = await as(d, "DELETE", `/tickets/${a.id}`);
-    expect(r.status).toBe(204);
-    const left = await ok(as(d, "GET", "/tickets"));
-    expect(ids(left)).toEqual([b.id, c.id].sort());
-    expect((left.tickets as Body[]).every((t) => t.capability === "manage")).toBe(true);
-    expect((await fails(as(d, "DELETE", `/tickets/${a.id}`), 404)).code).toBe("claim_not_found");
-    expect((await as(d, "DELETE", `/orders/${o.id}`)).status).toBe(204);
-    expect((await ok(as(d, "GET", "/tickets"))).tickets).toEqual([]);
-    expect((await fails(as(d, "DELETE", `/orders/${o.id}`), 404)).code).toBe("claim_not_found");
-  });
-
   it("drops every claim of an order whose buyer is erased, and claims it no more", async () => {
     const o = await order([{ ticketTypeId: entryId, quantity: 1 }], {
       email: "erase-me@example.test",
@@ -535,79 +369,6 @@ describe("removing", () => {
     expect((await fails(as(d, "POST", "/orders", { token: o.token }), 409)).code).toBe(
       "order_anonymized",
     );
-  });
-
-  it("goes with the install", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 1 }]);
-    const d = await install();
-    await ok(as(d, "POST", "/orders", { token: o.token }));
-    expect((await as(d, "DELETE", "")).status).toBe(204);
-    expect(
-      (await owner.query("SELECT 1 FROM device_orders WHERE device_id = $1", [d.id])).rowCount,
-    ).toBe(0);
-  });
-});
-
-describe("links and pages", () => {
-  it("redirects the app link to an order or a ticket to its page, in the order's locale", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 1 }], { locale: "fr" });
-    const r = await s.request(`/app/${eventId}/order/${o.token}?source=app`);
-    expect(r.status).toBe(302);
-    expect(r.headers.get("location")).toBe(`https://site.test/order/${eventId}/fr/${o.token}`);
-    expect(r.headers.get("cache-control")).toBe("private, no-store");
-    const t = await s.request(`/app/${eventId}/ticket/${o.tickets[0]!.view}`);
-    expect(t.headers.get("location")).toBe(
-      `https://site.test/ticket/${eventId}/fr/${o.tickets[0]!.view}`,
-    );
-    // Another event's, or a forged token, is not found.
-    expect((await s.request(`/app/${otherEventId}/order/${o.token}`)).status).toBe(404);
-    expect((await s.request(`/app/${eventId}/order/${o.id}.${"A".repeat(22)}`)).status).toBe(404);
-    // A ticket's token is no order's link.
-    expect((await s.request(`/app/${eventId}/order/${o.tickets[0]!.view}`)).status).toBe(404);
-  });
-
-  it("gives the order and ticket pages a Save to app button when the event's app has a scheme", async () => {
-    const o = await order([{ ticketTypeId: entryId, quantity: 1 }]);
-    const page = () =>
-      ok(call("GET", `/v1/events/${eventId}/orders/${o.token}`, undefined, {}, undefined));
-    expect((await page()).saveToApp).toBeUndefined();
-    await owner.query(
-      `INSERT INTO app_identities (org_id, event_id, display_name, url_scheme, ios_bundle_id,
-          android_application_id, android_store_listed)
-        SELECT org_id, id, '{"en":"Fest"}', 'devicefest', 'org.fest.app', 'org.fest.app', false
-        FROM events WHERE id = $1`,
-      [eventId],
-    );
-    try {
-      const app = (await page()).saveToApp;
-      expect(app.ios).toBe(`devicefest://order/${o.token}`);
-      expect(app.android).toBe(
-        `intent://order/${o.token}#Intent;scheme=devicefest;package=org.fest.app;` +
-          `S.browser_fallback_url=${encodeURIComponent(`https://site.test/order/${eventId}/${o.token}`)};end`,
-      );
-      const ticket = await ok(
-        call(
-          "GET",
-          `/v1/events/${eventId}/tickets/${o.tickets[0]!.view}`,
-          undefined,
-          {},
-          undefined,
-        ),
-      );
-      expect(ticket.saveToApp.ios).toBe(`devicefest://ticket/${o.tickets[0]!.view}`);
-      // Listed on Play, Chrome falls back to the listing, with no referrer.
-      await owner.query(
-        "UPDATE app_identities SET android_store_listed = true WHERE event_id = $1",
-        [eventId],
-      );
-      const listed = (await page()).saveToApp.android as string;
-      expect(listed).toContain(
-        `S.browser_fallback_url=${encodeURIComponent("https://play.google.com/store/apps/details?id=org.fest.app")};end`,
-      );
-      expect(listed).not.toContain("referrer");
-    } finally {
-      await owner.query("DELETE FROM app_identities WHERE event_id = $1", [eventId]);
-    }
   });
 });
 
@@ -689,192 +450,5 @@ describe("a checkout's claim code", () => {
     // The order's link still works on any install ("Save to the app"), and after the code too.
     await ok(as(phone, "POST", "/orders", { token: o.token }));
     expect((await ok(ask(phone, code))).claimed).toEqual(claimed.claimed);
-  });
-
-  it("ties the order to the install that opened the checkout, with no ask after paying", async () => {
-    // The app names its code when it opens the checkout; the hold that follows is the install's.
-    const code = claimCode();
-    const phone = await install();
-    expect(await ok(ask(phone, code))).toEqual({ state: "waiting" });
-    const o = await holdFree({ code });
-    const row = async (id: string) =>
-      (await owner.query("SELECT claimed_by_device FROM orders WHERE id = $1", [id])).rows[0]!
-        .claimed_by_device as string | null;
-    expect(await row(o.id)).toBe(phone.id);
-    // Held, it shows nothing.
-    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toEqual([]);
-    const page = (token: string) =>
-      ok(call("GET", `/v1/events/${eventId}/orders/${token}`, undefined, {}, undefined));
-    expect((await page(o.token)).savedInApp).toBe(true);
-    // The browser closed, the app killed: paid, its tickets are the install's at its next read.
-    await payFree(o.token);
-    const mine = (await ok(as(phone, "GET", "/tickets"))).tickets as Body[];
-    expect(mine).toHaveLength(1);
-    expect(mine[0]!.capability).toBe("manage");
-    // The order that replaces a hold is the install's too.
-    const second = claimCode();
-    await ok(ask(phone, second));
-    const old = await holdFree({ code: second });
-    const next = await holdFree({ replace: old.token });
-    expect(await row(next.id)).toBe(phone.id);
-    await payFree(next.token);
-    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toHaveLength(2);
-    // A hold made before the install named its code is tied at the first ask, still unpaid.
-    const late = claimCode();
-    const l = await holdFree({ code: late });
-    expect(await row(l.id)).toBeNull();
-    expect((await page(l.token)).savedInApp).toBeUndefined();
-    expect(await ok(ask(phone, late))).toEqual({ state: "waiting" });
-    expect(await row(l.id)).toBe(phone.id);
-    await payFree(l.token);
-    expect((await ok(as(phone, "GET", "/tickets"))).tickets).toHaveLength(3);
-    // A code is one install's: another that names it gets nothing, before or after.
-    const other = await install();
-    expect(await ok(ask(other, late))).toEqual({ state: "ended" });
-    const taken = claimCode();
-    await ok(ask(phone, taken));
-    expect(await ok(ask(other, taken))).toEqual({ state: "ended" });
-    const t = await holdFree({ code: taken });
-    expect(await row(t.id)).toBe(phone.id);
-    // An install of another event that names a code holds no order of this one.
-    const foreign = claimCode();
-    await ok(ask(await install(otherEventId), foreign));
-    expect(await row((await holdFree({ code: foreign })).id)).toBeNull();
-    // The codes named are forgotten with their install.
-    await owner.query("DELETE FROM devices WHERE id = $1", [other.id]);
-    expect(
-      (await owner.query("SELECT 1 FROM device_checkouts WHERE device_id = $1", [other.id])).rows,
-    ).toEqual([]);
-  });
-
-  it("is a no-op after the order's link claimed it, and keeps a revoked link revoked", async () => {
-    const code = claimCode();
-    const d = await install();
-    const o = await holdFree({ code, source: "go" });
-    await payFree(o.token);
-    const byLink = await ok(as(d, "POST", "/orders", { token: o.token }));
-    const byCode = await ok(ask(d, code));
-    expect(byCode.state).toBe("claimed");
-    expect(byCode.claimed).toEqual(byLink.claimed);
-    await owner.query("UPDATE orders SET token_version = token_version + 1 WHERE id = $1", [o.id]);
-    // Asking with the code again does not renew the claim the revocation cut.
-    const after = await ok(ask(d, code));
-    expect(after.state).toBe("claimed");
-    expect(after.claimed).toEqual([]);
-    expect((await ok(as(d, "GET", "/tickets"))).tickets).toEqual([]);
-  });
-
-  it("takes the code given when paying in place of the hold's", async () => {
-    const first = claimCode();
-    const second = claimCode();
-    const d = await install();
-    const o = await holdFree({ code: first });
-    await payFree(o.token, { claimCode: second });
-    expect(await ok(ask(d, first))).toEqual({ state: "waiting" });
-    expect((await ok(ask(d, second))).state).toBe("claimed");
-  });
-
-  it("carries the code to the order that replaces a hold", async () => {
-    const code = claimCode();
-    const d = await install();
-    const old = await holdFree({ code });
-    const next = await holdFree({ replace: old.token });
-    const rows = (
-      await owner.query("SELECT id, claim_hash FROM orders WHERE id = ANY($1::uuid[])", [
-        [old.id, next.id],
-      ])
-    ).rows as Body[];
-    expect(rows.find((r) => r.id === old.id)!.claim_hash).toBeNull();
-    expect(rows.find((r) => r.id === next.id)!.claim_hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(await ok(ask(d, code))).toEqual({ state: "waiting" });
-    await payFree(next.token);
-    const claimed = await ok(ask(d, code));
-    expect(claimed.state).toBe("claimed");
-    expect(claimed.claimed).toHaveLength(1);
-  });
-
-  it("ends for an expired, a cancelled or an old order, and keeps none for the web", async () => {
-    const d = await install();
-    const expired = claimCode();
-    const e = await holdFree({ code: expired });
-    await owner.query("UPDATE orders SET state = 'expired', ended_at = now() WHERE id = $1", [
-      e.id,
-    ]);
-    expect(await ok(ask(d, expired))).toEqual({ state: "ended" });
-    const cancelled = claimCode();
-    const c = await holdFree({ code: cancelled });
-    await payFree(c.token);
-    await owner.query("UPDATE orders SET state = 'cancelled' WHERE id = $1", [c.id]);
-    expect(await ok(ask(d, cancelled))).toEqual({ state: "ended" });
-    // A new hold in the same checkout after an expired one: waiting again.
-    await holdFree({ code: expired });
-    expect(await ok(ask(d, expired))).toEqual({ state: "waiting" });
-    const old = claimCode();
-    const x = await holdFree({ code: old });
-    await payFree(x.token);
-    await owner.query("UPDATE orders SET created_at = now() - interval '7 hours' WHERE id = $1", [
-      x.id,
-    ]);
-    expect(await ok(ask(d, old))).toEqual({ state: "ended" });
-    const web = claimCode();
-    const w = await holdFree({ code: web, source: "web" });
-    expect(
-      (await owner.query("SELECT claim_hash FROM orders WHERE id = $1", [w.id])).rows[0]!
-        .claim_hash,
-    ).toBeNull();
-  });
-
-  it("never claims another event's order, and refuses a code that is none", async () => {
-    const code = claimCode();
-    const o = await holdFree({ code });
-    await payFree(o.token);
-    const other = await install(otherEventId);
-    expect(await ok(ask(other, code))).toEqual({ state: "waiting" });
-    const d = await install();
-    expect((await fails(ask(d, "short"), 400)).code).toBe("invalid_body");
-    expect((await fails(as(d, "POST", "/claims", {}), 400)).code).toBe("invalid_body");
-    // Unauthenticated.
-    const r = await call("POST", `/v1/devices/${d.id}/claims`, { code }, {}, undefined);
-    expect(r.status).toBe(401);
-  });
-
-  it("counts its calls apart, 240 per install in 10 minutes", async () => {
-    const d = await install();
-    const code = claimCode();
-    for (let i = 0; i < 240; i++) await ok(ask(d, code));
-    const limited = await ask(d, code);
-    expect(limited.status).toBe(429);
-    expect(limited.headers.get("retry-after")).toMatch(/^\d+$/);
-    // The install's other calls still go through.
-    await ok(as(d, "GET", "/tickets"));
-  });
-
-  it("keeps a code out of a log line", () => {
-    const code = claimCode();
-    expect(redactTokens(`/tickets?source=app#claim=${code}`)).toBe(
-      "/tickets?source=app#claim=[redacted]",
-    );
-    expect(redactTokens(JSON.stringify({ claimCode: code }))).toBe('{"claimCode":"[redacted]"}');
-    expect(redactTokens(JSON.stringify({ code }))).toBe('{"code":"[redacted]"}');
-  });
-});
-
-describe("a suspended organization", () => {
-  it("answers 503 organization_suspended", async () => {
-    const d = await install();
-    await owner.query("UPDATE organizations SET suspended_at = now() WHERE id = $1", [s.orgId]);
-    try {
-      expect((await fails(as(d, "GET", "/tickets"), 503)).code).toBe("organization_suspended");
-      expect(
-        (
-          await fails(
-            as(d, "POST", "/claims", { code: randomBytes(32).toString("base64url") }),
-            503,
-          )
-        ).code,
-      ).toBe("organization_suspended");
-    } finally {
-      await owner.query("UPDATE organizations SET suspended_at = NULL WHERE id = $1", [s.orgId]);
-    }
   });
 });

@@ -10,7 +10,8 @@ plugins {
 // Static analysis (detekt.yml): `./gradlew detektDebug` reads the main sources of every module that
 // applies the plugin. detekt resolves types without the compiler's plugins and without the Java
 // sources, so each task also gets what the variant's compilation wrote: BuildConfig, and the
-// serializers of ../generated, which is left out of the sources it reads. An explicit
+// serializers of ../generated, which is left out of the sources it reads, as the core's bindings
+// are when they are sources (-PcoreBindings, app/build.gradle.kts). An explicit
 // `X.serializer()` of a class in the sources it does read stays unresolved: write `serializer<X>()`.
 subprojects {
     plugins.withId("dev.detekt") {
@@ -19,8 +20,11 @@ subprojects {
             config.setFrom(rootProject.file("detekt.yml"))
         }
         tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-            val generated = rootProject.file("generated").path
-            exclude { it.file.path.startsWith(generated) }
+            val generated = listOfNotNull(
+                rootProject.file("generated").path,
+                providers.gradleProperty("coreBindings").orNull?.let { rootProject.file(it).path },
+            )
+            exclude { file -> generated.any { file.file.path.startsWith(it) } }
             val variant = name.removePrefix("detekt")
             if ("compile${variant}Kotlin" in tasks.names) {
                 val kotlinc = tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compile${variant}Kotlin")

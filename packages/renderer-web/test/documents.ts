@@ -1,31 +1,16 @@
 /**
- * The documents the renderer's own tests and the client runtime's tests share: the paths with a
- * golden file (`test/golden/`), and the home page in the states the runtime acts on, which are
- * rendered when a test asks for one and have no file.
+ * The documents the renderer's own tests and the client runtime's tests share: pages of the
+ * fixture site, the home page (which holds every block's fixtures) in the states the runtime acts
+ * on among them. A document is rendered when a test asks for it.
  */
-import { addPage, fixtureData, pretty, render, withVideo, type RenderOptions } from "./harness.ts";
+import { pretty, render, type RenderOptions } from "./harness.ts";
 
-/** The documents with a golden file in every golden locale. */
-export const PATHS = {
-  page: "/legal",
-  article: "/practical-info/lineup-announced",
-  "not-found": "/nowhere",
-  home: "/",
-} as const;
-
-/** Participants get detail pages: under an Artists page, the articles' being under the first. */
-const withParticipantPages: RenderOptions["change"] = (snapshot) => {
-  snapshot.site!.detailPages = {
-    ...snapshot.site!.detailPages,
-    participants: addPage(snapshot, "artists", "Artists"),
-  };
-};
-
-/** The home page in the states the runtime acts on, in English. `path` names another page. */
+/** The documents, in English. Without a `path`, the home page. */
 export const STATES = {
-  // Names of the lineup lead to pages, so the blocks carry the quick view; and one such page.
-  "home-quick": { change: withParticipantPages },
-  "participant-quick": { path: "/artists/les-etoiles", change: withParticipantPages },
+  home: {},
+  // A detail page, whose shell holds one text block, and the 404 page.
+  article: { path: "/practical-info/lineup-announced" },
+  "not-found": { path: "/nowhere" },
   // The schema's only carousel fixture is empty: the grid of images as a carousel of four.
   "home-carousel": {
     change: (snapshot) => {
@@ -52,12 +37,6 @@ export const STATES = {
   "home-insights": { assets: { insights: "insights.js" } },
   // Months before the edition: the countdowns show.
   "home-before": { now: new Date("2027-02-01T12:00:00Z"), moment: "before" },
-  // The same, with the video the hero's video fixture names in the library.
-  "home-video": {
-    now: new Date("2027-02-01T12:00:00Z"),
-    moment: "before",
-    data: withVideo(fixtureData("en", new Date("2027-02-01T12:00:00Z"))),
-  },
   // Back from the form handler, refused and accepted.
   "home-error": { query: "error=contact&fields=email:email,_consent:consent" },
   "home-sent": { query: "sent=contact" },
@@ -65,13 +44,12 @@ export const STATES = {
 
 export type StateName = keyof typeof STATES;
 
-/** The stylesheet has its own tests; a golden with it would change with every rule. */
-export const withoutCss = (html: string) =>
-  html.replace(/<style>[\s\S]*?<\/style>/, "<style></style>");
+/** The runtime reads no rule of the stylesheet, which is most of a document's bytes. */
+const withoutCss = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, "<style></style>");
 
 const rendered = new Map<StateName, string>();
 
-/** A state's document as a golden file holds one: without the stylesheet, one tag per line. */
+/** A document without the stylesheet, one tag per line. It throws when a block failed to render. */
 export function stateDocument(name: StateName): string {
   let html = rendered.get(name);
   if (html === undefined) {

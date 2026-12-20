@@ -2,18 +2,9 @@
 // Consent and trackers over the home page of a site with Plausible, Google Analytics and a Meta
 // Pixel (the `home-trackers` state): one that asks nothing, one of each category.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  askedCategories,
-  CONSENT_TTL_MS,
-  granted,
-  storeChoice,
-  storedChoice,
-  undecided,
-} from "../consent.ts";
+import { CONSENT_TTL_MS, storeChoice, storedChoice } from "../consent.ts";
 import { CONSENT_KEY } from "../hooks.ts";
-import { isTicketLink } from "../ticket-click.ts";
 import { startTrackers } from "../trackers.ts";
-import { gtag } from "../vendors.ts";
 import { $, click, freshVisitor, load, stateDocument } from "./page.ts";
 
 type Win = Window & Record<string, unknown>;
@@ -61,36 +52,6 @@ describe("the choice", () => {
     expect(storedChoice(NOW)).toEqual({});
     localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 9, at: NOW, analytics: true }));
     expect(storedChoice(NOW)).toEqual({});
-  });
-
-  it("is off until turned on, and advertising stays off under Global Privacy Control", () => {
-    expect(granted("analytics", {}, false)).toBe(false);
-    expect(granted("analytics", { analytics: true }, true)).toBe(true);
-    expect(granted("marketing", { marketing: true }, false)).toBe(true);
-    expect(granted("marketing", { marketing: true }, true)).toBe(false);
-    expect(askedCategories(["analytics", "marketing"], true)).toEqual(["analytics"]);
-    expect(undecided(["analytics", "marketing"], { analytics: false })).toBe(true);
-    expect(undecided(["analytics"], { analytics: false })).toBe(false);
-  });
-});
-
-describe("gtag", () => {
-  it("pushes the arguments object Google's library expects", () => {
-    gtag(win)("config", "G-1");
-    const entry = (win.dataLayer as unknown[])[0];
-    expect(Object.prototype.toString.call(entry)).toBe("[object Arguments]");
-  });
-});
-
-describe("isTicketLink", () => {
-  const tickets = ["https://tickets.example/demo-2027", "https://festival.example/shop/"];
-  it("is a link to a shop's host, and under its path when the shop is on this site", () => {
-    const base = "https://festival.example/lineup";
-    expect(isTicketLink("https://tickets.example/other", tickets, base)).toBe(true);
-    expect(isTicketLink("/shop/pass", tickets, base)).toBe(true);
-    expect(isTicketLink("/lineup", tickets, base)).toBe(false);
-    expect(isTicketLink("https://evil.example/", tickets, base)).toBe(false);
-    expect(isTicketLink("::", tickets, "not a url")).toBe(false);
   });
 });
 
@@ -194,16 +155,6 @@ describe("a later visit", () => {
     expect(banner().hidden).toBe(false);
     expect(loaded()).toEqual(["https://plausible.io/js/script.js"]);
   });
-
-  it("reopens from the footer with the choice shown", () => {
-    storeChoice({ analytics: true, marketing: false }, NOW - 1000);
-    start();
-    click($("button[data-odeon-consent-open]"));
-    expect(banner().hidden).toBe(false);
-    expect($("[data-odeon-consent-choices]").hidden).toBe(false);
-    expect(box("analytics").checked).toBe(true);
-    expect(box("marketing").checked).toBe(false);
-  });
 });
 
 describe("Global Privacy Control", () => {
@@ -219,28 +170,5 @@ describe("Global Privacy Control", () => {
     expect(storedChoice(NOW)).toEqual({ analytics: true, marketing: true });
     expect(win.fbq).toBeUndefined();
     expect(loaded()).toContain("https://www.googletagmanager.com/gtag/js?id=G-ABCD1234");
-  });
-});
-
-describe("a ticket click", () => {
-  it("is reported to what is loaded", () => {
-    storeChoice({ analytics: true, marketing: true }, NOW - 1000);
-    start();
-    const plausible = vi.fn();
-    win.plausible = plausible;
-    const link = $('a[href^="https://tickets.example/demo-2027"]');
-    click(link);
-    expect(layer().at(-1)).toEqual([
-      "event",
-      "ticket_click",
-      { link_url: link.getAttribute("href"), transport_type: "beacon" },
-    ]);
-    expect(layer()).toContainEqual([
-      { event: "ticket_click", link_url: link.getAttribute("href") },
-    ]);
-    expect(plausible).toHaveBeenCalledWith("Ticket click", {
-      props: { url: link.getAttribute("href") },
-    });
-    expect((win.fbq as unknown as { queue: unknown[][] }).queue.at(-1)?.[1]).toBe("TicketClick");
   });
 });

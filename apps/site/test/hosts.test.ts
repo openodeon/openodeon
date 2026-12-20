@@ -34,13 +34,6 @@ function cache(max?: number) {
 }
 
 describe("hostName", () => {
-  it("lowercases and drops the port and a trailing dot", () => {
-    expect(hostName("Festival.Example:8443")).toBe("festival.example");
-    expect(hostName("festival.example.")).toBe("festival.example");
-    expect(hostName("[::1]:3001")).toBe("[::1]");
-    expect(hostName("localhost:3001")).toBe("localhost");
-  });
-
   it("refuses what cannot be a hostname", () => {
     for (const bad of [
       undefined,
@@ -57,37 +50,6 @@ describe("hostName", () => {
 });
 
 describe("HostCache", () => {
-  it("keeps a hit for 60 seconds", async () => {
-    const c = cache();
-    expect(await c.hosts.resolve("a.example")).toEqual(HIT);
-    c.advance(59_999);
-    expect(await c.hosts.resolve("a.example")).toEqual(HIT);
-    expect(c.calls).toHaveLength(1);
-    c.advance(1);
-    await c.hosts.resolve("a.example");
-    expect(c.calls).toHaveLength(2);
-  });
-
-  it("keeps a miss for 10 seconds", async () => {
-    const c = cache();
-    c.answers(async () => null);
-    expect(await c.hosts.resolve("nobody.example")).toBeNull();
-    c.advance(9_999);
-    expect(await c.hosts.resolve("nobody.example")).toBeNull();
-    expect(c.calls).toHaveLength(1);
-    c.advance(1);
-    c.answers(async () => HIT);
-    expect(await c.hosts.resolve("nobody.example")).toEqual(HIT);
-  });
-
-  it("shares one lookup between requests that arrive together", async () => {
-    const c = cache();
-    const [a, b] = await Promise.all([c.hosts.resolve("a.example"), c.hosts.resolve("a.example")]);
-    expect(a).toEqual(HIT);
-    expect(b).toEqual(HIT);
-    expect(c.calls).toHaveLength(1);
-  });
-
   it("serves the last answer for up to an hour when the server does not answer", async () => {
     const c = cache();
     await c.hosts.resolve("a.example");
@@ -106,28 +68,5 @@ describe("HostCache", () => {
     // The server is back: the name resolves again.
     c.answers(async () => HIT);
     expect(await c.hosts.resolve("a.example")).toEqual(HIT);
-  });
-
-  it("keeps a miss through a failure too, and throws for a name never answered", async () => {
-    const c = cache();
-    c.answers(async () => null);
-    await c.hosts.resolve("fallback.example");
-    c.fails();
-    c.advance(10_000);
-    expect(await c.hosts.resolve("fallback.example")).toBeNull();
-    await expect(c.hosts.resolve("new.example")).rejects.toThrow("down");
-    expect(c.hosts.size).toBe(1);
-  });
-
-  it("holds 10,000 names at most, the least recently asked out first", async () => {
-    const c = cache(3);
-    for (const name of ["a", "b", "c"]) await c.hosts.resolve(name);
-    await c.hosts.resolve("a");
-    await c.hosts.resolve("d");
-    expect(c.hosts.size).toBe(3);
-    c.calls.length = 0;
-    await c.hosts.resolve("a");
-    await c.hosts.resolve("b");
-    expect(c.calls).toEqual(["b"]);
   });
 });

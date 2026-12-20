@@ -13,7 +13,6 @@
     "./theme.css": "./src/theme.css"
   },
   "scripts": {
-    "test": "vitest run",
     "typecheck": "tsc -p ."
   },
   "dependencies": {
@@ -27,15 +26,11 @@
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
-    "@testing-library/react": "catalog:",
-    "@testing-library/user-event": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "jsdom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",

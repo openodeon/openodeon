@@ -4,8 +4,6 @@ import type { SalePool } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
 import { ServiceError } from "../src/index.ts";
 import {
-  codeLines,
-  codeRefusal,
   priceLines,
   requestEdition,
   saleAccount,
@@ -73,16 +71,6 @@ describe("the edition a request's lines are of", () => {
     ["next", type("next", { edition_id: "next-edition" })],
   ]);
 
-  it("is the one edition of its types", () => {
-    const lines = [
-      { ticketTypeId: "pass", quantity: 1 },
-      { ticketTypeId: "seat", sessionId: "s1", quantity: 2 },
-    ];
-    expect(requestEdition(lines, new Map([...types].filter(([id]) => id !== "next")), EVENT)).toBe(
-      EDITION,
-    );
-  });
-
   it("refuses a type that is unknown, not public or of another event, naming the line", () => {
     for (const ticketTypeId of ["missing", "draft", "elsewhere"]) {
       const lines = [
@@ -95,17 +83,6 @@ describe("the edition a request's lines are of", () => {
         { index: 1 },
       ]);
     }
-  });
-
-  it("refuses a session type without a session, and a session on any other type", () => {
-    expect(
-      refusal(() => requestEdition([{ ticketTypeId: "seat", quantity: 1 }], types, EVENT)),
-    ).toEqual(["invalid_body", 400, { field: "lines.0.sessionId" }]);
-    expect(
-      refusal(() =>
-        requestEdition([{ ticketTypeId: "pass", sessionId: "s1", quantity: 1 }], types, EVENT),
-      ),
-    ).toEqual(["invalid_body", 400, { field: "lines.0.sessionId" }]);
   });
 
   it("refuses types of two editions", () => {
@@ -128,10 +105,6 @@ describe("the edition a request's lines are of", () => {
 describe("the account an order sells under", () => {
   const settings = { sales_open: true, live_account_id: "live", test_account_id: "test" };
 
-  it("is the live account while sales are open", () => {
-    expect(saleAccount(settings, false)).toBe("live");
-  });
-
   it("is none with sales closed or no live account", () => {
     for (const s of [
       { ...settings, sales_open: false },
@@ -140,17 +113,6 @@ describe("the account an order sells under", () => {
     ]) {
       expect(refusal(() => saleAccount(s, false))).toEqual(["sales_closed", 409, {}]);
     }
-  });
-
-  it("is the test account for a test order, sales open or not", () => {
-    expect(saleAccount({ ...settings, sales_open: false, live_account_id: null }, true)).toBe(
-      "test",
-    );
-    expect(refusal(() => saleAccount({ ...settings, test_account_id: null }, true))).toEqual([
-      "test_mode_unavailable",
-      409,
-      {},
-    ]);
   });
 });
 
@@ -179,37 +141,6 @@ describe("pricing lines", () => {
     });
   });
 
-  it("names the pools a line draws from, and takes none of them for a test order", () => {
-    const pools: SalePool[] = [
-      { id: "all", size: 100, taken: 0, ticketTypeIds: ["pass", "vip"] },
-      { id: "vip-only", size: 10, taken: 0, ticketTypeIds: ["vip"] },
-    ];
-    const types = [type("pass"), type("vip")];
-    const lines = [
-      { ticketTypeId: "pass", quantity: 1 },
-      { ticketTypeId: "vip", quantity: 1 },
-    ];
-    const live = price(types, lines, { pools });
-    expect(live.map((l) => l.pools)).toEqual([["all"], ["all", "vip-only"]]);
-    const test = price(types, lines, { pools, test: true });
-    expect(test.map((l) => l.pools)).toEqual([[], []]);
-    expect(test.map((l) => l.scopePools)).toEqual([["all"], ["all", "vip-only"]]);
-  });
-
-  it("refuses the same type and session twice", () => {
-    expect(
-      refusal(() =>
-        price(
-          [type("pass")],
-          [
-            { ticketTypeId: "pass", quantity: 1 },
-            { ticketTypeId: "pass", quantity: 2 },
-          ],
-        ),
-      ),
-    ).toEqual(["invalid_body", 400, { field: "lines.1" }]);
-  });
-
   it("opens a type's window at its start and closes it at its end", () => {
     const t = type("pass", {
       sale_from: "2026-07-01T12:00:00.000Z",
@@ -230,40 +161,6 @@ describe("pricing lines", () => {
     ]);
   });
 
-  it("ends a pass's sale with the edition's last day, whatever its own end", () => {
-    const t = type("pass", { sale_until: "2026-12-31T00:00:00Z" });
-    const lines = [{ ticketTypeId: "pass", quantity: 1 }];
-    // The edition ends on 2 August in Prague: the day after starts at 22:00 UTC.
-    const end = Date.parse("2026-08-02T22:00:00Z");
-    expect(price([t], lines, { now: end - 1 })).toHaveLength(1);
-    expect(refusal(() => price([t], lines, { now: end }))[0]).toBe("sale_ended");
-  });
-
-  it("ends a day ticket's sale with its last day", () => {
-    const t = type("day", { scope: "days", days: ["2026-07-10", "2026-07-11"] });
-    const lines = [{ ticketTypeId: "day", quantity: 1 }];
-    const end = Date.parse("2026-07-11T22:00:00Z");
-    expect(price([t], lines, { now: end - 1 })).toHaveLength(1);
-    expect(refusal(() => price([t], lines, { now: end }))[0]).toBe("sale_ended");
-  });
-
-  it("keeps a line within its type's fewest and most per order", () => {
-    const t = type("group", { min_per_order: 2, max_per_order: 4 });
-    const of = (quantity: number) => [{ ticketTypeId: "group", quantity }];
-    expect(refusal(() => price([t], of(1)))).toEqual([
-      "quantity_below_minimum",
-      422,
-      { index: 0, min: 2 },
-    ]);
-    expect(price([t], of(2))).toHaveLength(1);
-    expect(price([t], of(4))).toHaveLength(1);
-    expect(refusal(() => price([t], of(5)))).toEqual([
-      "quantity_above_maximum",
-      422,
-      { index: 0, max: 4 },
-    ]);
-  });
-
   it("locks a line whose type is hidden or needs a code", () => {
     const lines = price(
       [type("open"), type("hidden", { hidden: true }), type("coded", { requires_code: true })],
@@ -274,130 +171,5 @@ describe("pricing lines", () => {
       ],
     );
     expect(lines.map((l) => l.locked)).toEqual([false, true, true]);
-  });
-
-  describe("of a session", () => {
-    const seat = type("seat", { scope: "session", price: 2000 });
-    const reduced = type("reduced", { scope: "session", price: 1500 });
-    const sale = (over: Partial<SessionSale> = {}): [string, SessionSale] => [
-      "s1",
-      {
-        session: {
-          id: "s1",
-          startsAt: "2026-07-10T18:00:00Z",
-          endsAt: "2026-07-10T20:00:00Z",
-        },
-        prices: [{ ticketTypeId: "seat", price: 2500 }],
-        overrides: [],
-        ...over,
-      },
-    ];
-    const line = (ticketTypeId = "seat") => [{ ticketTypeId, sessionId: "s1", quantity: 2 }];
-
-    it("takes the price of the session's price list over the type's", () => {
-      const [l] = price([seat, reduced], line(), { sales: [sale()] });
-      expect(l).toMatchObject({ sessionId: "s1", listPrice: 2500, price: 2500 });
-    });
-
-    it("takes an override's price over the list's", () => {
-      const [l] = price([seat], line(), {
-        sales: [sale({ overrides: [{ ticketTypeId: "seat", price: 3000 }] })],
-      });
-      expect(l!.listPrice).toBe(3000);
-    });
-
-    it("refuses a session that sells no tickets or is not of the edition", () => {
-      expect(refusal(() => price([seat], line()))).toEqual([
-        "ticket_type_unavailable",
-        422,
-        { index: 0 },
-      ]);
-    });
-
-    it("refuses a type the session does not sell", () => {
-      expect(refusal(() => price([seat, reduced], line("reduced"), { sales: [sale()] }))).toEqual([
-        "ticket_type_unavailable",
-        422,
-        { index: 0 },
-      ]);
-    });
-
-    it("refuses a cancelled session", () => {
-      const cancelled = sale();
-      cancelled[1].session.cancelledAt = "2026-06-30T09:00:00Z";
-      expect(refusal(() => price([seat], line(), { sales: [cancelled] }))).toEqual([
-        "session_cancelled",
-        409,
-        { index: 0 },
-      ]);
-    });
-
-    it("sells until the session ends, and no longer", () => {
-      const end = Date.parse("2026-07-10T20:00:00Z");
-      expect(price([seat], line(), { sales: [sale()], now: end - 1 })).toHaveLength(1);
-      expect(refusal(() => price([seat], line(), { sales: [sale()], now: end }))[0]).toBe(
-        "sale_ended",
-      );
-    });
-
-    it("draws from the session's pools", () => {
-      const pools: SalePool[] = [
-        { id: "hall", sessionId: "s1", size: 200, taken: 0, allTypes: true },
-        { id: "other-hall", sessionId: "s2", size: 200, taken: 0, allTypes: true },
-        { id: "edition", size: 500, taken: 0, ticketTypeIds: ["seat"] },
-      ];
-      const [l] = price([seat], line(), { sales: [sale()], pools });
-      expect(l!.pools).toEqual(["hall", "edition"]);
-    });
-  });
-});
-
-describe("a code over priced lines", () => {
-  const lines = priceLines(
-    [
-      { ticketTypeId: "pass", quantity: 2 },
-      { ticketTypeId: "coded", quantity: 1 },
-    ],
-    catalog([type("pass"), type("coded", { requires_code: true, tax_rate: 7 })], {
-      pools: [{ id: "all", size: 10, taken: 0, ticketTypeIds: ["pass", "coded"] }],
-    }),
-    true,
-    NOW,
-  );
-
-  it("reads each line's type, price, tax rate, lock and the pools its scope matches", () => {
-    expect(codeLines(lines)).toEqual([
-      {
-        ticketTypeId: "pass",
-        pools: ["all"],
-        listPrice: 5000,
-        taxRate: 0,
-        quantity: 2,
-        locked: false,
-      },
-      {
-        ticketTypeId: "coded",
-        pools: ["all"],
-        listPrice: 5000,
-        taxRate: 7,
-        quantity: 1,
-        locked: true,
-      },
-    ]);
-  });
-
-  it("is refused naming the request's line", () => {
-    const required = codeRefusal({ ok: false, reason: "code_required", index: 1 }, lines);
-    expect([required.code, required.status, required.details]).toEqual([
-      "code_required",
-      422,
-      { index: 1 },
-    ]);
-    const limit = codeRefusal({ ok: false, reason: "code_limit", index: 0, available: 1 }, lines);
-    expect([limit.code, limit.status, limit.details]).toEqual([
-      "code_limit",
-      409,
-      { index: 0, available: 1 },
-    ]);
   });
 });

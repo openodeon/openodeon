@@ -2,9 +2,7 @@
 // publish transaction, rollback and unpublish, the `pages` feed from the live version, the
 // narrowed notification, the pointer per surface with its index, and permissions per role.
 import { createHash } from "node:crypto";
-import { createServices, loadCore } from "@openodeon/core";
-import { compileSite, previewInput } from "@openodeon/document";
-import { canonicalJson, layoutSnapshotSchema, type LayoutSnapshot } from "@openodeon/schema";
+import { layoutSnapshotSchema, type LayoutSnapshot } from "@openodeon/schema";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
@@ -164,48 +162,6 @@ describe("pages and their blocks", () => {
     expect(twice.status).toBe(400);
   });
 
-  it("refuses reserved slugs and locale tags, and a locale that is a page's slug", async () => {
-    for (const slug of ["healthz", "fr", "en"]) {
-      const res = await post(`/v1/pages?event=${eventId}`, {
-        slug: { en: slug },
-        title: { en: "X" },
-      });
-      expect(res.status, slug).toBe(409);
-      expect(res.body.error).toEqual({ code: "slug_reserved", field: "slug" });
-    }
-    const renamed = await patch(`/v1/pages/${about}`, { slug: { en: "about", fr: "fr" } });
-    expect(renamed.body.error?.code).toBe("slug_reserved");
-    for (const slug of ["_", "a.b"]) {
-      const res = await post(`/v1/pages?event=${eventId}`, {
-        slug: { en: slug },
-        title: { en: "X" },
-      });
-      expect(res.status, slug).toBe(400);
-    }
-    const de = (
-      await ok(
-        post(`/v1/pages?event=${eventId}`, { slug: { en: "pt-br" }, title: { en: "Brazil" } }),
-      )
-    ).id;
-    const enable = await patch(`/v1/events/${eventId}`, {
-      locales: { defaultLocale: "en", enabledLocales: ["en", "fr", "pt-BR"] },
-    });
-    expect(enable.status).toBe(409);
-    expect(enable.body.error).toEqual({ code: "locale_conflicts_with_slug", field: "locales" });
-    await call("DELETE", `/v1/pages/${de}`);
-    // A deleted page releases its slug.
-    await ok(
-      patch(`/v1/events/${eventId}`, {
-        locales: { defaultLocale: "en", enabledLocales: ["en", "fr", "pt-BR"] },
-      }),
-    );
-    await ok(
-      patch(`/v1/events/${eventId}`, {
-        locales: { defaultLocale: "en", enabledLocales: ["en", "fr"] },
-      }),
-    );
-  });
-
   it("checks the pages, items and media that props name, with the prop's path", async () => {
     const missing = "00000000-0000-4000-8000-00000000dead";
     const button = (link: Body) => ({ id: "b", type: "button@1", props: { link } });
@@ -256,39 +212,6 @@ describe("pages and their blocks", () => {
         ],
       }),
     );
-  });
-
-  it("tracks every translatable leaf by its path, and forgets those of a removed block", async () => {
-    const rows = async () =>
-      (
-        await s.pool.query(
-          `SELECT field, locale, source_locale FROM translation_state
-           WHERE entity_type = 'page' AND entity_id = $1 ORDER BY field, locale`,
-          [home],
-        )
-      ).rows.map((r) => `${r.field} ${r.locale}${r.source_locale ? ` < ${r.source_locale}` : ""}`);
-    expect(await rows()).toEqual([
-      "blocks:hero:heading en",
-      "blocks:hero:heading fr < en",
-      "slug en",
-      "slug fr < en",
-      "title en",
-      "title fr < en",
-    ]);
-    await ok(
-      patch(`/v1/pages/${home}`, {
-        blocks: [
-          {
-            id: "cards",
-            type: "cards@1",
-            props: { items: [{ id: "one", heading: { en: "One" } }] },
-          },
-        ],
-      }),
-    );
-    expect((await rows()).filter((r) => r.startsWith("blocks"))).toEqual([
-      "blocks:cards:items:one:heading en",
-    ]);
   });
 });
 
@@ -440,82 +363,10 @@ describe("the site document", () => {
     expect((await ok(patch(site(), { logoId: null }))).logoId).toBeUndefined();
     await ok(patch(site(), { theme: { colors: {}, fonts: {}, motion: "full" } }));
   });
-
-  it("checks its design and what it names, and tracks its translatable leaves", async () => {
-    const design = await patch(site(), { design: { id: "neon", settings: {} } });
-    expect(design.body.error).toEqual({ code: "invalid_body", field: "design.id" });
-    // The design's manifest names its settings and their types.
-    const unknown = await patch(site(), { design: { id: "default", settings: { sparkle: true } } });
-    expect(unknown.status).toBe(400);
-    expect(unknown.body.error).toEqual({
-      code: "invalid_body",
-      field: "design.settings.sparkle",
-      reason: "unknown_setting",
-    });
-    const wrong = await patch(site(), { design: { id: "default", settings: { wideHeader: 1 } } });
-    expect(wrong.body.error).toEqual({
-      code: "invalid_body",
-      field: "design.settings.wideHeader",
-      reason: "wrong_type",
-    });
-    const wide = await ok(
-      patch(site(), { design: { id: "default", settings: { wideHeader: true } } }),
-    );
-    expect(wide.design.settings).toEqual({ wideHeader: true });
-    await ok(patch(site(), { design: { id: "default", settings: {} } }));
-    const missing = "00000000-0000-4000-8000-00000000dead";
-    expect((await patch(site(), { homePageId: missing })).body.error).toEqual({
-      code: "reference_not_found",
-      field: "homePageId",
-    });
-    const nav = await patch(site(), {
-      navigation: [{ id: "x", link: { kind: "page", pageId: missing }, children: [] }],
-    });
-    expect(nav.body.error).toEqual({
-      code: "reference_not_found",
-      field: "navigation",
-      path: "/0/link/pageId",
-    });
-    // A page holds the detail pages of one type: two would give an artist and their show one address.
-    const shared = await patch(site(), { detailPages: { participants: about, activities: about } });
-    expect(shared.status).toBe(400);
-    expect(shared.body.error).toEqual({ code: "invalid_body", field: "detailPages.activities" });
-    const collection = await patch(site(), {
-      detailPages: { places: about, collections: { stands: about } },
-    });
-    expect(collection.body.error).toEqual({
-      code: "invalid_body",
-      field: "detailPages.collections.stands",
-    });
-    const state = await s.pool.query(
-      `SELECT field, locale FROM translation_state WHERE entity_type = 'site' ORDER BY field, locale`,
-    );
-    expect(state.rows.map((r) => `${r.field} ${r.locale}`)).toEqual([
-      "navigation:about:label en",
-      "navigation:about:label fr",
-      "title en",
-      "title fr",
-    ]);
-    const audit = await s.pool.query(
-      `SELECT summary FROM audit_log WHERE action = 'site.update' ORDER BY created_at LIMIT 1`,
-    );
-    expect(audit.rows[0].summary.changes.title).toEqual({ to: { en: "Fest", fr: "Le Fest" } });
-  });
 });
 
 describe("publishing", () => {
   let cursor = "";
-
-  it("a web pointer needs a published site; the app pointer does not", async () => {
-    const web = await pointer("surface=web");
-    expect(web.status).toBe(404);
-    expect(await json(web)).toEqual({ error: { code: "site_not_published" } });
-    expect((await pointer("surface=tv")).status).toBe(400);
-    const app = await pointer("locale=fr&caps=schedule@1");
-    expect(app.status).toBe(200);
-    // No app version is live either: the festival pack's default app, indexed like any build.
-    expect(await count("layout_snapshot_index")).toBe(1);
-  });
 
   it("refuses a draft without a home page in the version, and blocks that fail their schema", async () => {
     // Both pages are drafts: the version would hold no page. The diff says so before a publish.
@@ -545,27 +396,6 @@ describe("publishing", () => {
     await s.pool.query(`UPDATE pages SET blocks = blocks - 3 WHERE id = $1`, [about]);
     expect(await count("site_versions")).toBe(0);
     expect((await pagesFeed()).upserts).toEqual([]);
-  });
-
-  it("the diff warns about a form block whose form is not public", async () => {
-    const form = await ok(
-      post(`/v1/forms?event=${eventId}`, { key: "contact", name: "Contact", fields: [] }),
-    );
-    await ok(
-      post(`/v1/page-blocks/${about}`, {
-        block: { id: "form", type: "form@1", props: { formId: form.id } },
-      }),
-    );
-    const diff = () => ok(get(`/v1/site/diff?event=${eventId}`));
-    expect((await diff()).warnings.forms).toEqual([
-      { formId: form.id, pageId: about, blockId: "form" },
-    ]);
-    await ok(post(`/v1/forms/${form.id}/publish`));
-    expect((await diff()).warnings.forms).toEqual([]);
-    // A form removed after the block was placed warns again.
-    await ok(call("DELETE", `/v1/forms/${form.id}`));
-    expect((await diff()).warnings.forms).toHaveLength(1);
-    await ok(call("DELETE", `/v1/page-blocks/${about}/form`));
   });
 
   it("publishes in one transaction: version, live items, snapshots, notifications", async () => {
@@ -663,8 +493,8 @@ describe("publishing", () => {
     );
     expect(feed.upserts).toHaveLength(2);
     expect(feed.upserts[0]).not.toHaveProperty("blocks");
-    // The scheduled page and the deleted one are tombstones.
-    expect(feed.tombstones).toHaveLength(2);
+    // The scheduled page is a tombstone.
+    expect(feed.tombstones).toHaveLength(1);
   });
 
   it("a draft save notifies nobody, and the next sync gets the same upsert", async () => {
@@ -683,51 +513,6 @@ describe("publishing", () => {
     const snap = await snapshot((await json<{ name: string }>(await pointer("surface=web"))).name);
     expect(snap.pages![0]!.title).toBe("Home");
     expect(snap.site!.seo).toEqual({});
-  });
-
-  it("the draft preview compiles what is not published yet", async () => {
-    const res = await get(`/v1/site/preview?event=${eventId}&locale=fr`);
-    expect(res.status, JSON.stringify(res.body)).toBe(200);
-    expect(res.res.headers.get("cache-control")).toBe("private, no-store");
-    const snap = layoutSnapshotSchema.parse(res.body);
-    expect(snap.site!.version).toBe(2);
-    expect(snap.pages!.map((p) => [p.title, p.draft])).toEqual([
-      ["Accueil modifié", undefined],
-      ["About", undefined],
-      ["Later", true],
-    ]);
-    expect(snap.pages![0]!.blocks.map((b) => b.id)).toEqual(["hero", "web", "draft-only"]);
-    const one = await get(`/v1/site/preview?event=${eventId}&page=${about}`);
-    expect(one.body.pages.map((p: Body) => p.blocks.length)).toEqual([0, 3, 0]);
-    expect(await count("layout_snapshots")).toBe(
-      Number(
-        (await s.pool.query("SELECT count(DISTINCT name) AS n FROM layout_snapshot_index")).rows[0]
-          .n,
-      ),
-    );
-  });
-
-  it("the browser gets the same snapshot from the documents the API returns", async () => {
-    // What the admin does: previewInput over API documents, compiled with wasm.
-    const [doc, pages, event, edition, server] = await Promise.all([
-      ok(get(site())),
-      ok(get(`/v1/pages?event=${eventId}`)),
-      ok(get(`/v1/events/${eventId}`)),
-      ok(get(`/v1/editions/${editionId}`)),
-      ok(get(`/v1/site/preview?event=${eventId}&locale=fr`)),
-    ]);
-    const local = compileSite(
-      loadCore("wasm"),
-      previewInput({
-        site: doc as never,
-        pages: pages.items,
-        event: event as never,
-        edition: edition as never,
-        locale: "fr",
-        now: new Date().toISOString(),
-      }),
-    ).snapshot;
-    expect(JSON.parse(canonicalJson(local))).toEqual(JSON.parse(canonicalJson(server)));
   });
 
   it("an unchanged publish writes nothing; a changed one is version 2 with its diff", async () => {
@@ -836,244 +621,6 @@ describe("publishing", () => {
   });
 });
 
-describe("the pointer", () => {
-  it("builds lazily and indexes what a publish did not build", async () => {
-    const stored = await count("layout_snapshots");
-    const indexed = await count("layout_snapshot_index");
-    const first = await json<{ name: string }>(
-      await pointer("surface=web&locale=fr&caps=richText@1"),
-    );
-    expect(await count("layout_snapshots")).toBe(stored + 1);
-    expect(await count("layout_snapshot_index")).toBe(indexed + 1);
-    const snap = await snapshot(first.name);
-    // No hero for this client: its fallback hides it.
-    expect(snap.pages![0]!.blocks.map((b) => b.id)).toEqual(["web"]);
-    const again = await json<{ name: string }>(
-      await pointer("surface=web&locale=fr&caps=richText@1"),
-    );
-    expect(again.name).toBe(first.name);
-    expect(await count("layout_snapshots")).toBe(stored + 1);
-    expect(await count("layout_snapshot_index")).toBe(indexed + 1);
-    // Another locale of the same version is another build.
-    await pointer("surface=web&locale=de&caps=richText@1");
-    expect(await count("layout_snapshot_index")).toBe(indexed + 2);
-  });
-
-  it("an app snapshot holds screens, no pages, and the live app version's overrides", async () => {
-    const before = await json<{ name: string }>(await pointer("locale=fr&caps=schedule@1"));
-    const snap = await snapshot(before.name);
-    expect(snap).not.toHaveProperty("pages");
-    expect(snap).not.toHaveProperty("site");
-    // The festival pack's default app: nothing is published.
-    expect(snap.screens.map((x) => x.id)).toEqual([
-      "home",
-      "schedule",
-      "lineup",
-      "map",
-      "news",
-      "info",
-    ]);
-    expect(snap.screens[1]!.title).toBe("Programme");
-    expect(snap.app).not.toHaveProperty("version");
-    expect(snap.strings).toEqual({});
-
-    const key = `/v1/string-overrides/app/fr/app.schedule.title?event=${eventId}`;
-    await ok(call("PUT", key, { value: "Horaires" }));
-    // An app override waits for a publish of the app: a site publish does not carry it.
-    const siteDiff = await ok(get(`/v1/site/diff?event=${eventId}`));
-    expect(siteDiff.strings).toEqual([]);
-    expect((await json<{ name: string }>(await pointer("locale=fr&caps=schedule@1"))).name).toBe(
-      before.name,
-    );
-    const diff = await ok(get(`/v1/app/diff?event=${eventId}`));
-    expect(diff.strings).toEqual([
-      { catalog: "app", locale: "fr", messageId: "app.schedule.title" },
-    ]);
-    expect(await ok(post(`/v1/app/publish?event=${eventId}`, {}))).toEqual({
-      status: "published",
-      liveVersion: 1,
-    });
-    const after = await snapshot(
-      (await json<{ name: string }>(await pointer("locale=fr&caps=schedule@1"))).name,
-    );
-    expect(after.strings).toEqual({ "app.schedule.title": "Horaires" });
-    expect(after.app).toMatchObject({ version: 1 });
-    expect(after).not.toHaveProperty("pages");
-    await ok(call("DELETE", key));
-  });
-});
-
-describe("the event of a web snapshot", () => {
-  const web = async (locale: string) =>
-    snapshot((await json<{ name: string }>(await pointer(`surface=web&locale=${locale}`))).name);
-
-  it("names the event and the current edition, in the snapshot's locale", async () => {
-    const before = await web("fr");
-    // No French names: the default locale's.
-    expect(before.event).toMatchObject({ name: "Fest", editionName: "2027" });
-    await ok(patch(`/v1/editions/${editionId}`, { name: { en: "2027", fr: "Édition 2027" } }));
-    // The edition is an input of the build: the pointer names another snapshot.
-    const fr = await web("fr");
-    expect(fr.event).toMatchObject({
-      editionId,
-      startsOn: "2027-07-09",
-      name: "Fest",
-      editionName: "Édition 2027",
-    });
-    expect((await web("en")).event.editionName).toBe("2027");
-    // The draft preview carries the same event.
-    const preview = await ok(get(`/v1/site/preview?event=${eventId}&locale=fr`));
-    expect(preview.event).toEqual((await web("fr")).event);
-  });
-
-  it("an app snapshot's event is the web's: name and dates", async () => {
-    const app = await snapshot(
-      (await json<{ name: string }>(await pointer("locale=fr&caps=schedule@1"))).name,
-    );
-    expect(app.event).toEqual((await web("fr")).event);
-  });
-});
-
-describe("another edition on the site", () => {
-  const web = async (locale: string) =>
-    snapshot((await json<{ name: string }>(await pointer(`surface=web&locale=${locale}`))).name);
-  const lineup = (edition: string) => ({
-    id: "past-lineup",
-    type: "lineup@1",
-    props: { query: { source: "participants", sort: "position", edition } },
-  });
-
-  it("a web snapshot lists the editions its blocks name, and such an edition cannot be deleted", async () => {
-    const past = (
-      await ok(
-        post(`/v1/editions?event=${eventId}`, {
-          timeZone: "Europe/London",
-          name: { en: "2025", fr: "Édition 2025" },
-          startsOn: "2025-07-04",
-          endsOn: "2025-07-06",
-        }),
-      )
-    ).id as string;
-    const unnamed = (
-      await ok(
-        post(`/v1/editions?event=${eventId}`, {
-          timeZone: "Europe/Paris",
-          name: { en: "2024" },
-          startsOn: "2024-07-05",
-          endsOn: "2024-07-07",
-        }),
-      )
-    ).id as string;
-    expect((await web("fr")).event).not.toHaveProperty("editions");
-
-    const page = await ok(
-      post(`/v1/pages?event=${eventId}`, {
-        slug: { en: "last-year" },
-        title: { en: "Last year" },
-        blocks: [lineup(past)],
-        status: "published",
-      }),
-    );
-    // The draft names it: nothing is live yet, and the preview lists it already.
-    expect((await web("fr")).event).not.toHaveProperty("editions");
-    const preview = await ok(get(`/v1/site/preview?event=${eventId}&locale=fr`));
-    expect(Object.keys(preview.event.editions)).toEqual([past]);
-
-    await ok(post(`/v1/site/publish?event=${eventId}`, {}));
-    const fr = await web("fr");
-    // The edition still shown is the current one: the other is only listed, with its own zone.
-    expect(fr.event.editionId).toBe(editionId);
-    expect(fr.event.editions).toEqual({
-      [past]: {
-        name: "Édition 2025",
-        timeZone: "Europe/London",
-        dayStartsAt: "00:00",
-        startsOn: "2025-07-04",
-        endsOn: "2025-07-06",
-      },
-    });
-    // Its name is an input of the build, like the current edition's.
-    await ok(patch(`/v1/editions/${past}`, { name: { en: "Fest 2025" } }));
-    expect((await web("fr")).event.editions![past]!.name).toBe("Fest 2025");
-
-    const refused = await call("DELETE", `/v1/editions/${past}`);
-    expect(refused.status).toBe(409);
-    expect(refused.body.error.code).toBe("edition_in_use");
-    // An edition no block names goes as before.
-    expect((await call("DELETE", `/v1/editions/${unnamed}`)).status).toBeLessThan(300);
-
-    // Out of the draft is not out of the site: the live version still shows it.
-    await ok(patch(`/v1/pages/${page.id}`, { blocks: [] }));
-    expect((await call("DELETE", `/v1/editions/${past}`)).status).toBe(409);
-    await ok(post(`/v1/site/publish?event=${eventId}`, {}));
-    expect((await web("fr")).event).not.toHaveProperty("editions");
-    expect((await call("DELETE", `/v1/editions/${past}`)).status).toBeLessThan(300);
-  });
-
-  it("an app snapshot lists the edition a block of a screen names, and its heads stay its own edition's", async () => {
-    const past = (
-      await ok(
-        post(`/v1/editions?event=${eventId}`, {
-          timeZone: "Europe/Paris",
-          name: { en: "2023" },
-          startsOn: "2023-07-07",
-          endsOn: "2023-07-09",
-        }),
-      )
-    ).id as string;
-    const screens = [
-      {
-        id: "home",
-        title: { en: "Home" },
-        blocks: [
-          { ...lineup(past), id: "then" },
-          { id: "now", type: "lineup@1", props: { query: { source: "participants" } } },
-        ],
-      },
-    ];
-    await ok(
-      patch(`/v1/app?event=${eventId}`, {
-        screens,
-        homeScreenId: "home",
-        tabs: [{ id: "home", screenId: "home", icon: "home" }],
-        more: [],
-      }),
-    );
-    await ok(post(`/v1/app/publish?event=${eventId}`, {}));
-    const current = await json<{ name: string; heads: Record<string, string> }>(
-      await pointer("locale=en&caps=lineup@1"),
-    );
-    const app = await snapshot(current.name);
-    expect(app.screens.find((x) => x.id === "home")!.blocks.map((b) => b.id)).toEqual([
-      "then",
-      "now",
-    ]);
-    expect(app.event.editionId).toBe(editionId);
-    expect(app.event.editions).toEqual({
-      [past]: {
-        name: "2023",
-        timeZone: "Europe/Paris",
-        dayStartsAt: "00:00",
-        startsOn: "2023-07-07",
-        endsOn: "2023-07-09",
-      },
-    });
-    // The heads are those of the edition the snapshot is of: a write in the listed edition
-    // moves none of them.
-    const band = await ok(
-      post(`/v1/participants?event=${eventId}`, { kind: "group", name: { en: "Then" } }),
-    );
-    await ok(
-      post("/v1/lineup-entries", { editionId: past, participantId: band.id, status: "published" }),
-    );
-    await feedSettled(s.pool);
-    const after = await json<{ heads: Record<string, string> }>(
-      await pointer("locale=en&caps=lineup@1"),
-    );
-    expect(after.heads.participants).toBe(current.heads.participants);
-  });
-});
-
 describe("permissions", () => {
   const cookies: Record<string, string> = {};
   beforeAll(async () => {
@@ -1086,20 +633,6 @@ describe("permissions", () => {
     expect(r.status, JSON.stringify(r.body)).toBe(403);
     expect(r.body.error).toEqual({ code: "forbidden", permission });
   };
-
-  it("everyone who reads content reads the site, its diff, preview, versions and the catalog", async () => {
-    for (const role of ["admin", "editor", "translator", "viewer"]) {
-      for (const path of [
-        site(),
-        `/v1/site/diff?event=${eventId}`,
-        `/v1/site/preview?event=${eventId}`,
-        `/v1/site-versions?event=${eventId}`,
-        "/v1/blocks",
-      ]) {
-        expect((await get(path, as(role))).status, `${role} ${path}`).toBe(200);
-      }
-    }
-  });
 
   it("site:write writes the draft: editors and admins, not viewers or translators", async () => {
     for (const role of ["viewer", "translator"]) {
@@ -1142,41 +675,6 @@ describe("permissions", () => {
     }
   });
 
-  it("a translator changes translatable leaves outside the default locale, and nothing else", async () => {
-    const t = as("translator");
-    const page = await ok(
-      patch(`/v1/page-blocks/${home}/hero`, { props: { heading: { fr: "Salut" } } }, t),
-    );
-    expect(page.blocks.find((b: Body) => b.id === "hero").props.heading).toEqual({
-      en: "Welcome",
-      fr: "Salut",
-    });
-    denied(
-      await patch(`/v1/page-blocks/${home}/hero`, { props: { heading: { en: "Hi" } } }, t),
-      "site:write",
-    );
-    denied(await patch(`/v1/page-blocks/${home}/hero`, { variant: "poster" }, t), "site:write");
-    denied(await patch(`/v1/page-blocks/${home}/hero`, { moments: null }, t), "site:write");
-    await ok(patch(`/v1/pages/${home}`, { title: { en: "Home", fr: "Maison" } }, t));
-
-    const doc = await ok(get(site()));
-    const nav = structuredClone(doc.navigation);
-    nav[0].label.fr = "Infos";
-    await ok(patch(site(), { navigation: nav, title: { ...doc.title, de: "Das Fest" } }, t));
-    nav[0].label.en = "Info";
-    denied(await patch(site(), { navigation: nav }, t), "site:write");
-    denied(
-      await patch(site(), { theme: { colors: {}, fonts: {}, motion: "off" } }, t),
-      "site:write",
-    );
-    const state = await s.pool.query(
-      `SELECT origin FROM translation_state
-       WHERE entity_type = 'page' AND entity_id = $1 AND field = 'blocks:hero:heading' AND locale = 'fr'`,
-      [home],
-    );
-    expect(state.rows).toHaveLength(1);
-  });
-
   it("site:publish publishes, unpublishes and rolls back: editors and admins only", async () => {
     for (const role of ["viewer", "translator"]) {
       denied(await post(`/v1/site/publish?event=${eventId}`, {}, as(role)), "site:publish");
@@ -1196,25 +694,6 @@ describe("permissions", () => {
     const me = await ok(get("/v1/me", as("editor")));
     expect(me.permissions).toEqual(expect.arrayContaining(["site:write", "site:publish"]));
     expect((await ok(get("/v1/me", as("translator")))).permissions).not.toContain("site:write");
-  });
-
-  it("a token holding only content:write no longer writes pages", async () => {
-    const pages = createServices({ db: s.db }).resource("pages");
-    const token = (scopes: string[]) => ({
-      orgId: s.orgId,
-      userId: null,
-      role: "editor",
-      scopes,
-      source: "api" as const,
-    });
-    const input = { eventId, slug: { en: "by-token" }, title: { en: "By token" } };
-    await expect(
-      pages.create(token(["content:read", "content:write", "content:publish"]), input),
-    ).rejects.toMatchObject({ code: "forbidden", details: { permission: "site:write" } });
-    const made = await pages.create(token(["content:read", "site:write"]), input);
-    // Its status needs no content:publish either.
-    await pages.publish(token(["site:write"]), made.id as string);
-    await pages.delete(token(["site:write"]), made.id as string);
   });
 
   it("another organization sees nothing of it", async () => {

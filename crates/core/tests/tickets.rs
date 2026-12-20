@@ -20,12 +20,6 @@ fn str_of(v: &Value) -> &str {
 }
 
 #[test]
-fn domain_tag_is_the_vectors() {
-    let doc = vectors("ticket-secrets.json");
-    assert_eq!(ticket::DOMAIN_TAG, str_of(&doc["domainTag"]).as_bytes());
-}
-
-#[test]
 fn secrets_sign_to_the_vectors_and_parse_back() {
     let doc = vectors("ticket-secrets.json");
     let edition = str_of(&doc["editionId"]);

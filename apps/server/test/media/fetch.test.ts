@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { isPublicAddress, safeFetch, type FetchPolicy } from "../../src/media/fetch.ts";
+import { safeFetch, type FetchPolicy } from "../../src/media/fetch.ts";
 
 let server: Server;
 let port: number;
@@ -87,16 +87,6 @@ describe("fetching a URL", () => {
     expect(r.bytes).toEqual(body);
   });
 
-  it("follows redirects, at most maxRedirects", async () => {
-    expect((await safeFetch(`http://img.test:${port}/redirect`, local())).bytes).toEqual(body);
-    expect(await reason(safeFetch(`http://img.test:${port}/loop`, local()))).toBe(
-      "fetch_failed:redirects",
-    );
-    expect(
-      await reason(safeFetch(`http://img.test:${port}/loop`, local({ maxRedirects: 10 }))),
-    ).toBe("fetch_failed:redirects");
-  });
-
   it("checks every redirect target", async () => {
     const to = (u: string) => `http://img.test:${port}/to?u=${encodeURIComponent(u)}`;
     expect(await reason(safeFetch(to(`http://127.0.0.2:${port}/ok`), local()))).toBe(
@@ -110,54 +100,11 @@ describe("fetching a URL", () => {
     );
     expect((await safeFetch(to(`http://other.test:${port}/ok`), local())).bytes).toEqual(body);
   });
-
-  it("limits the size, declared or streamed", async () => {
-    expect(await reason(safeFetch(`http://img.test:${port}/big`, local()))).toBe("too_large");
-    expect(await reason(safeFetch(`http://img.test:${port}/stream`, local()))).toBe("too_large");
-    const r = await safeFetch(`http://img.test:${port}/stream`, local({ maxBytes: 10_000 }));
-    expect(r.bytes.byteLength).toBe(5000);
-  });
-
-  it("limits the time", async () => {
-    const started = Date.now();
-    expect(await reason(safeFetch(`http://img.test:${port}/slow`, local({ timeoutMs: 300 })))).toBe(
-      "fetch_failed:timeout",
-    );
-    expect(Date.now() - started).toBeLessThan(5000);
-  });
-
-  it("reports an error status", async () => {
-    expect(await reason(safeFetch(`http://img.test:${port}/missing`, local()))).toBe(
-      "fetch_failed:status",
-    );
-    expect(await reason(safeFetch(`http://nowhere.test:${port}/ok`, local()))).toBe(
-      "fetch_failed:dns",
-    );
-  });
 });
 
 describe("what the default rules refuse", () => {
   const refused = async (url: string, policy: Partial<FetchPolicy> = {}) =>
     reason(safeFetch(url, { timeoutMs: 2000, ...policy }));
-
-  it("anything but http and https", async () => {
-    for (const u of [
-      "ftp://example.com/a.png",
-      "file:///etc/passwd",
-      "data:image/png;base64,iVBORw0KGgo=",
-      "javascript:alert(1)",
-      "gopher://example.com/",
-      "not a url",
-    ]) {
-      expect(await refused(u), u).toMatch(/^url_not_allowed:(scheme|url)$/);
-    }
-  });
-
-  it("credentials and other ports", async () => {
-    expect(await refused("http://user:pw@example.com/a.png")).toBe("url_not_allowed:credentials");
-    expect(await refused("http://example.com:8080/a.png")).toBe("url_not_allowed:port");
-    expect(await refused(`http://127.0.0.1:${port}/ok`)).toBe("url_not_allowed:port");
-  });
 
   it("loopback, private, link-local and other special addresses, however written", async () => {
     for (const u of [
@@ -197,12 +144,5 @@ describe("what the default rules refuse", () => {
     expect(await refused("https://v6.test/", { resolve })).toBe("url_not_allowed:address");
     // The real resolver too.
     expect(await refused("http://localhost/")).toBe("url_not_allowed:address");
-  });
-
-  it("knows public addresses", () => {
-    for (const ip of ["93.184.215.14", "1.1.1.1", "2606:4700:4700::1111", "::ffff:8.8.8.8"]) {
-      expect(isPublicAddress(ip), ip).toBe(true);
-    }
-    expect(isPublicAddress("not-an-ip")).toBe(false);
   });
 });

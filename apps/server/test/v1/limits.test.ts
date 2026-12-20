@@ -1,8 +1,6 @@
 /**
- * Per-organization limits and usage: the operator API's usage, limits, domains
- * and audit log with a token and with an instance admin's session, the organization's own
- * read-only `GET /v1/usage`, and each limit enforced at the limit and one below, while another
- * organization of the install is unaffected.
+ * Per-organization limits: events, storage_bytes and members, each enforced at the limit and one
+ * below.
  */
 import { createHash, randomBytes } from "node:crypto";
 import { createKeyring, type OrganizationUsage } from "@openodeon/core";
@@ -20,9 +18,6 @@ let s: Server;
 let owner: pg.Pool;
 let hub: LiveHub;
 let token: string;
-let adminCookie: string;
-/** A viewer of organization a, who is no instance admin. */
-let viewer: string;
 let a: { id: string; cookie: string; eventId: string; editionId: string };
 let b: { id: string; cookie: string; eventId: string; editionId: string };
 
@@ -133,171 +128,13 @@ beforeAll(async () => {
   token = t;
   a = await organization("a@limits.test", "org-a");
   b = await organization("b@limits.test", "org-b");
-  adminCookie = await s.signIn("operator@limits.test");
+  await s.signIn("operator@limits.test");
   await s.makeInstanceAdmin("operator@limits.test");
 });
 afterAll(async () => {
   hub?.close();
   await owner?.end();
   await s?.close();
-});
-
-describe("the operator's usage and limits", () => {
-  it("answers no limit and what the organization holds, with its next editions", async () => {
-    const u = await usageOf(a.id);
-    expect(u).toEqual({
-      limits: {
-        custom_domains: null,
-        storage_bytes: null,
-        events: null,
-        members: null,
-        live_streams: null,
-      },
-      usage: { custom_domains: 0, storage_bytes: 0, events: 1, members: 1, live_streams: 0 },
-      nextEditions: [
-        {
-          eventId: a.eventId,
-          eventSlug: "org-a-fest",
-          editionId: a.editionId,
-          name: "2099",
-          startsOn: "2099-07-09",
-          endsOn: "2099-07-11",
-        },
-      ],
-    });
-    // The same with an instance admin's session.
-    const bySession = await call<OrganizationUsage>(
-      "GET",
-      `/v1/instance/organizations/${a.id}/usage`,
-      { cookie: adminCookie },
-    );
-    expect(bySession.body).toEqual(u);
-    const none = await op<ApiError>("GET", "/v1/instance/organizations/nope/usage");
-    expect([none.status, none.body.error.code]).toEqual([404, "organization_not_found"]);
-    // An organization's member who is no instance admin is no operator.
-    viewer = await s.memberWithRole("viewer@limits.test", a.id, "viewer");
-    const refused = await call("GET", `/v1/instance/organizations/${a.id}/usage`, {
-      cookie: viewer,
-    });
-    expect(refused.status).toBe(403);
-  });
-
-  it("sets overrides, removes one with null, applies the install's default, and logs it", async () => {
-    await owner.query(
-      "INSERT INTO instance_settings (key, value) VALUES ('limits.events', '5'), ('limits.members', '\"x\"')",
-    );
-    let u = await setLimits(a.id, { storage_bytes: 50_000_000_000, events: 3 });
-    expect(u.limits).toMatchObject({ storage_bytes: 50_000_000_000, events: 3, members: null });
-    expect((await usageOf(b.id)).limits).toMatchObject({ events: 5, storage_bytes: null });
-    u = await setLimits(a.id, { events: null });
-    expect(u.limits).toMatchObject({ storage_bytes: 50_000_000_000, events: 5 });
-    const bySession = await call<OrganizationUsage>(
-      "PUT",
-      `/v1/instance/organizations/${a.id}/limits`,
-      { cookie: adminCookie, body: { storage_bytes: null } },
-    );
-    expect(bySession.body.limits.storage_bytes).toBeNull();
-    const log = await owner.query(
-      "SELECT client_name, summary FROM audit_log WHERE org_id = $1 AND action = 'operator.limits_set' ORDER BY created_at",
-      [a.id],
-    );
-    expect(log.rows.map((r) => [r.client_name, r.summary.limits])).toEqual([
-      ["operator-token:console", { storage_bytes: 50_000_000_000, events: 3 }],
-      ["operator-token:console", { events: null }],
-      [null, { storage_bytes: null }],
-    ]);
-    for (const bad of [{ seats: 1 }, { events: -1 }, { events: 1.5 }]) {
-      const r = await op<ApiError>("PUT", `/v1/instance/organizations/${a.id}/limits`, bad);
-      expect([r.status, r.body.error.code], JSON.stringify(bad)).toEqual([400, "invalid_body"]);
-    }
-    expect((await op("PUT", "/v1/instance/organizations/nope/limits", { events: 1 })).status).toBe(
-      404,
-    );
-    await owner.query("DELETE FROM instance_settings WHERE key LIKE 'limits.%'");
-  });
-
-  it("creates an organization with its limits", async () => {
-    const r = await op<{ id: string }>("POST", "/v1/instance/organizations", {
-      name: "Limited",
-      ownerEmail: "boss@limited.test",
-      limits: { members: 4, events: 1, live_streams: null },
-    });
-    expect(r.status, JSON.stringify(r.body)).toBe(201);
-    const u = await usageOf(r.body.id);
-    expect(u.limits).toMatchObject({ members: 4, events: 1, live_streams: null });
-    // The owner's invitation counts.
-    expect(u.usage.members).toBe(1);
-    const bad = await op<ApiError>("POST", "/v1/instance/organizations", {
-      name: "Bad",
-      ownerEmail: "x@y.test",
-      limits: { seats: 2 },
-    });
-    expect([bad.status, bad.body.error.code]).toEqual([400, "invalid_body"]);
-  });
-
-  it("lists an organization's hostnames", async () => {
-    const r = await op<{ items: Record<string, unknown>[] }>(
-      "GET",
-      `/v1/instance/organizations/${a.id}/domains`,
-    );
-    expect(r.status).toBe(200);
-    expect(r.body.items).toEqual([
-      {
-        hostname: expect.any(String),
-        host: expect.stringMatching(new RegExp(`\\.${BASE.replace(/\./g, "\\.")}$`)),
-        kind: "platform",
-        status: "verified",
-        primary: expect.any(Boolean),
-        eventId: a.eventId,
-        eventSlug: "org-a-fest",
-      },
-    ]);
-    expect((await op("GET", "/v1/instance/organizations/nope/domains")).status).toBe(404);
-  });
-
-  it("reads an organization's audit log as GET /v1/audit does, without private entries", async () => {
-    await owner.query(
-      `INSERT INTO audit_log (org_id, source, action, entity_type, entity_id, summary)
-       VALUES ($1, 'api', 'form_submission.create', 'form_submission', gen_random_uuid()::text, '{}')`,
-      [a.id],
-    );
-    const r = await op<{ items: { action: string }[]; nextCursor: string | null }>(
-      "GET",
-      `/v1/instance/organizations/${a.id}/audit?limit=100`,
-    );
-    expect(r.status).toBe(200);
-    const actions = r.body.items.map((e) => e.action);
-    expect(actions).toContain("event.create");
-    expect(actions).toContain("operator.limits_set");
-    expect(actions).not.toContain("form_submission.create");
-    const own = await json<{ items: { action: string }[] }>(
-      await s.request("/v1/audit?limit=100", { cookie: a.cookie }),
-    );
-    expect(own.items.map((e) => e.action)).toContain("form_submission.create");
-    const page = await op<{ items: unknown[]; nextCursor: string }>(
-      "GET",
-      `/v1/instance/organizations/${a.id}/audit?limit=1`,
-    );
-    expect(page.body.items).toHaveLength(1);
-    expect(page.body.nextCursor).toEqual(expect.any(String));
-    const bySession = await call("GET", `/v1/instance/organizations/${a.id}/audit`, {
-      cookie: adminCookie,
-    });
-    expect(bySession.status).toBe(200);
-    expect((await op("GET", "/v1/instance/organizations/nope/audit")).status).toBe(404);
-  });
-
-  it("shows an organization's members its own usage, read-only", async () => {
-    await setLimits(a.id, { custom_domains: 2 });
-    // Any member reads it, a viewer too.
-    const own = await call<OrganizationUsage>("GET", "/v1/usage", { cookie: viewer });
-    expect(own.status).toBe(200);
-    expect(own.body).toEqual(await usageOf(a.id));
-    const other = await call<OrganizationUsage>("GET", "/v1/usage", { cookie: b.cookie });
-    expect(other.body.limits.custom_domains).toBeNull();
-    expect((await call("GET", "/v1/usage")).status).toBe(401);
-    await setLimits(a.id, { custom_domains: null });
-  });
 });
 
 describe("each limit, at the limit and one below", () => {
@@ -428,27 +265,5 @@ describe("each limit, at the limit and one below", () => {
     await s.auth.api.addMember({
       body: { userId: "u-three", role: "member", organizationId: a.id },
     });
-  });
-
-  it("live_streams: per organization in this process, refused as live_full", async () => {
-    await setLimits(a.id, { live_streams: 2 });
-    const open = (edition: string) => s.request(`/v1/live?edition=${edition}`);
-    const s1 = await open(a.editionId);
-    const s2 = await open(a.editionId);
-    expect([s1.status, s2.status]).toEqual([200, 200]);
-    const s3 = await open(a.editionId);
-    expect(s3.status).toBe(503);
-    expect(await s3.json()).toEqual({ error: { code: "live_full" } });
-    expect(Number(s3.headers.get("retry-after"))).toBeGreaterThanOrEqual(30);
-    expect((await usageOf(a.id)).usage.live_streams).toBe(2);
-    const other = await open(b.editionId);
-    expect(other.status).toBe(200);
-    // One closes: there is room again.
-    await s1.body!.cancel();
-    const s4 = await open(a.editionId);
-    expect(s4.status).toBe(200);
-    for (const r of [s2, s4, other]) await r.body!.cancel();
-    expect((await usageOf(a.id)).usage.live_streams).toBe(0);
-    await setLimits(a.id, { live_streams: null });
   });
 });

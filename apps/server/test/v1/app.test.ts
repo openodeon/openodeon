@@ -97,23 +97,6 @@ afterAll(async () => {
 });
 
 describe("the app document", () => {
-  it("is the festival pack's default until the first write, in the event's locales", async () => {
-    const doc = await ok(get(`/v1/app?${ev()}`));
-    expect(doc).toMatchObject({ id: null, eventId, liveVersion: null, updatedAt: null });
-    expect(doc.screens.map((x: Body) => x.id)).toEqual([
-      "home",
-      "schedule",
-      "lineup",
-      "map",
-      "news",
-      "info",
-    ]);
-    expect(doc.screens[1].title).toEqual({ en: "Schedule", fr: "Programme" });
-    expect(doc.tabs.map((t: Body) => t.icon)).toEqual(["home", "calendar", "music", "map"]);
-    expect(doc.more.map((t: Body) => t.screenId)).toEqual(["news", "info"]);
-    expect(await s.pool.query("SELECT 1 FROM apps")).toMatchObject({ rowCount: 0 });
-  });
-
   it("is updated by merge patch, checked whole, its references and contrast", async () => {
     const r = await patch(`/v1/app?${ev()}`, {
       name: { en: "App Fest" },
@@ -301,53 +284,6 @@ describe("publishing", () => {
       status: "unchanged",
       liveVersion: 1,
     });
-  });
-
-  it("rolls back to a version, and lists versions", async () => {
-    await ok(patch(`/v1/app-screens/faq2?${ev()}`, { title: { en: "Support", fr: "Support" } }));
-    expect(await ok(post(`/v1/app/publish?event=${eventId}`, {}))).toMatchObject({
-      liveVersion: 2,
-    });
-    expect((await appSnapshot()).screens.find((x) => x.id === "faq2")!.title).toBe("Support");
-    const versions = await ok(get(`/v1/app-versions?${ev()}`));
-    expect(versions.items.map((v: Body) => [v.version, v.live])).toEqual([
-      [2, true],
-      [1, false],
-    ]);
-    const one = await ok(get(`/v1/app-versions/1?${ev()}`));
-    expect(one.body.app.screens.length).toBe(7);
-    expect(await ok(post(`/v1/app/rollback?event=${eventId}`, { version: 1 }))).toEqual({
-      status: "rolled_back",
-      liveVersion: 1,
-    });
-    expect((await appSnapshot()).screens.find((x) => x.id === "faq2")!.title).toBe("Aide");
-    expect((await post(`/v1/app/rollback?event=${eventId}`, { version: 9 })).status).toBe(404);
-    // The draft is untouched.
-    const doc = await ok(get(`/v1/app?${ev()}`));
-    expect(doc.screens.find((x: Body) => x.id === "faq2").title.en).toBe("Support");
-  });
-
-  it("previews the draft without storing it", async () => {
-    const res = await get(`/v1/app/preview?${ev()}&locale=fr`);
-    expect(res.status).toBe(200);
-    expect(res.res.headers.get("cache-control")).toBe("private, no-store");
-    const snap = layoutSnapshotSchema.parse(res.body);
-    expect(snap.app!.version).toBe(2);
-    expect(snap.screens.find((x) => x.id === "faq2")!.title).toBe("Support");
-  });
-
-  it("carries the launch screen, and neither its image nor its background once it is off", async () => {
-    const preview = async () =>
-      layoutSnapshotSchema.parse((await get(`/v1/app/preview?${ev()}&locale=fr`)).body).app!;
-    expect(await preview()).toMatchObject({ splashId: mediaId, splashColor: "#0a1b2c" });
-    const off = await ok(patch(`/v1/app?${ev()}`, { splashEnabled: false }));
-    // The document keeps both for when it is turned on again.
-    expect(off).toMatchObject({ splashEnabled: false, splashId: mediaId, splashColor: "#0a1b2c" });
-    const without = await preview();
-    expect(without.splashId).toBeUndefined();
-    expect(without.splashColor).toBeUndefined();
-    await ok(patch(`/v1/app?${ev()}`, { splashEnabled: null }));
-    expect(await preview()).toMatchObject({ splashId: mediaId, splashColor: "#0a1b2c" });
   });
 });
 

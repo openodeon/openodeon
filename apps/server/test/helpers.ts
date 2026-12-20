@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { AGENT_TOKEN_PREFIX, agentTokenHash } from "@openodeon/core";
 import { ensureAppRole, migrate, migrateWorkerSchema } from "@openodeon/db";
 import pg from "pg";
-import { inject } from "vitest";
-import { freshDatabase, asUser } from "../../../packages/db/test/helpers.ts";
+import { asUser, freshDatabase, migratedDatabase } from "../../../packages/db/test/helpers.ts";
+import { TEMPLATE_APP_ROLE } from "../../../packages/db/test/template.ts";
 import { createApp } from "../src/app.ts";
 import { createAuth } from "../src/auth.ts";
 import { loadConfig, type Config } from "../src/config.ts";
@@ -14,17 +14,12 @@ import { createContainer, type Container, type ContainerOverrides } from "../src
 import { createLogger } from "../src/log.ts";
 import { createMailer } from "../src/mail.ts";
 
-export { freshDatabase };
+export { freshDatabase, migratedDatabase };
 
 export const BASE_URL = "http://localhost:3000";
 
 export function localFiles(maxBytes = 1024 * 1024): Config["files"] {
   return { driver: "local", dir: mkdtempSync(join(tmpdir(), "odeon-files-")), maxBytes };
-}
-
-export function s3Files(maxBytes = 1024 * 1024): Config["files"] {
-  const s3 = inject("s3");
-  return { driver: "s3", maxBytes, region: "us-east-1", forcePathStyle: true, ...s3 };
 }
 
 /** Changes to the test configuration: a group (`site`, `push`, `forms`) takes the keys given. */
@@ -81,7 +76,10 @@ export function testContainer(o: TestContainerOptions & { pool: pg.Pool }): Cont
   );
 }
 
-/** A migrated database, the app role, and the app wired to it. Log lines are kept in `logs`. */
+/**
+ * A migrated database (a copy of the run's template), the app role, and the app wired to it. Log
+ * lines are kept in `logs`.
+ */
 export async function testServer(
   files: Config["files"] = localFiles(),
   extra: Omit<TestContainerOptions, "files" | "pool" | "log" | "auth"> & {
@@ -101,8 +99,9 @@ export async function testServer(
     config: changes,
     ...overrides
   } = extra;
-  let url = await freshDatabase();
+  let url: string;
   if (restrictedOwner) {
+    url = await freshDatabase();
     const admin = new pg.Client({ connectionString: url });
     await admin.connect();
     const role = "odeon_t_owner_" + Math.random().toString(36).slice(2, 10);
@@ -119,16 +118,11 @@ export async function testServer(
     await migrate(url);
     await migrateWorkerSchema(url);
     // odeon_app may come from another test database; only a superuser may grant it then.
-    await ensureAppRole(adminOwned.toString(), {
-      user: "odeon_test_server",
-      password: "server-pw",
-    });
+    await ensureAppRole(adminOwned.toString(), TEMPLATE_APP_ROLE);
   } else {
-    await migrate(url);
-    await migrateWorkerSchema(url);
-    await ensureAppRole(url, { user: "odeon_test_server", password: "server-pw" });
+    url = await migratedDatabase();
   }
-  const appUrl = asUser(url, "odeon_test_server", "server-pw");
+  const appUrl = asUser(url, TEMPLATE_APP_ROLE.user, TEMPLATE_APP_ROLE.password);
   const pool = new pg.Pool({ connectionString: appUrl });
   const logs: Record<string, unknown>[] = [];
   const log = createLogger((line) => logs.push(JSON.parse(line)));

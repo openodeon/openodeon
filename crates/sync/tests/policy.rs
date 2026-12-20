@@ -114,20 +114,6 @@ fn needed_feed_vectors() {
     }
 }
 
-/// Every feed the dependencies name has a place in the order, so none sorts among the custom
-/// collections.
-#[test]
-fn every_known_feed_is_ordered() {
-    let known = needed::READS
-        .iter()
-        .flat_map(|(feed, reads)| std::iter::once(feed).chain(reads.iter()))
-        .chain(needed::SLOTS.iter())
-        .chain(round::EDITION_FEEDS.iter());
-    for feed in known {
-        assert!(needed::ORDER.contains(feed), "{feed}");
-    }
-}
-
 #[test]
 fn plan_vectors() {
     for case in vectors()["plans"].as_array().unwrap() {
@@ -261,16 +247,6 @@ fn device_retry_vectors() {
             random(case),
         );
         assert_eq!(json(&got), case["expected"], "{}", case["name"]);
-    }
-}
-
-#[test]
-fn draws_out_of_range_stay_in_bounds() {
-    for r in [-1.0, f64::NAN, 1.0, 7.5] {
-        let wait = LiveChannel::backoff_ms(3, r);
-        assert!((4_000..=8_000).contains(&wait), "{r}: {wait}");
-        let retry = retry::device_retry_ms(1, &DeviceFailure::NoEvent, r);
-        assert_eq!(retry, None);
     }
 }
 

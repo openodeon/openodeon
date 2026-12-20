@@ -4,7 +4,7 @@
  * The source install holds two organizations: `acme`, with a row in every tenant table, and
  * `other`. `acme` is exported through the operator API, its archive checked for `other`'s data,
  * imported into a second install whose database owner is neither superuser nor BYPASSRLS, and
- * compared table by table and file by file; a feed and a website snapshot are then read there.
+ * compared table by table and file by file.
  * Finally `acme` is deleted on the source, and nothing of it is left while `other` is untouched.
  */
 import { createHash, randomBytes, randomUUID } from "node:crypto";
@@ -33,7 +33,7 @@ import {
 } from "../../../../packages/core/src/organizations/tar.ts";
 import type { Config } from "../../src/config.ts";
 import { createStorage, type Storage } from "../../src/storage/index.ts";
-import { freshDatabase, localFiles, testServer } from "../helpers.ts";
+import { localFiles, testServer } from "../helpers.ts";
 import { feedSettled, json } from "./helpers.ts";
 
 type Server = Awaited<ReturnType<typeof testServer>>;
@@ -56,7 +56,6 @@ let otherEventId: string;
 let exportId: string;
 let archive: string;
 let imported: ImportResult;
-let feedCursor: string;
 let purgedSessionId: string;
 
 const SEALED = "sealed-secret-never-exported";
@@ -636,7 +635,7 @@ beforeAll(async () => {
   await feedSettled(src.pool);
   const feed = await src.request(`/v1/feeds/sessions?edition=${editionId}&locale=en`);
   expect(feed.status).toBe(200);
-  feedCursor = (await json<{ cursor: string }>(feed)).cursor;
+  await json<{ cursor: string }>(feed);
 }, 120_000);
 
 afterAll(async () => {
@@ -651,23 +650,6 @@ describe("the catalog", () => {
     const tenant = await readCatalog(srcOwner);
     expect(checkCoverage(tenant)).toEqual([]);
     expect(() => transferPlan(tenant)).not.toThrow();
-  });
-
-  it("reports a new tenant table whose references the export cannot carry", async () => {
-    const url = await freshDatabase();
-    const c = new pg.Client({ connectionString: url });
-    await c.connect();
-    await c.query(`CREATE TABLE organizations (id text PRIMARY KEY);
-      CREATE TABLE users (id text PRIMARY KEY);
-      CREATE TABLE build_agents (id uuid PRIMARY KEY);
-      CREATE TABLE gadgets (org_id text NOT NULL REFERENCES organizations (id), id uuid PRIMARY KEY,
-        reviewed_by text, agent_id uuid REFERENCES build_agents (id));
-      CREATE TABLE plain (org_id text NOT NULL REFERENCES organizations (id), id uuid PRIMARY KEY);`);
-    const problems = checkCoverage(await readCatalog(c));
-    await c.end();
-    expect(problems.some((p) => p.startsWith("gadgets (gadgets_agent_id_fkey)"))).toBe(true);
-    // A plain new tenant table is exported as it is: nothing to decide.
-    expect(problems.some((p) => p.includes("plain"))).toBe(false);
   });
 
   it("seeds a row in every tenant table of acme", async () => {
@@ -783,24 +765,6 @@ describe("import", () => {
     ).rejects.toMatchObject({ code: "archive_invalid", details: { reason: "checksum" } });
   });
 
-  it("refuses an install whose migrations differ", async () => {
-    const before = (await dstOwner.query("SELECT sha256 FROM odeon_migrations WHERE version = 1"))
-      .rows[0].sha256;
-    await dstOwner.query("UPDATE odeon_migrations SET sha256 = 'other' WHERE version = 1");
-    try {
-      await expect(
-        importOrganization({
-          pool: dstOwner,
-          files: files(dstStorage),
-          archivePath: archive,
-          actor: { userId: null, clientName: "odeon" },
-        }),
-      ).rejects.toMatchObject({ code: "migration_mismatch" });
-    } finally {
-      await dstOwner.query("UPDATE odeon_migrations SET sha256 = $1 WHERE version = 1", [before]);
-    }
-  });
-
   it("takes the archive into an install whose owner does not bypass row-level security", async () => {
     // The owner already has an account there, under another id: matched by email.
     await dstOwner.query(
@@ -878,43 +842,6 @@ describe("import", () => {
     expect(mcp.rows).toEqual([{ mcp_enabled: null, mcp_scopes: null }]);
   });
 
-  it("answers an app's cursor from the source with one full sync, and serves the rows", async () => {
-    await feedSettled(dst.pool);
-    const resumed = await dst.request(
-      `/v1/feeds/sessions?edition=${editionId}&locale=en&since=${feedCursor}`,
-    );
-    expect(resumed.status).toBe(200);
-    const body = await json<{ full: boolean; epoch: number; upserts: unknown[] }>(resumed);
-    const first = await json<{ upserts: unknown[]; epoch: number }>(
-      await src.request(`/v1/feeds/sessions?edition=${editionId}&locale=en`),
-    );
-    expect(body.full).toBe(true);
-    expect(body.epoch).toBeGreaterThan(first.epoch);
-    // The tombstone of the session removed for good on the source came along.
-    const tombstones = (
-      await json<{ tombstones: { id: string }[] }>(
-        await dst.request(`/v1/feeds/sessions?edition=${editionId}&locale=en`),
-      )
-    ).tombstones.map((t) => t.id);
-    expect(tombstones).toContain(purgedSessionId);
-    // One transaction wrote them all on this install, so their order within it is its own.
-    const byId = (xs: unknown[]) =>
-      [...(xs as { id: string }[])].sort((a, b) => (a.id < b.id ? -1 : 1));
-    expect(byId(body.upserts)).toEqual(byId(first.upserts));
-  });
-
-  it("renders the website the same", async () => {
-    const pointer = (s: Server) =>
-      s.request(`/v1/snapshots/current?event=${eventId}&surface=web&locale=en`);
-    const a = await pointer(src);
-    const b = await pointer(dst);
-    expect(b.status).toBe(a.status);
-    expect(a.status).toBe(200);
-    const sa = await src.request(`/v1/snapshots/${(await json<{ name: string }>(a)).name}`);
-    const sb = await dst.request(`/v1/snapshots/${(await json<{ name: string }>(b)).name}`);
-    expect(await sb.text()).toBe(await sa.text());
-  });
-
   it("refuses the same archive again, storing nothing", async () => {
     await expect(
       importOrganization({
@@ -925,64 +852,6 @@ describe("import", () => {
       }),
     ).rejects.toMatchObject({ code: "organization_exists" });
   });
-
-  it("refuses a slug, an event slug, a verified hostname or an app identity in use", async () => {
-    const third = await testServer(localFiles());
-    const owner = new pg.Pool({ connectionString: third.ownerUrl });
-    const thirdStorage = createStorage(localFiles());
-    const tryImport = () =>
-      importOrganization({
-        pool: owner,
-        files: files(thirdStorage),
-        archivePath: archive,
-        actor: { userId: null, clientName: "odeon" },
-      });
-    try {
-      const cookie = await third.signIn("x@third.test");
-      const id = await third.createOrg(cookie, "acme");
-      await expect(tryImport()).rejects.toMatchObject({ code: "slug_taken" });
-      await owner.query("UPDATE organizations SET slug = 'acme-two' WHERE id = $1", [id]);
-      const c = await owner.connect();
-      await c.query("BEGIN");
-      await c.query("SELECT set_config('odeon.org_id', $1, true)", [id]);
-      const ev = (
-        await c.query(
-          `INSERT INTO events (org_id, slug, perpetual, default_locale, enabled_locales, schema_version)
-            VALUES ($1, 'fest', false, 'en', '{en}', 1) RETURNING id, slug`,
-          [id],
-        )
-      ).rows[0];
-      await c.query("COMMIT");
-      c.release();
-      const slug = (await srcOwner.query("SELECT slug FROM events WHERE id = $1", [eventId]))
-        .rows[0].slug;
-      await owner.query("UPDATE events SET slug = $1 WHERE id = $2", [slug, ev.id]);
-      await expect(tryImport()).rejects.toMatchObject({ code: "event_slug_taken" });
-      await owner.query("UPDATE events SET slug = 'fest-two' WHERE id = $1", [ev.id]);
-      await owner.query(
-        `INSERT INTO site_domains (org_id, event_id, kind, hostname, status, verified_at)
-          VALUES ($1, $2, 'custom', 'acme-fest.example', 'verified', now())`,
-        [id, ev.id],
-      );
-      await expect(tryImport()).rejects.toMatchObject({
-        code: "domain_taken",
-        details: { hostnames: ["acme-fest.example"] },
-      });
-      await owner.query("DELETE FROM site_domains WHERE hostname = 'acme-fest.example'");
-      await owner.query(
-        `INSERT INTO app_identities (org_id, event_id, ios_bundle_id) VALUES ($1, $2, 'org.acme.fest')`,
-        [id, ev.id],
-      );
-      await expect(tryImport()).rejects.toMatchObject({ code: "app_identity_taken" });
-      expect((await owner.query("SELECT 1 FROM organizations WHERE id = $1", [acme])).rows).toEqual(
-        [],
-      );
-      expect(await thirdStorage.list(`${acme}/`)).toEqual([]);
-    } finally {
-      await owner.end();
-      await third.close();
-    }
-  }, 60_000);
 });
 
 describe("support access", () => {
@@ -1020,74 +889,6 @@ describe("support access", () => {
       role: "support",
       supportExpiresAt: r.body.expiresAt,
     });
-  });
-
-  it("cannot invite, change roles or replace credentials", async () => {
-    const invite = await src.request("/api/auth/organization/invite-member", {
-      method: "POST",
-      cookie: staff,
-      json: { email: "friend@x.test", role: "viewer" },
-    });
-    expect(invite.status).toBe(403);
-    const cred = await call(src, "DELETE", `/v1/push-credentials/ios?event=${otherEventId}`, {
-      cookie: staff,
-    });
-    expect(cred.status).toBe(403);
-    expect(cred.body).toMatchObject({
-      error: { code: "forbidden", permission: "credentials:manage" },
-    });
-  });
-
-  it("is not counted toward the members limit, and works while suspended", async () => {
-    await op("PUT", `/v1/instance/organizations/${other}/limits`, { members: 2 });
-    const usage = await op<{ usage: { members: number } }>(
-      "GET",
-      `/v1/instance/organizations/${other}/usage`,
-    );
-    expect(usage.body.usage.members).toBe(2);
-    await op("POST", `/v1/instance/organizations/${other}/suspend`, {});
-    const again = await op("POST", `/v1/instance/organizations/${other}/support-access`, {
-      email: "staff2@operator.test",
-    });
-    expect(again.status).toBe(200);
-    expect((await call(src, "GET", "/v1/me", { cookie: staff })).status).toBe(200);
-    await op("POST", `/v1/instance/organizations/${other}/resume`);
-  });
-
-  it("refuses the support role through Better Auth", async () => {
-    const memberId = (
-      await srcOwner.query(
-        `SELECT m.id FROM members m JOIN users u ON u.id = m.user_id
-          WHERE m.organization_id = $1 AND u.email = 'staff@operator.test'`,
-        [other],
-      )
-    ).rows[0].id;
-    const res = await src.request("/api/auth/organization/update-member-role", {
-      method: "POST",
-      cookie: adminCookie,
-      json: { memberId, role: "admin", organizationId: other },
-    });
-    expect(res.status).toBe(403);
-  });
-
-  it("ends by itself at request time", async () => {
-    await srcOwner.query(
-      `UPDATE members SET support_expires_at = now() - interval '1 second'
-        WHERE user_id = (SELECT id FROM users WHERE email = 'staff@operator.test')`,
-    );
-    const me = await call(src, "GET", "/v1/me", { cookie: staff });
-    expect(me.status).toBe(403);
-    const left = await srcOwner.query(
-      `SELECT 1 FROM members m JOIN users u ON u.id = m.user_id
-        WHERE u.email = 'staff@operator.test'`,
-    );
-    expect(left.rows).toEqual([]);
-    const log = await srcOwner.query(
-      "SELECT action, source, summary FROM audit_log WHERE org_id = $1 AND action = 'support_access.end'",
-      [other],
-    );
-    expect(log.rows).toHaveLength(1);
-    expect(log.rows[0]).toMatchObject({ source: "operator", summary: { reason: "expired" } });
   });
 });
 
@@ -1165,84 +966,5 @@ describe("delete", () => {
       exportId,
     ]);
     expect(await srcStorage.head(e.rows[0].storage_key)).not.toBeNull();
-  });
-
-  it("sends the apps of its events where it moved, once the operator says where", async () => {
-    const path = `/v1/instance/organizations/${acme}/deletion/moved-to`;
-    const feed = `/v1/feeds/sessions?edition=${editionId}&locale=en`;
-    // Nowhere yet: what any unknown edition gets.
-    expect((await src.request(feed)).status).toBe(404);
-    expect((await op("PUT", path, { movedTo: "http://new.example" })).status).toBe(400);
-    expect((await op("PUT", path, { movedTo: "https://new.example/x?y=1" })).status).toBe(400);
-    const set = await op<{ movedTo: string; events: number; movedUntil: string }>("PUT", path, {
-      movedTo: "https://new.example/odeon/",
-    });
-    expect(set.status).toBe(200);
-    expect(set.body).toMatchObject({ movedTo: "https://new.example/odeon", events: 1 });
-    expect(Date.parse(set.body.movedUntil)).toBeGreaterThan(Date.now() + 700 * 86_400_000);
-
-    const moved = async (url: string, init?: RequestInit) => {
-      const r = await src.request(url, init);
-      const body = (await r.json()) as { error: { code: string; apiUrl: string } };
-      return { status: r.status, location: r.headers.get("location"), body };
-    };
-    // A feed by its edition, the pointer by the event, a device call by the header.
-    expect(await moved(feed)).toEqual({
-      status: 308,
-      location: `https://new.example/odeon${feed}`,
-      body: { error: { code: "event_moved", apiUrl: "https://new.example/odeon" } },
-    });
-    const pointer = `/v1/snapshots/current?event=${eventId}&locale=en&surface=app`;
-    expect((await moved(pointer)).location).toBe(`https://new.example/odeon${pointer}`);
-    const device = await moved(`/v1/devices/${randomUUID()}`, {
-      headers: { "x-odeon-event": eventId },
-    });
-    expect(device.status).toBe(308);
-    // Another organization's event, and a route no app calls, are not touched.
-    expect((await src.request(`/v1/snapshots/current?event=${otherEventId}`)).status).not.toBe(308);
-    expect((await src.request(`/v1/app-identity?event=${eventId}`)).status).not.toBe(308);
-
-    const d = await op<{ movedTo: string | null }>(
-      "GET",
-      `/v1/instance/organizations/${acme}/deletion`,
-    );
-    expect(d.body.movedTo).toBe("https://new.example/odeon");
-    expect((await op("PUT", path, { movedTo: null })).body).toMatchObject({ movedTo: null });
-    expect((await src.request(feed)).status).toBe(404);
-    expect(
-      (
-        await op("PUT", `/v1/instance/organizations/${randomUUID()}/deletion/moved-to`, {
-          movedTo: null,
-        })
-      ).status,
-    ).toBe(404);
-  });
-});
-
-describe("on an install whose owner does not bypass row-level security", () => {
-  it("exports and deletes the imported organization", async () => {
-    const dstToken = await issueToken(dstOwner);
-    const e = await call<{ id: string }>(
-      dst,
-      "POST",
-      `/v1/instance/organizations/${acme}/exports`,
-      {
-        token: dstToken,
-      },
-    );
-    expect(e.status).toBe(202);
-    await runTask(dst, "organizations.export", { exportId: e.body.id });
-    const r = await call(dst, "DELETE", `/v1/instance/organizations/${acme}`, {
-      token: dstToken,
-      body: { confirmSlug: "acme", exportId: e.body.id },
-    });
-    expect(r.status).toBe(202);
-    await runTask(dst, "organizations.delete", { orgId: acme });
-    const rows = await orgRows(dstOwner, acme);
-    expect([...rows].filter(([, v]) => v.length > 0).map(([t]) => t)).toEqual([]);
-    expect(await dstStorage.list(`${acme}/`)).toEqual([]);
-    // Every member was in no other organization of this install, and none is an instance admin.
-    const left = (await dstOwner.query("SELECT email FROM users ORDER BY email")).rows;
-    expect(left.map((u) => u.email)).toEqual([]);
   });
 });

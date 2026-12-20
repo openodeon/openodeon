@@ -1,14 +1,22 @@
-import { expect, type Page } from "@playwright/test";
-import { codeFor, codesSent, install } from "./stack.ts";
+import { join } from "node:path";
+import { expect, type APIResponse, type Page } from "@playwright/test";
+import { codeFor, codesSent } from "./stack.ts";
 
-/** The address of the install the running test uses. */
-export const base = () => install().baseUrl;
+/** The address of the install the run uses. */
+export const base = () => process.env.ADMIN_E2E_BASE_URL!;
 export const url = (path: string) => `${base()}/admin${path}`;
 export const ownerEmail = () => process.env.ADMIN_E2E_EMAIL ?? "owner@e2e.test";
+export const org = () => process.env.ADMIN_E2E_ORG ?? "e2e-fest";
+
+/**
+ * The owner's session, with the organization active: smoke.spec.ts writes it once it has signed
+ * in, and the other specs start from it (playwright.config.ts).
+ */
+export const SESSION = join(import.meta.dirname, "..", "test-results", "session.json");
 
 /** Email code sign-in through the admin's form, with the code the server logged. */
-export async function signIn(page: Page, email: string, query = "") {
-  await page.goto(url(`/sign-in${query}`));
+export async function signIn(page: Page, email: string) {
+  await page.goto(url("/sign-in"));
   const before = codesSent(email);
   await page.locator("input[type=email]").fill(email);
   await page.locator("form button[type=submit]").click();
@@ -18,12 +26,36 @@ export async function signIn(page: Page, email: string, query = "") {
   await expect(page).not.toHaveURL(/sign-in/);
 }
 
-/**
- * Waits until the organization the admin shows is the session's active one, which its route
- * makes it just after its page shows: until then `/v1` answers `no_active_organization`.
- */
-export async function orgActive(page: Page) {
-  await expect.poll(async () => (await page.request.get(`${base()}/v1/events`)).status()).toBe(200);
+/** The body of an answer that must be a success. */
+export async function ok<T = Record<string, unknown>>(res: APIResponse): Promise<T> {
+  expect(res.ok(), `${res.url()}: ${res.status()} ${await res.text()}`).toBe(true);
+  return (await res.json()) as T;
+}
+
+/** An event with an edition, written through the API; `path` is the edition's, under /admin. */
+export async function createEvent(page: Page, prefix: string) {
+  const slug = `${prefix}-${Date.now().toString(36)}`;
+  const event = await ok<{ id: string }>(
+    await page.request.post(`${base()}/v1/events`, {
+      data: {
+        name: { en: "Fest" },
+        slug,
+        perpetual: false,
+        locales: { defaultLocale: "en", enabledLocales: ["en", "fr"] },
+      },
+    }),
+  );
+  const edition = await ok<{ id: string }>(
+    await page.request.post(`${base()}/v1/editions?event=${event.id}`, {
+      data: {
+        timeZone: "Europe/Paris",
+        name: { en: "2027" },
+        startsOn: "2027-07-09",
+        endsOn: "2027-07-11",
+      },
+    }),
+  );
+  return { eventId: event.id, slug, path: `/o/${org()}/e/${slug}/ed/${edition.id}` };
 }
 
 /** Waits for a toast with this text. */
@@ -31,23 +63,5 @@ export async function toast(page: Page, text: string | RegExp) {
   await expect(page.locator("ol[aria-live] li").filter({ hasText: text }).first()).toBeVisible();
 }
 
-/**
- * Turns the event's website and app on through the API, as choosing a starting point in the admin
- * does: the site document where there is none, and the first write of the app document. Without
- * it their sections show the screen that turns them on.
- */
-export async function turnOn(page: Page, eventId: string, products = ["site", "app"]) {
-  if (products.includes("site")) {
-    const site = await page.request.get(`${base()}/v1/site?event=${eventId}`);
-    if (site.status() === 404) {
-      const made = await page.request.patch(`${base()}/v1/site?event=${eventId}`, {
-        data: { title: { en: "Fest" } },
-      });
-      expect(made.ok(), await made.text()).toBe(true);
-    }
-  }
-  if (products.includes("app")) {
-    const app = await page.request.patch(`${base()}/v1/app?event=${eventId}`, { data: {} });
-    expect(app.ok(), await app.text()).toBe(true);
-  }
-}
+/** The preview frame of the site's page editor. */
+export const previewFrame = (page: Page) => page.frameLocator('[data-testid="site-preview-frame"]');

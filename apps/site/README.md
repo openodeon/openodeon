@@ -79,9 +79,7 @@ One JSON object per line on standard output. Events: `site.listening`, `site.sto
 pnpm --filter @openodeon/site test
 ```
 
-- `test/site.test.ts` runs the site against the real API server in-process, on a Postgres in Docker (or `ODEON_TEST_PG_URL`), with the seeded fixture event and the live channel.
-- `test/browser.test.ts` is the real thing: the API server listening on a port, the site as its own process (`src/main.ts`), and Chromium through Playwright on the event's platform hostname. It checks the home page for console errors and CSP violations under the site's own headers, that the client script loads from `/_/assets/`, the menu and the language switcher, a form post with the proof of work solved by the client script (stored, then a field error that comes back with the typed values restored), the timetable's day links, and that a publish reaches the page through the `layout` event within seconds. Install the browser once with `pnpm --filter @openodeon/site exec playwright install chromium`.
-- `test/app.test.ts` and `test/data.test.ts` run it against an API server in memory (`test/fake-server.ts`), where the test decides what the server says and when.
+- `test/app.test.ts`, `test/data.test.ts` and `test/tickets.test.ts` run it against an API server in memory (`test/fake-server.ts`), where the test decides what the server says and when: hosts and custom domains, redirects, the page cache, drafts and previews, forms, headers. They need no database and no browser.
 - The other files test one module each.
 
 ## Image

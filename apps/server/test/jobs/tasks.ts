@@ -1,16 +1,7 @@
-// Tasks for the job tests, and the worker the kill test runs in a child process.
-import { createDb } from "@openodeon/db";
+// Tasks for the job tests.
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import pg from "pg";
-import {
-  createJobs,
-  defineBatchTask,
-  defineTask,
-  JobError,
-  startWorker,
-} from "../../src/jobs/index.ts";
-import { createLogger } from "../../src/log.ts";
+import { defineBatchTask, defineTask } from "../../src/jobs/index.ts";
 
 /** Calls the tasks saw, for assertions in the same process. */
 export const seen: { task: string; orgId: string | null; setting?: string; name?: string }[] = [];
@@ -37,16 +28,6 @@ export const ping = defineTask({
       sql`SELECT current_setting('odeon.org_id', true) AS s`,
     );
     seen.push({ task: "test.ping", orgId: null, setting: r.rows[0]!.s ?? "" });
-  },
-});
-
-export const failing = defineTask({
-  name: "test.failing",
-  scope: "instance",
-  payload: z.object({}),
-  maxAttempts: 1,
-  async run() {
-    throw new JobError("test_failed");
   },
 });
 
@@ -83,34 +64,4 @@ export const count = defineBatchTask({
   },
 });
 
-export const instanceBatch = defineBatchTask({
-  name: "test.instance_batch",
-  scope: "instance",
-  payload: z.object({ count: z.number().int() }),
-  cursor: z.number().int(),
-  start: () => 0,
-  async batch(p, cursor) {
-    const next = Math.min(cursor + 2, p.count);
-    return { cursor: next, processed: next - cursor, done: next >= p.count };
-  },
-});
-
-export const testTasks = [greet, ping, failing, count, instanceBatch];
-
-/**
- * Runs a worker with the test tasks until the process is killed. Entry point of the kill test's
- * child process (`node -e`), so nothing imports it.
- * @public
- */
-export async function runChildWorker(url: string) {
-  const pool = new pg.Pool({ connectionString: url });
-  const log = createLogger(() => {});
-  await startWorker({
-    connectionString: url,
-    pool,
-    jobs: createJobs({ db: createDb(pool), log, tasks: testTasks }),
-    log,
-    concurrency: 1,
-    pollInterval: 100,
-  });
-}
+export const testTasks = [greet, ping, count];

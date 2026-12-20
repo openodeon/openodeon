@@ -4,9 +4,8 @@
  * fixture (`snapshot.json`), and every feed over the fixtures (`feeds/<path>.json`, by the path
  * under `/v1/feeds`, a custom collection's included).
  * This test fails when the server's output changes; `ODEON_UPDATE_SERVER_OUTPUT=1` rewrites the files.
- * The codegen verify scripts (`verify:swift`, `verify:kotlin`, `verify:rust`) then decode them with
- * the generated decoders. When a protocol is superseded, its decoders are frozen and keep reading
- * what the current server sends in that protocol (VERSIONING.md, "Apps already on phones").
+ * The Rust core's tests then decode them with the generated decoders (crates/sync/tests,
+ * crates/bindings-uniffi), and the native apps are built and tested on them.
  *
  * Times, cursors and what the run makes (ids, the organization, media signatures, map style
  * hashes) differ on every run, so they are replaced with fixed values before comparing.

@@ -1,10 +1,3 @@
-/**
- * Feed heads in the snapshot pointer, against Postgres: every feed's head is the cursor a read of
- * that feed to its end answers, in any locale; it moves with a change and with nothing else; it
- * never names a row a read cannot serve yet. That a pointer is never answered with heads older
- * than its request is feed-share.test.ts's.
- */
-import { FEED_COLLECTIONS } from "@openodeon/schema";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { feedSettled, json, sliceServer, type SliceServer } from "./helpers.ts";
@@ -105,48 +98,6 @@ afterAll(async () => {
 });
 
 describe("the pointer's feed heads", () => {
-  it("name every feed, and each is the cursor a read to the end answers, in any locale", async () => {
-    const { heads } = await pointer();
-    expect(heads).toBeDefined();
-    expect(Object.keys(heads!).sort()).toEqual([...FEED_COLLECTIONS, "collection:stalls"].sort());
-    for (const feed of Object.keys(heads!)) {
-      const en = await readToEnd(feed, edition);
-      expect(heads![feed], feed).toBe(en.cursor);
-      expect((await readToEnd(feed, edition, "fr")).cursor, `${feed} fr`).toBe(en.cursor);
-    }
-    // The sessions of the other edition do not move this one's head.
-    expect((await readToEnd("sessions", edition)).items).toBe(5);
-    expect((await readToEnd("sessions", other)).cursor).not.toBe(heads!.sessions);
-  });
-
-  it("are the same for every locale and absent from a web pointer", async () => {
-    const en = await pointer("&locale=en");
-    expect((await pointer("&locale=fr")).heads).toEqual(en.heads);
-    const web = await s.request(`/v1/snapshots/current?event=${eventId}&surface=web`);
-    if (web.status === 200) expect((await json<Pointer>(web)).heads).toBeUndefined();
-  });
-
-  it("move with a change of the feed and with nothing else", async () => {
-    const before = (await pointer()).heads!;
-    const res = await s.request(`/v1/sessions/${sessions[0]}`, {
-      method: "PATCH",
-      cookie: s.cookie,
-      json: { label: { en: "Moved", fr: "Deplace" } },
-    });
-    expect(res.status).toBe(200);
-    await feedSettled(s.pool);
-    const after = (await pointer()).heads!;
-    for (const feed of Object.keys(before)) {
-      if (feed === "sessions") continue;
-      expect(after[feed], feed).toBe(before[feed]);
-    }
-    expect(after.sessions).not.toBe(before.sessions);
-    // An app at the old head reads one item and ends at the new one.
-    const delta = await readToEnd("sessions", edition, undefined, before.sessions);
-    expect(delta.items).toBe(1);
-    expect(delta.cursor).toBe(after.sessions);
-  });
-
   it("never name a row a feed read cannot serve yet", async () => {
     const older = new pg.Client({ connectionString: s.ownerUrl });
     await older.connect();

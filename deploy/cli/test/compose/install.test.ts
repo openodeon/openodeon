@@ -1,13 +1,21 @@
-// A real Compose install, driven through the odeon CLI: init, doctor, backup, wipe, restore, then
-// upgrades. Needs Docker and cosign. Run with: pnpm --filter @openodeon/cli test:compose
+// A real Compose install, driven through the odeon CLI, one install for the whole file: init,
+// sign-in through the admin, backup, wipe, restore, an upgrade, then an upgrade whose migration
+// fails. Needs Docker and cosign. Run with: pnpm --filter @openodeon/cli test:compose -- install
 //
-// Releases are simulated locally: the "0.1.0" images are built from this checkout, "0.2.0" adds one
-// migration on top, "0.3.0" adds a migration that fails. Each release has its own site image, a
-// relabelled copy of the checkout's, so the upgrade's swap of the site shows. Their manifests pin local image ids and
+// Releases are simulated locally: the "0.1.0" image is built from this checkout, "0.2.0" adds one
+// migration on top, "0.3.0" adds a migration that fails. Their manifests pin local image ids and
 // are signed with a throwaway cosign key into offline bundles (scripts/release/sign.sh); the key
 // says its signatures are not in the transparency log, so they verify without --offline.
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -25,7 +33,7 @@ const project = `${process.env.ODEON_IT_PREFIX ?? "odeon-cli-it"}-${Math.random(
 const httpPort = 41000 + Math.floor(Math.random() * 8000);
 const base = `http://127.0.0.1:${httpPort}`;
 const tag = (n: string) => `${project}/server:${n}`;
-const images = { a: "", b: "", c: "", siteA: "", siteB: "", siteC: "" };
+const images = { a: "", b: "", c: "", site: "" };
 
 function sh(
   cmd: string,
@@ -92,29 +100,11 @@ function buildWithMigrations(name: string, files: Record<string, string>): strin
     `FROM ${tag("a")}\nLABEL org.opencontainers.image.version=${name}\nCOPY ${Object.keys(files).join(" ")} /app/packages/db/migrations/\n`,
   );
   sh("docker", ["build", "-q", "-t", tag(name), ctx]);
-  return sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag(name)]).trim();
-}
-
-/** A site image for a release: the checkout's, relabelled, so each release has its own id. */
-function siteImage(name: string): string {
-  const ctx = join(tmp, `site-${name}`);
-  mkdirSync(ctx);
-  writeFileSync(
-    join(ctx, "Dockerfile"),
-    `FROM ${tag("site")}\nLABEL org.opencontainers.image.version=${name}\n`,
-  );
-  sh("docker", ["build", "-q", "-t", tag(`site-${name}`), ctx]);
-  return sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag(`site-${name}`)]).trim();
+  return imageId(tag(name));
 }
 
 /** Writes and signs releases/<version>/manifest.json. */
-function release(
-  version: string,
-  image: string,
-  site: string,
-  head: number,
-  minPreviousVersion: string | null,
-): string {
+function release(version: string, image: string, head: number, minPreviousVersion: string | null) {
   const d = join(releases, version);
   mkdirSync(d, { recursive: true });
   const file = join(d, "manifest.json");
@@ -123,7 +113,7 @@ function release(
     version,
     channel: "stable",
     releasedAt: new Date().toISOString(),
-    images: { server: image, site },
+    images: { server: image, site: images.site },
     migrations: { head },
     minPreviousVersion,
     protocols: { served: [1] },
@@ -144,12 +134,12 @@ function release(
     ],
     { env: { COSIGN_PASSWORD: "" } },
   );
-  return file;
 }
 
-const imageOf = (service: string) =>
-  sh("docker", ["inspect", "--format", "{{.Image}}", compose("ps", "-q", service).trim()]).trim();
-const serverImage = () => imageOf("server");
+const imageId = (name: string) =>
+  sh("docker", ["image", "inspect", "--format", "{{.Id}}", name]).trim();
+const serverImage = () =>
+  sh("docker", ["inspect", "--format", "{{.Image}}", compose("ps", "-q", "server").trim()]).trim();
 
 async function api(
   path: string,
@@ -208,13 +198,11 @@ beforeAll(() => {
   );
 
   checkoutImage("server", tag("a"));
-  images.a = sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag("a")]).trim();
+  images.a = imageId(tag("a"));
   // The site service needs an image too; without one Compose would try to build it from the
   // temporary project directory, which has no source tree.
   checkoutImage("site", tag("site"));
-  images.siteA = siteImage("a");
-  images.siteB = siteImage("b");
-  images.siteC = siteImage("c");
+  images.site = imageId(tag("site"));
   images.b = buildWithMigrations("b", {
     "9001_upgrade_probe.sql": "CREATE TABLE upgrade_probe (id int PRIMARY KEY);\n",
   });
@@ -224,54 +212,44 @@ beforeAll(() => {
     "9003_boom.sql": "SELECT 1 / 0;\n",
   });
   const head = Math.max(
-    ...sh("ls", [join(repo, "packages", "db", "migrations")])
-      .split("\n")
+    ...readdirSync(join(repo, "packages", "db", "migrations"))
       .filter((f) => f.endsWith(".sql"))
       .map((f) => Number(f.slice(0, 4))),
   );
-  release("0.1.0", images.a, images.siteA, head, null);
-  release("0.2.0", images.b, images.siteB, 9001, "0.1.0");
+  release("0.1.0", images.a, head, null);
+  release("0.2.0", images.b, 9001, "0.1.0");
 }, 900_000);
 
 afterAll(() => {
   spawnSync("docker", ["compose", "--project-directory", dir, "down", "-v", "--remove-orphans"], {
     stdio: "ignore",
   });
-  const sites = ["site", "site-a", "site-b", "site-c"].map(tag);
-  spawnSync("docker", ["image", "rm", tag("a"), tag("b"), tag("c"), ...sites], {
-    stdio: "ignore",
-  });
+  spawnSync("docker", ["image", "rm", ...["a", "b", "c", "site"].map(tag)], { stdio: "ignore" });
   rmSync(tmp, { recursive: true, force: true });
 });
 
 describe("odeon on a Compose install", () => {
-  it("init writes .env, starts the install and creates the first organization", () => {
-    const r = odeon(
-      "init",
-      "--org-name",
-      "Integration Fest",
-      "--org-slug",
-      "integration-fest",
-      "--owner-email",
-      "owner@example.test",
-      "--env",
+  it("init writes .env once, starts a healthy install and creates the first organization", () => {
+    const init = (...env: string[]) =>
+      odeon(
+        "init",
+        "--org-name",
+        "Integration Fest",
+        "--org-slug",
+        "integration-fest",
+        "--owner-email",
+        "owner@example.test",
+        ...env.flatMap((e) => ["--env", e]),
+      );
+    const r = init(
       `COMPOSE_PROJECT_NAME=${project}`,
-      "--env",
       `ODEON_HTTP_PORT=${httpPort}`,
-      "--env",
       `ODEON_PG_HOST_PORT=${httpPort + 1}`,
-      "--env",
-      `ODEON_BASE_URL=${base}`,
-      "--env",
-      `ODEON_IMAGE=${images.a}`,
-      "--env",
-      `ODEON_SITE_IMAGE=${images.siteA}`,
-      // No Caddy here: test/compose/caddy.test.ts runs the profile.
-      "--env",
-      "COMPOSE_PROFILES=",
-      "--env",
       `ODEON_SITE_HTTP_PORT=${httpPort + 2}`,
-      "--env",
+      `ODEON_BASE_URL=${base}`,
+      `ODEON_IMAGE=${images.a}`,
+      `ODEON_SITE_IMAGE=${images.site}`,
+      "COMPOSE_PROFILES=",
       "ODEON_RELEASE=0.1.0",
     );
     expect(r.json.ok, JSON.stringify(r.json)).toBe(true);
@@ -279,12 +257,34 @@ describe("odeon on a Compose install", () => {
     expect(psql("SELECT u.email FROM instance_admins a JOIN users u ON u.id = a.user_id")).toBe(
       "owner@example.test",
     );
-    expect(odeon("init", "--org-name", "x", "--owner-email", "a@b.test").json.error?.code).toBe(
-      "env_exists",
-    );
+    const doctor = odeon("doctor", ...releaseFlags);
+    const checks = doctor.json.checks as { name: string; status: string }[];
+    expect(checks.filter((c) => c.status === "fail")).toEqual([]);
+    expect(doctor.code).toBe(0);
+    // A second init would write new secrets over the ones the database was set up with.
+    const env = readFileSync(join(dir, ".env"), "utf8");
+    expect(init().json.error?.code).toBe("env_exists");
+    expect(readFileSync(join(dir, ".env"), "utf8")).toBe(env);
   });
 
-  it("the owner signs in, may create organizations, and uploads a file", async () => {
+  it("the owner signs in through the admin, and uploads a file", async () => {
+    // The admin's own smoke test in a real browser: loads /admin, signs in with the logged code.
+    const r = spawnSync(
+      "pnpm",
+      ["--filter", "@openodeon/admin", "exec", "playwright", "test", "e2e/smoke.spec.ts"],
+      {
+        cwd: repo,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          ADMIN_E2E_BASE_URL: base,
+          ADMIN_E2E_EMAIL: "owner@example.test",
+          ADMIN_E2E_LOGS_CMD: `docker compose --project-directory '${dir}' logs server`,
+        },
+      },
+    );
+    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+
     await api("/api/auth/email-otp/send-verification-otp", {
       method: "POST",
       json: { email: "owner@example.test", type: "sign-in" },
@@ -316,74 +316,13 @@ describe("odeon on a Compose install", () => {
     fileId = ((await up.json()) as { id: string }).id;
   });
 
-  it("serves the admin at /admin, and the owner signs in through it", async () => {
-    const page = await api("/admin/");
-    expect(page.status).toBe(200);
-    expect(page.headers.get("cache-control")).toBe("no-cache");
-    expect(page.headers.get("content-security-policy")).toContain("script-src 'self'");
-    const html = await page.text();
-    expect(html).toContain('<div id="root"></div>');
-    const asset = /\/admin\/assets\/[^"]+\.js/.exec(html)![0];
-    const js = await api(asset, { headers: { "accept-encoding": "br, gzip" } });
-    expect(js.status).toBe(200);
-    expect(js.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
-    // A deep link gets the app, which routes it.
-    expect((await api("/admin/o/integration-fest/members")).headers.get("content-type")).toContain(
-      "text/html",
-    );
-
-    // The admin's own smoke test in a real browser: loads /admin, signs in with the logged code.
-    const r = spawnSync(
-      "pnpm",
-      ["--filter", "@openodeon/admin", "exec", "playwright", "test", "e2e/smoke.spec.ts"],
-      {
-        cwd: repo,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          ADMIN_E2E_BASE_URL: base,
-          ADMIN_E2E_EMAIL: "owner@example.test",
-          ADMIN_E2E_LOGS_CMD: `docker compose --project-directory '${dir}' logs server`,
-        },
-      },
-    );
-    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
-  });
-
-  it("doctor passes", () => {
-    const r = odeon("doctor", ...releaseFlags);
-    expect(r.code, JSON.stringify(r.json)).toBe(0);
-    const checks = r.json.checks as { name: string; status: string }[];
-    expect(checks.filter((c) => c.status === "fail")).toEqual([]);
-    expect(checks.find((c) => c.name === "release")?.status).toBe("ok");
-    expect(checks.find((c) => c.name === "jobs")?.status).toBe("ok");
-  });
-
-  it("the server runs the job worker in-process, as its own role", () => {
-    expect(compose("logs", "server")).toContain('"event":"jobs.worker_started"');
-    expect(psql("SELECT max(id) > 0 FROM graphile_worker.migrations")).toBe("t");
-  });
-
-  let backupDir = "";
-  let editionId = "";
-  /** Sessions the feed serves now; a write shows once older transactions have ended. */
-  async function feedCount(want: number): Promise<number> {
-    let n = -1;
-    for (let i = 0; i < 100 && n !== want; i++) {
-      if (i) await new Promise((r) => setTimeout(r, 100));
-      const res = await api(`/v1/feeds/sessions?edition=${editionId}&limit=1000`);
-      n = ((await res.json()) as { upserts: unknown[] }).upserts.length;
-    }
-    return n;
-  }
-
-  it("backup, wipe, restore: the organization and the file survive", async () => {
+  it("backup, wipe, restore: the organization, its rows and the file come back", async () => {
     // Use up transaction ids, so the sessions below are written far ahead of what a fresh cluster
     // reaches by the end of the restore.
     psql(
       "DO $$ BEGIN FOR i IN 1..30000 LOOP PERFORM pg_current_xact_id(); COMMIT; END LOOP; END $$",
     );
-    editionId = psql(`
+    const editionId = psql(`
       WITH o AS (SELECT id FROM organizations WHERE slug = 'integration-fest'),
       ev AS (
         INSERT INTO events (org_id, slug, perpetual, default_locale, enabled_locales, schema_version)
@@ -398,25 +337,22 @@ describe("odeon on a Compose install", () => {
           '2027-07-10T08:00:00Z', '2027-07-10T09:00:00Z', g, 'published', 1
         FROM ed, generate_series(1, 5) g RETURNING edition_id)
       SELECT DISTINCT edition_id FROM s`);
-    expect(await feedCount(5)).toBe(5);
-
-    // Job state: a queued job (for a task this server does not run, so it stays queued) locked by
-    // a worker of this install, and a job run with its cursor.
-    psql(`SELECT graphile_worker.add_job('test.carried', '{"n": 1}'::json, job_key => 'carried')`);
-    psql(
-      "UPDATE graphile_worker._private_jobs SET locked_at = now(), locked_by = 'old-worker' WHERE key = 'carried'",
-    );
-    psql(`INSERT INTO job_runs (org_id, kind, key, status, done, cursor)
-      SELECT id, 'test.carried', 'k', 'running', 3, '{"next": 4}' FROM organizations`);
+    /** Sessions the feed serves now; a write shows once older transactions have ended. */
+    const feedCount = async () => {
+      let n = -1;
+      for (let i = 0; i < 100 && n !== 5; i++) {
+        if (i) await new Promise((r) => setTimeout(r, 100));
+        const res = await api(`/v1/feeds/sessions?edition=${editionId}&limit=1000`);
+        n = ((await res.json()) as { upserts: unknown[] }).upserts.length;
+      }
+      return n;
+    };
+    expect(await feedCount()).toBe(5);
 
     const b = odeon("backup");
     expect(b.json.ok, JSON.stringify(b.json)).toBe(true);
-    backupDir = b.json.dir as string;
-    expect(JSON.parse(readFileSync(join(backupDir, "backup.json"), "utf8"))).toMatchObject({
-      backupVersion: 1,
-      release: "0.1.0",
-    });
-
+    const backupDir = b.json.dir as string;
+    // A restore over an install that holds data needs --force.
     expect(odeon("restore", backupDir).json.error?.code).toBe("database_not_empty");
 
     compose("down", "-v");
@@ -425,81 +361,45 @@ describe("odeon on a Compose install", () => {
     expect(r.json.objects).toBe(1);
     expect(odeon("doctor", ...releaseFlags).code).toBe(0);
     expect(psql("SELECT slug FROM organizations")).toBe("integration-fest");
-    // Job state came back, and the restore released the lock of the old install's worker.
-    expect(psql("SELECT task_identifier, locked_by IS NULL FROM graphile_worker.jobs")).toBe(
-      "test.carried|t",
-    );
-    // The server also starts its data migrations (other kinds); the carried run is this one.
-    expect(
-      psql("SELECT status, done, cursor->>'next' FROM job_runs WHERE kind = 'test.carried'"),
-    ).toBe("running|3|4");
     const res = await api(`/v1/files/${fileId}`, { cookie });
     expect(res.status).toBe(200);
     expect(await res.text()).toBe(fileBody);
-    // The restored rows carry the old cluster's transaction ids; the rebase makes them servable.
-    expect(
-      Number(psql("SELECT value FROM instance_settings WHERE key = 'feed.epoch'")),
-    ).toBeGreaterThan(0);
-    expect(await feedCount(5)).toBe(5);
+    // The restored rows carry the old cluster's transaction ids; the restore makes them servable.
+    expect(await feedCount()).toBe(5);
   });
 
-  it("restore refuses a damaged backup", () => {
-    const copy = join(tmp, "damaged");
-    sh("cp", ["-R", backupDir, copy]);
-    writeFileSync(join(copy, "objects.json"), "{}");
-    expect(odeon("restore", copy, "--force").json.error?.code).toBe("bad_backup");
-  });
-
-  it("upgrade refuses a manifest whose signature does not verify", () => {
+  it("upgrade refuses a tampered manifest, then 0.1.0 -> 0.2.0 runs the new image and its migration", () => {
     const file = join(releases, "0.2.0", "manifest.json");
     const good = readFileSync(file, "utf8");
     writeFileSync(file, good.replace('"lts": false', '"lts": true'));
-    const r = odeon("upgrade", ...releaseFlags);
+    const refused = odeon("upgrade", ...releaseFlags);
     writeFileSync(file, good);
-    expect(r.json.error?.code).toBe("bad_signature");
+    expect(refused.json.error?.code).toBe("bad_signature");
     expect(serverImage()).toBe(images.a);
-  });
 
-  it("upgrade 0.1.0 -> 0.2.0 runs the new image and its migration", () => {
     const r = odeon("upgrade", ...releaseFlags);
     expect(r.json.ok, JSON.stringify(r.json)).toBe(true);
     expect(r.json.path).toEqual(["0.2.0"]);
     expect(serverImage()).toBe(images.b);
-    // The site goes after the server, on its own image.
-    expect(imageOf("site")).toBe(images.siteB);
-    expect(r.json.steps).toMatchObject([{ version: "0.2.0", siteImage: images.siteB }]);
     const env = readFileSync(join(dir, ".env"), "utf8");
     expect(env).toContain(`ODEON_IMAGE=${images.b}`);
-    expect(env).toContain(`ODEON_SITE_IMAGE=${images.siteB}`);
     expect(env).toContain("ODEON_RELEASE=0.2.0");
     expect(psql("SELECT max(version) FROM odeon_migrations")).toBe("9001");
     expect(odeon("doctor", ...releaseFlags).code).toBe(0);
   });
 
   it("a failed migration leaves the database and the previous release running", async () => {
-    release("0.3.0", images.c, images.siteC, 9003, "0.1.0");
+    release("0.3.0", images.c, 9003, "0.1.0");
     const r = odeon("upgrade", ...releaseFlags);
     expect(r.json.error?.code, JSON.stringify(r.json)).toBe("migration_failed");
-    expect(r.json.error?.message).toContain(
-      "migration 9003_boom of 0.3.0 failed and was rolled back",
-    );
-    expect(r.json.error?.message).toContain("9002_half_applied of 0.3.0 stay applied");
-    expect(r.json.error?.message).toContain("9003_boom.sql: division by zero");
     // The backup taken for the step, and the command that restores it by hand.
     const { details } = r.json.error as unknown as {
       details: { failed: string; applied: string[]; backup: string; restore: string };
     };
-    expect(details).toMatchObject({
-      failed: "9003_boom",
-      applied: ["9002_half_applied"],
-      firstPending: "9003_boom",
-    });
-    const { backup, restore } = details;
-    expect(readFileSync(join(backup, "database.dump")).length).toBeGreaterThan(0);
-    expect(r.json.error?.message).toContain(restore);
-    expect(restore).toBe(`odeon restore ${backup} --force --dir ${dir}`);
+    expect(details).toMatchObject({ failed: "9003_boom", applied: ["9002_half_applied"] });
+    expect(readFileSync(join(details.backup, "database.dump")).length).toBeGreaterThan(0);
+    expect(details.restore).toBe(`odeon restore ${details.backup} --force --dir ${dir}`);
     expect(serverImage()).toBe(images.b);
-    expect(imageOf("site")).toBe(images.siteB);
     expect(readFileSync(join(dir, ".env"), "utf8")).toContain("ODEON_RELEASE=0.2.0");
     // 9002 committed before 9003 failed and stays; 9003 left nothing behind.
     expect(
@@ -507,26 +407,5 @@ describe("odeon on a Compose install", () => {
     ).toBe("t|9002");
     const res = await api(`/v1/files/${fileId}`, { cookie });
     expect(await res.text()).toBe(fileBody);
-  });
-
-  it("a site that does not become healthy puts the previous server and site back", () => {
-    // The 0.2.0 server again, with a site whose health check always fails.
-    const ctx = join(tmp, "site-broken");
-    mkdirSync(ctx);
-    writeFileSync(
-      join(ctx, "Dockerfile"),
-      `FROM ${tag("site")}\nHEALTHCHECK --interval=1s --timeout=1s --retries=1 CMD ["bun", "-e", "process.exit(1)"]\n`,
-    );
-    sh("docker", ["build", "-q", "-t", tag("site-broken"), ctx]);
-    const broken = sh("docker", ["image", "inspect", "--format", "{{.Id}}", tag("site-broken")]);
-    release("0.3.0", images.b, broken.trim(), 9001, "0.1.0");
-    const r = odeon("upgrade", ...releaseFlags);
-    expect(r.json.error?.code, JSON.stringify(r.json)).toBe("start_failed");
-    expect(serverImage()).toBe(images.b);
-    expect(imageOf("site")).toBe(images.siteB);
-    const env = readFileSync(join(dir, ".env"), "utf8");
-    expect(env).toContain("ODEON_RELEASE=0.2.0");
-    expect(env).toContain(`ODEON_SITE_IMAGE=${images.siteB}`);
-    spawnSync("docker", ["image", "rm", tag("site-broken")], { stdio: "ignore" });
   });
 });

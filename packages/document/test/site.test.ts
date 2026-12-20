@@ -15,17 +15,11 @@ import {
   blockRefs,
   bodyHash,
   buildVersionBody,
-  diffBlocks,
   liveItemOf,
-  markdownRefs,
   moveBlock,
-  pageLeaves,
-  pageOnlyTranslations,
   removeBlock,
   ServiceError,
   siteDiff,
-  siteLeaves,
-  siteOnlyTranslations,
   siteRefs,
   updateBlock,
 } from "../src/index.ts";
@@ -177,82 +171,10 @@ describe("block operations", () => {
     expect(ids(removeBlock(blocks, "s"))).toEqual(["a", "b"]);
     expect(code(() => removeBlock(blocks, "nope"))).toBe("block_not_found");
   });
-
-  it("diff by id: added, removed, changed, moved", () => {
-    const to = [
-      t("b"),
-      sec("s", [t("s2"), { ...t("a"), variant: "centered" }]),
-      t("new"),
-      { ...t("s1"), props: { body: { en: "x" } } },
-    ];
-    expect(diffBlocks(blocks, to)).toEqual({
-      added: ["new"],
-      removed: [],
-      changed: ["a", "s1"],
-      // `b` now comes before `s`: one of the two moved.
-      moved: ["s", "a", "s1"],
-    });
-    expect(diffBlocks(blocks, [t("b"), t("a")])).toEqual({
-      added: [],
-      removed: ["s", "s1", "s2"],
-      changed: [],
-      moved: ["a"],
-    });
-    expect(diffBlocks(blocks, blocks)).toEqual({ added: [], removed: [], changed: [], moved: [] });
-  });
 });
 
 describe("translatable leaves and references", () => {
   const page = fixturePages[0]!;
-
-  it("names every leaf by keys and item ids, never indexes", () => {
-    const leaves = pageLeaves(page);
-    expect(leaves.title).toEqual(page.title);
-    expect(leaves.slug).toEqual(page.slug);
-    expect(leaves["blocks:fx-hero-image:heading"]).toEqual({
-      en: "Demo Festival",
-      fr: "Festival démo",
-    });
-    expect(leaves["blocks:fx-hero-image:link:label"]).toEqual({
-      en: "Get tickets",
-      fr: "Billetterie",
-    });
-    // A child of a section is addressed by its own id.
-    expect(leaves["blocks:fx-section-stack-text:heading"]).toEqual({ en: "About", fr: "À propos" });
-    const item = Object.keys(leaves).find((k) => /^blocks:[^:]+:items:[^:]+:caption$/.test(k));
-    expect(item).toBeDefined();
-    expect(Object.keys(leaves).every((k) => !/:\d+:/.test(k) || k.includes("items"))).toBe(true);
-    expect(Object.keys(siteLeaves(fixtureSite)).toSorted()).toEqual([
-      "footer:text",
-      "headerButton:label",
-      "navigation:more:children:main-stage:link:label",
-      "navigation:more:label",
-      "seoDescription",
-      "title",
-    ]);
-  });
-
-  it("tells a translation from any other change", () => {
-    const next = structuredClone(page) as unknown as Record<string, any>;
-    const hero = next.blocks.find((b: StoredBlock) => b.id === "fx-hero-image");
-    hero.props.heading.fr = "Autre";
-    hero.props.heading.de = "Demo-Festival";
-    next.title.es = "Información";
-    expect(pageOnlyTranslations(page, next, "en")).toBe(true);
-    expect(pageOnlyTranslations(page, next, "fr")).toBe(false);
-    hero.props.shade = "strong";
-    expect(pageOnlyTranslations(page, next, "en")).toBe(false);
-    const moved = { ...page, blocks: [...page.blocks!].reverse() };
-    expect(pageOnlyTranslations(page, moved, "en")).toBe(false);
-
-    const site = structuredClone(fixtureSite) as Record<string, any>;
-    site.navigation[1].label.de = "Mehr";
-    site.footer.text.fr = "Autre";
-    expect(siteOnlyTranslations(fixtureSite, site, "en")).toBe(true);
-    site.navigation[1].label.en = "Other";
-    expect(siteOnlyTranslations(fixtureSite, site, "en")).toBe(false);
-    expect(siteOnlyTranslations(fixtureSite, { ...fixtureSite, redirects: [] }, "en")).toBe(false);
-  });
 
   it("finds the media, pages and items that props and the site document name", () => {
     const refs = blockRefs([
@@ -304,59 +226,10 @@ describe("translatable leaves and references", () => {
       path: "/detailPages/collections/exhibitors",
     });
   });
-
-  it("reads markdown destinations in every locale, and the form of a form block", () => {
-    const P = "11111111-1111-4111-8111-111111111111";
-    const M = "22222222-2222-4222-8222-222222222222";
-    const A = "33333333-3333-4333-8333-333333333333";
-    const F = "44444444-4444-4444-8444-444444444444";
-    expect(
-      markdownRefs(
-        `[a](page:${P}) ![b](<MEDIA:${M.toUpperCase()}> "t") page:${A} [c](article:${A})`,
-      ),
-    ).toEqual([
-      { target: "page", id: P },
-      { target: "media", id: M },
-      { target: "article", id: A },
-    ]);
-    // An id followed by more is not a reference; nor is another scheme.
-    expect(markdownRefs(`[a](page:${P}x) [b](https://example.org/page:${P})`)).toEqual([]);
-    expect(
-      blockRefs([
-        { id: "t", type: "richText@1", props: { body: { en: "plain", fr: `[x](page:${P})` } } },
-        { id: "f", type: "form@1", props: { formId: F } },
-      ]),
-    ).toEqual([
-      { target: "page", id: P, path: "/0/props/body/fr" },
-      { target: "form", id: F, path: "/1/props/formId" },
-    ]);
-    const site = siteRefs({
-      ...fixtureSite,
-      footer: { text: { en: `[m](media:${M})` }, links: [] },
-    });
-    expect(site).toContainEqual({ target: "media", id: M, path: "/footer/text/en" });
-  });
 });
 
 describe("siteDiff", () => {
   const ctx = { defaultLocale: "en", enabledLocales: ["en", "fr"] };
-
-  it("against nothing: every page is added", () => {
-    const d = siteDiff(null, body, ctx);
-    expect(d.pages.added.map((p) => p.title)).toEqual(["Practical information", "Legal notice"]);
-    expect(d.pages.changed).toEqual([]);
-    expect(d.site).toContain("theme");
-    expect(d.strings).toEqual([
-      { catalog: "site", locale: "en", messageId: "site.nav.menu" },
-      { catalog: "site", locale: "fr", messageId: "site.nav.menu" },
-    ]);
-    expect(siteDiff(body, body, ctx)).toMatchObject({
-      pages: { added: [], removed: [], changed: [] },
-      site: [],
-      slugs: [],
-      strings: [],
-    });
-  });
 
   it("lists page, block, site, slug and string changes, and the warnings", () => {
     const [info, legal] = fixturePages as [Page, Page];

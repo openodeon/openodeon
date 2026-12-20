@@ -312,4 +312,4 @@ A page of a site whose `measurement` is on carries `script#odeon-insights` (`{ p
 
 ## Tests
 
-`client/test/`, vitest with jsdom. The markup is the renderer's own: the golden documents of `test/golden/`, and the home page in the states of `test/documents.ts`, rendered when a test asks for one. So a change of the shell or of a block that breaks the runtime fails here: `blocks.test.ts`, `countdown.test.ts` and the `forms-*.test.ts` files run over the home page of the fixture site, which holds every block, as its goldens hold it and in those states (`home-before`, `home-carousel`, `home-error`, `home-sent`). `time.test.ts` and `blocks.test.ts` run with the device in `America/New_York`.
+`client/test/`, vitest with jsdom. The markup is the renderer's own: the documents of `test/documents.ts`, rendered when a test asks for one, the home page of the fixture site, which holds every block, in the states the runtime acts on (`home-before`, `home-carousel`, `home-error`, `home-sent`) among them. So a change of the shell or of a block that breaks the runtime fails here: `blocks.test.ts` runs every feature over each document.

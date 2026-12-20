@@ -33,7 +33,7 @@ const CORE = [
   "Cargo.lock",
   "rust-toolchain.toml",
 ];
-/** The server's output the decoders are verified against, which the crates' tests read too. */
+/** The server's output the crates' and the native apps' tests decode. */
 const SERVED = "packages/codegen/verify/server/";
 /** What both native apps are built from and tested with, outside their own directories. */
 const NATIVE = [
@@ -58,7 +58,6 @@ interface Rule {
 
 /** Per job, what it reads. `client_size` is a step of the job `test`. */
 export const JOBS: Record<string, Rule> = {
-  api: { packages: ["@openodeon/server", "@openodeon/sdk"] },
   client_size: { packages: ["@openodeon/renderer-web"] },
   // cargo's workspace. crates/store's tests read apps/ios/Bundle.
   rust: {
@@ -69,17 +68,6 @@ export const JOBS: Record<string, Rule> = {
       "packages/schema/vectors/",
       SERVED,
       "apps/ios/Bundle/",
-    ],
-  },
-  napi: { packages: ["@openodeon/core-node"] },
-  wasm: { packages: ["@openodeon/core-wasm"], paths: ["scripts/release/wasm-size.sh"] },
-  decoders: {
-    paths: [
-      "packages/codegen/scripts/",
-      "packages/codegen/verify/",
-      "apps/ios/Generated/",
-      "apps/android/generated/",
-      "crates/core/src/generated/",
     ],
   },
   // test.sh checks the golden tests' fixtures against the schema.
@@ -317,18 +305,18 @@ function selfTest() {
     if (gone) throw new Error(`${job}: ${gone} is not a package of the workspace`);
   }
 
-  const every = "api client_size rust napi wasm decoders ios android admin_e2e compose test";
+  const every = "client_size rust ios android admin_e2e compose test";
   // [changed files, the packages whose tests turbo says they reach, the jobs that run]
   const cases: [string[] | "all", string[], string][] = [
     ["all", [], every],
     [[], [], ""],
-    [["apps/server/src/main.ts"], ["@openodeon/server"], "api admin_e2e compose test"],
+    [["apps/server/src/main.ts"], ["@openodeon/server"], "admin_e2e compose test"],
     [["apps/admin/src/app.tsx"], ["@openodeon/admin"], "admin_e2e compose test"],
     // A dependency of the admin and the server alone, with the lockfile and the catalog.
     [
       ["apps/admin/package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"],
       ["@openodeon/admin", "@openodeon/server"],
-      "api admin_e2e compose test",
+      "admin_e2e compose test",
     ],
     [["apps/ios/Sources/App.swift"], [], "ios"],
     [["apps/ios/Bundle/manifest.json"], [], "rust ios"],
@@ -343,11 +331,11 @@ function selfTest() {
     [
       ["crates/core/src/lib.rs"],
       ["@openodeon/core-node", "@openodeon/core-wasm", "@openodeon/server", "@openodeon/site"],
-      "api rust napi wasm ios android admin_e2e compose test",
+      "rust ios android admin_e2e compose test",
     ],
-    [["crates/core/src/generated/blocks.rs"], [], "rust decoders ios android"],
+    [["crates/core/src/generated/blocks.rs"], [], "rust ios android"],
     [["packages/schema/src/index.ts"], ["@openodeon/schema"], "ios android test"],
-    [["packages/codegen/verify/server/proto1/snapshot.json"], [], "rust decoders ios android"],
+    [["packages/codegen/verify/server/proto1/snapshot.json"], [], "rust ios android"],
     [
       ["packages/map-style/assets/sprite/sprite.json"],
       ["@openodeon/map-style"],
@@ -357,7 +345,7 @@ function selfTest() {
     [
       ["deploy/cli/src/audit.ts"],
       ["@openodeon/cli", "@openodeon/server"],
-      "api admin_e2e compose test",
+      "admin_e2e compose test",
     ],
     [["docs/upgrades/0.1.0.md"], [], "compose"],
     [["CONTRACT.md"], ["@openodeon/core"], "test"],

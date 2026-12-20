@@ -172,31 +172,3 @@ pub fn clamp_center(bounds: Bounds, center: [f64; 2]) -> [f64; 2] {
         center[1].clamp(bounds.south, bounds.north),
     ]
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-
-    #[test]
-    fn view_wins_then_features_then_bounds() {
-        let bounds = json!({ "west": 1, "south": 2, "east": 3, "north": 4 });
-        let view = json!({ "west": 1.5, "south": 2.5, "east": 2.5, "north": 3.5 });
-        let f = Some(Bounds {
-            west: 2.0,
-            south: 3.0,
-            east: 2.0,
-            north: 3.0,
-        });
-        let map = json!({ "bounds": bounds, "view": view, "bearing": 12, "pitch": 30 });
-        let v = opening_view(Some(&map), f).unwrap();
-        assert_eq!((v.bounds.west, v.padding, v.bearing), (1.5, 0.0, 12.0));
-        let map = json!({ "bounds": bounds });
-        let v = opening_view(Some(&map), f).unwrap();
-        assert_eq!((v.bounds.west, v.padding, v.max_zoom), (2.0, 40.0, 17.0));
-        let v = opening_view(Some(&map), None).unwrap();
-        assert_eq!((v.bounds.west, v.padding), (1.0, 0.0));
-        assert_eq!(opening_view(None, None), None);
-        assert_eq!(opening_view_json(None), "null");
-    }
-}

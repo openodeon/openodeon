@@ -855,10 +855,3 @@ const FORBIDDEN_PERMISSION = msg(
   "admin.error.forbidden_permission",
   "Your role does not allow this (it needs {permission}).",
 );
-
-/** For the error test: every code the admin maps. */
-export const KNOWN_ERROR_CODES = {
-  api: Object.keys(API),
-  auth: Object.keys(AUTH),
-  codes: Object.keys(CODES),
-};

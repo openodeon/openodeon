@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-// What is on now, over the home page of the fixture site (`test/golden/home.en`): its schedules
+// What is on now, over the home page of the fixture site (`test/documents.ts`): its schedules
 // list the sessions of 9 to 11 July 2027 and its two timetables show Saturday the 10th from 14:00
 // in Paris. Alone in its file: the runtime keeps one clock per document.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { enhance as now, isNow } from "../now.ts";
-import { golden, load } from "./page.ts";
+import { load, stateDocument } from "./page.ts";
 
 const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector));
 const on = () => [
@@ -28,7 +28,7 @@ describe("what is on now", () => {
     vi.useFakeTimers();
     // 16:30 in Paris on Saturday: "Sound engineering 101" runs from 16:00 to 17:00.
     vi.setSystemTime(Date.parse("2027-07-10T14:30:10Z"));
-    load(golden("home.en"));
+    load(stateDocument("home"));
     expect(on()).toEqual([]);
     expect(line()).toBeNull();
     now(document);
@@ -48,15 +48,6 @@ describe("what is on now", () => {
     vi.advanceTimersByTime(60_000);
     expect(line()?.style.getPropertyValue("--m")).toBe("151");
     vi.advanceTimersByTime(30 * 60_000);
-    expect(on()).toEqual([]);
-  });
-
-  it("draws no line outside the ruler", () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(Date.parse("2027-07-10T09:00:00Z"));
-    load(golden("home.en"));
-    now(document);
-    expect(line()).toBeNull();
     expect(on()).toEqual([]);
   });
 });

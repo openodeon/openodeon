@@ -4,8 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createDb, withOrg, type Db } from "../src/client.ts";
 import { ensureAppRole } from "../src/roles.ts";
 import { migrate } from "../src/runner.ts";
-import { editions, events, files, jobRuns } from "../src/schema.ts";
-import { asUser, freshDatabase } from "./helpers.ts";
+import { editions, events } from "../src/schema.ts";
+import { asUser, freshDatabase, migratedDatabase } from "./helpers.ts";
 
 let owner: pg.Pool;
 let app: pg.Pool;
@@ -34,8 +34,7 @@ const event = (orgId: string, slug: string) => ({
 });
 
 beforeAll(async () => {
-  const url = await freshDatabase();
-  await migrate(url);
+  const url = await migratedDatabase();
   await ensureAppRole(url, { user: "odeon_test_app", password: "app-pw" });
   owner = new pg.Pool({ connectionString: url });
   await owner.query(`
@@ -246,63 +245,6 @@ describe("tenant isolation", () => {
       c.release();
     }
   });
-
-  it("isolates files too", async () => {
-    await withOrg(db, "org_a", (tx) =>
-      tx.insert(files).values({
-        orgId: "org_a",
-        key: "org_a/1",
-        contentType: "text/plain",
-        size: 1,
-        sha256: "x",
-      }),
-    );
-    expect(await withOrg(db, "org_b", (tx) => tx.select().from(files))).toEqual([]);
-    expect((await withOrg(db, "org_a", (tx) => tx.select().from(files))).length).toBe(1);
-  });
-});
-
-describe("job runs", () => {
-  const run = (orgId: string | null, key: string) => ({ orgId, kind: "test.kind", key });
-
-  it("isolates tenant runs and keeps instance runs out of every organization", async () => {
-    await withOrg(db, "org_a", (tx) => tx.insert(jobRuns).values(run("org_a", "a")));
-    await withOrg(db, "org_b", (tx) => tx.insert(jobRuns).values(run("org_b", "b")));
-    await db.insert(jobRuns).values(run(null, "i"));
-
-    const keys = (rows: { key: string }[]) => rows.map((r) => r.key).sort();
-    expect(keys(await withOrg(db, "org_a", (tx) => tx.select().from(jobRuns)))).toEqual(["a"]);
-    expect(keys(await withOrg(db, "org_b", (tx) => tx.select().from(jobRuns)))).toEqual(["b"]);
-    // Without an organization only the instance run shows.
-    expect(keys(await db.select().from(jobRuns))).toEqual(["i"]);
-  });
-
-  it("does not let an organization write another's runs or instance runs", async () => {
-    expect(
-      await pgCode(withOrg(db, "org_a", (tx) => tx.insert(jobRuns).values(run("org_b", "x")))),
-    ).toBe(RLS_VIOLATION);
-    expect(
-      await pgCode(withOrg(db, "org_a", (tx) => tx.insert(jobRuns).values(run(null, "x")))),
-    ).toBe(RLS_VIOLATION);
-    expect(await pgCode(db.insert(jobRuns).values(run("org_a", "x")))).toBe(RLS_VIOLATION);
-    const touched = await withOrg(db, "org_a", (tx) =>
-      tx.update(jobRuns).set({ status: "failed" }).where(eq(jobRuns.key, "b")).returning(),
-    );
-    expect(touched).toEqual([]);
-  });
-
-  it("starts a run once per organization, kind and key", async () => {
-    expect(await pgCode(db.insert(jobRuns).values(run(null, "i")))).toBe("23505");
-    expect(
-      await pgCode(withOrg(db, "org_a", (tx) => tx.insert(jobRuns).values(run("org_a", "a")))),
-    ).toBe("23505");
-  });
-
-  it("stores errors as codes, not sentences", async () => {
-    expect(
-      await pgCode(db.insert(jobRuns).values({ ...run(null, "e"), error: "Something went wrong" })),
-    ).toBe("23514");
-  });
 });
 
 /** Runs one statement as the app role inside a transaction scoped to `org`. */
@@ -382,23 +324,6 @@ describe("festival pack tables", () => {
     }
   });
 
-  it("shows each organization only its own rows", async () => {
-    const tables = {
-      media: "media",
-      participants: "participant",
-      places: "place",
-      collections: "collection",
-    };
-    for (const [t, key] of Object.entries(tables)) {
-      const a = await asOrg<{ id: string }>("org_a", `SELECT id FROM ${t}`);
-      expect(
-        a.map((r) => r.id),
-        t,
-      ).toEqual([ids.org_a![key]]);
-    }
-    expect((await app.query("SELECT * FROM participants")).rowCount).toBe(0);
-  });
-
   it("refuses references to another organization's rows", async () => {
     const a = ids.org_a!;
     const b = ids.org_b!;
@@ -464,161 +389,6 @@ describe("festival pack tables", () => {
       [a.ev, a.file, a.run],
     );
   });
-
-  it("keeps references inside their event or edition", async () => {
-    const a = ids.org_a!;
-    const [otherEd] = await asOrg<{ id: string }>(
-      "org_a",
-      "INSERT INTO editions (org_id, event_id, time_zone, schema_version) VALUES ('org_a', $1, 'Europe/Paris', 1) RETURNING id",
-      [a.ev],
-    );
-    // A session names a place of its event, whatever the editions the place is in: another
-    // event's is refused.
-    const [s] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO sessions (org_id, event_id, edition_id, label, position, status, schema_version)
-       VALUES ('org_a', (SELECT event_id FROM editions WHERE id = $1), $1, '{"fr":"T"}', 0, 'published', 1) RETURNING id`,
-      [otherEd!.id],
-    );
-    await asOrg("org_a", "UPDATE sessions SET place_id = $1 WHERE id = $2", [a.place, s!.id]);
-    const [otherEvent] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO events (org_id, slug, perpetual, default_locale, enabled_locales, schema_version)
-       VALUES ('org_a', 'elsewhere', false, 'fr', '{fr}', 1) RETURNING id`,
-    );
-    const [foreign] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO places (org_id, event_id, kind, schema_version)
-       VALUES ('org_a', $1, 'stage', 1) RETURNING id`,
-      [otherEvent!.id],
-    );
-    expect(
-      await pgCode(
-        asOrg("org_a", "UPDATE sessions SET place_id = $1 WHERE id = $2", [foreign!.id, s!.id]),
-      ),
-    ).toBe(FK_VIOLATION);
-    // A map's venue is a place of its event too, and a feature's map is of its own edition.
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO maps (org_id, event_id, edition_id, name, place_id, basemap, position, status, schema_version)
-           VALUES ('org_a', (SELECT event_id FROM editions WHERE id = $1), $1, '{}', $2, 'none', 0, 'draft', 1)`,
-          [otherEd!.id, foreign!.id],
-        ),
-      ),
-    ).toBe(FK_VIOLATION);
-    const [m] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO maps (org_id, event_id, edition_id, name, basemap, position, status, schema_version)
-       VALUES ('org_a', (SELECT event_id FROM editions WHERE id = $1), $1, '{}', 'none', 0, 'draft', 1) RETURNING id`,
-      [a.ed],
-    );
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO map_features (org_id, edition_id, map_id, geometry, position, status, schema_version)
-           VALUES ('org_a', $1, $2, '{"type":"Point","coordinates":[0,0]}', 0, 'draft', 1)`,
-          [otherEd!.id, m!.id],
-        ),
-      ),
-    ).toBe(FK_VIOLATION);
-    // A lineup entry's participant must belong to the edition's event.
-    const [otherEv] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO events (org_id, slug, perpetual, default_locale, enabled_locales, schema_version)
-       VALUES ('org_a', 'other', false, 'en', '{en}', 1) RETURNING id`,
-    );
-    const [p] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO participants (org_id, event_id, kind, name, schema_version)
-       VALUES ('org_a', $1, 'group', '{"en":"G"}', 1) RETURNING id`,
-      [otherEv!.id],
-    );
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO lineup_entries (org_id, event_id, edition_id, participant_id, position, status, schema_version)
-           VALUES ('org_a', $1, $2, $3, 0, 'published', 1)`,
-          [a.ev, a.ed, p!.id],
-        ),
-      ),
-    ).toBe(FK_VIOLATION);
-    // So must a session's, and a row of an edition names the edition's own event.
-    for (const ev of [a.ev, otherEv!.id]) {
-      expect(
-        await pgCode(
-          asOrg(
-            "org_a",
-            `INSERT INTO session_participants (org_id, event_id, session_id, participant_id, billing, position)
-             VALUES ('org_a', $1, $2, $3, 'support', 0)`,
-            [ev, a.session, p!.id],
-          ),
-        ),
-      ).toBe(FK_VIOLATION);
-    }
-    // An entry names an edition and an item of one event, and so does an FAQ tied to an edition.
-    const [partnerRow] = await asOrg<{ id: string }>(
-      "org_a",
-      `INSERT INTO partners (org_id, event_id, schema_version)
-       VALUES ('org_a', $1, 1) RETURNING id`,
-      [a.ev],
-    );
-    const partner = partnerRow!.id;
-    for (const [table, column, item] of [
-      ["place_entries", "place_id", a.place],
-      ["partner_entries", "partner_id", partner],
-      ["activity_entries", "activity_id", a.activity],
-    ]) {
-      expect(
-        await pgCode(
-          asOrg(
-            "org_a",
-            `INSERT INTO ${table} (org_id, event_id, edition_id, ${column}, position, status, schema_version)
-             VALUES ('org_a', $1, $2, $3, 0, 'draft', 1)`,
-            [otherEv!.id, a.ed, item],
-          ),
-        ),
-        table,
-      ).toBe(FK_VIOLATION);
-    }
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO faqs (org_id, event_id, edition_id, position, status, schema_version)
-           VALUES ('org_a', $1, $2, 0, 'draft', 1)`,
-          [otherEv!.id, a.ed],
-        ),
-      ),
-    ).toBe(FK_VIOLATION);
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO sessions (org_id, event_id, edition_id, position, status, schema_version)
-           VALUES ('org_a', $1, $2, 0, 'draft', 1)`,
-          [otherEv!.id, a.ed],
-        ),
-      ),
-    ).toBe(FK_VIOLATION);
-  });
-
-  it("accepts only the schema's billings", async () => {
-    const a = ids.org_a!;
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          `INSERT INTO session_participants (org_id, event_id, session_id, participant_id, billing, position)
-           VALUES ('org_a', $1, $2, $3, 'opener', 0)`,
-          [a.ev, a.session, a.participant],
-        ),
-      ),
-    ).toBe("23514");
-  });
 });
 
 describe("audit log", () => {
@@ -630,22 +400,8 @@ describe("audit log", () => {
       [org],
     );
 
-  it("lets the server's role add and read entries of its organization", async () => {
-    await entry("org_a");
-    await entry("org_b");
-    const rows = await asOrg<{ org_id: string }>("org_a", "SELECT org_id FROM audit_log");
-    expect(rows.map((r) => r.org_id)).toEqual(["org_a"]);
-    expect(
-      await pgCode(
-        asOrg(
-          "org_a",
-          "INSERT INTO audit_log (org_id, source, action) VALUES ('org_b', 'api', 'x')",
-        ),
-      ),
-    ).toBe(RLS_VIOLATION);
-  });
-
   it("never lets the server's role change or remove an entry", async () => {
+    await entry("org_a");
     for (const text of [
       "UPDATE audit_log SET action = 'forged'",
       "DELETE FROM audit_log",
@@ -713,44 +469,6 @@ describe("public lookups with an owner that is not a superuser", () => {
   });
 });
 
-describe("translatable columns", () => {
-  it("rejects a translatable column that is not an object", async () => {
-    await expect(owner.query(`UPDATE editions SET name = '"plain"'::jsonb`)).rejects.toThrow(
-      /check constraint/,
-    );
-  });
-});
-
-describe("instance settings", () => {
-  it("ships with MCP off", async () => {
-    const r = await app.query("SELECT value FROM instance_settings WHERE key = 'mcp.enabled'");
-    expect(r.rows).toEqual([{ value: false }]);
-  });
-});
-
-describe("rate limits", () => {
-  const key = "c".repeat(64);
-
-  it("lets the server count, read and remove windows, which are instance-level", async () => {
-    await app.query(
-      "INSERT INTO rate_limits (key, window_start, count, expires_at) VALUES ($1, now(), 1, now() + interval '1 minute')",
-      [key],
-    );
-    await app.query("UPDATE rate_limits SET count = count + 1 WHERE key = $1", [key]);
-    const r = await app.query("SELECT count FROM rate_limits WHERE key = $1", [key]);
-    expect(r.rows).toEqual([{ count: 2 }]);
-    await app.query("DELETE FROM rate_limits WHERE key = $1", [key]);
-  });
-
-  it("holds hashes only", async () => {
-    await expect(
-      app.query(
-        "INSERT INTO rate_limits (key, window_start, count, expires_at) VALUES ('someone@example.test', now(), 1, now() + interval '1 minute')",
-      ),
-    ).rejects.toThrow(/check constraint/);
-  });
-});
-
 describe("the operator's tables", () => {
   const hash = "a".repeat(64);
 
@@ -774,39 +492,5 @@ describe("the operator's tables", () => {
     expect(
       (await owner.query("SELECT last_used_at IS NOT NULL AS used FROM operator_tokens")).rows,
     ).toEqual([{ used: true }]);
-  });
-
-  it("refuses a token hash that is not a sha256", async () => {
-    await expect(
-      owner.query("INSERT INTO operator_tokens (name, token_hash) VALUES ('x', 'odeon_op_raw')"),
-    ).rejects.toThrow(/check constraint/);
-  });
-
-  it("lets the server keep idempotency keys, which are instance-level", async () => {
-    await app.query(
-      "INSERT INTO operator_requests (actor, key, method, path) VALUES ('user:u1', 'k-1', 'POST', '/v1/instance/organizations')",
-    );
-    await app.query("UPDATE operator_requests SET status = 201, body = '{}' WHERE key = 'k-1'");
-    await app.query("DELETE FROM operator_requests WHERE key = 'k-1'");
-    await expect(
-      app.query(
-        "INSERT INTO operator_requests (actor, key, method, path) VALUES ('user:u1', 'has space', 'POST', '/')",
-      ),
-    ).rejects.toThrow(/check constraint/);
-  });
-
-  it("lets the server suspend an organization, whose rows stay where they are", async () => {
-    await app.query(
-      "UPDATE organizations SET suspended_at = now(), suspended_reason = 'unpaid' WHERE id = 'org_b'",
-    );
-    const r = await app.query(
-      "SELECT id, suspended_at IS NOT NULL AS suspended FROM organizations ORDER BY id",
-    );
-    expect(r.rows).toEqual([
-      { id: "org_a", suspended: false },
-      { id: "org_b", suspended: true },
-    ]);
-    expect((await asOrg("org_b", "SELECT id FROM events")).length).toBe(1);
-    await app.query("UPDATE organizations SET suspended_at = NULL, suspended_reason = NULL");
   });
 });

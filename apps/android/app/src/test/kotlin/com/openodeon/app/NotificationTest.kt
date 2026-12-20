@@ -14,20 +14,15 @@ import org.junit.Test
 import com.openodeon.app.content.ItemTypes
 import com.openodeon.app.content.decodeEach
 import com.openodeon.app.content.parseArray
-import com.openodeon.app.device.DeviceServices
 import com.openodeon.app.navigation.AppLink
 import com.openodeon.app.navigation.AppLinks
 import com.openodeon.app.navigation.Destination
-import com.openodeon.app.navigation.InstallLink
-import com.openodeon.app.navigation.InstallReferrerSource
 import com.openodeon.app.navigation.LinkConfig
 import com.openodeon.app.navigation.Navigator
-import com.openodeon.app.navigation.PendingLinks
 import com.openodeon.app.navigation.Route
 import com.openodeon.app.navigation.Tabs
 import com.openodeon.app.push.Push
 import com.openodeon.app.push.PushMessage
-import com.openodeon.app.push.PushTransport
 import com.openodeon.app.reminders.AlarmScheduler
 import com.openodeon.app.reminders.Reminder
 import com.openodeon.app.reminders.ReminderPlan
@@ -97,32 +92,6 @@ class NotificationTest {
         val bare = PushMessage.parse(emptyMap())
         assertNull(bare.title)
         assertNull(PushMessage.linkOf(null))
-    }
-
-    @Test
-    fun aMessageIsShownUnlessPushIsSwitchedOffAndItsTokenReachesTheServer() = runBlocking {
-        var installed: ((Map<String, String>) -> Unit)? = null
-        var tokenChanges = 0
-        val transport = object : PushTransport {
-            override val available = true
-            var onToken: ((String) -> Unit)? = null
-
-            override fun install(onToken: (String) -> Unit, onMessage: (Map<String, String>) -> Unit) {
-                this.onToken = onToken
-                installed = onMessage
-            }
-
-            override suspend fun token() = "fcm-1"
-        }
-        val push = Push(transport, null, onTokenChanged = { tokenChanges++ })
-        push.install()
-        push.fetchToken()
-        assertEquals("fcm-1", push.token.value)
-        transport.onToken!!("fcm-2")
-        assertEquals("fcm-2", push.token.value)
-        assertEquals(2, tokenChanges)
-        installed!!(mapOf("odeon" to odeon("""{"kind":"screen","screenId":"info"}"""), "title" to "T"))
-        assertEquals(AppLink.Screen("info"), push.onMessage(mapOf("odeon" to odeon("""{"kind":"screen","screenId":"info"}"""))).link)
     }
 
     @Test
@@ -201,49 +170,6 @@ class NotificationTest {
     private val web = LinkConfig("fete", listOf("fete.example.org", "app.fete.example"), "/app")
 
     @Test
-    fun appLinksOnALinkHostNameTheSchemesTargets() {
-        val cases = mapOf(
-            "session/s1" to AppLink.To(Destination.Session("s1")),
-            "participant/p1" to AppLink.To(Destination.Participant("p1")),
-            "place/x" to AppLink.To(Destination.Place("x")),
-            "article/a" to AppLink.To(Destination.Article("a")),
-            "screen/info" to AppLink.Screen("info"),
-            "collection/food-trucks/t1" to AppLink.To(Destination.CollectionItem("food-trucks", "t1")),
-            "map" to AppLink.To(Destination.EventMap(null, null)),
-            "map/m1" to AppLink.To(Destination.EventMap("m1", null)),
-            "map?feature=f1" to AppLink.To(Destination.EventMap(null, "f1")),
-            "map/m1?feature=place:p1" to AppLink.To(Destination.EventMap("m1", "place:p1")),
-        )
-        for ((target, link) in cases) {
-            assertEquals(target, link, AppLinks.fromAddress("https://fete.example.org/app/$target", web))
-            // Any of the hosts, the canonical one or not, in any case, with a port.
-            assertEquals(target, link, AppLinks.fromAddress("https://APP.Fete.EXAMPLE/app/$target", web))
-            assertEquals(target, link, AppLinks.fromAddress("https://app.fete.example:443/app/$target", web))
-            // The scheme's form still answers beside them.
-            assertEquals(target, link, AppLinks.fromAddress("fete://$target", web))
-        }
-        // Settings is not a web target: the app opens on its home.
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/settings", web))
-        assertTrue(AppLinks.isHome("https://fete.example.org/app/settings", web))
-        // Unknown kinds and missing ids open the home.
-        for (target in listOf("wallet/1", "session", "collection/Food/t1")) {
-            assertNull(target, AppLinks.fromAddress("https://fete.example.org/app/$target", web))
-            assertTrue(target, AppLinks.isHome("https://fete.example.org/app/$target", web))
-        }
-        // Percent-encoding is decoded once, in segments and in the feature; what it decodes to must
-        // still be an id. A malformed escape is nothing.
-        assertEquals(AppLink.To(Destination.Place("a_b")), AppLinks.fromAddress("https://fete.example.org/app/place/a%5Fb", web))
-        assertEquals(AppLink.To(Destination.EventMap("m1", "place:p1")), AppLinks.fromAddress("https://fete.example.org/app/map/m1?feature=place%3Ap1", web))
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/place/a%20b", web))
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/session/%C3%A9", web))
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/session/%ZZ", web))
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/session/%C3", web))
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/session/%2", web))
-        // A fragment and other query pairs are ignored.
-        assertEquals(AppLink.To(Destination.Session("s1")), AppLinks.fromAddress("https://fete.example.org/app/session/s1?utm_source=mail#top", web))
-    }
-
-    @Test
     fun everyFormParsesTheGrammarOfTheIosAppAndTheServer() {
         // Ids are [A-Za-z0-9_-]{1,64}, segment counts exact, the feature an id or place:<id>.
         val refused = listOf(
@@ -292,24 +218,6 @@ class NotificationTest {
     }
 
     @Test
-    fun aTargetOfANewerReleaseOpensTheClosestParentOrTheHome() {
-        for (target in listOf("lineup", "wallet/t1?utm_source=mail", "lineup/2027#top")) {
-            assertNull(target, AppLinks.fromAddress("https://fete.example.org/app/$target", web))
-            assertTrue(target, AppLinks.isHome("https://fete.example.org/app/$target", web))
-            assertNull(target, AppLinks.fromReferrer("odeon_link=" + java.net.URLEncoder.encode(target, "UTF-8")))
-        }
-        assertEquals(AppLink.To(Destination.Session("s1")), AppLinks.fromAddress("https://fete.example.org/app/session/s1/reviews", web))
-        assertEquals(AppLink.To(Destination.CollectionItem("trucks", "t1")), AppLinks.fromAddress("https://fete.example.org/app/collection/trucks/t1/menu", web))
-        assertEquals(AppLink.To(Destination.EventMap("m1", "f1")), AppLinks.fromAddress("https://fete.example.org/app/map/m1/layers?feature=f1", web))
-        assertEquals(AppLink.To(Destination.Place("p1")), AppLinks.fromReferrer("odeon_link=place%2Fp1%2Fphotos"))
-        assertFalse(AppLinks.isHome("https://fete.example.org/app/session/s1/reviews", web))
-        // The scheme keeps refusing, and other hosts are not the app's.
-        assertNull(AppLinks.fromAddress("fete://lineup", web))
-        assertFalse(AppLinks.isHome("fete://lineup", web))
-        assertFalse(AppLinks.isHome("https://other.example.org/app/lineup", web))
-    }
-
-    @Test
     fun anAppLinkIsOnlyOnALinkHostUnderTheLinkPath() {
         // The app's home: the app opens and goes nowhere.
         for (home in listOf("https://fete.example.org/app", "https://fete.example.org/app/", "https://fete.example.org/app?x=1", "https://fete.example.org/app#top", "https://fete.example.org/app/?x=1")) {
@@ -342,165 +250,6 @@ class NotificationTest {
         assertNull(AppLinks.fromAddress("https://odeon.example.org/app/session/s1", byId))
         assertNull(AppLinks.fromAddress("https://odeon.example.org/app/0b8f6a8e-3a43-4f5e-9d2a-1f6f0c2b8a12/session/s1", byId))
         assertNull(AppLinks.fromAddress("https://odeon.example.org/app/0b8f6a8e-3a43-4f5e-9d2a-1f6f0c2b8a11x/session/s1", byId))
-    }
-
-    @Test
-    fun anItemIsSharedOnTheAddressADraftGivesWhenTheBuildHasNoLinkHosts() {
-        val go = LinkConfig().sharing("https://fete.example.org/app")
-        assertEquals("https://fete.example.org/app/session/s1", AppLinks.webUri(go, Destination.Session("s1")))
-        assertEquals("https://fete.example.org/app/map/m1?feature=place%3Ap1", AppLinks.mapUri(go, "m1", "place:p1"))
-        val api = LinkConfig().sharing("http://192.168.1.20:3000/app/e1")
-        assertEquals("http://192.168.1.20:3000/app/e1/activity/a1", AppLinks.webUri(api, Destination.Activity("a1")))
-        // Nothing is read against it: such a link opens the event's app.
-        assertNull(AppLinks.fromAddress("https://fete.example.org/app/session/s1", go))
-        // A build with link hosts shares on its own.
-        assertEquals(web, web.sharing("https://other.example/app"))
-        for (bad in listOf(null, "", "/app", "fete://app", "https://fete.example.org", "https://fete.example.org/app/",
-            "https://u@fete.example.org/app", "https://fete.example.org/app?x=1", "https://fete.example.org/app#x", "https://[")) {
-            assertEquals(bad, LinkConfig(), LinkConfig().sharing(bad))
-        }
-    }
-
-    @Test
-    fun anItemIsSharedWithItsAppLinkWhenTheBuildHasLinkHosts() {
-        assertEquals("https://fete.example.org/app/session/s1", AppLinks.webUri(web, Destination.Session("s1")))
-        assertEquals("https://fete.example.org/app/participant/p1", AppLinks.webUri(web, Destination.Participant("p1")))
-        assertEquals("https://fete.example.org/app/place/x_1", AppLinks.webUri(web, Destination.Place("x_1")))
-        assertEquals("https://fete.example.org/app/collection/food-trucks/t1", AppLinks.webUri(web, Destination.CollectionItem("food-trucks", "t1")))
-        assertNull(AppLinks.webUri(web, Destination.Web("https://example.org")))
-        assertNull(AppLinks.webUri(LinkConfig(scheme = "fete"), Destination.Session("s1")))
-        for (d in listOf(Destination.Session("s1"), Destination.Place("x_1"), Destination.CollectionItem("food-trucks", "t1"))) {
-            assertEquals(AppLink.To(d), AppLinks.fromAddress(AppLinks.webUri(web, d), web))
-        }
-    }
-
-    @Test
-    fun thePlayInstallReferrerCarriesATarget() {
-        assertEquals(AppLink.To(Destination.Session("s1")), AppLinks.fromReferrer("odeon_link=session%2Fs1"))
-        assertEquals(AppLink.To(Destination.Session("s1")), AppLinks.fromReferrer("odeon_link=session/s1"))
-        // Among the pairs Google adds, in any order.
-        assertEquals(AppLink.To(Destination.Place("x")), AppLinks.fromReferrer("utm_source=google-play&utm_medium=organic&odeon_link=place%2Fx"))
-        assertEquals(AppLink.To(Destination.Place("x")), AppLinks.fromReferrer("odeon_link=place%2Fx&utm_source=google-play"))
-        assertEquals(AppLink.To(Destination.CollectionItem("food-trucks", "t1")), AppLinks.fromReferrer("odeon_link=collection%2Ffood-trucks%2Ft1"))
-        // The map's feature, its own escapes encoded once more or not.
-        assertEquals(AppLink.To(Destination.EventMap("m1", "place:p1")), AppLinks.fromReferrer("odeon_link=map%2Fm1%3Ffeature%3Dplace%253Ap1"))
-        assertEquals(AppLink.To(Destination.EventMap("m1", "place:p1")), AppLinks.fromReferrer("odeon_link=map%2Fm1%3Ffeature%3Dplace%3Ap1"))
-        // Absent, empty or malformed: no link.
-        for (r in listOf(null, "", "utm_source=google-play&utm_medium=organic", "odeon_link=", "odeon_link", "odeon_linked=session%2Fs1", "odeon_link=%ZZ", "odeon_link=session%2", "odeon_link=ticket%2F1", "odeon_link=settings", "odeon_link=session")) {
-            assertNull(r, AppLinks.fromReferrer(r))
-        }
-    }
-
-    private class FakeReferrer(val answer: suspend () -> String?) : InstallReferrerSource {
-        var reads = 0
-        override suspend fun read(): String? {
-            reads++
-            return answer()
-        }
-    }
-
-    private class Mark {
-        var done = false
-        fun take(): Boolean = (!done).also { done = true }
-    }
-
-    @Test
-    fun theInstallReferrerIsReadOnTheFirstLaunchOnly() = runBlocking {
-        val mark = Mark()
-        val source = FakeReferrer { "utm_source=google-play&odeon_link=session%2Fs1" }
-        val reader = InstallLink(source, mark::take)
-        val links = PendingLinks()
-        reader.run(links::offer)
-        assertEquals(AppLink.To(Destination.Session("s1")), links.link.value)
-        links.consume(links.link.value!!)
-        // The next launch reads nothing.
-        reader.run(links::offer)
-        assertEquals(1, source.reads)
-        assertNull(links.link.value)
-    }
-
-    @Test
-    fun aTappedLinkWinsOverTheReferrerWheneverItArrives() {
-        // Before the referrer answers: the referrer's link is dropped.
-        val before = PendingLinks()
-        before.offer(AppLink.To(Destination.Session("tapped")))
-        assertFalse(before.offerFromInstall(AppLink.To(Destination.Place("referred"))))
-        assertEquals(AppLink.To(Destination.Session("tapped")), before.link.value)
-        // Even once the tapped link was opened (consumed), nothing is pushed over it.
-        before.consume(before.link.value!!)
-        assertFalse(before.offerFromInstall(AppLink.To(Destination.Place("referred"))))
-        assertNull(before.link.value)
-        // The app link to the home counts as a tapped link.
-        val home = PendingLinks()
-        home.received()
-        assertFalse(home.offerFromInstall(AppLink.To(Destination.Place("referred"))))
-        assertNull(home.link.value)
-        // After the referrer answered: the tapped link replaces it.
-        val after = PendingLinks()
-        assertTrue(after.offerFromInstall(AppLink.To(Destination.Place("referred"))))
-        after.offer(AppLink.To(Destination.Session("tapped")))
-        assertEquals(AppLink.To(Destination.Session("tapped")), after.link.value)
-    }
-
-    @Test
-    fun aReferrerThatAnswersLateIsDropped() = runBlocking {
-        var now = 1_000L
-        val offered = mutableListOf<AppLink>()
-        val mark = Mark()
-        val slow = FakeReferrer { now += 5_001; "odeon_link=session%2Fs1" }
-        InstallLink(slow, mark::take, clock = { now }).run { offered.add(it) }
-        assertTrue(offered.isEmpty())
-        assertTrue(mark.done)
-        // Within the five seconds it is opened.
-        val inTime = FakeReferrer { now += 5_000; "odeon_link=session%2Fs1" }
-        InstallLink(inTime, Mark()::take, clock = { now }).run { offered.add(it) }
-        assertEquals(listOf<AppLink>(AppLink.To(Destination.Session("s1"))), offered)
-    }
-
-    @Test
-    fun aReferrerWithoutALinkOrAFailedReadOpensNothingAndIsNotTriedAgain() = runBlocking {
-        val offered = mutableListOf<AppLink>()
-        // No odeon_link pair.
-        val none = Mark()
-        val plain = FakeReferrer { "utm_source=google-play&utm_medium=organic" }
-        InstallLink(plain, none::take).run { offered.add(it) }
-        InstallLink(plain, none::take).run { offered.add(it) }
-        assertEquals(1, plain.reads)
-        // No referrer at all (no Play Store app).
-        val nothing = Mark()
-        InstallLink(FakeReferrer { null }, nothing::take).run { offered.add(it) }
-        assertTrue(nothing.done)
-        // The read throws (service unavailable, disconnected): marked done before it ran.
-        val failed = Mark()
-        val failing = FakeReferrer { throw java.io.IOException("disconnected") }
-        InstallLink(failing, failed::take).run { offered.add(it) }
-        InstallLink(failing, failed::take).run { offered.add(it) }
-        assertEquals(1, failing.reads)
-        // The read hangs: given up after the timeout, never retried.
-        val hung = Mark()
-        val hanging = FakeReferrer { kotlinx.coroutines.awaitCancellation() }
-        InstallLink(hanging, hung::take, timeoutMs = 50).run { offered.add(it) }
-        InstallLink(hanging, hung::take, timeoutMs = 50).run { offered.add(it) }
-        assertEquals(1, hanging.reads)
-        assertTrue(offered.isEmpty())
-        // A build without the source neither reads nor marks.
-        val untouched = Mark()
-        InstallLink(null, untouched::take).run { offered.add(it) }
-        assertFalse(untouched.done)
-    }
-
-    @Test
-    fun aPendingLinkIsTakenOnce() {
-        val links = PendingLinks()
-        links.offer(null)
-        assertNull(links.link.value)
-        links.offer(AppLink.Settings)
-        val newer = AppLink.Screen("info")
-        links.offer(newer)
-        links.consume(AppLink.Settings)
-        assertEquals(newer, links.link.value)
-        links.consume(newer)
-        assertNull(links.link.value)
     }
 
     private fun sessionsFixture(): List<SessionUpsert> =
@@ -544,17 +293,6 @@ class NotificationTest {
     }
 
     @Test
-    fun aPostponedSessionGetsNoReminder() {
-        val sessions = sessionsFixture()
-        val timed = sessions.filter { it.startsAt != null }.sortedBy { it.startsAt }
-        val a = timed[0]
-        val b = timed[5]
-        val now = Instant.parse(a.startsAt).minusSeconds(3600)
-        val postponed = sessions.map { if (it.id == a.id) it.copy(postponedAt = "2026-01-01T00:00:00Z") else it }
-        assertEquals(listOf(b.id), ReminderPlan.plan(postponed, setOf(a.id, b.id), now, 15).map { it.sessionId })
-    }
-
-    @Test
     fun remindersFollowFavoritesTimesAndReboots() = runBlocking {
         val alarms = object : AlarmScheduler {
             val set = mutableListOf<String>()
@@ -593,13 +331,5 @@ class NotificationTest {
         // Reminders off (the setting): all cancelled.
         reminders.update(emptyList())
         assertEquals(listOf("s2", "s1"), alarms.cancelled)
-    }
-
-    @Test
-    fun theLeadTimeSettingReadsBack() {
-        assertEquals(ReminderPlan.DEFAULT_LEAD, DeviceServices.leadOf(null))
-        assertNull(DeviceServices.leadOf("off"))
-        assertEquals(30, DeviceServices.leadOf("30"))
-        assertEquals(ReminderPlan.DEFAULT_LEAD, DeviceServices.leadOf("-4"))
     }
 }

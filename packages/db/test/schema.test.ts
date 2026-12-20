@@ -1,14 +1,12 @@
 import { getTableConfig, type PgTable } from "drizzle-orm/pg-core";
 import pg from "pg";
 import { expect, it } from "vitest";
-import { migrate } from "../src/runner.ts";
 import * as schema from "../src/schema.ts";
-import { freshDatabase } from "./helpers.ts";
+import { migratedDatabase } from "./helpers.ts";
 
 // Fails when src/schema.ts drifts from what the SQL migrations create.
 it("the Drizzle schema matches the migrated database", async () => {
-  const url = await freshDatabase();
-  await migrate(url);
+  const url = await migratedDatabase();
   const c = new pg.Client({ connectionString: url });
   await c.connect();
   const r = await c.query<{

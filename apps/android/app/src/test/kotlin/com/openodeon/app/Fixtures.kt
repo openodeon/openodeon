@@ -22,9 +22,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import com.openodeon.app.content.ContentSource
-import com.openodeon.app.content.ItemTypes
 import com.openodeon.app.content.Lookups
-import com.openodeon.app.content.decodeEach
 import com.openodeon.app.sync.ContentBundle
 import com.openodeon.app.sync.CoreBridge
 import com.openodeon.app.sync.Feeds
@@ -194,17 +192,6 @@ object SchemaFixtures {
 
     /** Where the fixture event's forms have their pages, as a snapshot's `event.formsUrl` says it. */
     const val FORMS_URL = "https://festival.example/form"
-
-    /** The names of the block fixtures marked `venue`. */
-    val venueBlocks: Set<String> by lazy {
-        root["blocks"]!!.jsonArray.map { it.jsonObject }.filter { it["venue"]?.jsonPrimitive?.content == "true" }.map { it["name"]!!.jsonPrimitive.content }.toSet()
-    }
-
-    /** The event as a venue: always open, no edition dates, the fixture seasons. */
-    val venueEvent: SnapshotEvent by lazy { OpenodeonJson.decodeFromJsonElement(SnapshotEvent.serializer(), root["venue"]!!.jsonObject["event"]!!) }
-
-    /** The venue's shows, beside the edition's sessions in a venue fixture's `sessions` feed. */
-    val venueFeeds: Map<String, JsonArray> by lazy { mapOf("sessions" to root["venue"]!!.jsonObject["sessions"]!!.jsonArray) }
 
     /** A JSON test resource, `collections/exhibitors.json`. */
     fun resource(path: String): JsonObject =

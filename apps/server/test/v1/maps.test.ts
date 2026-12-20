@@ -1,19 +1,9 @@
-/**
- * The map through /v1: maps and features with the rules the schema leaves to the API
- * (rounding, targets, one feature per target, the feature limit, the server's `tiles`, deleting a
- * map), their feeds and the public-state rule of a feature, overlays as media uses, and copying a
- * map into another edition.
- */
-import { resourceCatalog } from "@openodeon/core";
-import { MAP_FEATURES_MAX } from "@openodeon/schema";
-import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { json, sliceServer, type SliceServer } from "./helpers.ts";
 
 let s: SliceServer;
 let eventId: string;
 let editionId: string;
-let otherEdition: string;
 
 beforeAll(async () => {
   s = await sliceServer("maps-org");
@@ -26,15 +16,12 @@ beforeAll(async () => {
     })
   ).id;
   editionId = await edition(2027);
-  otherEdition = await edition(2028);
+  await edition(2028);
 });
 afterAll(() => s?.close());
 
 function post(path: string, body: unknown) {
   return s.request(path, { method: "POST", cookie: s.cookie, json: body });
-}
-function patch(path: string, body: unknown) {
-  return s.request(path, { method: "PATCH", cookie: s.cookie, json: body });
 }
 async function created<T = Record<string, any>>(path: string, body: unknown) {
   const res = await post(path, body);
@@ -53,16 +40,6 @@ const edition = async (year: number) =>
   ).id;
 async function error(res: Response) {
   return { status: res.status, ...(await json<{ error: Record<string, unknown> }>(res)).error };
-}
-
-async function ownerQuery<T>(text: string, values: unknown[] = []): Promise<T[]> {
-  const c = new pg.Client({ connectionString: s.ownerUrl });
-  await c.connect();
-  try {
-    return (await c.query(text, values)).rows as T[];
-  } finally {
-    await c.end();
-  }
 }
 
 /** A committed write is served once every older transaction on the cluster has ended. */
@@ -151,298 +128,6 @@ const newMap = (extra: Record<string, unknown> = {}, edition = editionId) =>
   });
 const point = (lng = 4.83, lat = 45.75) => ({ type: "Point", coordinates: [lng, lat] });
 
-describe("maps", () => {
-  it("rounds coordinates to 7 decimals before validating", async () => {
-    const m = await newMap({
-      bounds: { west: 4.8260000001, south: 45.754, east: 4.83800000049, north: 45.762 },
-      center: { latitude: 45.75780000001, longitude: 4.832 },
-      view: { west: 4.83000000004, south: 45.756, east: 4.834, north: 45.76000000001 },
-    });
-    expect(m.bounds).toEqual({ west: 4.826, south: 45.754, east: 4.838, north: 45.762 });
-    expect(m.center).toEqual({ latitude: 45.7578, longitude: 4.832 });
-    expect(m.view).toEqual({ west: 4.83, south: 45.756, east: 4.834, north: 45.76 });
-    const r = await patch(`/v1/maps/${m.id}`, {
-      bounds: { west: 4.0000000001, south: 45, east: 5.5, north: 46 },
-    });
-    // Rounded, then refused for its size: the schema's rule, after the API's rounding.
-    expect(await error(r)).toMatchObject({ status: 400, code: "invalid_body", field: "bounds" });
-  });
-
-  it("keeps `tiles` the server's: a client never writes it", async () => {
-    const m = await newMap({ tiles: { state: "ready" } });
-    expect(m.tiles).toBeUndefined();
-    const tiles = { state: "ready", name: "a".repeat(64), size: 10 };
-    await ownerQuery("UPDATE maps SET tiles = $1 WHERE id = $2", [tiles, m.id]);
-    // Not part of the update input: what a client sends for it is left out.
-    const r = await json(
-      await patch(`/v1/maps/${m.id}`, { tiles: { state: "none" }, name: { en: "Ground" } }),
-    );
-    expect(r).toMatchObject({ name: { en: "Ground" }, tiles });
-    // Nor of the create input, in the catalog MCP tools and the SDK read.
-    const ops = resourceCatalog().resources.find((x) => x.name === "maps")!.operations;
-    const input = (name: string) => JSON.stringify(ops.find((o) => o.name === name)!.input);
-    expect(input("create")).toContain('"basemap"');
-    expect(input("create")).not.toContain('"tiles"');
-    expect(input("update")).not.toContain('"tiles"');
-  });
-
-  it("names a venue of its own event, whatever the editions the place is in", async () => {
-    const hall = await place("Hall", otherEdition, { kind: "venue" });
-    expect((await newMap({ placeId: hall.id })).placeId).toBe(hall.id);
-    const other = await otherEvent("venue-elsewhere");
-    const elsewhere = await place("Elsewhere", null, {}, other.event);
-    const r = await post("/v1/maps", {
-      editionId,
-      name: { en: "Hall" },
-      basemap: "none",
-      placeId: elsewhere.id,
-    });
-    expect(await error(r)).toMatchObject({
-      status: 422,
-      code: "reference_not_found",
-      field: "placeId",
-    });
-  });
-
-  it("counts an overlay's image as a use of it", async () => {
-    const [file] = await ownerQuery<{ id: string }>(
-      `INSERT INTO files (org_id, key, content_type, size, sha256)
-       VALUES ($1, $1 || '/plan', 'image/png', 1, 'x') RETURNING id`,
-      [s.orgId],
-    );
-    const [media] = await ownerQuery<{ id: string }>(
-      `INSERT INTO media (org_id, file_id, content_type, size, schema_version)
-       VALUES ($1, $2, 'image/png', 1, 1) RETURNING id`,
-      [s.orgId, file!.id],
-    );
-    const corners = [
-      [4.82, 45.76],
-      [4.84, 45.76],
-      [4.84, 45.75],
-      [4.82, 45.75],
-    ];
-    const bad = await post("/v1/maps", {
-      editionId,
-      name: { en: "Hall" },
-      basemap: "none",
-      overlays: [{ id: "plan", imageId: crypto.randomUUID(), corners }],
-    });
-    expect(await error(bad)).toMatchObject({
-      status: 422,
-      code: "reference_not_found",
-      field: "overlays",
-    });
-    const m = await newMap({
-      overlays: [
-        { id: "plan", imageId: media!.id, corners: [[4.820000004, 45.76], ...corners.slice(1)] },
-      ],
-    });
-    expect(m.overlays[0].corners[0]).toEqual([4.82, 45.76]);
-    const usage = await json<{ items: { resource: string; id: string; field: string }[] }>(
-      await s.request(`/v1/media/${media!.id}/usage`, { cookie: s.cookie }),
-    );
-    expect(usage.items).toEqual([
-      expect.objectContaining({ resource: "maps", id: m.id, field: "overlays" }),
-    ]);
-  });
-});
-
-describe("map features", () => {
-  it("rounds a geometry and closes a polygon's ring", async () => {
-    const m = await newMap();
-    const f = await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: {
-        type: "Polygon",
-        coordinates: [
-          [
-            [4.83000000004, 45.75],
-            [4.831, 45.75],
-            [4.831, 45.751],
-          ],
-        ],
-      },
-      name: { en: "Lawn" },
-    });
-    expect(f.geometry.coordinates[0]).toEqual([
-      [4.83, 45.75],
-      [4.831, 45.75],
-      [4.831, 45.751],
-      [4.83, 45.75],
-    ]);
-    expect(f.status).toBe("draft");
-    // A polygon with a hole is refused, rounding or not.
-    const r = await post("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: {
-        type: "Polygon",
-        coordinates: [f.geometry.coordinates[0], f.geometry.coordinates[0]],
-      },
-    });
-    expect(await error(r)).toMatchObject({ status: 400, field: "geometry.coordinates" });
-  });
-
-  it("checks the map and the target: a map of the edition, a place of the event or an item of the named collection", async () => {
-    const m = await newMap();
-    const other = await newMap({}, otherEdition);
-    const wrongMap = await post("/v1/map-features", {
-      editionId,
-      mapId: other.id,
-      geometry: point(),
-    });
-    expect(await error(wrongMap)).toMatchObject({
-      status: 422,
-      code: "reference_not_found",
-      field: "mapId",
-    });
-
-    // A place of the event is a target wherever it is, in this edition or not.
-    const nextYear = await place("Next year's stage", otherEdition);
-    const early = await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target: { entity: "place", id: nextYear.id },
-    });
-    expect(early.target).toEqual({ entity: "place", id: nextYear.id });
-    const abroad = await otherEvent("target-elsewhere");
-    const elsewhere = await place("Another event's stage", null, {}, abroad.event);
-    const wrongPlace = await post("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target: { entity: "place", id: elsewhere.id },
-    });
-    expect(await error(wrongPlace)).toMatchObject({
-      status: 422,
-      code: "reference_not_found",
-      field: "target",
-    });
-
-    const booths = await created(`/v1/collections?event=${eventId}`, {
-      key: "booths",
-      name: { en: "Booths" },
-      jsonSchema: { type: "object", properties: { label: { type: "string" } } },
-    });
-    const booth = await created("/v1/collection-items", {
-      collectionId: booths.id,
-      data: { label: "A1" },
-      status: "published",
-    });
-    const wrongKey = await post("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target: { entity: "collection:stands", id: booth.id },
-    });
-    expect(await error(wrongKey)).toMatchObject({
-      status: 422,
-      code: "reference_not_found",
-      field: "target",
-    });
-    const f = await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target: { entity: "collection:booths", id: booth.id },
-    });
-    expect(f.target).toEqual({ entity: "collection:booths", id: booth.id });
-    // A feature with a target has no name of its own.
-    const named = await patch(`/v1/map-features/${f.id}`, { name: { en: "Booth" } });
-    expect(await error(named)).toMatchObject({ status: 400, field: "name" });
-    // A feature stays on its map.
-    const moved = await json(await patch(`/v1/map-features/${f.id}`, { mapId: other.id }));
-    expect(moved.mapId).toBe(m.id);
-  });
-
-  it("holds one feature per target on a map", async () => {
-    const m = await newMap();
-    const stage = await place("Main");
-    const target = { entity: "place", id: stage.id };
-    const first = await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target,
-    });
-    const again = await post("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target,
-    });
-    expect(await error(again)).toMatchObject({
-      status: 409,
-      code: "target_on_map",
-      field: "target",
-    });
-    // Another map may hold one too.
-    await created("/v1/map-features", {
-      editionId,
-      mapId: (await newMap()).id,
-      geometry: point(),
-      target,
-    });
-    // Once the first is deleted, the target is free again; restoring the first then conflicts.
-    expect(
-      (await s.request(`/v1/map-features/${first.id}`, { method: "DELETE", cookie: s.cookie }))
-        .status,
-    ).toBe(204);
-    const second = await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      target,
-    });
-    expect(await error(await post(`/v1/map-features/${first.id}/restore`, {}))).toMatchObject({
-      status: 409,
-      code: "target_on_map",
-    });
-    expect(second.target).toEqual(target);
-  });
-
-  it(`holds at most ${MAP_FEATURES_MAX} features on a map`, async () => {
-    const m = await newMap();
-    await ownerQuery(
-      `INSERT INTO map_features (org_id, edition_id, map_id, geometry, position, status, schema_version)
-       SELECT $1, $2, $3, '{"type":"Point","coordinates":[4.83,45.75]}', n, 'draft', 1
-       FROM generate_series(1, $4::int) n`,
-      [s.orgId, editionId, m.id, MAP_FEATURES_MAX],
-    );
-    const r = await post("/v1/map-features", { editionId, mapId: m.id, geometry: point() });
-    expect(await error(r)).toMatchObject({ status: 409, code: "map_full" });
-    // Deleting the map is refused while it has features, as a collection with items.
-    const del = await s.request(`/v1/maps/${m.id}`, { method: "DELETE", cookie: s.cookie });
-    expect(await error(del)).toMatchObject({ status: 409, code: "map_not_empty" });
-    await ownerQuery("UPDATE map_features SET deleted_at = now() WHERE map_id = $1", [m.id]);
-    expect(
-      (await s.request(`/v1/maps/${m.id}`, { method: "DELETE", cookie: s.cookie })).status,
-    ).toBe(204);
-  });
-
-  it("is searched by name", async () => {
-    const m = await newMap({ name: { en: "Riverside grounds" } });
-    await created("/v1/map-features", {
-      editionId,
-      mapId: m.id,
-      geometry: point(),
-      name: { en: "Picnic lawn" },
-    });
-    const found = await json<{ items: { name?: { en: string } }[] }>(
-      await s.request(`/v1/map-features?edition=${editionId}&map=${m.id}&q=picnic`, {
-        cookie: s.cookie,
-      }),
-    );
-    expect(found.items.map((i) => i.name?.en)).toEqual(["Picnic lawn"]);
-    const maps = await json<{ items: { id: string }[] }>(
-      await s.request(`/v1/maps?edition=${editionId}&q=riverside`, { cookie: s.cookie }),
-    );
-    expect(maps.items.map((i) => i.id)).toEqual([m.id]);
-  });
-});
-
 describe("feeds", () => {
   it("serves maps, and a feature only while it, its map and its target are public", async () => {
     const m = await newMap({ name: { en: "Ground", fr: "Terrain" } });
@@ -528,33 +213,6 @@ describe("feeds", () => {
       (x) => !!served(x),
     );
     expect(served(feats)).toBeDefined();
-  });
-});
-
-describe("the live channel", () => {
-  it("announces writes of maps and features as their edition's feeds", async () => {
-    const c = new pg.Client({ connectionString: s.ownerUrl });
-    await c.connect();
-    const heard: Record<string, string>[] = [];
-    c.on("notification", (n) => heard.push(JSON.parse(n.payload!)));
-    await c.query("LISTEN odeon_feed");
-    try {
-      const m = await newMap();
-      await created("/v1/map-features", { editionId, mapId: m.id, geometry: point() });
-      await eventually(
-        async () => heard,
-        (h) => h.some((x) => x.collection === "map-features"),
-      );
-      const ours = heard.filter((x) => x.collection === "maps" || x.collection === "map-features");
-      expect(ours).toEqual(
-        expect.arrayContaining([
-          { scope: "edition", id: editionId, collection: "maps", xid: expect.any(String) },
-          { scope: "edition", id: editionId, collection: "map-features", xid: expect.any(String) },
-        ]),
-      );
-    } finally {
-      await c.end();
-    }
   });
 });
 

@@ -4,8 +4,7 @@ import OpenodeonCore
 @testable import Openodeon
 
 /// `/v1/devices` as the server serves it, in memory, behind `StubProtocol`: proof of work checked,
-/// secrets checked, favorites merged with the core's function, `device_mismatch` for an entry
-/// naming another install.
+/// secrets checked, favorites merged with the core's function.
 final class FakeDeviceServer: @unchecked Sendable {
     struct Device {
         var secret: String
@@ -18,20 +17,14 @@ final class FakeDeviceServer: @unchecked Sendable {
     private let lock = NSLock()
     private var _devices: [String: Device] = [:]
     private var _calls: [String] = []
-    private var _patches: [[String: Any]] = []
     private var _stats: [[String: Any]] = []
     var bits = 8
-    /// Item ids answered with `400 invalid_body` and their index.
-    var refused: Set<String> = []
-    /// The status of `POST /stats`: 204 takes the body.
-    var statsStatus = 204
     /// The install's other calls (`orders`, `tickets/...`, `claims`): method, the path's segments after the
     /// device id, the body and the device's id; nil falls through to `404`.
     var routes: (@Sendable (String, [String], [String: Any], String) -> StubProtocol.Response?)?
 
     var devices: [String: Device] { lock.withLock { _devices } }
     var calls: [String] { lock.withLock { _calls } }
-    var patches: [[String: Any]] { lock.withLock { _patches } }
     /// The stats bodies the server took.
     var stats: [[String: Any]] { lock.withLock { _stats } }
 
@@ -81,13 +74,9 @@ final class FakeDeviceServer: @unchecked Sendable {
         }
         switch (method, parts.count) {
         case ("PATCH", 3):
-            lock.withLock {
-                _patches.append(json)
-                _devices[id]?.body.merge(json) { $1 }
-            }
+            lock.withLock { _devices[id]?.body.merge(json) { $1 } }
             return .init(body: Fixtures.json(["id": id]))
         case ("POST", 4) where parts[3] == "stats":
-            guard statsStatus == 204 else { return error(statsStatus, "internal") }
             guard json["v"] as? Int == 1, json["hours"] is [Any] else { return error(400, "invalid_body") }
             lock.withLock { _stats.append(json) }
             return .init(status: 204, body: Data())
@@ -95,7 +84,6 @@ final class FakeDeviceServer: @unchecked Sendable {
             let raw = (json["favorites"] as? [Any]) ?? []
             let entries = (try? JSONDecoder().decode([FavoriteEntry].self, from: JSONSerialization.data(withJSONObject: raw))) ?? []
             guard entries.count <= 500 else { return error(400, "invalid_body") }
-            if let i = entries.firstIndex(where: { refused.contains($0.itemId) }) { return error(400, "invalid_body", ["field": "favorites.\(i).itemId", "index": i]) }
             if let i = entries.firstIndex(where: { $0.deviceId != id }) { return error(422, "device_mismatch", ["index": i]) }
             let stored = String(decoding: try! JSONEncoder().encode(device.favorites), as: UTF8.self)
             let incoming = String(decoding: try! JSONEncoder().encode(entries), as: UTF8.self)

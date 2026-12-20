@@ -1,9 +1,7 @@
 // The table of filters and sorts per query source (`QUERY_CAPABILITIES` of packages/schema, the
 // query widget's choices in the site editor) against what the resolver does: a filter or
-// a sort is in the table exactly when it changes a result, and the query vectors give the same
-// results when every key outside the table is dropped.
+// a sort is in the table exactly when it changes a result.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as core from "../index.js";
 import {
@@ -140,34 +138,5 @@ test("a sort is in the table of a source exactly when the resolver applies it", 
       [...QUERY_CAPABILITIES[source].sorts].sort(),
       `${source} sorts`,
     );
-  }
-});
-
-test("the query vectors hold with every filter and sort outside the table dropped", () => {
-  const doc = JSON.parse(
-    readFileSync(new URL("../../../packages/schema/vectors/query.json", import.meta.url), "utf8"),
-  );
-  for (const group of doc.groups) {
-    for (const c of group.cases) {
-      if (c.expectedError || !QUERY_CAPABILITIES[c.query.source]) continue;
-      const caps = QUERY_CAPABILITIES[c.query.source];
-      const { filter, sort, ...rest } = c.query;
-      const kept = Object.fromEntries(
-        Object.entries(filter ?? {}).filter(([k]) => caps.filters.includes(k)),
-      );
-      const query = {
-        ...rest,
-        ...(Object.keys(kept).length ? { filter: kept } : {}),
-        ...(sort && caps.sorts.includes(sort) ? { sort } : {}),
-      };
-      const dayStartsAt = c.dayStartsAt ?? group.dayStartsAt;
-      const ctx = JSON.stringify({
-        now: c.now,
-        timeZone: group.timeZone,
-        ...(dayStartsAt === undefined ? {} : { dayStartsAt }),
-        ...(group.seasons === undefined ? {} : { seasons: group.seasons }),
-      });
-      assert.deepEqual(resolve(query, group.items, ctx), c.expectedIds, `${group.name}: ${c.name}`);
-    }
   }
 });

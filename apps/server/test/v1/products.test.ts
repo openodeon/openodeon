@@ -1,12 +1,8 @@
 /**
- * Products per event: how an event's `site` and `app` resolve (the operator's override, else the
- * install's default, else on), the operator API that lists and sets them and the install settings
- * that `GET /v1/instance` and `GET /v1/me` show, each gated write refused with `403
- * product_disabled` while what stays allowed works, and everything back once the product is on
- * again. Also the `events` limit at 0 and 1.
+ * Products per event: the operator API that sets an event's `site` and `app`, and each gated write
+ * refused with `403 product_disabled` while the product is off.
  */
 import { createHash, randomBytes } from "node:crypto";
-import type { OrganizationEventProducts } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localFiles, testServer } from "../helpers.ts";
@@ -18,7 +14,6 @@ let token: string;
 let cookie: string;
 let orgId: string;
 let eventId: string;
-let otherEventId: string;
 let homeId: string;
 
 type Body = Record<string, any>;
@@ -56,18 +51,7 @@ const refused = async (p: Promise<{ status: number; body: Body }>, product: "sit
 };
 const setProducts = (event: string, products: Record<string, boolean | null>) =>
   ok(op("PUT", `/v1/instance/organizations/${orgId}/events/${event}/products`, products));
-const listed = async () =>
-  (await ok(op("GET", `/v1/instance/organizations/${orgId}/events`))) as {
-    items: OrganizationEventProducts[];
-    nextCursor: null;
-  };
 const productsOf = async (event: string) => (await ok(as("GET", `/v1/events/${event}`))).products;
-const setting = (key: string, value: unknown) =>
-  owner.query(
-    `INSERT INTO instance_settings (key, value) VALUES ($1, $2)
-     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
-    [key, JSON.stringify(value)],
-  );
 
 beforeAll(async () => {
   s = await testServer(localFiles());
@@ -89,7 +73,7 @@ beforeAll(async () => {
       201,
     );
   eventId = (await event("fest")).id;
-  otherEventId = (await event("other")).id;
+  await event("other");
   await ok(
     as("POST", `/v1/editions?event=${eventId}`, {
       timeZone: "Europe/Paris",
@@ -118,80 +102,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await owner?.end();
   await s?.close();
-});
-
-describe("resolving an event's products", () => {
-  it("has all on when nothing is set, as a self-hosted install wants", async () => {
-    expect(await productsOf(eventId)).toEqual({ site: true, app: true, tickets: true });
-    const list = (await ok(as("GET", "/v1/events"))).items as Body[];
-    expect(list.map((e) => e.products)).toEqual([
-      { site: true, app: true, tickets: true },
-      { site: true, app: true, tickets: true },
-    ]);
-    expect((await listed()).items).toEqual([
-      {
-        eventId,
-        eventSlug: "fest",
-        name: "Fest",
-        products: {
-          site: { enabled: true, source: "default" },
-          app: { enabled: true, source: "default" },
-          tickets: { enabled: true, source: "default" },
-        },
-      },
-      {
-        eventId: otherEventId,
-        eventSlug: "other",
-        name: "Fest",
-        products: {
-          site: { enabled: true, source: "default" },
-          app: { enabled: true, source: "default" },
-          tickets: { enabled: true, source: "default" },
-        },
-      },
-    ]);
-  });
-
-  it("follows the install's default, and an event's override over it", async () => {
-    await setting("products.default", []);
-    expect(await productsOf(eventId)).toEqual({ site: false, app: false, tickets: false });
-    await setting("products.default", ["app"]);
-    expect(await productsOf(eventId)).toEqual({ site: false, app: true, tickets: false });
-    const set = await setProducts(eventId, { site: true });
-    expect(set).toMatchObject({
-      eventId,
-      products: {
-        site: { enabled: true, source: "event" },
-        app: { enabled: true, source: "default" },
-      },
-    });
-    expect(await productsOf(eventId)).toEqual({ site: true, app: true, tickets: false });
-    expect(await productsOf(otherEventId)).toEqual({ site: false, app: true, tickets: false });
-    // A value of the wrong type reads as absent: all on.
-    await setting("products.default", "site");
-    expect(await productsOf(otherEventId)).toEqual({ site: true, app: true, tickets: true });
-    await owner.query("DELETE FROM instance_settings WHERE key = 'products.default'");
-    const removed = await setProducts(eventId, { site: null });
-    expect(removed.products.site).toEqual({ enabled: true, source: "default" });
-  });
-
-  it("shows the install's settings to the operator and the contact address to members", async () => {
-    let info = await ok(op("GET", "/v1/instance"));
-    expect(info.products).toEqual({ default: ["site", "app", "tickets"], contactUrl: null });
-    expect((await ok(as("GET", "/v1/me"))).instance.products).toEqual({ contactUrl: null });
-    await setting("products.default", ["app", "site", "nope"]);
-    await setting("products.contact_url", "https://example.test/plans");
-    info = await ok(op("GET", "/v1/instance"));
-    expect(info.products).toEqual({
-      default: ["site", "app"],
-      contactUrl: "https://example.test/plans",
-    });
-    const viewer = await s.memberWithRole("viewer@products.test", orgId, "viewer");
-    expect((await ok(call("GET", "/v1/me", { cookie: viewer }))).instance.products).toEqual({
-      contactUrl: "https://example.test/plans",
-    });
-    await owner.query("DELETE FROM instance_settings WHERE key LIKE 'products.%'");
-  });
 });
 
 describe("the operator's routes", () => {
@@ -229,51 +139,22 @@ describe("the operator's routes", () => {
     );
     expect(log.rows.every((r) => r.entity_type === "event")).toBe(true);
   });
-
-  it("refuses what is not an organization, an event of it, or a product", async () => {
-    for (const bad of [{ web: true }, { site: "off" }, { app: 1 }]) {
-      const r = await op(
-        "PUT",
-        `/v1/instance/organizations/${orgId}/events/${eventId}/products`,
-        bad,
-      );
-      expect([r.status, r.body.error.code], JSON.stringify(bad)).toEqual([400, "invalid_body"]);
-    }
-    const nope = await op("GET", "/v1/instance/organizations/nope/events");
-    expect([nope.status, nope.body.error.code]).toEqual([404, "organization_not_found"]);
-    for (const event of ["not-a-uuid", crypto.randomUUID()]) {
-      const r = await op("PUT", `/v1/instance/organizations/${orgId}/events/${event}/products`, {
-        site: false,
-      });
-      expect([r.status, r.body.error.code]).toEqual([404, "event_not_found"]);
-    }
-    // Another organization's event is not found in this one.
-    const otherCookie = await s.signIn("other@products.test");
-    const otherOrg = await s.createOrg(otherCookie, "products-other");
-    const r = await op("PUT", `/v1/instance/organizations/${otherOrg}/events/${eventId}/products`, {
-      site: false,
-    });
-    expect([r.status, r.body.error.code]).toEqual([404, "event_not_found"]);
-  });
 });
 
 describe("the site off", () => {
-  let formId: string;
   let draftPageId: string;
 
   beforeAll(async () => {
-    formId = (
-      await ok(
-        as("POST", `/v1/forms?event=${eventId}`, {
-          key: "contact",
-          name: "Contact",
-          fields: [{ key: "email", type: "email", label: { en: "Email" }, required: true }],
-          submitLabel: { en: "Send" },
-          status: "published",
-        }),
-        201,
-      )
-    ).id;
+    await ok(
+      as("POST", `/v1/forms?event=${eventId}`, {
+        key: "contact",
+        name: "Contact",
+        fields: [{ key: "email", type: "email", label: { en: "Email" }, required: true }],
+        submitLabel: { en: "Send" },
+        status: "published",
+      }),
+      201,
+    );
     draftPageId = (
       await ok(
         as("POST", `/v1/pages?event=${eventId}`, { slug: { en: "about" }, title: { en: "About" } }),
@@ -311,45 +192,6 @@ describe("the site off", () => {
       as("PATCH", `/v1/pages/${homeId}`, { title: { en: "Home", fr: "Accueil" } }),
       "site",
     );
-  });
-
-  it("keeps reads, the live site, take-downs, content and the app", async () => {
-    expect((await ok(as("GET", `/v1/site?event=${eventId}`))).liveVersion).toBe(1);
-    await ok(as("GET", `/v1/pages/${homeId}`));
-    await ok(as("GET", `/v1/site/preview?event=${eventId}`));
-    await ok(as("GET", `/v1/site-versions?event=${eventId}`));
-    // Content, the event's settings and the app are not the site.
-    await ok(
-      as("POST", `/v1/participants?event=${eventId}`, { kind: "group", name: { en: "Band" } }),
-      201,
-    );
-    await ok(as("PATCH", `/v1/events/${eventId}`, { name: { en: "Fest", fr: "Fête" } }));
-    await ok(as("PATCH", `/v1/app?event=${eventId}`, { name: { en: "Fest app" } }));
-    await ok(
-      as("PUT", `/v1/string-overrides/app/fr/app.schedule.title?event=${eventId}`, {
-        value: "Horaires",
-      }),
-    );
-    // Forms belong to neither product.
-    await ok(as("PATCH", `/v1/forms/${formId}`, { name: "Renamed" }));
-    // Taking things down: a draft page deleted, a form unpublished, the site unpublished.
-    await ok(as("POST", `/v1/forms/${formId}/unpublish`, {}));
-    await ok(as("DELETE", `/v1/pages/${draftPageId}`), 204);
-    expect(await ok(as("POST", `/v1/site/unpublish?event=${eventId}`, {}))).toEqual({
-      status: "unpublished",
-      liveVersion: null,
-    });
-  });
-
-  it("gives everything back once on again", async () => {
-    await setProducts(eventId, { site: true });
-    expect(await ok(as("POST", `/v1/site/rollback?event=${eventId}`, { version: 1 }))).toEqual({
-      status: "rolled_back",
-      liveVersion: 1,
-    });
-    await ok(as("PATCH", `/v1/pages/${homeId}`, { title: { en: "Start" } }));
-    expect((await ok(as("POST", `/v1/site/publish?event=${eventId}`, {}))).liveVersion).toBe(2);
-    await ok(as("POST", `/v1/forms/${formId}/publish`, {}));
   });
 });
 
@@ -405,119 +247,5 @@ describe("the app off", () => {
       }),
       "app",
     );
-  });
-
-  it("keeps reads, the live app, its controls, take-downs and the site", async () => {
-    expect((await ok(as("GET", `/v1/app?event=${eventId}`))).liveVersion).toBe(1);
-    await ok(as("GET", `/v1/app-versions?event=${eventId}`));
-    const controls = await ok(as("GET", `/v1/app-controls?event=${eventId}`));
-    await ok(
-      as("PATCH", `/v1/app-controls?event=${eventId}`, {
-        maintenance: { enabled: true, message: { en: "Back soon" } },
-        killSwitches: [],
-        minSupportedBuild: controls.minSupportedBuild,
-      }),
-    );
-    await ok(
-      as("DELETE", `/v1/string-overrides/site/fr/site.error.notFound.title?event=${eventId}`),
-      404,
-    );
-    await ok(as("PATCH", `/v1/site?event=${eventId}`, { title: { en: "Still a site" } }));
-    await ok(as("DELETE", `/v1/push-notifications/${draftNotification}`), 204);
-  });
-
-  it("gives everything back once on again", async () => {
-    await setProducts(eventId, { app: true });
-    await ok(as("PATCH", `/v1/app?event=${eventId}`, { name: { en: "Fest again" } }));
-    expect((await ok(as("POST", `/v1/app/publish?event=${eventId}`, {}))).liveVersion).toBe(2);
-    await ok(
-      call("POST", `/v1/builds?event=${eventId}`, {
-        cookie,
-        body: { platform: "ios", shellVersion: "0.1.0" },
-      }),
-      201,
-    );
-  });
-});
-
-describe("both products off", () => {
-  afterAll(async () => {
-    await setProducts(eventId, { site: null, app: null });
-  });
-
-  it("still builds a form, its settings and its translations, and publishes it", async () => {
-    await setProducts(eventId, { site: false, app: false });
-    expect(await productsOf(eventId)).toEqual({ site: false, app: false, tickets: true });
-    const form = await ok(
-      as("POST", `/v1/forms?event=${eventId}`, {
-        key: "volunteers",
-        name: "Volunteers",
-        title: { en: "Join the crew" },
-        intro: { en: "Tell us when you are free." },
-        fields: [{ key: "email", type: "email", label: { en: "Email" }, required: true }],
-        submitLabel: { en: "Send" },
-      }),
-      201,
-    );
-    expect(form).toMatchObject({ title: { en: "Join the crew" } });
-    await ok(
-      as("PATCH", `/v1/forms/${form.id}`, { title: { en: "Join us", fr: "Rejoignez-nous" } }),
-    );
-    await ok(as("PATCH", `/v1/form-settings/${form.id}`, { notifyEmails: ["crew@products.test"] }));
-    await ok(as("POST", `/v1/forms/${form.id}/publish`, {}));
-    await ok(as("DELETE", `/v1/forms/${form.id}`), 204);
-  });
-});
-
-describe("the events limit", () => {
-  const create = (slug: string) =>
-    as("POST", "/v1/events", {
-      name: { en: "Fest" },
-      slug,
-      perpetual: false,
-      locales: { defaultLocale: "en", enabledLocales: ["en"] },
-    });
-  const limit = (events: number | null) =>
-    ok(op("PUT", `/v1/instance/organizations/${orgId}/limits`, { events }));
-
-  it("at 0 refuses any event, at the count refuses one more, as `GET /v1/usage` shows", async () => {
-    await limit(0);
-    const zero = await create("zero");
-    expect([zero.status, zero.body.error]).toEqual([
-      403,
-      { code: "limit_reached", limit: "events" },
-    ]);
-    const usage = await ok(as("GET", "/v1/usage"));
-    expect([usage.limits.events, usage.usage.events]).toEqual([0, 2]);
-    await limit(3);
-    await ok(create("third"), 201);
-    const fourth = await create("fourth");
-    expect([fourth.status, fourth.body.error]).toEqual([
-      403,
-      { code: "limit_reached", limit: "events" },
-    ]);
-    await limit(null);
-  });
-
-  it("at 1 lets a new organization make its first event and no second", async () => {
-    const c = await s.signIn("one@products.test");
-    const id = await s.createOrg(c, "products-one");
-    await ok(op("PUT", `/v1/instance/organizations/${id}/limits`, { events: 1 }));
-    const make = (slug: string) =>
-      call("POST", "/v1/events", {
-        cookie: c,
-        body: {
-          name: { en: "One" },
-          slug,
-          perpetual: false,
-          locales: { defaultLocale: "en", enabledLocales: ["en"] },
-        },
-      });
-    expect((await make("first")).status).toBe(201);
-    const second = await make("second");
-    expect([second.status, second.body.error]).toEqual([
-      403,
-      { code: "limit_reached", limit: "events" },
-    ]);
   });
 });

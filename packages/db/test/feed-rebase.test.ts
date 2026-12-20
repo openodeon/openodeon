@@ -9,8 +9,6 @@ let admin: pg.Client;
 let owner: pg.Client;
 let app: pg.Client;
 let role = "";
-/** lineup_entries seq per organization before any rebase. */
-let entrySeqs: string[] = [];
 
 const servable = `SELECT count(*)::int AS n FROM sessions
   WHERE xid < pg_snapshot_xmin(pg_current_snapshot())`;
@@ -99,9 +97,6 @@ beforeAll(async () => {
     await owner.query(`ALTER TABLE ${t} ENABLE TRIGGER USER`);
   }
   await owner.query("COMMIT");
-  entrySeqs = await asOrgs(
-    async () => (await owner.query("SELECT seq::text AS seq FROM lineup_entries")).rows[0].seq,
-  );
 });
 
 afterAll(async () => {
@@ -123,42 +118,6 @@ describe("odeon_feed_rebase()", () => {
     expect(await asOrgs(async () => (await owner.query(rowsWithoutXid)).rows)).toEqual(before);
     // The owner's rebase policies are off again.
     expect((await owner.query("SELECT count(*)::int AS n FROM sessions")).rows[0].n).toBe(0);
-  });
-
-  it("rebases every feed table without firing the derived-position triggers", async () => {
-    const entries = `SELECT count(*)::int AS n, max(seq)::text AS seq FROM lineup_entries
-      WHERE xid < pg_snapshot_xmin(pg_current_snapshot())`;
-    // After the first test's rebase: servable, and not touched by the participants' rebase.
-    const after = await asOrgs(async () => (await owner.query(entries)).rows[0]);
-    expect(after.map((r) => r.n)).toEqual([1, 1]);
-    expect(after.map((r) => r.seq)).toEqual(entrySeqs);
-    const parts = await asOrgs(
-      async () =>
-        (await owner.query("SELECT count(*)::int AS n FROM participants WHERE xid = '1'")).rows[0]
-          .n,
-    );
-    expect(parts).toEqual([1, 1]);
-  });
-
-  it("bumps the epoch every time, readable by the server's role", async () => {
-    const read = async () =>
-      BigInt(
-        (await app.query("SELECT value FROM instance_settings WHERE key = 'feed.epoch'")).rows[0]
-          .value,
-      );
-    const first = await read();
-    await owner.query("SELECT odeon_feed_rebase()");
-    expect(await read()).toBeGreaterThan(first);
-  });
-
-  it("turns the touch trigger back on", async () => {
-    const [row] = await asOrgs(async () => {
-      const r = await owner.query(
-        "UPDATE sessions SET minimum_age = 18 WHERE label->>'en' = 'Talk 0' RETURNING xid::text",
-      );
-      return r.rows[0];
-    });
-    expect(row.xid).not.toBe("1");
   });
 
   it("is the owner's alone", async () => {

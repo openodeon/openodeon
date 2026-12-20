@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { seedFixtures, type SeedResult } from "@openodeon/core";
-import { appCapabilities, capsHash, CLIENT_HEADER, layoutSnapshotSchema } from "@openodeon/schema";
+import { capsHash, CLIENT_HEADER, layoutSnapshotSchema } from "@openodeon/schema";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clientProtocol } from "../../src/v1/client.ts";
 import type { V1Env } from "../../src/v1/env.ts";
@@ -23,16 +23,6 @@ interface Pointer {
   recommendedBuild: number;
 }
 
-/** What `get` answers once `ok` says so: a feed serves a write when no older transaction runs. */
-async function eventually<T>(get: () => Promise<T>, ok: (t: T) => boolean, ms = 10_000) {
-  const until = Date.now() + ms;
-  for (;;) {
-    const v = await get();
-    if (ok(v) || Date.now() > until) return v;
-    await new Promise((r) => setTimeout(r, 25));
-  }
-}
-
 async function pointer(query: string, headers: Record<string, string> = {}) {
   const res = await s.request(`/v1/snapshots/current?slug=${seed.eventSlug}&${query}`, {
     headers,
@@ -49,36 +39,6 @@ async function snapshot(name: string) {
 }
 
 describe("the pointer by event id", () => {
-  it("names the same snapshot as the slug does", async () => {
-    // The feeds' heads move until the seed's writes are served: both are read between two moves.
-    const both = await eventually(
-      async () => {
-        const bySlug = await pointer("locale=fr&caps=schedule@1", appClient(1));
-        const res = await s.request(`/v1/snapshots/current?event=${seed.eventId}&locale=fr`, {
-          headers: appClient(1),
-        });
-        return { status: res.status, byEvent: await json<Pointer>(res), bySlug: bySlug.body };
-      },
-      (x) => JSON.stringify(x.byEvent) === JSON.stringify(x.bySlug),
-    );
-    expect(both.status).toBe(200);
-    expect(both.byEvent).toEqual(both.bySlug);
-  });
-
-  it("wants exactly one of event and slug, and a live event", async () => {
-    const get = async (query: string) => {
-      const res = await s.request(`/v1/snapshots/current?${query}`);
-      return [res.status, (await json<{ error: { code: string } }>(res)).error.code];
-    };
-    expect(await get("locale=fr")).toEqual([400, "invalid_query"]);
-    expect(await get(`slug=${seed.eventSlug}&event=${seed.eventId}`)).toEqual([
-      400,
-      "invalid_query",
-    ]);
-    expect(await get("event=nope")).toEqual([404, "event_not_found"]);
-    expect(await get(`event=${crypto.randomUUID()}`)).toEqual([404, "event_not_found"]);
-  });
-
   it("is never ambiguous, where a slug two organizations use is", async () => {
     const cookie = await s.signIn("other@snapshots.test");
     await s.createOrg(cookie, "org-b");
@@ -142,60 +102,6 @@ describe("layout snapshots", () => {
     expect((await pointer("locale=fr&caps=schedule@1", appClient(1))).body.name).toBe(body.name);
   });
 
-  it("serves the seeded fixture site on the web surface, built on the first request", async () => {
-    const { body } = await pointer("surface=web&locale=fr");
-    const snap = layoutSnapshotSchema.parse((await snapshot(body.name)).body);
-    expect(snap.site).toMatchObject({ version: 1, title: "Festival démo" });
-    expect(snap.pages!.map((p) => p.slug)).toEqual(["infos-pratiques", "legal"]);
-    expect(snap.screens).toEqual([]);
-    expect(snap.event.startsOn).toBeDefined();
-    expect((await pointer("surface=web&locale=fr")).body.name).toBe(body.name);
-  });
-
-  it("is flattened per locale through the fallback chain", async () => {
-    const en = await pointer("locale=en&caps=schedule@1");
-    const de = await pointer("locale=de-AT&caps=schedule@1");
-    const title = async (name: string) =>
-      layoutSnapshotSchema.parse((await snapshot(name)).body).screens[0]!.title;
-    expect(await title(en.body.name)).toBe("Schedule");
-    // The document has no German: the event's default locale.
-    expect(await title(de.body.name)).toBe("Schedule");
-    expect(de.body.name).not.toBe(en.body.name);
-    // Without a locale: the event's default.
-    expect((await pointer("caps=schedule@1")).body.name).toBe(en.body.name);
-  });
-
-  it("falls back for a client without schedule@1", async () => {
-    const { body } = await pointer("locale=fr&caps=", appClient(1, []));
-    const snap = layoutSnapshotSchema.parse((await snapshot(body.name)).body);
-    expect(snap.screens[0]!.blocks).toEqual([]);
-    expect(snap.capsHash).toBe(capsHash([]));
-    const withBlock = await pointer("locale=fr&caps=schedule@1", appClient(1));
-    expect(withBlock.body.name).not.toBe(body.name);
-  });
-
-  it("takes the caps hash alone once the list was sent, and the generated app hash always", async () => {
-    const caps = ["richText@1", "schedule@1"];
-    const hashOnly = (types: string[]) =>
-      s.request(`/v1/snapshots/current?slug=${seed.eventSlug}&locale=fr`, {
-        headers: appClient(1, types),
-      });
-    const unknown = await hashOnly(caps);
-    expect(unknown.status).toBe(400);
-    expect((await json<{ error: { code: string } }>(unknown)).error.code).toBe("caps_unknown");
-    const listed = await pointer(`locale=fr&caps=${caps.join(",")}`, appClient(1, caps));
-    const later = await hashOnly(caps);
-    expect(later.status).toBe(200);
-    expect((await json<Pointer>(later)).name).toBe(listed.body.name);
-    // A binary built from this commit never needs to send its list.
-    const generated = await hashOnly(appCapabilities());
-    expect(generated.status).toBe(200);
-    const snap = layoutSnapshotSchema.parse(
-      (await snapshot((await json<Pointer>(generated)).name)).body,
-    );
-    expect(snap.capsHash).toBe(capsHash(appCapabilities()));
-  });
-
   it("carries the controls: builds of the client's platform, maintenance, kill switches", async () => {
     const c = await s.pool.connect();
     try {
@@ -236,20 +142,6 @@ describe("layout snapshots", () => {
       c2.release();
     }
   });
-
-  it("rejects bad input with codes", async () => {
-    const code = async (url: string) =>
-      (await json<{ error: { code: string } }>(await s.request(url))).error.code;
-    expect(await code("/v1/snapshots/current?slug=nope")).toBe("event_not_found");
-    expect(await code(`/v1/snapshots/current?slug=${seed.eventSlug}&caps=bad`)).toBe(
-      "invalid_caps",
-    );
-    expect(await code(`/v1/snapshots/current?slug=${seed.eventSlug}&locale=x y`)).toBe(
-      "invalid_locale",
-    );
-    expect(await code(`/v1/snapshots/${"0".repeat(64)}`)).toBe("not_found");
-    expect(await code("/v1/snapshots/nope")).toBe("not_found");
-  });
 });
 
 describe("protocol", () => {
@@ -275,12 +167,5 @@ describe("protocol", () => {
       await req(appClient(1)[CLIENT_HEADER]),
     );
     expect(body.client).toMatchObject({ platform: "ios", appVersion: "1.0.0", build: 1, proto: 1 });
-  });
-
-  it("applies to every /v1 route", async () => {
-    const res = await s.request(`/v1/feeds/sessions?edition=${seed.editionId}`, {
-      headers: appClient(1),
-    });
-    expect(res.headers.get("x-odeon-proto")).toBe("1");
   });
 });

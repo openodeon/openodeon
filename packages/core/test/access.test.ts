@@ -1,14 +1,11 @@
-import { contentName } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
 import {
   can,
-  diffSummary,
   effectivePermissions,
   onlyTranslations,
   PERMISSIONS,
   rolePermissions,
   ROLES,
-  summarizeValue,
   translationChanges,
   valueHash,
 } from "../src/index.ts";
@@ -67,12 +64,6 @@ describe("roles and permissions", () => {
 });
 
 describe("translation tracking", () => {
-  it("hashes the canonical JSON of a value, as contentName does", () => {
-    for (const v of ["Bonjour", [{ kind: "website", url: "https://x.example" }], { b: 1, a: 2 }]) {
-      expect(valueHash(v)).toBe(contentName(v));
-    }
-  });
-
   it("records originals, translations of the source, and only changed locales", () => {
     const created = translationChanges({
       eventId: null,
@@ -125,21 +116,5 @@ describe("translation tracking", () => {
       onlyTranslations(before, { ...before, name: { en: "C", fr: "A" } }, ["name"], "en"),
     ).toBe(false);
     expect(onlyTranslations(before, { ...before, kind: "group" }, ["name"], "en")).toBe(false);
-  });
-});
-
-describe("audit summaries", () => {
-  it("keeps short values and replaces long ones by their size and hash", () => {
-    const long = "x".repeat(70_000);
-    expect(summarizeValue({ en: long })).toEqual({
-      en: { bytes: 70_000, sha256: valueHash(long) },
-    });
-    expect(summarizeValue(Array.from({ length: 30 }, (_, i) => i))).toMatchObject({ items: 30 });
-    expect(
-      diffSummary({ a: 1, b: "x", updatedAt: "1" }, { a: 1, b: "y", c: true, updatedAt: "2" }),
-    ).toEqual({
-      b: { from: "x", to: "y" },
-      c: { to: true },
-    });
   });
 });

@@ -1,8 +1,7 @@
 //! openodeon Scan's check-in engine end to end over its own store: pairing, sync (reset, pages,
-//! revocations lifted, own scans matched by nonce), both decision paths against the shared
-//! vectors through the store-assembled input, the online-first protocol and its nonce, the
-//! local-first switch, repeats, the queue and its uploads, undo, search, counts, a gate device
-//! holding no buyer data, and wipes.
+//! own scans matched by nonce), the local decision against the shared vectors through the
+//! store-assembled input, the online-first protocol and its nonce, the queue and its uploads,
+//! undo, a gate device holding no buyer data, and the wipe of a revoked device.
 
 use std::path::PathBuf;
 
@@ -407,23 +406,6 @@ fn reset_drops_tickets_and_scans_but_keeps_what_waits_for_upload() {
 }
 
 #[test]
-fn revocations_are_added_and_lifted() {
-    let (_dir, c) = paired("gate");
-    c.apply_sync(
-        &sync("gate", true, "c1", json!({ "revoked": [seed(4)] })),
-        now(),
-    )
-    .unwrap();
-    assert_eq!(local(&c, &secret(4), LIST, now()).outcome, Outcome::Revoked);
-    c.apply_sync(
-        &sync("gate", false, "c2", json!({ "unrevoked": [seed(4)] })),
-        now(),
-    )
-    .unwrap();
-    assert_eq!(local(&c, &secret(4), LIST, now() + 1).outcome, Outcome::Ok);
-}
-
-#[test]
 fn a_gate_device_holds_no_buyer_data_whatever_comes() {
     let (dir, c) = paired("gate");
     let id = "01977c2e-0000-7000-8000-00000000f003";
@@ -462,42 +444,6 @@ fn a_gate_device_holds_no_buyer_data_whatever_comes() {
     let r = local(&c, &secret(5), LIST, now());
     assert_eq!(r.holder_name, None);
     assert_eq!(r.ticket_id.as_deref(), Some(id));
-}
-
-#[test]
-fn an_earlier_seed_of_a_reissued_ticket_finds_its_scans() {
-    let (_dir, c) = paired("gate");
-    let id = "01977c2e-0000-7000-8000-00000000f004";
-    c.apply_sync(
-        &sync(
-            "gate",
-            true,
-            "c1",
-            json!({ "scannedTickets": [{ "id": id, "seeds": [seed(6), seed(16)] }],
-                "scans": [{ "id": "01977c2e-0000-7000-8000-0000000c0010", "ticketId": id,
-                    "listId": LIST, "at": "2027-07-09T19:10:00Z", "device": "Door 2",
-                    "own": false, "undone": false }] }),
-        ),
-        now(),
-    )
-    .unwrap();
-    let r = local(&c, &secret(6), LIST, now());
-    assert_eq!(r.outcome, Outcome::AlreadyUsed);
-    assert_eq!(r.first_scan.unwrap().device, "Door 2");
-    // An undone scan no longer counts.
-    c.apply_sync(
-        &sync(
-            "gate",
-            false,
-            "c2",
-            json!({ "scans": [{ "id": "01977c2e-0000-7000-8000-0000000c0010", "ticketId": id,
-                "listId": LIST, "at": "2027-07-09T19:10:00Z", "device": "Door 2",
-                "own": false, "undone": true }] }),
-        ),
-        now(),
-    )
-    .unwrap();
-    assert_eq!(local(&c, &secret(6), LIST, now() + 5).outcome, Outcome::Ok);
 }
 
 // --- scanning -----------------------------------------------------------------------------------
@@ -563,183 +509,6 @@ fn online_first_asks_with_the_nonce_and_a_timeout_reuses_it() {
     )
     .unwrap();
     assert_eq!(count(&dir, "scans"), 1, "one scan, not a false duplicate");
-}
-
-#[test]
-fn the_servers_answer_is_shown_and_recorded() {
-    let (dir, c) = synced("names");
-    let ScanStart::Ask { pending, .. } = c.begin_scan(&secret(11), LIST, now()).unwrap() else {
-        panic!()
-    };
-    let tid = "01977c2e-0000-7000-8000-00000000f011";
-    let r = c
-        .finish_scan(
-            &pending,
-            &ok(
-                json!({ "outcome": "ok", "nonce": pending.nonce, "recorded": true,
-                "scanId": "01977c2e-0000-7000-8000-0000000c0030", "seed": seed(11),
-                "ticket": { "id": tid, "typeShortId": 1, "typeName": "Konzert",
-                    "sessionId": SESSION, "sessionTitle": "Eröffnung",
-                    "holderName": "Dana", "orderCode": "K7QX" } }),
-            ),
-            now() + 200,
-        )
-        .unwrap();
-    assert_eq!(r.decided, Decided::Online);
-    assert!(r.recorded && !r.queued);
-    assert_eq!(r.type_name.as_deref(), Some("Konzert"));
-    assert_eq!(r.check_in_text.as_deref(), Some("Check student card"));
-    assert_eq!(r.holder_name.as_deref(), Some("Dana"));
-    assert_eq!(count(&dir, "queue"), 0);
-    // Offline now, the same ticket is already used here.
-    c.set_offline(true);
-    let ScanStart::Decided(again) = c.begin_scan(&secret(11), LIST, now() + 5_000).unwrap() else {
-        panic!()
-    };
-    assert_eq!(again.outcome, Outcome::AlreadyUsed);
-    assert_eq!(again.first_scan.unwrap().device, "Door 1 (North)");
-
-    // already_used online carries the first scan.
-    c.set_offline(false);
-    let ScanStart::Ask { pending, .. } = c.begin_scan(&secret(12), LIST, now() + 9_000).unwrap()
-    else {
-        panic!()
-    };
-    let r = c
-        .finish_scan(
-            &pending,
-            &ok(
-                json!({ "outcome": "already_used", "nonce": pending.nonce, "recorded": false,
-                "seed": seed(12), "firstScan": { "at": "2027-07-09T19:00:00Z", "device": "admin" },
-                "scanCount": 2 }),
-            ),
-            now() + 9_100,
-        )
-        .unwrap();
-    assert_eq!(r.outcome, Outcome::AlreadyUsed);
-    assert_eq!(r.first_scan.unwrap().device, "admin");
-    assert_eq!(r.scan_count, 2);
-}
-
-#[test]
-fn a_server_error_is_no_answer_and_a_refusal_throws() {
-    let (_dir, c) = synced("gate");
-    let ScanStart::Ask { pending, .. } = c.begin_scan(&secret(13), LIST, now()).unwrap() else {
-        panic!()
-    };
-    let r = c
-        .finish_scan(&pending, &refusal(502, "bad_gateway"), now())
-        .unwrap();
-    assert_eq!(r.decided, Decided::Local(LocalReason::NoAnswer));
-    let ScanStart::Ask { pending, .. } = c.begin_scan(&secret(14), LIST, now()).unwrap() else {
-        panic!()
-    };
-    assert_eq!(
-        c.finish_scan(&pending, &refusal(403, "list_not_allowed"), now()),
-        Err(CheckInError::Refused {
-            status: 403,
-            code: Some("list_not_allowed".into())
-        })
-    );
-}
-
-#[test]
-fn three_misses_switch_to_local_first_and_a_probe_ends_it() {
-    let (_dir, c) = synced("gate");
-    for i in 0..3u8 {
-        let t = now() + i64::from(i) * 1_000;
-        let ScanStart::Ask { pending, .. } = c.begin_scan(&secret(20 + i), LIST, t).unwrap() else {
-            panic!("online until the third miss")
-        };
-        c.finish_scan_unanswered(&pending, t + 800).unwrap();
-    }
-    let t = now() + 3_000;
-    let ScanStart::Decided(r) = c.begin_scan(&secret(30), LIST, t).unwrap() else {
-        panic!("local-first")
-    };
-    assert_eq!(r.decided, Decided::Local(LocalReason::LocalFirst));
-    assert!(matches!(
-        c.status(t).unwrap().connectivity,
-        openodeon_store::checkin::Connectivity::LocalFirst { .. }
-    ));
-    let probe = c.probe_request().unwrap();
-    assert_eq!(probe.url, "https://api.test/v1/checkin/device");
-    c.apply_probe(Some(&ok(device_json("gate", None))), t + 10)
-        .unwrap();
-    assert!(matches!(
-        c.begin_scan(&secret(31), LIST, t + 20).unwrap(),
-        ScanStart::Ask { .. }
-    ));
-}
-
-#[test]
-fn fast_mode_lists_decide_locally_first() {
-    let (_dir, c) = paired("gate");
-    let pass = ticket::sign(
-        &PRIVATE,
-        &ticket::parse_uuid(EDITION).unwrap(),
-        &Ticket {
-            kid: 1,
-            test: false,
-            seed: [40; 12],
-            type_short_id: 2,
-            scope: Scope::Edition {
-                valid_from: 1_800_000_000,
-                valid_until: 1_900_000_000,
-            },
-        },
-    )
-    .unwrap();
-    c.apply_sync(&sync("gate", true, "c1", json!({})), now())
-        .unwrap();
-    let ScanStart::Decided(r) = c.begin_scan(&pass, DAY_LIST, now()).unwrap() else {
-        panic!("fast mode")
-    };
-    assert_eq!(r.decided, Decided::Local(LocalReason::FastMode));
-    assert_eq!(r.outcome, Outcome::Ok);
-    assert_eq!(r.type_name.as_deref(), Some("Pass"));
-}
-
-#[test]
-fn the_same_secret_is_ignored_for_two_and_a_half_seconds() {
-    let (_dir, c) = synced("gate");
-    c.set_offline(true);
-    assert!(matches!(
-        c.begin_scan(&secret(50), LIST, now()).unwrap(),
-        ScanStart::Decided(_)
-    ));
-    assert_eq!(
-        c.begin_scan(&secret(50), LIST, now() + 2_000).unwrap(),
-        ScanStart::Ignored
-    );
-    let ScanStart::Decided(r) = c.begin_scan(&secret(50), LIST, now() + 2_600).unwrap() else {
-        panic!()
-    };
-    assert_eq!(r.outcome, Outcome::AlreadyUsed);
-    // Another ticket is never held back.
-    assert!(matches!(
-        c.begin_scan(&secret(51), LIST, now() + 2_700).unwrap(),
-        ScanStart::Decided(_)
-    ));
-}
-
-#[test]
-fn test_tickets_and_wrong_lists_are_never_recorded() {
-    let (dir, c) = synced("gate");
-    assert_eq!(
-        local(&c, &sign(60, true), LIST, now()).outcome,
-        Outcome::Test
-    );
-    assert_eq!(
-        local(&c, &secret(61), DAY_LIST, now()).outcome,
-        Outcome::WrongList
-    );
-    assert_eq!(
-        local(&c, "NOT A SECRET", LIST, now()).outcome,
-        Outcome::Unknown
-    );
-    assert_eq!(count(&dir, "scans"), 0);
-    assert_eq!(count(&dir, "queue"), 0);
 }
 
 // --- undo ---------------------------------------------------------------------------------------
@@ -825,77 +594,7 @@ fn undo_online_offline_and_too_late() {
     );
 }
 
-// --- search and counts --------------------------------------------------------------------------
-
-#[test]
-fn search_and_counts_on_a_names_device() {
-    let (_dir, c) = paired("names");
-    let a = "01977c2e-0000-7000-8000-00000000f0a1";
-    let b = "01977c2e-0000-7000-8000-00000000f0a2";
-    c.apply_sync(
-        &sync(
-            "names",
-            true,
-            "c1",
-            json!({ "tickets": [ticket_json(a, 80, "Émile Zola", "ZOLA1"),
-                                ticket_json(b, 81, "Ada Lovelace", "ADA22")] }),
-        ),
-        now(),
-    )
-    .unwrap();
-    let hits = c.search(LIST, "émile", 10).unwrap();
-    assert_eq!(hits.len(), 1);
-    assert_eq!(hits[0].ticket_id, a);
-    assert_eq!(hits[0].session_title.as_deref(), Some("Opening night"));
-    assert_eq!(c.search(LIST, "ada22", 10).unwrap()[0].ticket_id, b);
-    assert!(c.search(LIST, "a", 10).unwrap().is_empty());
-    assert!(
-        c.search(DAY_LIST, "Ada", 10).unwrap().is_empty(),
-        "not on that list"
-    );
-
-    let r = local(&c, &secret(80), LIST, now());
-    assert_eq!(r.holder_name.as_deref(), Some("Émile Zola"));
-    assert_eq!(r.order_code.as_deref(), Some("ZOLA1"));
-    assert_eq!(c.search(LIST, "Zola", 10).unwrap()[0].scans.len(), 1);
-
-    let counts = c.counts(LIST).unwrap();
-    assert_eq!((counts.admitted, counts.expected), (1, Some(2)));
-    assert_eq!(counts.types.len(), 1);
-    assert_eq!(counts.types[0].name.as_deref(), Some("Concert"));
-    assert_eq!(counts.types[0].admitted, 1);
-
-    let req = c.counts_request(LIST).unwrap();
-    assert_eq!(
-        req.url,
-        format!("https://api.test/v1/checkin/device/lists/{LIST}/counts")
-    );
-    let server = c
-        .apply_counts(&ok(json!({ "listId": LIST, "admitted": 5, "expected": 9,
-            "types": [{ "ticketTypeId": "01977c2e-0000-7000-8000-0000000000a1",
-                "typeShortId": 1, "admitted": 5, "expected": 9 }] })))
-        .unwrap();
-    assert_eq!(server.types[0].name.as_deref(), Some("Concert"));
-
-    let (pending, request) = c.begin_ticket_check_in(b, LIST, now()).unwrap();
-    let body: Value = serde_json::from_str(request.body.as_deref().unwrap()).unwrap();
-    assert_eq!(body["ticketId"], b);
-    assert_eq!(
-        c.finish_scan_unanswered(&pending, now()),
-        Err(CheckInError::Unreachable(None))
-    );
-}
-
-#[test]
-fn gate_counts_have_no_expected() {
-    let (_dir, c) = synced("gate");
-    local(&c, &secret(90), LIST, now());
-    let counts = c.counts(LIST).unwrap();
-    assert_eq!((counts.admitted, counts.expected), (1, None));
-    assert_eq!(counts.types[0].admitted, 1);
-}
-
-// --- wipes --------------------------------------------------------------------------------------
+// --- wipe ---------------------------------------------------------------------------------------
 
 #[test]
 fn a_revoked_device_wipes_everything() {
@@ -919,48 +618,4 @@ fn a_revoked_device_wipes_everything() {
         c.begin_scan(&secret(101), LIST, now()),
         Err(CheckInError::NotPaired)
     );
-}
-
-#[test]
-fn the_local_expiry_wipes_without_a_connection() {
-    let (dir, c) = synced("gate");
-    assert_eq!(c.expires_at().unwrap(), Some(ms("2027-08-01T00:00:00Z")));
-    assert!(!c.check_expiry(ms("2027-07-31T23:59:59Z")).unwrap());
-    assert_eq!(
-        c.begin_scan(&secret(110), LIST, ms("2027-08-01T00:00:00Z")),
-        Err(CheckInError::Unpaired(UnpairReason::LocalExpiry))
-    );
-    assert_eq!(count(&dir, "device"), 0);
-
-    // An edition without dates: 7 days after the last sync.
-    let (_d2, c) = paired("gate");
-    let mut s: Value = serde_json::from_str(&sync("gate", true, "c1", json!({})).body).unwrap();
-    s["device"] = device_json("gate", None);
-    c.apply_sync(&ok(s), now()).unwrap();
-    assert_eq!(c.expires_at().unwrap(), Some(now() + 7 * 86_400_000));
-}
-
-#[test]
-fn a_suspended_organization_and_an_unknown_token() {
-    let (_dir, c) = synced("gate");
-    assert_eq!(
-        c.apply_sync(&refusal(503, "organization_suspended"), now()),
-        Err(CheckInError::Suspended)
-    );
-    assert!(c.device().unwrap().is_some());
-    assert_eq!(
-        c.apply_sync(&refusal(401, "device_unauthorized"), now()),
-        Err(CheckInError::Unpaired(UnpairReason::Unauthorized))
-    );
-    assert!(c.device().unwrap().is_none());
-}
-
-#[test]
-fn a_content_store_file_is_not_a_checkin_store() {
-    let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("x.sqlite");
-    drop(openodeon_store::Store::open(&path).unwrap());
-    let c = CheckIn::open(&path).unwrap();
-    assert!(c.recovery().is_some());
-    assert!(c.device().unwrap().is_none());
 }

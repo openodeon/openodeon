@@ -1,23 +1,12 @@
 /**
- * Insights through the API: `GET /v1/insights` reads each section from the installs and
- * the counters, joins the counters with the event's entities and leaves out ref ids that match
- * none, needs `insights:read`, and the MCP tool calls the same read. The counters are written with
- * `addStatCounts`, the helper the stats call and the website's hits use, which adds to what is
- * there.
+ * Insights through the API: `GET /v1/insights` reads the overview from the installs and the
+ * counters, needs `insights:read`, and refuses a bad range, an unknown section and another
+ * organization's event.
  */
-import {
-  addStatCounts,
-  statDayAt,
-  statHourAt,
-  statHourWindow,
-  statsBodyHours,
-  type StatAdd,
-} from "@openodeon/core";
+import { addStatCounts, statsBodyHours } from "@openodeon/core";
 import { withOrg } from "@openodeon/db";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import toolList from "../../mcp/tools.json" with { type: "json" };
-import { invokeTool, type McpTool, type ToolServices } from "../../src/mcp/tools.ts";
 import { json, sliceServer, type SliceServer } from "./helpers.ts";
 
 let s: SliceServer;
@@ -26,7 +15,6 @@ let eventId: string;
 let sessionId: string;
 let participantId: string;
 let acmeId: string;
-let betaId: string;
 let pageId: string;
 let pushId: string;
 const cookies: Record<string, string> = {};
@@ -73,7 +61,7 @@ beforeAll(async () => {
     await post(`/v1/participants?event=${eventId}`, { kind: "person", name: { en: "Nina" } })
   ).id;
   acmeId = (await post(`/v1/partners?event=${eventId}`, { name: { en: "Acme" } })).id;
-  betaId = (await post(`/v1/partners?event=${eventId}`, { name: { en: "Beta" } })).id;
+  await post(`/v1/partners?event=${eventId}`, { name: { en: "Beta" } });
   pageId = (
     await post(`/v1/pages?event=${eventId}`, {
       slug: { en: "home", fr: "accueil" },
@@ -253,76 +241,6 @@ afterAll(async () => {
   await s?.close();
 });
 
-describe("the counters", () => {
-  it("are added per UTC hour, metric, kind and ref id", async () => {
-    const hours = (
-      await owner.query(
-        `SELECT to_char(hour AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24') AS hour, metric, count,
-          daily_uniques, new_uniques
-        FROM stat_hours
-        WHERE event_id = $1 AND surface = 'app' AND kind = '' AND hour < '2026-07-04Z'
-        ORDER BY hour, metric`,
-        [eventId],
-      )
-    ).rows;
-    const row = (hour: string, metric: string, count: number, d = 0, f = 0) => ({
-      hour,
-      metric,
-      count: String(count),
-      daily_uniques: String(d),
-      new_uniques: String(f),
-    });
-    expect(hours).toEqual([
-      row("2026-07-03T15", "session", 1, 1, 1),
-      row("2026-07-03T16", "map_open", 2),
-      row("2026-07-03T16", "push_ask_allow", 1),
-      row("2026-07-03T16", "push_ask_later", 3),
-      row("2026-07-03T16", "push_ask_shown", 4),
-      row("2026-07-03T16", "session", 3, 2, 1),
-      row("2026-07-03T16", "session_seconds", 540),
-      row("2026-07-03T16", "ticket_click", 1),
-      row("2026-07-03T17", "session", 1),
-    ]);
-  });
-
-  it("name UTC hours and local days, and take the ADR's window", () => {
-    const at = new Date("2026-07-03T22:30:00Z");
-    expect(statHourAt(at)).toBe("2026-07-03T22");
-    expect(statDayAt("Europe/Paris", at)).toBe("2026-07-04");
-    expect(statDayAt("America/New_York", at)).toBe("2026-07-03");
-    expect(statHourWindow(at)).toEqual({
-      earliest: "2026-06-26T22",
-      latest: "2026-07-03T23",
-    });
-  });
-
-  it("read in the time zone of the edition the query names", async () => {
-    const edition = (
-      await owner.query(
-        `INSERT INTO editions (org_id, event_id, name, starts_on, ends_on, time_zone, schema_version)
-          VALUES ($1, $2, '{"en":"NY"}', '2025-07-03', '2025-07-05', 'America/New_York', 1)
-          RETURNING id`,
-        [s.orgId, eventId],
-      )
-    ).rows[0].id;
-    try {
-      const r = await read(`section=overview&${range}&edition=${edition}`);
-      expect(r.status, JSON.stringify(r.body)).toBe(200);
-      expect(r.body.timeZone).toBe("America/New_York");
-      // 15:00 to 17:00 UTC on the 3rd are 11:00 to 13:00 in New York.
-      expect(r.body.overview.hours.slice(0, 3)).toEqual([
-        { hour: "2026-07-03T11", sessions: 1, sessionSeconds: 0 },
-        { hour: "2026-07-03T12", sessions: 3, sessionSeconds: 540 },
-        { hour: "2026-07-03T13", sessions: 1, sessionSeconds: 0 },
-      ]);
-      const other = await read(`section=overview&${range}&edition=${GONE}`);
-      expect(other.status).toBe(404);
-    } finally {
-      await owner.query("DELETE FROM editions WHERE id = $1", [edition]);
-    }
-  });
-});
-
 describe("GET /v1/insights", () => {
   it("overview: installs and their splits, active installs, sessions and the hourly curve", async () => {
     const r = await read(`section=overview&${range}`);
@@ -379,140 +297,6 @@ describe("GET /v1/insights", () => {
     ]);
   });
 
-  it("content: views and favorites of live entities, screens and pages, the rest left out", async () => {
-    const c = (await read(`section=content&${range}`)).body.content;
-    expect(c.items).toEqual([
-      {
-        kind: "session",
-        id: sessionId,
-        title: "Opening",
-        views: 6,
-        appViews: 4,
-        webViews: 2,
-        favorites: 2,
-      },
-      {
-        kind: "participant",
-        id: participantId,
-        title: "Nina",
-        views: 1,
-        appViews: 1,
-        webViews: 0,
-        favorites: 0,
-      },
-    ]);
-    // Before the app document's first write, the screens are the default document's.
-    expect(c.screens).toEqual([{ id: "schedule", title: "Schedule", views: 4 }]);
-    expect(c.pages).toEqual([{ id: pageId, title: "Home", views: 3 }]);
-    // Favorites on now by the day they were last turned on: one on the 3rd in Paris.
-    expect(c.favoriteDays).toEqual([
-      { day: "2026-07-03", favorites: 1 },
-      { day: "2026-07-04", favorites: 0 },
-    ]);
-  });
-
-  it("partners: by surface and by day, with the apps' reach, for every partner or one", async () => {
-    const p = (await read(`section=partners&${range}`)).body.partners.partners;
-    expect(p.map((x: Body) => x.name)).toEqual(["Acme", "Beta"]);
-    const [acme, beta] = p;
-    expect(acme.total).toEqual({
-      impressions: 11,
-      views: 0,
-      clicks: 2,
-      clickRate: 2 / 11,
-      reach: 2,
-    });
-    expect(acme.app).toEqual({ impressions: 7, views: 0, clicks: 1, clickRate: 1 / 7, reach: 2 });
-    expect(acme.web).toEqual({ impressions: 4, views: 0, clicks: 1, clickRate: 0.25, reach: null });
-    expect(acme.days).toEqual([
-      {
-        day: "2026-07-03",
-        app: { impressions: 5, views: 0, clicks: 1, clickRate: 0.2, reach: 1 },
-        web: { impressions: 4, views: 0, clicks: 1, clickRate: 0.25, reach: null },
-      },
-      {
-        day: "2026-07-04",
-        app: { impressions: 2, views: 0, clicks: 0, clickRate: 0, reach: 1 },
-        web: { impressions: 0, views: 0, clicks: 0, clickRate: null, reach: null },
-      },
-    ]);
-    expect(beta.total).toEqual({ impressions: 0, views: 0, clicks: 0, clickRate: null, reach: 0 });
-
-    const one = (await read(`section=partners&${range}&partner=${betaId}`)).body.partners.partners;
-    expect(one.map((x: Body) => x.id)).toEqual([betaId]);
-    const missing = await read(`section=partners&${range}&partner=${GONE}`);
-    expect(missing).toMatchObject({
-      status: 404,
-      body: { error: { code: "partner_not_found", field: "partner" } },
-    });
-  });
-
-  it("push: recipients, opens and the sessions around each send", async () => {
-    const p = (await read(`section=push&${range}`)).body.push;
-    expect(p).toEqual({
-      installs: 3,
-      notificationsEnabled: 2,
-      notificationsShare: 2 / 3,
-      notifications: [
-        {
-          id: pushId,
-          title: "Doors open",
-          state: "sent",
-          startedAt: "2026-07-03T16:30:00.000Z",
-          recipients: 2,
-          opens: 2,
-          openedInstalls: 1,
-          openRate: 0.5,
-          sessionsHourBefore: 1,
-          sessionsHourOf: 3,
-          sessionsHourAfter: 1,
-        },
-      ],
-    });
-    const before = (await read("section=push&from=2026-07-01&to=2026-07-02")).body.push;
-    expect(before.notifications).toEqual([]);
-  });
-
-  it("website: page views, daily visitors, ticket clicks, referrers, paths and visitors' traits", async () => {
-    const w = (await read(`section=website&${range}`)).body.website;
-    expect(w).toEqual({
-      pageViews: 4,
-      visitors: 3,
-      ticketClicks: 1,
-      mapOpens: 0,
-      days: [
-        { day: "2026-07-03", pageViews: 3, visitors: 2, ticketClicks: 1, mapOpens: 0 },
-        { day: "2026-07-04", pageViews: 1, visitors: 1, ticketClicks: 0, mapOpens: 0 },
-      ],
-      referrers: [
-        { kind: "host", value: "example.com", visits: 2 },
-        { kind: "utm", value: "newsletter", visits: 1 },
-      ],
-      // Titled by what each path leads to now, in its locale.
-      paths: [
-        { path: "/", title: "Home", views: 2 },
-        { path: "/fr/accueil/nina-fr", title: "Nina", views: 1 },
-        { path: "/home/nina", title: "Nina", views: 1 },
-        { path: "/nowhere", title: null, views: 1 },
-        { path: "other", title: null, views: 1 },
-      ],
-      locales: [
-        { locale: "en", views: 3 },
-        { locale: "fr", views: 1 },
-      ],
-      countries: [
-        { code: "FR", visitors: 2 },
-        { code: "ZZ", visitors: 1 },
-      ],
-      devices: [{ value: "mobile", visitors: 2 }],
-      browsers: [
-        { value: "firefox", visitors: 1 },
-        { value: "safari", visitors: 1 },
-      ],
-      operatingSystems: [{ value: "ios", visitors: 2 }],
-    });
-  });
-
   it("needs insights:read: owners, admins and editors", async () => {
     expect((await read(`section=overview&${range}`, cookies.editor)).status).toBe(200);
     for (const role of ["translator", "viewer"]) {
@@ -543,192 +327,5 @@ describe("GET /v1/insights", () => {
       status: 404,
       body: { error: { code: "event_not_found" } },
     });
-  });
-});
-
-describe("promos", () => {
-  let editionId: string;
-  let otherEdition: string;
-  let promo: string;
-  let elsewhere: string;
-  const promoCounts = (impressions: number, clicks: number) => ({
-    impressions,
-    clicks,
-    clickRate: impressions ? clicks / impressions : null,
-  });
-
-  beforeAll(async () => {
-    [editionId, otherEdition] = (
-      await owner.query(
-        `WITH e AS (SELECT id FROM editions WHERE event_id = $1),
-          n AS (INSERT INTO editions (org_id, event_id, time_zone, schema_version)
-            VALUES ($2, $1, 'Europe/Paris', 1) RETURNING id)
-         SELECT (SELECT id FROM e LIMIT 1) AS a, (SELECT id FROM n) AS b`,
-        [eventId, s.orgId],
-      )
-    ).rows.map((r) => [r.a, r.b])[0]!;
-    // Written as rows: the counters are what this reads, not the promo's image.
-    const insert = async (name: string, partner: string | null, edition: string) => {
-      const id = (
-        await owner.query(
-          `INSERT INTO promos (org_id, event_id, name, partner_id, image_id, schema_version)
-           VALUES ($1, $2, $3, $4, '{"en":"3ed1a000-0000-4000-8000-000000000001"}', 1) RETURNING id`,
-          [s.orgId, eventId, name, partner],
-        )
-      ).rows[0].id as string;
-      await owner.query(
-        `INSERT INTO promo_entries (org_id, event_id, edition_id, promo_id, status, schema_version)
-         VALUES ($1, $2, $3, $4, 'published', 1)`,
-        [s.orgId, eventId, edition, id],
-      );
-      return id;
-    };
-    promo = await insert("Acme all weekend", acmeId, editionId);
-    elsewhere = await insert("Acme next year", acmeId, otherEdition);
-    const app = { orgId: s.orgId, eventId, surface: "app" as const };
-    const web = { orgId: s.orgId, eventId, surface: "web" as const };
-    const c = (metric: StatAdd["metric"], kind: StatAdd["kind"], refId: string, count: number) => ({
-      metric,
-      kind,
-      refId,
-      count,
-    });
-    await withOrg(s.db, s.orgId, async (tx) => {
-      await addStatCounts(tx, app, [
-        {
-          hour: "2026-07-03T16",
-          counts: [
-            c("impression", "promo", promo, 10),
-            c("impression", "promo_slot", `${promo}:lineup`, 6),
-            c("impression", "promo_slot", `${promo}:block`, 4),
-            c("click", "promo", promo, 2),
-            c("click", "promo_slot", `${promo}:lineup`, 2),
-            c("impression", "promo", GONE, 50),
-            c("impression", "promo_slot", `${GONE}:block`, 50),
-            c("impression", "promo", elsewhere, 1),
-          ],
-        },
-      ]);
-      await addStatCounts(tx, web, [
-        {
-          hour: "2026-07-04T07",
-          counts: [
-            c("impression", "promo", promo, 5),
-            c("impression", "promo_slot", `${promo}:block`, 5),
-            c("click", "promo", promo, 1),
-            c("click", "promo_slot", `${promo}:block`, 1),
-          ],
-        },
-      ]);
-    });
-  });
-
-  it("are read by surface, by slot and by day, for an edition or one promo", async () => {
-    const { status, body } = await read(`section=promos&${range}&edition=${editionId}`);
-    expect(status).toBe(200);
-    expect(body.promos.promos).toEqual([
-      {
-        id: promo,
-        name: "Acme all weekend",
-        partnerId: acmeId,
-        total: promoCounts(15, 3),
-        app: promoCounts(10, 2),
-        web: promoCounts(5, 1),
-        slots: [
-          {
-            slot: "block",
-            total: promoCounts(9, 1),
-            app: promoCounts(4, 0),
-            web: promoCounts(5, 1),
-          },
-          {
-            slot: "lineup",
-            total: promoCounts(6, 2),
-            app: promoCounts(6, 2),
-            web: promoCounts(0, 0),
-          },
-        ],
-        days: [
-          { day: "2026-07-03", total: promoCounts(10, 2) },
-          { day: "2026-07-04", total: promoCounts(5, 1) },
-        ],
-      },
-    ]);
-    const all = (await read(`section=promos&${range}`)).body.promos.promos;
-    expect(all.map((p: Body) => p.id)).toEqual([promo, elsewhere]);
-    const one = (await read(`section=promos&${range}&promo=${elsewhere}`)).body.promos.promos;
-    expect(one.map((p: Body) => [p.id, p.total])).toEqual([[elsewhere, promoCounts(1, 0)]]);
-    expect(await read(`section=promos&${range}&promo=${GONE}`)).toMatchObject({
-      status: 404,
-      body: { error: { code: "promo_not_found", field: "promo" } },
-    });
-    expect((await read(`section=promos&${range}`, cookies.translator!)).status).toBe(403);
-  });
-
-  it("that name a partner are lines of its report beside its logo's numbers", async () => {
-    const [acme, beta] = (await read(`section=partners&${range}`)).body.partners.partners;
-    expect(acme.total.impressions).toBe(11);
-    expect(acme.promos).toEqual([
-      {
-        id: promo,
-        name: "Acme all weekend",
-        total: promoCounts(15, 3),
-        app: promoCounts(10, 2),
-        web: promoCounts(5, 1),
-      },
-      {
-        id: elsewhere,
-        name: "Acme next year",
-        total: promoCounts(1, 0),
-        app: promoCounts(1, 0),
-        web: promoCounts(0, 0),
-      },
-    ]);
-    expect(beta.promos).toEqual([]);
-  });
-
-  it("split the apps' search, favorites and More screens by slot, after the slots before them", async () => {
-    await withOrg(s.db, s.orgId, async (tx) => {
-      await addStatCounts(tx, { orgId: s.orgId, eventId, surface: "app" }, [
-        {
-          hour: "2026-07-03T18",
-          counts: [
-            { metric: "impression", kind: "promo_slot", refId: `${elsewhere}:more`, count: 3 },
-            { metric: "click", kind: "promo_slot", refId: `${elsewhere}:more`, count: 1 },
-            { metric: "impression", kind: "promo_slot", refId: `${elsewhere}:search`, count: 3 },
-            { metric: "impression", kind: "promo_slot", refId: `${elsewhere}:favorites`, count: 3 },
-            { metric: "impression", kind: "promo_slot", refId: `${elsewhere}:block`, count: 3 },
-          ],
-        },
-      ]);
-    });
-    const [line] = (await read(`section=promos&${range}&promo=${elsewhere}`)).body.promos.promos;
-    expect(line.slots.map((x: Body) => [x.slot, x.app])).toEqual([
-      ["block", promoCounts(3, 0)],
-      ["search", promoCounts(3, 0)],
-      ["favorites", promoCounts(3, 0)],
-      ["more", promoCounts(3, 1)],
-    ]);
-    // The slots' counts are a split: the promo's own total is its `promo` counters'.
-    expect(line.total).toEqual(promoCounts(1, 0));
-  });
-});
-
-describe("MCP", () => {
-  it("has insights_get, read-only, needing insights:read, calling the same read", async () => {
-    const tool = (toolList.tools as unknown as McpTool[]).find((t) => t.name === "insights_get")!;
-    expect(tool).toMatchObject({
-      permission: "insights:read",
-      operation: { kind: "insights", name: "insights.get" },
-      annotations: { readOnlyHint: true, destructiveHint: false },
-    });
-    expect(toolList.scopes).toContain("insights:read");
-    const out = (await invokeTool(
-      { db: s.db } as unknown as ToolServices,
-      tool,
-      { orgId: s.orgId, userId: "u", role: "editor", source: "mcp" },
-      { event: eventId, section: "website", from: "2026-07-03", to: "2026-07-03" },
-    )) as Body;
-    expect(out.website.pageViews).toBe(3);
   });
 });

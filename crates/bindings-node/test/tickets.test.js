@@ -1,64 +1,18 @@
-// packages/schema/vectors/ticket-secrets.json and checkin.json through the napi binding, which
-// the server issues and checks tickets with. Also signs and verifies against Node's own Ed25519,
-// with a key pair Node generates, as the server makes an edition's keys.
+// The napi binding, which the server issues and checks tickets with, signs and verifies against
+// Node's own Ed25519, with a key pair Node generates, as the server makes an edition's keys.
+// crates/core/tests/tickets.rs runs the ticket and check-in vectors.
 import assert from "node:assert/strict";
 import { createPublicKey, generateKeyPairSync, randomBytes, verify } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as core from "../index.js";
 
-const read = (name) =>
-  JSON.parse(
-    readFileSync(new URL(`../../../packages/schema/vectors/${name}`, import.meta.url), "utf8"),
-  );
-const secrets = read("ticket-secrets.json");
-const checkin = read("checkin.json");
-
-test("secrets sign to the vectors and parse back", () => {
-  for (const c of secrets.encodings) {
-    const key = secrets.keys.find((k) => k.kid === c.kid);
-    assert.equal(core.ticketPublicKey(key.privateKey), key.publicKey, c.name);
-    const secret = core.encodeTicketSecret(
-      key.privateKey,
-      secrets.editionId,
-      JSON.stringify(c.ticket),
-    );
-    assert.equal(secret, c.secret, c.name);
-    assert.deepEqual(JSON.parse(core.parseTicketSecret(secret)), c.ticket, c.name);
-    const keys = JSON.stringify([{ kid: key.kid, publicKey: key.publicKey }]);
-    assert.equal(core.verifyTicketSecret(secret, secrets.editionId, keys), true, c.name);
-  }
-});
-
-test("malformed secrets throw", () => {
-  for (const c of secrets.malformed) {
-    assert.throws(() => core.parseTicketSecret(c.secret), /ticket secret/, c.name);
-  }
-});
-
-test("verifications", () => {
-  for (const c of secrets.verifications) {
-    const got = core.verifyTicketSecret(c.secret, c.editionId, JSON.stringify(c.keys));
-    assert.equal(got, c.expected, c.name);
-  }
-});
-
-test("check-in decisions", () => {
-  let n = 0;
-  for (const g of checkin.groups) {
-    for (const c of g.cases) {
-      const input = { edition: g.edition, keys: g.keys, types: g.types, ...c };
-      delete input.name;
-      delete input.expected;
-      assert.deepEqual(JSON.parse(core.decideCheckIn(JSON.stringify(input))), c.expected, c.name);
-      n++;
-    }
-  }
-  assert.ok(n > 70);
-  for (const c of checkin.errors) {
-    assert.throws(() => core.decideCheckIn(JSON.stringify(c.input)), undefined, c.name);
-  }
-});
+const secrets = JSON.parse(
+  readFileSync(
+    new URL("../../../packages/schema/vectors/ticket-secrets.json", import.meta.url),
+    "utf8",
+  ),
+);
 
 test("a key pair from Node signs secrets Node verifies", () => {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");

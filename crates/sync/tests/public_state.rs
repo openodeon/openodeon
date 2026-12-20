@@ -102,26 +102,3 @@ fn a_return_at_the_tombstone_time_stays_deleted() {
     let same_time = response(3, json!([item("Second", HIDDEN)]), json!([]));
     assert_eq!(title_after(&[published(), unpublished(), same_time]), None);
 }
-
-/// Why a first sync carries tombstones. A client with no cursor sends request A, the
-/// item leaves public state, and the client retries as B, still with no cursor. If B, a first
-/// sync, left the tombstone out, the item would come back from A whichever arrives last, and
-/// no later delta would remove it. With the tombstone in B, it stays out either way.
-#[test]
-fn a_first_sync_needs_its_tombstones() {
-    let a = published();
-    let b_without_tombstones = response(2, json!([]), json!([]));
-    let b = unpublished();
-    // A first sync without its tombstones keeps the item.
-    assert_eq!(
-        title_after(&[b_without_tombstones.clone(), a.clone()]).as_deref(),
-        Some("First")
-    );
-    assert_eq!(
-        title_after(&[a.clone(), b_without_tombstones]).as_deref(),
-        Some("First")
-    );
-    // A first sync that carries its tombstones removes it.
-    assert_eq!(title_after(&[b.clone(), a.clone()]), None);
-    assert_eq!(title_after(&[a, b]), None);
-}

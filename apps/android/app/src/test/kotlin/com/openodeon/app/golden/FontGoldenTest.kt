@@ -29,7 +29,6 @@ import com.openodeon.app.blocks.LocalBlockEnv
 import com.openodeon.app.promos.PromoScope
 import com.openodeon.app.promos.PromoSlots
 import com.openodeon.app.theme.OpenodeonTheme
-import com.openodeon.app.theme.RoleFontFiles
 import com.openodeon.generated.AppDensity
 import com.openodeon.generated.AppFontDesign
 import com.openodeon.generated.AppTheme
@@ -43,10 +42,9 @@ import com.openodeon.generated.ThemeMotion
 import java.time.ZoneId
 
 /**
- * A theme's families on a few blocks: the first fixture of a hero, a text, a lineup and a link
- * list, their titles in the `display` family and the rest in the `body` family, each read from
- * its file among the assets, or from a font file of the theme's own. References in
- * src/test/snapshots/fonts/.
+ * A theme's family on a few blocks: the first fixture of a hero, a text, a lineup and a link
+ * list, their titles in the `display` family, read from its file among the assets, and the rest
+ * in the system font of the theme's design. Reference in src/test/snapshots/fonts/.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,10 +54,10 @@ class FontGoldenTest {
 
     private val types = listOf("hero@1", "richText@1", "lineup@1", "linkList@1")
 
-    private fun render(name: String, fonts: ThemeFonts, design: AppFontDesign = AppFontDesign.Default, files: RoleFontFiles = RoleFontFiles.NONE) {
+    private fun render(name: String, fonts: ThemeFonts, design: AppFontDesign) {
         val theme = AppTheme(colors = ThemeColors(), density = AppDensity.Regular, fonts = fonts, fontDesign = design, motion = ThemeMotion.Full)
         val blocks = types.mapNotNull { type ->
-            SchemaFixtures.blocks.firstOrNull { it.second == type && it.first !in SchemaFixtures.venueBlocks }
+            SchemaFixtures.blocks.firstOrNull { it.second == type }
                 ?.let { runCatching { OpenodeonJson.decodeFromJsonElement(BlockSerializer, it.third) }.getOrNull() }
         }
         check(blocks.size == types.size) { "a fixture of $types is missing" }
@@ -81,7 +79,7 @@ class FontGoldenTest {
                 favoriteSet = FavoriteSet(emptySet()),
                 formsUrl = SchemaFixtures.FORMS_URL,
             )
-            OpenodeonTheme(theme = theme, animatorScale = 0f, fontFiles = files) {
+            OpenodeonTheme(theme = theme, animatorScale = 0f) {
                 CompositionLocalProvider(LocalBlockEnv provides env) {
                     PromoScope(PromoSlots.of(blocks, env)) {
                         Surface(Modifier.fillMaxWidth().testTag("golden"), color = MaterialTheme.colorScheme.background) {
@@ -96,26 +94,7 @@ class FontGoldenTest {
         compose.onNodeWithTag("golden").captureRoboImage("src/test/snapshots/fonts/$name.png", roborazziOptions = goldenOptions)
     }
 
-    @Test
-    fun unboundedAndSpaceGrotesk() = render("unbounded-space-grotesk", ThemeFonts(display = ThemeFont.Unbounded, body = ThemeFont.SpaceGrotesk))
-
-    @Test
-    fun archivoBlackAndInter() = render("archivo-black-inter", ThemeFonts(display = ThemeFont.ArchivoBlack, body = ThemeFont.Inter))
-
     /** Titles alone: the text keeps the system font in the theme's design. */
     @Test
     fun frauncesTitlesOverTheSerifDesign() = render("fraunces-serif", ThemeFonts(display = ThemeFont.Fraunces), AppFontDesign.Serif)
-
-    /**
-     * A font file of the theme's own for the titles, of one weight, over the family the theme also
-     * names for them: the file draws, as it is at every weight. The text keeps its family.
-     */
-    @Test
-    fun aFontFileForTheTitles() {
-        val upload = java.io.File.createTempFile("upload", ".font").apply {
-            writeBytes(java.io.File("../../fonts/bebas-neue.ttf").readBytes())
-            deleteOnExit()
-        }
-        render("file-titles-inter", ThemeFonts(display = ThemeFont.Unbounded, body = ThemeFont.Inter, displayFileId = "upload"), files = RoleFontFiles(display = upload))
-    }
 }

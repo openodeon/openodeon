@@ -71,7 +71,7 @@ Every feature carries flat properties (`MapFeatureProperties`): `id`, `layer` (o
 
 A browser that only draws a style it was given imports `@openodeon/map-style/runtime`: the layer ids, `mapSelectionFilters`, `mediaIconName` and `emptyGlyphRange`, without the schema (the website's map module stays MapLibre and a few kilobytes).
 
-`packages/schema/vectors/map.json` fixes the colours, the styles, the selection filters, the feature collections, the label points and the app styles' URLs. The apps do not port this package: they call the Rust core (`crates/core/src/map/`, through UniFFI), which ports `mapFeatureCollection`, `ringLabelPoint`, `mapMediaIcons`, `mapSelectionFilters`, `mapMaxBounds`, `mapOpeningView`, `mapAppStyle` and `mapAppStyleFiles`, runs the same cases, and writes the same bytes as `JSON.stringify` of this package's results (`crates/bindings-node/test/map-bytes.test.js`).
+`packages/schema/vectors/map.json` fixes the colours, the styles, the selection filters, the feature collections, the label points and the app styles' URLs. The apps do not port this package: they call the Rust core (`crates/core/src/map/`, through UniFFI), which ports `mapFeatureCollection`, `ringLabelPoint`, `mapMediaIcons`, `mapSelectionFilters`, `mapMaxBounds`, `mapOpeningView`, `mapAppStyle` and `mapAppStyleFiles` and runs the same cases.
 
 ## The app style's URLs
 

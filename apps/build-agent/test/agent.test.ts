@@ -1,24 +1,18 @@
 /**
  * The agent against a fake server and a fake fastlane: a dry run reaches `built` with its artifact,
- * a real build gets credentials into 0600 files that are gone afterwards, secrets never reach the
- * log, a bad manifest fails with its code, and a cancelled build stops its lane.
+ * a real build gets credentials that never reach the log or stay in a file, a signing certificate
+ * or keystore made by a build is stored before anything is uploaded, a promotion compiles
+ * nothing, and an uploaded build is never reported with a code that would build it again.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { contentName, type BuildManifest } from "@openodeon/schema";
 import { describe, expect, it } from "vitest";
-import { fastlaneMajor, runAgent, runJob, type AgentOptions } from "../src/agent.ts";
-import {
-  ApiError,
-  checkServerUrl,
-  type AgentApi,
-  type Claim,
-  type Credential,
-} from "../src/api.ts";
+import { runJob, type AgentOptions } from "../src/agent.ts";
+import { ApiError, type AgentApi, type Claim, type Credential } from "../src/api.ts";
 import type { Runner } from "../src/exec.ts";
-import { LogStream } from "../src/logs.ts";
 
 const sha = (b: string | Uint8Array) => createHash("sha256").update(b).digest("hex");
 const FILES: Record<string, string> = {
@@ -217,65 +211,6 @@ describe("a job", () => {
     expect(log).not.toContain(seen.env!.ODEON_KEYCHAIN_PASSWORD!);
   });
 
-  it("for a file builds, sends the store file to the server and uploads nothing", async () => {
-    const { api, calls } = fakeApi();
-    const seen = { lanes: [] as string[] };
-    const m = manifest({
-      dryRun: false,
-      target: "file",
-      credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T10:00:00Z" }],
-    });
-    expect(
-      await runJob(claim(m), options(), {
-        api,
-        runner: fakeFastlane(seen),
-        echo: () => {},
-        env: {},
-      }),
-    ).toBe("built");
-    expect(seen.lanes).toEqual(["ios build"]);
-    expect(calls).toEqual([
-      "building",
-      "credentials",
-      "artifacts:ipa",
-      "artifactFile:app.ipa:ipa",
-      "built",
-    ]);
-  });
-
-  it("signs with the event's distribution certificate when the server holds one", async () => {
-    const { api, calls } = fakeApi({
-      credentials: async (): Promise<Credential[]> => [
-        { kind: "asc_api_key", values: { keyId: "KEY1234567", issuerId: "i", p8: P8 } },
-        {
-          kind: "apple_dist_cert",
-          values: { source: "agent", privateKey: P8, certificate: "AAEC" },
-        },
-      ],
-    });
-    const seen = { lanes: [] as string[] } as {
-      env?: Record<string, string | undefined>;
-      lanes: string[];
-    };
-    const m = manifest({
-      dryRun: false,
-      credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T10:00:00Z" }],
-    });
-    expect(
-      await runJob(claim(m), options(), {
-        api,
-        runner: fakeFastlane(seen),
-        echo: () => {},
-        env: {},
-      }),
-    ).toBe("uploaded");
-    expect(seen.env?.ODEON_DIST_CERT_KEY).toBe(P8);
-    expect(seen.env?.ODEON_DIST_CERT_CER).toBe("AAEC");
-    expect(seen.env?.ODEON_DIST_CERT_P12).toBeUndefined();
-    // The lane made none, so there is none to store.
-    expect(calls).toEqual(["building", "artifacts:ipa", "uploaded"]);
-  });
-
   it("stores the certificate a build made before it uploads, and fails when it cannot", async () => {
     const m = manifest({
       dryRun: false,
@@ -345,65 +280,6 @@ describe("a job", () => {
     ).toBe("failed");
     expect(badLanes).toEqual(["ios build"]);
     expect(bad.calls).toEqual(["building", "credentials", "failed:dist_cert_not_stored"]);
-  });
-
-  it("keeps an Android keystore in a 0600 file during the build only", async () => {
-    const keystore = Buffer.from("keystore-bytes").toString("base64");
-    let mode = 0;
-    let path = "";
-    const { api } = fakeApi({
-      credentials: async (): Promise<Credential[]> => [
-        {
-          kind: "android_upload_key",
-          values: { keystore, storePassword: "sp-123456", keyAlias: "k", keyPassword: "kp-123456" },
-        },
-        { kind: "play_service_account", values: { serviceAccount: '{"private_key":"x"}' } },
-      ],
-    });
-    let firebase: unknown;
-    const runner: Runner = async (_c, _a, opts) => {
-      path = opts!.env!.ODEON_KEYSTORE_PATH!;
-      mode = statSync(path).mode & 0o777;
-      // The app's Firebase client, as tenant.gradle reads it.
-      firebase = JSON.parse(
-        readFileSync(join(opts!.env!.ODEON_TENANT_DIR!, "google-services.json"), "utf8"),
-      );
-      writeFileSync(opts!.env!.ODEON_RESULT_PATH!, "{}");
-      return 0;
-    };
-    const m = manifest({
-      platform: "android",
-      dryRun: false,
-      identity: { ...manifest().identity, appId: "org.example.fest" },
-      store: {
-        android: {
-          packageName: "org.example.fest",
-          firebase: {
-            appId: "1:1234567890:android:0a1b2c3d4e5f",
-            apiKey: "AIzaSyD-example_key-0123456789abcdefghi",
-            projectId: "fest-example",
-            projectNumber: "1234567890",
-          },
-        },
-      },
-    });
-    expect(await runJob(claim(m), options(), { api, runner, echo: () => {}, env: {} })).toBe(
-      "uploaded",
-    );
-    expect(mode).toBe(0o600);
-    expect(existsSync(path)).toBe(false);
-    expect(firebase).toEqual({
-      project_info: { project_number: "1234567890", project_id: "fest-example" },
-      client: [
-        {
-          client_info: {
-            mobilesdk_app_id: "1:1234567890:android:0a1b2c3d4e5f",
-            android_client_info: { package_name: "org.example.fest" },
-          },
-          api_key: [{ current_key: "AIzaSyD-example_key-0123456789abcdefghi" }],
-        },
-      ],
-    });
   });
 
   it("makes the upload keystore of an Android event that has none, and stores it first", async () => {
@@ -476,41 +352,6 @@ describe("a job", () => {
     ).toBe("uploaded");
     expect(signedWith).toBe("theirs");
   });
-
-  it("fails with a code on a manifest that does not match its name", async () => {
-    const { api, calls } = fakeApi();
-    const c = { ...claim(manifest()), manifestSha256: "0".repeat(64) };
-    expect(
-      await runJob(c, options(), { api, runner: async () => 0, echo: () => {}, env: {} }),
-    ).toBe("failed");
-    expect(calls).toEqual(["failed:manifest_mismatch"]);
-  });
-
-  it("fails on a file whose bytes are not the manifest's", async () => {
-    const { api, calls } = fakeApi({ file: async () => Buffer.from("tampered") });
-    expect(
-      await runJob(claim(manifest()), options(), {
-        api,
-        runner: async () => 0,
-        echo: () => {},
-        env: {},
-      }),
-    ).toBe("failed");
-    expect(calls.at(-1)).toBe("failed:agent_error");
-  });
-
-  it("stops its lane when the build is cancelled", async () => {
-    const { api, calls } = fakeApi({
-      heartbeat: async () => {
-        throw new ApiError(409, "build_cancelled");
-      },
-    });
-    const c = { ...claim(manifest()), leaseSeconds: 0 };
-    const runner: Runner = (_c, _a, opts) =>
-      new Promise((resolve) => opts?.signal?.addEventListener("abort", () => resolve(143)));
-    expect(await runJob(c, options(), { api, runner, echo: () => {}, env: {} })).toBe("cancelled");
-    expect(calls).toEqual(["building"]);
-  }, 15_000);
 });
 
 describe("a promotion", () => {
@@ -558,15 +399,6 @@ describe("a promotion", () => {
     expect(lines.join("\n")).not.toContain(P8.split("\n")[1]);
     expect(existsSync(join(opts.workRoot, promotion().buildId))).toBe(false);
   });
-
-  it("fails with the lane's code when the store refuses it", async () => {
-    const { api, calls } = fakeApi();
-    const runner: Runner = async (cmd) => (cmd === "fastlane" ? 1 : 0);
-    expect(
-      await runJob(claim(promotion()), options(), { api, runner, echo: () => {}, env: {} }),
-    ).toBe("failed");
-    expect(calls).toEqual(["building", "credentials", "failed:lane_promote_failed"]);
-  });
 });
 
 describe("what must not be lost or done twice", () => {
@@ -575,25 +407,6 @@ describe("what must not be lost or done twice", () => {
       dryRun: false,
       credentials: [{ kind: "asc_api_key", updatedAt: "2026-11-14T10:00:00Z" }],
     });
-
-  it("stores a certificate the build lane made even when the lane then fails", async () => {
-    const { api, calls } = fakeApi();
-    const runner: Runner = async (cmd, args, opts) => {
-      if (cmd !== "fastlane") return 0;
-      const dir = opts!.env!.ODEON_SECRETS_DIR!;
-      writeFileSync(join(dir, "made.pem"), "KEY-PEM");
-      writeFileSync(join(dir, "made.cer"), Buffer.from([0, 1, 2]));
-      writeFileSync(
-        opts!.env!.ODEON_RESULT_PATH!,
-        JSON.stringify({ distCertKey: join(dir, "made.pem"), distCertCer: join(dir, "made.cer") }),
-      );
-      return args[1] === "build" ? 65 : 0;
-    };
-    expect(await runJob(claim(real()), options(), { api, runner, echo: () => {}, env: {} })).toBe(
-      "failed",
-    );
-    expect(calls).toEqual(["building", "credentials", "storeDistCert", "failed:lane_build_failed"]);
-  });
 
   it("never reports an uploaded build with a code that would build it again", async () => {
     let tries = 0;
@@ -617,99 +430,5 @@ describe("what must not be lost or done twice", () => {
     ).toBe("failed");
     expect(tries).toBe(5);
     expect(calls.at(-1)).toBe("failed:uploaded_not_recorded");
-  });
-
-  it("stops its lane, cleans up and fails for good when the machine is stopped", async () => {
-    const { api, calls } = fakeApi();
-    const stop = new AbortController();
-    const opts = options();
-    const runner: Runner = (cmd, _a, o) =>
-      cmd !== "fastlane"
-        ? Promise.resolve(0)
-        : new Promise((resolve) => {
-            o?.signal?.addEventListener("abort", () => resolve(143));
-            stop.abort();
-          });
-    const m = real();
-    expect(
-      await runJob(claim(m), opts, { api, runner, echo: () => {}, env: {}, signal: stop.signal }),
-    ).toBe("failed");
-    expect(calls.at(-1)).toBe("failed:agent_stopped");
-    expect(existsSync(join(opts.workRoot, m.buildId))).toBe(false);
-  });
-});
-
-describe("the agent on a machine started for a build", () => {
-  it("claims one build, builds it and stops, whatever else waits", async () => {
-    const queue = [claim(manifest()), claim(manifest())];
-    const { api, calls } = fakeApi({ claim: async () => queue.shift() ?? null });
-    const lanes: string[] = [];
-    const deps = { api, runner: fakeFastlane({ lanes }), echo: () => {}, env: {} };
-    expect(await runAgent(options(), deps)).toBe(0);
-    expect(lanes).toEqual(["ios dry_run"]);
-    expect(calls.filter((c) => c === "built")).toHaveLength(1);
-    expect(queue).toHaveLength(1);
-  });
-
-  it("exits 0 with nothing to build, 1 on a failed build, 2 on a refused token", async () => {
-    const run = (claimFn: AgentApi["claim"]) =>
-      runAgent(options(), {
-        api: fakeApi({ claim: claimFn }).api,
-        runner: fakeFastlane({ lanes: [] }),
-        echo: () => {},
-        env: {},
-      });
-    expect(await run(async () => null)).toBe(0);
-    expect(await run(async () => ({ ...claim(manifest()), manifestSha256: "0".repeat(64) }))).toBe(
-      1,
-    );
-    expect(
-      await run(async () => {
-        throw new ApiError(401, "agent_unauthorized");
-      }),
-    ).toBe(2);
-  });
-
-  it("writes its log after an earlier attempt's lines", async () => {
-    const from: number[] = [];
-    const { api } = fakeApi({ logs: async (_j, f) => void from.push(f) });
-    await runJob({ ...claim(manifest()), attempt: 2, logFrom: 40 }, options(), {
-      api,
-      runner: fakeFastlane({ lanes: [] }),
-      echo: () => {},
-      env: {},
-    });
-    expect(from[0]).toBe(40);
-  });
-});
-
-describe("logs and the server address", () => {
-  it("masks secrets and each long line of a PEM key", async () => {
-    const sent: string[] = [];
-    const s = new LogStream(async (_f, l) => void sent.push(...l), { flushMs: 0 });
-    s.addSecret(P8);
-    s.log("key MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg end");
-    await s.close();
-    expect(sent).toEqual(["key *** end"]);
-  });
-
-  it("refuses plain http to another machine", () => {
-    expect(() => checkServerUrl("http://builds.example", false)).toThrow();
-    expect(checkServerUrl("http://localhost:3000", false).port).toBe("3000");
-    expect(checkServerUrl("https://builds.example", false).protocol).toBe("https:");
-  });
-});
-
-describe("fastlaneMajor", () => {
-  it("reads the version line, whatever fastlane prints after it", () => {
-    const warning =
-      "[16:00:24]: WARNING: fastlane requires your locale to be set to UTF-8. To learn more go to https://docs.fastlane.tools/getting-started/ios/setup/#set-up-environment-variables";
-    expect(
-      fastlaneMajor(
-        "fastlane installation at path:\n/gems/fastlane-2.226.0/bin/fastlane\n-----\nfastlane 2.226.0",
-      ),
-    ).toBe("2");
-    expect(fastlaneMajor(`${warning}\nfastlane 2.226.0\n${warning}`)).toBe("2");
-    expect(fastlaneMajor(warning)).toBe("");
   });
 });

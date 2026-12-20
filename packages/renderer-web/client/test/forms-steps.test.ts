@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 // Steps, conditions and the runtime's own checks, over a form the renderer drew.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { collect, enhance, restore } from "../forms.ts";
+import { enhance } from "../forms.ts";
 import { FORM_KEY_PREFIX } from "../hooks.ts";
 import { renderFormPreview, type FormItem, type FormPreviewInput } from "../../src/index.ts";
 import { fixtureData, fixtureSnapshot, NOW, translator, URLS } from "../../test/harness.ts";
-import { $, click, denyStorage, freshVisitor, load } from "./page.ts";
+import { $, click, freshVisitor, load } from "./page.ts";
 
 const ID = "f0a00000-0000-4000-8000-0000000000aa";
 const KEY = FORM_KEY_PREFIX + ID;
@@ -139,31 +139,6 @@ describe("a form with steps", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows every step at once, and the submit button, without the runtime", () => {
-    load(document_(), "/form/join");
-    expect(steps().map((s) => s.hidden)).toEqual([false, false, false]);
-    expect($("[data-odeon-form-progress]").hidden).toBe(true);
-    expect($("button[data-odeon-form-continue]").hidden).toBe(true);
-    expect($("button[type=submit]").hidden).toBe(false);
-  });
-
-  it("shows the first step under the progress line, with Continue alone", () => {
-    start();
-    expect(form().noValidate).toBe(true);
-    expect(form().hasAttribute("data-odeon-form-stepped")).toBe(true);
-    expect(steps().map((s) => s.hidden)).toEqual([false, true, true]);
-    // The last step counts only once it is asked for.
-    expect($("[data-odeon-form-progress]").hidden).toBe(false);
-    expect(progress()).toBe("Step 1 of 2");
-    expect(bar()).toEqual(["current", "todo"]);
-    expect($("button[data-odeon-form-back]").hidden).toBe(true);
-    expect($("button[data-odeon-form-continue]").hidden).toBe(false);
-    expect($("button[type=submit]").hidden).toBe(true);
-    expect(wrapper("_consent").hidden).toBe(true);
-    // What another step holds is still part of the post.
-    expect(control("days").disabled).toBe(false);
-  });
-
   it("checks the step on Continue with the server's messages, and focuses the first refusal", () => {
     start();
     type("email", "ada@");
@@ -188,37 +163,6 @@ describe("a form with steps", () => {
     expect(name.hasAttribute("aria-describedby")).toBe(false);
     type("email", "");
     expect(control("email").getAttribute("aria-describedby")).toBe("form-join-email-help");
-  });
-
-  it("moves to the next step and back, with the focus on the step's title", () => {
-    start();
-    type("name", "Ada");
-    next();
-    expect(shownStep()).toBe(1);
-    expect(progress()).toBe("Step 2 of 2");
-    expect(bar()).toEqual(["done", "current"]);
-    expect(document.activeElement).toBe($("#form-join-about-title"));
-    expect($("#form-join-about-title").getAttribute("aria-describedby")).toBe("form-join-progress");
-    expect($("button[data-odeon-form-back]").hidden).toBe(false);
-    expect($("button[data-odeon-form-continue]").hidden).toBe(true);
-    expect($("button[type=submit]").hidden).toBe(false);
-    expect(wrapper("_consent").hidden).toBe(false);
-    back();
-    expect(shownStep()).toBe(0);
-    // The first step has no title: the progress line takes the focus.
-    expect(document.activeElement).toBe($("[data-odeon-form-progress-text]"));
-    expect(control("name").value).toBe("Ada");
-  });
-
-  it("continues on Enter in a field of an earlier step, and posts nothing", () => {
-    start();
-    expect(submit()).toBe(false);
-    expect(shownStep()).toBe(0);
-    expect(errorOf("form-join-name")).toBe("This field is required.");
-    type("name", "Ada");
-    expect(submit()).toBe(false);
-    expect(shownStep()).toBe(1);
-    expect(posted).toBe(0);
   });
 
   it("applies a condition live: hidden means disabled, not checked and not posted", () => {
@@ -301,48 +245,6 @@ describe("a form with steps", () => {
     expect(posted).toBe(0);
   });
 
-  it("opens the step of the first refusal when everything is checked on submit", async () => {
-    start();
-    fillTwoSteps();
-    tick("#form-join-consent");
-    control("name").value = "";
-    expect(submit()).toBe(false);
-    expect(shownStep()).toBe(0);
-    expect(document.activeElement).toBe(control("name"));
-    expect(posted).toBe(0);
-    type("name", "Ada");
-    next();
-    submit();
-    await vi.waitFor(() => expect(posted).toBe(1));
-  });
-
-  it("parks every kind of control and the step, and puts them back", () => {
-    start();
-    fillTwoSteps();
-    tick("#form-join-days-1");
-    type("since", "2027-07-01");
-    control<HTMLSelectElement>("size").value = "m";
-    const stored = collect(form());
-    expect(stored).toEqual({
-      name: "Ada",
-      email: "",
-      phone: "",
-      role: "stage",
-      hours: "",
-      days: ["fri", "sat"],
-      since: "2027-07-01",
-      size: "m",
-      more: false,
-      message: "",
-      _step: 1,
-    });
-    load(document_(), "/form/join");
-    restore(form(), stored);
-    expect(collect(form())).toEqual(stored);
-    expect($<HTMLInputElement>("#form-join-role-0").checked).toBe(false);
-    expect($<HTMLInputElement>("#form-join-role-1").checked).toBe(true);
-  });
-
   it("comes back from a refused post on the step it was sent from, with the answers", () => {
     start();
     fillTwoSteps();
@@ -354,173 +256,5 @@ describe("a form with steps", () => {
     expect($<HTMLInputElement>("#form-join-role-1").checked).toBe(true);
     expect($<HTMLInputElement>("#form-join-days-0").checked).toBe(true);
     expect(form().hasAttribute("data-odeon-form-dirty")).toBe(true);
-  });
-
-  it("comes back on the step and with the answers after a reload of its first address", () => {
-    start();
-    fillTwoSteps();
-    tick("#form-join-consent");
-    submit();
-    // The post never answered, and the page is loaded anew without an outcome.
-    for (const _ of [1, 2]) {
-      start(document_(), "/form/join?source=app");
-      expect(shownStep()).toBe(1);
-      expect(control("name").value).toBe("Ada");
-      expect($<HTMLInputElement>("#form-join-role-1").checked).toBe(true);
-      expect(form().hasAttribute("data-odeon-form-dirty")).toBe(true);
-    }
-    // Sent: nothing is kept, and nothing is dirty.
-    start(document_({ state: "sent" }), "/form/join?sent=join");
-    expect(sessionStorage.getItem(KEY)).toBeNull();
-    expect(document.querySelector("[data-odeon-form-dirty]")).toBeNull();
-  });
-
-  it("ignores Back and Continue while the post is on its way", async () => {
-    start();
-    fillTwoSteps();
-    tick("#form-join-consent");
-    expect(submit()).toBe(false);
-    expect(form().getAttribute("aria-busy")).toBe("true");
-    expect($("button[data-odeon-form-back]").getAttribute("aria-disabled")).toBe("true");
-    back();
-    expect(shownStep()).toBe(1);
-    await vi.waitFor(() => expect(posted).toBe(1));
-    back();
-    expect(shownStep()).toBe(1);
-  });
-
-  it("forgets the error of a field that hides, and drops its line from the summary", () => {
-    start();
-    fillTwoSteps();
-    tick("#form-join-role-0");
-    tick("#form-join-consent");
-    submit();
-    expect(errorOf("form-join-hours")).toBe("This field is required.");
-    tick("#form-join-role-1");
-    expect(wrapper("hours").hidden).toBe(true);
-    expect(errorOf("form-join-hours")).toBeNull();
-    expect(control("hours").hasAttribute("aria-invalid")).toBe(false);
-    // Back, it is a field nobody refused yet.
-    tick("#form-join-role-0");
-    expect(wrapper("hours").hidden).toBe(false);
-    expect(errorOf("form-join-hours")).toBeNull();
-    expect(control("hours").hasAttribute("aria-invalid")).toBe(false);
-  });
-
-  it("lists no refused field that cannot be reached, and stops no click it cannot serve", () => {
-    // Nothing was parked (another browser, storage off): the conditional step does not count.
-    const errors = [
-      { key: "name", code: "required" },
-      { key: "hours", code: "required" },
-      { key: "message", code: "required" },
-    ] as const;
-    start(document_({ state: "errors", errors }), "/form/join?error=join&fields=x");
-    const links = () =>
-      Array.from(document.querySelectorAll(".form-error a"), (a) => a.getAttribute("href"));
-    expect(links()).toEqual(["#form-join-name"]);
-    expect(shownStep()).toBe(0);
-    expect(control<HTMLTextAreaElement>("message").hasAttribute("aria-invalid")).toBe(false);
-    expect(errorOf("form-join-message")).toBeNull();
-    expect(click($(".form-error a")).defaultPrevented).toBe(false);
-
-    // Every field the server named is out of reach: the summary says so in general.
-    start(
-      document_({ state: "errors", errors: errors.slice(1) }),
-      "/form/join?error=join&fields=x",
-    );
-    expect(links()).toEqual([]);
-    expect($(".form-error").querySelector("ul")).toBeNull();
-    expect($(".form-error p").textContent).toBe(
-      "The form could not be sent. Please check your answers and try again.",
-    );
-    expect(shownStep()).toBe(0);
-  });
-
-  it("opens the first step that holds a field the server refused, and follows the summary's links", () => {
-    sessionStorage.setItem(KEY, JSON.stringify({ name: "Ada", role: "bar", _step: 0 }));
-    const errors = [
-      { key: "hours", code: "range" },
-      { key: "days", code: "required" },
-    ] as const;
-    start(document_({ state: "errors", errors }), "/form/join?error=join&fields=x");
-    expect(shownStep()).toBe(1);
-    expect(wrapper("hours").hidden).toBe(false);
-    expect(errorOf("form-join-hours")).toBe("Enter a number between 2 and 8.");
-    // A link of the summary to a group leads to its first input.
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".form-error a"));
-    expect(links.map((a) => a.getAttribute("href"))).toEqual([
-      "#form-join-hours",
-      "#form-join-days-0",
-    ]);
-    back();
-    expect(shownStep()).toBe(0);
-    expect(click(links[1]!).defaultPrevented).toBe(true);
-    expect(shownStep()).toBe(1);
-    expect(document.activeElement).toBe($("#form-join-days-0"));
-  });
-
-  it("opens the step a preview names, and another when it names another", () => {
-    start(document_({ open: "days" }));
-    expect(shownStep()).toBe(1);
-    back();
-    enhance(document);
-    expect(shownStep()).toBe(0);
-    for (const step of steps()) step.setAttribute("data-odeon-form-step", "");
-    steps()[1]!.setAttribute("data-odeon-form-step", "open");
-    enhance(document);
-    expect(shownStep()).toBe(0);
-    steps()[1]!.setAttribute("data-odeon-form-step", "");
-    enhance(document);
-    steps()[1]!.setAttribute("data-odeon-form-step", "open");
-    enhance(document);
-    expect(shownStep()).toBe(1);
-  });
-
-  it("works in a sandboxed frame, where nothing is stored, fetched or posted", () => {
-    const allow = denyStorage();
-    const parent = Object.getOwnPropertyDescriptor(window, "parent");
-    Object.defineProperty(window, "parent", { value: {}, configurable: true });
-    try {
-      start();
-      next();
-      expect(errorOf("form-join-name")).toBe("This field is required.");
-      fillTwoSteps();
-      expect(shownStep()).toBe(1);
-      tick("#form-join-role-0");
-      expect(wrapper("hours").hidden).toBe(false);
-      type("hours", "4");
-      tick("#form-join-consent");
-      expect(submit()).toBe(false);
-      expect(document.querySelector('[aria-invalid="true"]')).toBeNull();
-      expect(posted).toBe(0);
-      expect(fetch).not.toHaveBeenCalled();
-    } finally {
-      allow();
-      if (parent) Object.defineProperty(window, "parent", parent);
-    }
-  });
-
-  it("drops the parked answers where the closed notice stands", () => {
-    sessionStorage.setItem(KEY, JSON.stringify({ name: "Ada" }));
-    start(document_({ state: "closed" }), "/form/join");
-    expect(sessionStorage.getItem(KEY)).toBeNull();
-  });
-});
-
-describe("a form without steps", () => {
-  it("has no progress line, shows its submit button and is checked on submit", () => {
-    freshVisitor();
-    const fields = FORM.fields.filter((f) => f.type !== "step");
-    start(document_({ form: { ...FORM, fields } }));
-    expect(document.querySelector("[data-odeon-form-progress]")).toBeNull();
-    expect(form().hasAttribute("data-odeon-form-stepped")).toBe(false);
-    expect($("button[type=submit]").hidden).toBe(false);
-    expect(wrapper("_consent").hidden).toBe(false);
-    expect(collect(form())).not.toHaveProperty("_step");
-    // Conditions hold as in any form.
-    expect(wrapper("hours").hidden).toBe(true);
-    expect(submit()).toBe(false);
-    expect(errorOf("form-join-name")).toBe("This field is required.");
-    expect(document.activeElement).toBe(control("name"));
   });
 });

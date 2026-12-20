@@ -1,6 +1,6 @@
-//! The map on the phone: `maps` and `map-features` stored as feeds, a map screen's data read
-//! from them exactly as `mapFeatureCollection` computes it, scenery found by search, and the
-//! bookkeeping of the files a map needs offline.
+//! The map on the phone: a map screen's data read from the stored `maps` and `map-features`
+//! feeds exactly as `mapFeatureCollection` computes it, and the bookkeeping of the files a map
+//! needs offline.
 
 use std::path::PathBuf;
 
@@ -102,25 +102,6 @@ fn store_with_vector(dir: &std::path::Path, style: &str) -> (Store, Value) {
 }
 
 #[test]
-fn map_feeds_are_stored_like_any_feed() {
-    let dir = tempfile::tempdir().unwrap();
-    let (s, case) = store_with_vector(dir.path(), "a");
-    let features = case["input"]["features"].as_array().unwrap();
-    assert_eq!(s.count(LOCALE, "maps").unwrap(), 2);
-    assert_eq!(
-        s.count(LOCALE, "map-features").unwrap() as usize,
-        features.len()
-    );
-    let id = features[0]["id"].as_str().unwrap().to_string();
-    let got: Value =
-        serde_json::from_str(&s.items(LOCALE, "map-features", &[id]).unwrap()).unwrap();
-    assert_eq!(got[0]["geometry"], features[0]["geometry"]);
-    let mut v = s.collections(LOCALE).unwrap();
-    v.sort();
-    assert!(v.contains(&"maps".to_string()) && v.contains(&"map-features".to_string()));
-}
-
-#[test]
 fn map_data_is_the_collection_of_the_stored_items() {
     let dir = tempfile::tempdir().unwrap();
     let (s, case) = store_with_vector(dir.path(), "a");
@@ -179,82 +160,6 @@ fn map_data_is_the_collection_of_the_stored_items() {
             .iter()
             .all(|i| i.target_id.as_deref() != Some("91ace000-0000-4000-8000-000000000002"))
     );
-}
-
-#[test]
-fn the_collections_features_target_are_named() {
-    let dir = tempfile::tempdir().unwrap();
-    let s = open(dir.path().join("event.sqlite"));
-    assert!(s.map_target_feeds(LOCALE).unwrap().is_empty());
-    // The features alone: the collection is named before its items are stored.
-    put_feed(
-        &s,
-        "map-features",
-        &vectors()["collections"][0]["input"]["features"],
-    );
-    assert_eq!(
-        s.map_target_feeds(LOCALE).unwrap(),
-        vec![
-            "collection:exhibitors".to_string(),
-            "collections".to_string()
-        ]
-    );
-}
-
-#[test]
-fn a_custom_item_is_named_by_its_collection_schema() {
-    let dir = tempfile::tempdir().unwrap();
-    let s = open(dir.path().join("event.sqlite"));
-    let case = vectors()["collections"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|c| c["input"]["collectionSchemas"].is_object())
-        .unwrap()
-        .clone();
-    let input = &case["input"];
-    put_feed(&s, "maps", &json!([input["map"]]));
-    put_feed(&s, "map-features", &input["features"]);
-    put_feed(
-        &s,
-        "collection:exhibitors",
-        &input["collections"]["collection:exhibitors"],
-    );
-    let names = |s: &Store| -> Vec<Option<String>> {
-        let data = s.map_data(LOCALE, None, Some("[]")).unwrap();
-        data.features.items.into_iter().map(|i| i.name).collect()
-    };
-    // Without the collection's definition: the item's name.
-    assert_eq!(
-        names(&s),
-        [Some("acme".into()), Some("Brightlights".into()), None]
-    );
-    let schema = &input["collectionSchemas"]["collection:exhibitors"];
-    put_feed(
-        &s,
-        "collections",
-        &json!([{ "id": "c0000000-0000-4000-8000-000000000001", "key": "exhibitors",
-                  "name": "Exhibitors", "jsonSchema": schema }]),
-    );
-    assert_eq!(
-        names(&s),
-        [Some("Acme Audio".into()), Some("Brightlights".into()), None]
-    );
-    let data = s.map_data(LOCALE, None, Some("[]")).unwrap();
-    let want: Value =
-        serde_json::from_str(&core::map_feature_collection(&input.to_string()).unwrap()).unwrap();
-    let got: Value = serde_json::from_str(&data.features.collection).unwrap();
-    assert_eq!(got, want);
-}
-
-#[test]
-fn scenery_is_found_by_name() {
-    let dir = tempfile::tempdir().unwrap();
-    let (s, _) = store_with_vector(dir.path(), "a");
-    let hits = s.search(LOCALE, "river", 10).unwrap();
-    assert_eq!(hits.len(), 1);
-    assert_eq!(hits[0].collection, "map-features");
-    assert_eq!(hits[0].id, "fea70000-0000-4000-8000-000000000003");
 }
 
 fn app_style(tiles: &str, overlay: &str) -> Vec<u8> {

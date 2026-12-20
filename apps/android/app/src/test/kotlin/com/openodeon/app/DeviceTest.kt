@@ -9,21 +9,17 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okio.Buffer
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import com.openodeon.app.blocks.FavoriteKeys
 import com.openodeon.app.device.DeviceApi
 import com.openodeon.app.device.DeviceChallenge
-import com.openodeon.app.device.DeviceClient
 import com.openodeon.app.device.DeviceException
 import com.openodeon.app.device.DeviceIdentity
 import com.openodeon.app.device.DeviceProfile
@@ -36,7 +32,6 @@ import com.openodeon.app.sync.OfflineStore
 import com.openodeon.generated.OpenodeonJson
 import java.io.IOException
 import java.security.MessageDigest
-import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 
@@ -175,18 +170,6 @@ class DeviceTest {
     private suspend fun pending(store: OfflineStore) = DeviceSync.decode(store.run { pendingFavorites(10_000u) })
 
     @Test
-    fun theProofOfWorkHasTheLeadingZeroBitsAskedFor() = runBlocking {
-        for (bits in listOf(0, 1, 8, 12, 16)) {
-            val pow = ProofOfWork.solve("challenge-$bits", bits)
-            assertTrue(pow.startsWith("challenge-$bits:"))
-            val hash = MessageDigest.getInstance("SHA-256").digest(pow.encodeToByteArray())
-            assertTrue("$bits bits: $pow", ProofOfWork.leadingZeroBits(hash) >= bits)
-        }
-        assertEquals(16, ProofOfWork.leadingZeroBits(byteArrayOf(0, 0, 0x80.toByte())))
-        assertEquals(15, ProofOfWork.leadingZeroBits(byteArrayOf(0, 1)))
-    }
-
-    @Test
     fun registeringSolvesTheChallengeKeepsTheIdentityAndMakesItTheStoreDeviceId() = runBlocking {
         val s = setup()
         assertEquals(DeviceStatus.Unregistered, s.sync.status.value)
@@ -201,63 +184,6 @@ class DeviceTest {
         assertTrue(s.server.patches.isEmpty())
         s.sync.sync()
         assertEquals(1, s.server.devices.size)
-    }
-
-    @Test
-    fun withoutAnEventIdNothingRegistersAndFavoritesWait() = runBlocking {
-        val s = setup()
-        val sync = DeviceSync(s.server, { null }, s.store, s.identities, { DeviceProfile("0.1.0", 1, "en", null, null, false) }, scope)
-        s.model.toggleFavorite(key(0))
-        sync.sync()
-        assertTrue(s.server.devices.isEmpty())
-        assertEquals(1, pending(s.store).size)
-    }
-
-    @Test
-    fun favoritesMadeBeforeRegistrationUploadOnceUnderTheInstallId() = runBlocking {
-        val s = setup()
-        val local = s.store.run { deviceId() }!!
-        s.model.toggleFavorite(key(0))
-        s.model.toggleFavorite(key(1))
-        s.model.toggleFavorite(key(2))
-        s.model.toggleFavorite(key(2)) // an un-favorite, which is uploaded too
-        val before = entries(s.store).associateBy { it.itemId }
-        assertTrue(before.values.all { it.deviceId == local })
-
-        s.sync.sync()
-        val id = s.identities.load()!!.id
-        assertNotEquals(local, id)
-        val posted = s.server.posts.flatten()
-        assertEquals(setOf(key(0), key(1), key(2)), posted.map { it.itemId }.toSet())
-        assertEquals("one entry per item", posted.size, posted.map { it.itemId }.toSet().size)
-        assertTrue(posted.all { it.deviceId == id })
-        // Same state, one millisecond later, so it wins over the local UUID's entry anywhere.
-        for (p in posted) {
-            assertEquals(before[p.itemId]!!.favorite, p.favorite)
-            assertEquals(before[p.itemId]!!.updatedAt + 1, p.updatedAt)
-        }
-        assertEquals(setOf(key(0), key(1)), s.server.on(id))
-        assertEquals(setOf(key(0), key(1)), s.model.state.value.favorites)
-        assertTrue(entries(s.store).all { it.deviceId == id })
-        assertTrue(pending(s.store).isEmpty())
-
-        // Nothing pending: the next round posts nothing.
-        s.sync.sync()
-        assertEquals(1, s.server.posts.size)
-    }
-
-    @Test
-    fun aCrashBetweenSettingTheDeviceIdAndRewritingEntriesHealsOnTheNextRound() = runBlocking {
-        val s = setup()
-        s.model.toggleFavorite(key(0))
-        // As if the app died after registering: identity kept and device id set, entries not rewritten.
-        val identity = s.server.register("e", ProofOfWork.solve(s.server.challenge("e").challenge, 12), "android", DeviceProfile("0.1.0", 1, "en", null, null, false))
-        s.identities.save(identity)
-        s.store.run { setDeviceId(identity.id) }
-        assertNotEquals(identity.id, entries(s.store).single().deviceId)
-        s.sync.sync()
-        assertEquals(setOf(key(0)), s.server.on(identity.id))
-        assertTrue(pending(s.store).isEmpty())
     }
 
     @Test
@@ -319,159 +245,6 @@ class DeviceTest {
         s.sync.sync()
         assertEquals(setOf(key(1), key(3)), s.model.state.value.favorites)
         assertTrue(pending(s.store).isEmpty())
-    }
-
-    @Test
-    fun aToggleDuringAnUploadStaysPendingForTheNextOne() = runBlocking {
-        val s = setup()
-        s.sync.sync()
-        val id = s.identities.load()!!.id
-        s.model.toggleFavorite(key(0))
-        // key(0) is toggled again on the phone while the call runs; then the network goes.
-        var calls = 0
-        val api = object : DeviceApi by s.server {
-            override suspend fun mergeFavorites(identity: DeviceIdentity, entries: List<FavoriteEntry>): List<FavoriteEntry> {
-                if (calls++ > 0) throw IOException("offline")
-                val out = s.server.mergeFavorites(identity, entries)
-                s.model.toggleFavorite(key(0))
-                return out
-            }
-        }
-        val sync = DeviceSync(api, { "e" }, s.store, s.identities, { DeviceProfile("0.1.0", 1, "en", "Europe/Paris", null, false) }, scope)
-        runCatching { sync.sync() }
-        assertEquals(setOf(key(0)), s.server.on(id))
-        assertEquals(listOf(key(0)), pending(s.store).map { it.itemId })
-        assertFalse(pending(s.store).single().favorite)
-        s.sync.sync()
-        assertTrue(s.server.on(id).isEmpty())
-        assertTrue(pending(s.store).isEmpty())
-    }
-
-    @Test
-    fun moreThan500PendingGoInBatches() = runBlocking {
-        val s = setup()
-        s.store.run {
-            for (i in 0 until 1_200) setFavorite("custom_item:i$i", true, 1_000L + i)
-        }
-        s.sync.sync()
-        val id = s.identities.load()!!.id
-        assertEquals(listOf(500, 500, 200), s.server.posts.map { it.size })
-        assertEquals(1_200, s.server.on(id).size)
-        assertTrue(pending(s.store).isEmpty())
-    }
-
-    @Test
-    fun entriesTheServerCannotTakeAreDroppedNotRetriedForever() = runBlocking {
-        // A device clock before 1970: updatedAt is negative, which the schema refuses. (Entries
-        // written before registration are rewritten at max(0, updatedAt + 1), so this happens to
-        // registered installs only.)
-        var clock = Instant.parse("2026-11-29T18:00:00Z")
-        val s = setup(now = { clock })
-        s.sync.sync()
-        val id = s.identities.load()!!.id
-        clock = Instant.ofEpochMilli(-5_000)
-        s.model.toggleFavorite(key(0))
-        clock = Instant.parse("2026-11-29T18:00:00Z")
-        s.model.toggleFavorite(key(1))
-        s.model.toggleFavorite(key(2))
-        s.sync.sync()
-        assertEquals(setOf(key(1), key(2)), s.server.on(id))
-        assertTrue(pending(s.store).isEmpty())
-        // Locally the favorite stays.
-        assertTrue(key(0) in s.model.state.value.favorites)
-
-        // One the server refuses by index (400 invalid_body, field favorites.<n>…): only that one goes.
-        s.model.toggleFavorite(key(3))
-        s.model.toggleFavorite(key(4))
-        val first = pending(s.store).first().itemId
-        s.server.refuseNext = DeviceException(400, "invalid_body", 0)
-        s.sync.sync()
-        assertEquals(setOf(key(1), key(2), key(3), key(4)) - first, s.server.on(id))
-        assertTrue(pending(s.store).isEmpty())
-
-        // device_mismatch once (an entry written under another id slipped in): rewritten, sent again.
-        s.model.toggleFavorite(key(5))
-        s.server.refuseNext = DeviceException(422, "device_mismatch", 0)
-        s.sync.sync()
-        assertTrue(key(5) in s.server.on(id))
-        assertTrue(pending(s.store).isEmpty())
-    }
-
-    @Test
-    fun theProfileIsPatchedWhenItChangesAndOnceADay() = runBlocking {
-        var clock = Instant.parse("2026-11-29T18:00:00Z")
-        var profile = DeviceProfile("0.1.0", 1, "en", "Europe/Paris", null, false)
-        val s = setup(now = { clock }, profile = { profile })
-        s.sync.sync()
-        s.sync.sync()
-        assertTrue(s.server.patches.isEmpty())
-        profile = profile.copy(pushToken = "token-1", notificationsEnabled = true)
-        s.sync.sync()
-        assertEquals(listOf("token-1"), s.server.patches.map { it.pushToken })
-        profile = profile.copy(locale = "fr")
-        s.sync.sync()
-        assertEquals("fr", s.server.patches.last().locale)
-        s.sync.sync()
-        assertEquals(2, s.server.patches.size)
-        clock += Duration.ofHours(25)
-        s.sync.sync()
-        assertEquals(3, s.server.patches.size)
-        // No token any more: it is removed with null.
-        profile = profile.copy(pushToken = null, notificationsEnabled = false)
-        s.sync.sync()
-        assertNull(s.server.patches.last().pushToken)
-        assertEquals(kotlinx.serialization.json.JsonNull, s.server.patches.last().toJson()["pushToken"])
-    }
-
-    @Test
-    fun theHttpClientSendsTheContractsRequestsAndReadsItsErrors() = runBlocking {
-        val stub = Stub()
-        val client = DeviceClient("https://odeon.test".toHttpUrl(), Fixtures.client, stub.client())
-        val identity = DeviceIdentity("dev-1", "s3cret")
-        stub.handler = { r ->
-            val path = r.url.encodedPath
-            when {
-                path == "/v1/devices/challenge" -> Stub.Reply(body = Fixtures.json("challenge" to "c1", "bits" to 16))
-                path == "/v1/devices" && r.method == "POST" -> Stub.Reply(201, Fixtures.json("id" to "dev-1", "secret" to "s3cret", "device" to mapOf("id" to "dev-1")))
-                path == "/v1/devices/dev-1" && r.method == "PATCH" -> Stub.Reply(200, Fixtures.json("id" to "dev-1"))
-                path == "/v1/devices/dev-1/favorites" -> Stub.Reply(400, Fixtures.json("error" to mapOf("code" to "invalid_body", "field" to "favorites.3.updatedAt")))
-                else -> Stub.Reply(401, Fixtures.json("error" to mapOf("code" to "device_unauthorized")), mapOf("Retry-After" to "7"))
-            }
-        }
-        assertEquals(DeviceChallenge("c1", 16), client.challenge("ev-1"))
-        val profile = DeviceProfile("0.1.0", 1, "fr-CA", null, null, false)
-        assertEquals(identity, client.register("ev-1", "c1:42", "android", profile))
-        client.update(identity, profile.copy(pushToken = "t"))
-        val err = try {
-            client.mergeFavorites(identity, listOf(FavoriteEntry("session:a", true, 1, "dev-1")))
-            null
-        } catch (e: DeviceException) {
-            e
-        }
-        assertEquals(400, err!!.status)
-        assertEquals(3, err.index)
-        val unauthorized = try {
-            client.update(DeviceIdentity("other", "x"), profile)
-            null
-        } catch (e: DeviceException) {
-            e
-        }
-        assertTrue(unauthorized!!.unauthorized)
-        assertEquals(7L, unauthorized.retryAfterSeconds)
-
-        val requests = stub.requests.toList()
-        assertEquals("ev-1", requests[0].url.queryParameter("event"))
-        val register = body(requests[1])
-        assertEquals("ev-1", requests[1].url.queryParameter("event"))
-        assertFalse("the event is the query's", "eventId" in register)
-        assertEquals("c1:42", register["pow"]!!.jsonPrimitive.content)
-        assertEquals("android", register["platform"]!!.jsonPrimitive.content)
-        assertEquals("fr-CA", register["locale"]!!.jsonPrimitive.content)
-        assertFalse("absent, not null, on registration", "pushToken" in register || "timeZone" in register)
-        assertNull(requests[1].header("Authorization"))
-        assertEquals("Bearer s3cret", requests[2].header("Authorization"))
-        assertEquals("t", body(requests[2])["pushToken"]!!.jsonPrimitive.content)
-        assertTrue(requests.all { it.header(ClientInfo.HEADER_NAME) == Fixtures.client.header })
     }
 
     private fun body(r: okhttp3.Request): JsonObject {

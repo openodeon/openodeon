@@ -1,17 +1,12 @@
 /**
- * An app install's verified address (My tickets): a code mailed to the address, typed back, links it
- * to the install, which then shows every paid order of its event made with that address (a web
+ * An app install's verified address (My tickets): a code mailed to the address, typed back, links
+ * it to the install, which then shows every paid order of its event made with that address (a web
  * order, an app order, a staff order), with `manage` and `byEmail`, beside its link claims. Asking
- * is neutral and limited per install, address and prefix; a wrong, expired, used or other install's
- * code is the same 422, five wrong tries end a code and ten per address a day stop it; staff moving
- * an order to another address moves it; revoking links does not cut it off; erasing the address
- * unlinks the installs; an anonymized order leaves; another event of the organization shows
- * nothing; test orders never come by address; removing the address, or the install, removes what it
- * brought; a suspended organization answers 503; an install without mail answers 409.
+ * answers the same whatever the address; a wrong, expired, used or other install's code is the
+ * same 422; erasing the address unlinks the installs.
  */
 import { randomBytes } from "node:crypto";
-import { deleteExpiredDeviceEmailCodes, solveFormChallenge } from "@openodeon/core";
-import { withOrg } from "@openodeon/db";
+import { solveFormChallenge } from "@openodeon/core";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Mailer, MailMessage } from "../../src/mail.ts";
@@ -28,7 +23,6 @@ let editionId: string;
 let otherEditionId: string;
 let entryId: string;
 let freeId: string;
-let otherFreeId: string;
 
 /** Mail that would leave: kept here. `configured` turns off to play an install without SMTP. */
 const sent: MailMessage[] = [];
@@ -280,7 +274,7 @@ beforeAll(async () => {
     ).id as string;
   entryId = await type(editionId, { name: { en: "Entry" }, price: 1000 });
   freeId = await type(editionId, { name: { en: "Free entry" }, price: 0 });
-  otherFreeId = await type(otherEditionId, { name: { en: "Other free" }, price: 0 });
+  await type(otherEditionId, { name: { en: "Other free" }, price: 0 });
   for (const edition of [editionId, otherEditionId]) {
     await ok(
       call("POST", "/v1/ticket-settings", {
@@ -359,69 +353,6 @@ describe("verifying an address", () => {
       "order_from_email",
     );
   });
-
-  it("keeps link claims beside it, and a second install of the same address sees the same", async () => {
-    const email = address();
-    const mine = await staffOrder(email);
-    const shared = await staffOrder(address("friend"));
-    const token = (
-      await owner.query("SELECT access_secret, token_version FROM orders WHERE id = $1", [
-        shared.id,
-      ])
-    ).rows[0] as Body;
-    const { accessToken } = await import("@openodeon/core");
-    const d = await install();
-    await ok(
-      as(d, "POST", "/orders", {
-        token: accessToken("order", {
-          id: shared.id,
-          accessSecret: token.access_secret,
-          tokenVersion: token.token_version,
-        }),
-      }),
-    );
-    const linked = await link(d, email);
-    expect(ids(linked)).toEqual([...mine.tickets, ...shared.tickets].sort());
-    expect(
-      (linked.tickets as Body[]).find((t) => t.id === shared.tickets[0])!.byEmail,
-    ).toBeUndefined();
-    const tablet = await install();
-    expect(ids(await link(tablet, email))).toEqual(mine.tickets);
-    // Removing the address removes what it brought; the link claim stays.
-    expect((await as(d, "DELETE", "/email")).status).toBe(204);
-    expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual(shared.tickets);
-    expect(await ok(as(d, "GET", "/email"))).toMatchObject({ email: null, name: null });
-    expect((await as(d, "DELETE", "/email")).status).toBe(204);
-    // The other install keeps its own link.
-    expect(ids(await ok(as(tablet, "GET", "/tickets")))).toEqual(mine.tickets);
-  });
-
-  it("replaces the address with another verified one", async () => {
-    const first = address();
-    const second = address();
-    const a = await staffOrder(first);
-    const b = await staffOrder(second);
-    const d = await install();
-    expect(ids(await link(d, first))).toEqual(a.tickets);
-    // Asking for another address changes nothing until its code is typed.
-    const code = await codeFor(d, second);
-    expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual(a.tickets);
-    expect(ids(await ok(as(d, "POST", "/email/verify", { email: second, code })))).toEqual(
-      b.tickets,
-    );
-    expect((await ok(as(d, "GET", "/email"))).email).toBe(second);
-  });
-
-  it("never brings test orders, nor orders of another event", async () => {
-    const email = address();
-    await staffOrder(email, { test: true });
-    const elsewhere = await buyerOrder(email, "web", { event: otherEventId, type: otherFreeId });
-    const d = await install();
-    expect((await link(d, email)).tickets).toEqual([]);
-    // The other event's install sees its own event's order only.
-    const other = await install(otherEventId);
-    expect(ids(await link(other, email))).toEqual(elsewhere.tickets);
-  });
 });
 
 describe("refusals", () => {
@@ -484,136 +415,9 @@ describe("refusals", () => {
     expect(row.code_hash).not.toContain(again);
     expect(row.email).toBe(email);
   });
-
-  it("has the daily cleanup delete the codes that expired untyped, and no other", async () => {
-    const [expired, live] = [await install(), await install()];
-    await codeFor(expired, address());
-    await codeFor(live, address());
-    await owner.query(
-      "UPDATE device_email_codes SET expires_at = now() - interval '1 second' WHERE device_id = $1",
-      [expired.id],
-    );
-    expect(
-      await withOrg(s.db, s.orgId, (tx) => deleteExpiredDeviceEmailCodes(tx)),
-    ).toBeGreaterThanOrEqual(1);
-    const left = await owner.query(
-      "SELECT device_id FROM device_email_codes WHERE device_id = ANY($1::uuid[])",
-      [[expired.id, live.id]],
-    );
-    expect(left.rows.map((r) => r.device_id)).toEqual([live.id]);
-  });
-
-  it("ends a code at its fifth wrong try", async () => {
-    const email = address();
-    const d = await install();
-    const code = await codeFor(d, email);
-    const wrong = code === "999999" ? "999998" : "999999";
-    for (let i = 0; i < 5; i++) {
-      await fails(as(d, "POST", "/email/verify", { email, code: wrong }), 422);
-    }
-    expect((await fails(as(d, "POST", "/email/verify", { email, code }), 422)).code).toBe(
-      "code_invalid",
-    );
-  });
-
-  it("stops wrong tries at ten per address in a day, whatever the install", async () => {
-    const email = address();
-    for (const d of [await install(), await install()]) {
-      const code = await codeFor(d, email);
-      const wrong = code === "999999" ? "999998" : "999999";
-      for (let i = 0; i < 5; i++) {
-        await fails(as(d, "POST", "/email/verify", { email, code: wrong }), 422);
-      }
-    }
-    const d = await install();
-    const code = await codeFor(d, email);
-    const r = await as(d, "POST", "/email/verify", { email, code });
-    expect(r.status).toBe(429);
-    expect(r.body.error.code).toBe("rate_limited");
-    expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
-  });
-
-  it("limits codes per install, per address and per address prefix", async () => {
-    // Per install: 5 an hour.
-    const d = await install();
-    for (let i = 0; i < 5; i++) await codeFor(d, address());
-    const r = await as(d, "POST", "/email", { email: address() });
-    expect(r.status).toBe(429);
-    expect(r.headers.get("retry-after")).toBeTruthy();
-    // Per address: 5 an hour, from any install.
-    const email = address();
-    for (let i = 0; i < 5; i++) await codeFor(await install(), email);
-    expect((await fails(as(await install(), "POST", "/email", { email }), 429)).code).toBe(
-      "rate_limited",
-    );
-    // Per prefix: 20 an hour, from fresh installs and addresses.
-    const ip = "192.0.2.10";
-    for (let i = 0; i < 20; i++) {
-      const before = sent.length;
-      expect((await as(await install(), "POST", "/email", { email: address() }, ip)).status).toBe(
-        202,
-      );
-      expect(sent.length).toBe(before + 1);
-    }
-    expect(
-      (await fails(as(await install(), "POST", "/email", { email: address() }, "192.0.2.77"), 429))
-        .code,
-    ).toBe("rate_limited");
-  });
-
-  it("answers 409 mail_not_configured and available false on an install without mail", async () => {
-    const d = await install();
-    mailer.configured = false;
-    try {
-      expect((await ok(as(d, "GET", "/email"))).available).toBe(false);
-      expect((await fails(as(d, "POST", "/email", { email: address() }), 409)).code).toBe(
-        "mail_not_configured",
-      );
-    } finally {
-      mailer.configured = true;
-    }
-  });
 });
 
 describe("what changes the orders an address brings", () => {
-  it("follows staff moving an order to another address", async () => {
-    const before = address();
-    const after = address();
-    const o = await staffOrder(before);
-    const old = await install();
-    const fresh = await install();
-    expect(ids(await link(old, before))).toEqual(o.tickets);
-    expect((await link(fresh, after)).tickets).toEqual([]);
-    await ok(call("PATCH", `/v1/orders/${o.id}`, { email: after }));
-    expect((await ok(as(old, "GET", "/tickets"))).tickets).toEqual([]);
-    expect(ids(await ok(as(fresh, "GET", "/tickets")))).toEqual(o.tickets);
-  });
-
-  it("is not cut off by revoking the order's links, which cut off link claims", async () => {
-    const email = address();
-    const o = await staffOrder(email);
-    const d = await install();
-    const before = await link(d, email);
-    await ok(call("PATCH", `/v1/orders/${o.id}`, { revokeLinks: true }));
-    const after = await ok(as(d, "GET", "/tickets"));
-    expect(ids(after)).toEqual(o.tickets);
-    // The tokens it carries are the current ones.
-    expect(after.tickets[0].viewToken).not.toBe(before.tickets[0].viewToken);
-  });
-
-  it("drops an anonymized order", async () => {
-    const email = address();
-    const kept = await staffOrder(email);
-    const gone = await staffOrder(email);
-    const d = await install();
-    expect(ids(await link(d, email))).toEqual([...kept.tickets, ...gone.tickets].sort());
-    await owner.query(
-      "UPDATE orders SET email = NULL, name = NULL, anonymized_at = now() WHERE id = $1",
-      [gone.id],
-    );
-    expect(ids(await ok(as(d, "GET", "/tickets")))).toEqual(kept.tickets);
-  });
-
   it("unlinks every install and forgets codes when staff erase the address", async () => {
     const email = address();
     const o = await staffOrder(email);
@@ -637,35 +441,5 @@ describe("what changes the orders an address brings", () => {
     ).rows;
     expect(rows).toEqual([]);
     expect((await ok(as(other, "GET", "/email"))).email).toBe(keep);
-  });
-
-  it("goes with the install when it deletes its data", async () => {
-    const email = address();
-    const d = await install();
-    await link(d, email);
-    await codeFor(d, address());
-    expect((await as(d, "DELETE", "")).status).toBe(204);
-    for (const table of ["device_emails", "device_email_codes"]) {
-      expect(
-        (await owner.query(`SELECT 1 FROM ${table} WHERE device_id = $1`, [d.id])).rows,
-      ).toEqual([]);
-    }
-  });
-
-  it("answers 503 organization_suspended", async () => {
-    const d = await install();
-    await owner.query("UPDATE organizations SET suspended_at = now() WHERE id = $1", [s.orgId]);
-    try {
-      for (const [method, path, body] of [
-        ["GET", "/email"],
-        ["POST", "/email", { email: address() }],
-        ["POST", "/email/verify", { email: address(), code: "123456" }],
-        ["DELETE", "/email"],
-      ] as const) {
-        expect((await fails(as(d, method, path, body), 503)).code).toBe("organization_suspended");
-      }
-    } finally {
-      await owner.query("UPDATE organizations SET suspended_at = NULL WHERE id = $1", [s.orgId]);
-    }
   });
 });

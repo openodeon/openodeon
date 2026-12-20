@@ -1,6 +1,6 @@
 // Task authors import defineTask / defineBatchTask and the context types from ./task.ts.
 export { createJobs, type Jobs } from "./registry.ts";
-export { defineBatchTask, defineTask, JobError } from "./task.ts";
+export { defineBatchTask, defineTask } from "./task.ts";
 export { publishScheduledTask } from "./tasks/content.ts";
 export { formsNotifyTask } from "./tasks/forms.ts";
 export { enqueueMapTiles } from "./tasks/map.ts";

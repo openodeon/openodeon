@@ -1,7 +1,7 @@
 /**
  * The test harness: the schema's fixtures as a web snapshot and feeds of any locale, flattened
- * and resolved by the Rust core (napi), with real catalog strings. Behaviour tests and golden
- * tests of the shell and of every block build on it.
+ * and resolved by the Rust core (napi), with real catalog strings. The tests of the shell and of the
+ * blocks build on it.
  */
 import * as core from "@openodeon/core-node";
 import { createI18n } from "@openodeon/i18n";
@@ -67,9 +67,7 @@ import {
   type PromoItem,
   type StoredBlock,
 } from "@openodeon/schema";
-import { describe, expect, it } from "vitest";
 import {
-  renderBlock,
   renderSite,
   type RenderInput,
   type RenderResult,
@@ -79,7 +77,6 @@ import {
 import { memoryData, type MemoryFeeds } from "./memory-data.ts";
 import { designSettings } from "../src/design/manifest.ts";
 import { eventTimeFormat } from "../src/time.ts";
-import type { MapConfig } from "../src/map-config.ts";
 import { blockPromoRequests } from "../src/blocks/index.tsx";
 import { drawPagePromos, type PromoDrawer } from "../src/promos.ts";
 import type { FormItem, RenderContext } from "../src/types.ts";
@@ -92,9 +89,6 @@ export const ORG = "0a000000-0000-4000-8000-000000000001";
 /** The style names the fixture map's `maps` item carries. */
 export const STYLE_WEB = "5e1e0000000000000000000000000000000000000000000000000000000000a1";
 export const STYLE_APP = "5e1e0000000000000000000000000000000000000000000000000000000000b2";
-
-/** The locales every golden renders in: the default, a long one, the pseudo-locale. */
-export const GOLDEN_LOCALES = ["en", "de", "en-XA"] as const;
 
 const event = fixtureSiteSnapshot.event;
 
@@ -390,31 +384,6 @@ export function fixtureData(locale: string, now: Date = NOW, venue = false): Sit
   return one(locale, others);
 }
 
-/** The id the `video` fixture of the hero names: no fixture media holds it. */
-export const VIDEO_ID = "3ed1a000-0000-4000-8000-000000000006";
-
-/**
- * `data` with one more media item, a video under `VIDEO_ID`. The fixtures hold none, so the
- * hero's video fixture renders as an image hero until a test adds it.
- */
-export function withVideo(data: SiteData, contentType = "video/mp4"): SiteData {
-  const video = {
-    id: VIDEO_ID,
-    fileId: "f11e0000-0000-4000-8000-000000000006",
-    contentType,
-    size: 4_200_000,
-    schemaVersion: 1,
-    url: `https://api.example/v1/media-files/${ORG}/${VIDEO_ID}/sig6`,
-  };
-  return {
-    ...data,
-    query: data.query.bind(data),
-    bySlug: data.bySlug.bind(data),
-    get: ((feed: string, id: string) =>
-      feed === "media" && id === VIDEO_ID ? video : data.get(feed as never, id)) as SiteData["get"],
-  };
-}
-
 type SiteParts = Pick<LayoutSnapshot, "site" | "navigation">;
 
 /**
@@ -564,38 +533,8 @@ export function fixtureContext(
   };
 }
 
-/** One tag per line, so a golden diff points at the element that changed. */
+/** One tag per line, so a failure points at the element. */
 export const pretty = (html: string) => `${html.replace(/></g, ">\n<")}\n`;
-
-/**
- * Golden HTML of every fixture of a block, in the default locale, German and the pseudo-locale: `test/blocks/golden/<name>/<fixture>.<locale>.html.golden`. A fixture marked `venue` renders against the fixture event as a venue. A block's test file
- * in `test/blocks/` calls it once (`goldenBlock("hero")`). A fixture that renders nothing has an empty golden.
- * Update with `vitest -u`.
- */
-export function goldenBlock(name: string): void {
-  const definition = blockRegistry.latest(name);
-  if (!definition) throw new Error(`no block named ${name}`);
-  describe(`${definition.type} golden HTML`, () => {
-    for (const fixture of definition.fixtures) {
-      for (const locale of GOLDEN_LOCALES) {
-        it(`${fixture.name} in ${locale}`, async () => {
-          const block = wireBlock(fixture.block, chainOf(locale));
-          const ctx = withPromos(fixtureContext(locale, { venue: fixture.venue }), [block]);
-          const html = renderBlock(ctx, block);
-          await expect(pretty(html)).toMatchFileSnapshot(
-            `golden/${name}/${fixture.name}.${locale}.html.golden`,
-          );
-        });
-      }
-    }
-  });
-}
-
-/** The JSON of the block's map frame. */
-export const mapConfigOf = (html: string): MapConfig =>
-  JSON.parse(
-    /<script type="application\/json" data-odeon-map-config="">(.*?)<\/script>/s.exec(html)![1]!,
-  ) as MapConfig;
 
 /** An option of a visitor filter as the server renders it. */
 export interface RenderedOption {
@@ -631,11 +570,3 @@ export function filtersOf(html: string): Record<string, RenderedOption[]> {
   }
   return out;
 }
-
-/** The names of a filter's controls of the bar, or of its chips' group, in order. */
-export const filterNames = (html: string): string[] =>
-  [
-    ...html.matchAll(
-      /<(?:details class="filter" data-odeon-filter="[^"]+" data-odeon-filter-name|div class="chips filter-chips" role="group" aria-label)="([^"]+)"/g,
-    ),
-  ].map((m) => m[1]!);

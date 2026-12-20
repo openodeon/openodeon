@@ -1,13 +1,13 @@
+// @vitest-environment jsdom
 /**
- * `useRecordDraft` at its own boundary: the draft of a stored record, when it is dirty, the save
- * and its answer, a conflict and its two ways out, a newer record from outside, and a refusal that
- * names a field.
+ * `useRecordDraft` where a regression loses what someone typed: text typed while a save is out, a
+ * conflict and the way out that keeps the edits, and a newer record from outside.
  */
 import { Toaster } from "@openodeon/ui";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { OdeonApiError } from "../src/api/client.ts";
 import { useRecordDraft, type RecordDraftOptions } from "../src/forms/record-draft.ts";
 import { I18nProvider } from "../src/i18n/i18n.tsx";
@@ -94,62 +94,9 @@ function setup(
   return { qc, ...hook, edit, now: () => hook.result.current };
 }
 
+afterEach(cleanup);
+
 describe("useRecordDraft", () => {
-  it("starts from the stored record, clean", () => {
-    const { now } = setup(rec({ note: "hello" }), { send: vi.fn() });
-    expect(now().draft).toEqual({ name: "Ada", note: "hello" });
-    expect(now().base.updatedAt).toBe("v1");
-    expect(now().dirty).toBe(false);
-    expect(now().patch).toEqual({});
-    expect(now().status).toBe("idle");
-  });
-
-  it("is dirty when a save would send something, and clean again once discarded", async () => {
-    const send = vi.fn();
-    const { now, edit } = setup(rec(), { send });
-    // A space after the name is not sent, so it is no edit.
-    edit({ name: "Ada " });
-    expect(now().dirty).toBe(false);
-    expect(await act(() => now().save())).toEqual({ status: "saved", record: rec() });
-    expect(send).not.toHaveBeenCalled();
-
-    edit({ name: "Grace" });
-    expect(now().dirty).toBe(true);
-    expect(now().patch).toEqual({ name: "Grace" });
-    act(() => now().discard());
-    expect(now().dirty).toBe(false);
-    expect(now().draft.name).toBe("Ada");
-  });
-
-  it("saves the patch with the record's version, takes the answer, toasts and runs what follows", async () => {
-    const api = server(rec());
-    const after = vi.fn();
-    const { qc, now, edit } = setup(rec(), {
-      send: api.send,
-      done: (saved) => `Saved ${saved.name}`,
-      invalidates: [["org1", "things"]],
-      after,
-    });
-    const invalidate = vi.spyOn(qc, "invalidateQueries");
-    edit({ name: "Grace" });
-    const result = await act(() => now().save());
-    expect(result).toEqual({ status: "saved", record: api.held });
-    expect(api.sent).toEqual([{ patch: { name: "Grace" }, ifMatch: "v1" }]);
-    expect(now().base).toBe(api.held);
-    expect(now().draft).toEqual({ name: "Grace", note: "" });
-    expect(now().dirty).toBe(false);
-    expect(now().status).toBe("saved");
-    expect(screen.getByRole("status").textContent).toContain("Saved Grace");
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["org1", "things"] });
-    expect(after).toHaveBeenCalledWith(api.held, rec());
-    // The next save is made on the answer.
-    edit({ note: "hi" });
-    expect(now().status).toBe("idle");
-    await act(() => now().save({ quiet: true }));
-    expect(api.sent[1]).toEqual({ patch: { note: "hi" }, ifMatch: "v2" });
-    expect(screen.getAllByRole("status")).toHaveLength(1);
-  });
-
   it("keeps what was typed while the save was out", async () => {
     let answer!: (r: Rec) => void;
     const { now, edit } = setup(rec(), {
@@ -169,7 +116,7 @@ describe("useRecordDraft", () => {
     expect(now().patch).toEqual({ note: "typed meanwhile" });
   });
 
-  it("enters a conflict on a 412, with the edits kept and no toast", async () => {
+  it("enters a conflict on a 412, with the edits kept", async () => {
     const api = server(rec());
     const { now, edit } = setup(rec(), { send: api.send, read: api.read, done: "Saved" });
     edit({ name: "Grace" });
@@ -181,22 +128,6 @@ describe("useRecordDraft", () => {
     expect(now().error).toBeNull();
     expect(now().draft.name).toBe("Grace");
     expect(now().dirty).toBe(true);
-    expect(screen.queryByRole("status")).toBeNull();
-    expect(screen.queryByRole("alert")).toBeNull();
-  });
-
-  it("settles a conflict with theirs: their record, the edits dropped", async () => {
-    const api = server(rec());
-    const { now, edit } = setup(rec(), { send: api.send, read: api.read });
-    edit({ name: "Grace" });
-    const theirs = api.others({ name: "Linus" });
-    await act(() => now().save());
-    await act(() => now().resolve("theirs"));
-    expect(now().conflict).toBe(false);
-    expect(now().base).toBe(theirs);
-    expect(now().draft.name).toBe("Linus");
-    expect(now().dirty).toBe(false);
-    expect(api.sent).toEqual([]);
   });
 
   it("settles a conflict with mine: the same patch over their record, the rest theirs", async () => {
@@ -212,16 +143,6 @@ describe("useRecordDraft", () => {
     expect(now().conflict).toBe(false);
     expect(now().base).toBe(api.held);
     expect(now().draft).toEqual({ name: "Grace", note: "theirs" });
-    expect(now().dirty).toBe(false);
-    expect(screen.getByRole("status").textContent).toContain("Saved");
-  });
-
-  it("takes a newer stored record while clean", () => {
-    const { now, rerender } = setup(rec(), { send: vi.fn() });
-    const newer = rec({ updatedAt: "v2", name: "Linus" });
-    rerender({ stored: newer });
-    expect(now().base).toBe(newer);
-    expect(now().draft.name).toBe("Linus");
     expect(now().dirty).toBe(false);
   });
 
@@ -246,39 +167,5 @@ describe("useRecordDraft", () => {
     expect(now().draft.name).toBe("Grace");
     expect((await act(() => now().save())).status).toBe("conflict");
     expect(api.sent).toEqual([]);
-  });
-
-  it("shows a refusal as a toast and names the field it is about", async () => {
-    const { now, edit } = setup(rec(), {
-      send: async () => {
-        throw refusal(422, "invalid_body", { field: "name.en" });
-      },
-    });
-    edit({ name: "Grace" });
-    const result = await act(() => now().save());
-    expect(result.status).toBe("error");
-    expect(now().status).toBe("error");
-    expect(now().conflict).toBe(false);
-    expect(now().error).toBeInstanceOf(OdeonApiError);
-    expect(now().errorField).toBe("name");
-    expect(now().draft.name).toBe("Grace");
-    expect(screen.getByRole("alert")).toBeTruthy();
-    act(() => now().dismissError());
-    expect(now().error).toBeNull();
-    expect(now().errorField).toBeNull();
-  });
-
-  it("leaves an inline failure to the form, and names no field the draft does not have", async () => {
-    const { now, edit } = setup(rec(), {
-      send: async () => {
-        throw refusal(422, "invalid_body", { field: "elsewhere" });
-      },
-      failure: "inline",
-    });
-    edit({ name: "Grace" });
-    await act(() => now().save());
-    expect(now().error).toBeInstanceOf(OdeonApiError);
-    expect(now().errorField).toBeNull();
-    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

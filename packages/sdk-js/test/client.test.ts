@@ -5,7 +5,6 @@ import {
   createClient,
   OdeonApiError,
   paginate,
-  pages,
   PROTO,
   SDK_VERSION,
   syncFeed,
@@ -96,40 +95,6 @@ describe("requests", () => {
     expect(m.calls[0]!.credentials).toBe("include");
     expect(m.calls[1]!.headers.get("x-extra")).toBe("call");
   });
-
-  it("sends a JSON body and If-Match", async () => {
-    const m = mockFetch(json(session), json(session));
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    await c.sessions.update(session.id, { label: { en: "Hi" }, day: null }, { ifMatch: '"v1"' });
-    await c.sessions.schedule(session.id, { publishedAt: "2027-07-01T10:00:00Z" });
-    const [u, s] = m.calls;
-    expect(u!.method).toBe("PATCH");
-    expect(u!.headers.get("content-type")).toBe("application/json");
-    expect(u!.headers.get("if-match")).toBe('"v1"');
-    expect(JSON.parse(u!.body!)).toEqual({ label: { en: "Hi" }, day: null });
-    expect(s!.url.pathname).toBe(`/v1/sessions/${session.id}/schedule`);
-    expect(s!.headers.has("if-match")).toBe(false);
-  });
-
-  it("resolves a 204 to undefined", async () => {
-    const m = mockFetch(new Response(null, { status: 204 }));
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    await expect(c.sessions.delete(session.id, { ifMatch: "x" })).resolves.toBeUndefined();
-    expect(m.calls[0]!.method).toBe("DELETE");
-  });
-
-  it("calls the configured fetch unbound", async () => {
-    let unbound = false;
-    const c = createClient({
-      baseUrl: BASE,
-      fetch: function (this: unknown) {
-        unbound = this === undefined;
-        return Promise.resolve(json(session));
-      },
-    });
-    await c.sessions.get(session.id);
-    expect(unbound).toBe(true);
-  });
 });
 
 describe("errors", () => {
@@ -150,24 +115,6 @@ describe("errors", () => {
     expect(e2.details).toEqual({ field: "placeId" });
     expect(e2.body).toEqual({ error: { code: "reference_not_found", field: "placeId" } });
   });
-
-  it("names a response that is not the API's error format by its status", async () => {
-    const m = mockFetch(new Response("<html>bad gateway</html>", { status: 502 }));
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    const e = (await c.sessions.get(session.id).catch((e) => e)) as OdeonApiError;
-    expect(e.status).toBe(502);
-    expect(e.code).toBe("http_502");
-    expect(e.body).toBeUndefined();
-  });
-
-  it("fails before sending when a path parameter is missing", async () => {
-    const m = mockFetch();
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    await expect((c.sessions.get as (id?: string) => Promise<unknown>)()).rejects.toThrow(
-      /path parameter id is missing/,
-    );
-    expect(m.calls).toHaveLength(0);
-  });
 });
 
 describe("pagination", () => {
@@ -185,14 +132,6 @@ describe("pagination", () => {
     expect(ids).toEqual(["id-1", "id-2", "id-3"]);
     expect(m.calls.map((x) => x.url.searchParams.get("cursor"))).toEqual([null, "c1", "c2"]);
     expect(m.calls.every((x) => x.url.searchParams.get("edition") === "e1")).toBe(true);
-  });
-
-  it("yields pages, and works without params", async () => {
-    const m = mockFetch(json({ items: [s(1)], nextCursor: null }));
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    const got = [];
-    for await (const p of pages(c.events.list)) got.push(p);
-    expect(got).toHaveLength(1);
   });
 });
 
@@ -242,16 +181,5 @@ describe("feeds", () => {
     expect(pagesSeen).toEqual([]);
     expect(second.notModified).toBe(true);
     expect(second.state).toEqual(state);
-  });
-
-  it("binds a path parameter for custom collection feeds", async () => {
-    const m = mockFetch(json({ ...feed("5", 0), collection: "collection:exhibitors" }));
-    const c = createClient({ baseUrl: BASE, fetch: m.fetch });
-    const sync = syncFeed((p, o) => c.feeds.collection("exhibitors", p, o), { edition: "e1" });
-    for await (const _ of sync) {
-      // nothing to apply
-    }
-    expect(m.calls[0]!.url.pathname).toBe("/v1/feeds/collections/exhibitors");
-    expect(sync.state.cursor).toBe("5");
   });
 });

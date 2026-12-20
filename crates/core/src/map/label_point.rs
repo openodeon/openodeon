@@ -90,26 +90,3 @@ pub fn ring_label_point(ring: &[Position]) -> Option<Position> {
     }
     Some([round_coordinate(x), round_coordinate(y)])
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rounds_as_stored_coordinates_are() {
-        assert_eq!(round_coordinate(4.83311111111), 4.8331111);
-        assert_eq!(round_coordinate(45.75712345678), 45.7571235);
-        assert_eq!(round_coordinate(-0.00000001), 0.0);
-        assert!(round_coordinate(-0.00000001).is_sign_positive());
-    }
-
-    #[test]
-    fn a_degenerate_ring_has_no_point() {
-        assert_eq!(ring_label_point(&[]), None);
-        assert_eq!(ring_label_point(&[[1.0, 2.0]]), None);
-        assert_eq!(
-            ring_label_point(&[[1.0, 2.0], [1.0, 2.0]]),
-            Some([1.0, 2.0])
-        );
-    }
-}

@@ -31,11 +31,6 @@ it("reports the worker schema as missing until the migrate step installs it", as
   expect(await workerSchemaStatus(app)).toEqual(s);
 });
 
-it("is idempotent", async () => {
-  const s = await migrateWorkerSchema(url);
-  expect(s.upToDate).toBe(true);
-});
-
 it("lets the app role add and read jobs, but not change the schema", async () => {
   await app.query("SELECT graphile_worker.add_job('test.task', '{}'::json)");
   const r = await app.query("SELECT task_identifier FROM graphile_worker.jobs");

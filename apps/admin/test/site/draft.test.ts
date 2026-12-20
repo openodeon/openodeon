@@ -9,7 +9,7 @@ import {
 import { conflictsOf, type PageDoc } from "../../src/site/draft/edits.ts";
 import { DraftStore, RETRY_MS, SAVE_DELAY_MS } from "../../src/site/draft/store.ts";
 import { COALESCE_MS, UNDO_LIMIT } from "../../src/editor/undo.ts";
-import { block, FakeDraftApi, settle } from "./fakes.tsx";
+import { block, FakeDraftApi, settle } from "./fakes.ts";
 
 const heading = (store: DraftStore, id: string, blockId = "a") =>
   (findBlock(store.page(id)!.blocks ?? [], blockId)?.props.heading as Record<string, string>)?.en;

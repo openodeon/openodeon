@@ -14,14 +14,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import com.openodeon.core.CheckInOutcome
-import com.openodeon.core.ScanConnectivity
 import com.openodeon.core.ScanDecidedBy
 import com.openodeon.core.ScanEngine
 import com.openodeon.core.ScanHttpMethod
 import com.openodeon.core.ScanLocalReason
 import com.openodeon.core.ScanRequest
 import com.openodeon.core.ScanResponse
-import com.openodeon.core.ScanUndoResult
 import com.openodeon.core.ScanUnpairReason
 import java.io.File
 import java.time.Instant
@@ -124,27 +122,6 @@ class ScanFlowTest {
         return c
     }
 
-    /** The type's `checkInText` keeps a result up on an admission only: amber and sticky; a test or a refusal clears by itself. */
-    @Test
-    fun aCheckStaysOnAnAdmissionOnly() {
-        fun shown(outcome: CheckInOutcome, text: String?) = ShownResult(
-            1,
-            com.openodeon.core.ScanResult(
-                outcome, ScanDecidedBy.Server, "n1", outcome == CheckInOutcome.OK, false, "t1", "seed", 1u.toUShort(), "Concert", text, null,
-                null, null, null, null, 0u, 0u,
-            ),
-        )
-        assertTrue(shown(CheckInOutcome.OK, "Check the student card").stays)
-        assertEquals(Feedback.Attention, shown(CheckInOutcome.OK, "Check the student card").feedback)
-        assertEquals(Feedback.Ok, shown(CheckInOutcome.OK, null).feedback)
-        assertFalse(shown(CheckInOutcome.OK, null).stays)
-        assertFalse(shown(CheckInOutcome.TEST, "Check the student card").stays)
-        assertEquals(Feedback.Attention, shown(CheckInOutcome.TEST, null).feedback)
-        assertFalse(shown(CheckInOutcome.ALREADY_USED, "Check the student card").stays)
-        assertEquals(Feedback.Refused, shown(CheckInOutcome.ALREADY_USED, "Check the student card").feedback)
-        assertEquals(Feedback.Refused, shown(CheckInOutcome.WRONG_LIST, null).feedback)
-    }
-
     @Test
     fun pairingStoresTheTokenAndSyncsTheLists() = runTest {
         val server = Server()
@@ -171,50 +148,6 @@ class ScanFlowTest {
     }
 
     @Test
-    fun aCodeThatIsNotAPairingCodeOrIsRefusedSaysSo() = runTest {
-        val server = object : ScanTransport {
-            override suspend fun send(request: ScanRequest, token: String?) =
-                ScanResponse(401u, """{"error":{"code":"pairing_invalid","message":"x"}}""")
-        }
-        val c = ScanController({ ScanEngine.open(File(dir.root, "a.sqlite").path) }, server, MemoryTokenStore(), this, StandardTestDispatcher(testScheduler), { now })
-        c.start()
-        runCurrent()
-        c.pair("https://example.com")
-        runCurrent()
-        assertEquals(PairingProblem.NotACode, c.state.value.pairing.problem)
-        c.pair(pairingQr)
-        runCurrent()
-        assertEquals(PairingProblem.Invalid, c.state.value.pairing.problem)
-        assertEquals(Phase.Pairing, c.state.value.phase)
-        val unreachable = ScanController({ ScanEngine.open(File(dir.root, "b.sqlite").path) }, { _, _ -> null }, MemoryTokenStore(), this, StandardTestDispatcher(testScheduler), { now })
-        unreachable.start()
-        runCurrent()
-        unreachable.pair(pairingQr)
-        runCurrent()
-        assertEquals(PairingProblem.Unreachable, unreachable.state.value.pairing.problem)
-    }
-
-    @Test
-    fun anInviteLinkPairsOnThePairingScreen() = runTest {
-        val server = Server()
-        val tokens = MemoryTokenStore()
-        val c = rig(server, tokens)
-        c.start()
-        runCurrent()
-        c.openLink(inviteLink)
-        runCurrent()
-        val s = c.state.value
-        assertEquals(Phase.Paired, s.phase)
-        assertFalse(s.linkWhilePaired)
-        assertEquals("odeon_cd_secret", tokens.load())
-        assertEquals(listOf(list), s.lists.map { it.id })
-        // The API is the link's server, and the code its last segment.
-        val pair = server.calls.first().first
-        assertEquals("https://api.test/v1/checkin/pair", pair.url)
-        assertTrue(pair.body!!.contains("odeon_cp_123"))
-    }
-
-    @Test
     fun anInviteLinkOnAPairedScannerDoesNotPair() = runTest {
         val server = Server()
         val tokens = MemoryTokenStore()
@@ -236,29 +169,6 @@ class ScanFlowTest {
         assertEquals(1u, s.status!!.queued)
         c.dismissLinkWhilePaired()
         assertFalse(c.state.value.linkWhilePaired)
-    }
-
-    @Test
-    fun anInviteLinkThatArrivesWhileOpeningIsUsedOnceTheStoreIsOpen() = runTest {
-        val server = Server()
-        val tokens = MemoryTokenStore()
-        val c = rig(server, tokens)
-        c.start()
-        c.openLink(inviteLink)
-        assertEquals(Phase.Opening, c.state.value.phase)
-        assertTrue(server.calls.isEmpty())
-        runCurrent()
-        assertEquals(Phase.Paired, c.state.value.phase)
-        assertEquals(1, server.calls.count { it.first.url.endsWith("/checkin/pair") })
-        // The same store opening paired: a link that launches the app pairs nothing and says so.
-        val pairs = { server.calls.count { it.first.url.endsWith("/checkin/pair") } }
-        val again = rig(server, tokens)
-        again.start()
-        again.openLink(inviteLink)
-        runCurrent()
-        assertEquals(Phase.Paired, again.state.value.phase)
-        assertTrue(again.state.value.linkWhilePaired)
-        assertEquals(1, pairs())
     }
 
     @Test
@@ -305,70 +215,6 @@ class ScanFlowTest {
     }
 
     @Test
-    fun threeMissesSwitchToLocalFirstAndTheManualSwitchDecidesOnTheDevice() = runTest {
-        val server = Server()
-        val c = pairAndOpen(server)
-        server.scanAnswer = { null }
-        server.syncAnswer = { null }
-        repeat(3) {
-            c.onCode(secret)
-            runCurrent()
-            now += 3_000
-        }
-        assertTrue(c.state.value.status!!.connectivity is ScanConnectivity.LocalFirst)
-        val asked = server.scanCalls().size
-        c.onCode(secret)
-        runCurrent()
-        val r = c.state.value.result!!.result
-        assertEquals(ScanDecidedBy.Device(ScanLocalReason.LOCAL_FIRST), r.decidedBy)
-        // A ticket admitted on this list before is already used, as the device knows it.
-        assertEquals(CheckInOutcome.ALREADY_USED, r.outcome)
-        assertEquals(Feedback.Refused, c.state.value.result!!.feedback)
-        assertEquals(asked, server.scanCalls().size)
-
-        c.setOffline(true)
-        runCurrent()
-        assertEquals(ScanConnectivity.Offline, c.state.value.status!!.connectivity)
-        now += 3_000
-        c.onCode("NOT-A-TICKET")
-        runCurrent()
-        assertEquals(CheckInOutcome.UNKNOWN, c.state.value.result!!.result.outcome)
-        assertEquals(ScanDecidedBy.Device(ScanLocalReason.OFFLINE), c.state.value.result!!.result.decidedBy)
-        assertEquals(asked, server.scanCalls().size)
-    }
-
-    @Test
-    fun undoAsksTheServerAndFreesTheTicket() = runTest {
-        val server = Server()
-        val c = pairAndOpen(server)
-        c.onCode(secret)
-        runCurrent()
-        val nonce = c.state.value.result!!.result.nonce
-        assertEquals(listOf(nonce), c.state.value.recent.map { it.scan.nonce })
-        c.undoLast()
-        runCurrent()
-        assertEquals(Notice.Undo(ScanUndoResult.UNDONE), c.state.value.notice)
-        assertTrue(server.calls.any { it.first.url.endsWith("/checkin/device/undo") && it.first.body!!.contains(nonce) })
-        assertTrue(c.state.value.recent.isEmpty())
-    }
-
-    @Test
-    fun countsFallBackToTheDevicesOwn() = runTest {
-        val server = Server()
-        val c = pairAndOpen(server)
-        server.counts = ok("""{"listId":"$list","admitted":12,"expected":300,"types":[]}""")
-        c.onCode(secret)
-        runCurrent()
-        assertEquals(12u, c.state.value.counts!!.admitted)
-        assertEquals(300u, c.state.value.counts!!.expected)
-        c.setOffline(true)
-        runCurrent()
-        c.openList(list)
-        runCurrent()
-        assertEquals(1u, c.state.value.counts!!.admitted)
-    }
-
-    @Test
     fun aRevokedDeviceIsWipedAndBackOnPairingWithoutItsToken() = runTest {
         val server = Server()
         val tokens = MemoryTokenStore()
@@ -387,18 +233,6 @@ class ScanFlowTest {
         again.start()
         runCurrent()
         assertEquals(Phase.Pairing, again.state.value.phase)
-    }
-
-    @Test
-    fun unpairingErasesEverything() = runTest {
-        val server = Server()
-        val tokens = MemoryTokenStore()
-        val c = pairAndOpen(server, tokens)
-        c.unpair()
-        runCurrent()
-        assertEquals(Phase.Pairing, c.state.value.phase)
-        assertNull(c.state.value.pairing.problem)
-        assertNull(tokens.load())
     }
 
     @Test

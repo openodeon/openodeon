@@ -31,8 +31,6 @@ import { translationsRoutes } from "./translations-routes.tsx";
 // The second pass's areas in the sidebar (registerNav).
 import "../shell/areas.ts";
 
-export { loadingShapeOf } from "./route-states.tsx";
-
 const routeTree = rootRoute.addChildren([
   signInRoute,
   indexRoute,

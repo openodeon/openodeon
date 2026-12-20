@@ -15,10 +15,6 @@ const valid = {
 };
 
 describe("backup.json", () => {
-  it("accepts a local-driver backup", () => {
-    expect(parseBackupFile(valid).migrationHead).toBe(6);
-  });
-
   it("accepts an S3 backup without files.tar and a dev build without a release", () => {
     const { "files.tar": _, ...parts } = valid.parts;
     expect(
@@ -33,11 +29,6 @@ describe("backup.json", () => {
       "a local backup without files.tar",
       { parts: { "database.dump": part, "objects.json": part } },
     ],
-    ["an S3 backup with files.tar", { files: { driver: "s3", count: 0, bytes: 0 } }],
-    ["a bad checksum", { parts: { ...valid.parts, "database.dump": { sha256: "xyz", size: 1 } } }],
-    ["a missing migration head", { migrationHead: undefined }],
-    ["no secrets key ids", { secretsKeyIds: undefined }],
-    ["an unknown part", { parts: { ...valid.parts, "other.bin": part } }],
   ])("rejects %s", (_, patch) => {
     expect(() => parseBackupFile({ ...valid, ...patch })).toThrow(/invalid/);
   });

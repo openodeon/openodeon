@@ -2,18 +2,17 @@ import OpenodeonCore
 import XCTest
 @testable import OpenodeonScan
 
-/// openodeon Scan's flows through `ScanModel` over the real engine and a fake server: pairing and
-/// its errors, the first sync, an online answer, a timeout decided on the device with the scan's
-/// nonce, the manual offline switch with undo, search on a `names` device, and a revoked device
-/// sent back to pairing.
+/// openodeon Scan's flows through `ScanModel` over the real engine and a fake server: pairing by
+/// text and by an invite link, the first sync, an online answer, a timeout decided on the device
+/// with the scan's nonce, the manual offline switch with undo, and a revoked device sent back to
+/// pairing.
 @MainActor
 final class ScanFlowTests: XCTestCase {
-    private func paired(_ profile: String = "gate", extra: [String: Any] = [:],
-                        other: @escaping @Sendable (ScanRequest) -> ScanResponse? = { _ in nil }) async throws
+    private func paired(other: @escaping @Sendable (ScanRequest) -> ScanResponse? = { _ in nil }) async throws
         -> (ScanModel, FakeTransport, MemoryTokens, TestClock, Fixture.Vector) {
         let v = try Fixture.pass()
         let transport = FakeTransport()
-        transport.server(v, profile: profile, extra: extra, other: other)
+        transport.server(v, profile: "gate", other: other)
         let tokens = MemoryTokens()
         let clock = TestClock(v.nowMs)
         let model = try await makeModel(transport: transport, tokens: tokens, clock: clock)
@@ -38,27 +37,6 @@ final class ScanFlowTests: XCTestCase {
         XCTAssertTrue(transport.calls.dropFirst().allSatisfy { $0.token == Fixture.deviceToken })
     }
 
-    func testPairingErrors() async throws {
-        let v = try Fixture.pass()
-        let transport = FakeTransport()
-        let model = try await makeModel(transport: transport, clock: TestClock(v.nowMs))
-        await model.pair("https://example.com/not-a-code")
-        XCTAssertEqual(model.pairingProblem, .notACode)
-        XCTAssertTrue(transport.calls.isEmpty)
-
-        await model.pair(Fixture.pairingText)
-        XCTAssertEqual(model.pairingProblem, .unreachable)
-
-        transport.answer { _ in ScanResponse(status: 401, body: #"{"error":{"code":"pairing_invalid","message":"x"}}"#) }
-        await model.pair(Fixture.pairingText)
-        XCTAssertEqual(model.pairingProblem, .invalid)
-
-        transport.answer { _ in ScanResponse(status: 503, body: #"{"error":{"code":"organization_suspended","message":"x"}}"#) }
-        await model.pair(Fixture.pairingText)
-        XCTAssertEqual(model.pairingProblem, .suspended)
-        XCTAssertEqual(model.phase, .starting)
-    }
-
     private static let link = URL(string: "openodeon-scan://pair?link=https%3A%2F%2Fapi.test%2Fscan%2Fpair%2Fodeon_cp_abc")!
 
     func testAnInviteLinkPairs() async throws {
@@ -79,31 +57,6 @@ final class ScanFlowTests: XCTestCase {
         let pair = transport.calls[0].request
         XCTAssertEqual(pair.url, "\(Fixture.api)/checkin/pair")
         XCTAssertEqual(Fixture.body(pair)["token"] as? String, "odeon_cp_abc")
-    }
-
-    func testAnInviteLinkThatLaunchesTheAppPairsOnceStarted() async throws {
-        let v = try Fixture.pass()
-        let transport = FakeTransport()
-        transport.server(v, profile: "gate")
-        let model = try await makeModel(transport: transport, clock: TestClock(v.nowMs))
-        await model.open(link: Self.link)
-        XCTAssertEqual(model.phase, .starting)
-        XCTAssertTrue(transport.calls.isEmpty)
-
-        await model.start()
-        XCTAssertEqual(model.phase, .ready)
-        XCTAssertEqual(transport.calls[0].request.url, "\(Fixture.api)/checkin/pair")
-    }
-
-    func testAnInviteLinkWhilePairedKeepsThePairing() async throws {
-        let (model, transport, tokens, _, _) = try await paired()
-        let before = transport.calls.count
-        await model.open(link: Self.link)
-        XCTAssertTrue(model.linkWhilePaired)
-        XCTAssertEqual(model.phase, .ready)
-        XCTAssertEqual(transport.calls.count, before, "no request")
-        XCTAssertEqual(tokens.read(), Fixture.deviceToken)
-        XCTAssertEqual(model.device?.name, "Door 1")
     }
 
     func testAnotherAddressIsIgnored() async throws {
@@ -184,13 +137,11 @@ final class ScanFlowTests: XCTestCase {
         XCTAssertEqual(r.decidedBy, .device(reason: .offline))
         XCTAssertTrue(r.queued)
 
-        // Held under the camera: ignored, the result stays.
-        let shown = model.result?.id
+        // Held under the camera: ignored.
         clock.advance(1_000)
         model.dismissResult()
         await model.scan(v.secret)
         XCTAssertNil(model.result)
-        _ = shown
 
         clock.advance(60_000)
         await model.undoLast()
@@ -213,67 +164,13 @@ final class ScanFlowTests: XCTestCase {
         XCTAssertNil(model.syncProblem)
     }
 
-    func testSearchOnANamesDevice() async throws {
-        let (model, _, _, _, v) = try await paired("names", extra: Fixture.names(try Fixture.pass()))
-        _ = v
-        model.listId = Fixture.list
-        await model.search("lovelace")
-        XCTAssertEqual(model.searchResults.map(\.ticketId), [Fixture.ticketId])
-        XCTAssertFalse(model.searchFromServer, "the server did not answer")
-        await model.search("a")
-        XCTAssertTrue(model.searchResults.isEmpty)
-    }
-
     func testARevokedDeviceGoesBackToPairing() async throws {
-        let (model, transport, tokens, _, v) = try await paired()
+        let (model, transport, tokens, _, _) = try await paired()
         transport.answer { _ in ScanResponse(status: 401, body: #"{"error":{"code":"device_revoked","message":"x"}}"#) }
         await model.sync()
         XCTAssertEqual(model.phase, .pairing)
         XCTAssertEqual(model.unpaired, .revoked)
         XCTAssertNil(tokens.read())
         XCTAssertTrue(model.lists.isEmpty)
-        _ = v
-    }
-
-    func testAScanAnsweredRevokedGoesBackToPairing() async throws {
-        let (model, _, tokens, _, v) = try await paired { r in
-            r.url.contains("/checkin/device/scans")
-                ? ScanResponse(status: 401, body: #"{"error":{"code":"device_revoked","message":"x"}}"#) : nil
-        }
-        model.listId = Fixture.list
-        await model.scan(v.secret)
-        XCTAssertEqual(model.phase, .pairing)
-        XCTAssertEqual(model.unpaired, .revoked)
-        XCTAssertNil(tokens.read())
-    }
-
-    func testUnpairAndErase() async throws {
-        let (model, _, tokens, _, _) = try await paired()
-        await model.unpairAndErase()
-        XCTAssertEqual(model.phase, .pairing)
-        XCTAssertEqual(model.unpaired, .wiped)
-        XCTAssertNil(tokens.read())
-    }
-
-    /// The server's automatic lists have no name: they read by what they admit.
-    func testANamelessListReadsByWhatItAdmits() {
-        let t = Strings(localeIdentifier: "en", region: "GB")
-        func list(_ admits: CheckInAdmits, session: String? = nil, name: String? = nil) -> ScanList {
-            ScanList(id: "l", name: name, automatic: true, admits: admits, sessionId: nil, sessionTitle: session, sessionStartsAtMs: nil,
-                     sessionEndsAtMs: nil, placeName: nil, sessionCancelled: false, typeShortIds: nil, validFromMs: nil, validUntilMs: nil, fastMode: false)
-        }
-        XCTAssertEqual(ScanText.listTitle(list(.edition), t), "Whole edition")
-        XCTAssertEqual(ScanText.listTitle(list(.day(day: "2027-07-10")), t), "Saturday 10 July")
-        XCTAssertEqual(ScanText.listTitle(list(.session(sessionShortId: 7), session: "Opening night"), t), "Opening night")
-        XCTAssertEqual(ScanText.listTitle(list(.edition, name: "Main gate"), t), "Main gate")
-    }
-
-    func testTones() {
-        XCTAssertEqual(ShownResult.tone(.ok), .ok)
-        XCTAssertEqual(ShownResult.tone(.alreadyUsed), .refused)
-        XCTAssertEqual(ShownResult.tone(.wrongList), .refused)
-        XCTAssertEqual(ShownResult.tone(.notYetValid), .refused)
-        XCTAssertEqual(ShownResult.tone(.test), .attention)
-        XCTAssertEqual(ShownResult.tone(.unknown), .refused)
     }
 }

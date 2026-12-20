@@ -39,7 +39,7 @@ const SHAPE_OF_SCREEN: Record<string, LoadingShape> = {
  * but for the ones `SHAPE_OF_SCREEN` names. The screens built around a live preview, or a canvas,
  * get the spinner.
  */
-export function loadingShapeOf(fullPath: string | undefined): LoadingShape {
+function loadingShapeOf(fullPath: string | undefined): LoadingShape {
   // Signing in, the list of organizations: nothing worth a shape.
   if (!fullPath?.startsWith("/o/")) return "spinner";
   const path = fullPath.replace(/\/+$/, "");

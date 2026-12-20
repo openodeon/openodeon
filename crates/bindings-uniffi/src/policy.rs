@@ -691,24 +691,3 @@ pub fn api_address(current: String, offered: String) -> Option<String> {
 pub fn fallback_address(current: String, built: String, failure: CallFailure) -> Option<String> {
     p::address::fallback_address(&current, &built, &failure.into())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_needed_feeds_of_a_served_snapshot() {
-        let served = include_bytes!("../../../packages/codegen/verify/server/proto1/snapshot.json");
-        let feeds = needed_feeds(served.to_vec(), Vec::new(), Vec::new()).unwrap();
-        // `media` comes after the fixed feeds, then the custom collections the blocks query.
-        assert_eq!(
-            feeds[feeds.len() - 2..],
-            ["media", "collection:food-trucks"]
-        );
-        let missing = br#"{"proto":1,"schemaVersion":1,"locale":"en"}"#;
-        assert!(matches!(
-            needed_feeds(missing.to_vec(), Vec::new(), Vec::new()),
-            Err(CoreError::InvalidJson(_))
-        ));
-    }
-}

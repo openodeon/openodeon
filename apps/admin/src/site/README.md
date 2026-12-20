@@ -138,17 +138,9 @@ The widgets read `useEditorField()` (`src/editor/widgets/context.ts`): the conte
 
 ## Tests
 
-`test/site/fakes.tsx`:
-
-```ts
-const { api, store } = await fakeDraft(new FakeDraftApi({ site: {...}, pages: [{ id: "home", blocks: [block("hero", { heading: { en: "Hi" } })] }] }));
-renderSiteScreen(<PageEditorScreen pageId="home" />, { store, engine: fakeEngine(), role: "editor" });
-```
+`test/site/draft.test.ts` runs the draft store over `FakeDraftApi` of `test/site/fakes.ts`, in node, without a screen:
 
 - `FakeDraftApi`: the server's side in memory, `If-Match` checked. `api.sent` and `api.tried` record writes. `api.hold = true` holds every write until `await api.releaseAll()`. `api.others(pageId, change)` and `api.othersOnSite(change)` write as someone else (a `412` follows). `api.failWith = { status, code }` refuses writes.
-- `fakeEngine()`: renders a page's blocks as a list without the core or the renderer; `engine.renders` records each request. Pass a loader that rejects to show a failure state.
-- `renderSiteScreen(ui, { store, engine, role })`: the providers of the site layout inside the app's test shell (router, event, organization with a role).
-- The preview frame in jsdom: post `{ type: "odeon:ready" }` from the iframe's `contentWindow` (`window.dispatchEvent(new MessageEvent("message", { data, source }))`) to make the pane render.
 - `settle()`: lets pending promises run, with or without fake timers.
 
-End-to-end: `e2e/site.ts` creates an event, an edition, a home page and the site document through the API (`createSite`), uploads an image (`uploadImage`), and finds the frame (`previewFrame`). `startSite()` of `e2e/stack.ts` starts the public site process for one event, for the spec that reads a published page.
+End-to-end: `e2e/helpers.ts` creates an event through the API (`createEvent`) and finds the frame (`previewFrame`). `startSite()` of `e2e/stack.ts` starts the public site process for one event, for the spec that reads a published page.

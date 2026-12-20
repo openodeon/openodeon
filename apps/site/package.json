@@ -23,9 +23,6 @@
     "hono": "catalog:"
   },
   "devDependencies": {
-    "@openodeon/core": "workspace:*",
-    "@openodeon/document": "workspace:*",
-    "@playwright/test": "catalog:",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:",

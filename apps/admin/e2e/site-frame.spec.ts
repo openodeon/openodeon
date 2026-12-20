@@ -1,15 +1,13 @@
-// The site editor's preview frame, in Chromium and WebKit: preview.html in
-// `<iframe sandbox="allow-scripts">` has an opaque origin, loads its module script, stylesheet and
-// fonts from /admin/assets/ in CORS mode and images from the media route, cannot use storage,
-// and talks to the editor through postMessage both ways. The admin compiles WebAssembly under
-// its policy. Started as the frame spike of the foundation; kept as the regression test of it.
+// The site editor's preview frame, in WebKit (site.spec.ts draws it in Chromium): preview.html in
+// `<iframe sandbox="allow-scripts">` has an opaque origin, which each engine treats its own way.
+// It loads its module script, stylesheet and fonts from /admin/assets/ in CORS mode and images
+// from the media route, cannot use storage, and talks to the editor through postMessage both
+// ways. The admin compiles WebAssembly under its policy.
 import { expect, test } from "@playwright/test";
-import { ownerEmail, signIn, url } from "./helpers.ts";
-import { createSite, openOrg, previewFrame, uploadImage } from "./site.ts";
+import { base, createEvent, ok, previewFrame, url } from "./helpers.ts";
 
 test("the sandboxed preview frame renders, loads its assets and talks to the editor", async ({
   page,
-  browserName,
 }) => {
   const violations: string[] = [];
   page.on("console", (m) => {
@@ -18,15 +16,41 @@ test("the sandboxed preview frame renders, loads its assets and talks to the edi
     if (m.type() !== "error") return;
     if (/Content[- ]Security[- ]Policy|CSP/i.test(text)) violations.push(text);
   });
-  await signIn(page, ownerEmail(), "?lang=en");
-  await openOrg(page);
-  const imageId = await uploadImage(page);
-  const site = await createSite(page, {
-    slug: `frame-${browserName}-${Date.now().toString(36)}`,
-    heading: "Frame check",
-    imageId,
-  });
-  await page.goto(url(site.editorPath));
+  // A home page with a hero and an image, written through the API.
+  const event = await createEvent(page, "frame");
+  // 2x2 opaque pixels.
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  const image = await ok<{ id: string }>(
+    await page.request.post(`${base()}/v1/media/upload`, {
+      multipart: { file: { name: "pixel.png", mimeType: "image/png", buffer: png } },
+    }),
+  );
+  const home = await ok<{ id: string }>(
+    await page.request.post(`${base()}/v1/pages?event=${event.eventId}`, {
+      data: {
+        slug: { en: "home" },
+        title: { en: "Home" },
+        blocks: [
+          {
+            id: "hero1",
+            type: "hero@1",
+            variant: "minimal",
+            props: { heading: { en: "Frame check" } },
+          },
+          { id: "image1", type: "image@1", props: { items: [{ id: "i1", imageId: image.id }] } },
+        ],
+      },
+    }),
+  );
+  await ok(
+    await page.request.patch(`${base()}/v1/site?event=${event.eventId}`, {
+      data: { title: { en: "Fest" }, homePageId: home.id },
+    }),
+  );
+  await page.goto(url(`${event.path}/site/pages/${home.id}`));
   const frame = previewFrame(page);
   await expect(frame.locator("h1")).toHaveText("Frame check", { timeout: 30_000 });
 

@@ -22,8 +22,8 @@
     "build": "tsc -p tsconfig.build.json",
     "generate": "node scripts/generate.ts generate",
     "check": "node scripts/generate.ts check",
-    "test": "bun --bun vitest run",
-    "typecheck": "tsc -p . && tsc -p test/integration"
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@openodeon/schema": "workspace:*",

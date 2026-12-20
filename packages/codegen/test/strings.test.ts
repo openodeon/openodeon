@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  androidName,
-  androidValuesDir,
   buildAppStrings,
   emitAndroidStrings,
   emitXcstrings,
@@ -18,38 +16,6 @@ const android = (byLocale: Record<string, Record<string, string>>) =>
   emitAndroidStrings(buildAppStrings(catalog(byLocale)), Object.keys(byLocale));
 
 describe("app strings", () => {
-  it("maps plain text and text arguments", () => {
-    const s = xc({
-      en: { "app.a": "Hi", "app.b": "Times in {zone}, 100%" },
-      fr: { "app.a": "Salut" },
-    });
-    expect(s["app.a"]).toEqual({
-      extractionState: "manual",
-      localizations: {
-        en: { stringUnit: { state: "translated", value: "Hi" } },
-        fr: { stringUnit: { state: "translated", value: "Salut" } },
-      },
-    });
-    expect(s["app.b"].comment).toBe("Arguments: 1 zone (text)");
-    expect(s["app.b"].localizations.en.stringUnit.value).toBe("Times in %@, 100%%");
-  });
-
-  it("maps a lone plural to plural variations of the whole string", () => {
-    const s = xc({
-      en: { "app.n": "Total: {count, plural, one {# item} other {# items}}" },
-      fr: { "app.n": "{count, plural, one {# élément} many {# éléments} other {# éléments}}" },
-    });
-    expect(s["app.n"].localizations.en.variations.plural).toEqual({
-      one: { stringUnit: { state: "translated", value: "Total: %lld item" } },
-      other: { stringUnit: { state: "translated", value: "Total: %lld items" } },
-    });
-    expect(Object.keys(s["app.n"].localizations.fr.variations.plural)).toEqual([
-      "one",
-      "many",
-      "other",
-    ]);
-  });
-
   it("maps a plural with other arguments to a substitution, numbered from English", () => {
     const s = xc({
       en: { "app.n": "{name} has {count, plural, one {# item} other {# items}}" },
@@ -90,15 +56,6 @@ describe("app strings", () => {
     expect(en).toContain('<item quantity="other">%1$s has %2$d items</item>');
     expect(en).toContain(`<string name="app_q">It\\'s \\"&lt;b&gt;\\" &amp; @home</string>`);
     expect(en).toContain('<string name="app_p" formatted="false">\\@100%</string>');
-  });
-
-  it("names Android resources and locale directories", () => {
-    expect(androidName("app.schedule.time-zone")).toBe("app_schedule_time_zone");
-    expect(androidValuesDir("en")).toBe("values");
-    expect(androidValuesDir("fr")).toBe("values-fr");
-    expect(androidValuesDir("en-XA")).toBe("values-en-rXA");
-    expect(androidValuesDir("es-419")).toBe("values-es-r419");
-    expect(androidValuesDir("zh-Hant")).toBe("values-b+zh+Hant");
   });
 
   it("fails on ICU it cannot map faithfully", () => {

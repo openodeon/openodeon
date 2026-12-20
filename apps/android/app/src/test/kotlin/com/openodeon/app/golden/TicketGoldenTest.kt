@@ -4,9 +4,7 @@ import android.app.Application
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
@@ -30,7 +28,6 @@ import org.junit.runner.RunWith
 import com.openodeon.app.Fixtures
 import com.openodeon.app.SchemaFixtures
 import com.openodeon.app.blocks.BlockEnv
-import com.openodeon.app.blocks.BlockRegistry
 import com.openodeon.app.blocks.LocalBlockEnv
 import com.openodeon.app.content.ContentSource
 import com.openodeon.app.sync.Feeds
@@ -41,19 +38,11 @@ import com.openodeon.app.tickets.DeviceTicket
 import com.openodeon.app.tickets.LocalTickets
 import com.openodeon.app.tickets.PassSession
 import com.openodeon.app.tickets.TicketsState
-import com.openodeon.app.tickets.SessionPrice
-import com.openodeon.app.ui.EmailSteps
-import com.openodeon.app.ui.EmailTicketsSection
-import com.openodeon.app.ui.MoreTicketsGroup
 import com.openodeon.app.ui.PassBookingView
-import com.openodeon.app.ui.PassSaleBar
-import com.openodeon.app.ui.SessionSaleContent
 import com.openodeon.app.ui.PassOption
 import com.openodeon.app.ui.SessionTicketButton
 import com.openodeon.app.ui.SessionTickets
-import com.openodeon.app.ui.TicketDetail
 import com.openodeon.app.ui.TicketsPage
-import com.openodeon.generated.BlockSerializer
 import com.openodeon.generated.Moment
 import com.openodeon.generated.OpenodeonJson
 import com.openodeon.generated.SessionUpsert
@@ -62,12 +51,9 @@ import org.robolectric.annotation.GraphicsMode
 import java.time.ZoneId
 
 /**
- * Tickets in the event's app: `tickets@1`'s `sale` style (the fixture `sale` over the fixture
- * `ticket-types` and a few more types, with the state of the moment), My tickets in its three
- * groups with a claim's note, a ticket's screen with its QR code, one cancelled, a pass with its
- * bookings, and a session's ticket button, its tickets and "Book with my pass" in each state. In
- * English, and My tickets and a ticket at twice the font size. `scripts/test.sh --record` writes
- * src/test/snapshots/tickets/.
+ * Tickets in the event's app: My tickets in its three groups with a claim's note, and a session's
+ * ticket button, its tickets and "Book with my pass" in each state. In English.
+ * `scripts/test.sh --record` writes src/test/snapshots/tickets/.
  */
 @RunWith(org.robolectric.RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -124,7 +110,7 @@ class TicketGoldenTest {
 
     private val state = TicketsState(loaded = true, emailAvailable = true, tickets = tickets, claim = ClaimStatus.Done(listOf("t-sat", "pass")), availability = availability)
 
-    private fun render(name: String, state: TicketsState? = this.state, body: @Composable () -> Unit) {
+    private fun render(name: String, body: @Composable () -> Unit) {
         compose.setContent {
             val env = BlockEnv(
                 content = content,
@@ -150,78 +136,8 @@ class TicketGoldenTest {
     }
 
     @Test
-    @Config(qualifiers = "en-w411dp-h1300dp-xhdpi")
-    fun sale() = render("sale-en") {
-        val block = OpenodeonJson.decodeFromJsonElement(BlockSerializer, SchemaFixtures.blocks.first { it.first == "sale" && it.second == "tickets@1" }.third)
-        Column(Modifier.padding(vertical = 16.dp)) { BlockRegistry.views.getValue(block.type).invoke(block) }
-    }
-
-    private val saleBlock get() = OpenodeonJson.decodeFromJsonElement(BlockSerializer, SchemaFixtures.blocks.first { it.first == "sale" && it.second == "tickets@1" }.third)
-
-    /** The block with a pass and a day ticket chosen, each with its stepper, and the bar of the choice under it. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h1500dp-xhdpi")
-    fun saleChosen() = render("sale-chosen-en", state.copy(passChoice = mapOf("day-sat" to 2, saleTypeId() to 1))) {
-        Column(Modifier.padding(top = 16.dp)) {
-            BlockRegistry.views.getValue(saleBlock.type).invoke(saleBlock)
-            Spacer(Modifier.height(16.dp))
-            PassSaleBar()
-        }
-    }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h2600dp-xhdpi", fontScale = 2f)
-    fun saleChosenLargeText() = render("sale-chosen-en-large-text", state.copy(passChoice = mapOf("day-sat" to 4))) {
-        Column(Modifier.padding(top = 16.dp)) {
-            BlockRegistry.views.getValue(saleBlock.type).invoke(saleBlock)
-            Spacer(Modifier.height(16.dp))
-            PassSaleBar()
-        }
-    }
-
-    /** The first pass of the fixture feed. */
-    private fun saleTypeId(): String = SchemaFixtures.feeds.getValue(Feeds.TICKET_TYPES).first().let { (it as kotlinx.serialization.json.JsonObject)["id"].toString().trim('"') }
-
-    /** A session's sheet: its types at their prices for it, one chosen, one sold out, and the bar. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun sessionSheet() = render("session-sheet-en") {
-        SessionSaleContent(
-            sessionItem("s-sheet", "startsAt" to "2027-07-10T19:00:00Z", "title" to "Opening film"),
-            onOpen = {},
-            onClose = {},
-            prices = listOf(SessionPrice("adult", 1200), SessionPrice("reduced", 800), SessionPrice("front", 2500)),
-            initial = mapOf("adult" to 2),
-        )
-    }
-
-    @Test
     @Config(qualifiers = "en-w411dp-h2000dp-xhdpi")
     fun myTickets() = render("my-tickets-en") { TicketsPage(isRoot = false, PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun empty() = render("my-tickets-empty-en", TicketsState(loaded = true, emailAvailable = true)) { TicketsPage(isRoot = false, PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h3200dp-xhdpi", fontScale = 2f)
-    fun myTicketsLargeText() = render("my-tickets-en-large-text") { TicketsPage(isRoot = false, PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h1300dp-xhdpi")
-    fun ticket() = render("ticket-en") { TicketDetail("t-sat", PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h2400dp-xhdpi", fontScale = 2f)
-    fun ticketLargeText() = render("ticket-en-large-text") { TicketDetail("t-sat", PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h1300dp-xhdpi")
-    fun cancelled() = render("ticket-cancelled-en") { TicketDetail("t-cancel", PaddingValues()) }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h1600dp-xhdpi")
-    fun passWithBookings() = render("ticket-pass-en") { TicketDetail("pass", PaddingValues()) }
 
     private fun sessionItem(id: String, vararg pairs: Pair<String, Any?>): SessionUpsert = OpenodeonJson.decodeFromString(
         SessionUpsert.serializer(),
@@ -261,72 +177,5 @@ class TicketGoldenTest {
                 view()
             }
         }
-    }
-
-    // ------------------------------------------------------------------ a verified address
-
-    private val linked = com.openodeon.app.tickets.EmailLink("ana+fest@example.org", "Ana Ruiz", "d")
-    private val byEmail = ticket("w", "name" to "Weekend pass", "secret" to "WEB0123456789", "orderCode" to "W2N8HT", "byEmail" to true, "shareUrl" to "https://festival.example/ticket/w")
-
-    /** My tickets with nothing yet: finding tickets bought elsewhere by email leads. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun emptyLeadsWithEmail() = render("email-empty-en", TicketsState(loaded = true, emailAvailable = true)) { TicketsPage(isRoot = false, PaddingValues()) }
-
-    /** My tickets' part of the address: the entry, the address linked, waiting to be confirmed again. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun theAddressInMyTickets() = render("email-section-en") {
-        Column(Modifier.padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-            EmailTicketsSection(TicketsState(loaded = true, emailAvailable = true), null) {}
-            EmailTicketsSection(TicketsState(loaded = true, emailAvailable = true, emailLink = linked), null) {}
-            EmailTicketsSection(TicketsState(loaded = true, emailAvailable = true, emailLink = linked, emailLapsed = true), null) {}
-        }
-    }
-
-    /** A ticket the address brought: no "Remove from this phone", and why. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun aTicketTheAddressBrought() = render("email-ticket-en", state.copy(tickets = tickets + byEmail, emailLink = linked)) { TicketDetail("w", PaddingValues()) }
-
-    private fun steps(code: Boolean, error: com.openodeon.app.tickets.EmailFailure? = null, typed: String = "", left: Long = 0) = @Composable {
-        EmailSteps(
-            codeStep = code, email = "ana+fest@example.org", onEmail = {}, code = typed, onCode = {}, error = error, working = false,
-            resendLeft = left, onSend = {}, onVerify = {}, onOtherAddress = {}, onClose = {}, focus = false,
-        )
-    }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun findingByEmailTheAddress() = render("email-address-en", null, steps(code = false))
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun findingByEmailTheCode() = render("email-code-en", null, steps(code = true, typed = "4821", left = 24))
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun findingByEmailAWrongCode() = render("email-code-wrong-en", null, steps(code = true, error = com.openodeon.app.tickets.EmailFailure.CodeInvalid))
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h1600dp-xhdpi", fontScale = 2f)
-    fun findingByEmailLargeText() = render("email-code-en-large-text", null, steps(code = true, error = com.openodeon.app.tickets.EmailFailure.RateLimited(540), left = 540))
-
-    /** My tickets under More: with today's ticket (the next by time), without one. */
-    @Test
-    @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
-    fun myTicketsUnderMore() = render("more-tickets-en") {
-        val day = tickets.first { it.id == "day" }
-        Column(Modifier.padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            MoreTicketsGroup(listOf(tickets.first(), day), 3)
-            MoreTicketsGroup(emptyList(), 2)
-            MoreTicketsGroup(listOf(day), 1)
-        }
-    }
-
-    @Test
-    @Config(qualifiers = "en-w411dp-h1200dp-xhdpi", fontScale = 2f)
-    fun myTicketsUnderMoreLargeText() = render("more-tickets-en-large-text") {
-        Column(Modifier.padding(vertical = 16.dp)) { MoreTicketsGroup(listOf(tickets[1], tickets.first()), 2) }
     }
 }

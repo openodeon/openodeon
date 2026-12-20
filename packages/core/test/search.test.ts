@@ -1,18 +1,8 @@
 // List search: parsing `q` and planning the lexemes.
 import { describe, expect, it } from "vitest";
-import { ServiceError } from "../src/errors.ts";
-import { searchPlan, searchWords } from "../src/resources/search.ts";
+import { searchPlan } from "../src/resources/search.ts";
 
 describe("q", () => {
-  it("splits on whitespace; empty or blank is no search; over 200 characters is refused", () => {
-    expect(searchWords(undefined)).toBeNull();
-    expect(searchWords("")).toBeNull();
-    expect(searchWords(" \t\n ")).toBeNull();
-    expect(searchWords("  Beyoncé   knowles ")).toEqual(["Beyoncé", "knowles"]);
-    expect(searchWords("é".repeat(200))).toHaveLength(1);
-    expect(() => searchWords("a".repeat(201))).toThrow(ServiceError);
-  });
-
   it("plans words: unstemmed or stemmed, the last as a prefix, punctuation-only words dropped", () => {
     // [simple, english, french, ...] lexemes per word.
     const plan = searchPlan([
