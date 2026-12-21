@@ -3850,8 +3850,10 @@
     "admin.import.unmapped": ["Not imported"],
     "admin.import.uploading": ["Reading the file…"],
     "admin.import.value": ["Value"],
+    "admin.insights.about": ["About ", ["label"]],
     "admin.insights.app_map_opens": ["Map opens in the app"],
     "admin.insights.app_ticket_clicks": ["Ticket clicks in the app"],
+    "admin.insights.apply": ["Apply"],
     "admin.insights.average_session": ["Average session"],
     "admin.insights.bad_range": ["Choose a first day before the last one, at most a year apart."],
     "admin.insights.chart_max": ["Highest: ", ["value"]],
@@ -3956,7 +3958,10 @@
     "admin.insights.kinds.place": ["Places"],
     "admin.insights.kinds.session": ["Sessions"],
     "admin.insights.locales": ["Phone languages"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": ["Phones that installed the app in these days."],
+    "admin.insights.next_month": ["Next month"],
     "admin.insights.no_app": [
       "No app use counted in these days. Counts arrive when phones open the app with counting on."
     ],
@@ -3966,6 +3971,7 @@
     "admin.insights.no_installs": ["No install yet."],
     "admin.insights.no_items": ["Nothing was viewed or saved in these days."],
     "admin.insights.no_locales": ["No page view with its language in these days."],
+    "admin.insights.no_match": ["Nothing matches the search."],
     "admin.insights.no_notifications": ["No notification was sent in these days."],
     "admin.insights.no_pages": ["No page of the website was viewed in these days."],
     "admin.insights.no_partners": ["The event has no partner."],
@@ -4016,9 +4022,14 @@
     "admin.insights.period.last30": ["Last 30 days"],
     "admin.insights.period.last7": ["Last 7 days"],
     "admin.insights.period.last90": ["Last 90 days"],
+    "admin.insights.period.short12_months": ["12m"],
+    "admin.insights.period.short30": ["30d"],
+    "admin.insights.period.short7": ["7d"],
+    "admin.insights.period.short90": ["90d"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Platforms"],
+    "admin.insights.previous_month": ["Previous month"],
     "admin.insights.promos_by_slot": ["By place"],
     "admin.insights.promos_by_slot_help": [
       "The same numbers, split by where the banner showed. A banner seen in two places in one view counts once in each."
@@ -4070,6 +4081,7 @@
     "admin.insights.report.title": ["Partner report"],
     "admin.insights.report_of": ["Report of ", ["name"]],
     "admin.insights.screens": ["App screens"],
+    "admin.insights.search": ["Search"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sessions"],
     "admin.insights.sessions_by_hour": ["Sessions by hour of the day"],
@@ -4077,7 +4089,7 @@
     "admin.insights.sessions_help": [
       "Each time the app was opened. Coming back within 30 seconds continues the same session."
     ],
-    "admin.insights.sessions_per_day": ["Sessions per day"],
+    "admin.insights.shown_of": [["shown"], " of ", ["total"]],
     "admin.insights.splits_help": [
       "From the installs as they are now, including those that turned counting off."
     ],
@@ -4093,7 +4105,12 @@
     "admin.insights.tabs": ["Parts of the insights"],
     "admin.insights.to": ["To"],
     "admin.insights.untitled": ["Untitled"],
+    "admin.insights.users_per_day": ["Users per day"],
+    "admin.insights.users_per_day_help": [
+      "Phones that opened the app on a day, averaged over these days."
+    ],
     "admin.insights.versions": ["App versions"],
+    "admin.insights.view_all": ["View all ", ["count"]],
     "admin.insights.web.browsers": ["Browsers"],
     "admin.insights.web.countries": ["Countries"],
     "admin.insights.web.countries_help": [
@@ -4110,7 +4127,6 @@
     "admin.insights.web.other_family": ["Other"],
     "admin.insights.web.other_paths": ["Other paths"],
     "admin.insights.web.page_views": ["Page views"],
-    "admin.insights.web.page_views_per_day": ["Page views per day"],
     "admin.insights.web.paths": ["Pages by path"],
     "admin.insights.web.paths_help": [
       "Each address visitors opened, without what follows a ? or a #. A detail page counts here by its own address, and under the page it lives under in the Content tab. The site keeps ",
@@ -14260,8 +14276,10 @@
     "admin.import.unmapped": ["Non importé"],
     "admin.import.uploading": ["Lecture du fichier…"],
     "admin.import.value": ["Valeur"],
+    "admin.insights.about": ["À propos de ", ["label"]],
     "admin.insights.app_map_opens": ["Ouvertures de la carte dans l’application"],
     "admin.insights.app_ticket_clicks": ["Clics vers la billetterie dans l’application"],
+    "admin.insights.apply": ["Appliquer"],
     "admin.insights.average_session": ["Durée moyenne d’une session"],
     "admin.insights.bad_range": [
       "Choisissez un premier jour antérieur au dernier, avec au plus un an d’écart."
@@ -14368,7 +14386,12 @@
     "admin.insights.kinds.place": ["Lieux"],
     "admin.insights.kinds.session": ["Sessions"],
     "admin.insights.locales": ["Langues des téléphones"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": [
+      "Téléphones qui ont installé l’application pendant ces jours."
+    ],
+    "admin.insights.next_month": ["Mois suivant"],
     "admin.insights.no_app": [
       "Aucune utilisation de l’application comptée pendant ces jours. Les chiffres arrivent quand des téléphones ouvrent l’application avec le comptage activé."
     ],
@@ -14378,6 +14401,7 @@
     "admin.insights.no_installs": ["Aucune installation pour l’instant."],
     "admin.insights.no_items": ["Rien n’a été consulté ni mis en favori pendant ces jours."],
     "admin.insights.no_locales": ["Aucune page vue avec sa langue sur ces jours."],
+    "admin.insights.no_match": ["Rien ne correspond à la recherche."],
     "admin.insights.no_notifications": ["Aucune notification envoyée pendant ces jours."],
     "admin.insights.no_pages": ["Aucune page du site consultée pendant ces jours."],
     "admin.insights.no_partners": ["L’événement n’a aucun partenaire."],
@@ -14427,9 +14451,14 @@
     "admin.insights.period.last30": ["30 derniers jours"],
     "admin.insights.period.last7": ["7 derniers jours"],
     "admin.insights.period.last90": ["90 derniers jours"],
+    "admin.insights.period.short12_months": ["12 m"],
+    "admin.insights.period.short30": ["30 j"],
+    "admin.insights.period.short7": ["7 j"],
+    "admin.insights.period.short90": ["90 j"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Plateformes"],
+    "admin.insights.previous_month": ["Mois précédent"],
     "admin.insights.promos_by_slot": ["Par emplacement"],
     "admin.insights.promos_by_slot_help": [
       "Les mêmes chiffres, répartis selon l’emplacement où la bannière s’est affichée. Une bannière vue à deux emplacements dans une même vue compte une fois dans chacun."
@@ -14481,6 +14510,7 @@
     "admin.insights.report.title": ["Rapport partenaire"],
     "admin.insights.report_of": ["Rapport de ", ["name"]],
     "admin.insights.screens": ["Écrans de l’application"],
+    "admin.insights.search": ["Rechercher"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sessions"],
     "admin.insights.sessions_by_hour": ["Sessions par heure de la journée"],
@@ -14490,7 +14520,7 @@
     "admin.insights.sessions_help": [
       "Chaque ouverture de l’application. Revenir dans les 30 secondes prolonge la même session."
     ],
-    "admin.insights.sessions_per_day": ["Sessions par jour"],
+    "admin.insights.shown_of": [["shown"], " sur ", ["total"]],
     "admin.insights.splits_help": [
       "D’après les installations telles qu’elles sont aujourd’hui, y compris celles qui ont désactivé le comptage."
     ],
@@ -14506,7 +14536,12 @@
     "admin.insights.tabs": ["Parties des statistiques"],
     "admin.insights.to": ["Au"],
     "admin.insights.untitled": ["Sans titre"],
+    "admin.insights.users_per_day": ["Utilisateurs par jour"],
+    "admin.insights.users_per_day_help": [
+      "Téléphones qui ont ouvert l’application un jour donné, en moyenne sur ces jours."
+    ],
     "admin.insights.versions": ["Versions de l’application"],
+    "admin.insights.view_all": ["Tout afficher (", ["count"], ")"],
     "admin.insights.web.browsers": ["Navigateurs"],
     "admin.insights.web.countries": ["Pays"],
     "admin.insights.web.countries_help": [
@@ -14523,7 +14558,6 @@
     "admin.insights.web.other_family": ["Autre"],
     "admin.insights.web.other_paths": ["Autres chemins"],
     "admin.insights.web.page_views": ["Pages vues"],
-    "admin.insights.web.page_views_per_day": ["Pages vues par jour"],
     "admin.insights.web.paths": ["Pages par chemin"],
     "admin.insights.web.paths_help": [
       "Chaque adresse ouverte par les visiteurs, sans ce qui suit un ? ou un #. Une page de détail compte ici par sa propre adresse, et sous la page dont elle dépend dans l’onglet Contenu. Le site garde ",
@@ -24840,8 +24874,10 @@
     "admin.import.unmapped": ["No importado"],
     "admin.import.uploading": ["Leyendo el archivo…"],
     "admin.import.value": ["Valor"],
+    "admin.insights.about": ["Acerca de ", ["label"]],
     "admin.insights.app_map_opens": ["Aperturas del mapa en la app"],
     "admin.insights.app_ticket_clicks": ["Clics en entradas en la app"],
+    "admin.insights.apply": ["Aplicar"],
     "admin.insights.average_session": ["Sesión media"],
     "admin.insights.bad_range": [
       "Elige un primer día anterior al último, con un año de diferencia como máximo."
@@ -24948,7 +24984,10 @@
     "admin.insights.kinds.place": ["Lugares"],
     "admin.insights.kinds.session": ["Sesiones"],
     "admin.insights.locales": ["Idiomas de los teléfonos"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": ["Teléfonos que instalaron la app en estos días."],
+    "admin.insights.next_month": ["Mes siguiente"],
     "admin.insights.no_app": [
       "No se ha contado ningún uso de la app en estos días. Los recuentos llegan cuando los teléfonos abren la app con el recuento activado."
     ],
@@ -24958,6 +24997,7 @@
     "admin.insights.no_installs": ["Aún no hay instalaciones."],
     "admin.insights.no_items": ["No se vio ni guardó nada en estos días."],
     "admin.insights.no_locales": ["Ninguna página vista con su idioma en estos días."],
+    "admin.insights.no_match": ["Nada coincide con la búsqueda."],
     "admin.insights.no_notifications": ["No se envió ninguna notificación en estos días."],
     "admin.insights.no_pages": ["No se vio ninguna página de la web en estos días."],
     "admin.insights.no_partners": ["El evento no tiene patrocinadores."],
@@ -25007,9 +25047,14 @@
     "admin.insights.period.last30": ["Últimos 30 días"],
     "admin.insights.period.last7": ["Últimos 7 días"],
     "admin.insights.period.last90": ["Últimos 90 días"],
+    "admin.insights.period.short12_months": ["12 m"],
+    "admin.insights.period.short30": ["30 d"],
+    "admin.insights.period.short7": ["7 d"],
+    "admin.insights.period.short90": ["90 d"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Plataformas"],
+    "admin.insights.previous_month": ["Mes anterior"],
     "admin.insights.promos_by_slot": ["Por lugar"],
     "admin.insights.promos_by_slot_help": [
       "Las mismas cifras, divididas por el lugar donde se mostró el banner. Un banner visto en dos lugares en una misma vista cuenta una vez en cada uno."
@@ -25061,6 +25106,7 @@
     "admin.insights.report.title": ["Informe del patrocinador"],
     "admin.insights.report_of": ["Informe de ", ["name"]],
     "admin.insights.screens": ["Pantallas de la app"],
+    "admin.insights.search": ["Buscar"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sesiones"],
     "admin.insights.sessions_by_hour": ["Sesiones por hora del día"],
@@ -25070,7 +25116,7 @@
     "admin.insights.sessions_help": [
       "Cada vez que se abrió la app. Volver en menos de 30 segundos continúa la misma sesión."
     ],
-    "admin.insights.sessions_per_day": ["Sesiones por día"],
+    "admin.insights.shown_of": [["shown"], " de ", ["total"]],
     "admin.insights.splits_help": [
       "Según las instalaciones tal como están ahora, incluidas las que desactivaron el recuento."
     ],
@@ -25086,7 +25132,12 @@
     "admin.insights.tabs": ["Partes de las estadísticas"],
     "admin.insights.to": ["Hasta"],
     "admin.insights.untitled": ["Sin título"],
+    "admin.insights.users_per_day": ["Usuarios por día"],
+    "admin.insights.users_per_day_help": [
+      "Teléfonos que abrieron la app en un día, de media en estos días."
+    ],
     "admin.insights.versions": ["Versiones de la app"],
+    "admin.insights.view_all": ["Ver los ", ["count"]],
     "admin.insights.web.browsers": ["Navegadores"],
     "admin.insights.web.countries": ["Países"],
     "admin.insights.web.countries_help": [
@@ -25103,7 +25154,6 @@
     "admin.insights.web.other_family": ["Otro"],
     "admin.insights.web.other_paths": ["Otras rutas"],
     "admin.insights.web.page_views": ["Páginas vistas"],
-    "admin.insights.web.page_views_per_day": ["Páginas vistas por día"],
     "admin.insights.web.paths": ["Páginas por ruta"],
     "admin.insights.web.paths_help": [
       "Cada dirección que abrieron los visitantes, sin lo que sigue a un ? o un #. Una página de detalle cuenta aquí por su propia dirección, y bajo la página de la que depende en la pestaña Contenido. El sitio guarda ",
@@ -35377,8 +35427,10 @@
     "admin.import.unmapped": ["Nicht importiert"],
     "admin.import.uploading": ["Datei wird gelesen …"],
     "admin.import.value": ["Wert"],
+    "admin.insights.about": ["Über ", ["label"]],
     "admin.insights.app_map_opens": ["Kartenaufrufe in der App"],
     "admin.insights.app_ticket_clicks": ["Ticket-Klicks in der App"],
+    "admin.insights.apply": ["Anwenden"],
     "admin.insights.average_session": ["Durchschnittliche Sitzung"],
     "admin.insights.bad_range": [
       "Wählen Sie einen ersten Tag vor dem letzten, höchstens ein Jahr auseinander."
@@ -35484,7 +35536,12 @@
     "admin.insights.kinds.place": ["Orte"],
     "admin.insights.kinds.session": ["Programmpunkte"],
     "admin.insights.locales": ["Sprachen der Telefone"],
+    "admin.insights.minutes": [["minutes"], " Min."],
     "admin.insights.minutes_seconds": [["minutes"], " Min. ", ["seconds"], " Sek."],
+    "admin.insights.new_installs_help": [
+      "Telefone, auf denen die App in diesen Tagen installiert wurde."
+    ],
+    "admin.insights.next_month": ["Nächster Monat"],
     "admin.insights.no_app": [
       "An diesen Tagen wurde keine App-Nutzung gezählt. Zahlen kommen an, wenn Telefone die App mit eingeschaltetem Zählen öffnen."
     ],
@@ -35494,6 +35551,7 @@
     "admin.insights.no_installs": ["Noch keine Installation."],
     "admin.insights.no_items": ["An diesen Tagen wurde nichts angesehen oder gespeichert."],
     "admin.insights.no_locales": ["An diesen Tagen keine Seitenaufrufe mit ihrer Sprache."],
+    "admin.insights.no_match": ["Nichts entspricht der Suche."],
     "admin.insights.no_notifications": ["An diesen Tagen wurde keine Benachrichtigung gesendet."],
     "admin.insights.no_pages": ["An diesen Tagen wurde keine Seite der Website aufgerufen."],
     "admin.insights.no_partners": ["Die Veranstaltung hat keine Partner."],
@@ -35543,9 +35601,14 @@
     "admin.insights.period.last30": ["Letzte 30 Tage"],
     "admin.insights.period.last7": ["Letzte 7 Tage"],
     "admin.insights.period.last90": ["Letzte 90 Tage"],
+    "admin.insights.period.short12_months": ["12 M"],
+    "admin.insights.period.short30": ["30 T"],
+    "admin.insights.period.short7": ["7 T"],
+    "admin.insights.period.short90": ["90 T"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Plattformen"],
+    "admin.insights.previous_month": ["Vorheriger Monat"],
     "admin.insights.promos_by_slot": ["Nach Platz"],
     "admin.insights.promos_by_slot_help": [
       "Dieselben Zahlen, aufgeteilt nach dem Platz, an dem das Banner erschien. Ein Banner, das in einer Ansicht an zwei Plätzen gesehen wurde, zählt an jedem einmal."
@@ -35597,6 +35660,7 @@
     "admin.insights.report.title": ["Partnerbericht"],
     "admin.insights.report_of": ["Bericht für ", ["name"]],
     "admin.insights.screens": ["Ansichten der App"],
+    "admin.insights.search": ["Suchen"],
     "admin.insights.seconds": [["seconds"], " Sek."],
     "admin.insights.sessions": ["Sitzungen"],
     "admin.insights.sessions_by_hour": ["Sitzungen nach Tageszeit"],
@@ -35606,7 +35670,7 @@
     "admin.insights.sessions_help": [
       "Jedes Öffnen der App. Wer innerhalb von 30 Sekunden zurückkehrt, setzt dieselbe Sitzung fort."
     ],
-    "admin.insights.sessions_per_day": ["Sitzungen pro Tag"],
+    "admin.insights.shown_of": [["shown"], " von ", ["total"]],
     "admin.insights.splits_help": [
       "Aus den Installationen, wie sie jetzt sind, einschließlich derer, die das Zählen ausgeschaltet haben."
     ],
@@ -35622,7 +35686,12 @@
     "admin.insights.tabs": ["Bereiche der Statistiken"],
     "admin.insights.to": ["Bis"],
     "admin.insights.untitled": ["Ohne Titel"],
+    "admin.insights.users_per_day": ["Nutzer pro Tag"],
+    "admin.insights.users_per_day_help": [
+      "Telefone, die die App an einem Tag geöffnet haben, im Durchschnitt dieser Tage."
+    ],
     "admin.insights.versions": ["App-Versionen"],
+    "admin.insights.view_all": ["Alle ", ["count"], " anzeigen"],
     "admin.insights.web.browsers": ["Browser"],
     "admin.insights.web.countries": ["Länder"],
     "admin.insights.web.countries_help": [
@@ -35639,7 +35708,6 @@
     "admin.insights.web.other_family": ["Andere"],
     "admin.insights.web.other_paths": ["Andere Pfade"],
     "admin.insights.web.page_views": ["Seitenaufrufe"],
-    "admin.insights.web.page_views_per_day": ["Seitenaufrufe pro Tag"],
     "admin.insights.web.paths": ["Seiten nach Pfad"],
     "admin.insights.web.paths_help": [
       "Jede von Besuchern geöffnete Adresse, ohne das, was auf ein ? oder ein # folgt. Eine Detailseite zählt hier mit ihrer eigenen Adresse und im Tab Inhalte unter der Seite, zu der sie gehört. Die Website behält ",
@@ -45970,8 +46038,10 @@
     "admin.import.unmapped": ["Non importato"],
     "admin.import.uploading": ["Lettura del file…"],
     "admin.import.value": ["Valore"],
+    "admin.insights.about": ["Informazioni su ", ["label"]],
     "admin.insights.app_map_opens": ["Aperture della mappa nell’app"],
     "admin.insights.app_ticket_clicks": ["Clic sui biglietti nell’app"],
+    "admin.insights.apply": ["Applica"],
     "admin.insights.average_session": ["Sessione media"],
     "admin.insights.bad_range": [
       "Scegli un primo giorno precedente all’ultimo, a non più di un anno di distanza."
@@ -46078,7 +46148,10 @@
     "admin.insights.kinds.place": ["Luoghi"],
     "admin.insights.kinds.session": ["Sessioni"],
     "admin.insights.locales": ["Lingue dei telefoni"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": ["Telefoni che hanno installato l’app in questi giorni."],
+    "admin.insights.next_month": ["Mese successivo"],
     "admin.insights.no_app": [
       "Nessun utilizzo dell’app conteggiato in questi giorni. I conteggi arrivano quando i telefoni aprono l’app con il conteggio attivo."
     ],
@@ -46090,6 +46163,7 @@
     "admin.insights.no_locales": [
       "Nessuna visualizzazione di pagina con la sua lingua in questi giorni."
     ],
+    "admin.insights.no_match": ["Nessun risultato per la ricerca."],
     "admin.insights.no_notifications": ["Nessuna notifica inviata in questi giorni."],
     "admin.insights.no_pages": ["Nessuna pagina del sito visualizzata in questi giorni."],
     "admin.insights.no_partners": ["L’evento non ha partner."],
@@ -46143,9 +46217,14 @@
     "admin.insights.period.last30": ["Ultimi 30 giorni"],
     "admin.insights.period.last7": ["Ultimi 7 giorni"],
     "admin.insights.period.last90": ["Ultimi 90 giorni"],
+    "admin.insights.period.short12_months": ["12 m"],
+    "admin.insights.period.short30": ["30 g"],
+    "admin.insights.period.short7": ["7 g"],
+    "admin.insights.period.short90": ["90 g"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Piattaforme"],
+    "admin.insights.previous_month": ["Mese precedente"],
     "admin.insights.promos_by_slot": ["Per posizione"],
     "admin.insights.promos_by_slot_help": [
       "Gli stessi numeri, suddivisi per la posizione in cui è apparso il banner. Un banner visto in due posizioni nella stessa visualizzazione conta una volta in ciascuna."
@@ -46197,6 +46276,7 @@
     "admin.insights.report.title": ["Report partner"],
     "admin.insights.report_of": ["Report di ", ["name"]],
     "admin.insights.screens": ["Schermate dell’app"],
+    "admin.insights.search": ["Cerca"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sessioni"],
     "admin.insights.sessions_by_hour": ["Sessioni per ora del giorno"],
@@ -46206,7 +46286,7 @@
     "admin.insights.sessions_help": [
       "Ogni apertura dell’app. Tornare entro 30 secondi prosegue la stessa sessione."
     ],
-    "admin.insights.sessions_per_day": ["Sessioni per giorno"],
+    "admin.insights.shown_of": [["shown"], " di ", ["total"]],
     "admin.insights.splits_help": [
       "Dalle installazioni così come sono adesso, comprese quelle che hanno disattivato il conteggio."
     ],
@@ -46222,7 +46302,12 @@
     "admin.insights.tabs": ["Sezioni delle statistiche"],
     "admin.insights.to": ["Al"],
     "admin.insights.untitled": ["Senza titolo"],
+    "admin.insights.users_per_day": ["Utenti al giorno"],
+    "admin.insights.users_per_day_help": [
+      "Telefoni che hanno aperto l’app in un giorno, in media su questi giorni."
+    ],
     "admin.insights.versions": ["Versioni dell’app"],
+    "admin.insights.view_all": ["Mostra tutti (", ["count"], ")"],
     "admin.insights.web.browsers": ["Browser"],
     "admin.insights.web.countries": ["Paesi"],
     "admin.insights.web.countries_help": [
@@ -46239,7 +46324,6 @@
     "admin.insights.web.other_family": ["Altro"],
     "admin.insights.web.other_paths": ["Altri percorsi"],
     "admin.insights.web.page_views": ["Visualizzazioni di pagina"],
-    "admin.insights.web.page_views_per_day": ["Visualizzazioni di pagina per giorno"],
     "admin.insights.web.paths": ["Pagine per percorso"],
     "admin.insights.web.paths_help": [
       "Ogni indirizzo aperto dai visitatori, senza ciò che segue un ? o un #. Una pagina di dettaglio conta qui con il suo indirizzo, e sotto la pagina a cui appartiene nella scheda Contenuti. Il sito conserva ",
@@ -56464,8 +56548,10 @@
     "admin.import.unmapped": ["Niet geïmporteerd"],
     "admin.import.uploading": ["Bestand lezen…"],
     "admin.import.value": ["Waarde"],
+    "admin.insights.about": ["Over ", ["label"]],
     "admin.insights.app_map_opens": ["Kaart geopend in de app"],
     "admin.insights.app_ticket_clicks": ["Ticketklikken in de app"],
+    "admin.insights.apply": ["Toepassen"],
     "admin.insights.average_session": ["Gemiddelde sessie"],
     "admin.insights.bad_range": [
       "Kies een eerste dag vóór de laatste, hoogstens een jaar uit elkaar."
@@ -56571,7 +56657,12 @@
     "admin.insights.kinds.place": ["Locaties"],
     "admin.insights.kinds.session": ["Sessies"],
     "admin.insights.locales": ["Talen van telefoons"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": [
+      "Telefoons die de app in deze dagen hebben geïnstalleerd."
+    ],
+    "admin.insights.next_month": ["Volgende maand"],
     "admin.insights.no_app": [
       "Geen app-gebruik geteld in deze dagen. Tellingen komen binnen wanneer telefoons de app openen terwijl tellen aanstaat."
     ],
@@ -56581,6 +56672,7 @@
     "admin.insights.no_installs": ["Nog geen installaties."],
     "admin.insights.no_items": ["Niets bekeken of bewaard in deze dagen."],
     "admin.insights.no_locales": ["Geen paginaweergave met haar taal op deze dagen."],
+    "admin.insights.no_match": ["Niets komt overeen met de zoekopdracht."],
     "admin.insights.no_notifications": ["Geen meldingen verstuurd in deze dagen."],
     "admin.insights.no_pages": ["Geen pagina van de website bekeken in deze dagen."],
     "admin.insights.no_partners": ["Het evenement heeft geen partners."],
@@ -56630,9 +56722,14 @@
     "admin.insights.period.last30": ["Afgelopen 30 dagen"],
     "admin.insights.period.last7": ["Afgelopen 7 dagen"],
     "admin.insights.period.last90": ["Afgelopen 90 dagen"],
+    "admin.insights.period.short12_months": ["12 m"],
+    "admin.insights.period.short30": ["30 d"],
+    "admin.insights.period.short7": ["7 d"],
+    "admin.insights.period.short90": ["90 d"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Platforms"],
+    "admin.insights.previous_month": ["Vorige maand"],
     "admin.insights.promos_by_slot": ["Per plaats"],
     "admin.insights.promos_by_slot_help": [
       "Dezelfde cijfers, verdeeld naar de plaats waar de banner stond. Een banner die in één weergave op twee plaatsen werd gezien, telt op elke plaats één keer."
@@ -56684,6 +56781,7 @@
     "admin.insights.report.title": ["Partnerrapport"],
     "admin.insights.report_of": ["Rapport van ", ["name"]],
     "admin.insights.screens": ["App-schermen"],
+    "admin.insights.search": ["Zoeken"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sessies"],
     "admin.insights.sessions_by_hour": ["Sessies per uur van de dag"],
@@ -56693,7 +56791,7 @@
     "admin.insights.sessions_help": [
       "Elke keer dat de app werd geopend. Wie binnen 30 seconden terugkomt, zet dezelfde sessie voort."
     ],
-    "admin.insights.sessions_per_day": ["Sessies per dag"],
+    "admin.insights.shown_of": [["shown"], " van ", ["total"]],
     "admin.insights.splits_help": [
       "Op basis van de installaties zoals ze nu zijn, ook die waarbij tellen is uitgezet."
     ],
@@ -56709,7 +56807,12 @@
     "admin.insights.tabs": ["Onderdelen van de statistieken"],
     "admin.insights.to": ["Tot"],
     "admin.insights.untitled": ["Zonder titel"],
+    "admin.insights.users_per_day": ["Gebruikers per dag"],
+    "admin.insights.users_per_day_help": [
+      "Telefoons die de app op een dag openden, gemiddeld over deze dagen."
+    ],
     "admin.insights.versions": ["App-versies"],
+    "admin.insights.view_all": ["Alle ", ["count"], " bekijken"],
     "admin.insights.web.browsers": ["Browsers"],
     "admin.insights.web.countries": ["Landen"],
     "admin.insights.web.countries_help": [
@@ -56726,7 +56829,6 @@
     "admin.insights.web.other_family": ["Overig"],
     "admin.insights.web.other_paths": ["Overige paden"],
     "admin.insights.web.page_views": ["Paginaweergaven"],
-    "admin.insights.web.page_views_per_day": ["Paginaweergaven per dag"],
     "admin.insights.web.paths": ["Pagina’s per pad"],
     "admin.insights.web.paths_help": [
       "Elk adres dat bezoekers openden, zonder wat na een ? of een # komt. Een detailpagina telt hier met haar eigen adres, en onder de pagina waar ze bij hoort in het tabblad Inhoud. De site houdt ",
@@ -66948,8 +67050,10 @@
     "admin.import.unmapped": ["Não importado"],
     "admin.import.uploading": ["A ler o ficheiro…"],
     "admin.import.value": ["Valor"],
+    "admin.insights.about": ["Acerca de ", ["label"]],
     "admin.insights.app_map_opens": ["Aberturas do mapa na aplicação"],
     "admin.insights.app_ticket_clicks": ["Cliques em bilhetes na aplicação"],
+    "admin.insights.apply": ["Aplicar"],
     "admin.insights.average_session": ["Sessão média"],
     "admin.insights.bad_range": [
       "Escolha um primeiro dia anterior ao último, com no máximo um ano de diferença."
@@ -67056,7 +67160,10 @@
     "admin.insights.kinds.place": ["Locais"],
     "admin.insights.kinds.session": ["Sessões"],
     "admin.insights.locales": ["Idiomas dos telemóveis"],
+    "admin.insights.minutes": [["minutes"], " min"],
     "admin.insights.minutes_seconds": [["minutes"], " min ", ["seconds"], " s"],
+    "admin.insights.new_installs_help": ["Telemóveis que instalaram a aplicação nestes dias."],
+    "admin.insights.next_month": ["Mês seguinte"],
     "admin.insights.no_app": [
       "Nenhuma utilização da aplicação contada nestes dias. As contagens chegam quando os telemóveis abrem a aplicação com a contagem ativada."
     ],
@@ -67066,6 +67173,7 @@
     "admin.insights.no_installs": ["Ainda sem instalações."],
     "admin.insights.no_items": ["Nada foi visto nem guardado nestes dias."],
     "admin.insights.no_locales": ["Nenhuma visualização de página com o seu idioma nestes dias."],
+    "admin.insights.no_match": ["Nada corresponde à pesquisa."],
     "admin.insights.no_notifications": ["Nenhuma notificação enviada nestes dias."],
     "admin.insights.no_pages": ["Nenhuma página do site vista nestes dias."],
     "admin.insights.no_partners": ["O evento não tem parceiros."],
@@ -67115,9 +67223,14 @@
     "admin.insights.period.last30": ["Últimos 30 dias"],
     "admin.insights.period.last7": ["Últimos 7 dias"],
     "admin.insights.period.last90": ["Últimos 90 dias"],
+    "admin.insights.period.short12_months": ["12 m"],
+    "admin.insights.period.short30": ["30 d"],
+    "admin.insights.period.short7": ["7 d"],
+    "admin.insights.period.short90": ["90 d"],
     "admin.insights.platform.android": ["Android"],
     "admin.insights.platform.ios": ["iOS"],
     "admin.insights.platforms": ["Plataformas"],
+    "admin.insights.previous_month": ["Mês anterior"],
     "admin.insights.promos_by_slot": ["Por lugar"],
     "admin.insights.promos_by_slot_help": [
       "Os mesmos números, divididos pelo lugar onde o banner apareceu. Um banner visto em dois lugares numa mesma visualização conta uma vez em cada um."
@@ -67169,6 +67282,7 @@
     "admin.insights.report.title": ["Relatório do parceiro"],
     "admin.insights.report_of": ["Relatório de ", ["name"]],
     "admin.insights.screens": ["Ecrãs da aplicação"],
+    "admin.insights.search": ["Pesquisar"],
     "admin.insights.seconds": [["seconds"], " s"],
     "admin.insights.sessions": ["Sessões"],
     "admin.insights.sessions_by_hour": ["Sessões por hora do dia"],
@@ -67178,7 +67292,7 @@
     "admin.insights.sessions_help": [
       "Cada vez que a aplicação foi aberta. Voltar em menos de 30 segundos continua a mesma sessão."
     ],
-    "admin.insights.sessions_per_day": ["Sessões por dia"],
+    "admin.insights.shown_of": [["shown"], " de ", ["total"]],
     "admin.insights.splits_help": [
       "A partir das instalações tal como estão agora, incluindo as que desativaram a contagem."
     ],
@@ -67194,7 +67308,12 @@
     "admin.insights.tabs": ["Secções das estatísticas"],
     "admin.insights.to": ["A"],
     "admin.insights.untitled": ["Sem título"],
+    "admin.insights.users_per_day": ["Utilizadores por dia"],
+    "admin.insights.users_per_day_help": [
+      "Telemóveis que abriram a aplicação num dia, em média nestes dias."
+    ],
     "admin.insights.versions": ["Versões da aplicação"],
+    "admin.insights.view_all": ["Ver todos (", ["count"], ")"],
     "admin.insights.web.browsers": ["Navegadores"],
     "admin.insights.web.countries": ["Países"],
     "admin.insights.web.countries_help": [
@@ -67211,7 +67330,6 @@
     "admin.insights.web.other_family": ["Outro"],
     "admin.insights.web.other_paths": ["Outros caminhos"],
     "admin.insights.web.page_views": ["Visualizações de páginas"],
-    "admin.insights.web.page_views_per_day": ["Visualizações de páginas por dia"],
     "admin.insights.web.paths": ["Páginas por caminho"],
     "admin.insights.web.paths_help": [
       "Cada endereço que os visitantes abriram, sem o que se segue a um ? ou a um #. Uma página de detalhe conta aqui pelo seu próprio endereço, e sob a página a que pertence no separador Conteúdo. O site guarda ",
@@ -77868,8 +77986,10 @@
     "admin.import.unmapped": ["[Ñöţ îɱþöŕţéð one two]"],
     "admin.import.uploading": ["[Ŕéåðîñĝ ţĥé ƒîļé… one two]"],
     "admin.import.value": ["[Ṽåļûé one]"],
+    "admin.insights.about": ["[Åƀöûţ ", ["label"], " one]"],
     "admin.insights.app_map_opens": ["[Ṁåþ öþéñš îñ ţĥé åþþ one two three]"],
     "admin.insights.app_ticket_clicks": ["[Ţîçķéţ çļîçķš îñ ţĥé åþþ one two three]"],
+    "admin.insights.apply": ["[Åþþļý one]"],
     "admin.insights.average_session": ["[Åṽéŕåĝé šéššîöñ one two]"],
     "admin.insights.bad_range": [
       "[Çĥööšé å ƒîŕšţ ðåý ƀéƒöŕé ţĥé ļåšţ öñé, åţ ɱöšţ å ýéåŕ åþåŕţ. one two three four five six]"
@@ -77977,7 +78097,12 @@
     "admin.insights.kinds.place": ["[Þļåçéš one]"],
     "admin.insights.kinds.session": ["[Šéššîöñš one two]"],
     "admin.insights.locales": ["[Þĥöñé ļåñĝûåĝéš one two]"],
+    "admin.insights.minutes": ["[", ["minutes"], " ɱîñ one]"],
     "admin.insights.minutes_seconds": ["[", ["minutes"], " ɱîñ ", ["seconds"], " š one]"],
+    "admin.insights.new_installs_help": [
+      "[Þĥöñéš ţĥåţ îñšţåļļéð ţĥé åþþ îñ ţĥéšé ðåýš. one two three four]"
+    ],
+    "admin.insights.next_month": ["[Ñéẋţ ɱöñţĥ one two]"],
     "admin.insights.no_app": [
       "[Ñö åþþ ûšé çöûñţéð îñ ţĥéšé ðåýš. Çöûñţš åŕŕîṽé ŵĥéñ þĥöñéš öþéñ ţĥé åþþ ŵîţĥ çöûñţîñĝ öñ. one two three four five six seven eight]"
     ],
@@ -77989,6 +78114,7 @@
     "admin.insights.no_locales": [
       "[Ñö þåĝé ṽîéŵ ŵîţĥ îţš ļåñĝûåĝé îñ ţĥéšé ðåýš. one two three four]"
     ],
+    "admin.insights.no_match": ["[Ñöţĥîñĝ ɱåţçĥéš ţĥé šéåŕçĥ. one two three]"],
     "admin.insights.no_notifications": [
       "[Ñö ñöţîƒîçåţîöñ ŵåš šéñţ îñ ţĥéšé ðåýš. one two three four]"
     ],
@@ -78049,9 +78175,14 @@
     "admin.insights.period.last30": ["[Ļåšţ 30 ðåýš one two]"],
     "admin.insights.period.last7": ["[Ļåšţ 7 ðåýš one two]"],
     "admin.insights.period.last90": ["[Ļåšţ 90 ðåýš one two]"],
+    "admin.insights.period.short12_months": ["[12ɱ one]"],
+    "admin.insights.period.short30": ["[30ð one]"],
+    "admin.insights.period.short7": ["[7ð one]"],
+    "admin.insights.period.short90": ["[90ð one]"],
     "admin.insights.platform.android": ["[Åñðŕöîð one]"],
     "admin.insights.platform.ios": ["[îÖŠ one]"],
     "admin.insights.platforms": ["[Þļåţƒöŕɱš one two]"],
+    "admin.insights.previous_month": ["[Þŕéṽîöûš ɱöñţĥ one two]"],
     "admin.insights.promos_by_slot": ["[Ɓý þļåçé one two]"],
     "admin.insights.promos_by_slot_help": [
       "[Ţĥé šåɱé ñûɱƀéŕš, šþļîţ ƀý ŵĥéŕé ţĥé ƀåññéŕ šĥöŵéð. Å ƀåññéŕ šééñ îñ ţŵö þļåçéš îñ öñé ṽîéŵ çöûñţš öñçé îñ éåçĥ. one two three four five six seven eight nine ten]"
@@ -78104,6 +78235,7 @@
     "admin.insights.report.title": ["[Þåŕţñéŕ ŕéþöŕţ one two]"],
     "admin.insights.report_of": ["[Ŕéþöŕţ öƒ ", ["name"], " one two]"],
     "admin.insights.screens": ["[Åþþ šçŕééñš one two]"],
+    "admin.insights.search": ["[Šéåŕçĥ one]"],
     "admin.insights.seconds": ["[", ["seconds"], " š one]"],
     "admin.insights.sessions": ["[Šéššîöñš one two]"],
     "admin.insights.sessions_by_hour": ["[Šéššîöñš ƀý ĥöûŕ öƒ ţĥé ðåý one two three]"],
@@ -78113,7 +78245,7 @@
     "admin.insights.sessions_help": [
       "[Éåçĥ ţîɱé ţĥé åþþ ŵåš öþéñéð. Çöɱîñĝ ƀåçķ ŵîţĥîñ 30 šéçöñðš çöñţîñûéš ţĥé šåɱé šéššîöñ. one two three four five six seven eight]"
     ],
-    "admin.insights.sessions_per_day": ["[Šéššîöñš þéŕ ðåý one two]"],
+    "admin.insights.shown_of": ["[", ["shown"], " öƒ ", ["total"], " one]"],
     "admin.insights.splits_help": [
       "[Ƒŕöɱ ţĥé îñšţåļļš åš ţĥéý åŕé ñöŵ, îñçļûðîñĝ ţĥöšé ţĥåţ ţûŕñéð çöûñţîñĝ öƒƒ. one two three four five six seven]"
     ],
@@ -78129,7 +78261,12 @@
     "admin.insights.tabs": ["[Þåŕţš öƒ ţĥé îñšîĝĥţš one two three]"],
     "admin.insights.to": ["[Ţö one]"],
     "admin.insights.untitled": ["[Ûñţîţļéð one two]"],
+    "admin.insights.users_per_day": ["[Ûšéŕš þéŕ ðåý one two]"],
+    "admin.insights.users_per_day_help": [
+      "[Þĥöñéš ţĥåţ öþéñéð ţĥé åþþ öñ å ðåý, åṽéŕåĝéð öṽéŕ ţĥéšé ðåýš. one two three four five six]"
+    ],
     "admin.insights.versions": ["[Åþþ ṽéŕšîöñš one two]"],
+    "admin.insights.view_all": ["[Ṽîéŵ åļļ ", ["count"], " one two]"],
     "admin.insights.web.browsers": ["[Ɓŕöŵšéŕš one two]"],
     "admin.insights.web.countries": ["[Çöûñţŕîéš one two]"],
     "admin.insights.web.countries_help": [
@@ -78146,7 +78283,6 @@
     "admin.insights.web.other_family": ["[Öţĥéŕ one]"],
     "admin.insights.web.other_paths": ["[Öţĥéŕ þåţĥš one two]"],
     "admin.insights.web.page_views": ["[Þåĝé ṽîéŵš one two]"],
-    "admin.insights.web.page_views_per_day": ["[Þåĝé ṽîéŵš þéŕ ðåý one two three]"],
     "admin.insights.web.paths": ["[Þåĝéš ƀý þåţĥ one two]"],
     "admin.insights.web.paths_help": [
       "[Éåçĥ åððŕéšš ṽîšîţöŕš öþéñéð, ŵîţĥöûţ ŵĥåţ ƒöļļöŵš å ? öŕ å #. Å ðéţåîļ þåĝé çöûñţš ĥéŕé ƀý îţš öŵñ åððŕéšš, åñð ûñðéŕ ţĥé þåĝé îţ ļîṽéš ûñðéŕ îñ ţĥé Çöñţéñţ ţåƀ. Ţĥé šîţé ķééþš ",

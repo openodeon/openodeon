@@ -26,6 +26,14 @@ export const IN = {
   last12Months: msg("admin.insights.period.last12_months", "Last 12 months"),
   editionPeriod: msg("admin.insights.period.edition", "{name}: {dates}"),
   custom: msg("admin.insights.period.custom", "Chosen days"),
+  // The presets as the switch beside the days names them.
+  short7: msg("admin.insights.period.short7", "7d"),
+  short30: msg("admin.insights.period.short30", "30d"),
+  short90: msg("admin.insights.period.short90", "90d"),
+  short12Months: msg("admin.insights.period.short12_months", "12m"),
+  apply: msg("admin.insights.apply", "Apply"),
+  previousMonth: msg("admin.insights.previous_month", "Previous month"),
+  nextMonth: msg("admin.insights.next_month", "Next month"),
   from: msg("admin.insights.from", "From"),
   to: msg("admin.insights.to", "To"),
   badRange: msg(
@@ -35,12 +43,18 @@ export const IN = {
   // Shared.
   exportCsv: msg("admin.insights.export", "Export CSV"),
   exportNamed: msg("admin.insights.export_named", "Export {table} as CSV"),
+  about: msg("admin.insights.about", "About {label}"),
+  viewAll: msg("admin.insights.view_all", "View all {count}"),
+  search: msg("admin.insights.search", "Search"),
+  shownOf: msg("admin.insights.shown_of", "{shown} of {total}"),
+  noMatch: msg("admin.insights.no_match", "Nothing matches the search."),
   untitled: msg("admin.insights.untitled", "Untitled"),
   noValue: msg("admin.insights.no_value", "–"),
   day: msg("admin.insights.col.day", "Day"),
   share: msg("admin.insights.col.share", "Share"),
   minutesSeconds: msg("admin.insights.minutes_seconds", "{minutes} min {seconds} s"),
   seconds: msg("admin.insights.seconds", "{seconds} s"),
+  minutes: msg("admin.insights.minutes", "{minutes} min"),
   chartMax: msg("admin.insights.chart_max", "Highest: {value}"),
   chartSum: msg(
     "admin.insights.chart_sum",
@@ -63,6 +77,15 @@ export const IN = {
     "Each time the app was opened. Coming back within 30 seconds continues the same session.",
   ),
   averageSession: msg("admin.insights.average_session", "Average session"),
+  newInstallsHelp: msg(
+    "admin.insights.new_installs_help",
+    "Phones that installed the app in these days.",
+  ),
+  usersPerDay: msg("admin.insights.users_per_day", "Users per day"),
+  usersPerDayHelp: msg(
+    "admin.insights.users_per_day_help",
+    "Phones that opened the app on a day, averaged over these days.",
+  ),
   perActive: msg("admin.insights.per_active", "Sessions per user and day"),
   perActiveHelp: msg(
     "admin.insights.per_active_help",
@@ -81,7 +104,6 @@ export const IN = {
   ),
   appTicketClicks: msg("admin.insights.app_ticket_clicks", "Ticket clicks in the app"),
   appMapOpens: msg("admin.insights.app_map_opens", "Map opens in the app"),
-  sessionsPerDay: msg("admin.insights.sessions_per_day", "Sessions per day"),
   sessionsByHour: msg("admin.insights.sessions_by_hour", "Sessions by hour of the day"),
   sessionsByHourHelp: msg(
     "admin.insights.sessions_by_hour_help",
@@ -250,7 +272,6 @@ export const IN = {
   ),
   webTicketClicks: msg("admin.insights.web.ticket_clicks", "Ticket clicks"),
   webMapOpens: msg("admin.insights.web.map_opens", "Map opens"),
-  pageViewsPerDay: msg("admin.insights.web.page_views_per_day", "Page views per day"),
   referrers: msg("admin.insights.web.referrers", "Where visitors came from"),
   referrersHelp: msg(
     "admin.insights.web.referrers_help",

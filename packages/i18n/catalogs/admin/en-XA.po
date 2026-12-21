@@ -6529,11 +6529,17 @@ msgstr "[Ŕéåðîñĝ ţĥé ƒîļé… one two]"
 msgid "admin.import.value"
 msgstr "[Ṽåļûé one]"
 
+msgid "admin.insights.about"
+msgstr "[Åƀöûţ {label} one]"
+
 msgid "admin.insights.app_map_opens"
 msgstr "[Ṁåþ öþéñš îñ ţĥé åþþ one two three]"
 
 msgid "admin.insights.app_ticket_clicks"
 msgstr "[Ţîçķéţ çļîçķš îñ ţĥé åþþ one two three]"
+
+msgid "admin.insights.apply"
+msgstr "[Åþþļý one]"
 
 msgid "admin.insights.average_session"
 msgstr "[Åṽéŕåĝé šéššîöñ one two]"
@@ -6778,8 +6784,17 @@ msgstr "[Šéššîöñš one two]"
 msgid "admin.insights.locales"
 msgstr "[Þĥöñé ļåñĝûåĝéš one two]"
 
+msgid "admin.insights.minutes"
+msgstr "[{minutes} ɱîñ one]"
+
 msgid "admin.insights.minutes_seconds"
 msgstr "[{minutes} ɱîñ {seconds} š one]"
+
+msgid "admin.insights.new_installs_help"
+msgstr "[Þĥöñéš ţĥåţ îñšţåļļéð ţĥé åþþ îñ ţĥéšé ðåýš. one two three four]"
+
+msgid "admin.insights.next_month"
+msgstr "[Ñéẋţ ɱöñţĥ one two]"
 
 msgid "admin.insights.no_app"
 msgstr "[Ñö åþþ ûšé çöûñţéð îñ ţĥéšé ðåýš. Çöûñţš åŕŕîṽé ŵĥéñ þĥöñéš öþéñ ţĥé åþþ ŵîţĥ çöûñţîñĝ öñ. one two three four five six seven eight]"
@@ -6795,6 +6810,9 @@ msgstr "[Ñöţĥîñĝ ŵåš ṽîéŵéð öŕ šåṽéð îñ ţĥéšé ð
 
 msgid "admin.insights.no_locales"
 msgstr "[Ñö þåĝé ṽîéŵ ŵîţĥ îţš ļåñĝûåĝé îñ ţĥéšé ðåýš. one two three four]"
+
+msgid "admin.insights.no_match"
+msgstr "[Ñöţĥîñĝ ɱåţçĥéš ţĥé šéåŕçĥ. one two three]"
 
 msgid "admin.insights.no_notifications"
 msgstr "[Ñö ñöţîƒîçåţîöñ ŵåš šéñţ îñ ţĥéšé ðåýš. one two three four]"
@@ -6877,6 +6895,18 @@ msgstr "[Ļåšţ 7 ðåýš one two]"
 msgid "admin.insights.period.last90"
 msgstr "[Ļåšţ 90 ðåýš one two]"
 
+msgid "admin.insights.period.short12_months"
+msgstr "[12ɱ one]"
+
+msgid "admin.insights.period.short30"
+msgstr "[30ð one]"
+
+msgid "admin.insights.period.short7"
+msgstr "[7ð one]"
+
+msgid "admin.insights.period.short90"
+msgstr "[90ð one]"
+
 msgid "admin.insights.platform.android"
 msgstr "[Åñðŕöîð one]"
 
@@ -6885,6 +6915,9 @@ msgstr "[îÖŠ one]"
 
 msgid "admin.insights.platforms"
 msgstr "[Þļåţƒöŕɱš one two]"
+
+msgid "admin.insights.previous_month"
+msgstr "[Þŕéṽîöûš ɱöñţĥ one two]"
 
 msgid "admin.insights.promos_by_slot"
 msgstr "[Ɓý þļåçé one two]"
@@ -6970,6 +7003,9 @@ msgstr "[Ŕéþöŕţ öƒ {name} one two]"
 msgid "admin.insights.screens"
 msgstr "[Åþþ šçŕééñš one two]"
 
+msgid "admin.insights.search"
+msgstr "[Šéåŕçĥ one]"
+
 msgid "admin.insights.seconds"
 msgstr "[{seconds} š one]"
 
@@ -6985,8 +7021,8 @@ msgstr "[Åļļ ţĥé ðåýš åððéð ûþ, ƀý ţĥé ĥöûŕ å šéš�
 msgid "admin.insights.sessions_help"
 msgstr "[Éåçĥ ţîɱé ţĥé åþþ ŵåš öþéñéð. Çöɱîñĝ ƀåçķ ŵîţĥîñ 30 šéçöñðš çöñţîñûéš ţĥé šåɱé šéššîöñ. one two three four five six seven eight]"
 
-msgid "admin.insights.sessions_per_day"
-msgstr "[Šéššîöñš þéŕ ðåý one two]"
+msgid "admin.insights.shown_of"
+msgstr "[{shown} öƒ {total} one]"
 
 msgid "admin.insights.splits_help"
 msgstr "[Ƒŕöɱ ţĥé îñšţåļļš åš ţĥéý åŕé ñöŵ, îñçļûðîñĝ ţĥöšé ţĥåţ ţûŕñéð çöûñţîñĝ öƒƒ. one two three four five six seven]"
@@ -7027,8 +7063,17 @@ msgstr "[Ţö one]"
 msgid "admin.insights.untitled"
 msgstr "[Ûñţîţļéð one two]"
 
+msgid "admin.insights.users_per_day"
+msgstr "[Ûšéŕš þéŕ ðåý one two]"
+
+msgid "admin.insights.users_per_day_help"
+msgstr "[Þĥöñéš ţĥåţ öþéñéð ţĥé åþþ öñ å ðåý, åṽéŕåĝéð öṽéŕ ţĥéšé ðåýš. one two three four five six]"
+
 msgid "admin.insights.versions"
 msgstr "[Åþþ ṽéŕšîöñš one two]"
+
+msgid "admin.insights.view_all"
+msgstr "[Ṽîéŵ åļļ {count} one two]"
 
 msgid "admin.insights.web.browsers"
 msgstr "[Ɓŕöŵšéŕš one two]"
@@ -7071,9 +7116,6 @@ msgstr "[Öţĥéŕ þåţĥš one two]"
 
 msgid "admin.insights.web.page_views"
 msgstr "[Þåĝé ṽîéŵš one two]"
-
-msgid "admin.insights.web.page_views_per_day"
-msgstr "[Þåĝé ṽîéŵš þéŕ ðåý one two three]"
 
 msgid "admin.insights.web.paths"
 msgstr "[Þåĝéš ƀý þåţĥ one two]"

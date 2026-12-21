@@ -6529,11 +6529,17 @@ msgstr "Bestand lezen…"
 msgid "admin.import.value"
 msgstr "Waarde"
 
+msgid "admin.insights.about"
+msgstr "Over {label}"
+
 msgid "admin.insights.app_map_opens"
 msgstr "Kaart geopend in de app"
 
 msgid "admin.insights.app_ticket_clicks"
 msgstr "Ticketklikken in de app"
+
+msgid "admin.insights.apply"
+msgstr "Toepassen"
 
 msgid "admin.insights.average_session"
 msgstr "Gemiddelde sessie"
@@ -6778,8 +6784,17 @@ msgstr "Sessies"
 msgid "admin.insights.locales"
 msgstr "Talen van telefoons"
 
+msgid "admin.insights.minutes"
+msgstr "{minutes} min"
+
 msgid "admin.insights.minutes_seconds"
 msgstr "{minutes} min {seconds} s"
+
+msgid "admin.insights.new_installs_help"
+msgstr "Telefoons die de app in deze dagen hebben geïnstalleerd."
+
+msgid "admin.insights.next_month"
+msgstr "Volgende maand"
 
 msgid "admin.insights.no_app"
 msgstr "Geen app-gebruik geteld in deze dagen. Tellingen komen binnen wanneer telefoons de app openen terwijl tellen aanstaat."
@@ -6795,6 +6810,9 @@ msgstr "Niets bekeken of bewaard in deze dagen."
 
 msgid "admin.insights.no_locales"
 msgstr "Geen paginaweergave met haar taal op deze dagen."
+
+msgid "admin.insights.no_match"
+msgstr "Niets komt overeen met de zoekopdracht."
 
 msgid "admin.insights.no_notifications"
 msgstr "Geen meldingen verstuurd in deze dagen."
@@ -6877,6 +6895,18 @@ msgstr "Afgelopen 7 dagen"
 msgid "admin.insights.period.last90"
 msgstr "Afgelopen 90 dagen"
 
+msgid "admin.insights.period.short12_months"
+msgstr "12 m"
+
+msgid "admin.insights.period.short30"
+msgstr "30 d"
+
+msgid "admin.insights.period.short7"
+msgstr "7 d"
+
+msgid "admin.insights.period.short90"
+msgstr "90 d"
+
 msgid "admin.insights.platform.android"
 msgstr "Android"
 
@@ -6885,6 +6915,9 @@ msgstr "iOS"
 
 msgid "admin.insights.platforms"
 msgstr "Platforms"
+
+msgid "admin.insights.previous_month"
+msgstr "Vorige maand"
 
 msgid "admin.insights.promos_by_slot"
 msgstr "Per plaats"
@@ -6970,6 +7003,9 @@ msgstr "Rapport van {name}"
 msgid "admin.insights.screens"
 msgstr "App-schermen"
 
+msgid "admin.insights.search"
+msgstr "Zoeken"
+
 msgid "admin.insights.seconds"
 msgstr "{seconds} s"
 
@@ -6985,8 +7021,8 @@ msgstr "Alle dagen opgeteld, per uur waarin een sessie begon."
 msgid "admin.insights.sessions_help"
 msgstr "Elke keer dat de app werd geopend. Wie binnen 30 seconden terugkomt, zet dezelfde sessie voort."
 
-msgid "admin.insights.sessions_per_day"
-msgstr "Sessies per dag"
+msgid "admin.insights.shown_of"
+msgstr "{shown} van {total}"
 
 msgid "admin.insights.splits_help"
 msgstr "Op basis van de installaties zoals ze nu zijn, ook die waarbij tellen is uitgezet."
@@ -7027,8 +7063,17 @@ msgstr "Tot"
 msgid "admin.insights.untitled"
 msgstr "Zonder titel"
 
+msgid "admin.insights.users_per_day"
+msgstr "Gebruikers per dag"
+
+msgid "admin.insights.users_per_day_help"
+msgstr "Telefoons die de app op een dag openden, gemiddeld over deze dagen."
+
 msgid "admin.insights.versions"
 msgstr "App-versies"
+
+msgid "admin.insights.view_all"
+msgstr "Alle {count} bekijken"
 
 msgid "admin.insights.web.browsers"
 msgstr "Browsers"
@@ -7071,9 +7116,6 @@ msgstr "Overige paden"
 
 msgid "admin.insights.web.page_views"
 msgstr "Paginaweergaven"
-
-msgid "admin.insights.web.page_views_per_day"
-msgstr "Paginaweergaven per dag"
 
 msgid "admin.insights.web.paths"
 msgstr "Pagina’s per pad"

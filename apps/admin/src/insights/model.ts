@@ -69,6 +69,47 @@ export function rangeOf(search: { from?: string; to?: string }, timeZone: string
   return lastDays(timeZone, DEFAULT_RANGE_DAYS);
 }
 
+/** The preset whose range this is: a number of last days ending today, else none. */
+export function lastDaysOf(r: DayRange, timeZone: string, now = new Date()): number | null {
+  return r.to === todayIn(timeZone, now) && validRange(r) ? rangeLength(r) : null;
+}
+
+/** `YYYY-MM` of a day. */
+export const monthOfDay = (day: string) => day.slice(0, 7);
+
+/** `YYYY-MM` plus a number of months. */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split("-").map(Number) as [number, number];
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+}
+
+/**
+ * The cells of a month's calendar, in rows of seven from the weekday `first` (1 Monday to
+ * 7 Sunday): a day, or null before the month's first one.
+ */
+export function monthCells(month: string, first: number): (string | null)[] {
+  const start = new Date(`${month}-01T00:00:00Z`);
+  const lead = ((start.getUTCDay() || 7) - first + 7) % 7;
+  const days = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
+  return [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length: days }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`),
+  ];
+}
+
+/**
+ * The marks of a chart's axis, from zero: steps of a round number, the last one at or above `max`.
+ * `unit` is what a mark counts in (60 for seconds read as minutes): a step is a whole number of it.
+ */
+export function axisSteps(max: number, unit = 1): { step: number; count: number } {
+  const top = Math.max(0, max) / unit;
+  if (top === 0) return { step: unit, count: 1 };
+  const raw = top / 4;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const round = Math.max(1, [1, 2, 5, 10].find((k) => k * power >= raw)! * power);
+  return { step: round * unit, count: Math.max(1, Math.ceil(top / round)) };
+}
+
 /** Sessions of the hourly curve per hour of the day (0 to 23), summed over the range. */
 export function sessionsByHourOfDay(
   hours: readonly { hour: string; sessions: number }[],

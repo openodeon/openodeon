@@ -6529,11 +6529,17 @@ msgstr "A ler o ficheiro…"
 msgid "admin.import.value"
 msgstr "Valor"
 
+msgid "admin.insights.about"
+msgstr "Acerca de {label}"
+
 msgid "admin.insights.app_map_opens"
 msgstr "Aberturas do mapa na aplicação"
 
 msgid "admin.insights.app_ticket_clicks"
 msgstr "Cliques em bilhetes na aplicação"
+
+msgid "admin.insights.apply"
+msgstr "Aplicar"
 
 msgid "admin.insights.average_session"
 msgstr "Sessão média"
@@ -6778,8 +6784,17 @@ msgstr "Sessões"
 msgid "admin.insights.locales"
 msgstr "Idiomas dos telemóveis"
 
+msgid "admin.insights.minutes"
+msgstr "{minutes} min"
+
 msgid "admin.insights.minutes_seconds"
 msgstr "{minutes} min {seconds} s"
+
+msgid "admin.insights.new_installs_help"
+msgstr "Telemóveis que instalaram a aplicação nestes dias."
+
+msgid "admin.insights.next_month"
+msgstr "Mês seguinte"
 
 msgid "admin.insights.no_app"
 msgstr "Nenhuma utilização da aplicação contada nestes dias. As contagens chegam quando os telemóveis abrem a aplicação com a contagem ativada."
@@ -6795,6 +6810,9 @@ msgstr "Nada foi visto nem guardado nestes dias."
 
 msgid "admin.insights.no_locales"
 msgstr "Nenhuma visualização de página com o seu idioma nestes dias."
+
+msgid "admin.insights.no_match"
+msgstr "Nada corresponde à pesquisa."
 
 msgid "admin.insights.no_notifications"
 msgstr "Nenhuma notificação enviada nestes dias."
@@ -6877,6 +6895,18 @@ msgstr "Últimos 7 dias"
 msgid "admin.insights.period.last90"
 msgstr "Últimos 90 dias"
 
+msgid "admin.insights.period.short12_months"
+msgstr "12 m"
+
+msgid "admin.insights.period.short30"
+msgstr "30 d"
+
+msgid "admin.insights.period.short7"
+msgstr "7 d"
+
+msgid "admin.insights.period.short90"
+msgstr "90 d"
+
 msgid "admin.insights.platform.android"
 msgstr "Android"
 
@@ -6885,6 +6915,9 @@ msgstr "iOS"
 
 msgid "admin.insights.platforms"
 msgstr "Plataformas"
+
+msgid "admin.insights.previous_month"
+msgstr "Mês anterior"
 
 msgid "admin.insights.promos_by_slot"
 msgstr "Por lugar"
@@ -6970,6 +7003,9 @@ msgstr "Relatório de {name}"
 msgid "admin.insights.screens"
 msgstr "Ecrãs da aplicação"
 
+msgid "admin.insights.search"
+msgstr "Pesquisar"
+
 msgid "admin.insights.seconds"
 msgstr "{seconds} s"
 
@@ -6985,8 +7021,8 @@ msgstr "Todos os dias somados, pela hora em que cada sessão começou."
 msgid "admin.insights.sessions_help"
 msgstr "Cada vez que a aplicação foi aberta. Voltar em menos de 30 segundos continua a mesma sessão."
 
-msgid "admin.insights.sessions_per_day"
-msgstr "Sessões por dia"
+msgid "admin.insights.shown_of"
+msgstr "{shown} de {total}"
 
 msgid "admin.insights.splits_help"
 msgstr "A partir das instalações tal como estão agora, incluindo as que desativaram a contagem."
@@ -7027,8 +7063,17 @@ msgstr "A"
 msgid "admin.insights.untitled"
 msgstr "Sem título"
 
+msgid "admin.insights.users_per_day"
+msgstr "Utilizadores por dia"
+
+msgid "admin.insights.users_per_day_help"
+msgstr "Telemóveis que abriram a aplicação num dia, em média nestes dias."
+
 msgid "admin.insights.versions"
 msgstr "Versões da aplicação"
+
+msgid "admin.insights.view_all"
+msgstr "Ver todos ({count})"
 
 msgid "admin.insights.web.browsers"
 msgstr "Navegadores"
@@ -7071,9 +7116,6 @@ msgstr "Outros caminhos"
 
 msgid "admin.insights.web.page_views"
 msgstr "Visualizações de páginas"
-
-msgid "admin.insights.web.page_views_per_day"
-msgstr "Visualizações de páginas por dia"
 
 msgid "admin.insights.web.paths"
 msgstr "Páginas por caminho"

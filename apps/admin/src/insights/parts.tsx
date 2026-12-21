@@ -1,10 +1,11 @@
 /**
- * The pieces the insights screens are made of: number tiles, a table with its CSV export, and a bar
- * chart drawn with the theme's tokens (one series, a readout of the bar under the pointer).
+ * The pieces the insights screens are made of: number tiles, a table that sorts with its CSV
+ * export, and a bar chart drawn with the theme's tokens (one series, a readout of the bar under
+ * the pointer).
  */
-import { Button, cn, Table, TBody, Td, Th, THead, Tr } from "@openodeon/ui";
-import { useQuery } from "@tanstack/react-query";
-import { Download } from "lucide-react";
+import { Button, cn, Table, TBody, Td, Th, THead, Tooltip, Tr } from "@openodeon/ui";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { ArrowDown, ArrowUp, Download } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Panel } from "../app/settings/shared.tsx";
 import { useOrg } from "../auth/session.tsx";
@@ -22,7 +23,11 @@ export function useInsights(section: InsightsSection, range: DayRange, partner?:
   const { org } = useOrg();
   const { event, edition } = useEventCtx();
   const at = { eventId: event.id, editionId: edition?.id };
-  return useQuery(insightsQuery(org.id, at, section, range, partner));
+  // Another range keeps the numbers of the one before on screen until its own arrive.
+  return useQuery({
+    ...insightsQuery(org.id, at, section, range, partner),
+    placeholderData: keepPreviousData,
+  });
 }
 
 /** Numbers and ratios in the admin's language; a ratio without a denominator is a dash. */
@@ -100,9 +105,31 @@ export interface Column<R> {
   /** What the table shows; the CSV value when absent. */
   render?: (row: R) => ReactNode;
   numeric?: boolean;
+  /** False for a column the rows are not ordered by (a link). */
+  sort?: false;
 }
 
-/** The export button of a table: the columns' CSV values of every row, in one file. */
+/** Saves rows as a CSV file named after the event, what it holds and the days. */
+export function useCsv(range: DayRange) {
+  const { event } = useEventCtx();
+  return <R,>(
+    name: string,
+    columns: readonly Pick<Column<R>, "label" | "csv">[],
+    rows: readonly R[],
+  ) =>
+    downloadCsv(
+      csvName(event.slug, name, range),
+      toCsv(
+        columns.map((c) => c.label),
+        rows.map((r) => columns.map((c) => c.csv(r))),
+      ),
+    );
+}
+
+/**
+ * The export of a table: the columns' CSV values of every row, in one file. A button with its
+ * words, or (`icon`) only the mark, named for assistive technology and under the pointer.
+ */
 export function CsvButton<R>({
   table,
   name,
@@ -110,6 +137,7 @@ export function CsvButton<R>({
   rows,
   range,
   label,
+  icon = false,
 }: {
   table: string;
   name: string;
@@ -117,29 +145,108 @@ export function CsvButton<R>({
   rows: readonly R[];
   range: DayRange;
   label?: string;
+  icon?: boolean;
 }) {
   const t = useT();
-  const { event } = useEventCtx();
-  return (
+  const save = useCsv(range);
+  const named = label ?? t(IN.exportNamed, { table });
+  const button = (
     <Button
-      variant="outline"
-      size="sm"
-      className="print:hidden"
+      variant={icon ? "ghost" : "outline"}
+      size={icon ? "icon-sm" : "sm"}
+      className={cn("print:hidden", icon && "text-muted-foreground hover:text-foreground")}
       disabled={rows.length === 0}
-      aria-label={label ?? t(IN.exportNamed, { table })}
-      onClick={() =>
-        downloadCsv(
-          csvName(event.slug, name, range),
-          toCsv(
-            columns.map((c) => c.label),
-            rows.map((r) => columns.map((c) => c.csv(r))),
-          ),
-        )
-      }
+      aria-label={named}
+      onClick={() => save(name, columns, rows)}
     >
       <Download aria-hidden="true" />
-      {label ?? t(IN.exportCsv)}
+      {icon ? null : (label ?? t(IN.exportCsv))}
     </Button>
+  );
+  return icon ? <Tooltip content={named}>{button}</Tooltip> : button;
+}
+
+/**
+ * The rows of a table under its column names. A name is a button that orders the rows by that
+ * column, numbers from the highest first; until one is pressed the rows keep the order given.
+ */
+export function DataTable<R>({
+  columns,
+  rows,
+  rowKey,
+}: {
+  columns: readonly Column<R>[];
+  rows: readonly R[];
+  rowKey: (row: R) => string;
+}) {
+  const f = useFormat();
+  const [order, setOrder] = useState<{ id: string; down: boolean } | null>(null);
+  const by = order ? columns.find((c) => c.id === order.id) : undefined;
+  const sorted = by
+    ? rows.toSorted((a, b) => {
+        const [va, vb] = [by.csv(a), by.csv(b)];
+        // A row without a value stays last, whichever way the others go.
+        if (va === null || va === "") return vb === null || vb === "" ? 0 : 1;
+        if (vb === null || vb === "") return -1;
+        const cmp =
+          typeof va === "number" && typeof vb === "number"
+            ? va - vb
+            : String(va).localeCompare(String(vb), f.locale, {
+                numeric: true,
+                sensitivity: "base",
+              });
+        return order!.down ? -cmp : cmp;
+      })
+    : rows;
+  return (
+    <Table>
+      <THead>
+        <Tr>
+          {columns.map((c) => {
+            const on = order?.id === c.id;
+            const Mark = on ? (order.down ? ArrowDown : ArrowUp) : null;
+            return (
+              <Th
+                key={c.id}
+                scope="col"
+                aria-sort={on ? (order.down ? "descending" : "ascending") : undefined}
+                className={c.numeric ? "text-end" : undefined}
+              >
+                {c.sort === false ? (
+                  c.label
+                ) : (
+                  <button
+                    type="button"
+                    className={cn(
+                      "inline-flex items-center gap-1 uppercase transition-colors hover:text-foreground print:pointer-events-none",
+                      c.numeric && "flex-row-reverse",
+                      on && "text-foreground",
+                    )}
+                    onClick={() =>
+                      setOrder({ id: c.id, down: on ? !order.down : Boolean(c.numeric) })
+                    }
+                  >
+                    {c.label}
+                    {Mark ? <Mark className="size-3" aria-hidden="true" /> : null}
+                  </button>
+                )}
+              </Th>
+            );
+          })}
+        </Tr>
+      </THead>
+      <TBody>
+        {sorted.map((r) => (
+          <Tr key={rowKey(r)}>
+            {columns.map((c) => (
+              <Td key={c.id} className={c.numeric ? "text-end tabular-nums" : undefined}>
+                {c.render ? c.render(r) : c.csv(r)}
+              </Td>
+            ))}
+          </Tr>
+        ))}
+      </TBody>
+    </Table>
   );
 }
 
@@ -154,6 +261,7 @@ export function StatTable<R>({
   empty,
   range,
   actions,
+  exports,
   testId,
   className,
 }: {
@@ -168,6 +276,8 @@ export function StatTable<R>({
   range: DayRange;
   /** Shown before the export button: a filter. */
   actions?: ReactNode;
+  /** In place of the export button, when the table has more than one file to save. */
+  exports?: ReactNode;
   testId?: string;
   className?: string;
 }) {
@@ -180,35 +290,16 @@ export function StatTable<R>({
       actions={
         <div className="flex flex-wrap items-center gap-2">
           {actions}
-          <CsvButton table={title} name={name} columns={columns} rows={rows} range={range} />
+          {exports ?? (
+            <CsvButton icon table={title} name={name} columns={columns} rows={rows} range={range} />
+          )}
         </div>
       }
     >
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{empty}</p>
       ) : (
-        <Table>
-          <THead>
-            <Tr>
-              {columns.map((c) => (
-                <Th key={c.id} scope="col" className={c.numeric ? "text-end" : undefined}>
-                  {c.label}
-                </Th>
-              ))}
-            </Tr>
-          </THead>
-          <TBody>
-            {rows.map((r) => (
-              <Tr key={rowKey(r)}>
-                {columns.map((c) => (
-                  <Td key={c.id} className={c.numeric ? "text-end tabular-nums" : undefined}>
-                    {c.render ? c.render(r) : c.csv(r)}
-                  </Td>
-                ))}
-              </Tr>
-            ))}
-          </TBody>
-        </Table>
+        <DataTable columns={columns} rows={rows} rowKey={rowKey} />
       )}
     </Panel>
   );

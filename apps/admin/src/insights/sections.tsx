@@ -1,6 +1,7 @@
 /**
- * The six tabs of the insights screen, one section of `insights.get` each:
- * numbers first, then a chart where the days matter, then the tables, each with its CSV export.
+ * The six tabs of the insights screen, one section of `insights.get` each: the numbers that
+ * matter over the chart of the chosen one per day, then ranked lists that open whole as a table,
+ * and tables where a row has several numbers. Each exports as CSV.
  * A range with no counts reads as zeros and a sentence, never as an empty chart.
  */
 import type {
@@ -23,6 +24,8 @@ import { useFormat } from "../i18n/format.ts";
 import { useT } from "../i18n/i18n.tsx";
 import { Segmented } from "../lists/segmented.tsx";
 import { Panel } from "../app/settings/shared.tsx";
+import { ColumnChart, MetricChart, StatRow } from "./charts.tsx";
+import { BarList, ExportMenu } from "./lists.tsx";
 import { Loading, LoadError } from "../shell/page.tsx";
 import type { DayRange } from "./api.ts";
 import {
@@ -39,6 +42,7 @@ import {
   CsvButton,
   StatTable,
   Tiles,
+  useCsv,
   useInsights,
   useNumbers,
   type Column,
@@ -56,10 +60,18 @@ function Section<K extends "overview" | "content" | "partners" | "promos" | "pus
   children: (data: NonNullable<Insights[K]>) => ReactNode;
 }) {
   const q = useInsights(section, range);
-  if (q.isLoading) return <Loading shape="cards" />;
+  // What is kept on screen while another range loads is the tab's own section, or nothing.
   const data = q.data?.[section];
+  if (q.isLoading || (!data && q.isPlaceholderData)) return <Loading shape="cards" />;
   if (q.error || !data) return <LoadError error={q.error} retry={() => void q.refetch()} />;
-  return <>{children(data as NonNullable<Insights[K]>)}</>;
+  return (
+    <div
+      aria-busy={q.isPlaceholderData}
+      className={q.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}
+    >
+      {children(data as NonNullable<Insights[K]>)}
+    </div>
+  );
 }
 
 export function OverviewTab({ range }: { range: DayRange }) {
@@ -76,8 +88,10 @@ type Split = { value: string; label: string; installs: number };
 function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
   const t = useT();
   const x = useNumbers();
+  const f = useFormat();
   const total = o.installs.total;
   const counted = o.sessions > 0;
+  const users = o.days.reduce((n, d) => n + d.activeInstalls, 0);
   const byHour = sessionsByHourOfDay(o.hours);
   const dayColumns: Column<Day>[] = [
     {
@@ -138,6 +152,7 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
     { value: "android", label: t(IN.android), installs: o.installs.platforms.android },
   ].filter((p) => p.installs > 0);
   const plain = (v: { value: string; installs: number }): Split => ({ ...v, label: v.value });
+  const hour = (h: number) => t(IN.hourLabel, { hour: String(h).padStart(2, "0") });
   const hourColumns: Column<InsightsOverview["hours"][number]>[] = [
     { id: "hour", label: t(IN.hour), csv: (h) => h.hour },
     { id: "sessions", label: t(IN.sessions), csv: (h) => h.sessions },
@@ -145,8 +160,56 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
   ];
   return (
     <div className="flex flex-col gap-5">
-      <Tiles
-        tiles={[
+      <MetricChart
+        days={o.days.map((d) => d.day)}
+        empty={counted ? undefined : t(IN.noApp)}
+        actions={
+          <CsvButton
+            icon
+            table={t(IN.days)}
+            name="app-days"
+            columns={dayColumns}
+            rows={o.days}
+            range={range}
+          />
+        }
+        metrics={[
+          {
+            id: "sessions",
+            label: t(IN.sessions),
+            value: x.n(o.sessions),
+            help: t(IN.sessionsHelp),
+            series: o.days.map((d) => d.sessions),
+            format: x.n,
+          },
+          {
+            id: "new-installs",
+            label: t(IN.newInstalls),
+            value: x.n(o.installs.new),
+            help: t(IN.newInstallsHelp),
+            series: o.days.map((d) => d.newInstalls),
+            format: x.n,
+          },
+          {
+            id: "users-per-day",
+            label: t(IN.usersPerDay),
+            value: x.n(o.days.length ? Math.round(users / o.days.length) : 0),
+            help: t(IN.usersPerDayHelp),
+            series: o.days.map((d) => d.activeInstalls),
+            format: x.n,
+          },
+          {
+            id: "average",
+            label: t(IN.averageSession),
+            value: x.duration(o.averageSessionSeconds),
+            series: o.days.map((d) => (d.sessions ? d.sessionSeconds / d.sessions : 0)),
+            format: x.duration,
+            seconds: true,
+          },
+        ]}
+      />
+      <StatRow
+        stats={[
           {
             id: "installs",
             label: t(IN.installs),
@@ -154,17 +217,6 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
             help: t(IN.installsHelp, { count: x.n(o.installs.new) }),
           },
           { id: "reach", label: t(IN.firstTime), value: x.n(o.reach), help: t(IN.firstTimeHelp) },
-          {
-            id: "sessions",
-            label: t(IN.sessions),
-            value: x.n(o.sessions),
-            help: t(IN.sessionsHelp),
-          },
-          {
-            id: "average",
-            label: t(IN.averageSession),
-            value: x.duration(o.averageSessionSeconds),
-          },
           {
             id: "per-active",
             label: t(IN.perActive),
@@ -194,54 +246,33 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
         ]}
       />
       {counted ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title={t(IN.sessionsPerDay)}>
-            <DayChart
-              label={t(IN.sessions)}
-              days={o.days.map((d) => ({ day: d.day, value: d.sessions }))}
+        <Panel
+          title={t(IN.sessionsByHour)}
+          description={t(IN.sessionsByHourHelp)}
+          className="break-inside-avoid"
+          actions={
+            <CsvButton
+              icon
+              table={t(IN.hourlyCsv)}
+              name="sessions-per-hour"
+              columns={hourColumns}
+              rows={o.hours}
+              range={range}
             />
-          </Panel>
-          <Panel
-            title={t(IN.sessionsByHour)}
-            description={t(IN.sessionsByHourHelp)}
-            actions={
-              <CsvButton
-                table={t(IN.hourlyCsv)}
-                name="sessions-per-hour"
-                columns={hourColumns}
-                rows={o.hours}
-                range={range}
-              />
-            }
-          >
-            <BarChart
-              label={t(IN.sessions)}
-              format={x.n}
-              summary={t(IN.sessionsByHour)}
-              bars={byHour.map((value, hour) => ({
-                key: String(hour),
-                axis: t(IN.hourLabel, { hour: String(hour).padStart(2, "0") }),
-                tip: `${t(IN.hourLabel, { hour: String(hour).padStart(2, "0") })}: ${x.n(value)}`,
-                value,
-              }))}
-            />
-          </Panel>
-        </div>
-      ) : (
-        <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-          {t(IN.noApp)}
-        </p>
-      )}
-      <StatTable
-        title={t(IN.days)}
-        name="app-days"
-        columns={dayColumns}
-        rows={o.days}
-        rowKey={(d) => d.day}
-        empty={t(IN.noApp)}
-        range={range}
-        testId="insights-days"
-      />
+          }
+        >
+          <ColumnChart
+            format={x.n}
+            summary={t(IN.sessionsByHour)}
+            columns={byHour.map((value, h) => ({
+              key: String(h),
+              tick: h % 4 === 0 ? hour(h) : undefined,
+              name: hour(h),
+              value,
+            }))}
+          />
+        </Panel>
+      ) : null}
       <div className="grid gap-4 lg:grid-cols-3">
         {[
           { id: "platforms", title: t(IN.platforms), label: t(IN.platform), rows: platforms },
@@ -255,17 +286,21 @@ function Overview({ o, range }: { o: InsightsOverview; range: DayRange }) {
             id: "locales",
             title: t(IN.locales),
             label: t(IN.locale),
-            rows: o.installs.locales.map(plain),
+            rows: o.installs.locales.map((v) => ({ ...v, label: localeName(v.value, f.locale) })),
           },
         ].map((s) => (
-          <StatTable
+          <BarList
             key={s.id}
             title={s.title}
-            description={s.id === "platforms" ? t(IN.splitsHelp) : undefined}
+            help={t(IN.splitsHelp)}
+            unit={t(IN.installs)}
             name={`installs-${s.id}`}
             columns={splitColumns(s.label)}
             rows={s.rows}
             rowKey={(r) => r.value}
+            label={(r) => r.label}
+            value={(r) => r.installs}
+            share
             empty={t(IN.noInstalls)}
             range={range}
           />
@@ -387,15 +422,21 @@ function Content({ c, range }: { c: InsightsContent; range: DayRange }) {
       numeric: true,
     },
   ];
+  const favorites = c.favoriteDays.reduce((n, d) => n + d.favorites, 0);
   return (
     <div className="flex flex-col gap-5">
-      <StatTable
+      <BarList
         title={t(IN.items)}
-        description={t(IN.itemsHelp)}
+        help={t(IN.itemsHelp)}
+        unit={t(IN.views)}
         name={kind === "all" ? "content" : `content-${kind}`}
         columns={itemColumns}
         rows={items}
         rowKey={(i) => `${i.kind}:${i.id}`}
+        label={(i) => title(i.title)}
+        sub={(i) => t(IN.kind[i.kind])}
+        value={(i) => i.views}
+        limit={10}
         empty={t(IN.noItems)}
         range={range}
         testId="insights-items"
@@ -415,35 +456,55 @@ function Content({ c, range }: { c: InsightsContent; range: DayRange }) {
         }
       />
       <div className="grid gap-4 lg:grid-cols-2">
-        <StatTable
+        <BarList
           title={t(IN.screens)}
+          unit={t(IN.views)}
           name="app-screens"
           columns={named(t(IN.screen))}
           rows={c.screens}
           rowKey={(r) => r.id}
+          label={(r) => title(r.title)}
+          value={(r) => r.views}
           empty={t(IN.noScreens)}
           range={range}
         />
-        <StatTable
+        <BarList
           title={t(IN.pages)}
+          unit={t(IN.views)}
           name="website-pages"
           columns={named(t(IN.page))}
           rows={c.pages}
           rowKey={(r) => r.id}
+          label={(r) => title(r.title)}
+          value={(r) => r.views}
           empty={t(IN.noPages)}
           range={range}
         />
       </div>
-      <StatTable
-        title={t(IN.favoriteDays)}
-        description={t(IN.favoriteDaysHelp)}
-        name="favorites-per-day"
-        columns={favoriteDayColumns}
-        rows={c.favoriteDays}
-        rowKey={(d) => d.day}
-        empty={t(IN.noItems)}
-        range={range}
+      <MetricChart
         testId="insights-favorite-days"
+        days={c.favoriteDays.map((d) => d.day)}
+        empty={favorites > 0 ? undefined : t(IN.noItems)}
+        actions={
+          <CsvButton
+            icon
+            table={t(IN.favoriteDays)}
+            name="favorites-per-day"
+            columns={favoriteDayColumns}
+            rows={c.favoriteDays}
+            range={range}
+          />
+        }
+        metrics={[
+          {
+            id: "favorites",
+            label: t(IN.favoriteDays),
+            value: x.n(favorites),
+            help: t(IN.favoriteDaysHelp),
+            series: c.favoriteDays.map((d) => d.favorites),
+            format: x.n,
+          },
+        ]}
       />
     </div>
   );
@@ -515,6 +576,7 @@ function Partners({ p, range }: { p: InsightsPartners; range: DayRange }) {
       id: "report",
       label: t(IN.report),
       csv: () => null,
+      sort: false,
       render: (r) => (
         <Link
           to={partnerReportPath(org.slug, event.slug, r.id)}
@@ -530,6 +592,7 @@ function Partners({ p, range }: { p: InsightsPartners; range: DayRange }) {
   ];
   const bySurface = partnerSurfaceRows(p.partners);
   const byDay = partnerDayRows(p.partners);
+  const save = useCsv(range);
   return (
     <div className="flex flex-col gap-5">
       <p className="max-w-prose text-sm text-muted-foreground">{t(IN.partnersHelp)}</p>
@@ -543,25 +606,26 @@ function Partners({ p, range }: { p: InsightsPartners; range: DayRange }) {
         empty={t(IN.noPartners)}
         range={range}
         testId="insights-partners"
-        actions={
-          <>
-            <CsvButton
-              table={t(IN.tab.partners)}
-              name="partners-by-surface"
-              label={t(IN.exportBySurface)}
-              columns={surfaceCsvColumns(t, name)}
-              rows={bySurface}
-              range={range}
-            />
-            <CsvButton
-              table={t(IN.exportByDay)}
-              name="partners-per-day"
-              label={t(IN.exportByDay)}
-              columns={dayCsvColumns(t, name)}
-              rows={byDay}
-              range={range}
-            />
-          </>
+        exports={
+          <ExportMenu
+            items={[
+              {
+                id: "partners",
+                label: t(IN.exportCsv),
+                save: () => save("partners", columns, p.partners),
+              },
+              {
+                id: "surface",
+                label: t(IN.exportBySurface),
+                save: () => save("partners-by-surface", surfaceCsvColumns(t, name), bySurface),
+              },
+              {
+                id: "day",
+                label: t(IN.exportByDay),
+                save: () => save("partners-per-day", dayCsvColumns(t, name), byDay),
+              },
+            ].map((i) => ({ ...i, disabled: p.partners.length === 0 }))}
+          />
         }
       />
     </div>
@@ -807,6 +871,7 @@ function Push({ p, range }: { p: InsightsPush; range: DayRange }) {
   return (
     <div className="flex flex-col gap-5">
       <Tiles
+        className="sm:grid-cols-3 lg:grid-cols-3"
         tiles={[
           { id: "push-installs", label: t(IN.pushInstalls), value: x.n(p.installs) },
           { id: "push-enabled", label: t(IN.notificationsOn), value: x.n(p.notificationsEnabled) },
@@ -1027,84 +1092,118 @@ function Website({ w, range }: { w: InsightsWebsite; range: DayRange }) {
       numeric: true,
     },
   ];
+  const perDay = (of: (d: WebDay) => number) => w.days.map(of);
   return (
     <div className="flex flex-col gap-5">
-      <Tiles
-        tiles={[
-          { id: "page-views", label: t(IN.pageViews), value: x.n(w.pageViews) },
+      <MetricChart
+        days={w.days.map((d) => d.day)}
+        empty={w.pageViews > 0 ? undefined : t(IN.noWebsite)}
+        actions={
+          <CsvButton
+            icon
+            table={t(IN.days)}
+            name="website-days"
+            columns={dayColumns}
+            rows={w.days}
+            range={range}
+          />
+        }
+        metrics={[
+          {
+            id: "page-views",
+            label: t(IN.pageViews),
+            value: x.n(w.pageViews),
+            series: perDay((d) => d.pageViews),
+            format: x.n,
+          },
           {
             id: "visitors",
             label: t(IN.visitors),
             value: x.n(w.visitors),
             help: t(IN.visitorsHelp),
+            series: perDay((d) => d.visitors),
+            format: x.n,
           },
-          { id: "web-ticket-clicks", label: t(IN.webTicketClicks), value: x.n(w.ticketClicks) },
-          { id: "web-map-opens", label: t(IN.webMapOpens), value: x.n(w.mapOpens) },
+          {
+            id: "web-ticket-clicks",
+            label: t(IN.webTicketClicks),
+            value: x.n(w.ticketClicks),
+            series: perDay((d) => d.ticketClicks),
+            format: x.n,
+          },
+          {
+            id: "web-map-opens",
+            label: t(IN.webMapOpens),
+            value: x.n(w.mapOpens),
+            series: perDay((d) => d.mapOpens),
+            format: x.n,
+          },
         ]}
       />
-      {w.pageViews > 0 ? (
-        <Panel title={t(IN.pageViewsPerDay)}>
-          <DayChart
-            label={t(IN.pageViews)}
-            days={w.days.map((d) => ({ day: d.day, value: d.pageViews }))}
-          />
-        </Panel>
-      ) : (
-        <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-          {t(IN.noWebsite)}
-        </p>
-      )}
-      <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
-        <StatTable
-          title={t(IN.days)}
-          name="website-days"
-          columns={dayColumns}
-          rows={w.days}
-          rowKey={(d) => d.day}
-          empty={t(IN.noWebsite)}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <BarList
+          title={t(IN.paths)}
+          help={t(IN.pathsHelp, { count: x.n(PATHS_MAX) })}
+          unit={t(IN.pageViews)}
+          name="website-paths"
+          columns={pathColumns}
+          rows={w.paths}
+          rowKey={(r) => r.path}
+          label={(r) => (r.path === "other" ? t(IN.otherPaths) : (r.title ?? readablePath(r.path)))}
+          sub={(r) =>
+            r.path !== "other" && r.title ? (
+              <span className="font-mono">{readablePath(r.path)}</span>
+            ) : null
+          }
+          value={(r) => r.views}
+          limit={10}
+          empty={t(IN.noPaths)}
           range={range}
+          testId="insights-paths"
         />
-        <StatTable
+        <BarList
           title={t(IN.referrers)}
-          description={t(IN.referrersHelp)}
+          help={t(IN.referrersHelp)}
+          unit={t(IN.visits)}
           name="referrers"
           columns={referrerColumns}
           rows={w.referrers}
           rowKey={(r) => `${r.kind}:${r.value}`}
+          label={source}
+          sub={(r) => (r.kind === "utm" ? t(IN.utm) : null)}
+          value={(r) => r.visits}
+          limit={10}
           empty={t(IN.noReferrers)}
           range={range}
           testId="insights-referrers"
         />
       </div>
-      <StatTable
-        title={t(IN.paths)}
-        description={t(IN.pathsHelp, { count: x.n(PATHS_MAX) })}
-        name="website-paths"
-        columns={pathColumns}
-        rows={w.paths}
-        rowKey={(r) => r.path}
-        empty={t(IN.noPaths)}
-        range={range}
-        testId="insights-paths"
-      />
       <div className="grid gap-4 lg:grid-cols-2">
-        <StatTable
+        <BarList
           title={t(IN.countries)}
-          description={t(IN.countriesHelp)}
+          help={t(IN.countriesHelp)}
+          unit={t(IN.visitors)}
           name="website-countries"
           columns={countryColumns}
           rows={countries}
           rowKey={(r) => r.value}
+          label={(r) => country(r.value)}
+          value={(r) => r.visitors}
+          share
           empty={t(IN.noCountries)}
           range={range}
           testId="insights-countries"
         />
-        <StatTable
+        <BarList
           title={t(IN.webLocales)}
+          unit={t(IN.pageViews)}
           name="website-languages"
           columns={localeColumns}
           rows={w.locales}
           rowKey={(r) => r.locale}
+          label={(r) => localeName(r.locale, f.locale)}
+          value={(r) => r.views}
+          share
           empty={t(IN.noLocales)}
           range={range}
           testId="insights-locales"
@@ -1112,14 +1211,18 @@ function Website({ w, range }: { w: InsightsWebsite; range: DayRange }) {
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         {traits.map((trait) => (
-          <StatTable
+          <BarList
             key={trait.id}
             title={trait.title}
-            description={t(IN.traitsHelp)}
+            help={t(IN.traitsHelp)}
+            unit={t(IN.visitors)}
             name={`website-${trait.id}`}
             columns={trait.columns}
             rows={trait.rows}
             rowKey={(r) => r.value}
+            label={(r) => String(trait.columns[0]!.csv(r))}
+            value={(r) => r.visitors}
+            share
             empty={t(IN.noTraits)}
             range={range}
             testId={`insights-${trait.id}`}

@@ -8752,12 +8752,20 @@ msgid "admin.import.value"
 msgstr "Value"
 
 #: apps/admin/src/insights/strings.ts
+msgid "admin.insights.about"
+msgstr "About {label}"
+
+#: apps/admin/src/insights/strings.ts
 msgid "admin.insights.app_map_opens"
 msgstr "Map opens in the app"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.app_ticket_clicks"
 msgstr "Ticket clicks in the app"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.apply"
+msgstr "Apply"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.average_session"
@@ -9086,8 +9094,20 @@ msgid "admin.insights.locales"
 msgstr "Phone languages"
 
 #: apps/admin/src/insights/strings.ts
+msgid "admin.insights.minutes"
+msgstr "{minutes} min"
+
+#: apps/admin/src/insights/strings.ts
 msgid "admin.insights.minutes_seconds"
 msgstr "{minutes} min {seconds} s"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.new_installs_help"
+msgstr "Phones that installed the app in these days."
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.next_month"
+msgstr "Next month"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.no_app"
@@ -9108,6 +9128,10 @@ msgstr "Nothing was viewed or saved in these days."
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.no_locales"
 msgstr "No page view with its language in these days."
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.no_match"
+msgstr "Nothing matches the search."
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.no_notifications"
@@ -9218,6 +9242,22 @@ msgid "admin.insights.period.last90"
 msgstr "Last 90 days"
 
 #: apps/admin/src/insights/strings.ts
+msgid "admin.insights.period.short12_months"
+msgstr "12m"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.period.short30"
+msgstr "30d"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.period.short7"
+msgstr "7d"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.period.short90"
+msgstr "90d"
+
+#: apps/admin/src/insights/strings.ts
 msgid "admin.insights.platform.android"
 msgstr "Android"
 
@@ -9228,6 +9268,10 @@ msgstr "iOS"
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.platforms"
 msgstr "Platforms"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.previous_month"
+msgstr "Previous month"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.promos_by_slot"
@@ -9342,6 +9386,10 @@ msgid "admin.insights.screens"
 msgstr "App screens"
 
 #: apps/admin/src/insights/strings.ts
+msgid "admin.insights.search"
+msgstr "Search"
+
+#: apps/admin/src/insights/strings.ts
 msgid "admin.insights.seconds"
 msgstr "{seconds} s"
 
@@ -9362,8 +9410,8 @@ msgid "admin.insights.sessions_help"
 msgstr "Each time the app was opened. Coming back within 30 seconds continues the same session."
 
 #: apps/admin/src/insights/strings.ts
-msgid "admin.insights.sessions_per_day"
-msgstr "Sessions per day"
+msgid "admin.insights.shown_of"
+msgstr "{shown} of {total}"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.splits_help"
@@ -9418,8 +9466,20 @@ msgid "admin.insights.untitled"
 msgstr "Untitled"
 
 #: apps/admin/src/insights/strings.ts
+msgid "admin.insights.users_per_day"
+msgstr "Users per day"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.users_per_day_help"
+msgstr "Phones that opened the app on a day, averaged over these days."
+
+#: apps/admin/src/insights/strings.ts
 msgid "admin.insights.versions"
 msgstr "App versions"
+
+#: apps/admin/src/insights/strings.ts
+msgid "admin.insights.view_all"
+msgstr "View all {count}"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.web.browsers"
@@ -9476,10 +9536,6 @@ msgstr "Other paths"
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.web.page_views"
 msgstr "Page views"
-
-#: apps/admin/src/insights/strings.ts
-msgid "admin.insights.web.page_views_per_day"
-msgstr "Page views per day"
 
 #: apps/admin/src/insights/strings.ts
 msgid "admin.insights.web.paths"
