@@ -234,14 +234,14 @@ function Languages() {
   // Left out when it cannot be read: the languages show without their bars.
   const progress = useQuery({ ...translationProgressQuery(org.id, ctx.event.id), retry: false });
   return (
-    <ul className="flex min-w-0 flex-1 flex-wrap gap-3">
+    <ul className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
       {ctx.locales.map((l) => {
         const counts = progress.data?.locales.find((x) => x.locale === l)?.counts;
         const name = languageName(l, ui);
         return (
           <li
             key={l}
-            className="flex max-w-sm min-w-60 flex-1 items-center gap-3 rounded-md border px-3.5 py-3"
+            className="flex min-w-0 items-center gap-3 rounded-md border px-3.5 py-3"
             data-testid={`language-${l}`}
           >
             <span
