@@ -216,10 +216,6 @@ msgid "admin.activity_types.add_role"
 msgstr "Add a role"
 
 #: apps/admin/src/activities/types.tsx
-msgid "admin.activity_types.back"
-msgstr "Activities"
-
-#: apps/admin/src/activities/types.tsx
 msgid "admin.activity_types.count"
 msgstr "{count, plural, =0 {No activity} one {# activity} other {# activities}}"
 
@@ -230,6 +226,10 @@ msgstr "Edit"
 #: apps/admin/src/activities/types.tsx
 msgid "admin.activity_types.edit_of"
 msgstr "Edit {name}"
+
+#: apps/admin/src/activities/types.tsx
+msgid "admin.activity_types.field_count"
+msgstr "{count, plural, one {# field} other {# fields}}"
 
 #: apps/admin/src/activities/types.tsx
 msgid "admin.activity_types.fields"
@@ -5470,10 +5470,22 @@ msgstr "{count, plural, one {It keeps its day and time and stays} other {They ke
 msgid "admin.events.sessions_outside.title"
 msgstr "{count, plural, one {# session is outside these dates} other {# sessions are outside these dates}}"
 
-#: apps/admin/src/event-settings/tabs.tsx
+#: apps/admin/src/event-settings/paths.ts
 #: apps/admin/src/routes/events.tsx
 msgid "admin.events.settings"
 msgstr "Event settings"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.activities"
+msgstr "Activities"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.current"
+msgstr "Current"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.default_language"
+msgstr "Default language"
 
 #: apps/admin/src/site/settings/domains.tsx
 msgid "admin.events.settings.domains.add"
@@ -5735,25 +5747,37 @@ msgstr "The records stopped leading here for a week. The address still answers, 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Checked every minute for ten minutes, then every ten minutes for three days."
 
-#: apps/admin/src/event-settings/tabs.tsx
-msgid "admin.events.settings.tab.activities"
-msgstr "Activities"
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.editions"
+msgstr "Editions"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.event"
+msgstr "Event"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.fixed"
+msgstr "Cannot be changed"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.missing"
+msgstr "Not written in {language} yet"
+
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.standard_words"
+msgstr "Standard words"
 
 #: apps/admin/src/site/settings/shared.tsx
 msgid "admin.events.settings.tab.domains"
 msgstr "Domains"
 
-#: apps/admin/src/event-settings/tabs.tsx
-msgid "admin.events.settings.tab.edition"
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.time"
 msgstr "Time"
 
-#: apps/admin/src/event-settings/tabs.tsx
-msgid "admin.events.settings.tab.general"
-msgstr "General"
-
-#: apps/admin/src/event-settings/tabs.tsx
-msgid "admin.events.settings.tabs"
-msgstr "Event settings"
+#: apps/admin/src/event-settings/settings.tsx
+msgid "admin.events.settings.written"
+msgstr "Written in {language}"
 
 #: apps/admin/src/routes/events.tsx
 msgid "admin.events.slug_help"
@@ -12348,6 +12372,7 @@ msgid "admin.resource.activities.all"
 msgstr "All activities"
 
 #: apps/admin/src/content/resources.ts
+#: apps/admin/src/event-settings/settings.tsx
 msgid "admin.resource.activities.many"
 msgstr "Activities"
 
@@ -12357,6 +12382,7 @@ msgstr "New activity"
 
 #: apps/admin/src/audit/audit.tsx
 #: apps/admin/src/content/resources.ts
+#: apps/admin/src/event-settings/settings.tsx
 msgid "admin.resource.activities.one"
 msgstr "Activity"
 
@@ -22500,14 +22526,17 @@ msgstr "Several are called"
 msgid "field.event.currentEditionId.help"
 msgstr "The edition the apps and the website show. Automatic picks the next or running edition by its dates, else the one that ended last."
 
+#: apps/admin/src/event-settings/settings.tsx
 #: packages/schema/src/entities.ts
 msgid "field.event.currentEditionId.label"
 msgstr "Current edition"
 
+#: apps/admin/src/event-settings/settings.tsx
 #: packages/schema/src/entities.ts
 msgid "field.event.locales.label"
 msgstr "Languages"
 
+#: apps/admin/src/event-settings/settings.tsx
 #: packages/schema/src/entities.ts
 msgid "field.event.name.label"
 msgstr "Name"
@@ -22516,10 +22545,12 @@ msgstr "Name"
 msgid "field.event.perpetual.help"
 msgstr "A venue runs a year-round programme with no fixed dates; otherwise the event runs editions with dates. It cannot be changed once the event is created."
 
+#: apps/admin/src/event-settings/settings.tsx
 #: packages/schema/src/entities.ts
 msgid "field.event.perpetual.label"
 msgstr "How it runs"
 
+#: apps/admin/src/event-settings/settings.tsx
 #: packages/schema/src/entities.ts
 msgid "field.event.slug.label"
 msgstr "Slug"

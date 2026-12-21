@@ -101,7 +101,6 @@
     "admin.activity.view_on_site": ["View on the site"],
     "admin.activity_types.add": ["Add a type"],
     "admin.activity_types.add_role": ["Add a role"],
-    "admin.activity_types.back": ["Activities"],
     "admin.activity_types.count": [
       [
         "count",
@@ -115,6 +114,16 @@
     ],
     "admin.activity_types.edit": ["Edit"],
     "admin.activity_types.edit_of": ["Edit ", ["name"]],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " field"],
+          "other": ["#", " fields"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Fields"],
     "admin.activity_types.fields_help": [
       "What an activity of this type holds besides its title, description, picture, length and minimum age. Built like the fields of a custom collection."
@@ -2520,6 +2529,9 @@
       ]
     ],
     "admin.events.settings": ["Event settings"],
+    "admin.events.settings.activities": ["Activities"],
+    "admin.events.settings.current": ["Current"],
+    "admin.events.settings.default_language": ["Default language"],
     "admin.events.settings.domains.add": ["Add the domain"],
     "admin.events.settings.domains.added": ["Added ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Where your event answers"],
@@ -2643,11 +2655,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Checked every minute for ten minutes, then every ten minutes for three days."
     ],
-    "admin.events.settings.tab.activities": ["Activities"],
+    "admin.events.settings.editions": ["Editions"],
+    "admin.events.settings.event": ["Event"],
+    "admin.events.settings.fixed": ["Cannot be changed"],
+    "admin.events.settings.missing": ["Not written in ", ["language"], " yet"],
+    "admin.events.settings.standard_words": ["Standard words"],
     "admin.events.settings.tab.domains": ["Domains"],
-    "admin.events.settings.tab.edition": ["Time"],
-    "admin.events.settings.tab.general": ["General"],
-    "admin.events.settings.tabs": ["Event settings"],
+    "admin.events.settings.time": ["Time"],
+    "admin.events.settings.written": ["Written in ", ["language"]],
     "admin.events.slug_help": [
       "The event's short name in web addresses and in the API, like summer-fest: lowercase letters, digits and dashes."
     ],
@@ -10309,7 +10324,6 @@
     "admin.activity.view_on_site": ["Voir sur le site"],
     "admin.activity_types.add": ["Ajouter un type"],
     "admin.activity_types.add_role": ["Ajouter un rôle"],
-    "admin.activity_types.back": ["Activités"],
     "admin.activity_types.count": [
       [
         "count",
@@ -10323,6 +10337,16 @@
     ],
     "admin.activity_types.edit": ["Modifier"],
     "admin.activity_types.edit_of": ["Modifier ", ["name"]],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " champ"],
+          "other": ["#", " champs"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Champs"],
     "admin.activity_types.fields_help": [
       "Ce que contient une activité de ce type en plus de son titre, sa description, son image, sa durée et son âge minimum. Se construit comme les champs d’une collection personnalisée."
@@ -12871,6 +12895,9 @@
       ]
     ],
     "admin.events.settings": ["Réglages de l’événement"],
+    "admin.events.settings.activities": ["Activités"],
+    "admin.events.settings.current": ["Actuelle"],
+    "admin.events.settings.default_language": ["Langue par défaut"],
     "admin.events.settings.domains.add": ["Ajouter le domaine"],
     "admin.events.settings.domains.added": ["Ajouté : ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Où répond votre événement"],
@@ -13001,11 +13028,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Vérifié chaque minute pendant dix minutes, puis toutes les dix minutes pendant trois jours."
     ],
-    "admin.events.settings.tab.activities": ["Activités"],
+    "admin.events.settings.editions": ["Éditions"],
+    "admin.events.settings.event": ["Événement"],
+    "admin.events.settings.fixed": ["Ne peut pas être modifié"],
+    "admin.events.settings.missing": ["Pas encore rédigé en ", ["language"]],
+    "admin.events.settings.standard_words": ["Mots standard"],
     "admin.events.settings.tab.domains": ["Domaines"],
-    "admin.events.settings.tab.edition": ["Heure"],
-    "admin.events.settings.tab.general": ["Général"],
-    "admin.events.settings.tabs": ["Réglages de l’événement"],
+    "admin.events.settings.time": ["Heure"],
+    "admin.events.settings.written": ["Rédigé en ", ["language"]],
     "admin.events.slug_help": [
       "Le nom court de l’événement dans les adresses web et dans l’API, comme summer-fest : minuscules, chiffres et tirets."
     ],
@@ -20944,7 +20974,6 @@
     "admin.activity.view_on_site": ["Ver en el sitio"],
     "admin.activity_types.add": ["Añadir un tipo"],
     "admin.activity_types.add_role": ["Añadir un rol"],
-    "admin.activity_types.back": ["Actividades"],
     "admin.activity_types.count": [
       [
         "count",
@@ -20958,6 +20987,16 @@
     ],
     "admin.activity_types.edit": ["Editar"],
     "admin.activity_types.edit_of": ["Editar ", ["name"]],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " campo"],
+          "other": ["#", " campos"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Campos"],
     "admin.activity_types.fields_help": [
       "Lo que contiene una actividad de este tipo además de su título, descripción, imagen, duración y edad mínima. Se construye como los campos de una colección personalizada."
@@ -23482,6 +23521,9 @@
       ]
     ],
     "admin.events.settings": ["Ajustes del evento"],
+    "admin.events.settings.activities": ["Actividades"],
+    "admin.events.settings.current": ["Actual"],
+    "admin.events.settings.default_language": ["Idioma predeterminado"],
     "admin.events.settings.domains.add": ["Añadir el dominio"],
     "admin.events.settings.domains.added": ["Añadido: ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Dónde responde tu evento"],
@@ -23609,11 +23651,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Se comprueba cada minuto durante diez minutos y luego cada diez minutos durante tres días."
     ],
-    "admin.events.settings.tab.activities": ["Actividades"],
+    "admin.events.settings.editions": ["Ediciones"],
+    "admin.events.settings.event": ["Evento"],
+    "admin.events.settings.fixed": ["No se puede cambiar"],
+    "admin.events.settings.missing": ["Aún no escrito en ", ["language"]],
+    "admin.events.settings.standard_words": ["Palabras estándar"],
     "admin.events.settings.tab.domains": ["Dominios"],
-    "admin.events.settings.tab.edition": ["Hora"],
-    "admin.events.settings.tab.general": ["General"],
-    "admin.events.settings.tabs": ["Ajustes del evento"],
+    "admin.events.settings.time": ["Hora"],
+    "admin.events.settings.written": ["Escrito en ", ["language"]],
     "admin.events.slug_help": [
       "El nombre corto del evento en las direcciones web y en la API, como summer-fest: minúsculas, cifras y guiones."
     ],
@@ -31453,7 +31498,6 @@
     "admin.activity.view_on_site": ["Auf der Website ansehen"],
     "admin.activity_types.add": ["Typ hinzufügen"],
     "admin.activity_types.add_role": ["Rolle hinzufügen"],
-    "admin.activity_types.back": ["Beiträge"],
     "admin.activity_types.count": [
       [
         "count",
@@ -31467,6 +31511,16 @@
     ],
     "admin.activity_types.edit": ["Bearbeiten"],
     "admin.activity_types.edit_of": [["name"], " bearbeiten"],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " Feld"],
+          "other": ["#", " Felder"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Felder"],
     "admin.activity_types.fields_help": [
       "Was ein Beitrag dieses Typs neben Titel, Beschreibung, Bild, Dauer und Mindestalter enthält. Aufgebaut wie die Felder einer eigenen Sammlung."
@@ -34001,6 +34055,9 @@
       ]
     ],
     "admin.events.settings": ["Veranstaltungseinstellungen"],
+    "admin.events.settings.activities": ["Beiträge"],
+    "admin.events.settings.current": ["Aktuell"],
+    "admin.events.settings.default_language": ["Standardsprache"],
     "admin.events.settings.domains.add": ["Domain hinzufügen"],
     "admin.events.settings.domains.added": ["Hinzugefügt: ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Wo Ihre Veranstaltung antwortet"],
@@ -34134,11 +34191,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Wird zehn Minuten lang jede Minute geprüft, dann drei Tage lang alle zehn Minuten."
     ],
-    "admin.events.settings.tab.activities": ["Beiträge"],
+    "admin.events.settings.editions": ["Ausgaben"],
+    "admin.events.settings.event": ["Event"],
+    "admin.events.settings.fixed": ["Kann nicht geändert werden"],
+    "admin.events.settings.missing": ["Noch nicht auf ", ["language"], " geschrieben"],
+    "admin.events.settings.standard_words": ["Standardwörter"],
     "admin.events.settings.tab.domains": ["Domains"],
-    "admin.events.settings.tab.edition": ["Zeit"],
-    "admin.events.settings.tab.general": ["Allgemein"],
-    "admin.events.settings.tabs": ["Veranstaltungseinstellungen"],
+    "admin.events.settings.time": ["Zeit"],
+    "admin.events.settings.written": ["Auf ", ["language"], " geschrieben"],
     "admin.events.slug_help": [
       "Der Kurzname der Veranstaltung in Webadressen und in der API, etwa summer-fest: Kleinbuchstaben, Ziffern und Bindestriche."
     ],
@@ -42120,7 +42180,6 @@
     "admin.activity.view_on_site": ["Vedi sul sito"],
     "admin.activity_types.add": ["Aggiungi un tipo"],
     "admin.activity_types.add_role": ["Aggiungi un ruolo"],
-    "admin.activity_types.back": ["Attività"],
     "admin.activity_types.count": [
       [
         "count",
@@ -42134,6 +42193,16 @@
     ],
     "admin.activity_types.edit": ["Modifica"],
     "admin.activity_types.edit_of": ["Modifica ", ["name"]],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " campo"],
+          "other": ["#", " campi"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Campi"],
     "admin.activity_types.fields_help": [
       "Ciò che un’attività di questo tipo contiene oltre a titolo, descrizione, immagine, durata ed età minima. Si costruisce come i campi di una raccolta personalizzata."
@@ -44652,6 +44721,9 @@
       ]
     ],
     "admin.events.settings": ["Impostazioni dell’evento"],
+    "admin.events.settings.activities": ["Attività"],
+    "admin.events.settings.current": ["Attuale"],
+    "admin.events.settings.default_language": ["Lingua predefinita"],
     "admin.events.settings.domains.add": ["Aggiungi il dominio"],
     "admin.events.settings.domains.added": ["Aggiunto: ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Dove risponde il tuo evento"],
@@ -44781,11 +44853,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Verificato ogni minuto per dieci minuti, poi ogni dieci minuti per tre giorni."
     ],
-    "admin.events.settings.tab.activities": ["Attività"],
+    "admin.events.settings.editions": ["Edizioni"],
+    "admin.events.settings.event": ["Evento"],
+    "admin.events.settings.fixed": ["Non può essere modificato"],
+    "admin.events.settings.missing": ["Non ancora scritto in ", ["language"]],
+    "admin.events.settings.standard_words": ["Parole standard"],
     "admin.events.settings.tab.domains": ["Domini"],
-    "admin.events.settings.tab.edition": ["Orario"],
-    "admin.events.settings.tab.general": ["Generale"],
-    "admin.events.settings.tabs": ["Impostazioni dell’evento"],
+    "admin.events.settings.time": ["Orario"],
+    "admin.events.settings.written": ["Scritto in ", ["language"]],
     "admin.events.slug_help": [
       "Il nome breve dell’evento negli indirizzi web e nell’API, come summer-fest: lettere minuscole, cifre e trattini."
     ],
@@ -52640,7 +52715,6 @@
     "admin.activity.view_on_site": ["Bekijken op de site"],
     "admin.activity_types.add": ["Type toevoegen"],
     "admin.activity_types.add_role": ["Rol toevoegen"],
-    "admin.activity_types.back": ["Activiteiten"],
     "admin.activity_types.count": [
       [
         "count",
@@ -52654,6 +52728,16 @@
     ],
     "admin.activity_types.edit": ["Bewerken"],
     "admin.activity_types.edit_of": [["name"], " bewerken"],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " veld"],
+          "other": ["#", " velden"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Velden"],
     "admin.activity_types.fields_help": [
       "Wat een activiteit van dit type bevat naast titel, beschrijving, afbeelding, duur en minimumleeftijd. Opgebouwd zoals de velden van een eigen collectie."
@@ -55154,6 +55238,9 @@
       ]
     ],
     "admin.events.settings": ["Evenementinstellingen"],
+    "admin.events.settings.activities": ["Activiteiten"],
+    "admin.events.settings.current": ["Huidig"],
+    "admin.events.settings.default_language": ["Standaardtaal"],
     "admin.events.settings.domains.add": ["Domein toevoegen"],
     "admin.events.settings.domains.added": ["Toegevoegd: ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Waar je evenement antwoordt"],
@@ -55281,11 +55368,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Tien minuten lang elke minuut gecontroleerd, daarna drie dagen lang elke tien minuten."
     ],
-    "admin.events.settings.tab.activities": ["Activiteiten"],
+    "admin.events.settings.editions": ["Edities"],
+    "admin.events.settings.event": ["Evenement"],
+    "admin.events.settings.fixed": ["Kan niet worden gewijzigd"],
+    "admin.events.settings.missing": ["Nog niet geschreven in het ", ["language"]],
+    "admin.events.settings.standard_words": ["Standaardwoorden"],
     "admin.events.settings.tab.domains": ["Domeinen"],
-    "admin.events.settings.tab.edition": ["Tijd"],
-    "admin.events.settings.tab.general": ["Algemeen"],
-    "admin.events.settings.tabs": ["Evenementinstellingen"],
+    "admin.events.settings.time": ["Tijd"],
+    "admin.events.settings.written": ["Geschreven in het ", ["language"]],
     "admin.events.slug_help": [
       "De korte naam van het evenement in webadressen en in de API, zoals summer-fest: kleine letters, cijfers en streepjes."
     ],
@@ -63160,7 +63250,6 @@
     "admin.activity.view_on_site": ["Ver no site"],
     "admin.activity_types.add": ["Adicionar um tipo"],
     "admin.activity_types.add_role": ["Adicionar uma função"],
-    "admin.activity_types.back": ["Atividades"],
     "admin.activity_types.count": [
       [
         "count",
@@ -63174,6 +63263,16 @@
     ],
     "admin.activity_types.edit": ["Editar"],
     "admin.activity_types.edit_of": ["Editar ", ["name"]],
+    "admin.activity_types.field_count": [
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " campo"],
+          "other": ["#", " campos"]
+        }
+      ]
+    ],
     "admin.activity_types.fields": ["Campos"],
     "admin.activity_types.fields_help": [
       "O que uma atividade deste tipo contém além do título, descrição, imagem, duração e idade mínima. Constrói-se como os campos de uma coleção personalizada."
@@ -65674,6 +65773,9 @@
       ]
     ],
     "admin.events.settings": ["Definições do evento"],
+    "admin.events.settings.activities": ["Atividades"],
+    "admin.events.settings.current": ["Atual"],
+    "admin.events.settings.default_language": ["Idioma predefinido"],
     "admin.events.settings.domains.add": ["Adicionar o domínio"],
     "admin.events.settings.domains.added": ["Adicionado: ", ["names"], "."],
     "admin.events.settings.domains.answers": ["Onde o seu evento responde"],
@@ -65801,11 +65903,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "Verificado a cada minuto durante dez minutos, depois a cada dez minutos durante três dias."
     ],
-    "admin.events.settings.tab.activities": ["Atividades"],
+    "admin.events.settings.editions": ["Edições"],
+    "admin.events.settings.event": ["Evento"],
+    "admin.events.settings.fixed": ["Não pode ser alterado"],
+    "admin.events.settings.missing": ["Ainda não escrito em ", ["language"]],
+    "admin.events.settings.standard_words": ["Palavras padrão"],
     "admin.events.settings.tab.domains": ["Domínios"],
-    "admin.events.settings.tab.edition": ["Hora"],
-    "admin.events.settings.tab.general": ["Geral"],
-    "admin.events.settings.tabs": ["Definições do evento"],
+    "admin.events.settings.time": ["Hora"],
+    "admin.events.settings.written": ["Escrito em ", ["language"]],
     "admin.events.slug_help": [
       "O nome curto do evento nos endereços web e na API, como summer-fest: minúsculas, algarismos e hífenes."
     ],
@@ -73627,7 +73732,6 @@
     "admin.activity.view_on_site": ["[Ṽîéŵ öñ ţĥé šîţé one two]"],
     "admin.activity_types.add": ["[Åðð å ţýþé one two]"],
     "admin.activity_types.add_role": ["[Åðð å ŕöļé one two]"],
-    "admin.activity_types.back": ["[Åçţîṽîţîéš one two]"],
     "admin.activity_types.count": [
       "[",
       [
@@ -73643,6 +73747,18 @@
     ],
     "admin.activity_types.edit": ["[Éðîţ one]"],
     "admin.activity_types.edit_of": ["[Éðîţ ", ["name"], " one]"],
+    "admin.activity_types.field_count": [
+      "[",
+      [
+        "count",
+        "plural",
+        {
+          "one": ["#", " ƒîéļð"],
+          "other": ["#", " ƒîéļðš"]
+        }
+      ],
+      " one]"
+    ],
     "admin.activity_types.fields": ["[Ƒîéļðš one]"],
     "admin.activity_types.fields_help": [
       "[Ŵĥåţ åñ åçţîṽîţý öƒ ţĥîš ţýþé ĥöļðš ƀéšîðéš îţš ţîţļé, ðéšçŕîþţîöñ, þîçţûŕé, ļéñĝţĥ åñð ɱîñîɱûɱ åĝé. Ɓûîļţ ļîķé ţĥé ƒîéļðš öƒ å çûšţöɱ çöļļéçţîöñ. one two three four five six seven eight nine ten eleven twelve]"
@@ -76432,6 +76548,9 @@
       " one two three four]"
     ],
     "admin.events.settings": ["[Éṽéñţ šéţţîñĝš one two]"],
+    "admin.events.settings.activities": ["[Åçţîṽîţîéš one two]"],
+    "admin.events.settings.current": ["[Çûŕŕéñţ one]"],
+    "admin.events.settings.default_language": ["[Ðéƒåûļţ ļåñĝûåĝé one two]"],
     "admin.events.settings.domains.add": ["[Åðð ţĥé ðöɱåîñ one two]"],
     "admin.events.settings.domains.added": ["[Åððéð ", ["names"], ". one]"],
     "admin.events.settings.domains.answers": ["[Ŵĥéŕé ýöûŕ éṽéñţ åñšŵéŕš one two three]"],
@@ -76569,11 +76688,14 @@
     "admin.events.settings.domains.status_text.pending": [
       "[Çĥéçķéð éṽéŕý ɱîñûţé ƒöŕ ţéñ ɱîñûţéš, ţĥéñ éṽéŕý ţéñ ɱîñûţéš ƒöŕ ţĥŕéé ðåýš. one two three four five six seven]"
     ],
-    "admin.events.settings.tab.activities": ["[Åçţîṽîţîéš one two]"],
+    "admin.events.settings.editions": ["[Éðîţîöñš one two]"],
+    "admin.events.settings.event": ["[Éṽéñţ one]"],
+    "admin.events.settings.fixed": ["[Çåññöţ ƀé çĥåñĝéð one two]"],
+    "admin.events.settings.missing": ["[Ñöţ ŵŕîţţéñ îñ ", ["language"], " ýéţ one two three]"],
+    "admin.events.settings.standard_words": ["[Šţåñðåŕð ŵöŕðš one two]"],
     "admin.events.settings.tab.domains": ["[Ðöɱåîñš one]"],
-    "admin.events.settings.tab.edition": ["[Ţîɱé one]"],
-    "admin.events.settings.tab.general": ["[Ĝéñéŕåļ one]"],
-    "admin.events.settings.tabs": ["[Éṽéñţ šéţţîñĝš one two]"],
+    "admin.events.settings.time": ["[Ţîɱé one]"],
+    "admin.events.settings.written": ["[Ŵŕîţţéñ îñ ", ["language"], " one two]"],
     "admin.events.slug_help": [
       "[Ţĥé éṽéñţ'š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four five six seven eight nine ten]"
     ],

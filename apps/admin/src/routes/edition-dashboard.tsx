@@ -40,7 +40,7 @@ import { hasProduct, PR } from "../shell/products.tsx";
 import { EditionDialog } from "./events.tsx";
 import { CardChevron } from "./link-card.tsx";
 
-const DB = {
+export const DB = {
   status: msg("admin.edition.status.title", "Status"),
   site: msg("admin.edition.status.site", "Website"),
   app: msg("admin.edition.status.app", "App"),
@@ -77,7 +77,7 @@ const DOT: Record<Tone, [string, string]> = {
   muted: ["bg-muted-foreground/50", "bg-transparent"],
 };
 
-function Dot({ tone }: { tone: Tone }) {
+export function Dot({ tone }: { tone: Tone }) {
   const [dot, halo] = DOT[tone];
   return (
     <span
@@ -134,10 +134,13 @@ function useWhen(startsOn: string | undefined, endsOn: string | undefined, timeZ
   }, [startsOn, endsOn, timeZone, f.locale, t]);
 }
 
-/** How far the edition is, beside its name in the top bar. Nothing for an edition without dates. */
-export function EditionPhase() {
+/** How far an edition is, as a badge. Nothing for an edition without dates. */
+export function PhaseBadge({
+  edition,
+}: {
+  edition: { startsOn?: string; endsOn?: string; timeZone?: string };
+}) {
   const ctx = useEventCtx();
-  const edition = ctx.edition!;
   const when = useWhen(edition.startsOn, edition.endsOn, edition.timeZone ?? ctx.timeZone);
   if (!when) return null;
   return (
@@ -147,10 +150,15 @@ export function EditionPhase() {
   );
 }
 
+/** How far the edition in the address is, beside its name in the top bar. */
+export function EditionPhase() {
+  return <PhaseBadge edition={useEventCtx().edition!} />;
+}
+
 /**
  * What the edition is set to (its dates, its time zone, when its days start), and for who may
  * change it the way to its settings, in a dialog. Not for a venue: its edition has no dates, and
- * its two settings are a tab of the event's.
+ * its two settings are in the event's.
  */
 function EditionFacts() {
   const t = useT();

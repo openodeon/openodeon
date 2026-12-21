@@ -19,7 +19,6 @@ import {
   listAll,
   pickText,
   useEventCtx,
-  useOptionalEventCtx,
 } from "../content/context.tsx";
 import { E, EntityEditor } from "../content/editor.tsx";
 import type { Resource } from "../content/resources.ts";
@@ -38,11 +37,10 @@ import {
   PrimaryActionButton,
   useDocumentTitle,
 } from "../shell/page.tsx";
-import { ES, EventSettingsTabs } from "../event-settings/tabs.tsx";
 import { PR, useContactUrl } from "../shell/products.tsx";
 import { CardChevron } from "./link-card.tsx";
 
-const EV = {
+export const EV = {
   title: msg("admin.events.title", "Events"),
   none: msg("admin.events.none", "No event yet."),
   noneHelp: msg("admin.events.none_help", "Create the first event, then its first edition."),
@@ -142,7 +140,7 @@ const LOCALE_HELP: Record<string, typeof EV.slugHelp> = {
  * a field. How it runs is chosen once: a stored event shows it read-only. A new event also has its
  * venue edition's settings (`edition`), which `kindRow` shows for a venue only.
  */
-function eventFields(
+export function eventFields(
   event: { perpetual: boolean } | undefined,
   editions: readonly EditionResource[],
   locales: readonly string[],
@@ -152,7 +150,7 @@ function eventFields(
     if (f.name === "slug") {
       return [event ? { ...f, help: EV.slugHelp, readOnly: true } : { ...f, help: EV.slugHelpNew }];
     }
-    // What the event calls its activities is set in the Activities tab, beside their types.
+    // What the event calls its activities is set beside their types, in the event's settings.
     if (f.name === "activityName" || f.name === "activityNamePlural") return [];
     if (f.name === "perpetual") return [event ? { ...f, readOnly: true } : f];
     if (f.name === "currentEditionId") {
@@ -441,29 +439,16 @@ function EventsUsedUp() {
   );
 }
 
-export function EventFormPage({ eventSlug }: { eventSlug?: string }) {
+/**
+ * What changing an event's languages asks before saving. Removing a language hides its texts from
+ * every editor, and a new default language changes what counts as missing: neither shows on the
+ * form, so both are confirmed.
+ */
+export function useConfirmLanguages() {
   const t = useT();
   const f = useFormat();
   const { locale: adminLocale } = useI18n();
-  const { org, can } = useOrg();
-  const qc = useQueryClient();
-  const navigate = useNavigate();
-  const events = useQuery(eventsQuery(org.id));
-  const ctx = useOptionalEventCtx();
-  const ctxEvent = eventSlug ? ctx?.event : undefined;
-  const ctxEditions = eventSlug ? ctx?.editions : undefined;
-  const ctxLocales = ctx?.locales;
-  const fields = useMemo(
-    () => eventFields(ctxEvent, ctxEditions ?? [], ctxLocales ?? []),
-    [ctxEvent, ctxEditions, ctxLocales],
-  );
-  const custom = useMemo(
-    () => ({ perpetual: kindRow(fields, ctxLocales ?? []) }),
-    [fields, ctxLocales],
-  );
-  // Removing a language hides its texts from every editor, and a new default language changes
-  // what counts as missing: neither shows on this form, so both are confirmed before saving.
-  const confirmLanguages = (values: Values, stored: Resource | undefined) => {
+  return (values: Values, stored: Resource | undefined) => {
     const before = stored?.locales as Locales;
     const after = values.locales as Locales;
     if (!before || !after) return null;
@@ -487,36 +472,37 @@ export function EventFormPage({ eventSlug }: { eventSlug?: string }) {
       confirmLabel: t(E.save),
     };
   };
-  const event = eventSlug ? events.data?.find((e) => e.slug === eventSlug) : undefined;
-  useDocumentTitle(eventSlug ? t(EV.settings) : t(EV.new));
-  if (eventSlug && events.isLoading) return <Loading shape="form" />;
-  if (events.error) return <LoadError error={events.error} retry={() => events.refetch()} />;
-  const locales = event ? eventLocales(event) : [];
+}
+
+/** A new event. An event that exists is changed in its settings (`event-settings/settings.tsx`). */
+export function EventFormPage() {
+  const t = useT();
+  const { org, can } = useOrg();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const fields = useMemo(() => eventFields(undefined, [], []), []);
+  const custom = useMemo(() => ({ perpetual: kindRow(fields, []) }), [fields]);
+  useDocumentTitle(t(EV.new));
   return (
     <>
       <PageHeader
-        title={eventSlug ? t(EV.settings) : t(EV.new)}
+        title={t(EV.new)}
         description={can("settings:manage") ? undefined : t(EV.readOnly)}
-        // A new event is made from the list of events; an event's settings are an entry of the
-        // event's own section, not a page under that list.
-        back={eventSlug ? undefined : { to: `/o/${org.slug}`, label: t(EV.title) }}
+        back={{ to: `/o/${org.slug}`, label: t(EV.title) }}
       />
-      {eventSlug ? <EventSettingsTabs current="general" /> : null}
       <EntityEditor
         entityName="Event"
         schemaVersion={Event.schemaVersion}
         schema={Event.schema}
         fields={fields}
-        resource={event as unknown as Resource | undefined}
         base={{
           orgId: org.id,
           locales: { defaultLocale: "en", enabledLocales: ["en"] },
         }}
-        locales={locales}
-        defaultLocale={locales[0] ?? "en"}
+        locales={[]}
+        defaultLocale="en"
         canWrite={can("settings:manage")}
         custom={custom}
-        confirmSave={confirmLanguages}
         create={({ orgId: _o, ...body }) =>
           api.events.create(body as never) as unknown as Promise<Resource>
         }
@@ -652,43 +638,61 @@ function EditionEditor({
   );
 }
 
-/** An edition's settings in a dialog, opened from its overview. It closes once saved. */
+/**
+ * An edition's settings in a dialog: the overview's, for the edition in the address, and the
+ * event's settings', for a venue's one edition (`edition`, under `title`). It closes once saved.
+ */
 export function EditionDialog({
   open,
   onOpenChange,
+  edition,
+  title,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  edition?: EditionResource;
+  title?: string;
 }) {
   const t = useT();
-  const { edition } = useEventCtx();
+  const ctx = useEventCtx();
+  const shown = edition ?? ctx.edition ?? undefined;
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={t(EV.editionSettings)} size="lg">
-      {open ? (
-        <EditionEditor edition={edition ?? undefined} bare onSaved={() => onOpenChange(false)} />
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title ?? t(EV.editionSettings)}
+      size="lg"
+    >
+      {open && shown ? (
+        <EditionEditor edition={shown} bare onSaved={() => onOpenChange(false)} />
       ) : null}
     </Dialog>
   );
 }
 
 /**
- * A new edition, or a venue's one edition. A venue has one, without dates and named like the event:
- * its form is a tab of the event's settings, with the time zone and the day start.
+ * A new edition. A venue has one edition, made with it: its time zone and day start are in the
+ * event's settings.
  */
 export function EditionFormPage() {
   const t = useT();
   const { org } = useOrg();
   const ctx = useEventCtx();
   const navigate = useNavigate();
-  const venue = isVenue(ctx.event);
-  const title = venue ? t(ES.title) : t(EV.newEdition);
-  useDocumentTitle(title);
+  useDocumentTitle(t(EV.newEdition));
+  if (isVenue(ctx.event))
+    return (
+      <Navigate
+        to="/o/$org/e/$event/settings"
+        params={{ org: org.slug, event: ctx.event.slug }}
+        replace
+      />
+    );
   return (
     <>
-      <PageHeader title={title} />
-      {venue ? <EventSettingsTabs current="edition" /> : null}
+      <PageHeader title={t(EV.newEdition)} />
       <EditionEditor
-        edition={venue ? (ctx.currentEdition ?? ctx.editions[0]) : undefined}
+        edition={undefined}
         onSaved={async (saved, created) => {
           if (created) {
             await navigate({

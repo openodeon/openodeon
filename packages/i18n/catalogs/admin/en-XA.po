@@ -163,9 +163,6 @@ msgstr "[Åðð å ţýþé one two]"
 msgid "admin.activity_types.add_role"
 msgstr "[Åðð å ŕöļé one two]"
 
-msgid "admin.activity_types.back"
-msgstr "[Åçţîṽîţîéš one two]"
-
 msgid "admin.activity_types.count"
 msgstr "[{count, plural, =0 {Ñö åçţîṽîţý} one {# åçţîṽîţý} other {# åçţîṽîţîéš}} one two]"
 
@@ -174,6 +171,9 @@ msgstr "[Éðîţ one]"
 
 msgid "admin.activity_types.edit_of"
 msgstr "[Éðîţ {name} one]"
+
+msgid "admin.activity_types.field_count"
+msgstr "[{count, plural, one {# ƒîéļð} other {# ƒîéļðš}} one]"
 
 msgid "admin.activity_types.fields"
 msgstr "[Ƒîéļðš one]"
@@ -4084,6 +4084,15 @@ msgstr "[{count, plural, one {# šéššîöñ îš öûţšîðé ţĥéšé ð
 msgid "admin.events.settings"
 msgstr "[Éṽéñţ šéţţîñĝš one two]"
 
+msgid "admin.events.settings.activities"
+msgstr "[Åçţîṽîţîéš one two]"
+
+msgid "admin.events.settings.current"
+msgstr "[Çûŕŕéñţ one]"
+
+msgid "admin.events.settings.default_language"
+msgstr "[Ðéƒåûļţ ļåñĝûåĝé one two]"
+
 msgid "admin.events.settings.domains.add"
 msgstr "[Åðð ţĥé ðöɱåîñ one two]"
 
@@ -4279,20 +4288,29 @@ msgstr "[Ţĥé ŕéçöŕðš šţöþþéð ļéåðîñĝ ĥéŕé ƒöŕ å 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "[Çĥéçķéð éṽéŕý ɱîñûţé ƒöŕ ţéñ ɱîñûţéš, ţĥéñ éṽéŕý ţéñ ɱîñûţéš ƒöŕ ţĥŕéé ðåýš. one two three four five six seven]"
 
-msgid "admin.events.settings.tab.activities"
-msgstr "[Åçţîṽîţîéš one two]"
+msgid "admin.events.settings.editions"
+msgstr "[Éðîţîöñš one two]"
+
+msgid "admin.events.settings.event"
+msgstr "[Éṽéñţ one]"
+
+msgid "admin.events.settings.fixed"
+msgstr "[Çåññöţ ƀé çĥåñĝéð one two]"
+
+msgid "admin.events.settings.missing"
+msgstr "[Ñöţ ŵŕîţţéñ îñ {language} ýéţ one two three]"
+
+msgid "admin.events.settings.standard_words"
+msgstr "[Šţåñðåŕð ŵöŕðš one two]"
 
 msgid "admin.events.settings.tab.domains"
 msgstr "[Ðöɱåîñš one]"
 
-msgid "admin.events.settings.tab.edition"
+msgid "admin.events.settings.time"
 msgstr "[Ţîɱé one]"
 
-msgid "admin.events.settings.tab.general"
-msgstr "[Ĝéñéŕåļ one]"
-
-msgid "admin.events.settings.tabs"
-msgstr "[Éṽéñţ šéţţîñĝš one two]"
+msgid "admin.events.settings.written"
+msgstr "[Ŵŕîţţéñ îñ {language} one two]"
 
 msgid "admin.events.slug_help"
 msgstr "[Ţĥé éṽéñţ''š šĥöŕţ ñåɱé îñ ŵéƀ åððŕéššéš åñð îñ ţĥé ÅÞÎ, ļîķé šûɱɱéŕ-ƒéšţ: ļöŵéŕçåšé ļéţţéŕš, ðîĝîţš åñð ðåšĥéš. one two three four five six seven eight nine ten]"

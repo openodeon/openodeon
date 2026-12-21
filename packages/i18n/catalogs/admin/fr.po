@@ -163,9 +163,6 @@ msgstr "Ajouter un type"
 msgid "admin.activity_types.add_role"
 msgstr "Ajouter un rôle"
 
-msgid "admin.activity_types.back"
-msgstr "Activités"
-
 msgid "admin.activity_types.count"
 msgstr "{count, plural, =0 {Aucune activité} one {# activité} other {# activités}}"
 
@@ -174,6 +171,9 @@ msgstr "Modifier"
 
 msgid "admin.activity_types.edit_of"
 msgstr "Modifier {name}"
+
+msgid "admin.activity_types.field_count"
+msgstr "{count, plural, one {# champ} other {# champs}}"
 
 msgid "admin.activity_types.fields"
 msgstr "Champs"
@@ -4084,6 +4084,15 @@ msgstr "{count, plural, one {# session est hors de ces dates} other {# sessions 
 msgid "admin.events.settings"
 msgstr "Réglages de l’événement"
 
+msgid "admin.events.settings.activities"
+msgstr "Activités"
+
+msgid "admin.events.settings.current"
+msgstr "Actuelle"
+
+msgid "admin.events.settings.default_language"
+msgstr "Langue par défaut"
+
 msgid "admin.events.settings.domains.add"
 msgstr "Ajouter le domaine"
 
@@ -4279,20 +4288,29 @@ msgstr "Les enregistrements ne mènent plus ici depuis une semaine. L’adresse 
 msgid "admin.events.settings.domains.status_text.pending"
 msgstr "Vérifié chaque minute pendant dix minutes, puis toutes les dix minutes pendant trois jours."
 
-msgid "admin.events.settings.tab.activities"
-msgstr "Activités"
+msgid "admin.events.settings.editions"
+msgstr "Éditions"
+
+msgid "admin.events.settings.event"
+msgstr "Événement"
+
+msgid "admin.events.settings.fixed"
+msgstr "Ne peut pas être modifié"
+
+msgid "admin.events.settings.missing"
+msgstr "Pas encore rédigé en {language}"
+
+msgid "admin.events.settings.standard_words"
+msgstr "Mots standard"
 
 msgid "admin.events.settings.tab.domains"
 msgstr "Domaines"
 
-msgid "admin.events.settings.tab.edition"
+msgid "admin.events.settings.time"
 msgstr "Heure"
 
-msgid "admin.events.settings.tab.general"
-msgstr "Général"
-
-msgid "admin.events.settings.tabs"
-msgstr "Réglages de l’événement"
+msgid "admin.events.settings.written"
+msgstr "Rédigé en {language}"
 
 msgid "admin.events.slug_help"
 msgstr "Le nom court de l’événement dans les adresses web et dans l’API, comme summer-fest : minuscules, chiffres et tirets."

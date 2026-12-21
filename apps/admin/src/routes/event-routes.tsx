@@ -1,11 +1,11 @@
-/** An event's pages: its home, its settings with their tabs, its insights, a new edition. */
+/** An event's pages: its home, its settings and its types of activity, its insights, a new edition. */
 import { createRoute } from "@tanstack/react-router";
-import { EditionFormPage, EventFormPage, page } from "./route-pages.ts";
+import { EditionFormPage, page } from "./route-pages.ts";
 import { eventRoute } from "./root-routes.tsx";
 
-const ActivitySettingsScreen = page(
-  () => import("../activities/types.tsx"),
-  "ActivitySettingsScreen",
+const EventSettingsScreen = page(
+  () => import("../event-settings/settings.tsx"),
+  "EventSettingsScreen",
 );
 const ActivityTypeScreen = page(() => import("../activities/types.tsx"), "ActivityTypeScreen");
 const EventHomePage = page(() => import("./events.tsx"), "EventHomePage");
@@ -24,15 +24,7 @@ const eventIndexRoute = createRoute({
 const eventSettingsRoute = createRoute({
   getParentRoute: () => eventRoute,
   path: "/settings",
-  component: function EventSettings() {
-    const { event } = eventSettingsRoute.useParams();
-    return <EventFormPage eventSlug={event} />;
-  },
-});
-const eventActivitiesRoute = createRoute({
-  getParentRoute: () => eventRoute,
-  path: "/settings/activities",
-  component: ActivitySettingsScreen,
+  component: EventSettingsScreen,
 });
 const activityTypeRoute = createRoute({
   getParentRoute: () => eventRoute,
@@ -41,12 +33,6 @@ const activityTypeRoute = createRoute({
     const { type } = activityTypeRoute.useParams();
     return <ActivityTypeScreen key={type} id={type} />;
   },
-});
-// A venue's one edition: its time zone and day start, as a tab of the event's settings.
-const eventEditionSettingsRoute = createRoute({
-  getParentRoute: () => eventRoute,
-  path: "/settings/edition",
-  component: () => <EditionFormPage />,
 });
 const insightsRoute = createRoute({
   getParentRoute: () => eventRoute,
@@ -80,9 +66,7 @@ const newEditionRoute = createRoute({
 export const eventRoutes = [
   eventIndexRoute,
   eventSettingsRoute,
-  eventActivitiesRoute,
   activityTypeRoute,
-  eventEditionSettingsRoute,
   insightsRoute,
   partnerReportRoute,
   newEditionRoute,

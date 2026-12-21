@@ -1,27 +1,17 @@
 /**
- * The Activities tab of the event's settings: what the event calls its activities, and its types
- * of activity (name, plural, what their sessions are called, their fields, the roles of their
- * participants), in the order lists show them. A type's fields are built as a custom
- * collection's, without the card roles.
+ * The event's types of activity: their rows in the event's settings, in the order lists show them,
+ * and a type's page (name, plural, what its sessions are called, its fields, the roles of its
+ * participants). A type's fields are built as a custom collection's, without the card roles.
  */
 import { msg } from "@openodeon/i18n";
-import { ActivityType, Event, slug as slugSchema } from "@openodeon/schema";
-import {
-  Alert,
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  SortableList,
-  useToast,
-} from "@openodeon/ui";
+import { ActivityType, slug as slugSchema } from "@openodeon/schema";
+import { Alert, Button, Field, Input, SortableList, useToast } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, Plus, Shapes, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Rows2, User, X, type LucideIcon } from "lucide-react";
 import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { contentKeys, itemQuery } from "../content/queries.ts";
-import { api, errorCode } from "../api/client.ts";
+import { errorCode } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import { SchemaBuilder, schemaOf } from "../collections/builder.tsx";
 import { invalidateLookups, pickText, useEventCtx, useLookup } from "../content/context.tsx";
@@ -32,12 +22,12 @@ import { describeEntity, type FieldDesc } from "../forms/describe.ts";
 import { slugify } from "../forms/patch.ts";
 import { FieldRow, type CustomRow } from "../forms/schema-form.tsx";
 import { EditLocale, W, type WidgetProps } from "../forms/widget.ts";
-import { ES, EventSettingsTabs, eventSettingsPaths } from "../event-settings/tabs.tsx";
+import { ES, eventSettingsPaths } from "../event-settings/paths.ts";
 import { errorMessage } from "../i18n/errors.ts";
 import { useT } from "../i18n/i18n.tsx";
 import { Loading, LoadError, PageHeader, useDocumentTitle } from "../shell/page.tsx";
 
-const TY = {
+export const TY = {
   names: msg("admin.activity_types.names", "What this event calls them"),
   namesHelp: msg(
     "admin.activity_types.names_help",
@@ -80,59 +70,25 @@ const TY = {
     "admin.activity_types.in_use",
     "Activities have this type. Give them another type, or delete them, before deleting it.",
   ),
-  back: msg("admin.activity_types.back", "Activities"),
+  fieldCount: msg(
+    "admin.activity_types.field_count",
+    "{count, plural, one {# field} other {# fields}}",
+  ),
 };
 
-/** The Activities tab: the event's words for them, and its types. */
-export function ActivitySettingsScreen() {
-  const t = useT();
-  const { org, can } = useOrg();
-  const ctx = useEventCtx();
-  const qc = useQueryClient();
-  useDocumentTitle(t(ES.title));
-  const fields = useMemo(
-    () =>
-      describeEntity(Event.schema).filter(
-        (f) => f.name === "activityName" || f.name === "activityNamePlural",
-      ),
-    [],
-  );
-  return (
-    <>
-      <PageHeader title={t(ES.title)} />
-      <EventSettingsTabs current="activities" />
-      <div className="flex flex-col gap-8">
-        <section className="flex flex-col gap-3">
-          <div>
-            <h2 className="text-base font-semibold">{t(TY.names)}</h2>
-            <p className="text-sm text-muted-foreground">{t(TY.namesHelp)}</p>
-          </div>
-          <EntityEditor
-            entityName="Event"
-            schemaVersion={Event.schemaVersion}
-            schema={Event.schema}
-            fields={fields}
-            resource={ctx.event as unknown as Resource}
-            locales={ctx.locales}
-            defaultLocale={ctx.defaultLocale}
-            canWrite={can("settings:manage")}
-            canTranslate={can("translations:write")}
-            update={(id, patch, ifMatch) =>
-              api.events.update(id, patch as never, { ifMatch }) as unknown as Promise<Resource>
-            }
-            reload={(id) => api.events.get(id) as unknown as Promise<Resource>}
-            onSaved={async () => {
-              await qc.invalidateQueries({ queryKey: contentKeys.events(org.id) });
-            }}
-          />
-        </section>
-        <TypesList />
-      </div>
-    </>
-  );
-}
+/** How many fields a type adds to its activities. */
+const fieldCount = (type: Resource) =>
+  Object.keys(
+    ((type.jsonSchema as { properties?: Record<string, unknown> } | undefined)?.properties ??
+      {}) as object,
+  ).length;
 
-function TypesList() {
+/**
+ * The event's types of activity, as rows of the Activities card of its settings: what each adds
+ * (its fields, the roles of its participants) and how many activities have it, with a bar for its
+ * share of them.
+ */
+export function TypesList() {
   const t = useT();
   const toast = useToast();
   const qc = useQueryClient();
@@ -165,64 +121,89 @@ function TypesList() {
     await invalidateLookups(qc, org.id);
   };
   const rows = order ?? types.items;
+  if (types.isLoading) return <Loading shape="rows" />;
+  if (rows.length === 0)
+    return <p className="border-t px-6 py-5 text-sm text-muted-foreground">{t(TY.none)}</p>;
   return (
-    <section className="flex w-full max-w-3xl flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="text-base font-semibold">{t(TY.types)}</h2>
-          <p className="text-sm text-muted-foreground">{t(TY.typesHelp)}</p>
-        </div>
-        {canWrite ? (
-          <Button asChild>
-            <Link to={`${paths.activities}/new`}>
-              <Plus aria-hidden="true" />
-              {t(TY.add)}
-            </Link>
-          </Button>
-        ) : null}
-      </div>
-      {types.isLoading ? (
-        <Loading shape="rows" />
-      ) : rows.length === 0 ? (
-        <EmptyState icon={<Shapes />} title={t(TY.none)} />
-      ) : (
-        <SortableList
-          items={rows}
-          getId={(x) => x.id}
-          itemLabel={name}
-          disabled={!canWrite}
-          onReorder={(next) => void reorder(next)}
-          renderItem={({ item, handle, moveButtons }) => (
-            <Card className="flex flex-wrap items-center gap-3 px-3 py-2">
-              {handle}
-              <span className="flex min-w-40 flex-1 flex-col">
-                <Link
-                  to={`${paths.activities}/${item.id}`}
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  {name(item)}
-                </Link>
-                <span className="text-xs text-muted-foreground">
-                  {pickText(item.namePlural, ctx.locales)}
-                </span>
+    <SortableList
+      items={rows}
+      getId={(x) => x.id}
+      itemLabel={name}
+      disabled={!canWrite}
+      onReorder={(next) => void reorder(next)}
+      className="gap-0"
+      renderItem={({ item, handle, moveButtons }) => {
+        const count = counts.get(item.id) ?? 0;
+        const fields = fieldCount(item);
+        const roles = Array.isArray(item.roles)
+          ? (item.roles as { key: string; label?: Record<string, string> }[])
+          : [];
+        return (
+          <div
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t bg-surface px-3 py-2.5"
+            data-testid={`activity-type-${item.id}`}
+          >
+            {handle}
+            <span className="flex w-44 min-w-0 flex-wrap items-baseline gap-x-2">
+              <Link
+                to={`${paths.activities}/${item.id}`}
+                className="font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                {name(item)}
+              </Link>
+              <span className="text-xs text-muted-foreground">
+                {pickText(item.namePlural, ctx.locales)}
               </span>
-              <span className="text-sm text-muted-foreground">
-                {t(TY.count, { count: counts.get(item.id) ?? 0 })}
+            </span>
+            <span className="flex min-w-40 flex-1 flex-wrap items-center gap-1.5">
+              {fields ? (
+                <TypeFact icon={Rows2}>{t(TY.fieldCount, { count: fields })}</TypeFact>
+              ) : null}
+              {roles.map((r) => (
+                <TypeFact key={r.key} icon={User}>
+                  {pickText(r.label, ctx.locales) ?? r.key}
+                </TypeFact>
+              ))}
+            </span>
+            <span className="flex w-56 items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary"
+              >
+                <span
+                  className="block h-full rounded-full bg-muted-foreground"
+                  style={{
+                    width: `${activities.items.length ? (count / activities.items.length) * 100 : 0}%`,
+                  }}
+                />
               </span>
-              {moveButtons}
-              <Button asChild variant="ghost" size="sm">
-                <Link
-                  to={`${paths.activities}/${item.id}`}
-                  aria-label={t(TY.editOf, { name: name(item) })}
-                >
-                  {t(TY.edit)}
-                </Link>
-              </Button>
-            </Card>
-          )}
-        />
-      )}
-    </section>
+              <span className="min-w-24 text-end text-sm text-muted-foreground tabular-nums">
+                {t(TY.count, { count })}
+              </span>
+            </span>
+            {moveButtons}
+            <Button asChild variant="ghost" size="sm">
+              <Link
+                to={`${paths.activities}/${item.id}`}
+                aria-label={t(TY.editOf, { name: name(item) })}
+              >
+                {t(TY.edit)}
+              </Link>
+            </Button>
+          </div>
+        );
+      }}
+    />
+  );
+}
+
+/** Something a type holds, in a row of the list: an icon and a few words. */
+function TypeFact({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-sm bg-background px-2 py-0.5 text-xs text-muted-foreground">
+      <Icon aria-hidden="true" className="size-3 shrink-0" />
+      {children}
+    </span>
   );
 }
 
@@ -412,10 +393,7 @@ export function ActivityTypeScreen({ id }: { id: string }) {
   return (
     <>
       <PageHeader
-        back={[
-          { to: paths.general, label: t(ES.title) },
-          { to: paths.activities, label: t(TY.back) },
-        ]}
+        back={{ to: paths.settings, label: t(ES.title) }}
         title={isNew ? t(TY.new) : name || t(TY.new)}
       />
       <EntityEditor
@@ -442,11 +420,7 @@ export function ActivityTypeScreen({ id }: { id: string }) {
         }
         actions={
           q.data && can("content:write") ? (
-            <DeleteType
-              type={q.data}
-              name={name}
-              onDone={() => navigate({ to: paths.activities })}
-            />
+            <DeleteType type={q.data} name={name} onDone={() => navigate({ to: paths.settings })} />
           ) : null
         }
       />
