@@ -3187,17 +3187,23 @@ msgstr "Commandes pour {name}"
 msgid "admin.content.unannounced_help"
 msgstr "Publiée, mais les visiteurs ne les y voient pas : ils ne sont pas publiés dans la programmation ou les lieux de cette édition."
 
-msgid "admin.edition.content"
-msgstr "Contenu"
-
 msgid "admin.edition.dates"
 msgstr "Du {start} au {end}"
 
-msgid "admin.edition.day_starts"
-msgstr "Les journées du festival commencent à {time}"
+msgid "admin.edition.dates.label"
+msgstr "Dates"
 
-msgid "admin.edition.has_drafts"
-msgstr "Contient des brouillons"
+msgid "admin.edition.day_count"
+msgstr "{count, plural, one {# jour} other {# jours}}"
+
+msgid "admin.edition.drafts"
+msgstr "Brouillons"
+
+msgid "admin.edition.edit"
+msgstr "Modifier"
+
+msgid "admin.edition.facts"
+msgstr "Dates et horaires"
 
 msgid "admin.edition.status.app"
 msgstr "Application"
@@ -3211,9 +3217,6 @@ msgstr "Version {version} publiée"
 msgid "admin.edition.status.never"
 msgstr "Pas encore de version publiée"
 
-msgid "admin.edition.status.sections_with_drafts"
-msgstr "{count, plural, one {# section contient des brouillons} other {# sections contiennent des brouillons}}"
-
 msgid "admin.edition.status.site"
 msgstr "Site web"
 
@@ -3222,9 +3225,6 @@ msgstr "Statut"
 
 msgid "admin.edition.status.unknown"
 msgstr "État inconnu pour le moment"
-
-msgid "admin.edition.up_to_date"
-msgstr "À jour"
 
 msgid "admin.edition.when.live"
 msgstr "En cours : jour {day} sur {days}"
@@ -8431,9 +8431,6 @@ msgstr "Journal d’audit"
 msgid "admin.nav.collections"
 msgstr "Collections personnalisées"
 
-msgid "admin.nav.edition_settings"
-msgstr "Réglages de l’édition"
-
 msgid "admin.nav.event_settings"
 msgstr "Réglages de l’événement"
 
@@ -8486,7 +8483,7 @@ msgid "admin.nav.members"
 msgstr "Membres"
 
 msgid "admin.nav.overview"
-msgstr "Vue d’ensemble"
+msgstr "Édition"
 
 msgid "admin.nav.payment_accounts"
 msgstr "Comptes de paiement"
@@ -15109,9 +15106,6 @@ msgstr "Tous les spectacles"
 msgid "admin.venue.content.unannounced_help"
 msgstr "Publiés, mais les visiteurs ne les y voient pas : ils ne sont pas publiés dans la programmation ou les lieux de l’événement."
 
-msgid "admin.venue.edition.day_starts"
-msgstr "Les journées commencent à {time}"
-
 msgid "admin.venue.entries.edit_entry"
 msgstr "Modifier la façon dont {name} est listé"
 
@@ -15184,8 +15178,8 @@ msgstr "Rien à ajouter pour l’instant. Les lieux de l’événement et les é
 msgid "admin.venue.map.start.help"
 msgstr "Aucun lieu de l’événement n’a encore de coordonnées. Collez des coordonnées telles que les apps de cartes les copient, latitude d’abord."
 
-msgid "admin.venue.nav.edition_settings"
-msgstr "Réglages de l’événement"
+msgid "admin.venue.nav.overview"
+msgstr "Vue d’ensemble"
 
 msgid "admin.venue.partner_entries.add_title"
 msgstr "Ajouter un partenaire"

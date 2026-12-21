@@ -51,6 +51,7 @@ export function SaveBar({
   discard,
   onDiscard,
   children,
+  className,
 }: {
   /** The form holds edits that are not saved. */
   dirty: boolean;
@@ -61,6 +62,7 @@ export function SaveBar({
   onDiscard: () => void;
   /** The save button. */
   children: ReactNode;
+  className?: string;
 }) {
   // A mark right under the bar: out of view, the bar is held at the window's edge over the form.
   const end = useRef<HTMLDivElement>(null);
@@ -83,6 +85,7 @@ export function SaveBar({
           "after:-top-px after:bottom-0 after:border-t",
           floating &&
             "border-border bg-background/95 shadow-[0_-4px_12px_-6px_rgb(0_0_0/0.08)] backdrop-blur",
+          className,
         )}
       >
         {children}

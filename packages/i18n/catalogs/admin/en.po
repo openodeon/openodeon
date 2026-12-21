@@ -4263,20 +4263,28 @@ msgid "admin.content.unannounced_help"
 msgstr "Published, but visitors do not see these on it: they are not published in this edition's activities, lineup or places."
 
 #: apps/admin/src/routes/edition-dashboard.tsx
-msgid "admin.edition.content"
-msgstr "Content"
-
-#: apps/admin/src/routes/edition.tsx
 msgid "admin.edition.dates"
 msgstr "{start} to {end}"
 
-#: apps/admin/src/routes/edition.tsx
-msgid "admin.edition.day_starts"
-msgstr "Festival days start at {time}"
+#: apps/admin/src/routes/edition-dashboard.tsx
+msgid "admin.edition.dates.label"
+msgstr "Dates"
 
 #: apps/admin/src/routes/edition-dashboard.tsx
-msgid "admin.edition.has_drafts"
-msgstr "Has drafts"
+msgid "admin.edition.day_count"
+msgstr "{count, plural, one {# day} other {# days}}"
+
+#: apps/admin/src/routes/edition-dashboard.tsx
+msgid "admin.edition.drafts"
+msgstr "Drafts"
+
+#: apps/admin/src/routes/edition-dashboard.tsx
+msgid "admin.edition.edit"
+msgstr "Edit"
+
+#: apps/admin/src/routes/edition-dashboard.tsx
+msgid "admin.edition.facts"
+msgstr "Dates and times"
 
 #: apps/admin/src/routes/edition-dashboard.tsx
 msgid "admin.edition.status.app"
@@ -4295,10 +4303,6 @@ msgid "admin.edition.status.never"
 msgstr "Not published yet"
 
 #: apps/admin/src/routes/edition-dashboard.tsx
-msgid "admin.edition.status.sections_with_drafts"
-msgstr "{count, plural, one {# section has drafts} other {# sections have drafts}}"
-
-#: apps/admin/src/routes/edition-dashboard.tsx
 msgid "admin.edition.status.site"
 msgstr "Website"
 
@@ -4309,10 +4313,6 @@ msgstr "Status"
 #: apps/admin/src/routes/edition-dashboard.tsx
 msgid "admin.edition.status.unknown"
 msgstr "State not known right now"
-
-#: apps/admin/src/routes/edition-dashboard.tsx
-msgid "admin.edition.up_to_date"
-msgstr "Up to date"
 
 #: apps/admin/src/routes/edition-dashboard.tsx
 msgid "admin.edition.when.live"
@@ -11322,11 +11322,6 @@ msgstr "Audit log"
 msgid "admin.nav.collections"
 msgstr "Custom collections"
 
-#: apps/admin/src/routes/edition.tsx
-#: apps/admin/src/shell/nav.ts
-msgid "admin.nav.edition_settings"
-msgstr "Edition settings"
-
 #: apps/admin/src/shell/nav.ts
 msgid "admin.nav.event_settings"
 msgstr "Event settings"
@@ -11399,7 +11394,7 @@ msgstr "Members"
 
 #: apps/admin/src/shell/nav.ts
 msgid "admin.nav.overview"
-msgstr "Overview"
+msgstr "Edition"
 
 #: apps/admin/src/shell/areas.ts
 #: apps/admin/src/tickets/accounts.tsx
@@ -20309,10 +20304,6 @@ msgid "admin.venue.content.unannounced_help"
 msgstr "Published, but visitors do not see these on it: they are not published in the event's lineup or places."
 
 #: apps/admin/src/i18n/venue.tsx
-msgid "admin.venue.edition.day_starts"
-msgstr "Days start at {time}"
-
-#: apps/admin/src/i18n/venue.tsx
 msgid "admin.venue.entries.edit_entry"
 msgstr "Edit how {name} is listed"
 
@@ -20409,8 +20400,8 @@ msgid "admin.venue.map.start.help"
 msgstr "No place of the event has coordinates yet. Paste coordinates as maps apps copy them, latitude first."
 
 #: apps/admin/src/i18n/venue.tsx
-msgid "admin.venue.nav.edition_settings"
-msgstr "Event settings"
+msgid "admin.venue.nav.overview"
+msgstr "Overview"
 
 #: apps/admin/src/i18n/venue.tsx
 msgid "admin.venue.partner_entries.add_title"
@@ -22391,6 +22382,7 @@ msgstr "Places"
 msgid "field.edition.dayStartsAt.help"
 msgstr "Sessions that start before this local time belong to the previous day, so a 02:00 set stays on the night it is part of."
 
+#: apps/admin/src/routes/edition-dashboard.tsx
 #: packages/schema/src/entities.ts
 msgid "field.edition.dayStartsAt.label"
 msgstr "Day starts at"
@@ -22411,6 +22403,7 @@ msgstr "First day"
 msgid "field.edition.timeZone.help"
 msgstr "Days and local times of this edition follow this time zone."
 
+#: apps/admin/src/routes/edition-dashboard.tsx
 #: packages/schema/src/entities.ts
 msgid "field.edition.timeZone.label"
 msgstr "Time zone"

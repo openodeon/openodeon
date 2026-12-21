@@ -194,7 +194,6 @@ function useNav() {
       navAvailable(i, p) &&
       navPermitted(i, can) &&
       !(i.area === "tickets" && scope.event && !sells(scope.event)) &&
-      !(i.notForVenue && isVenue(scope.event)) &&
       (!i.instanceAdmin || instanceAdmin || i.id === current?.id),
   );
   // How many submissions wait across the event's forms, for the forms' section in the rail and the

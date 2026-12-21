@@ -3187,17 +3187,23 @@ msgstr "Bestellingen voor {name}"
 msgid "admin.content.unannounced_help"
 msgstr "Gepubliceerd, maar bezoekers zien deze er niet bij: ze zijn niet gepubliceerd in de line-up of de locaties van deze editie."
 
-msgid "admin.edition.content"
-msgstr "Inhoud"
-
 msgid "admin.edition.dates"
 msgstr "{start} tot {end}"
 
-msgid "admin.edition.day_starts"
-msgstr "Festivaldagen beginnen om {time}"
+msgid "admin.edition.dates.label"
+msgstr "Data"
 
-msgid "admin.edition.has_drafts"
-msgstr "Heeft concepten"
+msgid "admin.edition.day_count"
+msgstr "{count, plural, one {# dag} other {# dagen}}"
+
+msgid "admin.edition.drafts"
+msgstr "Concepten"
+
+msgid "admin.edition.edit"
+msgstr "Bewerken"
+
+msgid "admin.edition.facts"
+msgstr "Data en tijden"
 
 msgid "admin.edition.status.app"
 msgstr "App"
@@ -3211,9 +3217,6 @@ msgstr "Gepubliceerd, versie {version}"
 msgid "admin.edition.status.never"
 msgstr "Nog niet gepubliceerd"
 
-msgid "admin.edition.status.sections_with_drafts"
-msgstr "{count, plural, one {# sectie heeft concepten} other {# secties hebben concepten}}"
-
 msgid "admin.edition.status.site"
 msgstr "Website"
 
@@ -3222,9 +3225,6 @@ msgstr "Status"
 
 msgid "admin.edition.status.unknown"
 msgstr "Status op dit moment onbekend"
-
-msgid "admin.edition.up_to_date"
-msgstr "Bijgewerkt"
 
 msgid "admin.edition.when.live"
 msgstr "Nu bezig: dag {day} van {days}"
@@ -8431,9 +8431,6 @@ msgstr "Auditlogboek"
 msgid "admin.nav.collections"
 msgstr "Eigen collecties"
 
-msgid "admin.nav.edition_settings"
-msgstr "Editie-instellingen"
-
 msgid "admin.nav.event_settings"
 msgstr "Evenementinstellingen"
 
@@ -8486,7 +8483,7 @@ msgid "admin.nav.members"
 msgstr "Leden"
 
 msgid "admin.nav.overview"
-msgstr "Overzicht"
+msgstr "Editie"
 
 msgid "admin.nav.payment_accounts"
 msgstr "Betaalaccounts"
@@ -15109,9 +15106,6 @@ msgstr "Alle voorstellingen"
 msgid "admin.venue.content.unannounced_help"
 msgstr "Gepubliceerd, maar bezoekers zien ze er niet: ze zijn niet gepubliceerd in de line-up of plekken van het evenement."
 
-msgid "admin.venue.edition.day_starts"
-msgstr "Dagen beginnen om {time}"
-
 msgid "admin.venue.entries.edit_entry"
 msgstr "Bewerken hoe {name} in de lijst staat"
 
@@ -15184,8 +15178,8 @@ msgstr "Nog niets toe te voegen. Plekken van het evenement en items van de hierb
 msgid "admin.venue.map.start.help"
 msgstr "Nog geen plek van het evenement heeft coördinaten. Plak coördinaten zoals kaartapps ze kopiëren, breedtegraad eerst."
 
-msgid "admin.venue.nav.edition_settings"
-msgstr "Instellingen van het evenement"
+msgid "admin.venue.nav.overview"
+msgstr "Overzicht"
 
 msgid "admin.venue.partner_entries.add_title"
 msgstr "Partner toevoegen"

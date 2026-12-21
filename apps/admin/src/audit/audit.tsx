@@ -263,7 +263,7 @@ export function entityPath(editionBase: string, type: string, id: string): strin
   const p = RESOURCE_PATHS[type];
   if (p) return `${editionBase}/${p}/${id}`;
   const event = editionBase.replace(/\/ed\/[^/]+$/, "");
-  if (type === "edition") return `${event}/ed/${id}/settings`;
+  if (type === "edition") return `${event}/ed/${id}`;
   // The types of activity are set in the event's settings.
   if (type === "activity_type") return `${event}/settings/activities/${id}`;
   return null;

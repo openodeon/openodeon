@@ -2,7 +2,7 @@
 import { msg } from "@openodeon/i18n";
 import { Edition, Event } from "@openodeon/schema";
 import type { EditionResource } from "@openodeon/sdk";
-import { Button, Card, cn, EmptyState, Field } from "@openodeon/ui";
+import { Button, Card, cn, Dialog, EmptyState, Field } from "@openodeon/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
 import { CalendarDays, Plus } from "lucide-react";
@@ -542,16 +542,22 @@ export function EventFormPage({ eventSlug }: { eventSlug?: string }) {
 }
 
 /**
- * An edition's settings, or a new edition. A venue has one edition, without dates and named like the
- * event: its form is a tab of the event's settings, with the time zone and the day start,
- * whichever edition the address names.
+ * The form of an edition, or of a new one without `edition`: the page's below, and the dialog's the
+ * overview opens.
  */
-export function EditionFormPage({ editionId }: { editionId?: string }) {
+function EditionEditor({
+  edition,
+  bare,
+  onSaved,
+}: {
+  edition: EditionResource | undefined;
+  bare?: boolean;
+  onSaved?: (saved: Resource, created: boolean) => void | Promise<void>;
+}) {
   const t = useT();
   const { org, can } = useOrg();
   const ctx = useEventCtx();
   const qc = useQueryClient();
-  const navigate = useNavigate();
   const venue = isVenue(ctx.event);
   // The event's name as the admin reads it; an event without one goes by its slug.
   const eventTitle = pickText(ctx.event.name, ctx.locales) || ctx.event.slug;
@@ -568,13 +574,6 @@ export function EditionFormPage({ editionId }: { editionId?: string }) {
       }),
     [venue],
   );
-  const edition = venue
-    ? (ctx.currentEdition ?? ctx.editions[0])
-    : editionId
-      ? ctx.editions.find((e) => e.id === editionId)
-      : undefined;
-  const title = venue ? t(ES.title) : editionId ? t(EV.editionSettings) : t(EV.newEdition);
-  useDocumentTitle(title);
   const f = useFormat();
   // Sessions keep their day when the edition's dates change: say how many the new dates leave out.
   // An edition named like its event is asked about too.
@@ -619,36 +618,78 @@ export function EditionFormPage({ editionId }: { editionId?: string }) {
     };
   };
   return (
+    <EntityEditor
+      entityName="Edition"
+      schemaVersion={Edition.schemaVersion}
+      schema={Edition.schema}
+      fields={fields}
+      resource={edition as unknown as Resource | undefined}
+      bare={bare}
+      // A new edition is in the zone of the current one, else the browser's.
+      base={{
+        eventId: ctx.event.id,
+        timeZone: ctx.currentEdition?.timeZone ?? browserTimeZone(),
+      }}
+      locales={ctx.locales}
+      defaultLocale={ctx.defaultLocale}
+      canWrite={can("settings:manage")}
+      canTranslate={can("translations:write")}
+      confirmSave={venue ? undefined : confirmDates}
+      create={({ eventId: _, ...body }) =>
+        api.editions.create(body as never, {
+          event: ctx.event.id,
+        }) as unknown as Promise<Resource>
+      }
+      update={(id, patch, ifMatch) =>
+        api.editions.update(id, patch as never, { ifMatch }) as unknown as Promise<Resource>
+      }
+      reload={(id) => api.editions.get(id) as unknown as Promise<Resource>}
+      onSaved={async (saved, created) => {
+        await qc.invalidateQueries({ queryKey: contentKeys.editions(org.id) });
+        await onSaved?.(saved, created);
+      }}
+    />
+  );
+}
+
+/** An edition's settings in a dialog, opened from its overview. It closes once saved. */
+export function EditionDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const t = useT();
+  const { edition } = useEventCtx();
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} title={t(EV.editionSettings)} size="lg">
+      {open ? (
+        <EditionEditor edition={edition ?? undefined} bare onSaved={() => onOpenChange(false)} />
+      ) : null}
+    </Dialog>
+  );
+}
+
+/**
+ * A new edition, or a venue's one edition. A venue has one, without dates and named like the event:
+ * its form is a tab of the event's settings, with the time zone and the day start.
+ */
+export function EditionFormPage() {
+  const t = useT();
+  const { org } = useOrg();
+  const ctx = useEventCtx();
+  const navigate = useNavigate();
+  const venue = isVenue(ctx.event);
+  const title = venue ? t(ES.title) : t(EV.newEdition);
+  useDocumentTitle(title);
+  return (
     <>
       <PageHeader title={title} />
       {venue ? <EventSettingsTabs current="edition" /> : null}
-      <EntityEditor
-        entityName="Edition"
-        schemaVersion={Edition.schemaVersion}
-        schema={Edition.schema}
-        fields={fields}
-        resource={edition as unknown as Resource | undefined}
-        // A new edition is in the zone of the current one, else the browser's.
-        base={{
-          eventId: ctx.event.id,
-          timeZone: ctx.currentEdition?.timeZone ?? browserTimeZone(),
-        }}
-        locales={ctx.locales}
-        defaultLocale={ctx.defaultLocale}
-        canWrite={can("settings:manage")}
-        canTranslate={can("translations:write")}
-        confirmSave={venue ? undefined : confirmDates}
-        create={({ eventId: _, ...body }) =>
-          api.editions.create(body as never, {
-            event: ctx.event.id,
-          }) as unknown as Promise<Resource>
-        }
-        update={(id, patch, ifMatch) =>
-          api.editions.update(id, patch as never, { ifMatch }) as unknown as Promise<Resource>
-        }
-        reload={(id) => api.editions.get(id) as unknown as Promise<Resource>}
+      <EditionEditor
+        edition={venue ? (ctx.currentEdition ?? ctx.editions[0]) : undefined}
         onSaved={async (saved, created) => {
-          await qc.invalidateQueries({ queryKey: contentKeys.editions(org.id) });
           if (created) {
             await navigate({
               to: "/o/$org/e/$event/ed/$edition",

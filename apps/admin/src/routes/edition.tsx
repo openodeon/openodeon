@@ -20,7 +20,6 @@ import {
   ListOrdered,
   MapPin,
   Plus,
-  Settings,
   Star,
   type LucideIcon,
 } from "lucide-react";
@@ -30,7 +29,6 @@ import { useWrite } from "../api/write.ts";
 import { errorCode } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import {
-  editionDays,
   invalidateLookups,
   isVenue,
   itemLabel,
@@ -47,7 +45,6 @@ import {
 } from "../content/resources.ts";
 import { ST, StatusBadge } from "../content/status.tsx";
 import { errorMessage } from "../i18n/errors.ts";
-import { useFormat } from "../i18n/format.ts";
 import { useI18n, useT } from "../i18n/i18n.tsx";
 import {
   Loading,
@@ -57,18 +54,10 @@ import {
   useDocumentTitle,
 } from "../shell/page.tsx";
 import { ResourceTabs, useBasePath } from "./content.tsx";
-import { EditionDashboard } from "./edition-dashboard.tsx";
+import { EditionDashboard, EditionPhase } from "./edition-dashboard.tsx";
 import { NotFoundPage } from "./not-found.tsx";
 
-const ED = {
-  dates: msg("admin.edition.dates", "{start} to {end}"),
-  dayStarts: msg("admin.edition.day_starts", "Festival days start at {time}"),
-  settings: msg("admin.nav.edition_settings", "Edition settings"),
-};
-
 export function EditionOverviewPage() {
-  const t = useT();
-  const f = useFormat();
   const { locale } = useI18n();
   const { org, can } = useOrg();
   const ctx = useEventCtx();
@@ -76,43 +65,13 @@ export function EditionOverviewPage() {
   const name = pickText(edition.name, [locale, ...ctx.locales]) ?? "";
   useDocumentTitle(name);
   const p = { org: org.slug, event: ctx.event.slug, edition: edition.id };
-  const days = editionDays(edition);
-  // A venue's settings are the event's: its one edition's are a tab of them.
-  const settings = isVenue(ctx.event)
-    ? `/o/${p.org}/e/${p.event}/settings`
-    : `/o/${p.org}/e/${p.event}/ed/${p.edition}/settings`;
   // Translators land on the translation view: it is the screen they can use.
   if (can("translations:write") && !can("content:write"))
     return <Navigate to={`/o/${p.org}/e/${p.event}/ed/${p.edition}/translations`} replace />;
   return (
     <>
-      <PageHeader
-        title={name}
-        actions={
-          <Button asChild variant="outline" size="sm">
-            <Link to={settings}>
-              <Settings aria-hidden="true" />
-              <span>{t(ED.settings)}</span>
-            </Link>
-          </Button>
-        }
-      />
-      <EditionDashboard
-        dates={
-          <>
-            {days ? (
-              <>
-                {t(ED.dates, {
-                  start: f.date(days[0], "long"),
-                  end: f.date(days[1], "long"),
-                })}
-                {" · "}
-              </>
-            ) : null}
-            {t(ED.dayStarts, { time: edition.dayStartsAt ?? "00:00" })}
-          </>
-        }
-      />
+      <PageHeader title={name} badge={<EditionPhase />} />
+      <EditionDashboard />
     </>
   );
 }

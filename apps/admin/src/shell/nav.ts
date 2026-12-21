@@ -9,7 +9,6 @@ import { msg, type MessageDescriptor } from "@openodeon/i18n";
 import {
   Boxes,
   Building2,
-  CalendarCog,
   CalendarDays,
   CalendarRange,
   Globe,
@@ -103,8 +102,6 @@ export interface NavItem {
    * is marked while some do, and the section opens on it only then (`layout.tsx`).
    */
   waiting?: boolean;
-  /** Not offered for a venue: its one edition's settings are a tab of the event's. */
-  notForVenue?: boolean;
   order: number;
 }
 
@@ -160,23 +157,13 @@ const items: NavItem[] = [
   },
   {
     id: "overview",
-    label: msg("admin.nav.overview", "Overview"),
+    label: msg("admin.nav.overview", "Edition"),
     icon: LayoutDashboard,
     level: "edition",
     area: "event",
     to: (p) => edition(p),
     exact: true,
     order: 0,
-  },
-  {
-    id: "edition-settings",
-    label: msg("admin.nav.edition_settings", "Edition settings"),
-    icon: CalendarCog,
-    level: "edition",
-    area: "event",
-    to: (p) => `${edition(p)}/settings`,
-    notForVenue: true,
-    order: 10,
   },
   {
     id: "event-settings",

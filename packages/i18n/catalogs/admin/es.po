@@ -3187,17 +3187,23 @@ msgstr "Pedidos de {name}"
 msgid "admin.content.unannounced_help"
 msgstr "Publicada, pero los visitantes no los ven en ella: no están publicados en el cartel ni en los lugares de esta edición."
 
-msgid "admin.edition.content"
-msgstr "Contenido"
-
 msgid "admin.edition.dates"
 msgstr "Del {start} al {end}"
 
-msgid "admin.edition.day_starts"
-msgstr "Los días del festival empiezan a las {time}"
+msgid "admin.edition.dates.label"
+msgstr "Fechas"
 
-msgid "admin.edition.has_drafts"
-msgstr "Tiene borradores"
+msgid "admin.edition.day_count"
+msgstr "{count, plural, one {# día} other {# días}}"
+
+msgid "admin.edition.drafts"
+msgstr "Borradores"
+
+msgid "admin.edition.edit"
+msgstr "Editar"
+
+msgid "admin.edition.facts"
+msgstr "Fechas y horarios"
 
 msgid "admin.edition.status.app"
 msgstr "App"
@@ -3211,9 +3217,6 @@ msgstr "Versión {version} publicada"
 msgid "admin.edition.status.never"
 msgstr "Aún sin versión publicada"
 
-msgid "admin.edition.status.sections_with_drafts"
-msgstr "{count, plural, one {# sección tiene borradores} other {# secciones tienen borradores}}"
-
 msgid "admin.edition.status.site"
 msgstr "Sitio web"
 
@@ -3222,9 +3225,6 @@ msgstr "Estado"
 
 msgid "admin.edition.status.unknown"
 msgstr "Estado desconocido por ahora"
-
-msgid "admin.edition.up_to_date"
-msgstr "Al día"
 
 msgid "admin.edition.when.live"
 msgstr "En curso: día {day} de {days}"
@@ -8431,9 +8431,6 @@ msgstr "Registro de auditoría"
 msgid "admin.nav.collections"
 msgstr "Colecciones personalizadas"
 
-msgid "admin.nav.edition_settings"
-msgstr "Ajustes de la edición"
-
 msgid "admin.nav.event_settings"
 msgstr "Ajustes del evento"
 
@@ -8486,7 +8483,7 @@ msgid "admin.nav.members"
 msgstr "Miembros"
 
 msgid "admin.nav.overview"
-msgstr "Resumen"
+msgstr "Edición"
 
 msgid "admin.nav.payment_accounts"
 msgstr "Cuentas de pago"
@@ -15109,9 +15106,6 @@ msgstr "Todos los espectáculos"
 msgid "admin.venue.content.unannounced_help"
 msgstr "Publicados, pero los visitantes no los ven: no están publicados en el cartel o los lugares del evento."
 
-msgid "admin.venue.edition.day_starts"
-msgstr "Los días empiezan a las {time}"
-
 msgid "admin.venue.entries.edit_entry"
 msgstr "Editar cómo aparece {name}"
 
@@ -15184,8 +15178,8 @@ msgstr "Aún no hay nada que añadir. Los lugares del evento y los elementos de 
 msgid "admin.venue.map.start.help"
 msgstr "Ningún lugar del evento tiene coordenadas aún. Pega coordenadas como las copian las apps de mapas, latitud primero."
 
-msgid "admin.venue.nav.edition_settings"
-msgstr "Ajustes del evento"
+msgid "admin.venue.nav.overview"
+msgstr "Resumen"
 
 msgid "admin.venue.partner_entries.add_title"
 msgstr "Añadir un socio"

@@ -58,6 +58,9 @@ export const E = {
  * saving) run the width of the page instead, so their lines end where the page does.
  */
 const FORM_WIDTH = "w-full max-w-3xl";
+/** A bar of the page as a row of a dialog's form: in the flow, without its ground and its line. */
+const BARE_BAR =
+  "static mx-0 border-0 bg-transparent px-0 shadow-none backdrop-blur-none after:hidden sm:mx-0 sm:px-0";
 
 export interface EntityEditorProps {
   entityName: string;
@@ -78,6 +81,11 @@ export interface EntityEditorProps {
   canWrite: boolean;
   /** A translator may change translatable fields outside the default locale. */
   canTranslate?: boolean;
+  /**
+   * In a dialog: the fields without a surface of their own, and the bars as rows of the form
+   * instead of bars of the page.
+   */
+  bare?: boolean;
   /**
    * Whether a locale without its own value counts as one to translate (default). False where a
    * locale without one shows the default locale's on purpose (a banner's image and link).
@@ -468,7 +476,7 @@ export function EntityEditor(props: EntityEditorProps) {
       {/* The language being edited and what acts on the item (publish, delete). Nothing to show
           on a form without a translatable field and without such actions (a new event). */}
       {(translatable.length && locales.length > 1) || props.actions || props.tools ? (
-        <FormBar>
+        <FormBar className={props.bare ? BARE_BAR : undefined}>
           {translatable.length ? (
             <LocaleSwitcher
               locales={locales}
@@ -503,7 +511,7 @@ export function EntityEditor(props: EntityEditorProps) {
         </FormEntity.Provider>
       ) : (
         // The fields sit on one surface, the way the panels of a settings screen do.
-        <div className={cn(FORM_WIDTH, "rounded-lg border bg-surface p-4 sm:p-6")}>
+        <div className={cn(FORM_WIDTH, !props.bare && "rounded-lg border bg-surface p-4 sm:p-6")}>
           <FormEntity.Provider value={entityName}>
             <SchemaFormFields
               form={form}
@@ -533,6 +541,7 @@ export function EntityEditor(props: EntityEditorProps) {
           unsaved={t(E.unsaved)}
           discard={t(E.discard)}
           onDiscard={() => form.reset(initial)}
+          className={props.bare ? cn(BARE_BAR, "pb-0") : undefined}
         >
           <SubmitButton
             pending={submitting}

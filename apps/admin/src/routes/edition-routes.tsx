@@ -1,6 +1,6 @@
-/** An edition's overview and settings, and what it holds: its lineup, activities, places and partners. */
+/** An edition's overview, and what it holds: its lineup, activities, places and partners. */
 import { createRoute } from "@tanstack/react-router";
-import { EditionFormPage, page } from "./route-pages.ts";
+import { page } from "./route-pages.ts";
 import { editionRoute } from "./root-routes.tsx";
 
 const EditionOverviewPage = page(() => import("./edition.tsx"), "EditionOverviewPage");
@@ -11,14 +11,6 @@ const editionIndexRoute = createRoute({
   getParentRoute: () => editionRoute,
   path: "/",
   component: EditionOverviewPage,
-});
-const editionSettingsRoute = createRoute({
-  getParentRoute: () => editionRoute,
-  path: "/settings",
-  component: function EditionSettings() {
-    const { edition } = editionSettingsRoute.useParams();
-    return <EditionFormPage editionId={edition} />;
-  },
 });
 // What the edition holds of the event's participants, places and partners.
 const lineupRoute = createRoute({
@@ -45,7 +37,6 @@ const partnerEntriesRoute = createRoute({
 
 export const editionRoutes = [
   editionIndexRoute,
-  editionSettingsRoute,
   lineupRoute,
   activitiesRoute,
   placeEntriesRoute,

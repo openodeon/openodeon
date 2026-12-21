@@ -1938,28 +1938,28 @@
     "admin.content.unannounced_help": [
       "Published, but visitors do not see these on it: they are not published in this edition's activities, lineup or places."
     ],
-    "admin.edition.content": ["Content"],
     "admin.edition.dates": [["start"], " to ", ["end"]],
-    "admin.edition.day_starts": ["Festival days start at ", ["time"]],
-    "admin.edition.has_drafts": ["Has drafts"],
-    "admin.edition.status.app": ["App"],
-    "admin.edition.status.changes": ["Changes not published yet"],
-    "admin.edition.status.live": ["Published, version ", ["version"]],
-    "admin.edition.status.never": ["Not published yet"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Dates"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " section has drafts"],
-          "other": ["#", " sections have drafts"]
+          "one": ["#", " day"],
+          "other": ["#", " days"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Drafts"],
+    "admin.edition.edit": ["Edit"],
+    "admin.edition.facts": ["Dates and times"],
+    "admin.edition.status.app": ["App"],
+    "admin.edition.status.changes": ["Changes not published yet"],
+    "admin.edition.status.live": ["Published, version ", ["version"]],
+    "admin.edition.status.never": ["Not published yet"],
     "admin.edition.status.site": ["Website"],
     "admin.edition.status.title": ["Status"],
     "admin.edition.status.unknown": ["State not known right now"],
-    "admin.edition.up_to_date": ["Up to date"],
     "admin.edition.when.live": ["On now: day ", ["day"], " of ", ["days"]],
     "admin.edition.when.past": ["Ended ", ["when"]],
     "admin.edition.when.upcoming": ["Starts ", ["when"]],
@@ -4995,7 +4995,6 @@
     "admin.nav.app_versions": ["Published versions"],
     "admin.nav.audit": ["Audit log"],
     "admin.nav.collections": ["Custom collections"],
-    "admin.nav.edition_settings": ["Edition settings"],
     "admin.nav.event_settings": ["Event settings"],
     "admin.nav.events": ["Events"],
     "admin.nav.forms": ["Forms"],
@@ -5022,7 +5021,7 @@
     "admin.nav.maps": ["Maps"],
     "admin.nav.mcp": ["AI agents and API"],
     "admin.nav.members": ["Members"],
-    "admin.nav.overview": ["Overview"],
+    "admin.nav.overview": ["Edition"],
     "admin.nav.payment_accounts": ["Payment accounts"],
     "admin.nav.promos": ["Banners"],
     "admin.nav.section.app": ["App"],
@@ -9001,7 +9000,6 @@
     "admin.venue.content.unannounced_help": [
       "Published, but visitors do not see these on it: they are not published in the event's lineup or places."
     ],
-    "admin.venue.edition.day_starts": ["Days start at ", ["time"]],
     "admin.venue.entries.edit_entry": ["Edit how ", ["name"], " is listed"],
     "admin.venue.entries.here": ["Listed already"],
     "admin.venue.entries.tab": ["Listed"],
@@ -9065,7 +9063,7 @@
     "admin.venue.map.start.help": [
       "No place of the event has coordinates yet. Paste coordinates as maps apps copy them, latitude first."
     ],
-    "admin.venue.nav.edition_settings": ["Event settings"],
+    "admin.venue.nav.overview": ["Overview"],
     "admin.venue.partner_entries.add_title": ["Add a partner"],
     "admin.venue.partner_entries.added": ["Added."],
     "admin.venue.partner_entries.empty": ["No partner yet."],
@@ -12223,28 +12221,28 @@
     "admin.content.unannounced_help": [
       "Publiée, mais les visiteurs ne les y voient pas : ils ne sont pas publiés dans la programmation ou les lieux de cette édition."
     ],
-    "admin.edition.content": ["Contenu"],
     "admin.edition.dates": ["Du ", ["start"], " au ", ["end"]],
-    "admin.edition.day_starts": ["Les journées du festival commencent à ", ["time"]],
-    "admin.edition.has_drafts": ["Contient des brouillons"],
-    "admin.edition.status.app": ["Application"],
-    "admin.edition.status.changes": ["Modifications pas encore publiées"],
-    "admin.edition.status.live": ["Version ", ["version"], " publiée"],
-    "admin.edition.status.never": ["Pas encore de version publiée"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Dates"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " section contient des brouillons"],
-          "other": ["#", " sections contiennent des brouillons"]
+          "one": ["#", " jour"],
+          "other": ["#", " jours"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Brouillons"],
+    "admin.edition.edit": ["Modifier"],
+    "admin.edition.facts": ["Dates et horaires"],
+    "admin.edition.status.app": ["Application"],
+    "admin.edition.status.changes": ["Modifications pas encore publiées"],
+    "admin.edition.status.live": ["Version ", ["version"], " publiée"],
+    "admin.edition.status.never": ["Pas encore de version publiée"],
     "admin.edition.status.site": ["Site web"],
     "admin.edition.status.title": ["Statut"],
     "admin.edition.status.unknown": ["État inconnu pour le moment"],
-    "admin.edition.up_to_date": ["À jour"],
     "admin.edition.when.live": ["En cours : jour ", ["day"], " sur ", ["days"]],
     "admin.edition.when.past": ["Terminée ", ["when"]],
     "admin.edition.when.upcoming": ["Commence ", ["when"]],
@@ -15451,7 +15449,6 @@
     "admin.nav.app_versions": ["Versions publiées"],
     "admin.nav.audit": ["Journal d’audit"],
     "admin.nav.collections": ["Collections personnalisées"],
-    "admin.nav.edition_settings": ["Réglages de l’édition"],
     "admin.nav.event_settings": ["Réglages de l’événement"],
     "admin.nav.events": ["Événements"],
     "admin.nav.forms": ["Formulaires"],
@@ -15478,7 +15475,7 @@
     "admin.nav.maps": ["Cartes"],
     "admin.nav.mcp": ["Agents IA et API"],
     "admin.nav.members": ["Membres"],
-    "admin.nav.overview": ["Vue d’ensemble"],
+    "admin.nav.overview": ["Édition"],
     "admin.nav.payment_accounts": ["Comptes de paiement"],
     "admin.nav.promos": ["Bannières"],
     "admin.nav.section.app": ["Application"],
@@ -19582,7 +19579,6 @@
     "admin.venue.content.unannounced_help": [
       "Publiés, mais les visiteurs ne les y voient pas : ils ne sont pas publiés dans la programmation ou les lieux de l’événement."
     ],
-    "admin.venue.edition.day_starts": ["Les journées commencent à ", ["time"]],
     "admin.venue.entries.edit_entry": ["Modifier la façon dont ", ["name"], " est listé"],
     "admin.venue.entries.here": ["Déjà dans la liste"],
     "admin.venue.entries.tab": ["Dans la liste"],
@@ -19652,7 +19648,7 @@
     "admin.venue.map.start.help": [
       "Aucun lieu de l’événement n’a encore de coordonnées. Collez des coordonnées telles que les apps de cartes les copient, latitude d’abord."
     ],
-    "admin.venue.nav.edition_settings": ["Réglages de l’événement"],
+    "admin.venue.nav.overview": ["Vue d’ensemble"],
     "admin.venue.partner_entries.add_title": ["Ajouter un partenaire"],
     "admin.venue.partner_entries.added": ["Ajouté."],
     "admin.venue.partner_entries.empty": ["Aucun partenaire pour l’instant."],
@@ -22834,28 +22830,28 @@
     "admin.content.unannounced_help": [
       "Publicada, pero los visitantes no los ven en ella: no están publicados en el cartel ni en los lugares de esta edición."
     ],
-    "admin.edition.content": ["Contenido"],
     "admin.edition.dates": ["Del ", ["start"], " al ", ["end"]],
-    "admin.edition.day_starts": ["Los días del festival empiezan a las ", ["time"]],
-    "admin.edition.has_drafts": ["Tiene borradores"],
-    "admin.edition.status.app": ["App"],
-    "admin.edition.status.changes": ["Cambios aún sin publicar"],
-    "admin.edition.status.live": ["Versión ", ["version"], " publicada"],
-    "admin.edition.status.never": ["Aún sin versión publicada"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Fechas"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " sección tiene borradores"],
-          "other": ["#", " secciones tienen borradores"]
+          "one": ["#", " día"],
+          "other": ["#", " días"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Borradores"],
+    "admin.edition.edit": ["Editar"],
+    "admin.edition.facts": ["Fechas y horarios"],
+    "admin.edition.status.app": ["App"],
+    "admin.edition.status.changes": ["Cambios aún sin publicar"],
+    "admin.edition.status.live": ["Versión ", ["version"], " publicada"],
+    "admin.edition.status.never": ["Aún sin versión publicada"],
     "admin.edition.status.site": ["Sitio web"],
     "admin.edition.status.title": ["Estado"],
     "admin.edition.status.unknown": ["Estado desconocido por ahora"],
-    "admin.edition.up_to_date": ["Al día"],
     "admin.edition.when.live": ["En curso: día ", ["day"], " de ", ["days"]],
     "admin.edition.when.past": ["Terminó ", ["when"]],
     "admin.edition.when.upcoming": ["Empieza ", ["when"]],
@@ -26014,7 +26010,6 @@
     "admin.nav.app_versions": ["Versiones publicadas"],
     "admin.nav.audit": ["Registro de auditoría"],
     "admin.nav.collections": ["Colecciones personalizadas"],
-    "admin.nav.edition_settings": ["Ajustes de la edición"],
     "admin.nav.event_settings": ["Ajustes del evento"],
     "admin.nav.events": ["Eventos"],
     "admin.nav.forms": ["Formularios"],
@@ -26041,7 +26036,7 @@
     "admin.nav.maps": ["Mapas"],
     "admin.nav.mcp": ["Agentes de IA y API"],
     "admin.nav.members": ["Miembros"],
-    "admin.nav.overview": ["Resumen"],
+    "admin.nav.overview": ["Edición"],
     "admin.nav.payment_accounts": ["Cuentas de pago"],
     "admin.nav.promos": ["Banners"],
     "admin.nav.section.app": ["App"],
@@ -30095,7 +30090,6 @@
     "admin.venue.content.unannounced_help": [
       "Publicados, pero los visitantes no los ven: no están publicados en el cartel o los lugares del evento."
     ],
-    "admin.venue.edition.day_starts": ["Los días empiezan a las ", ["time"]],
     "admin.venue.entries.edit_entry": ["Editar cómo aparece ", ["name"]],
     "admin.venue.entries.here": ["Ya en la lista"],
     "admin.venue.entries.tab": ["En la lista"],
@@ -30159,7 +30153,7 @@
     "admin.venue.map.start.help": [
       "Ningún lugar del evento tiene coordenadas aún. Pega coordenadas como las copian las apps de mapas, latitud primero."
     ],
-    "admin.venue.nav.edition_settings": ["Ajustes del evento"],
+    "admin.venue.nav.overview": ["Resumen"],
     "admin.venue.partner_entries.add_title": ["Añadir un socio"],
     "admin.venue.partner_entries.added": ["Añadido."],
     "admin.venue.partner_entries.empty": ["Aún no hay socios."],
@@ -33309,28 +33303,28 @@
     "admin.content.unannounced_help": [
       "Veröffentlicht, aber Besucher sehen diese dort nicht: Sie sind im Line-up oder in den Orten dieser Ausgabe nicht veröffentlicht."
     ],
-    "admin.edition.content": ["Inhalte"],
     "admin.edition.dates": [["start"], " bis ", ["end"]],
-    "admin.edition.day_starts": ["Festivaltage beginnen um ", ["time"]],
-    "admin.edition.has_drafts": ["Hat Entwürfe"],
-    "admin.edition.status.app": ["App"],
-    "admin.edition.status.changes": ["Änderungen noch nicht veröffentlicht"],
-    "admin.edition.status.live": ["Veröffentlicht, Version ", ["version"]],
-    "admin.edition.status.never": ["Noch nicht veröffentlicht"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Daten"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " Bereich hat Entwürfe"],
-          "other": ["#", " Bereiche haben Entwürfe"]
+          "one": ["#", " Tag"],
+          "other": ["#", " Tage"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Entwürfe"],
+    "admin.edition.edit": ["Bearbeiten"],
+    "admin.edition.facts": ["Daten und Zeiten"],
+    "admin.edition.status.app": ["App"],
+    "admin.edition.status.changes": ["Änderungen noch nicht veröffentlicht"],
+    "admin.edition.status.live": ["Veröffentlicht, Version ", ["version"]],
+    "admin.edition.status.never": ["Noch nicht veröffentlicht"],
     "admin.edition.status.site": ["Website"],
     "admin.edition.status.title": ["Status"],
     "admin.edition.status.unknown": ["Status derzeit unbekannt"],
-    "admin.edition.up_to_date": ["Aktuell"],
     "admin.edition.when.live": ["Läuft gerade: Tag ", ["day"], " von ", ["days"]],
     "admin.edition.when.past": ["Endete ", ["when"]],
     "admin.edition.when.upcoming": ["Beginnt ", ["when"]],
@@ -36573,7 +36567,6 @@
     "admin.nav.app_versions": ["Veröffentlichte Versionen"],
     "admin.nav.audit": ["Prüfprotokoll"],
     "admin.nav.collections": ["Eigene Sammlungen"],
-    "admin.nav.edition_settings": ["Ausgabe-Einstellungen"],
     "admin.nav.event_settings": ["Veranstaltungseinstellungen"],
     "admin.nav.events": ["Veranstaltungen"],
     "admin.nav.forms": ["Formulare"],
@@ -36600,7 +36593,7 @@
     "admin.nav.maps": ["Karten"],
     "admin.nav.mcp": ["KI-Agenten und API"],
     "admin.nav.members": ["Mitglieder"],
-    "admin.nav.overview": ["Übersicht"],
+    "admin.nav.overview": ["Ausgabe"],
     "admin.nav.payment_accounts": ["Zahlungskonten"],
     "admin.nav.promos": ["Banner"],
     "admin.nav.section.app": ["App"],
@@ -40736,7 +40729,6 @@
     "admin.venue.content.unannounced_help": [
       "Veröffentlicht, aber Besucher sehen sie dort nicht: Sie sind im Line-up oder bei den Orten der Veranstaltung nicht veröffentlicht."
     ],
-    "admin.venue.edition.day_starts": ["Tage beginnen um ", ["time"]],
     "admin.venue.entries.edit_entry": ["Bearbeiten, wie ", ["name"], " aufgeführt ist"],
     "admin.venue.entries.here": ["Bereits aufgeführt"],
     "admin.venue.entries.tab": ["Aufgeführt"],
@@ -40802,7 +40794,7 @@
     "admin.venue.map.start.help": [
       "Noch kein Ort der Veranstaltung hat Koordinaten. Füge Koordinaten so ein, wie Karten-Apps sie kopieren, Breitengrad zuerst."
     ],
-    "admin.venue.nav.edition_settings": ["Veranstaltungseinstellungen"],
+    "admin.venue.nav.overview": ["Übersicht"],
     "admin.venue.partner_entries.add_title": ["Partner hinzufügen"],
     "admin.venue.partner_entries.added": ["Hinzugefügt."],
     "admin.venue.partner_entries.empty": ["Noch kein Partner."],
@@ -43966,28 +43958,28 @@
     "admin.content.unannounced_help": [
       "Pubblicata, ma i visitatori non li vedono al suo interno: non sono pubblicati nel cartellone o nei luoghi di questa edizione."
     ],
-    "admin.edition.content": ["Contenuti"],
     "admin.edition.dates": ["dal ", ["start"], " al ", ["end"]],
-    "admin.edition.day_starts": ["I giorni del festival iniziano alle ", ["time"]],
-    "admin.edition.has_drafts": ["Con bozze"],
-    "admin.edition.status.app": ["App"],
-    "admin.edition.status.changes": ["Modifiche non ancora pubblicate"],
-    "admin.edition.status.live": ["Versione ", ["version"], " pubblicata"],
-    "admin.edition.status.never": ["Ancora nessuna versione pubblicata"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Date"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " sezione ha bozze"],
-          "other": ["#", " sezioni hanno bozze"]
+          "one": ["#", " giorno"],
+          "other": ["#", " giorni"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Bozze"],
+    "admin.edition.edit": ["Modifica"],
+    "admin.edition.facts": ["Date e orari"],
+    "admin.edition.status.app": ["App"],
+    "admin.edition.status.changes": ["Modifiche non ancora pubblicate"],
+    "admin.edition.status.live": ["Versione ", ["version"], " pubblicata"],
+    "admin.edition.status.never": ["Ancora nessuna versione pubblicata"],
     "admin.edition.status.site": ["Sito web"],
     "admin.edition.status.title": ["Stato"],
     "admin.edition.status.unknown": ["Stato al momento sconosciuto"],
-    "admin.edition.up_to_date": ["Aggiornato"],
     "admin.edition.when.live": ["In corso: giorno ", ["day"], " di ", ["days"]],
     "admin.edition.when.past": ["Terminata ", ["when"]],
     "admin.edition.when.upcoming": ["Inizia ", ["when"]],
@@ -47161,7 +47153,6 @@
     "admin.nav.app_versions": ["Versioni pubblicate"],
     "admin.nav.audit": ["Registro di audit"],
     "admin.nav.collections": ["Raccolte personalizzate"],
-    "admin.nav.edition_settings": ["Impostazioni dell’edizione"],
     "admin.nav.event_settings": ["Impostazioni dell’evento"],
     "admin.nav.events": ["Eventi"],
     "admin.nav.forms": ["Moduli"],
@@ -47188,7 +47179,7 @@
     "admin.nav.maps": ["Mappe"],
     "admin.nav.mcp": ["Agenti IA e API"],
     "admin.nav.members": ["Membri"],
-    "admin.nav.overview": ["Panoramica"],
+    "admin.nav.overview": ["Edizione"],
     "admin.nav.payment_accounts": ["Conti di pagamento"],
     "admin.nav.promos": ["Banner"],
     "admin.nav.section.app": ["App"],
@@ -51256,7 +51247,6 @@
     "admin.venue.content.unannounced_help": [
       "Pubblicati, ma i visitatori non li vedono: non sono pubblicati nel cartellone o nei luoghi dell’evento."
     ],
-    "admin.venue.edition.day_starts": ["I giorni iniziano alle ", ["time"]],
     "admin.venue.entries.edit_entry": ["Modifica come compare ", ["name"]],
     "admin.venue.entries.here": ["Già in elenco"],
     "admin.venue.entries.tab": ["In elenco"],
@@ -51322,7 +51312,7 @@
     "admin.venue.map.start.help": [
       "Nessun luogo dell’evento ha ancora coordinate. Incolla le coordinate come le copiano le app di mappe, prima la latitudine."
     ],
-    "admin.venue.nav.edition_settings": ["Impostazioni dell’evento"],
+    "admin.venue.nav.overview": ["Panoramica"],
     "admin.venue.partner_entries.add_title": ["Aggiungi un partner"],
     "admin.venue.partner_entries.added": ["Aggiunto."],
     "admin.venue.partner_entries.empty": ["Ancora nessun partner."],
@@ -54448,28 +54438,28 @@
     "admin.content.unannounced_help": [
       "Gepubliceerd, maar bezoekers zien deze er niet bij: ze zijn niet gepubliceerd in de line-up of de locaties van deze editie."
     ],
-    "admin.edition.content": ["Inhoud"],
     "admin.edition.dates": [["start"], " tot ", ["end"]],
-    "admin.edition.day_starts": ["Festivaldagen beginnen om ", ["time"]],
-    "admin.edition.has_drafts": ["Heeft concepten"],
-    "admin.edition.status.app": ["App"],
-    "admin.edition.status.changes": ["Wijzigingen nog niet gepubliceerd"],
-    "admin.edition.status.live": ["Gepubliceerd, versie ", ["version"]],
-    "admin.edition.status.never": ["Nog niet gepubliceerd"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Data"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " sectie heeft concepten"],
-          "other": ["#", " secties hebben concepten"]
+          "one": ["#", " dag"],
+          "other": ["#", " dagen"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Concepten"],
+    "admin.edition.edit": ["Bewerken"],
+    "admin.edition.facts": ["Data en tijden"],
+    "admin.edition.status.app": ["App"],
+    "admin.edition.status.changes": ["Wijzigingen nog niet gepubliceerd"],
+    "admin.edition.status.live": ["Gepubliceerd, versie ", ["version"]],
+    "admin.edition.status.never": ["Nog niet gepubliceerd"],
     "admin.edition.status.site": ["Website"],
     "admin.edition.status.title": ["Status"],
     "admin.edition.status.unknown": ["Status op dit moment onbekend"],
-    "admin.edition.up_to_date": ["Bijgewerkt"],
     "admin.edition.when.live": ["Nu bezig: dag ", ["day"], " van ", ["days"]],
     "admin.edition.when.past": ["Eindigde ", ["when"]],
     "admin.edition.when.upcoming": ["Begint ", ["when"]],
@@ -57643,7 +57633,6 @@
     "admin.nav.app_versions": ["Gepubliceerde versies"],
     "admin.nav.audit": ["Auditlogboek"],
     "admin.nav.collections": ["Eigen collecties"],
-    "admin.nav.edition_settings": ["Editie-instellingen"],
     "admin.nav.event_settings": ["Evenementinstellingen"],
     "admin.nav.events": ["Evenementen"],
     "admin.nav.forms": ["Formulieren"],
@@ -57670,7 +57659,7 @@
     "admin.nav.maps": ["Kaarten"],
     "admin.nav.mcp": ["AI-agents en API"],
     "admin.nav.members": ["Leden"],
-    "admin.nav.overview": ["Overzicht"],
+    "admin.nav.overview": ["Editie"],
     "admin.nav.payment_accounts": ["Betaalaccounts"],
     "admin.nav.promos": ["Banners"],
     "admin.nav.section.app": ["App"],
@@ -61758,7 +61747,6 @@
     "admin.venue.content.unannounced_help": [
       "Gepubliceerd, maar bezoekers zien ze er niet: ze zijn niet gepubliceerd in de line-up of plekken van het evenement."
     ],
-    "admin.venue.edition.day_starts": ["Dagen beginnen om ", ["time"]],
     "admin.venue.entries.edit_entry": ["Bewerken hoe ", ["name"], " in de lijst staat"],
     "admin.venue.entries.here": ["Al in de lijst"],
     "admin.venue.entries.tab": ["In de lijst"],
@@ -61826,7 +61814,7 @@
     "admin.venue.map.start.help": [
       "Nog geen plek van het evenement heeft coördinaten. Plak coördinaten zoals kaartapps ze kopiëren, breedtegraad eerst."
     ],
-    "admin.venue.nav.edition_settings": ["Instellingen van het evenement"],
+    "admin.venue.nav.overview": ["Overzicht"],
     "admin.venue.partner_entries.add_title": ["Partner toevoegen"],
     "admin.venue.partner_entries.added": ["Toegevoegd."],
     "admin.venue.partner_entries.empty": ["Nog geen partner."],
@@ -64970,28 +64958,28 @@
     "admin.content.unannounced_help": [
       "Publicada, mas os visitantes não os veem nela: não estão publicados no cartaz nem nos locais desta edição."
     ],
-    "admin.edition.content": ["Conteúdo"],
     "admin.edition.dates": [["start"], " a ", ["end"]],
-    "admin.edition.day_starts": ["Os dias do festival começam às ", ["time"]],
-    "admin.edition.has_drafts": ["Tem rascunhos"],
-    "admin.edition.status.app": ["Aplicação"],
-    "admin.edition.status.changes": ["Alterações ainda por publicar"],
-    "admin.edition.status.live": ["Versão ", ["version"], " publicada"],
-    "admin.edition.status.never": ["Ainda sem versão publicada"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["Datas"],
+    "admin.edition.day_count": [
       [
         "count",
         "plural",
         {
-          "one": ["#", " secção tem rascunhos"],
-          "other": ["#", " secções têm rascunhos"]
+          "one": ["#", " dia"],
+          "other": ["#", " dias"]
         }
       ]
     ],
+    "admin.edition.drafts": ["Rascunhos"],
+    "admin.edition.edit": ["Editar"],
+    "admin.edition.facts": ["Datas e horários"],
+    "admin.edition.status.app": ["Aplicação"],
+    "admin.edition.status.changes": ["Alterações ainda por publicar"],
+    "admin.edition.status.live": ["Versão ", ["version"], " publicada"],
+    "admin.edition.status.never": ["Ainda sem versão publicada"],
     "admin.edition.status.site": ["Site"],
     "admin.edition.status.title": ["Estado"],
     "admin.edition.status.unknown": ["Estado desconhecido de momento"],
-    "admin.edition.up_to_date": ["Atualizado"],
     "admin.edition.when.live": ["A decorrer: dia ", ["day"], " de ", ["days"]],
     "admin.edition.when.past": ["Terminou ", ["when"]],
     "admin.edition.when.upcoming": ["Começa ", ["when"]],
@@ -68126,7 +68114,6 @@
     "admin.nav.app_versions": ["Versões publicadas"],
     "admin.nav.audit": ["Registo de auditoria"],
     "admin.nav.collections": ["Coleções personalizadas"],
-    "admin.nav.edition_settings": ["Definições da edição"],
     "admin.nav.event_settings": ["Definições do evento"],
     "admin.nav.events": ["Eventos"],
     "admin.nav.forms": ["Formulários"],
@@ -68153,7 +68140,7 @@
     "admin.nav.maps": ["Mapas"],
     "admin.nav.mcp": ["Agentes de IA e API"],
     "admin.nav.members": ["Membros"],
-    "admin.nav.overview": ["Visão geral"],
+    "admin.nav.overview": ["Edição"],
     "admin.nav.payment_accounts": ["Contas de pagamento"],
     "admin.nav.promos": ["Banners"],
     "admin.nav.section.app": ["Aplicação"],
@@ -72203,7 +72190,6 @@
     "admin.venue.content.unannounced_help": [
       "Publicados, mas os visitantes não os veem: não estão publicados no cartaz ou nos locais do evento."
     ],
-    "admin.venue.edition.day_starts": ["Os dias começam às ", ["time"]],
     "admin.venue.entries.edit_entry": ["Editar como ", ["name"], " aparece"],
     "admin.venue.entries.here": ["Já na lista"],
     "admin.venue.entries.tab": ["Na lista"],
@@ -72269,7 +72255,7 @@
     "admin.venue.map.start.help": [
       "Nenhum local do evento tem coordenadas ainda. Cole coordenadas como as apps de mapas as copiam, latitude primeiro."
     ],
-    "admin.venue.nav.edition_settings": ["Definições do evento"],
+    "admin.venue.nav.overview": ["Visão geral"],
     "admin.venue.partner_entries.add_title": ["Adicionar um parceiro"],
     "admin.venue.partner_entries.added": ["Adicionado."],
     "admin.venue.partner_entries.empty": ["Ainda não há parceiros."],
@@ -75592,30 +75578,30 @@
     "admin.content.unannounced_help": [
       "[Þûƀļîšĥéð, ƀûţ ṽîšîţöŕš ðö ñöţ šéé ţĥéšé öñ îţ: ţĥéý åŕé ñöţ þûƀļîšĥéð îñ ţĥîš éðîţîöñ'š åçţîṽîţîéš, ļîñéûþ öŕ þļåçéš. one two three four five six seven eight nine ten]"
     ],
-    "admin.edition.content": ["[Çöñţéñţ one]"],
     "admin.edition.dates": ["[", ["start"], " ţö ", ["end"], " one]"],
-    "admin.edition.day_starts": ["[Ƒéšţîṽåļ ðåýš šţåŕţ åţ ", ["time"], " one two three]"],
-    "admin.edition.has_drafts": ["[Ĥåš ðŕåƒţš one two]"],
-    "admin.edition.status.app": ["[Åþþ one]"],
-    "admin.edition.status.changes": ["[Çĥåñĝéš ñöţ þûƀļîšĥéð ýéţ one two three]"],
-    "admin.edition.status.live": ["[Þûƀļîšĥéð, ṽéŕšîöñ ", ["version"], " one two three]"],
-    "admin.edition.status.never": ["[Ñöţ þûƀļîšĥéð ýéţ one two]"],
-    "admin.edition.status.sections_with_drafts": [
+    "admin.edition.dates.label": ["[Ðåţéš one]"],
+    "admin.edition.day_count": [
       "[",
       [
         "count",
         "plural",
         {
-          "one": ["#", " šéçţîöñ ĥåš ðŕåƒţš"],
-          "other": ["#", " šéçţîöñš ĥåṽé ðŕåƒţš"]
+          "one": ["#", " ðåý"],
+          "other": ["#", " ðåýš"]
         }
       ],
-      " one two three]"
+      " one]"
     ],
+    "admin.edition.drafts": ["[Ðŕåƒţš one]"],
+    "admin.edition.edit": ["[Éðîţ one]"],
+    "admin.edition.facts": ["[Ðåţéš åñð ţîɱéš one two]"],
+    "admin.edition.status.app": ["[Åþþ one]"],
+    "admin.edition.status.changes": ["[Çĥåñĝéš ñöţ þûƀļîšĥéð ýéţ one two three]"],
+    "admin.edition.status.live": ["[Þûƀļîšĥéð, ṽéŕšîöñ ", ["version"], " one two three]"],
+    "admin.edition.status.never": ["[Ñöţ þûƀļîšĥéð ýéţ one two]"],
     "admin.edition.status.site": ["[Ŵéƀšîţé one]"],
     "admin.edition.status.title": ["[Šţåţûš one]"],
     "admin.edition.status.unknown": ["[Šţåţé ñöţ ķñöŵñ ŕîĝĥţ ñöŵ one two three]"],
-    "admin.edition.up_to_date": ["[Ûþ ţö ðåţé one two]"],
     "admin.edition.when.live": ["[Öñ ñöŵ: ðåý ", ["day"], " öƒ ", ["days"], " one two]"],
     "admin.edition.when.past": ["[Éñðéð ", ["when"], " one]"],
     "admin.edition.when.upcoming": ["[Šţåŕţš ", ["when"], " one]"],
@@ -79179,7 +79165,6 @@
     "admin.nav.app_versions": ["[Þûƀļîšĥéð ṽéŕšîöñš one two three]"],
     "admin.nav.audit": ["[Åûðîţ ļöĝ one two]"],
     "admin.nav.collections": ["[Çûšţöɱ çöļļéçţîöñš one two three]"],
-    "admin.nav.edition_settings": ["[Éðîţîöñ šéţţîñĝš one two]"],
     "admin.nav.event_settings": ["[Éṽéñţ šéţţîñĝš one two]"],
     "admin.nav.events": ["[Éṽéñţš one]"],
     "admin.nav.forms": ["[Ƒöŕɱš one]"],
@@ -79208,7 +79193,7 @@
     "admin.nav.maps": ["[Ṁåþš one]"],
     "admin.nav.mcp": ["[ÅÎ åĝéñţš åñð ÅÞÎ one two]"],
     "admin.nav.members": ["[Ṁéɱƀéŕš one]"],
-    "admin.nav.overview": ["[Öṽéŕṽîéŵ one two]"],
+    "admin.nav.overview": ["[Éðîţîöñ one]"],
     "admin.nav.payment_accounts": ["[Þåýɱéñţ åççöûñţš one two]"],
     "admin.nav.promos": ["[Ɓåññéŕš one]"],
     "admin.nav.section.app": ["[Åþþ one]"],
@@ -83688,7 +83673,6 @@
     "admin.venue.content.unannounced_help": [
       "[Þûƀļîšĥéð, ƀûţ ṽîšîţöŕš ðö ñöţ šéé ţĥéšé öñ îţ: ţĥéý åŕé ñöţ þûƀļîšĥéð îñ ţĥé éṽéñţ'š ļîñéûþ öŕ þļåçéš. one two three four five six seven eight nine]"
     ],
-    "admin.venue.edition.day_starts": ["[Ðåýš šţåŕţ åţ ", ["time"], " one two]"],
     "admin.venue.entries.edit_entry": ["[Éðîţ ĥöŵ ", ["name"], " îš ļîšţéð one two three]"],
     "admin.venue.entries.here": ["[Ļîšţéð åļŕéåðý one two]"],
     "admin.venue.entries.tab": ["[Ļîšţéð one]"],
@@ -83760,7 +83744,7 @@
     "admin.venue.map.start.help": [
       "[Ñö þļåçé öƒ ţĥé éṽéñţ ĥåš çööŕðîñåţéš ýéţ. Þåšţé çööŕðîñåţéš åš ɱåþš åþþš çöþý ţĥéɱ, ļåţîţûðé ƒîŕšţ. one two three four five six seven eight nine]"
     ],
-    "admin.venue.nav.edition_settings": ["[Éṽéñţ šéţţîñĝš one two]"],
+    "admin.venue.nav.overview": ["[Öṽéŕṽîéŵ one two]"],
     "admin.venue.partner_entries.add_title": ["[Åðð å þåŕţñéŕ one two]"],
     "admin.venue.partner_entries.added": ["[Åððéð. one]"],
     "admin.venue.partner_entries.empty": ["[Ñö þåŕţñéŕ ýéţ. one two]"],

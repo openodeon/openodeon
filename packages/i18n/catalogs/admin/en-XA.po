@@ -3187,17 +3187,23 @@ msgstr "[Öŕðéŕš ƒöŕ {name} one two]"
 msgid "admin.content.unannounced_help"
 msgstr "[Þûƀļîšĥéð, ƀûţ ṽîšîţöŕš ðö ñöţ šéé ţĥéšé öñ îţ: ţĥéý åŕé ñöţ þûƀļîšĥéð îñ ţĥîš éðîţîöñ''š åçţîṽîţîéš, ļîñéûþ öŕ þļåçéš. one two three four five six seven eight nine ten]"
 
-msgid "admin.edition.content"
-msgstr "[Çöñţéñţ one]"
-
 msgid "admin.edition.dates"
 msgstr "[{start} ţö {end} one]"
 
-msgid "admin.edition.day_starts"
-msgstr "[Ƒéšţîṽåļ ðåýš šţåŕţ åţ {time} one two three]"
+msgid "admin.edition.dates.label"
+msgstr "[Ðåţéš one]"
 
-msgid "admin.edition.has_drafts"
-msgstr "[Ĥåš ðŕåƒţš one two]"
+msgid "admin.edition.day_count"
+msgstr "[{count, plural, one {# ðåý} other {# ðåýš}} one]"
+
+msgid "admin.edition.drafts"
+msgstr "[Ðŕåƒţš one]"
+
+msgid "admin.edition.edit"
+msgstr "[Éðîţ one]"
+
+msgid "admin.edition.facts"
+msgstr "[Ðåţéš åñð ţîɱéš one two]"
 
 msgid "admin.edition.status.app"
 msgstr "[Åþþ one]"
@@ -3211,9 +3217,6 @@ msgstr "[Þûƀļîšĥéð, ṽéŕšîöñ {version} one two three]"
 msgid "admin.edition.status.never"
 msgstr "[Ñöţ þûƀļîšĥéð ýéţ one two]"
 
-msgid "admin.edition.status.sections_with_drafts"
-msgstr "[{count, plural, one {# šéçţîöñ ĥåš ðŕåƒţš} other {# šéçţîöñš ĥåṽé ðŕåƒţš}} one two three]"
-
 msgid "admin.edition.status.site"
 msgstr "[Ŵéƀšîţé one]"
 
@@ -3222,9 +3225,6 @@ msgstr "[Šţåţûš one]"
 
 msgid "admin.edition.status.unknown"
 msgstr "[Šţåţé ñöţ ķñöŵñ ŕîĝĥţ ñöŵ one two three]"
-
-msgid "admin.edition.up_to_date"
-msgstr "[Ûþ ţö ðåţé one two]"
 
 msgid "admin.edition.when.live"
 msgstr "[Öñ ñöŵ: ðåý {day} öƒ {days} one two]"
@@ -8431,9 +8431,6 @@ msgstr "[Åûðîţ ļöĝ one two]"
 msgid "admin.nav.collections"
 msgstr "[Çûšţöɱ çöļļéçţîöñš one two three]"
 
-msgid "admin.nav.edition_settings"
-msgstr "[Éðîţîöñ šéţţîñĝš one two]"
-
 msgid "admin.nav.event_settings"
 msgstr "[Éṽéñţ šéţţîñĝš one two]"
 
@@ -8486,7 +8483,7 @@ msgid "admin.nav.members"
 msgstr "[Ṁéɱƀéŕš one]"
 
 msgid "admin.nav.overview"
-msgstr "[Öṽéŕṽîéŵ one two]"
+msgstr "[Éðîţîöñ one]"
 
 msgid "admin.nav.payment_accounts"
 msgstr "[Þåýɱéñţ åççöûñţš one two]"
@@ -15109,9 +15106,6 @@ msgstr "[Åļļ šĥöŵš one two]"
 msgid "admin.venue.content.unannounced_help"
 msgstr "[Þûƀļîšĥéð, ƀûţ ṽîšîţöŕš ðö ñöţ šéé ţĥéšé öñ îţ: ţĥéý åŕé ñöţ þûƀļîšĥéð îñ ţĥé éṽéñţ''š ļîñéûþ öŕ þļåçéš. one two three four five six seven eight nine]"
 
-msgid "admin.venue.edition.day_starts"
-msgstr "[Ðåýš šţåŕţ åţ {time} one two]"
-
 msgid "admin.venue.entries.edit_entry"
 msgstr "[Éðîţ ĥöŵ {name} îš ļîšţéð one two three]"
 
@@ -15184,8 +15178,8 @@ msgstr "[Ñöţĥîñĝ ţö åðð ýéţ. Þļåçéš öƒ ţĥé éṽéñţ
 msgid "admin.venue.map.start.help"
 msgstr "[Ñö þļåçé öƒ ţĥé éṽéñţ ĥåš çööŕðîñåţéš ýéţ. Þåšţé çööŕðîñåţéš åš ɱåþš åþþš çöþý ţĥéɱ, ļåţîţûðé ƒîŕšţ. one two three four five six seven eight nine]"
 
-msgid "admin.venue.nav.edition_settings"
-msgstr "[Éṽéñţ šéţţîñĝš one two]"
+msgid "admin.venue.nav.overview"
+msgstr "[Öṽéŕṽîéŵ one two]"
 
 msgid "admin.venue.partner_entries.add_title"
 msgstr "[Åðð å þåŕţñéŕ one two]"

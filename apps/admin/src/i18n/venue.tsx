@@ -171,8 +171,7 @@ const VENUE: Readonly<Record<string, MessageDescriptor>> = {
     "admin.venue.shell.command.placeholder",
     "Search screens and events",
   ),
-  "admin.nav.edition_settings": msg("admin.venue.nav.edition_settings", "Event settings"),
-  "admin.edition.day_starts": msg("admin.venue.edition.day_starts", "Days start at {time}"),
+  "admin.nav.overview": msg("admin.venue.nav.overview", "Overview"),
   "admin.calendar.more_on": msg(
     "admin.venue.calendar.more_on",
     "{count, plural, one {# more show on {day}} other {# more shows on {day}}}",
