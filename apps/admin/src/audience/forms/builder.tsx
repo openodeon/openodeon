@@ -2,11 +2,11 @@
  * The body of a form's editor, shown in two tabs of the form's screen (form.tsx).
  *
  * Build is what the visitor fills in and sees, beside its live preview: the fields, then the send
- * button and what shows after sending as two cards that end the list. The preview stays in view
- * while the list scrolls, sized so that all of it shows between the bars above it and the save
- * bar; it shows the sent state while the ending is open. Under 1100 pixels the preview opens over
- * the page instead, from a button in the form's top bar; the pane's "Enlarge" opens the same
- * dialog on a wide screen.
+ * button and what shows after sending as two cards that end the list. From 1100 pixels the two
+ * are panes that end at the bottom of the window: the list scrolls in its pane, the preview fills
+ * the other, and the page itself does not scroll. The preview shows the sent state while the
+ * ending is open. Under 1100 pixels the page scrolls and the preview opens over it instead, from
+ * a button in the screen's bar; the pane's "Enlarge" opens the same dialog on a wide screen.
  *
  * Settings is how the form behaves and is presented, in one column: what the team calls it, the
  * texts of its own page, when it closes, consent. It has no preview beside it: most of it shows
@@ -25,7 +25,6 @@ import {
   CircleAlert,
   CircleCheck,
   Eye,
-  Info,
   Send,
   type LucideIcon,
 } from "lucide-react";
@@ -34,7 +33,6 @@ import {
   useEffect,
   useEffectEvent,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -49,7 +47,7 @@ import { FieldRow } from "../../forms/schema-form.tsx";
 import { useFormat } from "../../i18n/format.ts";
 import { translatorFor, useT } from "../../i18n/i18n.tsx";
 import { useNow } from "../../shell/now.ts";
-import { useWideMain } from "../../shell/page.tsx";
+import { useFillViewport, useWideMain } from "../../shell/page.tsx";
 import { FieldsEditor } from "./fields.tsx";
 import { keyFrom, newElement, onePerEmailNeeds, withProps, type FormElement } from "./model.ts";
 import { FormPreview, type PreviewShown, type PreviewView } from "./preview.tsx";
@@ -81,48 +79,6 @@ export type EditorTab = "build" | "settings";
 const BESIDE = "(min-width: 1100px)";
 /** Shown only under that width: the button that opens the preview over the page. */
 export const NARROW_ONLY = "min-[1100px]:hidden";
-
-/** Where the pane stops sticking: under the top bar and the form's bar. */
-const PANE_TOP = 124;
-/** What is kept free under the pane: the save bar, held at the window's edge, and some air. */
-const PANE_BOTTOM = 88;
-const PANE_MIN = 448;
-
-/**
- * The height that lets the element end above the save bar wherever the page is scrolled: from its
- * real top, which is lower than where it sticks while what is above the builder (the tabs, where
- * the form is shown) is in view.
- */
-function usePaneHeight(enabled: boolean) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [height, setHeight] = useState<number | null>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!enabled || !el) return;
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const top = Math.max(PANE_TOP, el.getBoundingClientRect().top);
-      setHeight(Math.max(PANE_MIN, Math.round(window.innerHeight - top - PANE_BOTTOM)));
-    };
-    const soon = () => {
-      frame ||= requestAnimationFrame(measure);
-    };
-    measure();
-    // Whatever scrolls: the window or a column of the shell.
-    window.addEventListener("scroll", soon, { capture: true, passive: true });
-    window.addEventListener("resize", soon);
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(soon);
-    ro?.observe(document.body);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", soon, { capture: true });
-      window.removeEventListener("resize", soon);
-      ro?.disconnect();
-    };
-  }, [enabled]);
-  return { ref, height };
-}
 
 function useBeside(): boolean {
   const [beside, setBeside] = useState(
@@ -313,7 +269,11 @@ export function FormBuilder({
   const beside = useBeside();
   // The bars of the editor run the page's width on both tabs: they do not move between the two.
   useWideMain(tab !== null);
-  const pane = usePaneHeight(beside && tab === "build");
+  // The panes end at the bottom of the window: each scrolls what it holds, the page does not.
+  const panes = useFillViewport<HTMLDivElement>({
+    enabled: beside && tab === "build",
+    key: String(tab),
+  });
   const [openKey, setOpenKey] = useState<string | null>(null);
   /** The open card of the two that end the list. */
   const [ending, setEnding] = useState<"send" | "after" | null>(null);
@@ -532,99 +492,95 @@ export function FormBuilder({
 
   return (
     <div className="flex min-w-0 flex-col">
-      {item ? (
-        <p
-          className="flex min-w-0 items-start gap-2 text-[0.8125rem] text-pretty text-muted-foreground"
-          data-testid="form-status-note"
-        >
-          <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          {t(published ? FB.liveAtOnce : FB.draft)}
-        </p>
-      ) : null}
-
       {/* Kept while the other tab shows: an open card and the preview are there on the way back. */}
       <TabsContent
         ref={buildPanel}
         value="build"
         forceMount
         hidden={tab !== "build"}
-        className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 min-[1100px]:grid-cols-[minmax(26rem,38rem)_minmax(0,1fr)]"
+        className="pt-0"
       >
-        <Section id="fields" title={t(FF.heading)}>
-          <FieldsEditor
-            value={fields}
-            onChange={(next) => set("fields", next)}
-            locale={locale}
-            defaultLocale={ctx.defaultLocale}
-            structure={canWrite}
-            labels={canWrite || (translateOnly && locale !== ctx.defaultLocale)}
-            refused={refused}
-            emptyRefused={!!errors.fields && !fields.length}
-            onOpen={onOpen}
-            elsewhere={ending !== null}
-            after={
-              <div className="flex flex-col gap-2" data-testid="form-end">
-                <div className="flex items-center gap-3 ps-1 pt-1">
-                  <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    {t(FB.end)}
-                  </span>
-                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                </div>
-                <EndCard
-                  id="send"
-                  icon={Send}
-                  title={t(FB.send)}
-                  summary={textOf("submitLabel") || t(FB.standard)}
-                  open={ending === "send"}
-                  onToggle={() => openEnding(ending === "send" ? null : "send")}
-                  wrong={!!errors.submitLabel}
-                  indent={canWrite}
-                >
-                  {row("submitLabel", { help: FB.sendHelp })}
-                </EndCard>
-                <EndCard
-                  id="after"
-                  icon={CircleCheck}
-                  title={redirectHost ? t(FB.goesTo, { host: redirectHost }) : t(FB.thanks)}
-                  summary={redirectHost ? "" : thanks || t(FB.standard)}
-                  open={ending === "after"}
-                  onToggle={() => openEnding(ending === "after" ? null : "after")}
-                  wrong={ENDING_FIELDS.some((n) => errors[n])}
-                  indent={canWrite}
-                >
-                  <p className="text-[0.8125rem] text-pretty text-muted-foreground">
-                    {t(FB.afterHelp)}
-                  </p>
-                  {row("successMessage")}
-                  <fieldset className="flex flex-col gap-3">
-                    <legend className="float-start mb-1 flex w-full flex-col gap-0.5">
-                      <span className="text-sm font-medium">{t(FB.button)}</span>
-                      <span className="text-[0.8125rem] text-muted-foreground">
-                        {t(FB.buttonHelp)}
-                      </span>
-                    </legend>
-                    <div className="grid items-start gap-4 sm:grid-cols-2">
-                      {row("successButtonLabel", { label: FB.buttonLabel, help: null })}
-                      {row("successButtonUrl", { label: FB.buttonUrl, help: FB.buttonUrlHelp })}
-                    </div>
-                  </fieldset>
-                  {row("redirectUrl", { label: FB.redirect, help: FB.redirectHelp })}
-                </EndCard>
-              </div>
-            }
-          />
-        </Section>
-
-        {beside ? (
-          <aside
-            ref={pane.ref}
-            className="sticky top-[7.75rem] min-w-0"
-            style={{ height: pane.height ?? undefined }}
-            data-testid="form-preview-pane"
+        <div
+          ref={panes}
+          className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 min-[1100px]:grid-cols-[minmax(24rem,34rem)_minmax(0,1fr)] min-[1100px]:grid-rows-[minmax(0,1fr)] min-[1100px]:items-stretch"
+        >
+          {/* The pane the list scrolls in. The air around it keeps a focus ring from being cut. */}
+          <div
+            className="min-w-0 min-[1100px]:-m-1 min-[1100px]:min-h-0 min-[1100px]:overflow-y-auto min-[1100px]:p-1"
+            data-testid="form-fields-pane"
           >
-            {preview("h-full min-h-[28rem]")}
-          </aside>
-        ) : null}
+            <Section id="fields" title={t(FF.heading)}>
+              <FieldsEditor
+                value={fields}
+                onChange={(next) => set("fields", next)}
+                locale={locale}
+                defaultLocale={ctx.defaultLocale}
+                structure={canWrite}
+                labels={canWrite || (translateOnly && locale !== ctx.defaultLocale)}
+                refused={refused}
+                emptyRefused={!!errors.fields && !fields.length}
+                onOpen={onOpen}
+                elsewhere={ending !== null}
+                after={
+                  <div className="flex flex-col gap-2" data-testid="form-end">
+                    <div className="flex items-center gap-3 ps-1 pt-1">
+                      <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                        {t(FB.end)}
+                      </span>
+                      <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                    </div>
+                    <EndCard
+                      id="send"
+                      icon={Send}
+                      title={t(FB.send)}
+                      summary={textOf("submitLabel") || t(FB.standard)}
+                      open={ending === "send"}
+                      onToggle={() => openEnding(ending === "send" ? null : "send")}
+                      wrong={!!errors.submitLabel}
+                      indent={canWrite}
+                    >
+                      {row("submitLabel", { help: FB.sendHelp })}
+                    </EndCard>
+                    <EndCard
+                      id="after"
+                      icon={CircleCheck}
+                      title={redirectHost ? t(FB.goesTo, { host: redirectHost }) : t(FB.thanks)}
+                      summary={redirectHost ? "" : thanks || t(FB.standard)}
+                      open={ending === "after"}
+                      onToggle={() => openEnding(ending === "after" ? null : "after")}
+                      wrong={ENDING_FIELDS.some((n) => errors[n])}
+                      indent={canWrite}
+                    >
+                      <p className="text-[0.8125rem] text-pretty text-muted-foreground">
+                        {t(FB.afterHelp)}
+                      </p>
+                      {row("successMessage")}
+                      <fieldset className="flex flex-col gap-3">
+                        <legend className="float-start mb-1 flex w-full flex-col gap-0.5">
+                          <span className="text-sm font-medium">{t(FB.button)}</span>
+                          <span className="text-[0.8125rem] text-muted-foreground">
+                            {t(FB.buttonHelp)}
+                          </span>
+                        </legend>
+                        <div className="grid items-start gap-4 sm:grid-cols-2">
+                          {row("successButtonLabel", { label: FB.buttonLabel, help: null })}
+                          {row("successButtonUrl", { label: FB.buttonUrl, help: FB.buttonUrlHelp })}
+                        </div>
+                      </fieldset>
+                      {row("redirectUrl", { label: FB.redirect, help: FB.redirectHelp })}
+                    </EndCard>
+                  </div>
+                }
+              />
+            </Section>
+          </div>
+
+          {beside ? (
+            <aside className="min-h-0 min-w-0" data-testid="form-preview-pane">
+              {preview("h-full")}
+            </aside>
+          ) : null}
+        </div>
       </TabsContent>
 
       <TabsContent
@@ -632,7 +588,7 @@ export function FormBuilder({
         value="settings"
         forceMount
         hidden={tab !== "settings"}
-        className="flex w-full max-w-3xl flex-col gap-4"
+        className="flex w-full max-w-3xl flex-col gap-4 pt-0"
       >
         <Section id="about" title={t(FB.about)}>
           {row("name")}

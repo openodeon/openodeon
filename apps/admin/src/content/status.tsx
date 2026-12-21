@@ -12,11 +12,16 @@ import {
   cn,
   ConfirmDialog,
   Dialog,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
   Field,
   Input,
   useToast,
 } from "@openodeon/ui";
-import { Ban, CalendarClock, CircleDashed, CircleCheck, Trash2 } from "lucide-react";
+import { Ban, CalendarClock, ChevronDown, CircleDashed, CircleCheck, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
 import { errorCode } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
@@ -285,7 +290,8 @@ type Action = "publish" | "unpublish" | "schedule" | "delete" | "restore";
 
 /**
  * Publish, unpublish, schedule, delete and restore for one item, each guarded by the role's
- * permissions, sent with the version read (`If-Match`).
+ * permissions, sent with the version read (`If-Match`): a row of buttons, or with `menu` a menu
+ * that opens from the item's state, for a screen that keeps them in the shell's top bar.
  */
 export function StatusActions({
   item,
@@ -300,6 +306,7 @@ export function StatusActions({
   timeZone,
   refusal,
   publishBody,
+  menu,
   onDone,
 }: {
   item: Resource;
@@ -317,11 +324,18 @@ export function StatusActions({
   refusal?: (err: unknown) => string | undefined;
   /** What publishing does, where the usual sentence is not true of the item (a form is live at once). */
   publishBody?: string;
+  /**
+   * Draws the actions as a menu behind one small button that names the item's state, for the
+   * shell's top bar (`TopBarActions`). `note` is what the state means for the person's edits,
+   * said at the top of the menu. Nothing is drawn for a role with no action when there is no note.
+   */
+  menu?: { note?: string };
   /** After a change: the new item, or null when it was deleted. `changed` when it moved elsewhere. */
   onDone: (r: Resource | null, action: Action | "changed") => void;
 }) {
   const t = useT();
   const toast = useToast();
+  const f = useFormat();
   const [confirm, setConfirm] = useState<Action | null>(null);
   const [when, setWhen] = useState("");
   const [whenError, setWhenError] = useState(false);
@@ -356,6 +370,12 @@ export function StatusActions({
       toast({ title: refusal?.(err) ?? errorMessage(t, err), tone: "danger" });
     }
   };
+  const askSchedule = () => {
+    setWhen(typeof item.publishedAt === "string" ? toZonedInput(item.publishedAt, timeZone) : "");
+    setWhenError(false);
+    setConfirm("schedule");
+  };
+  const publishes = hasStatus && canPublish;
   if (deleted) {
     return canRestore ? (
       <Button variant="outline" onClick={() => void run("restore")}>
@@ -363,9 +383,9 @@ export function StatusActions({
       </Button>
     ) : null;
   }
-  return (
+  const buttons = (
     <>
-      {hasStatus && canPublish ? (
+      {publishes ? (
         <>
           {state !== "published" ? (
             <Button variant="secondary" onClick={() => setConfirm("publish")}>
@@ -377,18 +397,7 @@ export function StatusActions({
               {t(ST.unpublish)}
             </Button>
           ) : null}
-          <Button
-            variant="outline"
-            onClick={() => {
-              setWhen(
-                typeof item.publishedAt === "string"
-                  ? toZonedInput(item.publishedAt, timeZone)
-                  : "",
-              );
-              setWhenError(false);
-              setConfirm("schedule");
-            }}
-          >
+          <Button variant="outline" onClick={askSchedule}>
             <CalendarClock aria-hidden="true" />
             {t(ST.schedule)}
           </Button>
@@ -400,6 +409,73 @@ export function StatusActions({
           {t(ST.delete)}
         </Button>
       ) : null}
+    </>
+  );
+  const asMenu = !menu ? undefined : !publishes && !canDelete && !menu.note ? null : (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" data-testid="status-menu">
+          <StateDot state={state} />
+          <span>
+            {t(
+              state === "scheduled"
+                ? ST.scheduledShort
+                : state === "published"
+                  ? ST.published
+                  : ST.draft,
+            )}
+          </span>
+          <ChevronDown aria-hidden="true" className="text-muted-foreground" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-72">
+        {state === "scheduled" ? (
+          <p className="px-2 pt-1.5 text-sm font-medium">
+            {t(ST.scheduled, { when: f.dateTime(String(item.publishedAt), timeZone) })}
+          </p>
+        ) : null}
+        {menu.note ? (
+          <p
+            className="px-2 pt-1.5 pb-2 text-[0.8125rem] text-pretty text-muted-foreground"
+            data-testid="status-menu-note"
+          >
+            {menu.note}
+          </p>
+        ) : null}
+        {menu.note && (publishes || canDelete) ? <DropdownMenuSeparator /> : null}
+        {publishes && state !== "published" ? (
+          <DropdownMenuItem onSelect={() => setConfirm("publish")}>
+            <CircleCheck aria-hidden="true" />
+            {t(ST.publish)}
+          </DropdownMenuItem>
+        ) : null}
+        {publishes && state !== "draft" ? (
+          <DropdownMenuItem onSelect={() => setConfirm("unpublish")}>
+            <CircleDashed aria-hidden="true" />
+            {t(ST.unpublish)}
+          </DropdownMenuItem>
+        ) : null}
+        {publishes ? (
+          <DropdownMenuItem onSelect={askSchedule}>
+            <CalendarClock aria-hidden="true" />
+            {t(ST.schedule)}
+          </DropdownMenuItem>
+        ) : null}
+        {canDelete ? (
+          <DropdownMenuItem
+            onSelect={() => setConfirm("delete")}
+            className="text-destructive [&_svg]:text-destructive"
+          >
+            <Trash2 aria-hidden="true" />
+            {t(ST.delete)}
+          </DropdownMenuItem>
+        ) : null}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+  return (
+    <>
+      {asMenu === undefined ? buttons : asMenu}
       <ConfirmDialog
         open={confirm === "publish" || confirm === "unpublish" || confirm === "delete"}
         onOpenChange={(o) => !o && setConfirm(null)}

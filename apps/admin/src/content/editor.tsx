@@ -6,7 +6,9 @@
 import { msg } from "@openodeon/i18n";
 import { Alert, Button, cn, ConfirmDialog, Dialog, useToast } from "@openodeon/ui";
 import { useStore } from "@tanstack/react-form";
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
+import { Check, Loader2, Plus, Undo2 } from "lucide-react";
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { errorCode, OdeonApiError } from "../api/client.ts";
 import { newUuid } from "../api/uuid.ts";
 import type { FieldDesc } from "../forms/describe.ts";
@@ -28,6 +30,7 @@ import { errorMessage } from "../i18n/errors.ts";
 import { languageName, useI18n, useT } from "../i18n/i18n.tsx";
 import { useByContent } from "../shell/by-content.ts";
 import { LeaveGuard } from "../shell/leave-guard.tsx";
+import { PrimaryActionButton, TopBarActions } from "../shell/page.tsx";
 import type { Resource } from "./resources.ts";
 
 export const E = {
@@ -112,6 +115,14 @@ export interface EntityEditorProps {
   tools?: ReactNode;
   /** Rendered next to the save button (status actions). */
   actions?: ReactNode;
+  /**
+   * For a screen that lays out its own bars and whose page does not scroll (the form builder):
+   * the language being edited and `tools` are drawn in `bar`, an element of the screen, saving
+   * and dropping the edits at the end of the shell's top bar, and the page holds the fields
+   * alone. `actions` is not drawn. While `shown` is false (the screen shows something else and
+   * keeps the editor) neither place gets anything.
+   */
+  chrome?: { bar: HTMLElement | null; shown: boolean };
   /** Rendered above the fields. */
   header?: ReactNode;
   /** Form values of a stored item; by default its described fields. */
@@ -236,6 +247,7 @@ export function EntityEditor(props: EntityEditorProps) {
     return mergePatch(before, after, [...new Set([...Object.keys(before), ...Object.keys(after)])]);
   };
   const formRef = useRef<HTMLFormElement>(null);
+  const formId = useId();
   /** The question `confirmSave` asked, and what answers it. */
   const [asking, setAsking] = useState<{
     question: SaveConfirmation;
@@ -450,11 +462,25 @@ export function EntityEditor(props: EntityEditorProps) {
       : errorMessage(t, serverError)
     : null;
 
+  const chrome = props.chrome;
+  const switcher = translatable.length ? (
+    <LocaleSwitcher locales={locales} value={locale} onChange={setLocale} missing={missing} />
+  ) : null;
+  const serverAlert =
+    serverError && props.renderServerError?.(serverError) ? (
+      props.renderServerError(serverError)
+    ) : serverText ? (
+      <Alert tone="danger" className={FORM_WIDTH}>
+        {serverText}
+      </Alert>
+    ) : null;
+
   // Reached by address only: the lists show no "New" to a role that cannot write.
   if (!version && !canWrite) return <Alert tone="info">{t(E.noCreate)}</Alert>;
   return (
     <form
       ref={formRef}
+      id={formId}
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -475,16 +501,65 @@ export function EntityEditor(props: EntityEditorProps) {
       ) : null}
       {/* The language being edited and what acts on the item (publish, delete). Nothing to show
           on a form without a translatable field and without such actions (a new event). */}
-      {(translatable.length && locales.length > 1) || props.actions || props.tools ? (
-        <FormBar className={props.bare ? BARE_BAR : undefined}>
-          {translatable.length ? (
-            <LocaleSwitcher
-              locales={locales}
-              value={locale}
-              onChange={setLocale}
-              missing={missing}
+      {chrome ? (
+        <>
+          {chrome.shown && chrome.bar
+            ? createPortal(
+                <>
+                  {switcher}
+                  {props.tools}
+                </>,
+                chrome.bar,
+              )
+            : null}
+          {chrome.shown && editable ? (
+            // Outside the form in the page, so each button names the form it belongs to.
+            <TopBarActions
+              primary={
+                <>
+                  {dirty && version ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => form.reset(initial)}
+                      data-testid="editor-discard"
+                    >
+                      <Undo2 aria-hidden="true" />
+                      <span>{t(E.discard)}</span>
+                    </Button>
+                  ) : null}
+                  <PrimaryActionButton
+                    type="submit"
+                    form={formId}
+                    disabled={submitting || (!!version && !dirty)}
+                    aria-busy={submitting}
+                    data-testid="editor-save"
+                  >
+                    {submitting ? (
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                    ) : version ? (
+                      <Check aria-hidden="true" />
+                    ) : (
+                      <Plus aria-hidden="true" />
+                    )}
+                    <span>{submitting ? t(E.saving) : version ? t(E.save) : t(E.create)}</span>
+                  </PrimaryActionButton>
+                </>
+              }
             />
           ) : null}
+          {dirty && version ? (
+            <p className="sr-only" role="status">
+              {t(E.unsaved)}
+            </p>
+          ) : null}
+          {/* Above the fields: the page does not scroll to an answer under them. */}
+          {serverAlert}
+        </>
+      ) : (translatable.length && locales.length > 1) || props.actions || props.tools ? (
+        <FormBar className={props.bare ? BARE_BAR : undefined}>
+          {switcher}
           {props.tools}
           <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
             {props.actions}
@@ -527,14 +602,8 @@ export function EntityEditor(props: EntityEditorProps) {
         </div>
       )}
       {/* Above the bar it answers: where the eyes are after pressing Save. */}
-      {serverError && props.renderServerError?.(serverError) ? (
-        props.renderServerError(serverError)
-      ) : serverText ? (
-        <Alert tone="danger" className={FORM_WIDTH}>
-          {serverText}
-        </Alert>
-      ) : null}
-      {editable ? (
+      {chrome ? null : serverAlert}
+      {editable && !chrome ? (
         <SaveBar
           // A new item has nothing saved to go back to.
           dirty={dirty && !!version}

@@ -128,23 +128,26 @@ export function SubmissionsSummary({
               label={t(SUB.perDay)}
               days={s.perDay.map((d) => ({ day: d.day, value: d.count }))}
             />
-            <table className="sr-only" data-testid="form-summary-days">
-              <caption>{t(SUB.perDay)}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t(IN.day)}</th>
-                  <th scope="col">{t(SUB.received)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {s.perDay.map((d) => (
-                  <tr key={d.day}>
-                    <th scope="row">{f.date(d.day)}</th>
-                    <td>{f.number(d.count)}</td>
+            {/* In a box: a table is not clipped by its own size, and its caption would show. */}
+            <div className="sr-only">
+              <table data-testid="form-summary-days">
+                <caption>{t(SUB.perDay)}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{t(IN.day)}</th>
+                    <th scope="col">{t(SUB.received)}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {s.perDay.map((d) => (
+                    <tr key={d.day}>
+                      <th scope="row">{f.date(d.day)}</th>
+                      <td>{f.number(d.count)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
           <section className="flex flex-col gap-3" aria-labelledby="form-summary-questions">
             <h2 id="form-summary-questions" className="text-base leading-tight font-semibold">

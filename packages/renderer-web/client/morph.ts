@@ -46,6 +46,8 @@ export function carryState(live: Element, incoming: Element): void {
     incoming.removeAttribute("class");
 }
 
+const CONTROLS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
+
 /**
  * Whether `attr` of `el` is the visitor's answer in a form of the runtime: the value of a text
  * field, `checked` of a box or a radio button, `selected` of an option. The `value` of a box or a
@@ -53,7 +55,10 @@ export function carryState(live: Element, incoming: Element): void {
  */
 export function answered(el: Element, attr: string): boolean {
   const control = (el.tagName === "OPTION" ? el.closest("select") : el) as HTMLInputElement | null;
-  if (!control?.closest(FORM) || !isRestorable(control.name ?? "") || control.type === "hidden")
+  // Only a control holds an answer. On the `<form>` itself, `name` is not its name but the
+  // control called "name", when the form has a field with that key.
+  if (!control || !CONTROLS.has(control.tagName)) return false;
+  if (!control.closest(FORM) || !isRestorable(control.name ?? "") || control.type === "hidden")
     return false;
   if (el.tagName === "OPTION") return attr === "selected";
   const checkable = control.type === "checkbox" || control.type === "radio";

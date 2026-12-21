@@ -4,9 +4,13 @@
  * submissions (`forms:read`), who is told and how long submissions are kept. Results: what its
  * submissions say, for the same roles (results.tsx); the submissions themselves are handled in
  * the inbox of every form (inbox.tsx). Audit log: who changed the form and when, for roles that
- * read the audit log (`audit:read`). At the end of the shell's top bar, what leaves the form as it
- * is: in how many places it is shown (the places open from it) and a "Share" button that opens its
- * link and QR code. What changes the form (publish, delete) is in the bar above its fields.
+ * read the audit log (`audit:read`).
+ *
+ * Two bars hold everything that is not the form, and neither scrolls away. The shell's top bar:
+ * the form's name, then its state, a button that opens what changes it (publish, schedule,
+ * delete) and says what the state means for a save, in how many places the form is shown (the
+ * places open from it), "Share" (its link and QR code), and saving. Under it, one bar of the screen: the tabs,
+ * then the language being edited while Build or Settings shows.
  * A new form starts from a template (new-form.tsx), which can be chosen again until the form is
  * saved, and exists once it is saved.
  *
@@ -38,7 +42,8 @@ import { useLatest } from "../../shell/latest.ts";
 import { formKeys } from "./queries.ts";
 import { EntityEditor } from "../../content/editor.tsx";
 import type { Resource, ResourceApi } from "../../content/resources.ts";
-import { StatusActions, StatusBadge } from "../../content/status.tsx";
+import { StatusActions } from "../../content/status.tsx";
+import { FormBar } from "../../forms/save-bar.tsx";
 import type { Values } from "../../forms/schema-form.tsx";
 import { translatorFor, useT } from "../../i18n/i18n.tsx";
 import { useSetSearch } from "../../insights/insights.tsx";
@@ -142,6 +147,8 @@ export function FormScreen({ formId }: { formId: string }) {
   /** The preview is open over the page: where it has no room beside the form, or enlarged. */
   const [previewing, setPreviewing] = useState(false);
   const [sharing, setSharing] = useState(false);
+  /** The end of the screen's bar, where the editor puts the language being edited. */
+  const [bar, setBar] = useState<HTMLElement | null>(null);
   /** A new form: the template picked, written in the event's default language. */
   const [start, setStart] = useState<{ prefill: Values; closes: boolean } | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -224,6 +231,7 @@ export function FormScreen({ formId }: { formId: string }) {
         await refresh(saved);
         if (created) await navigate({ to: paths.form(saved.id), replace: true });
       }}
+      chrome={{ bar, shown: tab === "build" || tab === "settings" }}
       tools={
         tab === "build" ? (
           // Beside the fields from the width the builder says; before it, behind this button.
@@ -238,51 +246,32 @@ export function FormScreen({ formId }: { formId: string }) {
           </Button>
         ) : null
       }
-      actions={
-        <>
-          {!id && start ? (
-            <Button
-              variant="outline"
-              onClick={() => (dirty ? setLeaving(true) : again())}
-              data-testid="form-choose-template"
-            >
-              <LayoutTemplate aria-hidden="true" />
-              {t(FB.chooseTemplate)}
-            </Button>
-          ) : null}
-          {item ? (
-            <StatusActions
-              item={item}
-              name={name || t(FS.title)}
-              ops={ops()}
-              hasStatus
-              canPublish={can("content:publish")}
-              canDelete={canWrite && (item.status !== "published" || can("content:publish"))}
-              canRestore={canWrite}
-              timeZone={ctx.timeZone}
-              publishBody={t(FB.publishBody)}
-              onDone={async (next, action) => {
-                if (action === "delete") {
-                  await refresh(null);
-                  await navigate({ to: paths.forms });
-                } else await refresh(next);
-              }}
-            />
-          ) : null}
-        </>
-      }
     />
   );
 
   return (
     <>
-      <PageHeader
-        back={back}
-        title={id ? name || t(FS.title) : t(FS.newTitle)}
-        badge={item ? <StatusBadge item={item} timeZone={ctx.timeZone} /> : null}
-      />
+      <PageHeader back={back} title={id ? name || t(FS.title) : t(FS.newTitle)} />
       {id && item ? (
         <TopBarActions>
+          <StatusActions
+            item={item}
+            name={name || t(FS.title)}
+            ops={ops()}
+            hasStatus
+            canPublish={can("content:publish")}
+            canDelete={canWrite && (item.status !== "published" || can("content:publish"))}
+            canRestore={canWrite}
+            timeZone={ctx.timeZone}
+            publishBody={t(FB.publishBody)}
+            menu={{ note: t(item.status === "published" ? FB.liveAtOnce : FB.draft) }}
+            onDone={async (next, action) => {
+              if (action === "delete") {
+                await refresh(null);
+                await navigate({ to: paths.forms });
+              } else await refresh(next);
+            }}
+          />
           <ShownOn formId={id} />
           <Button variant="outline" size="sm" onClick={() => setSharing(true)}>
             <Share2 aria-hidden="true" />
@@ -290,26 +279,45 @@ export function FormScreen({ formId }: { formId: string }) {
           </Button>
         </TopBarActions>
       ) : null}
+      {!id && start ? (
+        <TopBarActions>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => (dirty ? setLeaving(true) : again())}
+            data-testid="form-choose-template"
+          >
+            <LayoutTemplate aria-hidden="true" />
+            <span>{t(FB.chooseTemplate)}</span>
+          </Button>
+        </TopBarActions>
+      ) : null}
       {picking ? (
         <TemplateChooser onChoose={(template) => void choose(template)} busy={choosing} />
       ) : (
         <Tabs value={tab} onValueChange={(next) => go(next as Tab)} className="min-w-0">
-          <TabsList>
-            <TabsTrigger value="build">
-              {t(FS.tabBuild)}
-              {unsaved.build ? <UnsavedMark /> : null}
-            </TabsTrigger>
-            <TabsTrigger value="settings">
-              {t(FS.tabSettings)}
-              {unsaved.settings || privateDirty ? <UnsavedMark /> : null}
-            </TabsTrigger>
-            {tabs.includes("results") ? (
-              <TabsTrigger value="results">{t(FS.tabResults)}</TabsTrigger>
-            ) : null}
-            {tabs.includes("audit") ? (
-              <TabsTrigger value="audit">{t(AUDIT.tab)}</TabsTrigger>
-            ) : null}
-          </TabsList>
+          {/* Flush under the top bar, and held there: the tabs, then what the editor adds. */}
+          {/* As tall with the tabs alone (Results, the audit log) as with the language beside them. */}
+          <FormBar className="-mt-5 min-h-12 items-end gap-y-0 py-0">
+            {/* The bar is as tall as the tabs: their focus ring is drawn inside them. */}
+            <TabsList className="flex-nowrap border-b-0 [&>button]:-outline-offset-2">
+              <TabsTrigger value="build">
+                {t(FS.tabBuild)}
+                {unsaved.build ? <UnsavedMark /> : null}
+              </TabsTrigger>
+              <TabsTrigger value="settings">
+                {t(FS.tabSettings)}
+                {unsaved.settings || privateDirty ? <UnsavedMark /> : null}
+              </TabsTrigger>
+              {tabs.includes("results") ? (
+                <TabsTrigger value="results">{t(FS.tabResults)}</TabsTrigger>
+              ) : null}
+              {tabs.includes("audit") ? (
+                <TabsTrigger value="audit">{t(AUDIT.tab)}</TabsTrigger>
+              ) : null}
+            </TabsList>
+            <div ref={setBar} className="flex flex-wrap items-center gap-2 py-1.5 empty:hidden" />
+          </FormBar>
           {/* One editor under Build and Settings, kept while Results or the audit log shows: its
               edits are not lost, and leaving the screen with some still asks. */}
           <div hidden={tab !== "build" && tab !== "settings"} className="pt-4">

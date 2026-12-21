@@ -6,9 +6,11 @@
  *
  * The look is the event's: its live web snapshot when the website is published, else its app
  * snapshot (the published app's theme, or the built-in one), the same choice the form's own page
- * makes on the site. The bar picks where the form is seen (a phone, a web page, inside a page),
- * its state (being filled in, refused, sent, closed) and a light or dark ground. Where and which
- * state are the builder's to hold: it shows the sent state while the ending is edited, and the
+ * makes on the site. One row above the frame picks where the form is seen (a phone, a web page,
+ * inside a page) and its state (being filled in, refused, sent, closed); the line under it holds
+ * a light or dark ground and the ways out (enlarge, the form's own page). A phone is drawn whole,
+ * at a phone's proportions, as large as the pane lets it be. Where and which state are the
+ * builder's to hold: it shows the sent state while the ending is edited, and the
  * pane beside the form and the one opened over the page show the same. The language is the one
  * being edited. The element whose card is open is outlined and scrolled to.
  *
@@ -65,8 +67,8 @@ const WIDTHS: Record<Where, number> = { phone: 390, web: 768, block: 640 };
 /** The outline drawn around a phone's screen, and the air around the phone. */
 const BEZEL = 10;
 const PHONE_GAP = 16;
-/** The tallest a phone's screen is drawn. */
-const PHONE_MAX = 800;
+/** The height of a phone's screen: with its width, the proportions it is drawn at. */
+const PHONE_HEIGHT = 844;
 /** How long the builder is left alone before the preview draws again. */
 export const PREVIEW_DELAY_MS = 150;
 
@@ -188,55 +190,38 @@ function Pane({
       className={cn("flex min-h-0 min-w-0 flex-col gap-2", className)}
       data-testid="form-preview"
     >
-      <div className="flex flex-col gap-2">
+      {/* The labels of "where" show from the width that holds both groups on one row. */}
+      <div className="@container flex flex-wrap items-center justify-between gap-2">
         <ToggleGroup
           type="single"
           value={where}
           onValueChange={(v) => v && onView({ where: v as Where })}
           aria-label={t(FP.where)}
-          className="self-start rounded-[1.125rem] bg-muted p-0.5"
         >
-          <ToggleGroupItem value="phone">
+          <ToggleGroupItem value="phone" title={t(FP.phone)}>
             <Smartphone aria-hidden="true" className="size-4" />
-            <span className="max-sm:sr-only">{t(FP.phone)}</span>
+            <span className="@max-2xl:sr-only">{t(FP.phone)}</span>
           </ToggleGroupItem>
-          <ToggleGroupItem value="web">
+          <ToggleGroupItem value="web" title={t(FP.web)}>
             <Monitor aria-hidden="true" className="size-4" />
-            <span className="max-sm:sr-only">{t(FP.web)}</span>
+            <span className="@max-2xl:sr-only">{t(FP.web)}</span>
           </ToggleGroupItem>
-          <ToggleGroupItem value="block">
+          <ToggleGroupItem value="block" title={t(FP.block)}>
             <PanelTop aria-hidden="true" className="size-4" />
-            <span className="max-sm:sr-only">{t(FP.block)}</span>
+            <span className="@max-2xl:sr-only">{t(FP.block)}</span>
           </ToggleGroupItem>
         </ToggleGroup>
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <ToggleGroup
-            type="single"
-            value={shown}
-            onValueChange={(v) => v && onView({ shown: v as Shown })}
-            aria-label={t(FP.state)}
-            className="rounded-[1.125rem] bg-muted p-0.5"
-          >
-            <ToggleGroupItem value="filling">{t(FP.filling)}</ToggleGroupItem>
-            <ToggleGroupItem value="errors">{t(FP.errors)}</ToggleGroupItem>
-            <ToggleGroupItem value="sent">{t(FP.sent)}</ToggleGroupItem>
-            <ToggleGroupItem value="closed">{t(FP.closed)}</ToggleGroupItem>
-          </ToggleGroup>
-          <ToggleGroup
-            type="single"
-            value={scheme}
-            onValueChange={(v) => setScheme(v as Scheme | "")}
-            aria-label={t(FP.scheme)}
-            className="rounded-[1.125rem] bg-muted p-0.5"
-          >
-            <ToggleGroupItem value="light" aria-label={t(FP.light)} title={t(FP.light)}>
-              <Sun aria-hidden="true" className="size-4" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="dark" aria-label={t(FP.dark)} title={t(FP.dark)}>
-              <Moon aria-hidden="true" className="size-4" />
-            </ToggleGroupItem>
-          </ToggleGroup>
-        </div>
+        <ToggleGroup
+          type="single"
+          value={shown}
+          onValueChange={(v) => v && onView({ shown: v as Shown })}
+          aria-label={t(FP.state)}
+        >
+          <ToggleGroupItem value="filling">{t(FP.filling)}</ToggleGroupItem>
+          <ToggleGroupItem value="errors">{t(FP.errors)}</ToggleGroupItem>
+          <ToggleGroupItem value="sent">{t(FP.sent)}</ToggleGroupItem>
+          <ToggleGroupItem value="closed">{t(FP.closed)}</ToggleGroupItem>
+        </ToggleGroup>
       </div>
       {failure ? (
         <Alert
@@ -275,8 +260,8 @@ function Pane({
           {t(FP.loading)}
         </div>
       )}
-      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground">
-        <span>{t(FP.caption)}</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <p className="min-w-40 flex-1 text-pretty">{t(FP.caption)}</p>
         {onEnlarge ? (
           <button
             type="button"
@@ -299,7 +284,21 @@ function Pane({
             <ExternalLink aria-hidden="true" className="size-3" />
           </a>
         ) : null}
-      </p>
+        <ToggleGroup
+          type="single"
+          value={scheme}
+          onValueChange={(v) => setScheme(v as Scheme | "")}
+          aria-label={t(FP.scheme)}
+          className="shrink-0"
+        >
+          <ToggleGroupItem value="light" aria-label={t(FP.light)} title={t(FP.light)}>
+            <Sun aria-hidden="true" className="size-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="dark" aria-label={t(FP.dark)} title={t(FP.dark)}>
+            <Moon aria-hidden="true" className="size-4" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
     </section>
   );
 }
@@ -436,14 +435,17 @@ function Frame({
   const width = WIDTHS[where];
   const outer = phone ? width + BEZEL * 2 : width;
   const room = phone ? size.width - PHONE_GAP * 2 : size.width;
-  const scale = size.width ? Math.min(1, room / outer) : 1;
-  const inset = size.width ? Math.max(0, (size.width - outer * scale) / 2) : 0;
-  // A phone is as tall as the pane lets it be; a page fills the pane.
-  const height = !size.height
-    ? 640
+  // A phone keeps its proportions and shows whole: scaled to the pane's width or its height,
+  // whichever is shorter of room, and centered. A page fills the pane.
+  const phoneHeight = PHONE_HEIGHT + BEZEL * 2;
+  const scale = !size.width
+    ? 1
     : phone
-      ? Math.min(PHONE_MAX + BEZEL * 2, (size.height - PHONE_GAP * 2) / scale)
-      : size.height / scale;
+      ? Math.max(0.1, Math.min(1, room / outer, (size.height - PHONE_GAP * 2) / phoneHeight))
+      : Math.min(1, room / outer);
+  const inset = size.width ? Math.max(0, (size.width - outer * scale) / 2) : 0;
+  const height = phone ? phoneHeight : size.height ? size.height / scale : 640;
+  const top = phone ? Math.max(PHONE_GAP, (size.height - phoneHeight * scale) / 2) : 0;
 
   return (
     <>
@@ -481,7 +483,7 @@ function Frame({
             phone ? "rounded-[46px] bg-neutral-900 shadow-xl ring-1 ring-black/20" : "bg-white",
           )}
           style={{
-            top: phone ? `${PHONE_GAP}px` : 0,
+            top: `${top}px`,
             insetInlineStart: `${inset}px`,
             width: `${outer}px`,
             height: `${height}px`,

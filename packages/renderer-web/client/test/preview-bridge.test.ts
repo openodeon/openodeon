@@ -160,6 +160,25 @@ describe("framed", () => {
     expect(field<HTMLInputElement>("#search").value).toBe("");
   });
 
+  it("morphs a form whose own attributes change when one of its fields is called name", () => {
+    const form = (step: string) =>
+      page({
+        title: "Form",
+        body: `<form data-odeon-form="f" data-step="${step}"><input name="name"><button>Send</button></form>`,
+      });
+    render(form("1"), 1);
+    const field = $('[name="name"]') as HTMLInputElement;
+    field.value = "Ada";
+    // What a browser does and jsdom does not: the form's `name` is its control of that name.
+    Object.defineProperty($("form"), "name", { value: field });
+
+    render(form("2"), 2);
+
+    expect(messages().at(-1)).toEqual({ type: PREVIEW_RENDERED, id: 2 });
+    expect($("form").getAttribute("data-step")).toBe("2");
+    expect(($('[name="name"]') as HTMLInputElement).value).toBe("Ada");
+  });
+
   it("keeps links from navigating the frame and reports a site path to the editor", () => {
     const body = [
       '<section data-block-id="b1"><a id="page" href="/fr/programme?day=2027-07-10#top">p</a></section>',
