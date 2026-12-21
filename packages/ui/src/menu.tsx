@@ -114,13 +114,36 @@ export function TabsList({ className, ...props }: ComponentProps<typeof T.List>)
     />
   );
 }
-export function TabsTrigger({ className, ...props }: ComponentProps<typeof T.Trigger>) {
+/**
+ * A tab. Radix focuses it by script when it is pressed, which a browser can draw as keyboard
+ * focus: a tab focused by a press of the pointer is marked, and shows no outline until it loses
+ * the focus or a key is pressed.
+ */
+export function TabsTrigger({
+  className,
+  onPointerDown,
+  onKeyDown,
+  onBlur,
+  ...props
+}: ComponentProps<typeof T.Trigger>) {
   return (
     <T.Trigger
       className={cn(
-        "-mb-px inline-flex h-10 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground",
+        "-mb-px inline-flex h-10 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground data-pointer:outline-none data-[state=active]:border-primary data-[state=active]:text-foreground",
         className,
       )}
+      onPointerDown={(e) => {
+        e.currentTarget.dataset.pointer = "";
+        onPointerDown?.(e);
+      }}
+      onKeyDown={(e) => {
+        delete e.currentTarget.dataset.pointer;
+        onKeyDown?.(e);
+      }}
+      onBlur={(e) => {
+        delete e.currentTarget.dataset.pointer;
+        onBlur?.(e);
+      }}
       {...props}
     />
   );
