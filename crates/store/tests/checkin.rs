@@ -478,7 +478,7 @@ fn online_first_asks_with_the_nonce_and_a_timeout_reuses_it() {
     assert_eq!(r.check_in_text.as_deref(), Some("Check student card"));
     assert_eq!(r.session_title.as_deref(), Some("Opening night"));
     assert_eq!(r.session_id.as_deref(), Some(SESSION));
-    assert_eq!(r.admitted, 1);
+    assert_eq!(c.counts(LIST).unwrap().admitted, 1);
 
     // Finishing twice (a late callback) records and queues once.
     c.finish_scan_unanswered(&pending, now() + 900).unwrap();

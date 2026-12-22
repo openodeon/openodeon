@@ -26,7 +26,7 @@ import kotlin.coroutines.resume
 /**
  * Makes the calls the engine describes. The engine builds every request ([ScanRequest]) and reads
  * every answer; this only moves bytes. Null is no answer: no connection, or the request's own
- * timeout (the scan's and the probe's 800 ms) passed.
+ * timeout (800 ms for a scan) passed.
  */
 fun interface ScanTransport {
     suspend fun send(request: ScanRequest, token: String?): ScanResponse?

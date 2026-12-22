@@ -99,8 +99,20 @@ final class FakeTransport: ScanTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var _calls: [Call] = []
     private var _handler: @Sendable (ScanRequest) -> ScanResponse? = { _ in nil }
+    private var _holdsCounts = false
+    private var _held: [CheckedContinuation<ScanResponse?, Never>] = []
 
     var calls: [Call] { lock.withLock { _calls } }
+    var countsCalls: [ScanRequest] { calls.map(\.request).filter { $0.url.hasSuffix("/counts") } }
+
+    /// From now on a counts request waits for `answerCounts`, cancelled or not.
+    func holdCounts() { lock.withLock { _holdsCounts = true } }
+
+    /// Answers the counts request that has waited longest.
+    func answerCounts(_ response: ScanResponse?) {
+        let held = lock.withLock { _held.isEmpty ? nil : _held.removeFirst() }
+        held?.resume(returning: response)
+    }
 
     func answer(_ handler: @escaping @Sendable (ScanRequest) -> ScanResponse?) {
         lock.withLock { _handler = handler }
@@ -110,6 +122,9 @@ final class FakeTransport: ScanTransport, @unchecked Sendable {
         let handler = lock.withLock {
             _calls.append(Call(request: request, token: token))
             return _handler
+        }
+        if request.url.hasSuffix("/counts"), lock.withLock({ _holdsCounts }) {
+            return await withCheckedContinuation { c in lock.withLock { _held.append(c) } }
         }
         return handler(request)
     }

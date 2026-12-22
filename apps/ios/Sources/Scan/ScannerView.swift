@@ -62,7 +62,7 @@ struct ScannerView: View {
         .onAppear {
             model.listId = listId
             UIApplication.shared.isIdleTimerDisabled = true
-            Task { await model.refreshCounts() }
+            model.refreshCounts()
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false

@@ -3,7 +3,7 @@ import OpenodeonCore
 import Security
 
 /// Makes the calls the engine describes (`ScanRequest`) and hands back the server's answer. Nil is
-/// no answer: no connection, or the request's own timeout (a scan's and a probe's 800 ms) passed.
+/// no answer: no connection, or the request's own timeout (800 ms for a scan) passed.
 protocol ScanTransport: Sendable {
     func send(_ request: ScanRequest, token: String?) async -> ScanResponse?
 }

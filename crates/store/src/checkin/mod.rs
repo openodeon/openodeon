@@ -49,6 +49,10 @@ pub use sync::{PairingCode, SyncApplied, SyncStep, UploadApplied, parse_pairing_
 pub const UNDO_MS: i64 = 15 * 60_000;
 /// Days after its last sync that a device of an edition without dates wipes what it holds.
 pub const DATELESS_EXPIRY_MS: i64 = 7 * 86_400_000;
+/// The timeout of the counts request. No scan waits for it, so it is longer than a scan's
+/// ([`ONLINE_TIMEOUT_MS`]) and a slow network still brings every device's counts; a request without
+/// an answer gives way to the device's own counts after it.
+pub const COUNTS_TIMEOUT_MS: u32 = 3_000;
 /// The most items one upload holds.
 pub const UPLOAD_MAX: u32 = 500;
 

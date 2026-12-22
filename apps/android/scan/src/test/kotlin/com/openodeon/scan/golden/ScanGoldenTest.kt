@@ -83,7 +83,7 @@ class ScanGoldenTest {
         1,
         ScanResult(
             outcome, ScanDecidedBy.Server, "n1", outcome == CheckInOutcome.OK, false, "t1", "seed", 1u.toUShort(), "Concert", null, "s1",
-            "Opening night: Lee Fields", "Ada Lovelace", "K7QX", first, count, 312u,
+            "Opening night: Lee Fields", "Ada Lovelace", "K7QX", first, count,
         ),
     )
 

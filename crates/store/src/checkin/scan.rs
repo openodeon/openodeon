@@ -72,8 +72,6 @@ pub struct ScanResult {
     pub first_scan: Option<PriorScan>,
     /// On `already_used`: how many scans stand.
     pub scan_count: u32,
-    /// Tickets admitted on the list as this device knows it, after this scan.
-    pub admitted: u32,
 }
 
 /// A scan waiting for the server's answer. Hand it back to [`CheckIn::finish_scan`].
@@ -298,6 +296,18 @@ fn session_by_short(conn: &Connection, short: u32) -> Result<Option<(String, Opt
         .optional()?)
 }
 
+/// The scans that stand on list ?1 of the ticket ?2, of the seed ?3 or of any seed the ticket
+/// had. One select each, as an `OR` of them reads every scan of the list; the rowid keeps two
+/// scans apart and makes one that several selects find one row.
+const PRIOR_SCANS: &str = "SELECT at, device FROM (
+       SELECT rowid, at, device FROM scans WHERE list_id = ?1 AND undone = 0 AND ticket_id = ?2
+       UNION
+       SELECT rowid, at, device FROM scans WHERE list_id = ?1 AND undone = 0 AND seed = ?3
+       UNION
+       SELECT rowid, at, device FROM scans WHERE list_id = ?1 AND undone = 0
+         AND seed IN (SELECT seed FROM seeds WHERE ticket_id = ?2))
+     ORDER BY at";
+
 /// The earlier scans that stand on `list` of the ticket `ticket` (when mapped) or the seed.
 fn prior_scans(
     conn: &Connection,
@@ -305,12 +315,7 @@ fn prior_scans(
     ticket: Option<&str>,
     seed: Option<&str>,
 ) -> Result<Vec<PriorScan>> {
-    let mut stmt = conn.prepare(
-        "SELECT at, device FROM scans WHERE list_id = ?1 AND undone = 0 AND (
-           ticket_id = ?2 OR seed = ?3
-           OR seed IN (SELECT seed FROM seeds WHERE ticket_id = ?2))
-         ORDER BY at",
-    )?;
+    let mut stmt = conn.prepare(PRIOR_SCANS)?;
     let out = stmt
         .query_map(params![list, ticket, seed], |r| {
             Ok(PriorScan {
@@ -320,15 +325,6 @@ fn prior_scans(
         })?
         .collect::<rusqlite::Result<_>>()?;
     Ok(out)
-}
-
-fn admitted(conn: &Connection, list: &str) -> Result<u32> {
-    Ok(conn.query_row(
-        "SELECT count(DISTINCT coalesce(ticket_id, 'seed:' || seed)) FROM scans
-         WHERE list_id = ?1 AND undone = 0",
-        [list],
-        |r| r.get(0),
-    )?)
 }
 
 struct Held {
@@ -585,7 +581,7 @@ impl CheckIn {
         if r.recorded && o == Outcome::Ok {
             let tx = conn.unchecked_transaction()?;
             if let (Some(seed), Some(t)) = (&r.seed, t) {
-                super::sync::map_seed(&tx, seed, &t.id, true)?;
+                super::sync::SeedMapper::new(&tx)?.map(seed, &t.id, true)?;
             }
             let added = record(
                 &tx,
@@ -631,7 +627,6 @@ impl CheckIn {
             order_code: t.and_then(|t| t.order_code.clone()),
             first_scan: r.first_scan.as_ref().map(PriorJson::prior),
             scan_count: r.scan_count.unwrap_or(0),
-            admitted: admitted(&conn, &pending.list_id)?,
         })
     }
 
@@ -823,7 +818,6 @@ impl CheckIn {
         };
         let ty = d.type_short_id.and_then(|s| types.get(&s));
         let names = dev.profile == Profile::Names;
-        let admitted_now = admitted(&tx, list_id)?;
         let queued: bool = tx.query_row(
             "SELECT EXISTS (SELECT 1 FROM queue WHERE kind = 'scan' AND nonce = ?1)",
             [nonce],
@@ -857,7 +851,6 @@ impl CheckIn {
                 device: s.device,
             }),
             scan_count: d.scan_count,
-            admitted: admitted_now,
         })
     }
 
@@ -1131,6 +1124,7 @@ impl CheckIn {
     }
 
     /// The server's counts of a list (`GET …/device/lists/{id}/counts`), every device's.
+    /// Its timeout is [`COUNTS_TIMEOUT_MS`](super::COUNTS_TIMEOUT_MS).
     pub fn counts_request(&self, list_id: &str) -> Result<Request> {
         let api = self.api()?.ok_or(CheckInError::NotPaired)?;
         Ok(Request {
@@ -1138,7 +1132,7 @@ impl CheckIn {
             url: format!("{api}/checkin/device/lists/{}/counts", query_value(list_id)),
             body: None,
             authorized: true,
-            timeout_ms: None,
+            timeout_ms: Some(super::COUNTS_TIMEOUT_MS),
         })
     }
 
@@ -1175,4 +1169,60 @@ fn queue_undo(conn: &Connection, nonce: &str, now_ms: i64) -> Result<()> {
     )?;
     tx.commit()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn store() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(crate::schema::CHECKIN_MIGRATIONS[0])
+            .unwrap();
+        conn
+    }
+
+    #[test]
+    fn prior_scans_are_each_found_once() {
+        let conn = store();
+        conn.execute_batch(
+            "INSERT INTO seeds VALUES ('new', 't', 1), ('old', 't', 0);
+             INSERT INTO scans (ticket_id, seed, list_id, at, device, own, undone) VALUES
+               ('t', 'new', 'l', 20, 'A', 1, 0), ('t', NULL, 'l', 20, 'A', 0, 0),
+               (NULL, 'old', 'l', 10, 'B', 1, 0), ('t', 'new', 'l', 5, 'C', 1, 1),
+               ('t', 'new', 'other', 6, 'C', 1, 0), ('u', 'x', 'l', 7, 'C', 1, 0);",
+        )
+        .unwrap();
+        let found = |ticket, seed| -> Vec<(i64, String)> {
+            prior_scans(&conn, "l", ticket, seed)
+                .unwrap()
+                .into_iter()
+                .map(|s| (s.at_ms, s.device))
+                .collect()
+        };
+        let all = [(10, "B".into()), (20, "A".into()), (20, "A".into())];
+        assert_eq!(found(Some("t"), Some("new")), all);
+        assert_eq!(found(Some("t"), None), all);
+        assert_eq!(found(None, Some("old")), [(10, "B".into())]);
+    }
+
+    #[test]
+    fn prior_scans_read_no_other_scans() {
+        let conn = store();
+        let plan: Vec<String> = conn
+            .prepare(&format!("EXPLAIN QUERY PLAN {PRIOR_SCANS}"))
+            .unwrap()
+            .query_map(["", "", ""], |r| r.get(3))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        let scans: Vec<&String> = plan.iter().filter(|p| p.contains(" scans ")).collect();
+        assert_eq!(scans.len(), 3, "{plan:?}");
+        for p in scans {
+            assert!(
+                p.contains("(list_id=? AND ticket_id=?)") || p.contains("(list_id=? AND seed=?)"),
+                "{plan:?}"
+            );
+        }
+    }
 }

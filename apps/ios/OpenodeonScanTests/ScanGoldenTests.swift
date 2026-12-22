@@ -26,7 +26,7 @@ final class ScanGoldenTests: XCTestCase {
             outcome: .alreadyUsed, decidedBy: .server, nonce: "n0", recorded: false, queued: false,
             ticketId: Fixture.ticketId, seed: vector.seed, typeShortId: 1, typeName: "Festival pass",
             checkInText: nil, sessionId: nil, sessionTitle: nil, holderName: nil, orderCode: nil,
-            firstScan: PriorScan(atMs: vector.nowMs - 125_000, device: "Door 2 (North)"), scanCount: 1, admitted: 12
+            firstScan: PriorScan(atMs: vector.nowMs - 125_000, device: "Door 2 (North)"), scanCount: 1
         ))
         assertGolden("result-already-used") { ResultOverlay(shown: shown, timeZone: TimeZone(identifier: "Europe/Paris")!) {} }
     }
@@ -40,7 +40,8 @@ final class ScanGoldenTests: XCTestCase {
         XCTAssertEqual(model.phase, .ready)
 
         model.listId = Fixture.list
-        await model.refreshCounts()
+        model.refreshCounts()
+        await model.countsTask?.value
         assertGolden("scanner") { NavigationStack { ScannerView(model: model, listId: Fixture.list) } }
     }
 

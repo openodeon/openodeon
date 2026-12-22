@@ -122,7 +122,80 @@ final class ScanFlowTests: XCTestCase {
         XCTAssertEqual(model.status?.queued, 1)
         XCTAssertEqual(model.undoable.map(\.nonce), [r.nonce])
         // Counts fall back to the device's own.
+        await model.countsTask?.value
         XCTAssertEqual(model.counts?.admitted, 1)
+    }
+
+    /// The server's answer to a scan of any ticket.
+    private nonisolated static func admitted(_ r: ScanRequest) -> ScanResponse {
+        ScanResponse(status: 200, body: Fixture.json([
+            "outcome": "ok", "nonce": Fixture.body(r)["nonce"]!, "recorded": true, "scanId": UUID().uuidString.lowercased(),
+        ]))
+    }
+
+    private static func counts(_ admitted: Int) -> ScanResponse {
+        ScanResponse(status: 200, body: Fixture.json(["listId": Fixture.list, "admitted": admitted, "expected": 500, "types": [] as [Any]]))
+    }
+
+    private func waitForCountsCalls(_ n: Int, _ transport: FakeTransport) async throws {
+        for _ in 0..<200 where transport.countsCalls.count < n { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(transport.countsCalls.count, n)
+    }
+
+    func testTheNextScanDoesNotWaitForTheCounts() async throws {
+        let (model, transport, _, clock, _) = try await paired { r in
+            r.url.contains("/checkin/device/scans") ? Self.admitted(r) : nil
+        }
+        model.listId = Fixture.list
+        transport.holdCounts()
+        await model.scan("FIRST")
+        let first = try XCTUnwrap(model.result)
+        try await waitForCountsCalls(1, transport)
+        XCTAssertEqual(transport.countsCalls.first?.timeoutMs, 3_000)
+
+        // The same card still under the camera is no new scan.
+        clock.advance(1_000)
+        await model.scan("FIRST")
+        XCTAssertEqual(model.result?.id, first.id)
+
+        // Other cards are, with the counts still unanswered: they share one more request.
+        await model.scan("SECOND")
+        await model.scan("THIRD")
+        XCTAssertNotEqual(model.result?.id, first.id)
+        XCTAssertEqual(transport.calls.filter { $0.request.url.contains("/checkin/device/scans") }.count, 3)
+        XCTAssertEqual(transport.countsCalls.count, 1)
+
+        transport.answerCounts(Self.counts(1))
+        try await waitForCountsCalls(2, transport)
+        transport.answerCounts(Self.counts(3))
+        await model.countsTask?.value
+        XCTAssertEqual(model.counts?.admitted, 3)
+        XCTAssertEqual(transport.countsCalls.count, 2)
+    }
+
+    func testALateCountsAnswerIsNotShownOnAnotherList() async throws {
+        let (model, transport, tokens, _, _) = try await paired()
+        transport.holdCounts()
+        model.listId = Fixture.list
+        model.refreshCounts()
+        let left = model.countsTask
+        try await waitForCountsCalls(1, transport)
+        model.listId = Fixture.sessionList
+        transport.answerCounts(Self.counts(9))
+        await left?.value
+        XCTAssertNil(model.counts)
+
+        // Unpaired meanwhile: a late refusal erases nothing and says nothing.
+        model.refreshCounts()
+        let unpaired = model.countsTask
+        try await waitForCountsCalls(2, transport)
+        await model.unpairAndErase()
+        await model.pair(Fixture.pairingText)
+        transport.answerCounts(ScanResponse(status: 401, body: #"{"error":{"code":"device_revoked","message":"x"}}"#))
+        await unpaired?.value
+        XCTAssertEqual(model.phase, .ready)
+        XCTAssertEqual(tokens.read(), Fixture.deviceToken)
+        XCTAssertNil(model.counts)
     }
 
     func testOfflineScansQueueAndUndo() async throws {

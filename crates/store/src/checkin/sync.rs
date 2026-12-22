@@ -6,6 +6,7 @@
 //! and hands the answer to [`CheckIn::apply_upload`] or [`CheckIn::apply_sync`]; on a call that
 //! fails it stops the round and starts another later ([`CheckIn::begin_sync`]).
 
+use rusqlite::{Connection, Statement};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -378,25 +379,33 @@ fn store_device(
     Ok(())
 }
 
-/// Map a seed to its ticket.
-pub(crate) fn map_seed(
-    tx: &rusqlite::Connection,
-    seed: &str,
-    ticket: &str,
-    current: bool,
-) -> Result<()> {
-    tx.execute(
-        "INSERT INTO seeds (seed, ticket_id, current) VALUES (?1, ?2, ?3)
-         ON CONFLICT (seed) DO UPDATE SET ticket_id = excluded.ticket_id,
-           current = excluded.current",
-        rusqlite::params![seed, ticket, current],
-    )?;
-    // An own scan made before the ticket was known now counts for it.
-    tx.execute(
-        "UPDATE scans SET ticket_id = ?2 WHERE seed = ?1 AND ticket_id IS NULL",
-        [seed, ticket],
-    )?;
-    Ok(())
+/// An own scan made before its ticket was known counts for the ticket from then on.
+const MAP_SCANS: &str = "UPDATE scans SET ticket_id = ?2 WHERE seed = ?1 AND ticket_id IS NULL";
+
+/// Maps seeds to their tickets, with its statements prepared once for all of them.
+pub(crate) struct SeedMapper<'c> {
+    seed: Statement<'c>,
+    scans: Statement<'c>,
+}
+
+impl<'c> SeedMapper<'c> {
+    pub(crate) fn new(conn: &'c Connection) -> Result<Self> {
+        Ok(Self {
+            seed: conn.prepare(
+                "INSERT INTO seeds (seed, ticket_id, current) VALUES (?1, ?2, ?3)
+                 ON CONFLICT (seed) DO UPDATE SET ticket_id = excluded.ticket_id,
+                   current = excluded.current",
+            )?,
+            scans: conn.prepare(MAP_SCANS)?,
+        })
+    }
+
+    pub(crate) fn map(&mut self, seed: &str, ticket: &str, current: bool) -> Result<()> {
+        self.seed
+            .execute(rusqlite::params![seed, ticket, current])?;
+        self.scans.execute([seed, ticket])?;
+        Ok(())
+    }
 }
 
 impl CheckIn {
@@ -687,40 +696,44 @@ impl CheckIn {
         }
 
         let mut tickets = 0;
+        let mut seeds = SeedMapper::new(&tx)?;
         if device.profile == Profile::Names {
+            let mut ticket = tx.prepare(
+                "INSERT INTO tickets (id, seed, state, type_short_id, session_short_id,
+                   holder_name, name_key, order_code) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+                 ON CONFLICT (id) DO UPDATE SET seed = excluded.seed, state = excluded.state,
+                   type_short_id = excluded.type_short_id,
+                   session_short_id = excluded.session_short_id,
+                   holder_name = excluded.holder_name, name_key = excluded.name_key,
+                   order_code = excluded.order_code",
+            )?;
+            let mut stale_seeds =
+                tx.prepare("UPDATE seeds SET current = 0 WHERE ticket_id = ?1")?;
             for t in s.tickets.iter().flatten() {
-                tx.execute(
-                    "INSERT INTO tickets (id, seed, state, type_short_id, session_short_id,
-                       holder_name, name_key, order_code) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
-                     ON CONFLICT (id) DO UPDATE SET seed = excluded.seed, state = excluded.state,
-                       type_short_id = excluded.type_short_id,
-                       session_short_id = excluded.session_short_id,
-                       holder_name = excluded.holder_name, name_key = excluded.name_key,
-                       order_code = excluded.order_code",
-                    rusqlite::params![
-                        t.id,
-                        t.seed,
-                        t.state,
-                        t.type_short_id,
-                        t.session_short_id,
-                        t.holder_name,
-                        t.holder_name.as_deref().map(str::to_lowercase),
-                        t.order_code
-                    ],
-                )?;
-                tx.execute("UPDATE seeds SET current = 0 WHERE ticket_id = ?1", [&t.id])?;
-                map_seed(&tx, &t.seed, &t.id, true)?;
+                ticket.execute(rusqlite::params![
+                    t.id,
+                    t.seed,
+                    t.state,
+                    t.type_short_id,
+                    t.session_short_id,
+                    t.holder_name,
+                    t.holder_name.as_deref().map(str::to_lowercase),
+                    t.order_code
+                ])?;
+                stale_seeds.execute([&t.id])?;
+                seeds.map(&t.seed, &t.id, true)?;
                 for p in &t.previous_seeds {
-                    map_seed(&tx, p, &t.id, false)?;
+                    seeds.map(p, &t.id, false)?;
                 }
                 tickets += 1;
             }
         }
         for t in &s.scanned_tickets {
             for (i, seed) in t.seeds.iter().enumerate() {
-                map_seed(&tx, seed, &t.id, i == 0)?;
+                seeds.map(seed, &t.id, i == 0)?;
             }
         }
+        drop(seeds);
 
         for x in &s.scans {
             let at = ms(&x.at).ok_or_else(|| invalid_answer("sync", "a scan's `at`"))?;
@@ -851,6 +864,23 @@ impl CheckIn {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A sync runs it once per ticket and seed: it must not read every scan.
+    #[test]
+    fn mapping_a_seed_finds_its_scans_by_index() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(crate::schema::CHECKIN_MIGRATIONS[0])
+            .unwrap();
+        let plan: String = conn
+            .query_row(&format!("EXPLAIN QUERY PLAN {MAP_SCANS}"), ["", ""], |r| {
+                r.get(3)
+            })
+            .unwrap();
+        assert!(
+            plan.contains("USING INDEX scans_unmapped (seed=?)"),
+            "{plan}"
+        );
+    }
 
     #[test]
     fn pairing_codes() {

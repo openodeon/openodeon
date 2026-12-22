@@ -108,8 +108,10 @@ final class ScanModel {
     private(set) var syncing = false
     private(set) var syncProblem: SyncProblem?
 
-    /// The list being scanned.
-    var listId: String?
+    /// The list being scanned. Another one starts without counts.
+    var listId: String? {
+        didSet { if listId != oldValue { dropCounts() } }
+    }
     private(set) var result: ShownResult?
     private(set) var counts: ScanCounts?
     private(set) var undoable: [ScanOwnScan] = []
@@ -142,7 +144,9 @@ final class ScanModel {
     private var probing: Task<Void, Never>?
     private var clearing: Task<Void, Never>?
     private var noticeClearing: Task<Void, Never>?
-    private var countsLoading = false
+    /// The refresh of the counts under way, and whether it is asked for again meanwhile.
+    private(set) var countsTask: Task<Void, Never>?
+    private var countsAgain = false
     /// An invite link opened before the phase settled.
     private var pendingLink: URL?
 
@@ -286,7 +290,7 @@ final class ScanModel {
         lists = []
         listId = nil
         result = nil
-        counts = nil
+        dropCounts()
         undoable = []
         searchResults = []
         syncProblem = nil
@@ -343,7 +347,7 @@ final class ScanModel {
             }
         }
         await refresh()
-        await refreshCounts()
+        refreshCounts()
     }
 
     /// Status, lists, edition and undoable scans, as the store holds them.
@@ -464,6 +468,8 @@ final class ScanModel {
         }
     }
 
+    /// Shows a result and reads what the device holds after it. The next scan waits for this, so
+    /// nothing here waits for the network.
     private func show(_ r: ScanResult) async {
         let shown = ShownResult(result: r)
         result = shown
@@ -477,7 +483,7 @@ final class ScanModel {
             }
         }
         await refresh()
-        if r.recorded { await refreshCounts() }
+        if r.recorded { refreshCounts() }
         // A scan queued while the server answers (a fast-mode list): upload it now.
         if r.queued, online { Task { await self.sync() } }
     }
@@ -514,7 +520,7 @@ final class ScanModel {
             if result?.result.nonce == nonce { dismissResult() }
             post(.undo(outcome))
             await refresh()
-            await refreshCounts()
+            refreshCounts()
             if outcome == .queued, online { Task { await self.sync() } }
         } catch {
             if handle(error) { return }
@@ -524,23 +530,54 @@ final class ScanModel {
 
     // MARK: Counts
 
-    /// Every device's counts from the server when it answers, else the device's own.
-    func refreshCounts() async {
-        guard phase == .ready, let listId, !countsLoading else { return }
-        countsLoading = true
-        defer { countsLoading = false }
+    /// Reads the counts of the list being scanned in the background: nothing waits for them. One
+    /// request at a time; asked for again meanwhile, one more follows it, so the last answer holds
+    /// every scan shown.
+    func refreshCounts() {
+        guard phase == .ready, let listId else { return }
+        guard countsTask == nil else {
+            countsAgain = true
+            return
+        }
+        countsTask = Task { [weak self] in
+            while !Task.isCancelled {
+                self?.countsAgain = false
+                await self?.readCounts(listId)
+                // Cancelled: another list's task may have taken this one's place.
+                guard !Task.isCancelled, let self else { return }
+                if !self.countsAgain {
+                    self.countsTask = nil
+                    return
+                }
+            }
+        }
+    }
+
+    /// Every device's counts from the server when it answers, else the device's own. An answer that
+    /// comes after the list was left or the device unpaired (the task is cancelled) is dropped
+    /// before the engine reads it.
+    private func readCounts(_ listId: String) async {
         do {
-            if online, let request = try? await core.run({ try $0.countsRequest(listId: listId) }),
-               let response = await send(request),
-               let counts = try? await core.run({ try $0.applyCounts(response: response) }) {
-                if self.listId == listId { self.counts = counts }
-                return
+            if online, let request = try? await core.run({ try $0.countsRequest(listId: listId) }) {
+                let response = await send(request)
+                guard !Task.isCancelled else { return }
+                if let response, let counts = try? await core.run({ try $0.applyCounts(response: response) }) {
+                    if !Task.isCancelled { self.counts = counts }
+                    return
+                }
             }
             let counts = try await core.run { try $0.counts(listId: listId) }
-            if self.listId == listId { self.counts = counts }
+            if !Task.isCancelled { self.counts = counts }
         } catch {
-            handle(error)
+            if !Task.isCancelled { handle(error) }
         }
+    }
+
+    private func dropCounts() {
+        countsTask?.cancel()
+        countsTask = nil
+        countsAgain = false
+        counts = nil
     }
 
     // MARK: Search

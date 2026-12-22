@@ -134,6 +134,10 @@ class ScanController(
     private var clearJob: Job? = null
     private var tickJob: Job? = null
     private var searchJob: Job? = null
+    /** The refresh of the counts under way, its list, and whether it is asked for again meanwhile. */
+    private var countsJob: Job? = null
+    private var countsList: String? = null
+    private var countsAgain = false
     private var lastProbe = 0L
     private var lastSync = 0L
     /** An invite link opened before the store was: used once the phase is known. */
@@ -323,6 +327,7 @@ class ScanController(
                 _state.update { it.copy(syncing = false, syncFailed = !ok && it.phase == Phase.Paired) }
                 if (_state.value.phase == Phase.Paired) guard { refresh() }
             } while (syncAgain && ok)
+            refreshCounts()
         } finally {
             syncMutex.unlock()
         }
@@ -357,7 +362,7 @@ class ScanController(
 
     fun openList(id: String) {
         _state.update { it.copy(screen = Screen.Scanner, listId = id, result = null, counts = null, notice = null) }
-        scope.launch { guard { refreshCounts() } }
+        refreshCounts()
     }
 
     fun openSearch() {
@@ -427,6 +432,10 @@ class ScanController(
         return if (answer == null) e { finishScanUnanswered(pending, clock()) } else e { finishScan(pending, answer, clock()) }
     }
 
+    /**
+     * Shows a result and reads what the device holds after it. The next scan waits for this, so
+     * nothing here waits for the network.
+     */
     private suspend fun show(result: ScanResult) {
         val shown = ShownResult(resultIds.incrementAndGet(), result)
         if (result.recorded) labelOf(result)?.let { labels[result.nonce] = it }
@@ -439,7 +448,7 @@ class ScanController(
             }
         }
         refresh()
-        refreshCounts()
+        if (result.recorded) refreshCounts()
         val c = _state.value.status?.connectivity
         if (result.queued && c == ScanConnectivity.Online) scope.launch { sync() }
     }
@@ -548,6 +557,7 @@ class ScanController(
     /** "Unpair and erase": everything the device holds and its token. */
     fun unpair() {
         scope.launch {
+            countsJob?.cancel()
             runCatching { e { wipe() } }
             tokens.clear()
             token = null
@@ -561,6 +571,7 @@ class ScanController(
         token = null
         labels.clear()
         clearJob?.cancel()
+        countsJob?.cancel()
         _state.value = ScanState(phase = Phase.Pairing, pairing = PairingUi(problem = PairingProblem.Unpaired(reason)))
     }
 
@@ -590,9 +601,31 @@ class ScanController(
         }
     }
 
-    /** Every device's counts while online, else what this one holds. */
-    private suspend fun refreshCounts() {
+    /**
+     * Reads the counts of the list being scanned in the background: nothing waits for them. One
+     * request at a time; asked for again meanwhile, one more follows it, so the last answer holds
+     * every scan shown. For another list, the request under way is dropped.
+     */
+    private fun refreshCounts() {
         val listId = _state.value.listId ?: return
+        if (countsJob?.isActive == true && countsList == listId) {
+            countsAgain = true
+            return
+        }
+        countsJob?.cancel()
+        countsList = listId
+        countsJob = scope.launch {
+            guard {
+                do {
+                    countsAgain = false
+                    readCounts(listId)
+                } while (countsAgain)
+            }
+        }
+    }
+
+    /** Every device's counts while online, else what this one holds. */
+    private suspend fun readCounts(listId: String) {
         val counts = if (_state.value.online) {
             val answer = send(e { countsRequest(listId) })
             answer?.let { runCatching { e { applyCounts(it) } }.getOrNull() }

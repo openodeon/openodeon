@@ -307,8 +307,6 @@ pub struct ScanResult {
     /// `admin`).
     pub first_scan: Option<PriorScan>,
     pub scan_count: u32,
-    /// Tickets admitted on the list as this device knows it.
-    pub admitted: u32,
 }
 
 fn outcome(o: Outcome) -> CheckInOutcome {
@@ -357,7 +355,6 @@ impl From<c::ScanResult> for ScanResult {
             order_code: r.order_code,
             first_scan: r.first_scan.map(prior),
             scan_count: r.scan_count,
-            admitted: r.admitted,
         }
     }
 }

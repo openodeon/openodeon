@@ -141,7 +141,8 @@ pub const CHECKIN_MIGRATIONS: &[&str] = &[CHECKIN_V1];
 /// - `scans`: admissions on the device's lists, its own and other devices'. `id` is the
 ///   server's (absent until the server has it), `nonce` the device's own, `ticket_id` absent for
 ///   an own scan of a ticket the device cannot map, `seed` the secret's for own scans, `type_short_id`
-///   the type it was admitted as when known.
+///   the type it was admitted as when known. `scans_unmapped` finds a seed's scans without a
+///   ticket: every ticket and seed of a sync asks for them.
 /// - `queue`: what waits for upload, in order: `scan` (with its secret, list and time) and
 ///   `undo` (naming the scan's nonce).
 /// - `meta`: the sync cursor, the last sync's time and the content locale.
@@ -236,6 +237,7 @@ CREATE TABLE scans (
 );
 CREATE INDEX scans_ticket ON scans (list_id, ticket_id);
 CREATE INDEX scans_seed ON scans (list_id, seed);
+CREATE INDEX scans_unmapped ON scans (seed) WHERE ticket_id IS NULL;
 CREATE TABLE queue (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   kind TEXT NOT NULL,

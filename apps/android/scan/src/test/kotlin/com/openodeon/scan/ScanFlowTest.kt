@@ -1,10 +1,13 @@
 package com.openodeon.scan
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -55,7 +58,7 @@ class ScanFlowTest {
         val calls = mutableListOf<Pair<ScanRequest, String?>>()
         var scanAnswer: (String) -> ScanResponse? = { nonce -> ok("""{"outcome":"ok","nonce":"$nonce","recorded":true,"scanId":"01977c2e-0000-7000-8000-0000000c0001","ticket":{"id":"01977c2e-0000-7000-8000-00000000f001","typeShortId":1,"typeName":"Pass","holderName":null}}""") }
         var syncAnswer: () -> ScanResponse? = { ok(sync()) }
-        var counts: ScanResponse? = null
+        var counts: suspend () -> ScanResponse? = { null }
 
         override suspend fun send(request: ScanRequest, token: String?): ScanResponse? {
             calls += request to token
@@ -70,13 +73,14 @@ class ScanFlowTest {
                     ok("""{"results":[${nonces.joinToString(",") { """{"kind":"scan","nonce":"$it","result":"recorded","scanId":"01977c2e-0000-7000-8000-0000000c0009"}""" }}]}""")
                 }
                 url.endsWith("/checkin/device/undo") -> ok("""{"result":"undone"}""")
-                url.contains("/counts") -> counts
+                url.contains("/counts") -> counts()
                 url.endsWith("/checkin/device") -> ok(device())
                 else -> null
             }
         }
 
         fun scanCalls() = calls.map { it.first }.filter { it.url.contains("/checkin/device/scans") }
+        fun countsCalls() = calls.map { it.first }.filter { it.url.endsWith("/counts") }
         fun uploads() = calls.map { it.first }.filter { it.url.endsWith("/checkin/device/uploads") }
     }
 
@@ -212,6 +216,80 @@ class ScanFlowTest {
         val upload = server.uploads().single().body!!
         assertTrue(upload.contains("\"${r.nonce}\""))
         assertEquals(0u, c.state.value.status!!.queued)
+    }
+
+    private fun counts(admitted: Int, list: String = this.list) = ok("""{"listId":"$list","admitted":$admitted,"expected":500,"types":[]}""")
+
+    @Test
+    fun theNextScanDoesNotWaitForTheCounts() = runTest {
+        val server = Server()
+        val c = pairAndOpen(server)
+        val held = mutableListOf<CompletableDeferred<ScanResponse?>>()
+        server.counts = { CompletableDeferred<ScanResponse?>().also { held += it }.await() }
+        val before = server.countsCalls().size
+        c.onCode("FIRST")
+        runCurrent()
+        val first = c.state.value.result!!
+        assertEquals(1, held.size)
+        assertEquals(3_000u, server.countsCalls().last().timeoutMs)
+
+        // The same card still under the camera is no new scan.
+        now += 1_000
+        c.onCode("FIRST")
+        runCurrent()
+        assertEquals(first.id, c.state.value.result!!.id)
+
+        // Other cards are, with the counts still unanswered: they share one more request.
+        c.onCode("SECOND")
+        runCurrent()
+        c.onCode("THIRD")
+        runCurrent()
+        assertEquals(3, server.scanCalls().size)
+        assertTrue(c.state.value.result!!.id != first.id)
+        assertEquals(1, held.size)
+
+        held[0].complete(counts(1))
+        runCurrent()
+        assertEquals(2, held.size)
+        held[1].complete(counts(3))
+        runCurrent()
+        assertEquals(3u, c.state.value.counts!!.admitted)
+        assertEquals(before + 2, server.countsCalls().size)
+    }
+
+    @Test
+    fun aLateCountsAnswerIsNotShownOnAnotherListOrAfterUnpairing() = runTest {
+        val other = "01977c2e-0000-7000-8000-00000000011b"
+        val server = Server()
+        server.syncAnswer = { ok(sync().replace("\"lists\":[", """"lists":[{"id":"$other","name":"Side gate","automatic":false,"admits":{"kind":"edition"},"fastMode":false},""")) }
+        val tokens = MemoryTokenStore()
+        val c = pairAndOpen(server, tokens)
+        // Answers whatever became of the caller, as a response already on its way does.
+        val held = mutableListOf<CompletableDeferred<ScanResponse?>>()
+        server.counts = { CompletableDeferred<ScanResponse?>().also { held += it }.let { withContext(NonCancellable) { it.await() } } }
+        c.openList(list)
+        runCurrent()
+        c.openList(other)
+        runCurrent()
+        held[0].complete(counts(9))
+        runCurrent()
+        assertNull(c.state.value.counts)
+        held[1].complete(counts(2, other))
+        runCurrent()
+        assertEquals(2u, c.state.value.counts!!.admitted)
+
+        // Unpaired meanwhile and paired again: a late refusal erases nothing.
+        c.openList(list)
+        runCurrent()
+        c.unpair()
+        runCurrent()
+        c.onCode(pairingQr)
+        runCurrent()
+        held[2].complete(ScanResponse(401u, """{"error":{"code":"device_revoked","message":"x"}}"""))
+        runCurrent()
+        assertEquals(Phase.Paired, c.state.value.phase)
+        assertEquals("odeon_cd_secret", tokens.load())
+        assertNull(c.state.value.counts)
     }
 
     @Test
