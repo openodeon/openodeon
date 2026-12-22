@@ -1,7 +1,8 @@
 /**
  * The live channel: `GET /v1/live` streams `feed` events when a feed of the edition changes, from
  * one Postgres listener per process, with a subscriber cap, several processes on one database, and
- * a resync after the listener lost its connection; events held until their change can be served.
+ * a resync after the listener lost its connection; events held until their change can be served; and
+ * writes of rows no feed serves, which send none.
  */
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -9,7 +10,7 @@ import { createApp } from "../src/app.ts";
 import { startLive, type Live } from "../src/live/index.ts";
 import { createLogger } from "../src/log.ts";
 import { BASE_URL, testContainer } from "./helpers.ts";
-import { json, sliceServer, type SliceServer } from "./v1/helpers.ts";
+import { feedSettled, json, sliceServer, type SliceServer } from "./v1/helpers.ts";
 
 let s: SliceServer;
 let eventId: string;
@@ -36,7 +37,7 @@ function liveApp(o: Partial<Parameters<typeof startLive>[0]> = {}, held = false)
   });
   lives.push(live);
   const app = createApp(
-    testContainer({ pool: s.pool, log: createLogger(() => {}), live: live.hub }),
+    testContainer({ pool: s.pool, log: createLogger(() => {}), live: live.hub, feeds: live.feeds }),
   );
   const subscribe = async (edition: string, headers: Record<string, string> = {}) => {
     const res = await app.request(`${BASE_URL}/v1/live?edition=${edition}`, { headers });
@@ -141,6 +142,7 @@ async function createEdition(event: string, name: string): Promise<string> {
 const sessionBody = (editionId: string, title: string) => ({
   editionId,
   label: { en: title },
+  status: "published",
 });
 const session = (editionId: string, title: string) =>
   post("/v1/sessions", sessionBody(editionId, title));
@@ -225,7 +227,6 @@ describe("events and the horizon", () => {
       upserts: { id: string }[];
       tombstones: { id: string }[];
     }>(res);
-    // A draft session is served as a tombstone: either way the feed names it.
     return { cursor: page.cursor, ids: [...page.upserts, ...page.tombstones].map((r) => r.id) };
   };
   /** A transaction of another connection, open with a transaction id, until `end`. */
@@ -269,5 +270,191 @@ describe("events and the horizon", () => {
       if (!ended) await older.end();
       await a.cancel();
     }
+  });
+});
+
+describe("writes of rows the feed does not serve", () => {
+  let sse: SseReader;
+  let app: ReturnType<typeof createApp>;
+
+  beforeAll(async () => {
+    // Responses are kept for long: only a notification makes the feed below serve a change.
+    const l = liveApp({ feeds: { ttlMs: 60_000, maxEntries: 100, maxBytes: 1 << 20 } });
+    await l.live.listener.ready;
+    app = l.app;
+    sse = (await l.subscribe(editionA)).sse!;
+  });
+  afterAll(() => sse?.cancel());
+
+  const call = async (method: string, path: string, body?: unknown) => {
+    const res = await s.request(`/v1${path}`, {
+      method,
+      cookie: s.cookie,
+      ...(body === undefined ? {} : { json: body }),
+    });
+    expect(res.status, `${method} ${path} ${await res.clone().text()}`).toBeLessThan(300);
+    return res.status === 204 ? { id: "" } : json<{ id: string }>(res);
+  };
+  /** The collections announced since the last call. */
+  const announced = async () =>
+    (await sse.events(400)).map((e) => (e.data as { collection: string }).collection).sort();
+  const read = async (since?: string) => {
+    await feedSettled(s.pool);
+    const q = new URLSearchParams({ edition: editionA, ...(since ? { since } : {}) });
+    const res = await app.request(`${BASE_URL}/v1/feeds/sessions?${q}`);
+    expect(res.status).toBe(200);
+    const f = await json<{
+      cursor: string;
+      upserts: { id: string }[];
+      tombstones: { id: string }[];
+    }>(res);
+    return {
+      cursor: f.cursor,
+      upserts: f.upserts.map((u) => u.id),
+      tombstones: f.tombstones.map((u) => u.id),
+    };
+  };
+  const draft = { editionId: "", label: { en: "Secret" }, status: "draft" };
+
+  it("a draft wakes no stream until it is published, and its rows come with the next read", async () => {
+    const { cursor } = await read();
+    expect((await read(cursor)).tombstones).toEqual([]);
+    const { id } = await call("POST", "/sessions", { ...draft, editionId: editionA });
+    expect(await announced()).toEqual([]);
+    // The kept answer to this cursor was dropped all the same.
+    expect(await read(cursor)).toMatchObject({ upserts: [], tombstones: [id] });
+    await call("PATCH", `/sessions/${id}`, { label: { en: "Still secret" } });
+    expect(await announced()).toEqual([]);
+
+    await call("POST", `/sessions/${id}/publish`);
+    expect(await announced()).toEqual(["sessions"]);
+    expect(await read(cursor)).toMatchObject({ upserts: [id], tombstones: [] });
+    await call("PATCH", `/sessions/${id}`, { label: { en: "Announced" } });
+    expect(await announced()).toEqual(["sessions"]);
+    await call("POST", `/sessions/${id}/unpublish`);
+    expect(await announced()).toEqual(["sessions"]);
+    expect(await read(cursor)).toMatchObject({ upserts: [], tombstones: [id] });
+
+    await call("DELETE", `/sessions/${id}`);
+    expect(await announced()).toEqual([]);
+    await call("POST", `/sessions/${id}/restore`);
+    expect(await announced()).toEqual([]);
+    expect(await read(cursor)).toMatchObject({ upserts: [], tombstones: [id] });
+  });
+
+  it("the deletion of a published item does, its removal for good after it does not", async () => {
+    const { id } = await json<{ id: string }>(await session(editionA, "Short lived"));
+    expect(await announced()).toEqual(["sessions"]);
+    await call("DELETE", `/sessions/${id}`);
+    expect(await announced()).toEqual(["sessions"]);
+    await ownerQuery("DELETE FROM sessions WHERE id = $1", [id]);
+    expect(await announced()).toEqual([]);
+  });
+
+  it("a scheduled item is announced when its time has come, not before", async () => {
+    const { id } = await call("POST", "/sessions", {
+      ...draft,
+      editionId: editionA,
+      status: "published",
+      publishedAt: new Date(Date.now() + 3_600_000).toISOString(),
+    });
+    expect(await announced()).toEqual([]);
+    // Its time passes without a write; then the scheduled-publication job touches it.
+    await ownerQuery("ALTER TABLE sessions DISABLE TRIGGER USER");
+    await ownerQuery("UPDATE sessions SET published_at = now() WHERE id = $1", [id]);
+    await ownerQuery("ALTER TABLE sessions ENABLE TRIGGER USER");
+    await ownerQuery("UPDATE sessions SET seq = seq WHERE id = $1", [id]);
+    expect(await announced()).toEqual(["sessions"]);
+    // Back to a later time: it was served.
+    await ownerQuery("UPDATE sessions SET published_at = now() + interval '1 hour' WHERE id = $1", [
+      id,
+    ]);
+    expect(await announced()).toEqual(["sessions"]);
+  });
+
+  it("an entry counts by its own status, and a session by its own when it names a draft", async () => {
+    const { id: participantId } = await call("POST", `/participants?event=${eventId}`, {
+      kind: "person",
+      name: { en: "Nina" },
+    });
+    const { id: entry } = await call("POST", "/lineup-entries", {
+      editionId: editionA,
+      participantId,
+      status: "draft",
+    });
+    expect(await announced()).toEqual([]);
+    await call("PATCH", `/participants/${participantId}`, { name: { en: "Nina S" } });
+    expect(await announced()).toEqual([]);
+
+    await call("POST", "/sessions", {
+      ...sessionBody(editionA, "With a guest"),
+      participants: [{ participantId, billing: "headliner" }],
+    });
+    expect(await announced()).toEqual(["sessions"]);
+    await call("PATCH", `/participants/${participantId}`, { name: { en: "Nina Simone" } });
+    expect(await announced()).toEqual(["sessions"]);
+    await call("POST", `/lineup-entries/${entry}/publish`);
+    expect(await announced()).toEqual(["participants", "sessions"]);
+  });
+
+  it("one served row in a statement, or one served change in a transaction, is enough", async () => {
+    const insert = (status: string, n: number) =>
+      `INSERT INTO sessions (org_id, event_id, edition_id, label, position, status, schema_version)
+       SELECT org_id, event_id, id, '{"en":"Bulk"}', 0, ${status}, 1
+       FROM editions, generate_series(1, ${n}) i WHERE id = '${editionA}'`;
+    await ownerQuery(insert("'draft'", 200));
+    expect(await announced()).toEqual([]);
+    const bulk = `edition_id = '${editionA}' AND label->>'en' = 'Bulk'`;
+    await ownerQuery(`UPDATE sessions SET position = 1 WHERE ${bulk}`);
+    expect(await announced()).toEqual([]);
+    await ownerQuery(insert("CASE WHEN i = 7 THEN 'published' ELSE 'draft' END", 20));
+    expect(await announced()).toEqual(["sessions"]);
+    // 219 drafts and the published one.
+    await ownerQuery(`UPDATE sessions SET position = 2 WHERE ${bulk}`);
+    expect(await announced()).toEqual(["sessions"]);
+    await ownerQuery(`UPDATE sessions SET status = 'draft' WHERE ${bulk}`);
+    expect(await announced()).toEqual(["sessions"]);
+
+    // Several statements sent as one query are one transaction.
+    const quiet = `UPDATE sessions SET position = 3 WHERE ${bulk}`;
+    await ownerQuery(`${quiet}; ${insert("'published'", 1)}; ${quiet} AND status = 'draft'`);
+    expect(await announced()).toEqual(["sessions"]);
+    await ownerQuery(`DELETE FROM sessions WHERE ${bulk} AND status = 'draft'`);
+    expect(await announced()).toEqual([]);
+    await ownerQuery(`DELETE FROM sessions WHERE ${bulk}`);
+    expect(await announced()).toEqual(["sessions"]);
+  });
+
+  it("every table with a status compares it, and no other table is ever quiet", async () => {
+    const tables = (await ownerQuery(`
+      SELECT t.tgrelid::regclass::text AS name, bool_and(encode(t.tgargs, 'escape') LIKE '%status%') AS compares,
+        EXISTS (SELECT 1 FROM pg_attribute a WHERE a.attrelid = t.tgrelid AND a.attname = 'status'
+          AND NOT a.attisdropped) AS status
+      FROM pg_trigger t WHERE t.tgfoid = 'odeon_notify_feed'::regproc GROUP BY t.tgrelid`)) as {
+      name: string;
+      compares: boolean;
+      status: boolean;
+    }[];
+    expect(tables.filter((t) => t.status)).toHaveLength(13);
+    for (const t of tables) {
+      expect(t.compares, t.name).toBe(t.status);
+      // Statement triggers run for no rows too: the columns they read exist.
+      await ownerQuery(`INSERT INTO ${t.name} SELECT * FROM ${t.name} WHERE false`);
+      await ownerQuery(`UPDATE ${t.name} SET seq = seq WHERE false`);
+      await ownerQuery(`DELETE FROM ${t.name} WHERE false`);
+    }
+    await call("POST", `/tags?event=${eventId}`, { kind: "genre", name: { en: "Jazz" } });
+    expect(await announced()).toEqual(["tags"]);
+  });
+
+  it("a notification without the mark is announced", async () => {
+    const payload = JSON.stringify({
+      scope: "edition",
+      id: editionA,
+      collection: "faqs",
+      xid: "1",
+    });
+    await ownerQuery("SELECT pg_notify('odeon_feed', $1)", [payload]);
+    expect(await announced()).toEqual(["faqs"]);
   });
 });

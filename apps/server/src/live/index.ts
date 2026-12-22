@@ -40,7 +40,8 @@ export function startLive(
     // Invalidate first: the event this change leads to is never answered from an older response.
     onChange: (c, xid) => {
       feeds?.changed(c);
-      hub.notify(c, xid);
+      // A quiet change (a draft) shows nobody anything new: apps read past it at their next sync.
+      if (!c.quiet) hub.notify(c, xid);
     },
     onRestored: () => {
       feeds?.reset();

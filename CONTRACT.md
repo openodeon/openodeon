@@ -362,7 +362,7 @@ The pointer returns `{ name, proto, minSupportedBuild, recommendedBuild, apiUrl?
 - `proto` is the protocol the server answers this client in. An app whose build speaks an earlier one shows the forced update, as below `minSupportedBuild`, keeps the content it holds and reads neither the snapshot nor a feed. It remembers the pointer's `proto`, so the screen holds offline. An app that gets a feed response in another protocol than its own applies nothing of it and checks the pointer.
 - `minSupportedBuild` and `recommendedBuild` are the app controls for the platform `X-Odeon-Client` names, 0 for any other.
 - An app pointer of an event with an edition carries `heads`: by feed name (`sessions`, ..., `collection:<key>`), the cursor that feed of the snapshot's edition ends at now, whatever the locale. A client whose stored cursor for a feed is its head, or sorts after it, holds every item a read would serve and does not read the feed. Without a stored cursor, with an earlier one, with one of another epoch, or for a feed `heads` does not name, it reads the feed as before. A head never names an item a feed read could not serve yet.
-- A pointer is computed after its request arrived, so its heads show every change announced on the live channel before the request.
+- A pointer is computed after its request arrived, so its heads show every change announced on the live channel before the request. They also move with a write that is not announced (a draft's), so a client reads that feed at its next round and gets a tombstone.
 
 `GET /v1/snapshots/<name>` returns the snapshot as canonical JSON whose sha256 is `name`, cached as immutable. One snapshot exists per event, surface, locale, capability set and protocol, and stays stored by name.
 
@@ -511,7 +511,7 @@ Tile files:
 
 - The server cuts a map's tile file when `bounds` or `basemap` change, when a map with streets is created or restored, and on `POST /v1/maps/{id}/rebuild-tiles` (`content:write`, MCP tool `maps_rebuild_tiles`).
 - `rebuild-tiles` answers `202` with the map, or `409` with `map_tiles_unavailable` (the install has no tile source), `map_without_streets` or `map_without_bounds`.
-- Each step writes the map, so the `maps` feed and the live channel announce it.
+- Each step writes the map, so it moves up the `maps` feed, and the live channel announces it when the map is published.
 - `GET /v1/me` answers `instance: { mapTiles }`, whether the install has a tile source.
 
 `GET /v1/map-tiles/{org}/{name}.pmtiles` is the `tilesUrl`. It is public and serves the file as `application/vnd.pmtiles` with `Cache-Control: public, max-age=31536000, immutable`, `ETag: "<name>"`, `Accept-Ranges: bytes` and `Access-Control-Allow-Origin: *`. It answers `HEAD`, one byte range with `206`, and a range past the end with `416`. A file is served while a live map names it and for an hour after. A website serves the same at `/_/map/{org}/{name}.pmtiles`.
@@ -569,7 +569,7 @@ The website's theme (`theme.fonts` of a web snapshot) and the app's (`app.theme.
 
 `GET /v1/live?edition=<id>` is a Server-Sent Events stream, public like feeds. It starts with a `retry:` hint and sends a comment line at least every 25 seconds. Events:
 
-- `feed`, data `{"collection": "<feed name>", "spreadMs"?: <n>}` (`sessions`, ..., `collection:<key>`). That feed of the edition, its event or its organization changed, and the client reads it with its cursor. Changes are gathered for about a second into one event per feed.
+- `feed`, data `{"collection": "<feed name>", "spreadMs"?: <n>}` (`sessions`, ..., `collection:<key>`). That feed of the edition, its event or its organization changed, and the client reads it with its cursor. Changes are gathered for about a second into one event per feed. A write sends no event when the feed served none of the rows it wrote, before it or after it: a draft (an item's own status, or its entry's where the feed serves entries), an item scheduled for later or a deleted one that is created, saved or removed. The rows still move up the feed, as tombstones, and a client gets them at its next read. Publishing, unpublishing, deleting a published item and the time of a scheduled one send the event, and so does every write of a feed whose items have no status (`tags`, `categories`, `seasons`, `activity-types`, `collections`, `media`).
 - `layout`, data `{}`. The site of the edition's event was published, rolled back or unpublished, and the client asks for the snapshot pointer again. Gathered like feed changes.
 - `resync`, data `{}`. The client reads every feed. It is sent after the server lost changes, and to a client that reconnects with `Last-Event-ID`, since events are not replayed.
 

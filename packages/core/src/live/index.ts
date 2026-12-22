@@ -3,8 +3,9 @@
  * an SSE subscriber of an edition listens to.
  *
  * The database notifies channel `odeon_feed` once per transaction for every (scope, collection)
- * whose feed rows a statement wrote. The payload holds ids, a feed name and the writer's transaction id (`xid`), never content. A
- * subscriber follows one edition; it hears the changes of that edition's feeds, of its event's
+ * whose feed rows a statement wrote. The payload holds ids, a feed name and the writer's transaction id (`xid`), never content.
+ * It is marked `quiet` when the feed served none of those rows, before the statement or after it
+ * (drafts). A subscriber follows one edition; it hears the changes of that edition's feeds, of its event's
  * event-wide feeds (tags, articles, pages, custom collections) and of its organization's media.
  */
 import type { Db } from "@openodeon/db";
@@ -38,6 +39,12 @@ export interface FeedChange {
   scope: FeedScopeKind;
   id: string;
   collection: string;
+  /**
+   * The feed serves the same items as before: only rows it does not serve (drafts, scheduled or
+   * deleted items) were written. Their positions moved, so a response computed before is stale, and
+   * no stream is told.
+   */
+  quiet?: boolean;
 }
 
 const SCOPES: readonly string[] = ["edition", "event", "org"];
@@ -52,7 +59,7 @@ export function parseFeedChange(payload: string | undefined): FeedChange | null 
     return null;
   }
   if (!v || typeof v !== "object") return null;
-  const { scope, id, collection } = v as Record<string, unknown>;
+  const { scope, id, collection, quiet } = v as Record<string, unknown>;
   if (typeof scope !== "string" || !SCOPES.includes(scope)) return null;
   if (typeof id !== "string" || !id) return null;
   if (typeof collection !== "string") return null;
@@ -60,7 +67,12 @@ export function parseFeedChange(payload: string | undefined): FeedChange | null 
     return scope === "event" ? { scope, id, collection } : null;
   }
   if (!isFeedCollection(collection) && customFeedKey(collection) === null) return null;
-  return { scope: scope as FeedScopeKind, id, collection };
+  return {
+    scope: scope as FeedScopeKind,
+    id,
+    collection,
+    ...(quiet === true ? { quiet } : {}),
+  };
 }
 
 /** What a subscriber of one edition hears: its edition, event and organization. */
