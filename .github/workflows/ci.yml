@@ -200,7 +200,16 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes
           xcrun simctl list runtimes | grep -q 'iOS 27\.2 '
-      - run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
+      # The framework of the same sources, built by the same Xcode, is not built again.
+      - id: sources
+        run: echo "hash=$(sh crates/bindings-uniffi/scripts/sources-hash.sh)" >>"$GITHUB_OUTPUT"
+      - id: xcframework
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: crates/bindings-uniffi/build
+          key: xcframework-${{ runner.os }}-${{ runner.arch }}-xcode27.2-${{ steps.sources.outputs.hash }}
+      - if: ${{ steps.xcframework.outputs.cache-hit != 'true' }}
+        run: sh crates/bindings-uniffi/scripts/build-xcframework.sh
       - run: sh apps/ios/scripts/test.sh
 
   # The Android app on a host build of the core, with its bindings compiled as sources

@@ -190,7 +190,10 @@ platform :ios do
   lane :upload do
     key = api_key
     ipa = read_result["ipa"] || UI.user_error!("no .ipa from build")
+    # Without notes the changelog is nil, not "": fastlane waits for the build to appear in App Store
+    # Connect as soon as it has one to set.
     notes = ENV.fetch("ODEON_RELEASE_NOTES", "")
+    notes = nil if notes.strip.empty?
     upload_to_testflight(api_key: key, ipa: ipa, changelog: notes, distribute_external: false,
                          skip_waiting_for_build_processing: true)
   end
