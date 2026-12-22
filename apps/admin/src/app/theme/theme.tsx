@@ -28,7 +28,7 @@ import { describeEntity, describeZodField } from "../../forms/describe.ts";
 import { validateEntity } from "../../forms/validate.ts";
 import { useLabel } from "../../forms/widget.ts";
 import { useT } from "../../i18n/i18n.tsx";
-import { useLookup } from "../../content/context.tsx";
+import { useMedia } from "../../media/by-id.ts";
 import { previewSource } from "../../media/variants.ts";
 import { contrastWarnings } from "../../site/settings/contrast.ts";
 import { Section, TranslatableText } from "../../site/settings/shared.tsx";
@@ -129,8 +129,7 @@ const SPLASH_ENABLED_FIELD = APP_FIELDS.find((f) => f.name === "splashEnabled")!
  */
 function LaunchPreview({ imageId, color }: { imageId: string | undefined; color: string }) {
   const t = useT();
-  const media = useLookup("media");
-  const item = imageId ? media.byId.get(imageId) : undefined;
+  const { media: item } = useMedia(imageId);
   const src = item ? previewSource(item, 96) : null;
   return (
     <div

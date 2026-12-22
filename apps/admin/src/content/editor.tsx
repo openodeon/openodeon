@@ -256,6 +256,15 @@ export function EntityEditor(props: EntityEditorProps) {
   const confirmed = (question: SaveConfirmation) =>
     new Promise<boolean>((answer) => setAsking({ question, answer }));
 
+  /** What the page does after a save. The item is saved by then: no failure here is the save's. */
+  const followed = async (saved: Resource, created: boolean) => {
+    try {
+      await props.onSaved?.(saved, created);
+    } catch (err) {
+      reportError(err);
+    }
+  };
+
   const save = async (values: Values) => {
     dismissFix.current?.();
     dismissFix.current = null;
@@ -301,16 +310,16 @@ export function EntityEditor(props: EntityEditorProps) {
         const created = await props.create!({ ...base, ...toBody(cleaned) });
         settled.current = true;
         setVersion(created);
-        await props.onSaved?.(created, true);
         toast({ title: t(E.created), tone: "success" });
+        await followed(created, true);
         return;
       }
       const patch = patchFrom(version, cleaned);
       if (!Object.keys(patch).length) return;
       const updated = await props.update(version.id, patch, version.updatedAt, version);
       setVersion(updated);
-      await props.onSaved?.(updated, false);
       toast({ title: t(E.saved), tone: "success" });
+      await followed(updated, false);
     } catch (err) {
       if (errorCode(err) === "version_mismatch") {
         setConflict(true);
@@ -387,7 +396,7 @@ export function EntityEditor(props: EntityEditorProps) {
         : latest;
       setVersion(updated);
       toast({ title: t(E.saved), tone: "success" });
-      props.onSaved?.(updated, false);
+      await followed(updated, false);
     } catch (err) {
       if (errorCode(err) === "version_mismatch") setConflict(true);
       else setServerError(err);

@@ -24,7 +24,7 @@ import { CalendarPlus, GalleryThumbnails, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { api } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
-import { invalidateLookups, itemLabel, useEventCtx, useLookup } from "../../content/context.tsx";
+import { itemLabel, useEventCtx, useLookup } from "../../content/context.tsx";
 import { useMayDelete, type EntriesOf } from "../../content/published-entries.ts";
 import type { Resource, ResourceApi } from "../../content/resources.ts";
 import { errorMessage } from "../../i18n/errors.ts";
@@ -39,6 +39,8 @@ import { previewSource } from "../../media/variants.ts";
 import { PageHeader, PrimaryActionButton, useDocumentTitle } from "../../shell/page.tsx";
 import { useAudiencePaths } from "../paths.ts";
 import { placementsOf, promoRange, useSlotLabel } from "./model.ts";
+import { useMedia } from "../../media/by-id.ts";
+import { noteWritten } from "../../content/saved.ts";
 
 export const PL = {
   title: msg("admin.promos.title", "Banners"),
@@ -93,7 +95,8 @@ export const PROMO_ENTRIES: EntriesOf = {
 };
 
 /** The banner's image, wide, at its own proportions, or a muted box while there is none. */
-function PromoThumb({ media }: { media: Resource | undefined }) {
+function PromoThumb({ id }: { id: string | undefined }) {
+  const { media } = useMedia(id);
   const src = media ? previewSource(media, 120) : null;
   const ratio =
     typeof media?.width === "number" && typeof media?.height === "number"
@@ -175,7 +178,6 @@ function EditionPromos() {
   const slotLabel = useSlotLabel();
   const promos = useLookup("promo");
   const partners = useLookup("partner");
-  const media = useLookup("media");
   const edition = ctx.edition!;
   const readNumbers = can("insights:read");
   const range = promoRange(edition, today(ctx.timeZone));
@@ -190,15 +192,12 @@ function EditionPromos() {
   );
   const promoOf = (e: Resource) =>
     promos.byId.get(String(e.promoId)) as unknown as PromoResource | undefined;
-  const imageOf = (e: Resource) => {
-    const id = promoOf(e)?.imageId[ctx.defaultLocale];
-    return id ? media.byId.get(id) : undefined;
-  };
+  const imageOf = (e: Resource) => promoOf(e)?.imageId[ctx.defaultLocale];
   const columns: Column[] = [
     {
       id: "image",
       header: t(PL.image),
-      cell: (e) => <PromoThumb media={imageOf(e)} />,
+      cell: (e) => <PromoThumb id={imageOf(e)} />,
       summary: true,
     },
     {
@@ -334,8 +333,7 @@ function useAddToEdition() {
       placements: [{ slot: "block", weight: 1 }],
     });
     toast({ title: t(PL.added), tone: "success" });
-    await qc.invalidateQueries({ queryKey: promoKeys.entryLists(org.id) });
-    await invalidateLookups(qc, org.id);
+    noteWritten(qc, org.id, "promo-entries");
     await navigate({ to: paths.promo(promoId) });
   };
 }
@@ -418,7 +416,6 @@ function AllPromos() {
   const ctx = useEventCtx();
   const paths = useAudiencePaths();
   const partners = useLookup("partner");
-  const media = useLookup("media");
   const entries = useLookup("promo-entries");
   const add = useAddToEdition();
   const toast = useToast();
@@ -431,7 +428,7 @@ function AllPromos() {
       header: t(PL.image),
       cell: (p) => {
         const id = (p.imageId as Record<string, string> | undefined)?.[ctx.defaultLocale];
-        return <PromoThumb media={id ? media.byId.get(id) : undefined} />;
+        return <PromoThumb id={id} />;
       },
       summary: true,
     },

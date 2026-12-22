@@ -18,6 +18,7 @@ import { describeZodField, type FieldDesc } from "../../forms/describe.ts";
 import { FieldRow } from "../../forms/schema-form.tsx";
 import { validateEntity } from "../../forms/validate.ts";
 import { useT } from "../../i18n/i18n.tsx";
+import { useMedia } from "../../media/by-id.ts";
 import { previewSource } from "../../media/variants.ts";
 import {
   useDraftActions,
@@ -487,8 +488,7 @@ function SeoPreview({
   const { org } = useOrg();
   const ctx = useEventCtx();
   const { canManageDomains } = useSitePermissions();
-  const { byId } = useLookup("media");
-  const media = imageId ? byId.get(imageId) : undefined;
+  const { media } = useMedia(imageId);
   const src = media ? previewSource(media, 360) : null;
   // The address visitors use: the primary name, else the platform one. Reading the names needs
   // `settings:manage`; other roles see a placeholder.

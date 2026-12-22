@@ -19,7 +19,14 @@ import type { FieldDesc } from "../forms/describe.ts";
 import { FieldRow, type CustomRow } from "../forms/schema-form.tsx";
 import { useT } from "../i18n/i18n.tsx";
 import type { Scene } from "./canvas/types.ts";
-import { lacksStreets, placeItems, useMapColors, useMediaUrls, useStreetsSource } from "./data.ts";
+import {
+  lacksStreets,
+  mapMediaIds,
+  placeItems,
+  useMapColors,
+  useMediaUrls,
+  useStreetsSource,
+} from "./data.ts";
 import { frameOf } from "./geometry.ts";
 import { LazyPointPicker } from "./lazy-canvas.tsx";
 import { mapPath, mapsPath, useEditionBase } from "./paths.ts";
@@ -101,13 +108,20 @@ function PlacePicker({
   const ctx = useEventCtx();
   const maps = useEditionMaps();
   const places = useLookup("place");
-  const media = useMediaUrls();
   const colors = useMapColors("site");
   const source = useStreetsSource();
   const map = (maps.data?.items[0] as Resource | undefined) ?? null;
   const others = useMemo(
     () => places.items.filter((p) => p.id !== placeId),
     [places.items, placeId],
+  );
+  // The other places, for bearings.
+  const collection = useMemo(
+    () => mapFeatureCollection({ map: null, places: placeItems(others, ctx.locales) }),
+    [others, ctx.locales],
+  );
+  const media = useMediaUrls(
+    mapMediaIds((map as unknown as Scene["map"] | null)?.overlays, collection),
   );
   const scene = useMemo((): Scene => {
     const m = map as unknown as Scene["map"] | null;
@@ -128,14 +142,13 @@ function PlacePicker({
         : {}),
       overlayUrl: media.overlay,
       iconUrl: media.icon,
-      // The other places, for bearings.
-      collection: mapFeatureCollection({ map: null, places: placeItems(others, ctx.locales) }),
+      collection,
       selectedId: null,
       editing: null,
       snapTo: [],
       bounds: null,
     };
-  }, [map, colors, ctx.defaultLocale, ctx.locales, media, others]);
+  }, [map, colors, ctx.defaultLocale, media, collection]);
   const start = useMemo(() => {
     const b =
       (map?.bounds as { west: number; south: number; east: number; north: number } | undefined) ??

@@ -10,7 +10,7 @@ import { msg } from "@openodeon/i18n";
 import { cn } from "@openodeon/ui";
 import { ImageOff, Smartphone, Monitor } from "lucide-react";
 import { useContext, useState } from "react";
-import { itemLabel, useLookup } from "../../content/context.tsx";
+import { itemLabel } from "../../content/context.tsx";
 import type { FieldDesc } from "../../forms/describe.ts";
 import { FieldRow, type Values } from "../../forms/schema-form.tsx";
 import type { FormErrors } from "../../forms/validate.ts";
@@ -20,6 +20,7 @@ import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
 import { Segmented } from "../../lists/segmented.tsx";
 import { previewSource, type MediaLike } from "../../media/variants.ts";
 import { RECOMMENDED, SAFE_INSET, SAFE_ZONE } from "./model.ts";
+import { useMedia } from "../../media/by-id.ts";
 
 export const CR = {
   safeZoneHelp: msg(
@@ -86,10 +87,9 @@ export function PromoImageRow({
   const t = useT();
   const f = useFormat();
   const locale = useContext(EditLocale) ?? locales[0] ?? "";
-  const media = useLookup("media");
   const images = values[field.name] as Images;
   const id = imageOf(images, locale, locales[0] ?? locale);
-  const item = id ? media.byId.get(id) : undefined;
+  const { media: item } = useMedia(id);
   const size = sizeOf(item);
   const src = item ? previewSource(item, 600) : null;
   const exact = size?.width === RECOMMENDED.width && size.height === RECOMMENDED.height;
@@ -165,10 +165,9 @@ export function PromoPreview({ images, locales }: { images: Images; locales: str
   const f = useFormat();
   const { locale: ui } = useI18n();
   const locale = useContext(EditLocale) ?? locales[0] ?? "";
-  const media = useLookup("media");
   const [device, setDevice] = useState<"phone" | "page">("phone");
   const id = imageOf(images, locale, locales[0] ?? locale);
-  const item = id ? media.byId.get(id) : undefined;
+  const { media: item } = useMedia(id);
   const size = sizeOf(item);
   const frame = device === "phone" ? PHONE : PAGE;
   const src = item ? previewSource(item, device === "phone" ? 400 : 1200) : null;

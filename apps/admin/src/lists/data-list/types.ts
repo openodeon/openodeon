@@ -91,10 +91,10 @@ export interface DataListProps {
   /** The entity's icon: in the empty list, and in place of a missing picture. */
   icon?: LucideIcon;
   /**
-   * The media item pictured before each row's name, for entities that have a picture; the
-   * entity's icon when the item has none (or it is not loaded). Without it, names stand alone.
+   * The media item pictured before each row's name, or its id, for entities that have a picture;
+   * the entity's icon when the item has none (or it is not loaded). Without it, names stand alone.
    */
-  thumbnail?: (item: Resource) => MediaLike | null | undefined;
+  thumbnail?: (item: Resource) => MediaLike | string | null | undefined;
 }
 
 export type Bulk = "publish" | "unpublish" | "schedule" | "delete";

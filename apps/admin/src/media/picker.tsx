@@ -12,6 +12,7 @@ import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useOrg } from "../auth/session.tsx";
 import { itemLabel, useOptionalEventCtx } from "../content/context.tsx";
+import { useKeepMedia } from "./by-id.ts";
 import { mediaPickerQuery } from "./queries.ts";
 import { useFormat } from "../i18n/format.ts";
 import { useT } from "../i18n/i18n.tsx";
@@ -56,6 +57,7 @@ export function MediaPicker({
   const t = useT();
   const f = useFormat();
   const { org } = useOrg();
+  const keep = useKeepMedia();
   // Outside an event (none of today's forms) there is nothing to narrow to.
   const eventId = useOptionalEventCtx()?.event.id;
   const [chosen, setScope] = useMediaScope();
@@ -174,7 +176,10 @@ export function MediaPicker({
                   <button
                     type="button"
                     aria-pressed={m.id === selectedId}
-                    onClick={() => onPick(m)}
+                    onClick={() => {
+                      keep(m);
+                      onPick(m);
+                    }}
                     className="flex h-full w-full items-center gap-2 rounded-md border p-2 text-start text-sm hover:bg-muted aria-pressed:border-primary aria-pressed:bg-accent"
                   >
                     <MediaThumb media={m} />

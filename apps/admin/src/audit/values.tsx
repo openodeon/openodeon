@@ -53,6 +53,7 @@ import { useLabel, W } from "../forms/widget.ts";
 import { useFormat } from "../i18n/format.ts";
 import { languageName, useI18n, useT } from "../i18n/i18n.tsx";
 import { C, Cell } from "../lists/cells.tsx";
+import { useMedia } from "../media/by-id.ts";
 
 const V = {
   longText: msg("admin.audit.long_text", "long text changed ({size})"),
@@ -173,11 +174,13 @@ function useTarget(target: string, id: string) {
   const { locale } = useI18n();
   const ctx = useOptionalEventCtx();
   const lookup = useLookup(ctx ? (target as LookupTarget) : undefined);
-  const known = lookup.byId.get(id);
+  // The media library has no lookup: an item of it is read with the others the page names.
+  const media = useMedia(target === "media" ? id : null);
+  const known = lookup.byId.get(id) ?? media.media;
   const group = groupOf(target);
   const q = useQuery({
     queryKey: auditKeys.ref(org.id, target, id),
-    enabled: !known && !lookup.isLoading && Boolean(group),
+    enabled: !known && !lookup.isLoading && !media.isLoading && Boolean(group),
     staleTime: 5 * 60_000,
     retry: false,
     queryFn: async (): Promise<{ item: Resource | null; label: string | null }> => {

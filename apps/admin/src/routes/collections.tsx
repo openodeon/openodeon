@@ -21,14 +21,7 @@ import {
 import { OdeonApiError } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import { SchemaBuilder, schemaOf } from "../collections/builder.tsx";
-import {
-  invalidateLookups,
-  isVenue,
-  itemLabel,
-  listAll,
-  pickText,
-  useEventCtx,
-} from "../content/context.tsx";
+import { isVenue, itemLabel, listAll, pickText, useEventCtx } from "../content/context.tsx";
 import { WithAuditLog } from "../audit/audit.tsx";
 import { EntityEditor } from "../content/editor.tsx";
 import { resourceApi, type Resource } from "../content/resources.ts";
@@ -55,6 +48,7 @@ import {
   useDocumentTitle,
 } from "../shell/page.tsx";
 import { useBasePath, useLookups } from "./content.tsx";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 
 const CO = {
   title: msg("admin.nav.collections", "Custom collections"),
@@ -126,10 +120,7 @@ export function CollectionsPage() {
   // The deleted collections: each keeps its key until it is restored or deleted forever.
   const [deleted, setDeleted] = useState(false);
   const q = useCollections(deleted);
-  const refreshAll = async () => {
-    await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, "collections") });
-    await invalidateLookups(qc, org.id);
-  };
+  const refreshAll = () => noteWritten(qc, org.id, "collections");
   const restore = async (c: Resource) => {
     try {
       await resourceApi("collections").restore(c.id, { ifMatch: c.updatedAt });
@@ -137,7 +128,7 @@ export function CollectionsPage() {
     } catch (err) {
       toast({ title: errorMessage(t, err), tone: "danger" });
     }
-    await refreshAll();
+    refreshAll();
   };
   const toggle = (
     <Button variant="ghost" size="sm" className="self-start" onClick={() => setDeleted(!deleted)}>
@@ -280,8 +271,7 @@ function DeleteCollection({ collection, name }: { collection: Resource; name: st
       await resourceApi("collections").delete(collection.id);
       toast({ title: t(CO.deleted), tone: "success" });
       qc.removeQueries({ queryKey: contentKeys.item(org.id, "collections", collection.id) });
-      await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, "collections") });
-      await invalidateLookups(qc, org.id);
+      noteDeleted(qc, org.id, "collections");
       await navigate({ to: `${base}/collections` });
     } catch (err) {
       toast({ title: errorMessage(t, err), tone: "danger" });
@@ -357,7 +347,7 @@ export function CollectionEditPage({ id }: { id: string }) {
   );
   useDocumentTitle(isNew ? t(CO.new) : name);
   if (!isNew && q.isLoading) return <Loading shape="form" />;
-  if (!isNew && q.error) return <LoadError error={q.error} retry={() => q.refetch()} />;
+  if (!isNew && q.error && !q.data) return <LoadError error={q.error} retry={() => q.refetch()} />;
   const jsonField = fields.find((f) => f.name === "jsonSchema")!;
   return (
     <>
@@ -428,9 +418,7 @@ export function CollectionEditPage({ id }: { id: string }) {
           ) : null
         }
         onSaved={async (saved, created) => {
-          qc.setQueryData(contentKeys.item(org.id, "collections", saved.id), saved);
-          await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, "collections") });
-          await invalidateLookups(qc, org.id);
+          keepSaved(qc, org.id, "collections", saved);
           if (created) await navigate({ to: `${base}/collections/${saved.id}`, replace: true });
         }}
       />
@@ -575,16 +563,13 @@ export function CollectionItemEditPage({ collectionId, id }: { collectionId: str
   const name = q.data ? itemTitle(schema, q.data, ctx.locales, lookups) : "";
   useDocumentTitle(isNew ? t(CO.newItemTitle, { name: collectionName }) : name);
   if (c.isLoading || (!isNew && q.isLoading)) return <Loading shape="form" />;
-  if (c.error) return <LoadError error={c.error} retry={() => c.refetch()} />;
-  if (!isNew && q.error) return <LoadError error={q.error} retry={() => q.refetch()} />;
+  if (c.error && !c.data) return <LoadError error={c.error} retry={() => c.refetch()} />;
+  if (!isNew && q.error && !q.data) return <LoadError error={q.error} retry={() => q.refetch()} />;
   const item = q.data;
-  const refresh = async (saved: Resource | null) => {
-    if (saved) qc.setQueryData(contentKeys.item(org.id, "collection-items", saved.id), saved);
-    await qc.invalidateQueries({
-      queryKey: contentKeys.list(org.id, "collection-items", collectionId),
-    });
-    await invalidateLookups(qc, org.id);
-  };
+  const refresh = (saved: Resource | null) =>
+    saved
+      ? keepSaved(qc, org.id, "collection-items", saved)
+      : noteWritten(qc, org.id, "collection-items");
   return (
     <>
       <PageHeader
@@ -626,7 +611,7 @@ export function CollectionItemEditPage({ collectionId, id }: { collectionId: str
           update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
           reload={(itemId) => ops.get(itemId)}
           onSaved={async (saved, created) => {
-            await refresh(saved);
+            refresh(saved);
             if (created)
               await navigate({
                 to: `${base}/collections/${collectionId}/items/${saved.id}`,
@@ -647,9 +632,10 @@ export function CollectionItemEditPage({ collectionId, id }: { collectionId: str
                 canRestore={can("content:write")}
                 timeZone={ctx.timeZone}
                 onDone={async (next, action) => {
-                  await refresh(next);
-                  if (action === "delete")
+                  if (action === "delete") {
                     await navigate({ to: `${base}/collections/${collectionId}/items` });
+                    noteDeleted(qc, org.id, "collection-items");
+                  } else refresh(next);
                 }}
               />
             ) : null

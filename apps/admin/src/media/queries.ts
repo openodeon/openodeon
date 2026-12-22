@@ -7,12 +7,23 @@ import { contentKeys } from "../content/queries.ts";
 
 export const mediaKeys = {
   all: (orgId: string) => [orgId, "media"] as const,
+  /** One item as what names it by its id reads it (`by-id.ts`): null when no live item has it. */
+  row: (orgId: string, id: string) => [...mediaKeys.all(orgId), "row", id] as const,
   /**
-   * What a change to the library makes stale: everything that lists media, the banners (a banner
-   * carries its image's alt text, so a write of it gives the banner a new version) and the lookups.
+   * What a new item or new texts make stale: everything that lists media, and the banners (a
+   * banner carries its image's alt text, so a write of it gives the banner a new version).
    */
   changed: (orgId: string) =>
-    [mediaKeys.all(orgId), promoKeys.items(orgId), contentKeys.lookups(orgId)] as const,
+    [
+      mediaKeys.all(orgId),
+      promoKeys.items(orgId),
+      promoKeys.lists(orgId),
+      promoKeys.entryLists(orgId),
+      contentKeys.lookupsOf(orgId, "promo"),
+      contentKeys.lookupsOf(orgId, "promo-entries"),
+    ] as const,
+  /** What deleting or restoring items makes stale: any item may have named one, so every lookup. */
+  removed: (orgId: string) => [...mediaKeys.changed(orgId), contentKeys.lookups(orgId)] as const,
 };
 
 /** The library a hundred at a time: the live items of a scope, or the deleted ones. */

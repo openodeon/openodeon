@@ -184,8 +184,8 @@ function BulkApplyDialog({
       ticketKeys.poolLists(org.id),
       contentKeys.list(org.id, "sessions"),
     ],
-    after: async () => {
-      await invalidateLookups(qc, org.id);
+    after: () => {
+      void invalidateLookups(qc, org.id);
       onDone?.();
       onClose();
     },

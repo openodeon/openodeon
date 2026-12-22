@@ -8,11 +8,13 @@
 import { Alert, Button, Card, Dialog, OptionList } from "@openodeon/ui";
 import { Link } from "@tanstack/react-router";
 import { ListPlus, Plus } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { contentKeys } from "../content/queries.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
 import { itemLabel, pickText, useEventCtx, useLookup } from "../content/context.tsx";
+import { noteWritten } from "../content/saved.ts";
 import { resourceApi, resourceByKey, type Resource } from "../content/resources.ts";
 import { errorMessage } from "../i18n/errors.ts";
 import { useFormat } from "../i18n/format.ts";
@@ -42,6 +44,7 @@ export function participantNames(
 export function ActivitiesPage() {
   const t = useT();
   const f = useFormat();
+  const qc = useQueryClient();
   const { org, can } = useOrg();
   const ctx = useEventCtx();
   const base = useBasePath();
@@ -54,7 +57,6 @@ export function ActivitiesPage() {
   const sessions = useLookup("session");
   const people = useLookup("participant");
   const places = useLookup("place");
-  const media = useLookup("media");
   const [adding, setAdding] = useState(false);
   const bySessions = useMemo(() => sessionsByActivity(sessions.items), [sessions.items]);
   const activityOf = (entry: Resource) => activities.byId.get(String(entry.activityId));
@@ -165,7 +167,7 @@ export function ActivitiesPage() {
       setAdding(false);
     },
     done: t(AC.added),
-    invalidates: [contentKeys.list(org.id, r.key), contentKeys.lookups(org.id)],
+    after: () => noteWritten(qc, org.id, r.key),
     failure: "inline",
   });
   const options = activities.items
@@ -225,7 +227,7 @@ export function ActivitiesPage() {
         icon={r.icon}
         thumbnail={(e) => {
           const id = activityOf(e)?.imageId;
-          return typeof id === "string" ? media.byId.get(id) : undefined;
+          return typeof id === "string" ? id : undefined;
         }}
       />
       <Dialog

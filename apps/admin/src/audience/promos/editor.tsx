@@ -27,13 +27,7 @@ import { WithAuditLog } from "../../audit/audit.tsx";
 import { api, errorCode } from "../../api/client.ts";
 import { newUuid } from "../../api/uuid.ts";
 import { useOrg } from "../../auth/session.tsx";
-import {
-  invalidateLookups,
-  listAll,
-  pickText,
-  useEventCtx,
-  useLookup,
-} from "../../content/context.tsx";
+import { listAll, pickText, useEventCtx } from "../../content/context.tsx";
 import { useLatest } from "../../shell/latest.ts";
 import { promoKeys } from "./queries.ts";
 import { EntityEditor } from "../../content/editor.tsx";
@@ -53,6 +47,8 @@ import { PL, PROMO_ENTRIES } from "./list.tsx";
 import { ENTRY_FIELDS, ENTRY_KEYS, PROMO_FIELDS, PROMO_KEYS } from "./model.ts";
 import { PlacementsWidget } from "./placements.tsx";
 import { EditLocale } from "../../forms/widget.ts";
+import { useMedia } from "../../media/by-id.ts";
+import { keepSaved, noteDeleted, noteWritten } from "../../content/saved.ts";
 
 export const PE = {
   title: msg("admin.promos.editor.title", "Banner"),
@@ -237,9 +233,10 @@ export function PromoScreen({ promoId }: { promoId: string }) {
     },
     enabled: id !== null,
   });
-  const media = useLookup("media");
   const item = id ? q.data : undefined;
   const entry = item?._entry ?? null;
+  const sourceImage = item?._promo.imageId[ctx.defaultLocale];
+  const { media: sourceMedia } = useMedia(sourceImage);
   const pending = entry ? undefined : item?._pending;
   const name = item ? item.name : "";
   useDocumentTitle(id ? String(name) || t(PE.title) : t(PE.newTitle));
@@ -252,12 +249,21 @@ export function PromoScreen({ promoId }: { promoId: string }) {
   // The version the form edits, for the checks: the item as last read or saved.
   const current = useLatest(item);
 
-  const refresh = async (saved?: Combined | null) => {
-    if (saved) qc.setQueryData(promoKeys.itemIn(org.id, saved.id, edition.id), saved);
-    else await qc.invalidateQueries({ queryKey: promoKeys.item(org.id, id) });
-    await qc.invalidateQueries({ queryKey: promoKeys.lists(org.id) });
-    await qc.invalidateQueries({ queryKey: promoKeys.entryLists(org.id) });
-    await invalidateLookups(qc, org.id);
+  const refresh = (saved?: Combined | null) => {
+    if (!saved) {
+      noteWritten(qc, org.id, "promos");
+      return;
+    }
+    keepSaved(qc, org.id, "promos", saved._promo as unknown as Resource);
+    if (saved._entry) keepSaved(qc, org.id, "promo-entries", saved._entry as unknown as Resource);
+    const key = promoKeys.itemIn(org.id, saved.id, edition.id);
+    // The banner as another edition's page reads it, with that edition's entry.
+    void qc.invalidateQueries({
+      queryKey: promoKeys.item(org.id, saved.id),
+      predicate: (q) => q.queryKey.length > key.length - 1 && q.queryKey.at(-1) !== edition.id,
+    });
+    void qc.cancelQueries({ queryKey: key });
+    qc.setQueryData(key, saved);
   };
 
   /** Adds the banner to the edition: with what was kept for it, else in the block slot. */
@@ -272,7 +278,7 @@ export function PromoScreen({ promoId }: { promoId: string }) {
         ...(kept ? { placements: [], ...kept } : { placements: [{ slot: "block", weight: 1 }] }),
       } as Parameters<typeof api.promoEntries.create>[0]);
       toast({ title: t(PE.added), tone: "success" });
-      await refresh(combine(item._promo, created));
+      refresh(combine(item._promo, created));
     } catch (err) {
       setFailure(err);
     }
@@ -394,7 +400,7 @@ export function PromoScreen({ promoId }: { promoId: string }) {
 
   const back = { to: paths.promos, label: t(PL.title) };
   if (id && q.isLoading) return <Loading shape="form" />;
-  if (id && q.error)
+  if (id && q.error && !q.data)
     return (
       <>
         <PageHeader back={back} title={t(PE.title)} />
@@ -403,13 +409,10 @@ export function PromoScreen({ promoId }: { promoId: string }) {
     );
 
   // Publishing needs the alt text of the default language's image, in that language.
-  const sourceImage = item?._promo.imageId[ctx.defaultLocale];
-  const sourceMedia = sourceImage ? media.byId.get(sourceImage) : undefined;
   const altMissing =
     Boolean(entry) &&
-    !media.isLoading &&
-    Boolean(sourceImage) &&
-    !pickText((sourceMedia?.alt as Record<string, string> | undefined) ?? {}, [
+    sourceMedia !== undefined &&
+    !pickText((sourceMedia.alt as Record<string, string> | undefined) ?? {}, [
       ctx.defaultLocale,
     ])?.trim();
   const altAlert = (
@@ -516,7 +519,7 @@ export function PromoScreen({ promoId }: { promoId: string }) {
               } catch (err) {
                 // The entry is saved: the form goes on from it, with the promo's edits kept.
                 if (saved !== was._entry) {
-                  await refresh(combine(was._promo, saved, saved ? undefined : was._pending));
+                  refresh(combine(was._promo, saved, saved ? undefined : was._pending));
                   toast({
                     title: t(PE.partial, { edition: editionName, reason: errorMessage(t, err) }),
                     tone: "info",
@@ -536,7 +539,7 @@ export function PromoScreen({ promoId }: { promoId: string }) {
             return combine(promo, found);
           }}
           onSaved={async (saved, created) => {
-            await refresh(saved as Combined);
+            refresh(saved as Combined);
             if (created) await navigate({ to: paths.promo(saved.id), replace: true });
           }}
           header={
@@ -566,9 +569,9 @@ export function PromoScreen({ promoId }: { promoId: string }) {
                     canDelete={false}
                     canRestore={false}
                     timeZone={ctx.timeZone}
-                    onDone={async (next) => {
+                    onDone={(next) => {
                       if (next) setFailure(null);
-                      await refresh(
+                      refresh(
                         next ? combine(item._promo, next as unknown as PromoEntryResource) : null,
                       );
                     }}
@@ -614,7 +617,7 @@ export function PromoScreen({ promoId }: { promoId: string }) {
             if (confirm === "remove" && entry) {
               await fresh((ifMatch) => api.promoEntries.delete(entry.id, { ifMatch }));
               toast({ title: t(PE.removed), tone: "success" });
-              await refresh(combine(item._promo, null));
+              refresh(combine(item._promo, null));
             } else if (confirm === "delete") {
               await sendFresh(
                 item._promo,
@@ -623,8 +626,8 @@ export function PromoScreen({ promoId }: { promoId: string }) {
                 (ifMatch) => api.promos.delete(item.id, { ifMatch }),
               );
               toast({ title: t(PE.deleted), tone: "success" });
-              await refresh(null);
               await navigate({ to: paths.promos });
+              noteDeleted(qc, org.id, "promos");
             }
           } catch (err) {
             setFailure(err);

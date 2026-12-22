@@ -24,12 +24,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { allEntriesQuery, contentKeys } from "../content/queries.ts";
+import { allEntriesQuery } from "../content/queries.ts";
 import { useWrite } from "../api/write.ts";
 import { errorCode } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import {
-  invalidateLookups,
   isVenue,
   itemLabel,
   pickText,
@@ -56,6 +55,7 @@ import {
 import { ResourceTabs, useBasePath } from "./content.tsx";
 import { EditionDashboard, EditionPhase } from "./edition-dashboard.tsx";
 import { NotFoundPage } from "./not-found.tsx";
+import { noteWritten } from "../content/saved.ts";
 
 export function EditionOverviewPage() {
   const { locale } = useI18n();
@@ -214,11 +214,7 @@ function Entries({
     [entries.data, entryOf.field],
   );
   const canWrite = can("content:write");
-  const refresh = async () => {
-    await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, r.key) });
-    await invalidateLookups(qc, org.id);
-  };
-  const stale = [contentKeys.list(org.id, r.key), contentKeys.lookups(org.id)];
+  const refresh = () => noteWritten(qc, org.id, r.key);
   // A failure shows in the dialog, next to the list it concerns.
   const add = useWrite({
     run: async (id: string) => {
@@ -226,14 +222,14 @@ function Entries({
       setAdding(false);
     },
     done: t(kind.added),
-    invalidates: stale,
+    after: refresh,
     failure: "inline",
   });
   const saveOrder = useWrite({
     run: (next: Resource[]) =>
       ops.reorder!({ items: next.map((e, i) => ({ id: e.id, position: i })) }),
     done: t(EN.orderSaved),
-    invalidates: stale,
+    after: refresh,
   });
   const saving = saveOrder.isPending;
   const setRank = async (e: Resource, rank: number | null) => {
@@ -241,13 +237,13 @@ function Entries({
     try {
       await ops.update(e.id, { rank }, { ifMatch: e.updatedAt });
       toast({ title: t(EN.rankSaved), tone: "success" });
-      await refresh();
+      refresh();
     } catch (err) {
       toast({
         title: errorCode(err) === "version_mismatch" ? t(ST.changed) : errorMessage(t, err),
         tone: "danger",
       });
-      await refresh();
+      refresh();
     }
   };
   const options = (library.items ?? [])
@@ -438,7 +434,7 @@ function FromEdition({
   entryOf: NonNullable<ResourceConfig["entryOf"]>;
   carried: readonly string[];
   here: ReadonlySet<string>;
-  onDone: () => Promise<void>;
+  onDone: () => void;
 }) {
   const t = useT();
   const toast = useToast();
@@ -483,7 +479,7 @@ function FromEdition({
       setError(err);
     } finally {
       setBusy(false);
-      if (added) await onDone();
+      if (added) onDone();
     }
   };
   return (

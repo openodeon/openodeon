@@ -4,6 +4,7 @@ import { useCallback, useMemo } from "react";
 import { editionFirst, useEventCtx, useInEdition, useLookup } from "../../content/context.tsx";
 import {
   libraryItems,
+  mapMediaIds,
   useCollection,
   useCollections,
   useMapColors,
@@ -22,7 +23,6 @@ export function useMapData(
   const places = useLookup("place");
   const tags = useLookup("tag");
   const { collections, items, schemas } = useCollections(shown);
-  const media = useMediaUrls();
   const colors = useMapColors(colorSource);
   const localesFirst = useMemo(
     () => [locale, ...ctx.locales.filter((l) => l !== locale)],
@@ -73,6 +73,7 @@ export function useMapData(
     schemas,
     locales: localesFirst,
   });
+  const media = useMediaUrls(mapMediaIds(map?.overlays, collection));
   return {
     places,
     collections,

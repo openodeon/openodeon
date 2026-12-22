@@ -553,6 +553,8 @@ The server renders a variant once, on the first request for it, and keeps it in 
 
 A markdown field refers to media as `media:<id>`, as a link or image destination: `![Site map](media:<id>)`. Renderers replace it with the item's `url` or a variant of it.
 
+`GET /v1/media` filters by `ids` (up to 100 ids separated by commas; one that names no live item of the organization is left out of the answer) and by `usedInEvent`.
+
 A media item is used while a live row refers to it: a media field, a promo's image in any locale, a custom item's value marked `x-odeon-ref: "media"`, a `media:<id>` in markdown, the site and app documents and their live versions. `GET /v1/media/{id}/usage` lists the references, with the locales of a markdown text or of a promo's image, and `POST /v1/media/unused/delete` deletes only unused items. Deleting an item anyway clears the media fields that name it, and removes it from the locales of a live promo's image that show it. An item that is a live promo's image in the event's default locale, or its only image, is not deleted (`409 promo_image_in_use`). A deleted promo keeps its images, and restoring it needs them live.
 
 ### Theme fonts

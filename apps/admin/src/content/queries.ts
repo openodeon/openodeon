@@ -14,6 +14,9 @@ import { api } from "../api/client.ts";
 import { listAll } from "./context.tsx";
 import { resourceApi, type Resource, type ResourceApi } from "./resources.ts";
 
+/** The part that names `contentKeys.tagsInUse` among a resource's lists. */
+export const TAGS_IN_USE = "tags-in-use";
+
 export const contentKeys = {
   /** A resource's lists: all of them, those of one scope, or one variant of a scope. */
   list: (orgId: string, resource: string, ...rest: readonly unknown[]) =>
@@ -23,6 +26,8 @@ export const contentKeys = {
     [orgId, "item", resource, ...rest] as const,
   /** Every lookup (the names in pickers and columns). */
   lookups: (orgId: string) => [orgId, "lookup"] as const,
+  /** The lookups of one target, in every scope. */
+  lookupsOf: (orgId: string, target: string) => [orgId, "lookup", target] as const,
   /** The items of one lookup target in a scope (an event, an edition, a collection). */
   lookup: (orgId: string, target: string, scope: string | null) =>
     [orgId, "lookup", target, scope] as const,
@@ -40,7 +45,7 @@ export const contentKeys = {
     [orgId, "list", resource, "published", eventId] as const,
   /** The items of a kind read for the tags they carry, under the kind's list key. */
   tagsInUse: (orgId: string, resource: string | undefined, scope: string | undefined) =>
-    [orgId, "list", resource, scope, "tags-in-use"] as const,
+    [orgId, "list", resource, scope, TAGS_IN_USE] as const,
   /** Whether a list holds a draft, under the list's key. */
   hasDrafts: (orgId: string, resource: string, scope: string) =>
     [orgId, "list", resource, scope, "has-drafts"] as const,

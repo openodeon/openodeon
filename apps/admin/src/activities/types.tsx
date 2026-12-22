@@ -10,11 +10,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, Plus, Rows2, User, X, type LucideIcon } from "lucide-react";
 import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { contentKeys, itemQuery } from "../content/queries.ts";
+import { itemQuery } from "../content/queries.ts";
 import { errorCode } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import { SchemaBuilder, schemaOf } from "../collections/builder.tsx";
-import { invalidateLookups, pickText, useEventCtx, useLookup } from "../content/context.tsx";
+import { pickText, useEventCtx, useLookup } from "../content/context.tsx";
 import { EntityEditor } from "../content/editor.tsx";
 import { resourceApi, type Resource } from "../content/resources.ts";
 import { StatusActions } from "../content/status.tsx";
@@ -26,6 +26,7 @@ import { ES, eventSettingsPaths } from "../event-settings/paths.ts";
 import { errorMessage } from "../i18n/errors.ts";
 import { useT } from "../i18n/i18n.tsx";
 import { Loading, LoadError, PageHeader, useDocumentTitle } from "../shell/page.tsx";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 
 export const TY = {
   names: msg("admin.activity_types.names", "What this event calls them"),
@@ -118,7 +119,7 @@ export function TypesList() {
     } catch (err) {
       toast({ title: errorMessage(t, err), tone: "danger" });
     }
-    await invalidateLookups(qc, org.id);
+    noteWritten(qc, org.id, "activity-types");
   };
   const rows = order ?? types.items;
   if (types.isLoading) return <Loading shape="rows" />;
@@ -385,11 +386,11 @@ export function ActivityTypeScreen({ id }: { id: string }) {
     };
   }, [fields, ctx.locales]);
   if (!isNew && q.isLoading) return <Loading shape="form" />;
-  if (!isNew && q.error) return <LoadError error={q.error} retry={() => q.refetch()} />;
-  const refresh = async (saved: Resource | null) => {
-    if (saved) qc.setQueryData(contentKeys.item(org.id, "activity-types", saved.id), saved);
-    await invalidateLookups(qc, org.id);
-  };
+  if (!isNew && q.error && !q.data) return <LoadError error={q.error} retry={() => q.refetch()} />;
+  const refresh = (saved: Resource | null) =>
+    saved
+      ? keepSaved(qc, org.id, "activity-types", saved)
+      : noteWritten(qc, org.id, "activity-types");
   return (
     <>
       <PageHeader
@@ -412,7 +413,7 @@ export function ActivityTypeScreen({ id }: { id: string }) {
         update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
         reload={(itemId) => ops.get(itemId)}
         onSaved={async (saved, created) => {
-          await refresh(saved);
+          refresh(saved);
           if (created) await navigate({ to: `${paths.activities}/${saved.id}`, replace: true });
         }}
         renderServerError={(err) =>
@@ -454,7 +455,8 @@ function DeleteType({
       timeZone={ctx.timeZone}
       refusal={(err) => (errorCode(err) === "in_use" ? t(TY.inUse) : undefined)}
       onDone={async (_next, action) => {
-        await invalidateLookups(qc, org.id);
+        if (action === "delete") noteDeleted(qc, org.id, "activity-types");
+        else noteWritten(qc, org.id, "activity-types");
         if (action === "delete") await onDone();
       }}
     />

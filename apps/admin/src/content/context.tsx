@@ -7,13 +7,20 @@ import {
   type SessionBilling,
 } from "@openodeon/schema";
 import type { EditionResource, EventResource } from "@openodeon/sdk";
-import { keepPreviousData, useQuery, type QueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useQueries,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { api } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
 import { fileDescription } from "../media/label.ts";
-import { contentKeys } from "./queries.ts";
-import type { Page, Resource } from "./resources.ts";
+import { contentKeys, itemQuery } from "./queries.ts";
+import { resourceApi, type Page, type Resource } from "./resources.ts";
+import { targetSource } from "./targets.ts";
 
 export interface EventContextValue {
   event: EventResource;
@@ -143,7 +150,10 @@ export async function listAll(
   }
 }
 
-/** What a relation, media or tag field can point at. */
+/**
+ * What a relation or tag field can point at, listed whole for pickers and labels. The media library
+ * is not among them: an item is read by its id (`media/by-id.ts`), and a picker pages through it.
+ */
 export type LookupTarget =
   | "participant"
   | "activity"
@@ -156,7 +166,6 @@ export type LookupTarget =
   | "session"
   | "edition"
   | "collection"
-  | "media"
   | "tag"
   | "lineup"
   | "place-entries"
@@ -194,8 +203,6 @@ function source(
       return { list: L("editions"), params: { event: ids.eventId } };
     case "collection":
       return { list: L("collections"), params: { event: ids.eventId } };
-    case "media":
-      return { list: L("media"), params: {} };
     case "place":
       return { list: L("places"), params: { event: ids.eventId } };
     case "partner":
@@ -244,7 +251,10 @@ function source(
   }
 }
 
-/** Invalidates the lookups a write to `target` can change (names in pickers and columns). */
+/**
+ * Reads every lookup again: after a write whose reach is not known here (an import, a bulk action,
+ * a copy between editions). A write of one resource uses `content/saved.ts`.
+ */
 export function invalidateLookups(qc: QueryClient, orgId: string) {
   return qc.invalidateQueries({ queryKey: contentKeys.lookups(orgId) });
 }
@@ -272,7 +282,7 @@ function useLookupSource(target: LookupTarget | undefined) {
       ? source(target, { eventId, editionId })
       : null;
   const scope =
-    target === "media" || target === "paymentAccount"
+    target === "paymentAccount"
       ? null
       : [
             "session",
@@ -292,9 +302,7 @@ function useLookupSource(target: LookupTarget | undefined) {
     src,
     key: contentKeys.lookup(org.id, ...lookup),
     searchKey: (q: string) => contentKeys.lookupSearch(org.id, ...lookup, q),
-    enabled: Boolean(
-      target && src && (target === "media" || target === "paymentAccount" || eventId),
-    ),
+    enabled: Boolean(target && src && (target === "paymentAccount" || eventId)),
     resolving: collections.isLoading,
     /** A custom collection's JSON Schema, which names its items. */
     schema: custom?.jsonSchema,
@@ -303,19 +311,26 @@ function useLookupSource(target: LookupTarget | undefined) {
 
 /**
  * Every item of a target, for pickers and for labels in lists. A custom collection target
- * (`collection:<key>`) lists that collection's items.
+ * (`collection:<key>`) lists that collection's items. With `wanted: false` nothing is read: what
+ * another screen loaded is all there is.
  */
-export function useLookup(target: LookupTarget | undefined) {
+export function useLookup(target: LookupTarget | undefined, wanted = true) {
   const { src, key, enabled, resolving, schema } = useLookupSource(target);
   const q = useQuery({
     queryKey: key,
     queryFn: () => listAll(src!.list, src!.params),
-    enabled,
+    enabled: enabled && wanted,
     staleTime: 30_000,
   });
-  const items = useNamed(target, q.data, schema);
+  const { items, isNaming } = useNamed(target, q.data, schema, wanted);
   const byId = useMemo(() => new Map(items.map((r) => [r.id, r])), [items]);
-  return { items, byId, isLoading: q.isLoading || resolving };
+  return {
+    items,
+    byId,
+    isLoading: q.isLoading || resolving,
+    /** Whether the items are there and what names them (a session's activities) is not yet. */
+    isNaming,
+  };
 }
 
 /** The entries that put an item of the event in an edition, and the field naming the item. */
@@ -330,13 +345,16 @@ const ENTRIES: Partial<Record<string, { lookup: LookupTarget; field: string }>> 
  * Which items of `target` the current edition holds: each one's id with its place in the
  * edition's order. Null for a target an edition holds no entries of, and outside an edition.
  */
-export function useInEdition(target: LookupTarget | undefined): {
+export function useInEdition(
+  target: LookupTarget | undefined,
+  wanted = true,
+): {
   order: ReadonlyMap<string, number> | null;
   isLoading: boolean;
 } {
   const spec = target ? ENTRIES[target] : undefined;
   const ctx = useOptionalEventCtx();
-  const entries = useLookup(spec && ctx?.edition ? spec.lookup : undefined);
+  const entries = useLookup(spec && ctx?.edition ? spec.lookup : undefined, wanted);
   const order = useMemo(
     () =>
       spec && ctx?.edition
@@ -363,6 +381,8 @@ export function editionFirst<T extends { id: string }>(
 }
 
 const NONE: Resource[] = [];
+const NO_IDS: string[] = [];
+const NO_LOCALES: string[] = [];
 
 /**
  * The derived title of a session (`presentSession`): its label, else its first activity's title,
@@ -428,12 +448,19 @@ function useNamed(
   target: LookupTarget | undefined,
   items: Resource[] | undefined,
   schema?: unknown,
-): Resource[] {
+  wanted = true,
+): { items: Resource[]; isNaming: boolean } {
   const ctx = useOptionalEventCtx();
   const sessions = target === "session";
-  const people = useNamesOf(sessions ? "participant" : undefined);
-  const activities = useNamesOf(sessions ? "activity" : undefined);
-  return useMemo(() => {
+  const { names: people, isLoading: peopleLoading } = useNamesOf(
+    sessions ? "participant" : undefined,
+    wanted,
+  );
+  const { names: activities, isLoading: activitiesLoading } = useNamesOf(
+    sessions ? "activity" : undefined,
+    wanted,
+  );
+  const named = useMemo(() => {
     if (target?.startsWith("collection:") && items && schema) {
       return items.map((i) => ({ ...i, _schema: schema }));
     }
@@ -444,6 +471,7 @@ function useNamed(
       _title: sessionTitle(s, activities, people, locales),
     }));
   }, [target, sessions, items, people, activities, schema, ctx?.locales]);
+  return { items: named, isNaming: peopleLoading || activitiesLoading };
 }
 
 /**
@@ -452,8 +480,8 @@ function useNamed(
  */
 export function useSessionTitle(enabled = true): (session: Record<string, unknown>) => string {
   const ctx = useOptionalEventCtx();
-  const people = useNamesOf(enabled ? "participant" : undefined);
-  const activities = useNamesOf(enabled ? "activity" : undefined);
+  const { names: people } = useNamesOf(enabled ? "participant" : undefined);
+  const { names: activities } = useNamesOf(enabled ? "activity" : undefined);
   const locales = ctx?.locales;
   return useMemo(
     () => (s: Record<string, unknown>) => sessionTitle(s, activities, people, locales ?? []),
@@ -462,15 +490,22 @@ export function useSessionTitle(enabled = true): (session: Record<string, unknow
 }
 
 /** The items of a target by id, without naming them further (what a session's title reads). */
-function useNamesOf(target: LookupTarget | undefined): ReadonlyMap<string, Resource> | undefined {
+function useNamesOf(
+  target: LookupTarget | undefined,
+  wanted = true,
+): { names: ReadonlyMap<string, Resource> | undefined; isLoading: boolean } {
   const { src, key, enabled } = useLookupSource(target);
   const q = useQuery({
     queryKey: key,
     queryFn: () => listAll(src!.list, src!.params),
-    enabled,
+    enabled: enabled && wanted,
     staleTime: 30_000,
   });
-  return useMemo(() => (q.data ? new Map(q.data.map((r) => [r.id, r])) : undefined), [q.data]);
+  const names = useMemo(
+    () => (q.data ? new Map(q.data.map((r) => [r.id, r])) : undefined),
+    [q.data],
+  );
+  return { names, isLoading: q.isLoading };
 }
 
 /** How many items a picker's server search shows. */
@@ -491,10 +526,70 @@ export function useLookupSearch(target: LookupTarget | undefined, query: string)
     staleTime: 30_000,
     placeholderData: keepPreviousData,
   });
-  const found = useNamed(target, r.data?.items, schema);
+  // Its sessions are named once there is a search to show.
+  const { items: found } = useNamed(target, r.data?.items, schema, q.length > 0);
   if (!q) return { items: null, isFetching: false };
   return { items: r.data ? found : null, isFetching: r.isFetching };
 }
+
+/**
+ * The name of one item of `target`, read by its id: for a picker that shows what is chosen before
+ * its options are loaded. A session is named by what is on, so what its title reads is read by id
+ * too. Undefined while it loads; the id itself when there is no such item.
+ */
+export function useItemLabel(
+  target: LookupTarget | undefined,
+  id: string | null,
+): string | undefined {
+  const qc = useQueryClient();
+  const { org } = useOrg();
+  const locales = useOptionalEventCtx()?.locales ?? NO_LOCALES;
+  const { schema, resolving } = useLookupSource(id ? target : undefined);
+  const one = (of: string, itemId: string | null) => {
+    const source = targetSource(of);
+    const inLookup = () =>
+      qc
+        .getQueryCache()
+        .findAll({ queryKey: contentKeys.lookupsOf(org.id, of) })
+        .filter((q) => !q.state.isInvalidated && Array.isArray(q.state.data))
+        .map((q) => ({
+          row: (q.state.data as Resource[]).find((r) => r.id === itemId),
+          at: q.state.dataUpdatedAt,
+        }))
+        .find((x) => x.row);
+    return {
+      ...itemQuery(org.id, source?.resource ?? of, resourceApi(source?.group ?? "events"), itemId),
+      enabled: Boolean(source && itemId),
+      staleTime: 30_000,
+      // A lookup another screen loaded names it, as long as that is fresh.
+      initialData: () => inLookup()?.row,
+      initialDataUpdatedAt: () => inLookup()?.at,
+    };
+  };
+  const q = useQuery(one(target ?? "none", id));
+  const session = target === "session" ? q.data : undefined;
+  // What the title is made of, in its order: the label, else an activity, else the participants.
+  const labelled = Boolean(session && pickText(session.label, locales));
+  const activityIds = (!labelled && (session?.activityIds as string[] | undefined)) || NO_IDS;
+  const activities = useQueries({ queries: activityIds.map((a) => one("activity", a)) });
+  const untitled = !labelled && !activities.some((a) => a.isPending || a.data);
+  const people = useQueries({
+    queries: (untitled && session ? sessionHeadliners(participantsOf(session)) : []).map((p) =>
+      one("participant", p.participantId),
+    ),
+  });
+  if (!id || !target) return undefined;
+  if (q.isLoading || resolving || [...activities, ...people].some((x) => x.isLoading))
+    return undefined;
+  if (!q.data) return id;
+  if (target !== "session") return itemLabel(target, { ...q.data, _schema: schema }, locales, id);
+  const rows = (of: { data?: Resource | undefined }[]) =>
+    new Map(of.flatMap((x) => (x.data ? [[x.data.id, x.data] as const] : [])));
+  return sessionTitle(q.data, rows(activities), rows(people), locales) || id;
+}
+
+const participantsOf = (session: Record<string, unknown>) =>
+  (session.participants as { participantId: string; billing: SessionBilling }[] | undefined) ?? [];
 
 /** A short display name of an item of `target`, in the content locales. */
 export function itemLabel(

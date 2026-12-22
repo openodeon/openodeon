@@ -2,6 +2,7 @@ import { fieldMeta, Participant, Place, type EnumOption } from "@openodeon/schem
 import {
   Button,
   Combobox,
+  type ComboboxOption,
   Dialog,
   OptionList,
   Popover,
@@ -18,6 +19,7 @@ import {
   itemLabel,
   pickText,
   useInEdition,
+  useItemLabel,
   useLookup,
   useLookupSearch,
   useOptionalEventCtx,
@@ -28,7 +30,9 @@ import type { Resource } from "../../content/resources.ts";
 import { useOrg } from "../../auth/session.tsx";
 import { useFormat } from "../../i18n/format.ts";
 import { MD, MediaThumb, MediaUploader, typeNames, useImageSizeText } from "../../media/parts.tsx";
+import { useMedia } from "../../media/by-id.ts";
 import { MediaPicker } from "../../media/picker.tsx";
+import { errorMessage } from "../../i18n/errors.ts";
 import { languageName, useI18n, useT } from "../../i18n/i18n.tsx";
 import { useTagsInUse } from "../../content/tag-usage.ts";
 import { FormEntity, useLabel, W, type WidgetProps } from "../widget.ts";
@@ -36,6 +40,7 @@ import { Loading } from "../../shell/page.tsx";
 
 /** No ids: the one empty list, so what depends on a field's ids sees the same one. */
 const NONE: string[] = [];
+const NO_OPTIONS: ComboboxOption[] = [];
 
 function useLocales(): string[] {
   const ctx = useOptionalEventCtx();
@@ -68,10 +73,11 @@ const EDITION_ENTITIES = new Set(["Session", "EventMap", "PromoEntry"]);
 
 /**
  * The options of a relation picker: the target's loaded items, or while the person types, the
- * items the server finds for the text (`q`): every locale, accents and case ignored.
+ * items the server finds for the text (`q`): every locale, accents and case ignored. Nothing is
+ * loaded until they are `wanted`.
  */
-function useRelationOptions(target: LookupTarget) {
-  const lookup = useLookup(target);
+function useRelationOptions(target: LookupTarget, wanted = true) {
+  const lookup = useLookup(target, wanted);
   const [query, setQuery] = useState("");
   const search = useLookupSearch(target, useDebounced(query));
   const pending = query.trim() !== "" && (search.items === null || search.isFetching);
@@ -79,7 +85,7 @@ function useRelationOptions(target: LookupTarget) {
   // In the form of something of an edition, what the edition holds comes first: the event's
   // participants and places of every year are many, and this year's are the likely ones.
   const ofEdition = EDITION_ENTITIES.has(useContext(FormEntity) ?? "");
-  const held = useInEdition(ofEdition ? target : undefined);
+  const held = useInEdition(ofEdition ? target : undefined, wanted);
   // Participants and partners have no order of their own: by name, so one is found by eye. Search
   // results keep the server's order, best match first.
   const listed = useMemo(() => {
@@ -101,7 +107,9 @@ function useRelationOptions(target: LookupTarget) {
   return {
     ...lookup,
     items: search.items ?? listed,
-    isLoading: lookup.isLoading || held.isLoading || (pending && search.items === null),
+    // Options without their names yet would list ids.
+    isLoading:
+      lookup.isLoading || lookup.isNaming || held.isLoading || (pending && search.items === null),
     setQuery,
     /** Whether an item is one the edition does not hold; absent when that says nothing here. */
     outside,
@@ -113,12 +121,16 @@ export function RelationWidget(props: WidgetProps) {
   return props.field.multiple ? <OrderedRelation {...props} /> : <SingleRelation {...props} />;
 }
 
+/** One id. The options load when the picker first opens; until then the chosen item is read alone. */
 function SingleRelation({ field, value, onChange, disabled }: WidgetProps) {
   const t = useT();
   const label = useLabel();
   const locales = useLocales();
   const target = field.ref as LookupTarget;
-  const { items, byId, isLoading, setQuery, outside } = useRelationOptions(target);
+  const [opened, setOpened] = useState(false);
+  const { items, isLoading, setQuery, outside } = useRelationOptions(target, opened);
+  const chosen = typeof value === "string" ? value : null;
+  const chosenLabel = useItemLabel(target, chosen);
   const hintOf = useHint(outside);
   const options = useMemo(
     () =>
@@ -131,9 +143,13 @@ function SingleRelation({ field, value, onChange, disabled }: WidgetProps) {
   );
   return (
     <Combobox
-      options={options}
-      value={typeof value === "string" ? value : null}
+      // While they load, what is chosen keeps the name read by its id.
+      options={opened && !isLoading ? options : NO_OPTIONS}
+      value={chosen}
       onChange={(v) => onChange(v ?? undefined)}
+      onOpenChange={(open) => {
+        if (open) setOpened(true);
+      }}
       placeholder={
         field.required ? t(W.choose) : field.emptyLabel ? label(field.emptyLabel) : t(W.none)
       }
@@ -142,9 +158,7 @@ function SingleRelation({ field, value, onChange, disabled }: WidgetProps) {
       disabled={disabled}
       loading={isLoading}
       onQueryChange={setQuery}
-      selectedLabel={
-        typeof value === "string" ? itemLabel(target, byId.get(value), locales, value) : undefined
-      }
+      selectedLabel={chosen ? (chosenLabel ?? "…") : undefined}
     />
   );
 }
@@ -332,8 +346,6 @@ export function MediaWidget({ value, onChange, disabled, field, fallback }: Widg
   const { locale: ui } = useI18n();
   const { can } = useOrg();
   const control = useFieldControl();
-  // The lookup names the chosen item; the dialog's list loads its own pages, newest first.
-  const { byId, isLoading } = useLookup("media");
   const [open, setOpen] = useState(false);
   const sizeText = useImageSizeText();
   const size = field.image ? sizeText(field.image) : undefined;
@@ -341,7 +353,8 @@ export function MediaWidget({ value, onChange, disabled, field, fallback }: Widg
   const own = typeof value === "string" ? value : null;
   const inherited = !own && typeof fallback?.value === "string" ? fallback.value : null;
   const id = own ?? inherited;
-  const current = id ? byId.get(id) : undefined;
+  // The chosen item is read by its id; the dialog's list loads its own pages, newest first.
+  const { media: current, isLoading, error } = useMedia(id);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
@@ -369,6 +382,8 @@ export function MediaWidget({ value, onChange, disabled, field, fallback }: Widg
                 </>
               ) : isLoading ? (
                 <Skeleton className="h-4 w-32" />
+              ) : error ? (
+                <span className="text-destructive">{errorMessage(t, error)}</span>
               ) : (
                 <span className="text-destructive">{t(W.mediaMissing)}</span>
               )}

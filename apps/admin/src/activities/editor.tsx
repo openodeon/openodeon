@@ -10,7 +10,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ExternalLink, Plus } from "lucide-react";
 import { siteKeys } from "../site/queries.ts";
-import { contentKeys, itemQuery } from "../content/queries.ts";
+import { itemQuery } from "../content/queries.ts";
 import { useWrite } from "../api/write.ts";
 import { api } from "../api/client.ts";
 import { useSiteOrigin } from "../site/publish/origin.ts";
@@ -19,7 +19,6 @@ import { publishPermission, writePermission } from "../auth/permissions.ts";
 import { useOrg } from "../auth/session.tsx";
 import { WithAuditLog } from "../audit/audit.tsx";
 import {
-  invalidateLookups,
   isVenue,
   itemLabel,
   pickText,
@@ -44,6 +43,7 @@ import { formFields, useBasePath } from "../routes/content.tsx";
 import { activityIdsOf, byStart, endFrom } from "./model.ts";
 import { ParticipantRows } from "./participants.tsx";
 import { AC } from "./strings.ts";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 
 type Json = Record<string, unknown>;
 
@@ -230,7 +230,7 @@ export function ActivityEditPage({ id }: { id: string | null }) {
     [typeOf, ctx.locales],
   );
   if (id && (q.isLoading || types.isLoading)) return <Loading shape="form" />;
-  if (id && q.error)
+  if (id && q.error && !q.data)
     return (
       <>
         <PageHeader back={back} title={t(r.one)} />
@@ -238,13 +238,8 @@ export function ActivityEditPage({ id }: { id: string | null }) {
       </>
     );
   const item = id ? q.data : undefined;
-  const refresh = async (saved?: Resource | null) => {
-    if (saved) qc.setQueryData(contentKeys.item(org.id, r.key, saved.id), saved);
-    else await qc.invalidateQueries({ queryKey: contentKeys.item(org.id, r.key, id) });
-    await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, r.key) });
-    await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, "activity-entries") });
-    await invalidateLookups(qc, org.id);
-  };
+  const refresh = (saved: Resource | null) =>
+    saved ? keepSaved(qc, org.id, r.key, saved) : noteWritten(qc, org.id, r.key);
   // What is sent: `data` as the chosen type takes it, and no role without a type.
   const toBody = (v: Values): Values => {
     const type = typeOf(v);
@@ -291,7 +286,7 @@ export function ActivityEditPage({ id }: { id: string | null }) {
             update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
             reload={(itemId) => ops.get(itemId)}
             onSaved={async (saved, created) => {
-              await refresh(saved);
+              refresh(saved);
               if (created)
                 await navigate({ to: `${base}/c/activities/${saved.id}`, replace: true });
             }}
@@ -309,9 +304,9 @@ export function ActivityEditPage({ id }: { id: string | null }) {
                   timeZone={ctx.timeZone}
                   onDone={async (next, action) => {
                     if (action === "delete") {
-                      await refresh(null);
                       await navigate({ to: `${base}/activities` });
-                    } else await refresh(next);
+                      noteDeleted(qc, org.id, r.key);
+                    } else refresh(next);
                   }}
                 />
               ) : null
@@ -403,12 +398,11 @@ function EditionPanel({ activity, name }: { activity: Resource; name: string }) 
   const entries = useLookup("activity-entries");
   const entry = entries.items.find((e) => e.activityId === activity.id);
   const ops = resourceApi("activityEntries");
-  const stale = [contentKeys.list(org.id, "activity-entries"), contentKeys.lookups(org.id)];
-  const refresh = () => Promise.all(stale.map((queryKey) => qc.invalidateQueries({ queryKey })));
+  const refresh = () => noteWritten(qc, org.id, "activity-entries");
   const add = useWrite({
     run: () => ops.create({ editionId: ctx.edition!.id, activityId: activity.id }),
     done: t(AC.added),
-    invalidates: stale,
+    after: refresh,
   });
   return (
     <Panel
@@ -429,7 +423,7 @@ function EditionPanel({ activity, name }: { activity: Resource; name: string }) 
             canDelete={false}
             canRestore={false}
             timeZone={ctx.timeZone}
-            onDone={() => void refresh()}
+            onDone={refresh}
           />
           <Button asChild variant="ghost">
             <Link to={`${base}/c/activity-entries/${entry.id}`}>{t(AC.editEntry)}</Link>
@@ -460,6 +454,7 @@ function instantOf(day: string, time: string, ctx: EventContextValue): string | 
 function SessionsPanel({ activity }: { activity: Resource }) {
   const t = useT();
   const f = useFormat();
+  const qc = useQueryClient();
   const { org, can } = useOrg();
   const ctx = useEventCtx();
   const base = useBasePath();
@@ -501,11 +496,7 @@ function SessionsPanel({ activity }: { activity: Resource }) {
       setTime("");
     },
     done: t(AC.sessionAdded),
-    invalidates: [
-      contentKeys.list(org.id, "sessions"),
-      contentKeys.list(org.id, "activity-entries"),
-      contentKeys.lookups(org.id),
-    ],
+    after: () => noteWritten(qc, org.id, "sessions"),
   });
   const busy = create.isPending;
   const add = () => {

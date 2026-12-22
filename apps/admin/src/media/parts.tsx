@@ -29,6 +29,7 @@ import { isVideo } from "./label.ts";
 import { mediaKeys, unusedMediaQuery } from "./queries.ts";
 import { noteAdded } from "./scope.tsx";
 import { thumbSources, type MediaLike } from "./variants.ts";
+import { useKeepMedia } from "./by-id.ts";
 
 export const MD = {
   drop: msg("admin.media.drop", "Drop images, PDF files or short videos here"),
@@ -187,6 +188,7 @@ export function MediaUploader({
   const f = useFormat();
   const toast = useToast();
   const refresh = useRefreshMedia();
+  const keep = useKeepMedia();
   const { org } = useOrg();
   const [jobs, setJobs] = useState<Job[]>([]);
   const busy = jobs.some((j) => !j.done && !j.error);
@@ -208,6 +210,7 @@ export function MediaUploader({
         patch(key, { progress: 1, done: true });
         ok++;
         noteAdded(org.id, m);
+        keep(m);
         onUploaded?.(m);
       } catch (err) {
         patch(key, { error: uploadErrorMessage(t, f.bytes, err) });

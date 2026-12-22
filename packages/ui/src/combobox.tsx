@@ -35,6 +35,8 @@ export interface ComboboxProps {
    * and `options` are shown as given instead of being filtered here.
    */
   onQueryChange?: (query: string) => void;
+  /** Called as the popup opens and closes, for options that load when it first opens. */
+  onOpenChange?: (open: boolean) => void;
   /** The chosen value's label, when `options` (search results) may not include it. */
   selectedLabel?: string;
   /** Shown in the box after the chosen value's label, in the code face: a language's tag. */
@@ -81,12 +83,17 @@ export function Combobox({
   className,
   footer,
   onQueryChange,
+  onOpenChange,
   selectedLabel,
   selectedHint,
 }: ComboboxProps) {
   const control = useFieldControl();
   const labelId = useFieldLabelId();
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    onOpenChange?.(next);
+  };
   const selected =
     options.find((o) => o.value === value) ??
     (value && selectedLabel ? { value, label: selectedLabel } : undefined);

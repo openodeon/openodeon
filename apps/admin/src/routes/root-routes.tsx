@@ -103,10 +103,12 @@ export const orgRoute = createRoute({
       qc.removeQueries({ predicate: (q) => q.queryKey[0] !== authKeys.all[0] });
       await qc.invalidateQueries({ queryKey: authKeys.session });
     }
-    const member = await qc.fetchQuery(memberQuery(org.id));
-    // The caller's permissions in this organization, from the server.
-    const me = await qc.fetchQuery(meQuery(org.id));
-    const fresh = await qc.fetchQuery(sessionQuery);
+    const [member, me, fresh] = await Promise.all([
+      qc.fetchQuery(memberQuery(org.id)),
+      // The caller's permissions in this organization, from the server.
+      qc.fetchQuery(meQuery(org.id)),
+      qc.fetchQuery(sessionQuery),
+    ]);
     return { org, member, session: fresh ?? session, me };
   },
   component: function OrgLayout() {

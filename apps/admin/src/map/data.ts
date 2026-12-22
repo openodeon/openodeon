@@ -22,17 +22,11 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { api } from "../api/client.ts";
 import { useOrg } from "../auth/session.tsx";
-import {
-  customItemTitle,
-  itemLabel,
-  listAll,
-  pickText,
-  useEventCtx,
-  useLookup,
-} from "../content/context.tsx";
+import { customItemTitle, itemLabel, listAll, pickText, useEventCtx } from "../content/context.tsx";
 import { contentKeys } from "../content/queries.ts";
 import type { Page, Resource } from "../content/resources.ts";
-import { previewSource, thumbSources } from "../media/variants.ts";
+import { useMediaByIds } from "../media/by-id.ts";
+import { previewSource, thumbSources, type MediaLike } from "../media/variants.ts";
 import type { FeatureValue, MapItem } from "./model.ts";
 import { appThemeQuery, siteThemeQuery } from "./queries.ts";
 
@@ -115,9 +109,29 @@ export function useCollections(keys: readonly string[]) {
   return { collections: collections.data ?? [], items: byFeed, schemas };
 }
 
-/** A media item's URL for an overlay (wide) or an icon (a small square). */
-export function useMediaUrls() {
-  const media = useLookup("media");
+/** An image's width over its height; null for one without a size. */
+export function aspectOf(m: MediaLike | undefined): number | null {
+  const w = Number(m?.width);
+  const h = Number(m?.height);
+  return w > 0 && h > 0 ? w / h : null;
+}
+
+/** The media items a map draws: its overlays' images, and the uploaded icons of its features. */
+export function mapMediaIds(
+  overlays: readonly { imageId: string }[] | undefined,
+  collection: ReturnType<typeof mapFeatureCollection>,
+): string[] {
+  return [
+    ...(overlays ?? []).map((o) => o.imageId),
+    ...collection.features.flatMap((f) =>
+      f.properties.iconKind === "media" && f.properties.icon ? [f.properties.icon] : [],
+    ),
+  ];
+}
+
+/** The URLs of the media items `ids`, for an overlay (wide) or an icon (a small square). */
+export function useMediaUrls(ids: readonly string[]) {
+  const media = useMediaByIds(ids);
   return useMemo(
     () => ({
       overlay: (id: string) => {
@@ -128,15 +142,9 @@ export function useMediaUrls() {
         const m = media.byId.get(id);
         return m ? (thumbSources(m, 32)?.src ?? null) : null;
       },
-      aspect: (id: string): number | null => {
-        const m = media.byId.get(id);
-        const w = Number(m?.width);
-        const h = Number(m?.height);
-        return w > 0 && h > 0 ? w / h : null;
-      },
-      byId: media.byId,
+      aspect: (id: string) => aspectOf(media.byId.get(id)),
     }),
-    [media.byId],
+    [media],
   );
 }
 

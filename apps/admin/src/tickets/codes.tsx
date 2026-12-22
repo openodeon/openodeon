@@ -42,7 +42,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Download, Sparkles, TicketPercent } from "lucide-react";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useEffectEvent, useMemo, useState } from "react";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
@@ -345,12 +345,16 @@ export function useEffectText(): (
   };
 }
 
-/** What a code applies to, in a few words, with the names of its pool or session. */
-function useScopeText() {
+/**
+ * What a code applies to, in a few words, with the names of its pool or session. The edition's
+ * sessions are loaded only with `sessionsNamed`: once a listed code names one.
+ */
+function useScopeText(sessionsNamed: boolean) {
   const t = useT();
   const ctx = useEventCtx();
   const pools = useLookup("allocation");
-  const sessions = useLookup("session");
+  const sessions = useLookup("session", sessionsNamed);
+  const loading = !sessionsNamed || sessions.isLoading || sessions.isNaming;
   return (
     code: Pick<CodeResource, "appliesTo" | "ticketTypeIds" | "allocationId" | "sessionId">,
   ) => {
@@ -370,15 +374,33 @@ function useScopeText() {
         return t(CO.scopeSession, {
           name: itemLabel(
             "session",
-            sessions.byId.get(code.sessionId ?? ""),
+            loading ? undefined : sessions.byId.get(code.sessionId ?? ""),
             ctx.locales,
-            t(CO.unknownItem),
+            loading ? "…" : t(CO.unknownItem),
           ),
         });
       default:
         return t(CO.scopeAll);
     }
   };
+}
+
+/** A code's scope in the list. A code of a session has the sessions loaded, by `onSession`. */
+function Scope({
+  code,
+  text,
+  onSession,
+}: {
+  code: CodeResource;
+  text: (code: CodeResource) => string;
+  onSession: () => void;
+}) {
+  const named = useEffectEvent(onSession);
+  const ofSession = code.appliesTo === "session";
+  useEffect(() => {
+    if (ofSession) named();
+  }, [ofSession]);
+  return text(code);
 }
 
 /** Whether a code can be used now, from its dates and uses: a word and a tone. */
@@ -437,7 +459,8 @@ export function CodesScreen() {
   const ctx = useEventCtx();
   const paths = useTicketPaths();
   const effectText = useEffectText();
-  const scopeText = useScopeText();
+  const [sessionsNamed, setSessionsNamed] = useState(false);
+  const scopeText = useScopeText(sessionsNamed);
   const f = useFormat();
   const { q, settings } = useTicketSettings();
   const edition = ctx.edition!;
@@ -497,7 +520,13 @@ export function CodesScreen() {
       id: "scope",
       header: t(CO.appliesTo),
       summary: true,
-      cell: (r) => scopeText(r as unknown as CodeResource),
+      cell: (r) => (
+        <Scope
+          code={r as unknown as CodeResource}
+          text={scopeText}
+          onSession={() => setSessionsNamed(true)}
+        />
+      ),
     },
     {
       id: "uses",

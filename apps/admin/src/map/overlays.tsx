@@ -22,7 +22,8 @@ import { useT } from "../i18n/i18n.tsx";
 import { MediaThumb, useImageSizeText } from "../media/parts.tsx";
 import { MediaPicker } from "../media/picker.tsx";
 import type { MediaResource } from "@openodeon/sdk";
-import { useMediaUrls } from "./data.ts";
+import { useMediaByIds } from "../media/by-id.ts";
+import { aspectOf } from "./data.ts";
 import { useMapEditor } from "./editor-context.ts";
 import { initialCorners } from "./geometry.ts";
 import type { MapStore } from "./store.ts";
@@ -39,9 +40,9 @@ export function newOverlayId(): string {
 export function Plans({ store }: { store: MapStore }) {
   const t = useT();
   const ed = useMapEditor();
-  const media = useMediaUrls();
   const map = store.map()!;
   const overlays = map.overlays ?? [];
+  const media = useMediaByIds(overlays.map((o) => o.imageId));
   const editable = ed.access === "edit";
   const setOverlays = (next: MapOverlay[]) =>
     store.updateMap({ overlays: next.length ? next : null });
@@ -70,6 +71,7 @@ export function Plans({ store }: { store: MapStore }) {
               index={i}
               count={overlays.length}
               media={media.byId.get(o.imageId)}
+              missing={media.missing.has(o.imageId)}
               editable={editable}
               onUpdate={(patch) => update(o.id, patch)}
               onMove={(to) => move(i, to)}
@@ -88,7 +90,7 @@ export function Plans({ store }: { store: MapStore }) {
           <AddPlan
             onAdd={(m, widthM) => {
               const center = ed.canvas()?.camera().center ?? [0, 0];
-              const aspect = media.aspect(m.id) ?? 1.414;
+              const aspect = aspectOf(m) ?? 1.414;
               const o: MapOverlay = {
                 id: newOverlayId(),
                 imageId: m.id,
@@ -109,6 +111,7 @@ function PlanRow({
   index,
   count,
   media,
+  missing,
   editable,
   onUpdate,
   onMove,
@@ -118,6 +121,8 @@ function PlanRow({
   index: number;
   count: number;
   media: Record<string, unknown> | undefined;
+  /** The library has no such item. */
+  missing: boolean;
   editable: boolean;
   onUpdate: (patch: Partial<MapOverlay>) => void;
   onMove: (to: number) => void;
@@ -187,7 +192,7 @@ function PlanRow({
           </span>
         ) : null}
       </div>
-      {!media ? <p className="text-xs text-destructive">{t(MS.planMissing)}</p> : null}
+      {missing ? <p className="text-xs text-destructive">{t(MS.planMissing)}</p> : null}
       <label className="flex items-center gap-3 text-xs">
         <span className="w-16 shrink-0 text-muted-foreground">{t(MS.planOpacity)}</span>
         <input

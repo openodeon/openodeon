@@ -11,7 +11,6 @@ import { publishPermission, writePermission } from "../auth/permissions.ts";
 import { useOrg } from "../auth/session.tsx";
 import {
   editionDays,
-  invalidateLookups,
   isVenue,
   itemLabel,
   pickText,
@@ -43,6 +42,7 @@ import {
   type Resource,
   type ResourceConfig,
 } from "../content/resources.ts";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 import { StatusActions, StatusBadge } from "../content/status.tsx";
 import { describeEntity, type FieldDesc } from "../forms/describe.ts";
 import type { CustomRow } from "../forms/schema-form.tsx";
@@ -156,9 +156,6 @@ function lookupTargets(r: ResourceConfig, fields: FieldDesc[]): string[] {
   }
   if (r.entryOf) out.add(r.entryOf.target);
   if (hasTags(r)) out.add("tag");
-  // The pictures before the names, from the library's lookup: one request for the list, not one
-  // per row (the list's items name their media by id only).
-  if ((r.thumbnail && r.thumbnail !== "self") || r.key === "sessions") out.add("media");
   return [...out];
 }
 
@@ -725,17 +722,12 @@ function ContentList({ r }: { r: ResourceConfig }) {
           icon={r.icon}
           thumbnail={
             sessions
-              ? (item) => {
-                  const id = sessionPicture(item, lookups);
-                  return id ? lookups.media?.get(id) : undefined;
-                }
+              ? (item) => sessionPicture(item, lookups)
               : thumbnail === "self"
                 ? (item) => item
                 : thumbnail
                   ? (item) =>
-                      typeof item[thumbnail] === "string"
-                        ? lookups.media?.get(item[thumbnail] as string)
-                        : undefined
+                      typeof item[thumbnail] === "string" ? (item[thumbnail] as string) : undefined
                   : undefined
           }
         />
@@ -806,7 +798,8 @@ function ContentEdit({ r, id }: { r: ResourceConfig; id: string | null }) {
   const back = listTrail(r, base, t);
   useDocumentTitle(heading);
   if (id && q.isLoading) return <Loading shape="form" />;
-  if (id && q.error)
+  // A failed read of an item already shown leaves the form and its edits alone.
+  if (id && q.error && !q.data)
     return (
       <>
         <PageHeader back={back} title={t(r.one)} />
@@ -816,13 +809,8 @@ function ContentEdit({ r, id }: { r: ResourceConfig; id: string | null }) {
   const write = writePermission(r.key);
   const publish = publishPermission(r.key);
   const ids = { eventId: ctx.event.id, editionId: ctx.edition?.id ?? "" };
-  const refresh = async (saved?: Resource | null) => {
-    // Under the item's own id: a new item's key ends in null, and the next "New" would open it.
-    if (saved) qc.setQueryData(contentKeys.item(org.id, r.key, saved.id), saved);
-    else await qc.invalidateQueries({ queryKey: contentKeys.item(org.id, r.key, id) });
-    await qc.invalidateQueries({ queryKey: contentKeys.list(org.id, r.key) });
-    await invalidateLookups(qc, org.id);
-  };
+  const refresh = (saved: Resource | null) =>
+    saved ? keepSaved(qc, org.id, r.key, saved) : noteWritten(qc, org.id, r.key);
   const custom: Record<string, CustomRow> | undefined =
     r.key === "sessions"
       ? {
@@ -863,7 +851,7 @@ function ContentEdit({ r, id }: { r: ResourceConfig; id: string | null }) {
             update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
             reload={(itemId) => ops.get(itemId)}
             onSaved={async (saved, created) => {
-              await refresh(saved);
+              refresh(saved);
               if (created) await navigate({ to: `${base}/c/${r.key}/${saved.id}`, replace: true });
             }}
             actions={
@@ -895,9 +883,9 @@ function ContentEdit({ r, id }: { r: ResourceConfig; id: string | null }) {
                     timeZone={ctx.timeZone}
                     onDone={async (next, action) => {
                       if (action === "delete") {
-                        await refresh(null);
                         await navigate({ to: listPath(base, r) });
-                      } else await refresh(next);
+                        noteDeleted(qc, org.id, r.key);
+                      } else refresh(next);
                     }}
                   />
                 </>

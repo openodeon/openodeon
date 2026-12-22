@@ -4,7 +4,13 @@
  * The touches that keep sessions served with what they name are triggers (baseline migration).
  */
 import type { Tx } from "@openodeon/db";
-import { ActivityEntry, canonicalEqual, LineupEntry, PlaceEntry } from "@openodeon/schema";
+import {
+  ActivityEntry,
+  canonicalEqual,
+  isUuidShaped,
+  LineupEntry,
+  PlaceEntry,
+} from "@openodeon/schema";
 import { sql, type SQL } from "drizzle-orm";
 import { ServiceError } from "../errors.ts";
 import { slugify } from "../import/convert.ts";
@@ -212,7 +218,21 @@ export const mediaHooks: ResourceHooks = {
   },
 };
 
+/** The most ids one read of the media list names. */
+export const MEDIA_IDS_MAX = 100;
+
 export const mediaFilters: Record<string, ListFilterSpec> = {
+  ids: {
+    type: "text",
+    description: `Only these media items: up to ${MEDIA_IDS_MAX} ids (uuid) separated by commas. An id that names no live item of the organization is left out of the answer. With more ids than \`limit\`, the rest comes in the next pages.`,
+    where: (v) => {
+      const ids = v.split(",");
+      if (ids.length > MEDIA_IDS_MAX || !ids.every(isUuidShaped)) {
+        throw new ServiceError("invalid_query", 400, { field: "ids" });
+      }
+      return sql`t.id = ANY(${pgArray(ids)}::uuid[])`;
+    },
+  },
   usedInEvent: {
     type: "uuid",
     description:

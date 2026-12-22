@@ -8,7 +8,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { api, errorCode, OdeonApiError } from "../../api/client.ts";
 import { useOrg } from "../../auth/session.tsx";
-import { invalidateLookups } from "../../content/context.tsx";
+import { contentKeys } from "../../content/queries.ts";
 import { credentialsQuery, ticketKeys } from "../queries.ts";
 import { keyChecklist, stepOf, takeReturn, type Step, type View } from "./model.ts";
 import { KEY_PROBLEMS } from "./strings.ts";
@@ -66,7 +66,7 @@ export function useStripeConnection(account: PaymentAccountResource) {
       qc.invalidateQueries({ queryKey: ticketKeys.credentials(org.id, account.id) }),
       qc.invalidateQueries({ queryKey: ticketKeys.paymentAccount(org.id, account.id) }),
       qc.invalidateQueries({ queryKey: ticketKeys.paymentAccounts(org.id) }),
-      invalidateLookups(qc, org.id),
+      qc.invalidateQueries({ queryKey: contentKeys.lookupsOf(org.id, "paymentAccount") }),
     ]);
   };
   const go = (next: Step | null) => {

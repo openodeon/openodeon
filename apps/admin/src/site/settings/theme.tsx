@@ -28,7 +28,7 @@ import {
 import { Button, Input, Switch, cn } from "@openodeon/ui";
 import { AlertTriangle, Check, RotateCcw } from "lucide-react";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { useLookup } from "../../content/context.tsx";
+import { useMedia } from "../../media/by-id.ts";
 import { EditorFieldRow } from "../../editor/widgets/field-row.tsx";
 import { describeZodField, type FieldDesc } from "../../forms/describe.ts";
 import { M } from "../../forms/validate.ts";
@@ -563,8 +563,7 @@ export function FontChoice({
   const t = useT();
   const label = useLabel();
   const name = useId();
-  const media = useLookup("media");
-  const own = file.value ? (media.byId.get(file.value) as OwnFontMedia | undefined) : undefined;
+  const own = useMedia(file.value).media as OwnFontMedia | undefined;
   // The admin loads fonts from its own origin only: the file's path, as its images.
   const fontUrl = own && isFontFile(own) && own.url ? ownUrl(own.url) : undefined;
   const designFont = DESIGN_FONTS[role];

@@ -26,7 +26,7 @@ import { useId, useMemo, useState } from "react";
 import { api } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
-import { invalidateLookups, pickText, useEventCtx, useLookup } from "../content/context.tsx";
+import { pickText, useEventCtx, useLookup } from "../content/context.tsx";
 import { useRecordDraft } from "../forms/record-draft.ts";
 import { fromZonedInput, toZonedInput } from "../forms/time.ts";
 import { errorMessage } from "../i18n/errors.ts";
@@ -48,6 +48,7 @@ import {
 } from "./queries.ts";
 import { ActionDialog, MoneyInput, TK, useMoney, usePriceInvalid } from "./shared.tsx";
 import { TT } from "./types.tsx";
+import { readAgain } from "../content/saved.ts";
 
 export const SX = {
   heading: msg("admin.tickets.session.heading", "Tickets"),
@@ -244,7 +245,8 @@ function StartSales({
       } as never),
     done: t(SX.started),
     invalidates: [ticketKeys.sessionTicketLists(org.id), ticketKeys.poolLists(org.id)],
-    after: () => invalidateLookups(qc, org.id),
+    // A session that sells carries it.
+    after: () => readAgain(qc, org.id, ["sessions"]),
     failure: "inline",
   });
   const canWrite = can("tickets:write");

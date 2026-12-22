@@ -160,7 +160,7 @@ export function DuplicateSession({
 }: {
   session: Resource;
   base: string;
-  onDone: () => Promise<void>;
+  onDone: () => void;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -168,7 +168,7 @@ export function DuplicateSession({
     run: () => api.sessions.duplicate(session.id),
     done: t(WO.duplicated),
     after: async (copy) => {
-      await onDone();
+      onDone();
       await navigate({ to: `${base}/c/sessions/${copy.id}` });
     },
   });

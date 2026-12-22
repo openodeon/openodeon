@@ -17,7 +17,6 @@ import { useMemo } from "react";
 import { api, errorCode } from "../api/client.ts";
 import { WithAuditLog } from "../audit/audit.tsx";
 import { useOrg } from "../auth/session.tsx";
-import { invalidateLookups } from "../content/context.tsx";
 import { EntityEditor } from "../content/editor.tsx";
 import type { Resource, ResourceApi } from "../content/resources.ts";
 import { StatusActions } from "../content/status.tsx";
@@ -34,9 +33,10 @@ import {
 } from "../shell/page.tsx";
 import { NotFoundPage } from "../routes/not-found.tsx";
 import { useAccountPaths } from "./paths.ts";
-import { paymentAccountQuery, paymentAccountsQuery, ticketKeys } from "./queries.ts";
+import { paymentAccountQuery, paymentAccountsQuery } from "./queries.ts";
 import { ConnectedBadge } from "./settings.tsx";
 import { StripeConnection } from "./stripe-connection.tsx";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 
 export const PA = {
   title: msg("admin.nav.payment_accounts", "Payment accounts"),
@@ -170,7 +170,7 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
   const back = { to: paths.accounts, label: t(PA.title) };
   useDocumentTitle(heading);
   if (id && q.isLoading) return <Loading shape="form" />;
-  if (id && q.error) {
+  if (id && q.error && !q.data) {
     return (
       <>
         <PageHeader back={back} title={t(PA.one)} />
@@ -181,11 +181,10 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
   if (id && !item) return <NotFoundPage />;
   const canWrite = can("tickets:write");
   const ops = api.paymentAccounts as unknown as ResourceApi;
-  const refresh = async (saved: Resource | null) => {
-    if (saved) qc.setQueryData(ticketKeys.paymentAccount(org.id, saved.id), saved as never);
-    await qc.invalidateQueries({ queryKey: ticketKeys.paymentAccounts(org.id) });
-    await invalidateLookups(qc, org.id);
-  };
+  const refresh = (saved: Resource | null) =>
+    saved
+      ? keepSaved(qc, org.id, "payment-accounts", saved)
+      : noteWritten(qc, org.id, "payment-accounts");
   return (
     <>
       <PageHeader
@@ -217,7 +216,7 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
             update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
             reload={(itemId) => ops.get(itemId)}
             onSaved={async (saved, created) => {
-              await refresh(saved);
+              refresh(saved);
               if (created) await navigate({ to: paths.account(saved.id), replace: true });
             }}
           />
@@ -237,9 +236,9 @@ export function PaymentAccountScreen({ accountId }: { accountId: string }) {
                 refusal={(err) => (errorCode(err) === "in_use" ? t(PA.inUse) : undefined)}
                 onDone={async (next, action) => {
                   if (action === "delete") {
-                    await refresh(null);
                     await navigate({ to: paths.accounts });
-                  } else await refresh(next);
+                    noteDeleted(qc, org.id, "payment-accounts");
+                  } else refresh(next);
                 }}
               />
             </div>

@@ -429,6 +429,38 @@ describe("tenant isolation", () => {
   });
 });
 
+describe("media by id", () => {
+  const byIds = (ids: string[], cookie = owner) =>
+    s.request(`/v1/media?ids=${ids.join(",")}`, { cookie });
+
+  it("lists the live items named, of the caller's organization only", async () => {
+    const a = await uploaded(await img.png(42, 42));
+    const b = await uploaded(await img.png(43, 43));
+    await uploaded(await img.png(44, 44));
+    const gone = await uploaded(await img.png(45, 45));
+    const del = await s.request(`/v1/media/${gone.id}`, { method: "DELETE", cookie: owner });
+    expect(del.status).toBe(204);
+    const theirs = await uploaded(await img.png(46, 46), { cookie: other });
+    const named = [a.id, b.id, gone.id, theirs.id, crypto.randomUUID()];
+    const res = await byIds(named);
+    expect(res.status).toBe(200);
+    const found = (await json<{ items: Media[] }>(res)).items.map((m) => m.id);
+    expect(found.sort()).toEqual([a.id, b.id].sort());
+    const across = await json<{ items: Media[] }>(await byIds(named, other));
+    expect(across.items.map((m) => m.id)).toEqual([theirs.id]);
+  });
+
+  it("refuses more than 100 ids and what is not an id", async () => {
+    const ids = Array.from({ length: 101 }, () => crypto.randomUUID());
+    expect((await byIds(ids.slice(1))).status).toBe(200);
+    for (const bad of [ids, ["nope"], [ids[0]!, ""], [""]]) {
+      const res = await byIds(bad);
+      expect(res.status, String(bad.length)).toBe(400);
+      expect((await json(res)).error).toMatchObject({ code: "invalid_query", field: "ids" });
+    }
+  });
+});
+
 describe("unused media", () => {
   it("counts every kind of reference from live rows, drafts included", async () => {
     const make = async (n: number) => {

@@ -28,7 +28,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@openodeon/ui";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ExternalLink, FileText, Images, LayoutGrid, List, Search, Trash2 } from "lucide-react";
 import { PurgeButton } from "../content/status.tsx";
@@ -65,6 +65,7 @@ import { previewSource } from "../media/variants.ts";
 import { FilterBar, Loading, LoadError, PageHeader, useDocumentTitle } from "../shell/page.tsx";
 import { Tr } from "@openodeon/ui";
 import { useBasePath } from "./content.tsx";
+import { useKeepMedia } from "../media/by-id.ts";
 
 const ML = {
   title: msg("admin.media.title", "Media library"),
@@ -564,7 +565,9 @@ export function MediaItemPage({ id }: { id: string }) {
   const ctx = useEventCtx();
   const base = useBasePath();
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const refresh = useRefreshMedia();
+  const keep = useKeepMedia();
   // The file's type, size and dimensions show next to the preview; the form edits the texts.
   const fields = useMemo(() => describeEntity(Media.schema).filter((f) => !f.readOnly), []);
   const q = useQuery(mediaItemQuery(org.id, id));
@@ -574,7 +577,7 @@ export function MediaItemPage({ id }: { id: string }) {
       forgetAdded(org.id, [m.id]);
     },
     done: t(ML.deleted),
-    invalidates: mediaKeys.changed(org.id),
+    invalidates: mediaKeys.removed(org.id),
     after: () => navigate({ to: `${base}/media` }),
   });
   // The first page of where it is used says whether it is (the list shares the query).
@@ -584,7 +587,7 @@ export function MediaItemPage({ id }: { id: string }) {
   const title = item ? itemLabel("media", item as never, ctx.locales) : t(ML.title);
   useDocumentTitle(title);
   if (q.isLoading) return <Loading shape="form" />;
-  if (q.error || !item) return <LoadError error={q.error} retry={() => void q.refetch()} />;
+  if (!item) return <LoadError error={q.error} retry={() => void q.refetch()} />;
   const inUse = usage.data ? usage.data.pages[0]!.items.length > 0 : null;
   const preview = previewSource(item, 640);
   const details = (
@@ -645,8 +648,11 @@ export function MediaItemPage({ id }: { id: string }) {
           api.media.update(itemId, patch as never, { ifMatch }) as unknown as Promise<Resource>
         }
         reload={(itemId) => api.media.get(itemId) as unknown as Promise<Resource>}
-        onSaved={async () => {
-          await refresh();
+        onSaved={(saved) => {
+          const m = saved as unknown as MediaResource;
+          qc.setQueryData(mediaItemQuery(org.id, m.id).queryKey, m);
+          keep(m);
+          void refresh();
         }}
         actions={
           can("media:write") ? (

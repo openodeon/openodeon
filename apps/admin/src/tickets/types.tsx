@@ -58,6 +58,7 @@ import {
   usePriceInvalid,
   useTicketSettings,
 } from "./shared.tsx";
+import { keepSaved, noteDeleted, noteWritten } from "../content/saved.ts";
 
 export const TT = {
   one: msg("admin.tickets.types.one", "Ticket type"),
@@ -511,7 +512,7 @@ export function TicketTypeScreen({ typeId }: { typeId: string }) {
   const back = { to: paths.types, label: t(TK.types) };
   useDocumentTitle(heading);
   if ((id && q.isLoading) || settingsQ.isLoading) return <Loading shape="form" />;
-  if (id && q.error) {
+  if (id && q.error && !q.data) {
     return (
       <>
         <PageHeader back={back} title={t(TT.one)} />
@@ -531,11 +532,8 @@ export function TicketTypeScreen({ typeId }: { typeId: string }) {
   if (id && !item) return <NotFoundPage />;
   const canWrite = can("tickets:write");
   const ops = api.ticketTypes as unknown as ResourceApi;
-  const refresh = async (saved: Resource | null) => {
-    if (saved) qc.setQueryData(ticketKeys.type(org.id, saved.id), saved as never);
-    await qc.invalidateQueries({ queryKey: ticketKeys.typeLists(org.id) });
-    await invalidateLookups(qc, org.id);
-  };
+  const refresh = (saved: Resource | null) =>
+    saved ? keepSaved(qc, org.id, "ticket-types", saved) : noteWritten(qc, org.id, "ticket-types");
   const custom = {
     scope: scopeRow(fields, ctx.locales),
     price: priceRow(
@@ -570,7 +568,7 @@ export function TicketTypeScreen({ typeId }: { typeId: string }) {
           update={(itemId, patch, ifMatch) => ops.update(itemId, patch, { ifMatch })}
           reload={(itemId) => ops.get(itemId)}
           onSaved={async (saved, created) => {
-            await refresh(saved);
+            refresh(saved);
             if (created) await navigate({ to: paths.type(saved.id), replace: true });
           }}
           actions={
@@ -586,9 +584,9 @@ export function TicketTypeScreen({ typeId }: { typeId: string }) {
                 timeZone={ctx.timeZone}
                 onDone={async (next, action) => {
                   if (action === "delete") {
-                    await refresh(null);
                     await navigate({ to: paths.types });
-                  } else await refresh(next);
+                    noteDeleted(qc, org.id, "ticket-types");
+                  } else refresh(next);
                 }}
               />
             ) : null

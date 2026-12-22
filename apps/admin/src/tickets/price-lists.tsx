@@ -16,7 +16,7 @@ import { api, errorCode } from "../api/client.ts";
 import { useWrite } from "../api/write.ts";
 import { useOrg } from "../auth/session.tsx";
 import { WithAuditLog } from "../audit/audit.tsx";
-import { invalidateLookups, pickText, useEventCtx } from "../content/context.tsx";
+import { pickText, useEventCtx } from "../content/context.tsx";
 import { useRecordDraft } from "../forms/record-draft.ts";
 import { F } from "../forms/schema-form.tsx";
 import { FORM_ROWS_3XL, FormBar, SaveBar, SubmitButton } from "../forms/save-bar.tsx";
@@ -37,7 +37,6 @@ import {
   priceListQuery,
   priceListsQuery,
   sessionsOfPriceListQuery,
-  ticketKeys,
 } from "./queries.ts";
 import {
   ActionDialog,
@@ -49,6 +48,8 @@ import {
   useTicketSettings,
 } from "./shared.tsx";
 import { TT } from "./types.tsx";
+import type { Resource } from "../content/resources.ts";
+import { keepSaved, noteDeleted } from "../content/saved.ts";
 
 export const PLS = {
   intro: msg(
@@ -294,10 +295,8 @@ function PriceListForm({
         : api.priceLists.create({ ...(patch as object), editionId: ctx.edition!.id } as never),
     read: () => api.priceLists.get(list!.id),
     done: (_saved, was) => t(was ? PLS.saved : PLS.created),
-    invalidates: [ticketKeys.priceListLists(org.id), ticketKeys.sessionTicketLists(org.id)],
     after: async (saved, was) => {
-      qc.setQueryData(ticketKeys.priceList(org.id, saved!.id), saved);
-      await invalidateLookups(qc, org.id);
+      keepSaved(qc, org.id, "price-lists", saved as unknown as Resource);
       if (!was) await navigate({ to: paths.priceList(saved!.id), replace: true });
     },
     failure: "inline",
@@ -313,10 +312,9 @@ function PriceListForm({
   const remove = useWrite({
     run: () => api.priceLists.delete(list!.id, { ifMatch: d.base!.updatedAt }),
     done: t(PLS.removed),
-    invalidates: [ticketKeys.priceListLists(org.id)],
     after: async () => {
-      await invalidateLookups(qc, org.id);
       await navigate({ to: paths.priceLists });
+      noteDeleted(qc, org.id, "price-lists");
     },
     failure: "inline",
   });

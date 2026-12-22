@@ -25998,6 +25998,10 @@ export interface Api {
     list(
       params?: {
         /**
+         * Only these media items: up to 100 ids (uuid) separated by commas. An id that names no live item of the organization is left out of the answer. With more ids than `limit`, the rest comes in the next pages.
+         */
+        ids?: string;
+        /**
          * Only media used in this event (uuid): what its items, those of its editions, its custom items, its site and its app refer to, as the usage of an item (`GET /v1/media/{id}/usage`) names them with this `eventId`. The library itself belongs to the organization.
          */
         usedInEvent?: string;
