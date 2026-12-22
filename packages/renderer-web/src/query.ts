@@ -6,8 +6,9 @@ import type { BlockJson, Moment } from "@openodeon/schema";
 import type { SnapshotPage } from "./types.ts";
 
 /**
- * The query parameters the renderer reads. The page cache keys on these and no other, so tracking
- * parameters share one entry. A block that reads a new parameter adds it here.
+ * The query parameters the renderer reads, so tracking parameters never reach a page. Of these a
+ * page keeps what its blocks know (`pageQuery`), and the page cache keys on that. A block that reads
+ * a new parameter adds it here and to its `query`.
  *
  * - `day`, `month`, `season`, `tag`, `type`, `place`, `page`: the day, the calendar's month, the
  *   season, the tags, the activity types, the places and the page of a list a visitor picked, and
@@ -34,7 +35,7 @@ export const RENDER_QUERY_PARAMS = [
 
 const READ = new Set<string>(RENDER_QUERY_PARAMS);
 
-type QueryInput = URLSearchParams | string | Record<string, string> | undefined;
+export type QueryInput = URLSearchParams | string | Record<string, string> | undefined;
 
 /** `tag.<kind>`: the tag of one kind a visitor picked, `<kind>` a tag kind's slug. */
 const TAG_KIND_PARAM = /^tag\.[a-z0-9]+(-[a-z0-9]+)*$/;

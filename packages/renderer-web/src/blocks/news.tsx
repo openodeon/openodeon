@@ -26,6 +26,7 @@ import {
   queryItems,
   Time,
 } from "./helpers.tsx";
+import { pagesOf } from "../page-query.ts";
 import { newsCss } from "./news.css.ts";
 
 const messages = {
@@ -80,6 +81,8 @@ function Entry({ ctx, item, grid }: { ctx: RenderContext; item: ArticleItem; gri
 export default defineBlockRenderer({
   definition: newsBlock,
   css: newsCss,
+  query: ({ scope, props }) =>
+    props.paginate ? { pages: pagesOf(scope, "articles", PAGE_SIZE) } : {},
   render: ({ ctx, props, variant }) => {
     const all = queryItems(ctx, "articles", props.query, { sort: "published", limit: 3 });
     if (all.length === 0) return null;

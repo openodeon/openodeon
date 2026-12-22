@@ -13,7 +13,9 @@
  *   feeds are looked at on request, once a minute at most.
  * - While the stream is up, a request re-checks nothing but a safety check once a minute. Without
  *   it, the pointer and each feed are polled on request, at most every 5 seconds.
- * - A request waits for a first sync, and for a catch-up in flight for at most 2 seconds.
+ * - A request waits for a first sync. It is served what is held while a check runs, and waits for
+ *   one, at most 2 seconds, only when a change was announced or when what is held is older than two
+ *   minutes, 15 seconds without a stream (`refresh.ts`).
  * - Memory is bounded by an estimate, the bytes of the feed pages applied. Past it the edition
  *   and locale least recently requested is dropped. One not requested for 30 minutes is dropped
  *   anyway, and the stream of an edition closes with its last locale.
@@ -23,6 +25,7 @@ import { createSiteData, splitEditionFeed, type SiteData } from "@openodeon/rend
 import type { DataQuery, LayoutSnapshot } from "@openodeon/schema";
 import { ApiError, eventKey, type ApiClient, type EventRef } from "./api.ts";
 import { LiveStream, type LiveOptions } from "./live.ts";
+import { HELD_MAX_AGE_MS, Refresher } from "./refresh.ts";
 import { sessionBoundaries } from "./time.ts";
 
 export const SNAPSHOTS_MAX = 256;
@@ -30,8 +33,11 @@ export const SNAPSHOTS_MAX = 256;
 export const SAFETY_CHECK_MS = 60_000;
 /** The same without a stream. */
 export const POLL_MS = 5_000;
-/** How long a request waits for a catch-up in flight before it renders what the site has. */
-export const CATCH_UP_WAIT_MS = 2_000;
+/**
+ * The age past which a request waits for the check, without a stream: a check the server never
+ * answers is given up after 10 seconds, and the next one starts 5 seconds later.
+ */
+export const POLL_MAX_AGE_MS = 15_000;
 export const IDLE_DROP_MS = 30 * 60_000;
 export const DATA_MAX_BYTES_DEFAULT = 256 * 1024 * 1024;
 const POINTERS_MAX = 20_000;
@@ -84,6 +90,7 @@ interface Pointer {
   surface: "web" | "app";
   ref: EventRef;
   locale: string | undefined;
+  refresh: Refresher;
   /** The live snapshot's name, once known. */
   name?: string;
   unpublished?: boolean;
@@ -91,33 +98,16 @@ interface Pointer {
   suspended?: boolean;
   /** The edition of that snapshot, whose stream announces a publish. */
   edition?: string | null;
-  checkedAt: number;
   usedAt: number;
-  stale: boolean;
-  pending?: Promise<void>;
 }
 
 interface Feed {
   name: string;
   collection: core.Collection;
-  syncedAt: number;
-  stale: boolean;
-  pending?: Promise<void>;
+  refresh: Refresher;
+  /** The last catch-up brought a change. */
+  changed: boolean;
   retry?: NodeJS.Timeout;
-}
-
-const NEVER = Number.NEGATIVE_INFINITY;
-
-/** Resolves with `promise`, or after `ms` whichever comes first. Never rejects. */
-function within(promise: Promise<unknown>, ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    const timer = setTimeout(resolve, ms);
-    const done = () => {
-      clearTimeout(timer);
-      resolve();
-    };
-    promise.then(done, done);
-  });
 }
 
 const feedOf = (query: DataQuery): string =>
@@ -149,6 +139,7 @@ class LocaleData {
     ["ticket-types", new Map()],
   ]);
   readonly #sessions = new Map<string, { startsAt?: unknown; endsAt?: unknown }>();
+  readonly #refresher: (data: LocaleData, feed: Feed) => Refresher;
   /** Another edition the store holds in this locale: what a snapshot that lists it reads. */
   readonly #other: (editionId: string) => LocaleData | undefined;
   #boundaries: number[] | undefined;
@@ -158,18 +149,25 @@ class LocaleData {
     edition: Edition,
     locale: string,
     now: number,
+    refresher: (data: LocaleData, feed: Feed) => Refresher,
     other: (editionId: string) => LocaleData | undefined,
   ) {
     this.edition = edition;
     this.locale = locale;
     this.usedAt = now;
+    this.#refresher = refresher;
     this.#other = other;
   }
 
   feed(name: string): Feed {
     let feed = this.feeds.get(name);
     if (!feed) {
-      feed = { name, collection: new core.Collection(), syncedAt: NEVER, stale: false };
+      const made: Omit<Feed, "refresh"> = {
+        name,
+        collection: new core.Collection(),
+        changed: false,
+      };
+      feed = Object.assign(made, { refresh: this.#refresher(this, made as Feed) });
       this.feeds.set(name, feed);
     }
     return feed;
@@ -342,22 +340,22 @@ export class SiteStore {
     const now = this.#clock();
     let pointer = this.#pointers.get(key);
     if (!pointer) {
-      pointer = { surface, ref, locale, checkedAt: NEVER, usedAt: now, stale: false };
+      const made: Omit<Pointer, "refresh"> = { surface, ref, locale, usedAt: now };
+      pointer = Object.assign(made, {
+        refresh: new Refresher(this.#clock, () => this.#check(made)),
+      });
       this.#pointers.set(key, pointer);
       if (this.#pointers.size > POINTERS_MAX) {
         this.#pointers.delete(this.#pointers.keys().next().value!);
       }
     }
     pointer.usedAt = now;
-    if (pointer.checkedAt === NEVER) {
-      await (pointer.pending ?? this.#check(pointer));
-    } else {
-      const up = pointer.edition ? this.#editions.get(pointer.edition)?.stream?.up : false;
-      const due = now - pointer.checkedAt >= (up ? SAFETY_CHECK_MS : POLL_MS);
-      if (pointer.pending || pointer.stale || due) {
-        await within(pointer.pending ?? this.#check(pointer), CATCH_UP_WAIT_MS);
-      }
-    }
+    const up = pointer.edition ? this.#editions.get(pointer.edition)?.stream?.up : false;
+    const every = up ? SAFETY_CHECK_MS : POLL_MS;
+    // A page held is served while it is checked. That there is none is asked again first, so a
+    // site published or resumed shows at the first check.
+    const maxAge = !pointer.name ? every : up ? HELD_MAX_AGE_MS : POLL_MAX_AGE_MS;
+    await pointer.refresh.ready(every, maxAge);
     if (pointer.suspended) throw new SuspendedError(key);
     if (pointer.unpublished) throw new NotPublishedError(key);
     if (!pointer.name) throw new UnavailableError(key);
@@ -369,53 +367,49 @@ export class SiteStore {
     return this.#names.get(snapshot);
   }
 
-  /** Reads the pointer and the snapshot it names. Never rejects: the pointer keeps what it had. */
-  #check(pointer: Pointer): Promise<void> {
-    const run = async () => {
-      try {
-        const { name } = await this.#api.pointer(pointer.ref, pointer.locale, pointer.surface);
-        // The name is taken once its snapshot is held, so a publish never leaves a gap.
-        const snapshot = await this.#byName(name);
-        pointer.suspended = false;
-        if (pointer.surface === "web" && !snapshot.site) {
-          pointer.unpublished = true;
-          delete pointer.name;
-        } else {
-          pointer.name = name;
-          pointer.unpublished = false;
-          pointer.edition = snapshot.event.editionId;
-        }
-        pointer.checkedAt = this.#clock();
-      } catch (err) {
-        if (err instanceof ApiError && err.suspended) {
-          // Nothing held is served any more; asked again at the polling interval.
-          pointer.suspended = true;
-          delete pointer.name;
-          pointer.checkedAt = this.#clock();
-        } else if (err instanceof ApiError && !err.unavailable && err.status !== 0) {
-          // 404 `site_not_published` or an unknown event; 409 for a slug two organizations use.
-          if (err.code === "event_ambiguous") {
-            this.#log("site.config_invalid", {
-              reason: "event_ambiguous",
-              of: pointer.ref,
-              hint: "ODEON_SITE_EVENT names a slug that several organizations use",
-            });
-          }
-          pointer.unpublished = true;
-          delete pointer.name;
-          pointer.checkedAt = this.#clock();
-        } else {
-          this.#log("site.pointer_failed", { of: pointer.ref, error: String(err) });
-          // With a snapshot held, asked again at the polling interval; without, on the next request.
-          if (pointer.name || pointer.unpublished) pointer.checkedAt = this.#clock();
-        }
-      } finally {
-        pointer.stale = false;
-        delete pointer.pending;
+  /**
+   * Reads the pointer and the snapshot it names. Never rejects: resolves to whether the server
+   * answered, and the pointer keeps what it had when it did not.
+   */
+  async #check(pointer: Omit<Pointer, "refresh">): Promise<boolean> {
+    try {
+      const { name } = await this.#api.pointer(pointer.ref, pointer.locale, pointer.surface);
+      // The name is taken once its snapshot is held, so a publish never leaves a gap.
+      const snapshot = await this.#byName(name);
+      pointer.suspended = false;
+      if (pointer.surface === "web" && !snapshot.site) {
+        pointer.unpublished = true;
+        delete pointer.name;
+      } else {
+        pointer.name = name;
+        pointer.unpublished = false;
+        pointer.edition = snapshot.event.editionId;
       }
-    };
-    pointer.pending = run();
-    return pointer.pending;
+      return true;
+    } catch (err) {
+      if (err instanceof ApiError && err.suspended) {
+        // Nothing held is served any more; asked again at the polling interval.
+        pointer.suspended = true;
+        delete pointer.name;
+        return true;
+      }
+      if (err instanceof ApiError && !err.unavailable && err.status !== 0) {
+        // 404 `site_not_published` or an unknown event; 409 for a slug two organizations use.
+        if (err.code === "event_ambiguous") {
+          this.#log("site.config_invalid", {
+            reason: "event_ambiguous",
+            of: pointer.ref,
+            hint: "ODEON_SITE_EVENT names a slug that several organizations use",
+          });
+        }
+        pointer.suspended = false;
+        pointer.unpublished = true;
+        delete pointer.name;
+        return true;
+      }
+      this.#log("site.pointer_failed", { of: pointer.ref, error: String(err) });
+      return false;
+    }
   }
 
   async #byName(name: string): Promise<LayoutSnapshot> {
@@ -522,8 +516,12 @@ export class SiteStore {
     }
     let data = edition.locales.get(locale);
     if (!data) {
-      data = new LocaleData(edition, locale, this.#clock(), (other) =>
-        this.#editions.get(other)?.locales.get(locale),
+      data = new LocaleData(
+        edition,
+        locale,
+        this.#clock(),
+        (of, feed) => new Refresher(this.#clock, () => this.#catchUp(of, feed)),
+        (other) => this.#editions.get(other)?.locales.get(locale),
       );
       edition.locales.set(locale, data);
     }
@@ -531,85 +529,69 @@ export class SiteStore {
     return data;
   }
 
-  /** Waits as the ADR says: for a first sync, and at most 2 seconds for a catch-up. */
+  /** Waits for a first sync, and as `Refresher.ready` says for a later one. */
   async #ensure(data: LocaleData, feed: Feed): Promise<void> {
-    if (feed.syncedAt === NEVER) {
-      await (feed.pending ?? this.#catchUp(data, feed));
-      if (feed.syncedAt === NEVER) throw new UnavailableError(`feed ${feed.name}`);
-      return;
-    }
     // An edition a snapshot only lists is a past one: it is looked at once a minute.
-    const interval = data.edition.stream?.up || !data.edition.followed ? SAFETY_CHECK_MS : POLL_MS;
-    if (feed.pending || feed.stale || this.#clock() - feed.syncedAt >= interval) {
-      await within(feed.pending ?? this.#catchUp(data, feed), CATCH_UP_WAIT_MS);
-    }
+    const slow = data.edition.stream?.up || !data.edition.followed;
+    await feed.refresh.ready(
+      slow ? SAFETY_CHECK_MS : POLL_MS,
+      slow ? HELD_MAX_AGE_MS : POLL_MAX_AGE_MS,
+    );
+    if (!feed.refresh.answered) throw new UnavailableError(`feed ${feed.name}`);
   }
 
   /**
-   * Reads the feed from the collection's cursor until a page comes back short. Never rejects.
-   * Resolves to whether anything changed.
+   * Reads the feed from the collection's cursor until a page comes back short. Never rejects:
+   * resolves to whether the server answered.
    */
-  #catchUp(data: LocaleData, feed: Feed): Promise<void> {
-    const run = async (): Promise<boolean> => {
-      let changed = false;
-      feed.stale = false;
-      try {
-        for (;;) {
-          const { page, text } = await this.#api.feed(
-            feed.name,
-            data.edition.id,
-            data.locale,
-            feed.collection.cursor ?? undefined,
-          );
-          const records = page.upserts.length + page.tombstones.length;
-          feed.collection.applyFeed(text);
-          if (records > 0) {
-            changed = true;
-            data.bytes += Buffer.byteLength(text);
-            data.changed(feed.name, page);
-          }
-          if (!page.more) break;
+  async #catchUp(data: LocaleData, feed: Feed): Promise<boolean> {
+    feed.changed = false;
+    try {
+      for (;;) {
+        const { page, text } = await this.#api.feed(
+          feed.name,
+          data.edition.id,
+          data.locale,
+          feed.collection.cursor ?? undefined,
+        );
+        const records = page.upserts.length + page.tombstones.length;
+        feed.collection.applyFeed(text);
+        if (records > 0) {
+          feed.changed = true;
+          data.bytes += Buffer.byteLength(text);
+          data.changed(feed.name, page);
         }
-        feed.syncedAt = this.#clock();
-      } catch (err) {
-        if (err instanceof ApiError && !err.unavailable) {
-          // A feed the server does not have (a custom collection that was removed): empty.
-          if (feed.syncedAt === NEVER) feed.syncedAt = this.#clock();
-          this.#log("site.feed_refused", { feed: feed.name, code: err.code, status: err.status });
-        } else {
-          this.#log("site.feed_failed", { feed: feed.name, error: String(err) });
-          // Asked again at the polling interval, not on every request.
-          if (feed.syncedAt !== NEVER) feed.syncedAt = this.#clock();
-        }
+        if (!page.more) break;
       }
-      return changed;
-    };
-    const pending = run();
-    const settled = pending.then(() => {
-      if (feed.pending === settled) delete feed.pending;
-    });
-    feed.pending = settled;
-    this.#lastChange.set(feed, pending);
-    return settled;
+      return true;
+    } catch (err) {
+      if (err instanceof ApiError && !err.unavailable) {
+        // A feed the server does not have (a custom collection that was removed): empty.
+        this.#log("site.feed_refused", { feed: feed.name, code: err.code, status: err.status });
+        return true;
+      }
+      this.#log("site.feed_failed", { feed: feed.name, error: String(err) });
+      return false;
+    }
   }
-
-  readonly #lastChange = new WeakMap<Feed, Promise<boolean>>();
 
   /** A change of this feed was announced: catch up now, and again if the feed is not there yet. */
   #announced(data: LocaleData, feed: Feed, attempt = 0): void {
-    if (this.#closed || feed.syncedAt === NEVER) return;
+    if (this.#closed || !feed.refresh.answered) return;
     clearTimeout(feed.retry);
+    if (attempt === 0) feed.refresh.announce();
     const start = () => {
-      void this.#catchUp(data, feed).then(async () => {
-        const changed = await this.#lastChange.get(feed);
+      void feed.refresh.start().then(() => {
         const delay = ANNOUNCED_RETRIES_MS[attempt];
-        if (changed || delay === undefined || this.#closed) return;
+        // A catch-up that failed is the next request's to try, after the pause.
+        if (feed.changed || feed.refresh.paused || delay === undefined || this.#closed) return;
         feed.retry = setTimeout(() => this.#announced(data, feed, attempt + 1), delay);
         feed.retry.unref();
       });
     };
     // One catch-up at a time per collection: this one starts after the one in flight.
-    if (feed.pending) void feed.pending.then(start);
+    const { pending } = feed.refresh;
+    if (pending) void pending.then(start);
     else start();
   }
 
@@ -630,8 +612,8 @@ export class SiteStore {
       {
         // Events sent while the stream was closed are lost: look again on the next request.
         up: () => {
-          each((_, feed) => (feed.stale = true));
-          pointers((p) => (p.stale = true));
+          each((_, feed) => feed.refresh.announce());
+          pointers((p) => p.refresh.announce());
         },
         down: () => {},
         feed: (collection) =>
@@ -641,8 +623,9 @@ export class SiteStore {
         resync: () => each((data, feed) => this.#announced(data, feed)),
         layout: () =>
           pointers((p) => {
-            p.stale = true;
-            if (!p.pending) void this.#check(p);
+            p.refresh.announce();
+            // One in flight may have begun before the change: the next request reads again.
+            void p.refresh.start();
           }),
       },
       { ...this.#liveOptions, log: this.#log },
@@ -692,7 +675,7 @@ export class SiteStore {
       }
     }
     for (const [key, pointer] of this.#pointers) {
-      if (pointer.usedAt < before && !pointer.pending) this.#pointers.delete(key);
+      if (pointer.usedAt < before && !pointer.refresh.pending) this.#pointers.delete(key);
     }
   }
 }

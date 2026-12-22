@@ -9,10 +9,10 @@ import { randomBytes } from "node:crypto";
 import * as core from "@openodeon/core-node";
 import { createI18n } from "@openodeon/i18n";
 import {
-  cacheQuery,
   detailFeedNames,
   iconUrl,
   renderFormPage,
+  pageQuery,
   renderSite,
   robotsTxt,
   dataFeeds,
@@ -174,7 +174,9 @@ export async function servePage(deps: PageDeps, req: PageRequest): Promise<PageO
   const timeOf = (usesWhen: boolean) =>
     usesWhen ? withBoundaries(clock, view.boundaries(), now.getTime()) : clock;
   let time = timeOf(pathUsesWhen(snapshot, split.path));
-  const query = cacheQuery(req.query);
+  const data = view.at(now);
+  // What the page reads of the query, as the renderer does: any other value shares the plain entry.
+  const query = pageQuery(snapshot, split.path, data, req.query).toString();
   const name = deps.store.nameOf(snapshot);
   const keyAt = (timeKey: string) =>
     name === undefined || req.preview
@@ -216,7 +218,7 @@ export async function servePage(deps: PageDeps, req: PageRequest): Promise<PageO
 
   const result = renderSite({
     snapshot,
-    data: view.at(now),
+    data,
     path: split.path,
     query: req.query,
     now,

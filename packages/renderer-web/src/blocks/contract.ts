@@ -12,7 +12,7 @@
 import type { BlockDefinition, BlockJson } from "@openodeon/schema";
 import type { Child } from "hono/jsx";
 import type { PromoRequest } from "../promos.ts";
-import type { FeedName, RenderContext } from "../types.ts";
+import type { FeedName, RenderContext, SiteData } from "../types.ts";
 
 /**
  * A stored type as one locale carries it: every translatable value (`{ locale: text }`) is its
@@ -49,6 +49,27 @@ export type BlockRender<D extends BlockDefinition = BlockDefinition> = (
   props: BlockRenderProps<D>,
 ) => Child;
 
+/** What a block's `query` looks its values up in: the edition the block is rendered in. */
+export interface QueryScope {
+  data: SiteData;
+  /** The object the caller keeps for the edition while no feed of it changes: a key to cache by. */
+  held: SiteData;
+  timeZone: string;
+  dayStartsAt: string;
+  /** The ids of the event's seasons. */
+  seasons: readonly string[];
+}
+
+/** What a block reads of the request's query. */
+export interface QueryReads {
+  /** Parameters written `a,b` (a visitor filter's pick), with the values the block may offer. */
+  picks?: Record<string, readonly string[] | undefined>;
+  /** Parameters of one value, with whether the block knows it. */
+  values?: Record<string, ((value: string) => boolean) | undefined>;
+  /** How many pages `page` turns at most, before any filter. */
+  pages?: number;
+}
+
 export interface BlockRenderer<D extends BlockDefinition = BlockDefinition> {
   definition: D;
   render: BlockRender<D>;
@@ -67,6 +88,13 @@ export interface BlockRenderer<D extends BlockDefinition = BlockDefinition> {
    * `ctx.promos` by its id.
    */
   promo?: (props: Omit<BlockRenderProps<D>, "children">) => PromoRequest | null;
+  /**
+   * What the block reads of the request's query (`pageQuery`): every parameter it reads, with at
+   * least every value it takes. A value no block of the page names never reaches one.
+   */
+  query?: (
+    input: Pick<BlockRenderProps<D>, "props" | "variant"> & { scope: QueryScope },
+  ) => QueryReads;
 }
 
 export function defineBlockRenderer<D extends BlockDefinition>(input: {
@@ -75,6 +103,7 @@ export function defineBlockRenderer<D extends BlockDefinition>(input: {
   css?: string;
   reads?: readonly FeedName[];
   promo?: BlockRenderer<D>["promo"];
+  query?: BlockRenderer<D>["query"];
 }): BlockRenderer<D> {
   return {
     definition: input.definition,
@@ -82,5 +111,6 @@ export function defineBlockRenderer<D extends BlockDefinition>(input: {
     css: input.css ?? "",
     reads: input.reads ?? [],
     ...(input.promo ? { promo: input.promo } : {}),
+    ...(input.query ? { query: input.query } : {}),
   };
 }

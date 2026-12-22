@@ -3,12 +3,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import { apiClient } from "../src/api.ts";
 import {
   NotPublishedError,
+  POLL_MAX_AGE_MS,
   POLL_MS,
   SAFETY_CHECK_MS,
   SiteStore,
   UnavailableError,
   type DataOptions,
 } from "../src/data.ts";
+import { CATCH_UP_WAIT_MS, HELD_MAX_AGE_MS, RETRY_PAUSE_MS } from "../src/refresh.ts";
 import { EVENT_ID, fakeServer, tick, until, webSnapshot } from "./fake-server.ts";
 
 const ref = { eventId: EVENT_ID };
@@ -68,7 +70,10 @@ describe("snapshots", () => {
     const { server, store, advance } = setup({ streams: false });
     await store.snapshot(ref);
     server.unpublish(EVENT_ID);
+    // Served while it is checked, then not published.
     advance(POLL_MS);
+    expect((await store.snapshot(ref)).locale).toBe("en");
+    await tick();
     await expect(store.snapshot(ref)).rejects.toBeInstanceOf(NotPublishedError);
     await expect(store.snapshot({ eventId: "unknown" })).rejects.toBeInstanceOf(NotPublishedError);
     server.publish(EVENT_ID, webSnapshot("en"));
@@ -121,6 +126,86 @@ describe("feeds", () => {
     const settled = server.count("/v1/feeds/places");
     await store.view(snapshot, ["places"]);
     expect(server.count("/v1/feeds/places")).toBe(settled + 1);
+  });
+});
+
+describe("a server that hangs", () => {
+  /** A site that holds a page's data, its stream up or polling, before the server hangs. */
+  async function held(streams: boolean) {
+    const t = setup({ streams });
+    t.server.upsert("places", place("p1", "Main"));
+    const read = async () => {
+      const snapshot = await t.store.snapshot(ref);
+      return names((await t.store.view(snapshot, ["places"])).at(NOW));
+    };
+    await read();
+    if (streams) await until(() => t.store.stats().streamsUp === 1);
+    // The stream coming up asks for one more look.
+    await read();
+    await tick();
+    let release = () => {};
+    t.server.state.gate = new Promise((resolve) => (release = resolve));
+    /** Whether a request is answered without the server. */
+    const atOnce = async () =>
+      (await Promise.race([read().then(() => true), tick(50).then(() => false)])) as boolean;
+    const asked = () => t.server.count("/v1/snapshots/current");
+    return { ...t, read, atOnce, asked, release };
+  }
+
+  for (const [streams, every, maxAge] of [
+    [true, SAFETY_CHECK_MS, HELD_MAX_AGE_MS],
+    [false, POLL_MS, POLL_MAX_AGE_MS],
+  ] as const) {
+    it(`is not waited for until the maximum age, ${streams ? "stream up" : "polling"}`, async () => {
+      const t = await held(streams);
+      const before = t.asked();
+      t.advance(every);
+      for (let i = 0; i < 5; i++) expect(await t.atOnce()).toBe(true);
+      // One read in flight, however many requests.
+      expect(t.asked()).toBe(before + 1);
+      t.server.state.down = true;
+      t.release();
+      await tick(5);
+      // It failed: not asked again before the pause.
+      expect(await t.atOnce()).toBe(true);
+      expect(t.asked()).toBe(before + 1);
+
+      t.server.state.down = false;
+      t.server.state.gate = new Promise(() => {});
+      t.advance(Math.max(RETRY_PAUSE_MS, maxAge - every));
+      expect(await t.atOnce()).toBe(false);
+      expect(t.asked()).toBe(before + 2);
+      // Nobody waits past two seconds after a read began: the pointer's, then the feed's.
+      t.advance(CATCH_UP_WAIT_MS);
+      expect(await t.atOnce()).toBe(false);
+      t.advance(CATCH_UP_WAIT_MS);
+      expect(await t.atOnce()).toBe(true);
+    });
+  }
+
+  it("an announced change is waited for", async () => {
+    const t = await held(true);
+    t.server.upsert("places", place("p2", "Tent"));
+    t.server.emit("feed", { collection: "places" });
+    await tick(10);
+    const reading = t.read();
+    expect(await t.atOnce()).toBe(false);
+    t.release();
+    expect(await reading).toEqual(["Main", "Tent"]);
+  });
+
+  it("a publish announced while a check is in flight is read by the next request", async () => {
+    const t = await held(true);
+    t.advance(SAFETY_CHECK_MS);
+    await t.read();
+    t.server.emit("layout");
+    await tick(10);
+    const before = t.asked();
+    t.release();
+    t.server.state.gate = undefined;
+    await tick(5);
+    await t.read();
+    expect(t.asked()).toBe(before + 1);
   });
 });
 

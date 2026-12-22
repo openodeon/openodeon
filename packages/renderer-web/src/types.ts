@@ -225,7 +225,7 @@ export interface RenderInput {
    * `/`, `/programme`, `/artistes/les-etoiles`. `splitLocale` returns it.
    */
   path: string;
-  /** The request's query. Only `RENDER_QUERY_PARAMS` are read. */
+  /** The request's query. Only what the page knows of `RENDER_QUERY_PARAMS` is read (`pageQuery`). */
   query?: URLSearchParams | string | Record<string, string>;
   /** The instant to render at. The data accessor resolves `when` queries at the same one. */
   now: Date;
@@ -317,7 +317,7 @@ export interface RenderResult {
   /** The page rendered, or the page a detail page lives under. */
   pageId?: string;
   /**
-   * The query as the page cache keys it: the parameters the renderer reads, sorted
+   * The query as the page cache keys it: what the page reads of it (`pageQuery`), sorted
    * (`day=2027-07-10&page=2`), without a leading `?`.
    */
   cacheQuery: string;
@@ -369,7 +369,7 @@ export interface RenderContext {
   moment: Moment;
   /** The site path being rendered, without locale prefix: `/programme`. */
   path: string;
-  /** The parameters of the request the renderer reads (`RENDER_QUERY_PARAMS`), and no other. */
+  /** What the page reads of the request's query (`pageQuery`), and nothing else. */
   query: URLSearchParams;
   /** The page being rendered, or the page a detail page lives under. Absent on the 404 page. */
   page?: SnapshotPage;

@@ -50,6 +50,25 @@ describe("hostName", () => {
 });
 
 describe("HostCache", () => {
+  it("serves a held name while the server hangs, and waits for a moved one past two minutes", async () => {
+    const c = cache();
+    await c.hosts.resolve("a.example");
+    const moved = { ...HIT, canonicalHost: "new.example", redirect: true };
+    let answer = (_: SiteHost) => {};
+    c.answers(() => new Promise((resolve) => (answer = resolve)));
+    c.advance(60_000);
+    expect(await c.hosts.resolve("a.example")).toEqual(HIT);
+    expect(await c.hosts.resolve("a.example")).toEqual(HIT);
+    expect(c.calls).toHaveLength(2);
+    answer(moved);
+    await new Promise((r) => setTimeout(r));
+    expect(await c.hosts.resolve("a.example")).toEqual(moved);
+
+    c.answers(async () => HIT);
+    c.advance(120_000);
+    expect(await c.hosts.resolve("a.example")).toEqual(HIT);
+  });
+
   it("serves the last answer for up to an hour when the server does not answer", async () => {
     const c = cache();
     await c.hosts.resolve("a.example");

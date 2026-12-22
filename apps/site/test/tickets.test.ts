@@ -1,8 +1,10 @@
 // The checkout, order and ticket pages against an API server in memory: where each answers, with
 // which headers and cache, and how a page of the site renders with the checkout's catalog.
 import { afterEach, describe, expect, it } from "vitest";
+import { apiClient } from "../src/api.ts";
 import { createSite, loggedPath } from "../src/app.ts";
-import { EVENT_ID, fakeServer, webSnapshot } from "./fake-server.ts";
+import { CatalogCache } from "../src/tickets.ts";
+import { EVENT_ID, fakeServer, tick, webSnapshot } from "./fake-server.ts";
 
 const HOST = "festival.example";
 
@@ -130,6 +132,49 @@ describe("the checkout", () => {
     }
     for (const page of pages.slice(1))
       expect(Buffer.from(page).equals(Buffer.from(pages[0]!))).toBe(true);
+  });
+});
+
+describe("the catalog the site holds", () => {
+  const snapshot = webSnapshot("en");
+  const path = `/v1/events/${snapshot.event.id}/checkout`;
+  function held() {
+    const server = fakeServer();
+    let now = 0;
+    const catalogs = new CatalogCache(apiClient("http://api.test", server.fetch), () => now);
+    const open = (value: boolean) =>
+      (server.state.checkout = { open: value, questions: [], sessions: {} });
+    open(true);
+    return { server, catalogs, open, advance: (ms: number) => (now += ms) };
+  }
+
+  it("is served while it is read again, and when that fails, for two minutes", async () => {
+    const { server, catalogs, open, advance } = held();
+    const first = await catalogs.of(snapshot);
+    server.state.checkout = null;
+    advance(60_000);
+    expect(await catalogs.of(snapshot)).toBe(first);
+    await tick(5);
+    expect(await catalogs.of(snapshot)).toBe(first);
+    expect(server.count(path)).toBe(2);
+    advance(60_000);
+    await expect(catalogs.of(snapshot)).rejects.toThrow();
+    // Not asked again by the next page, nor by the ones after it before the pause.
+    await expect(catalogs.of(snapshot)).rejects.toThrow();
+    expect(server.count(path)).toBe(3);
+    open(false);
+    advance(5_000);
+    expect((await catalogs.of(snapshot)).catalog.open).toBe(false);
+  });
+
+  it("is not served past a refusal", async () => {
+    const { server, catalogs, advance } = held();
+    await catalogs.of(snapshot);
+    server.state.suspended = true;
+    advance(60_000);
+    await catalogs.of(snapshot);
+    await tick(5);
+    await expect(catalogs.of(snapshot)).rejects.toMatchObject({ suspended: true });
   });
 });
 

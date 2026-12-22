@@ -7,7 +7,8 @@
  * A pick is a query parameter written `a,b` (`?type=`, `?tag.<kind>=`, `?tag=`, `?day=`,
  * `?place=`). The server renders every item and hides those the picks leave out, so a page
  * without the script and a shared link show the same list, and every option, "Clear" and "Clear
- * all" is a link to the page with the pick changed.
+ * all" is a link to the page with the pick changed. An option is `nofollow`: a crawler would walk
+ * every combination of them.
  */
 import {
   FILTER_OPTION_SEARCH_MIN,
@@ -225,6 +226,7 @@ function FilterChipRow({ ctx, filter }: { ctx: RenderContext; filter: OfferedFil
       {filter.options.map((o) => (
         <a
           href={toggledHref(ctx, filter, o.value)}
+          rel="nofollow"
           role="checkbox"
           aria-checked={filter.picked.includes(o.value) ? "true" : "false"}
           data-odeon-filter-value={o.value}
@@ -311,6 +313,7 @@ function FilterMenu({
                 <a
                   class="filter-option"
                   href={off ? undefined : toggledHref(ctx, filter, o.value)}
+                  rel="nofollow"
                   role="checkbox"
                   aria-checked={on ? "true" : "false"}
                   aria-disabled={off ? "true" : undefined}

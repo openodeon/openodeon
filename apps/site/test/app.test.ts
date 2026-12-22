@@ -247,6 +247,63 @@ describe("the page cache and HTTP caching", () => {
     expect(site.stats().pages).toBe(2);
   });
 
+  it("values that pick nothing share the plain page's entry, and real picks have their own", async () => {
+    const TAG = "7a900000-0000-4000-8000-0000000000f1";
+    const OTHER = "7a900000-0000-4000-8000-0000000000f2";
+    const { get, site } = setup({}, (s) => {
+      for (const [id, position] of [
+        [TAG, 0],
+        [OTHER, 1],
+      ] as const) {
+        s.upsert("tags", { id, kind: "genre", name: `Genre ${position}`, position });
+        s.upsert("sessions", {
+          id: id.replace("7a9", "5e5"),
+          title: `Set ${position}`,
+          startsAt: `2027-07-1${position}T18:00:00Z`,
+          tagIds: [id],
+        });
+      }
+      s.publish(
+        EVENT_ID,
+        webSnapshot("en", (snap) => {
+          snap.pages![1]!.blocks = [
+            {
+              id: "t",
+              type: "schedule@1",
+              variant: "timetable",
+              props: { query: { source: "sessions", sort: "start" }, filterByTagKind: "genre" },
+            },
+          ];
+        }),
+      );
+    });
+    const plain = await get(HOST, "/legal");
+    for (const query of [
+      "tag=junk",
+      "day=junk",
+      "day=2027-07-20",
+      "page=2",
+      "month=2027-07",
+      "place=x&type=y&season=z&tag.mood=q",
+      "reason=rate&fields=a:b",
+      "utm_source=mail",
+    ]) {
+      const res = await get(HOST, `/legal?${query}`);
+      expect(res.headers.get("etag"), query).toBe(plain.headers.get("etag"));
+      expect(site.stats().pages, query).toBe(1);
+    }
+    const day = await get(HOST, "/legal?day=2027-07-11&tag=junk");
+    expect(await day.text()).toContain("Set 1");
+    expect(site.stats().pages).toBe(2);
+    const picked = await get(HOST, `/legal?tag=${TAG}`);
+    expect(picked.headers.get("etag")).not.toBe(plain.headers.get("etag"));
+    expect(site.stats().pages).toBe(3);
+    // One pick, however it is written.
+    await get(HOST, `/legal?tag=${TAG},${OTHER}`);
+    await get(HOST, `/legal?tag=${OTHER},junk,${TAG}`);
+    expect(site.stats().pages).toBe(4);
+  });
+
   it("a page with sent or error is no-store, and is not kept", async () => {
     const { get, site } = setup();
     for (const query of ["?sent=contact", "?error=contact&reason=rate"]) {
@@ -676,5 +733,19 @@ describe("a suspended organization", () => {
     await neutral(await get(HOST, "/legal"));
     expect(server.count("/v1/site/host")).toBe(1);
     expect(server.count("/v1/snapshots/current")).toBe(0);
+  });
+
+  it("shows on a page the site holds once the pointer says so, and ends when it is lifted", async () => {
+    const { server, get } = setup();
+    expect((await get(HOST, "/legal")).status).toBe(200);
+    await tick(20);
+    server.state.suspended = true;
+    server.emit("layout");
+    await tick(20);
+    await neutral(await get(HOST, "/legal"));
+    server.state.suspended = false;
+    server.emit("layout");
+    await tick(20);
+    expect((await get(HOST, "/legal")).status).toBe(200);
   });
 });

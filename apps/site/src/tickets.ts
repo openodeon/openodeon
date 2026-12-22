@@ -45,8 +45,9 @@ import { ApiError, type ApiClient } from "./api.ts";
 import { boundedCacheControl, etagOf, PAGE_FRESHNESS, pageKey } from "./cache.ts";
 import type { PageDeps, PageOutcome } from "./pages.ts";
 import { URLS } from "./pages.ts";
+import { HELD_MAX_AGE_MS, Refresher } from "./refresh.ts";
 
-/** How long the site keeps a catalog: as long as a page that shows it. */
+/** How often a catalog is read again: as often as a page that shows it is. */
 export const CATALOG_TTL_MS = 60_000;
 
 /** The headers of an order or ticket page: never kept, never sent on, never listed. */
@@ -62,26 +63,37 @@ export interface Catalog {
   version: string;
 }
 
+interface HeldCatalog {
+  value?: Catalog;
+  /** Why the last read failed. */
+  error?: unknown;
+  refresh: Refresher;
+}
+
 /**
  * The checkout's catalog of each event, edition and locale, read at most once a minute and once
- * at a time however many pages wait for it. A failed read is not kept.
+ * at a time however many pages wait for it. Pages are served the catalog held while it is read
+ * again and when that fails, up to `HELD_MAX_AGE_MS`. A buyer is never charged by it: the server
+ * prices an order, and refuses one while sales are closed, from its own data.
  */
 export class CatalogCache {
   readonly #api: ApiClient;
   readonly #now: () => number;
-  readonly #entries = new Map<string, { at: number; value: Promise<Catalog> }>();
+  readonly #log: PageDeps["log"];
+  readonly #entries = new Map<string, HeldCatalog>();
 
-  constructor(api: ApiClient, now: () => number = Date.now) {
+  constructor(api: ApiClient, now: () => number = Date.now, log: PageDeps["log"] = () => {}) {
     this.#api = api;
     this.#now = now;
+    this.#log = log;
   }
 
   /** The catalog of the edition a snapshot shows, in its locale. Throws an `ApiError`. */
-  of(snapshot: LayoutSnapshot): Promise<Catalog> {
+  async of(snapshot: LayoutSnapshot): Promise<Catalog> {
     const { id, editionId } = snapshot.event;
     if (!editionId) {
       // An event without an edition sells nothing.
-      return Promise.resolve({
+      return {
         catalog: {
           eventId: id,
           editionId: null,
@@ -91,24 +103,45 @@ export class CatalogCache {
           sessions: {},
         },
         version: "none",
-      });
+      };
     }
     const key = `${id}:${editionId}:${snapshot.locale}`;
-    const t = this.#now();
-    const hit = this.#entries.get(key);
-    if (hit && t - hit.at < CATALOG_TTL_MS) return hit.value;
-    if (this.#entries.size > 5_000) {
-      for (const [k, e] of this.#entries) if (t - e.at >= CATALOG_TTL_MS) this.#entries.delete(k);
+    let entry = this.#entries.get(key);
+    if (!entry) {
+      if (this.#entries.size > 5_000) {
+        for (const [k, e] of this.#entries) {
+          if (!e.refresh.pending && e.refresh.age >= HELD_MAX_AGE_MS) this.#entries.delete(k);
+        }
+      }
+      entry = this.#entry(id, editionId, snapshot.locale);
+      this.#entries.set(key, entry);
     }
-    const value = this.#api.checkout(id, editionId, snapshot.locale).then(({ catalog, text }) => ({
-      catalog,
-      version: createHash("sha256").update(text).digest("hex").slice(0, 12),
-    }));
-    this.#entries.set(key, { at: t, value });
-    value.catch(() => {
-      if (this.#entries.get(key)?.value === value) this.#entries.delete(key);
+    const { refresh } = entry;
+    // Nothing held: a read that just failed is not asked again by the next page.
+    if (entry.value) await refresh.ready(CATALOG_TTL_MS, HELD_MAX_AGE_MS);
+    else if (!refresh.paused) await refresh.start();
+    if (entry.value && refresh.age < HELD_MAX_AGE_MS) return entry.value;
+    throw entry.error ?? new ApiError(0, "checkout");
+  }
+
+  #entry(id: string, editionId: string, locale: string): HeldCatalog {
+    const entry: Omit<HeldCatalog, "refresh"> = {};
+    const refresh = new Refresher(this.#now, async () => {
+      try {
+        const { catalog, text } = await this.#api.checkout(id, editionId, locale);
+        const version = createHash("sha256").update(text).digest("hex").slice(0, 12);
+        entry.value = { catalog, version };
+        return true;
+      } catch (err) {
+        entry.error = err;
+        // A refusal is an answer (a suspended organization, an edition that is gone): what was held
+        // is not served any more.
+        if (err instanceof ApiError && !err.unavailable) delete entry.value;
+        this.#log("site.tickets_catalog_failed", { error: String(err) });
+        return false;
+      }
     });
-    return value;
+    return Object.assign(entry, { refresh });
   }
 }
 

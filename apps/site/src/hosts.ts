@@ -1,27 +1,26 @@
 /**
  * Which event a hostname serves. The site asks the server
- * (`GET /v1/site/host`) and keeps the answers in memory: a hit for 60 seconds, a miss for 10,
- * 10,000 names at most, and the last answer for up to an hour when the server does not answer.
+ * (`GET /v1/site/host`) and keeps the answers in memory, 10,000 names at most. A hit is asked again
+ * after 60 seconds and a miss after 10, behind the request, which is served the answer held. Past two
+ * minutes (a miss: 30 seconds) a request waits for the new one, at most 2 seconds (`refresh.ts`). The
+ * last answer is served for up to an hour when the server does not answer.
  */
 import type { SiteHost } from "./api.ts";
+import { HELD_MAX_AGE_MS, Refresher } from "./refresh.ts";
 
 export const HOST_HIT_TTL_MS = 60_000;
 export const HOST_MISS_TTL_MS = 10_000;
+/** The age past which a request waits for a miss to be asked again (a hit: `HELD_MAX_AGE_MS`). */
+export const HOST_MISS_MAX_AGE_MS = 30_000;
 export const HOST_STALE_MS = 60 * 60_000;
 export const HOST_CACHE_MAX = 10_000;
 
 interface Entry {
   /** The last answer: null is a miss. */
   value: SiteHost | null;
-  /** When `value` was read. */
-  at: number;
-  /**
-   * When the server last gave `value`, kept through its failures. A miss is kept like a hit: on
-   * an install with a fallback event, a miss is what serves the site.
-   */
-  answeredAt?: number;
-  /** A lookup in flight: requests for the same name share it. */
-  pending?: Promise<SiteHost | null>;
+  /** Why the last lookup failed. */
+  error?: unknown;
+  refresh: Refresher;
 }
 
 export interface HostCacheOptions {
@@ -70,41 +69,35 @@ export class HostCache {
    * the server does not answer and no hit of the last hour is held.
    */
   async resolve(name: string): Promise<SiteHost | null> {
-    const entry = this.#entries.get(name);
-    if (entry) {
-      // Most recently asked last, so the oldest name is the first to go.
-      this.#entries.delete(name);
-      this.#entries.set(name, entry);
-      const ttl = entry.value ? HOST_HIT_TTL_MS : HOST_MISS_TTL_MS;
-      if (this.#now() - entry.at < ttl) return entry.value;
-      if (entry.pending) return entry.pending;
+    const entry = this.#entries.get(name) ?? this.#entry(name);
+    // Most recently asked last, so the oldest name is the first to go.
+    this.#set(name, entry);
+    const { refresh } = entry;
+    // A miss is kept like a hit: on an install with a fallback event, a miss serves the site.
+    if (refresh.answered && refresh.age < HOST_STALE_MS) {
+      if (entry.value) await refresh.ready(HOST_HIT_TTL_MS, HELD_MAX_AGE_MS);
+      else await refresh.ready(HOST_MISS_TTL_MS, HOST_MISS_MAX_AGE_MS);
+      return entry.value;
     }
-    const pending = this.#refresh(name, entry);
-    if (entry) entry.pending = pending;
-    else this.#set(name, { value: null, at: Number.NEGATIVE_INFINITY, pending });
-    return pending;
+    // Nothing to fall back on: the name is asked again on each request.
+    await refresh.start();
+    if (refresh.answered && refresh.age < HOST_STALE_MS) return entry.value;
+    if (this.#entries.get(name) === entry) this.#entries.delete(name);
+    throw entry.error;
   }
 
-  async #refresh(name: string, previous: Entry | undefined): Promise<SiteHost | null> {
-    try {
-      const value = await this.#lookup(name);
-      const at = this.#now();
-      this.#set(name, { value, at, answeredAt: at });
-      return value;
-    } catch (err) {
-      const held = this.#entries.get(name);
-      if (held) delete held.pending;
-      const answeredAt = previous?.answeredAt;
-      if (previous && answeredAt !== undefined && this.#now() - answeredAt < HOST_STALE_MS) {
-        // Served as it was, and asked again in ten seconds, not on every request.
-        const ttl = previous.value ? HOST_HIT_TTL_MS : HOST_MISS_TTL_MS;
-        previous.at = this.#now() - (ttl - HOST_MISS_TTL_MS);
-        return previous.value;
+  #entry(name: string): Entry {
+    const entry: Omit<Entry, "refresh"> = { value: null };
+    const refresh = new Refresher(this.#now, async () => {
+      try {
+        entry.value = await this.#lookup(name);
+        return true;
+      } catch (err) {
+        entry.error = err;
+        return false;
       }
-      // Nothing to fall back on. The name is asked again on the next request.
-      if (held === previous || held?.answeredAt === undefined) this.#entries.delete(name);
-      throw err;
-    }
+    });
+    return Object.assign(entry, { refresh });
   }
 
   #set(name: string, entry: Entry) {

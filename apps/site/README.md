@@ -47,7 +47,8 @@ A host no event answers at, and an event whose site is not published, get a plai
 | `src/main.ts`, `src/config.ts` | The process: the environment, the listener, shutdown |
 | `src/app.ts` | The routes, and what each response carries |
 | `src/api.ts` | Every request the site makes of the server |
-| `src/hosts.ts` | Host to event, with the cache of answers (60 s hit, 10 s miss, 10,000 names, an hour through an outage) |
+| `src/hosts.ts` | Host to event, with the cache of answers (10,000 names, an hour through an outage) |
+| `src/refresh.ts` | When what the site holds is read again, and when a request waits for it |
 | `src/data.ts` | Snapshots by name, the pointer per event and locale, `Collection`s per edition, locale and feed, the polling intervals, the memory bound |
 | `src/live.ts` | The live stream of an edition: `feed`, `resync`, `layout`, reconnection |
 | `src/time.ts` | The time key of a page and the next instant it can change |
@@ -63,10 +64,13 @@ A host no event answers at, and an event whose site is not published, get a plai
 ## How fresh a page is
 
 - With the live stream of the edition up, a change in a feed or a publish reaches the site within about two seconds, and a request for a page the site holds makes no request of the server. A safety check of the pointer and of each feed runs at most once a minute.
+- A check that is due runs behind the request, which is served what the site holds: a slow server slows no page the site has. A request waits for it when a change was announced, or when the server has confirmed nothing for two minutes (15 seconds without a stream), and never more than 2 seconds after that read began (the pointer first, then the feeds, then the catalog). So a suspension, an unpublish, a price or a moved domain whose event was lost shows within two minutes while the server answers in that time, and on a busy site in about one.
+- One read of each thing is in flight at a time, and after one that failed the next is 5 seconds later at the earliest. While the server does not answer, the site serves from memory: pages and feeds for as long as it runs, a hostname's event for an hour, the checkout's catalog for two minutes. A page then renders without the catalog, and the checkout answers 503.
+- Hostnames are asked again after 60 seconds, unknown ones after 10 (a request waits past 30), and the checkout's catalog after 60.
 - Without a stream (`live_full`, `live_unavailable`, a dropped connection, a proxy that buffers) the pointer and each feed are checked on request, at most every 5 seconds.
-- A request waits for a collection's first sync, and at most 2 seconds for a catch-up. Then it renders what the site has. Through a server restart the site serves from memory.
+- A request waits for a collection's first sync, however long the server takes, up to 10 seconds.
 - A page with promo slots draws its promos with a fresh random seed per render (`drawPromos` of the core). Kept in the process, a page that shows one is rendered again after 60 seconds, so the weights hold over the day, and no page outlives the next instant a promo of its slots starts or stops: its `Cache-Control` `max-age` stops there too, and `stale-while-revalidate` is dropped when its window would cross it. A CDN that honours `Cache-Control` does the same; one set to keep pages longer than the header says shows a promo after its end and rotates slower, until it lets the page go.
-- Rendered pages are kept by snapshot name, a counter of feed changes, the time key, the origin and the path with the query parameters the renderer reads. The `ETag` is the sha256 of the HTML.
+- Rendered pages are kept by snapshot name, a counter of feed changes, the time key, the origin and the path with what the page reads of the query (`pageQuery`): a value that picks nothing shares the plain page's entry. The `ETag` is the sha256 of the HTML.
 - The time key of every page is the edition's moment and the festival day, so a page changes at each day boundary: what `today`, `thisWeek` and `thisMonth` queries show, and the year a venue's dates name, change there. A page with any `when` query adds the last session start or end passed, and changes at the next one.
 
 ## Logs

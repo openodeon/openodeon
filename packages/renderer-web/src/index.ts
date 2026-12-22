@@ -2,7 +2,14 @@
  * `@openodeon/renderer-web`: the website renderer. `renderSite` is the entry; the README says what
  * the caller does around it, how a block is written and which DOM hooks the client runtime uses.
  */
-export { dataFeeds, detailFeedNames, renderSite, routeFeeds, stylesheet } from "./render.tsx";
+export {
+  dataFeeds,
+  detailFeedNames,
+  pageQuery,
+  renderSite,
+  routeFeeds,
+  stylesheet,
+} from "./render.tsx";
 export {
   renderFormPage,
   renderFormPreview,

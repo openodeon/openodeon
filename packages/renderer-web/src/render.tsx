@@ -12,7 +12,13 @@ import {
   type CustomItem,
   type LayoutSnapshot,
 } from "@openodeon/schema";
-import { BLOCK_RENDERERS, blockCss, blockPromoRequests, Blocks } from "./blocks/index.tsx";
+import {
+  BLOCK_RENDERERS,
+  blockCss,
+  blockPromoRequests,
+  Blocks,
+  variantOf,
+} from "./blocks/index.tsx";
 import { collectionItems, collectionSchemas } from "./collections.tsx";
 import { designCss } from "./design/css.ts";
 import {
@@ -47,11 +53,12 @@ import {
   flatBlocks,
   isFormOutcome,
   pageUsesWhen,
-  renderQuery,
   visibleBlocks,
+  type QueryInput,
 } from "./query.ts";
 import { mapTargetFeeds } from "./map.tsx";
 import { DETAIL_SLOT_KEY, drawPagePromos, type KeyedRequest } from "./promos.ts";
+import { readQuery } from "./page-query.ts";
 import { matchRedirect } from "./redirects.ts";
 import { editionEvent, webSite } from "./seo.ts";
 import { eventTimeFormat } from "./time.ts";
@@ -121,6 +128,29 @@ function findPage(pages: SnapshotPage[], segment: string) {
     pages.find((p) => p.slug === lower) ??
     pages.find((p) => Object.values(p.slugs).includes(lower));
   return page ? { page, exact: false } : undefined;
+}
+
+/** The page a path's first segment names (`findPage`), the home page without one. */
+function pageOf(snapshot: LayoutSnapshot, segment: string | undefined): SnapshotPage | undefined {
+  const pages = snapshot.pages ?? [];
+  return segment === undefined
+    ? pages.find((p) => p.id === snapshot.site?.homePageId)
+    : findPage(pages, segment)?.page;
+}
+
+/**
+ * The query of a request as the page of `path` reads it (`readQuery`): what `renderSite` renders
+ * from, and what the caller's page cache keys on, over the same data.
+ */
+export function pageQuery(
+  snapshot: LayoutSnapshot,
+  path: string,
+  data: SiteData,
+  query: QueryInput,
+): URLSearchParams {
+  const segments = segmentsOf(path);
+  const page = segments.length <= 1 ? pageOf(snapshot, segments[0]) : undefined;
+  return readQuery(snapshot, data, page, query, BLOCK_RENDERERS, variantOf);
 }
 
 /** The feeds whose detail pages live under a page: one at most, as the site document allows. */
@@ -323,7 +353,7 @@ export function renderSite(input: RenderInput): RenderResult {
   const { snapshot } = input;
   if (!snapshot.site) throw new Error("renderSite needs a web snapshot: this one has no site");
   const { site } = snapshot;
-  const query = renderQuery(input.query);
+  const query = pageQuery(snapshot, input.path, input.data, input.query);
   const errors: RenderError[] = [];
   let nextChange = Number.POSITIVE_INFINITY;
   const segments = segmentsOf(input.path);
@@ -478,7 +508,6 @@ export function renderSite(input: RenderInput): RenderResult {
 export function routeFeeds(snapshot: LayoutSnapshot, path: string): string[] {
   const feeds = new Set<string>(["media"]);
   if (!snapshot.site) return [...feeds];
-  const pages = snapshot.pages ?? [];
   // Entity links, in the chrome or in text, resolve against the feeds that have detail pages, in
   // the edition shown and in those the snapshot lists.
   const { event } = snapshot;
@@ -488,10 +517,7 @@ export function routeFeeds(snapshot: LayoutSnapshot, path: string): string[] {
   }
   if (holdsFormLink(snapshot.site) || holdsFormLink(snapshot.navigation)) feeds.add("forms");
   const segments = segmentsOf(path);
-  const page =
-    segments[0] === undefined
-      ? pages.find((p) => p.id === snapshot.site?.homePageId)
-      : findPage(pages, segments[0])?.page;
+  const page = pageOf(snapshot, segments[0]);
   if (!page) return [...feeds].sort();
   if (segments.length <= 1) {
     for (const feed of blockFeeds(page.blocks as BlockJson[], event, BLOCK_RENDERERS))

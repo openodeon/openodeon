@@ -86,6 +86,8 @@ export function fakeServer() {
     hit: (() => new Response(null, { status: 204 })) as (body: unknown) => Response,
     /** Delays a feed read: resolve it to let the read answer. */
     feedGate: undefined as Promise<void> | undefined,
+    /** Holds every request but the live stream, as a server that hangs does, until it resolves. */
+    gate: undefined as Promise<void> | undefined,
     /**
      * What `GET /v1/events/{id}/checkout` answers besides the event, edition and locale asked
      * for: sales closed, unless a test opens them. Null: the server fails.
@@ -112,6 +114,7 @@ export function fakeServer() {
       headers: new Headers(init.headers),
       ...(typeof init.body === "string" ? { body: init.body } : {}),
     });
+    if (state.gate && u.pathname !== "/v1/live") await state.gate;
     if (state.down) throw new Error("connection refused");
     const q = u.searchParams;
     const path = u.pathname;

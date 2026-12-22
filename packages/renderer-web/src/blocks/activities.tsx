@@ -40,6 +40,7 @@ import { messages as shared } from "../messages.ts";
 import { listText, sessionsByActivity } from "../sessions.tsx";
 import { sessionDay } from "../time.ts";
 import type { RenderContext } from "../types.ts";
+import { dayFilterOptions, feedIds, tagIds } from "../page-query.ts";
 import { activitiesCss } from "./activities.css.ts";
 import { defineBlockRenderer } from "./contract.ts";
 import {
@@ -117,6 +118,16 @@ export default defineBlockRenderer({
   definition: activitiesBlock,
   css: activitiesCss,
   reads: ["sessions", "participants", "places", "tags", "activity-types"],
+  query: ({ scope, props }) => ({
+    picks: {
+      ...(props.filterByType ? { type: feedIds(scope, "activity-types") } : {}),
+      ...(props.filterByPlace ? { place: feedIds(scope, "places") } : {}),
+      ...(props.filterByDay ? { day: dayFilterOptions(scope) } : {}),
+      ...Object.fromEntries(
+        (props.filterByTagKinds ?? []).map((f) => [`tag.${f.tagKind}`, tagIds(scope, f.tagKind)]),
+      ),
+    },
+  }),
   render: ({ ctx, block, props, variant }) => {
     const items = queryItems(ctx, "activities", props.query, { sort: "position" });
     if (items.length === 0) return null;

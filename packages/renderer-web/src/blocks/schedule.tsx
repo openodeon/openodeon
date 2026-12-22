@@ -48,6 +48,7 @@
 import {
   AGENDA_PAGE_SIZE,
   DAY_CHIPS_MAX,
+  monthOf,
   scheduleBlock,
   tagKindLabel,
   timetableAxis,
@@ -58,6 +59,7 @@ import {
   type SessionItem,
 } from "@openodeon/schema";
 import { messages } from "../messages.ts";
+import { isDate, pagesOf, sessionDays, tagIds } from "../page-query.ts";
 import { groupPromo, listParts } from "../promo-view.tsx";
 import {
   sessionHref,
@@ -401,6 +403,23 @@ export default defineBlockRenderer({
   definition: scheduleBlock,
   css: scheduleCss,
   reads: ["places", "participants", "activities", "categories", "tags"],
+  query: ({ scope, props, variant }) => {
+    const inMonths = (value: string) => sessionDays(scope).some((day) => monthOf(day) === value);
+    return {
+      picks: props.filterByTagKind ? { tag: tagIds(scope, props.filterByTagKind) } : {},
+      values: {
+        ...(props.filterBySeason ? { season: (id) => scope.seasons.includes(id) } : {}),
+        ...(variant === "timetable" ? { day: (day) => sessionDays(scope).includes(day) } : {}),
+        // Any day of a month with sessions: the calendar says of one that nothing is on.
+        ...(variant === "calendar"
+          ? { month: inMonths, day: (day) => isDate(day) && inMonths(monthOf(day)) }
+          : {}),
+      },
+      ...(variant === "agenda"
+        ? { pages: pagesOf(scope, "sessions", props.pageSize ?? AGENDA_PAGE_SIZE) }
+        : {}),
+    };
+  },
   promo: ({ ctx, props, variant }) => {
     if (variant === "agenda" || variant === "calendar") return null;
     const items = seasonFilter(

@@ -57,6 +57,7 @@ import {
   tagOptions,
   type TagGroup,
 } from "./helpers.tsx";
+import { dayFilterOptions, tagIds } from "../page-query.ts";
 import { lineupCss } from "./lineup.css.ts";
 
 const messages = {
@@ -174,6 +175,12 @@ export default defineBlockRenderer({
   definition: lineupBlock,
   css: lineupCss,
   reads: ["tags", "sessions", "activities"],
+  query: ({ scope, props }) => ({
+    picks: {
+      ...(props.filterByTagKind ? { tag: tagIds(scope, props.filterByTagKind) } : {}),
+      ...(props.filterByDay ? { day: dayFilterOptions(scope) } : {}),
+    },
+  }),
   promo: ({ ctx, props, variant }) => {
     const items = queryItems(ctx, "participants", props.query, { sort: "rank" });
     const { groups, byGroup } = lineupGroups(ctx, items, props.groupByTagKind, variant);

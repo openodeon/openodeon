@@ -186,7 +186,7 @@ export function createSite(opts: SiteOptions) {
   const cache = new PageCache(opts.pageCacheMaxBytes ?? PAGE_CACHE_MAX_BYTES_DEFAULT);
   const hosts = new HostCache({ lookup: (name) => api.host(name) });
   const deps: PageDeps = { store, cache, assets, now, log };
-  const catalogs = new CatalogCache(api, () => now().getTime());
+  const catalogs = new CatalogCache(api, () => now().getTime(), log);
   /**
    * The checkout's catalog a page of the site renders with. A page renders without it when it
    * cannot be read: its sessions then show their own ticket links.
@@ -196,7 +196,6 @@ export function createSite(opts: SiteOptions) {
       return await catalogs.of(snapshot);
     } catch (err) {
       if (err instanceof ApiError && err.suspended) throw err;
-      log("site.tickets_catalog_failed", { error: String(err) });
       return undefined;
     }
   };

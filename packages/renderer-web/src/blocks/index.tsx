@@ -77,7 +77,7 @@ export function blockCss(types?: Iterable<string>): string {
     .join("");
 }
 
-function variantOf(renderer: BlockRenderer, block: BlockJson): string {
+export function variantOf(renderer: BlockRenderer, block: BlockJson): string {
   const { definition } = renderer;
   return block.variant !== undefined && definition.variants.includes(block.variant)
     ? block.variant
