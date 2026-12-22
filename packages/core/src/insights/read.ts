@@ -187,6 +187,27 @@ function inRange(r: Range, before = 0, after = 0): SQL {
     AND hour < (${r.to}::date + 1)::timestamp AT TIME ZONE ${tz} + ${`${after} hours`}::interval`;
 }
 
+/** Sums of `stat_hours` over the range, for rows matching `where`. */
+async function totals(
+  tx: Tx,
+  r: Range,
+  where: SQL,
+): Promise<{ surface: string; kind: string; refId: string; count: number }[]> {
+  const rows = await rowsOf(
+    tx,
+    sql`
+      SELECT surface, kind, ref_id, sum(count) AS count FROM stat_hours
+      WHERE event_id = ${r.event.id} AND ${inRange(r)} AND ${where}
+      GROUP BY 1, 2, 3`,
+  );
+  return rows.map((x) => ({
+    surface: x.surface as string,
+    kind: x.kind as string,
+    refId: x.ref_id as string,
+    count: num(x.count),
+  }));
+}
+
 /** Sums of `stat_hours` per local day of the range, for rows matching `where`. */
 async function daySums(
   tx: Tx,
@@ -381,7 +402,7 @@ async function entities(
 async function content(tx: Tx, r: Range): Promise<InsightsContent> {
   const kinds = [...INSIGHTS_CONTENT_KINDS];
   const kindList = sql.raw(kinds.map((k) => `'${k}'`).join(", "));
-  const views = await daySums(tx, r, sql`metric = 'view' AND kind IN (${kindList})`);
+  const views = await totals(tx, r, sql`metric = 'view' AND kind IN (${kindList})`);
   const favorites = await rowsOf(
     tx,
     sql`
@@ -433,7 +454,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
   }
   kept.sort((a, b) => b.views - a.views || b.favorites - a.favorites || byTitle(a, b));
 
-  const screenViews = await daySums(
+  const screenViews = await totals(
     tx,
     r,
     sql`surface = 'app' AND metric = 'screen_view' AND kind = 'screen'`,
@@ -460,7 +481,7 @@ async function content(tx: Tx, r: Range): Promise<InsightsContent> {
     }));
   screens.sort((a, b) => b.views - a.views || byTitle(a, b));
 
-  const pageViews = await daySums(
+  const pageViews = await totals(
     tx,
     r,
     sql`surface = 'web' AND metric = 'page_view' AND kind = 'page'`,
