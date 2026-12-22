@@ -44,6 +44,8 @@
  * `staff-scans.ts` and `signing-keys.ts` (staff). `decide.ts` holds the one sequence both an online
  * scan and a staff admission run: the ticket `FOR KEY SHARE`, then the (ticket, list) advisory lock.
  */
+import { withOrg } from "@openodeon/db";
+import { countsOf, sharedCounts } from "./checkin/lists.ts";
 import { scannerOps } from "./checkin/scanner.ts";
 import { signingKeyOps } from "./checkin/signing-keys.ts";
 import { staffDeviceOps } from "./checkin/staff-devices.ts";
@@ -64,12 +66,13 @@ export type { CheckInService, ScannerCaller } from "./checkin/types.ts";
 export function createCheckInService(deps: CheckInDeps): CheckInService {
   const { db, box, core } = deps;
   const now = deps.now ?? Date.now;
+  const readCounts = sharedCounts((orgId, list) => withOrg(db, orgId, (tx) => countsOf(tx, list)));
   const serverBase = deps.baseUrl.replace(/\/+$/, "");
   return {
-    ...scannerOps({ db, core, now }),
+    ...scannerOps({ db, core, now, readCounts }),
     ...syncOps({ db, now }),
     ...staffDeviceOps({ db, now, serverBase }),
-    ...staffScanOps({ db, core, now }),
+    ...staffScanOps({ db, core, now, readCounts }),
     ...signingKeyOps({ db, box }),
   };
 }

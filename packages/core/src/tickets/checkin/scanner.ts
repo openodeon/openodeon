@@ -44,7 +44,7 @@ import {
   type DeviceRow,
 } from "./devices.ts";
 import { editionRow } from "./edition.ts";
-import { countsOf, listRows } from "./lists.ts";
+import { listRows, type ReadCounts } from "./lists.ts";
 import { opt } from "./shared.ts";
 import { readInfo, searchTickets, TICKET_INFO } from "./ticket-info.ts";
 import type { CheckInDeps, CheckInService, ScannerCaller, UploadAnswer } from "./types.ts";
@@ -53,6 +53,7 @@ interface ScannerEnv {
   db: Db;
   core: CheckInDeps["core"];
   now: () => number;
+  readCounts: ReadCounts;
 }
 
 type DeviceSelf = ReturnType<typeof deviceSelf>;
@@ -334,14 +335,15 @@ async function search(
 }
 
 async function counts(
-  { db, now }: ScannerEnv,
+  { db, now, readCounts }: ScannerEnv,
   caller: ScannerCaller,
   listId: string,
 ): Promise<CheckInCounts> {
-  return withOrg(db, caller.orgId, async (tx) => {
+  const list = await withOrg(db, caller.orgId, async (tx) => {
     const { d } = await loadDevice(tx, caller.deviceId, now);
-    return countsOf(tx, await deviceListRow(tx, d, listId));
+    return deviceListRow(tx, d, listId);
   });
+  return readCounts(caller.orgId, list);
 }
 
 export function scannerOps(

@@ -29,7 +29,7 @@ import { runRead, runWrite } from "../../write/path.ts";
 import { answer, decide, recordScan } from "./decide.ts";
 import { deviceLabel } from "./devices.ts";
 import { editionRow, staffEdition } from "./edition.ts";
-import { countsOf, deviceList, listRows } from "./lists.ts";
+import { deviceList, listRows, type ReadCounts } from "./lists.ts";
 import { iso, opt } from "./shared.ts";
 import { searchTickets } from "./ticket-info.ts";
 import type { CheckInDeps, CheckInService, ScanRecord } from "./types.ts";
@@ -38,6 +38,7 @@ interface StaffScanEnv {
   db: Db;
   core: CheckInDeps["core"];
   now: () => number;
+  readCounts: ReadCounts;
 }
 
 const SCAN_RECORD = sql.raw(`sc.id, sc.list_id, sc.ticket_id, t.order_id, o.code AS order_code,
@@ -127,18 +128,17 @@ async function listSearch(
 }
 
 async function listCounts(
-  { db }: StaffScanEnv,
+  { db, readCounts }: StaffScanEnv,
   ctx: CallerContext,
   listId: string,
 ): Promise<CheckInCounts> {
-  return runRead(
+  const list = await runRead(
     db,
     ctx,
-    async (tx) => {
-      return countsOf(tx, (await listRows(tx, await listEdition(tx, listId), listId))[0]!);
-    },
+    async (tx) => (await listRows(tx, await listEdition(tx, listId), listId))[0]!,
     "checkin:scan",
   );
+  return readCounts(ctx.orgId, list);
 }
 
 async function scans(

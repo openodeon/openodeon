@@ -147,3 +147,41 @@ export async function countsOf(tx: Tx, l: ListRow): Promise<CheckInCounts> {
     })),
   };
 }
+
+/** Reads the counts of an organization's list, in a transaction of its own. */
+export type ReadCounts = (orgId: string, l: ListRow) => Promise<CheckInCounts>;
+
+/**
+ * Counts a list once at a time, however many scanners and staff ask: each scan of each device asks
+ * again, and counting reads every ticket the list admits. A caller that comes while a count runs
+ * shares the next one with all who came meanwhile, never the one running, which may have started
+ * before the scan the caller just made.
+ */
+export function sharedCounts(read: ReadCounts): ReadCounts {
+  interface Running {
+    ended: Promise<void>;
+    next?: { list: ListRow; counts: Promise<CheckInCounts> };
+  }
+  const lists = new Map<string, Running>();
+  const start: ReadCounts = (orgId, l) => {
+    const counts = read(orgId, l);
+    const end = () => {
+      if (!running.next) lists.delete(l.id);
+    };
+    const running: Running = { ended: counts.then(end, end) };
+    lists.set(l.id, running);
+    return counts;
+  };
+  return (orgId, l) => {
+    const running = lists.get(l.id);
+    if (!running) return start(orgId, l);
+    if (running.next) {
+      running.next.list = l;
+      return running.next.counts;
+    }
+    const next = { list: l } as NonNullable<Running["next"]>;
+    next.counts = running.ended.then(() => start(orgId, next.list));
+    running.next = next;
+    return next.counts;
+  };
+}
