@@ -6,6 +6,8 @@
  *   batches (core `push/send.ts`), and ends the notification. Retries waiting on a backoff make it
  *   enqueue itself again for the earliest; a crash resumes from the rows, never sending a claimed
  *   row twice. On its last attempt a failing run ends the notification `failed`.
+ * - `push.recover`, every minute: enqueues `push.send` again for a notification whose worker died
+ *   (killed, out of memory), whose job graphile-worker would give back only after four hours.
  * - `push.cleanup`, daily: deletes installs that have no push token and have not called for 400
  *   days, with their favorites and deliveries.
  *
@@ -18,7 +20,9 @@ import {
   finishSend,
   openCredentials,
   pushMessage,
+  PUSH_BATCH,
   recordDeliveries,
+  sendStalled,
   startSend,
   systemCaller,
   type ClaimedDelivery,
@@ -31,15 +35,25 @@ import { schema, withOrg, type Tx } from "@openodeon/db";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { errorCode } from "../batch.ts";
-import type { Jobs } from "../registry.ts";
+import { heldJobs, type Jobs } from "../registry.ts";
 import { JobError, defineTask, type TaskDeps } from "../task.ts";
 
 /** Sends in flight at once within a batch. */
 const PARALLEL = 50;
+/**
+ * A send that recorded nothing for this long is taken for dead. A live run records once per
+ * batch, which takes at most `PUSH_BATCH / PARALLEL` rounds of one request that times out after
+ * 15 s (push/apns.ts, push/fcm.ts), 150 s, and half a minute is left for the database. A run
+ * slower still (each send may renew its token and ask again) is joined by a second one, which is
+ * safe: a row is claimed by one run only, and never again unless its result was a retry.
+ */
+const STALLED_SECONDS = (PUSH_BATCH / PARALLEL) * 15 + 30;
 /** An install unseen this long without a push token is deleted. */
 const STALE_DAYS = 400;
 
 type PushDeps = TaskDeps["push"];
+
+const SEND_KEY = "push.send:";
 
 /** Enqueues the send of a notification at `runAt` (now when absent), replacing a waiting one. */
 export function enqueuePushSend(jobs: Jobs) {
@@ -47,7 +61,7 @@ export function enqueuePushSend(jobs: Jobs) {
     await jobs.enqueue(
       pushSendTask,
       { notificationId: id },
-      { orgId, tx, runAt, jobKey: `push.send:${id}` },
+      { orgId, tx, runAt, jobKey: `${SEND_KEY}${id}` },
     );
   };
 }
@@ -133,7 +147,7 @@ export const pushSendTask = defineTask({
         await ctx.jobs.enqueue(
           pushSendTask,
           { notificationId: id },
-          { orgId: ctx.orgId, runAt, jobKey: `push.send:${id}` },
+          { orgId: ctx.orgId, runAt, jobKey: `${SEND_KEY}${id}` },
         );
         return;
       }
@@ -143,6 +157,35 @@ export const pushSendTask = defineTask({
         await ctx.withOrg((tx) => failSend(tx, system, id, errorCode(err)));
       }
       throw err;
+    }
+  },
+});
+
+/**
+ * It starts from the queue: a dead worker's job is still held under its key. A send that waits
+ * for a retry or its time has a job nobody holds, and is left alone. Adding the job again under
+ * the key adds a new one and leaves the held one without key or attempts, so that one never
+ * runs again; a run that is alive after all goes on beside the new one and then deletes it.
+ *
+ * The new run sends the rows nobody claimed. Those the dead worker had claimed may have been
+ * sent, so they are never sent again: they fail as `interrupted` ten minutes after their claim
+ * (`PUSH_INTERRUPTED_MS`), and only then does the notification end.
+ */
+export const pushRecoverTask = defineTask({
+  name: "push.recover",
+  scope: "instance",
+  payload: z.object({}),
+  cron: "* * * * *",
+  maxAttempts: 1,
+  async run(_payload, ctx) {
+    for (const { orgId, key } of await heldJobs(ctx.db, pushSendTask, STALLED_SECONDS)) {
+      const id = key.slice(SEND_KEY.length);
+      const again = await withOrg(ctx.db, orgId, async (tx) => {
+        if (!(await sendStalled(tx, id, STALLED_SECONDS))) return false;
+        await enqueuePushSend(ctx.jobs)(tx, orgId, id);
+        return true;
+      });
+      if (again) ctx.log.error("push.send_recovered", { orgId, notificationId: id });
     }
   },
 });

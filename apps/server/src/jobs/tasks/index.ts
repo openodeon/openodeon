@@ -21,7 +21,7 @@ import {
   inviteMailTask,
   supportExpireTask,
 } from "./organizations.ts";
-import { pushCleanupTask, pushSendTask } from "./push.ts";
+import { pushCleanupTask, pushRecoverTask, pushSendTask } from "./push.ts";
 import { rateLimitsCleanupTask } from "./rate-limits.ts";
 import { siteDomainCheckTask } from "./site.ts";
 import {
@@ -46,6 +46,7 @@ export const tasks: readonly AnyTask[] = [
   formsCleanupTask,
   formsPurgeTask,
   pushSendTask,
+  pushRecoverTask,
   pushCleanupTask,
   insightsCleanupTask,
   appLinksCleanupTask,

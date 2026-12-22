@@ -9,7 +9,7 @@ import { createDb, withOrg } from "@openodeon/db";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { TaskDeps } from "../../src/jobs/task.ts";
-import { pushSendTask } from "../../src/jobs/tasks/push.ts";
+import { pushRecoverTask, pushSendTask } from "../../src/jobs/tasks/push.ts";
 import { fakeTransport, type FakeSend } from "../../src/push/index.ts";
 import { localFiles, testServer } from "../helpers.ts";
 
@@ -317,6 +317,131 @@ describe("push notifications", () => {
       secret: en.secret,
       json: { pushToken: "tok-en" },
     });
+  });
+});
+
+describe("a send whose worker died", () => {
+  const devices: string[] = [];
+  beforeAll(async () => {
+    await owner.query("DELETE FROM devices");
+    for (const t of ["r1", "r2"]) {
+      devices.push((await register({ pushToken: t, notificationsEnabled: true })).id);
+    }
+  });
+
+  const recover = () =>
+    pushRecoverTask.run(
+      {},
+      {
+        log: s.log,
+        deps: s.container.taskDeps,
+        jobs: s.jobs,
+        job: { id: "2", attempts: 1, maxAttempts: 1 },
+        signal: new AbortController().signal,
+        db,
+      },
+    );
+  const jobsOf = (id: string) =>
+    rows(
+      `SELECT id, key, locked_at IS NOT NULL AS held, attempts < max_attempts AS runs
+       FROM graphile_worker.jobs WHERE id = ANY($2::bigint[]) OR key = $1 ORDER BY id`,
+      [`push.send:${id}`, [held[id] ?? "0"]],
+    );
+  const held: Record<string, string> = {};
+  /** The send's job as a worker took it `seconds` ago, and nothing recorded since. */
+  async function take(id: string, seconds: number) {
+    const [j] = await rows(
+      `UPDATE graphile_worker._private_jobs SET locked_by = 'gone', attempts = 1,
+         locked_at = now() - make_interval(secs => $2) WHERE key = $1 RETURNING id`,
+      [`push.send:${id}`, seconds],
+    );
+    held[id] = j!.id;
+    await silent(id, seconds);
+  }
+  const silent = (id: string, seconds: number) =>
+    owner.query(
+      "UPDATE push_notifications SET updated_at = now() - make_interval(secs => $2) WHERE id = $1",
+      [id, seconds],
+    );
+  async function sending(title: string) {
+    const n = await draft({ title: { en: title }, audience: {} });
+    await call("POST", `/v1/push-notifications/${n.id}/send`, { as: cookie });
+    return n.id as string;
+  }
+
+  it("is queued again once, and no install gets it twice though the old run is alive", async () => {
+    const id = await sending("Slow");
+    // The old run has claimed both rows and waits for the provider's answers.
+    const gate = Promise.withResolvers<void>();
+    const claimed = Promise.withResolvers<void>();
+    const slow: string[] = [];
+    const old = runSend(id, 1, {
+      ...s.container.taskDeps.push,
+      transport: {
+        ...fake,
+        async send(_c, target) {
+          slow.push(target.token);
+          if (slow.length === 2) claimed.resolve();
+          await gate.promise;
+          return { status: "sent" };
+        },
+      },
+    });
+    await claimed.promise;
+    // A third install's row, which nobody has claimed.
+    const late = await register({ pushToken: "r3", notificationsEnabled: true });
+    await owner.query(
+      `INSERT INTO push_deliveries (org_id, notification_id, device_id, platform)
+       VALUES ($1, $2, $3, 'ios')`,
+      [orgId, id, late.id],
+    );
+
+    await take(id, 170);
+    await recover();
+    expect(await jobsOf(id)).toMatchObject([{ held: true, key: `push.send:${id}` }]);
+    await take(id, 200);
+    await silent(id, 20);
+    await recover();
+    expect(await jobsOf(id)).toHaveLength(1);
+
+    await silent(id, 200);
+    await recover();
+    await recover();
+    expect(await jobsOf(id)).toMatchObject([
+      { id: held[id], key: null, held: true, runs: false },
+      { key: `push.send:${id}`, held: false, runs: true },
+    ]);
+
+    const before = fake.sent.length;
+    await runSend(id);
+    expect(fake.sent.slice(before).map((x) => x.target.token)).toEqual(["r3"]);
+    gate.resolve();
+    await old;
+    expect(slow.sort()).toEqual(["r1", "r2"]);
+    const after = await call("GET", `/v1/push-notifications/${id}`, { as: cookie });
+    expect(after.body).toMatchObject({ state: "sent", results: { sent: 3, failed: 0 } });
+    await owner.query("DELETE FROM devices WHERE id = $1", [late.id]);
+  });
+
+  it("leaves alone a send that waits for a retry, and one cancelled", async () => {
+    const id = await sending("Backoff");
+    respond = () => ({ status: "retry", error: "http_503", retryAfterMs: 3_600_000 });
+    await runSend(id);
+    respond = () => ({ status: "sent" });
+    await silent(id, 600);
+    const waiting = () =>
+      rows("SELECT run_at FROM graphile_worker.jobs WHERE key = $1", [`push.send:${id}`]);
+    const [before] = await waiting();
+    expect(new Date(before!.run_at).getTime()).toBeGreaterThan(Date.now() + 3_000_000);
+    await recover();
+    expect(await waiting()).toEqual([before]);
+
+    const gone = await sending("Cancelled");
+    await take(gone, 600);
+    await call("POST", `/v1/push-notifications/${gone}/cancel`, { as: cookie });
+    await silent(gone, 600);
+    await recover();
+    expect(await jobsOf(gone)).toMatchObject([{ id: held[gone], held: true }]);
   });
 });
 

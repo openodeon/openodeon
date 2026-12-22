@@ -667,6 +667,31 @@ describe("disputes", () => {
   });
 });
 
+describe("mailing a session's buyers", () => {
+  it("queues one job per address with its orders", async () => {
+    const line = [{ ticketTypeId: adultId, sessionId: sessions[1]!, quantity: 1 }];
+    const a = await paidOrder(line, { email: "mailed-a@example.test" });
+    const a2 = await paidOrder(line, { email: "Mailed-A@example.test" });
+    const b = await paidOrder(line, { email: "mailed-b@example.test" });
+    const mail = { subject: "Doors  move", body: "The doors open at 19:00." };
+    const r = await call("POST", `/v1/sessions/${sessions[1]}/mail-holders`, mail);
+    expect(r.status, JSON.stringify(r.body)).toBe(202);
+    const queued = await jobsOf("tickets.holder_mail");
+    expect(queued).toHaveLength(r.body.recipients);
+    const of = (email: string) => queued.filter((j) => j.email.toLowerCase() === email);
+    expect(of("mailed-a@example.test")).toEqual([
+      {
+        sessionId: sessions[1],
+        email: expect.any(String),
+        orderIds: [a.id, a2.id],
+        subject: "Doors move",
+        body: mail.body,
+      },
+    ]);
+    expect(of("mailed-b@example.test")).toMatchObject([{ orderIds: [b.id] }]);
+  });
+});
+
 describe("erasing", () => {
   it("erases an address's orders, keeping the money and the ledger", async () => {
     const o = await paidOrder([{ ticketTypeId: passId, quantity: 1 }], {

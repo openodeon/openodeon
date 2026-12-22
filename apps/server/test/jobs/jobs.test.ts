@@ -1,10 +1,11 @@
 import { withOrg } from "@openodeon/db";
 import pg from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { MAX_PRIORITY } from "../../src/jobs/registry.ts";
 import { createJobs, startWorker, type Jobs, type WorkerHandle } from "../../src/jobs/index.ts";
 import { freshDatabase } from "../helpers.ts";
 import { json, sliceServer, type SliceServer } from "../v1/helpers.ts";
-import { count, greet, ping, seen, testTasks } from "./tasks.ts";
+import { count, greet, mailing, ping, seen, testTasks } from "./tasks.ts";
 
 let s: SliceServer;
 let owner: pg.Pool;
@@ -43,13 +44,13 @@ const queued = async () =>
 const runRow = async (id: string) =>
   (await owner.query("SELECT * FROM job_runs WHERE id = $1", [id])).rows[0];
 
-async function withWorker<T>(fn: (w: WorkerHandle) => Promise<T>): Promise<T> {
+async function withWorker<T>(fn: (w: WorkerHandle) => Promise<T>, concurrency = 2): Promise<T> {
   const w = await startWorker({
     connectionString: s.appUrl,
     pool: s.pool,
     jobs,
     log: s.log,
-    concurrency: 2,
+    concurrency,
     pollInterval: 100,
   });
   try {
@@ -87,6 +88,51 @@ describe("enqueue and run", () => {
     expect(await queued()).toBe(1);
     await withWorker(() => waitFor(async () => (await queued()) === 0));
     expect(seen.map((x) => x.name)).toEqual(["committed"]);
+  });
+});
+
+describe("a task that yields", () => {
+  const names = (n: number) => Array.from({ length: n }, (_, i) => ({ name: `m${i}` }));
+  const priorities = async () =>
+    (
+      await owner.query<{ task: string; org: string; priority: number; max: number }>(
+        `SELECT task_identifier AS task, priority, max_attempts AS max,
+           (SELECT substr(f, 5) FROM jsonb_object_keys(flags) f) AS org
+         FROM graphile_worker.jobs ORDER BY priority, run_at`,
+      )
+    ).rows;
+
+  it("gets one job per payload behind every other job, and does not count towards them", async () => {
+    const orgB = await s.createOrg(await s.signIn("yields@example.test"), "org-yields");
+    await withOrg(s.db, s.orgId, async (tx) => {
+      await jobs.enqueueAll(mailing, names(1200), { orgId: s.orgId, tx });
+      await expect(jobs.enqueueAll(mailing, names(1), { orgId: orgB, tx })).rejects.toThrow(
+        "tx is not withOrg of orgId",
+      );
+    });
+    await expect(
+      jobs.enqueueAll(mailing, [{ name: "ok" }, { name: "" }], { orgId: s.orgId }),
+    ).rejects.toMatchObject({ code: "invalid_payload" });
+    await jobs.enqueueAll(mailing, [{ name: "b" }], { orgId: orgB });
+    await jobs.enqueue(greet, { name: "announcement" }, { orgId: s.orgId });
+
+    const all = await priorities();
+    expect(all).toHaveLength(1202);
+    expect(all[0]).toMatchObject({ task: "test.greet", priority: 0 });
+    const mine = all.filter((j) => j.task === "test.mailing" && j.org === s.orgId);
+    expect(mine.map((j) => j.priority)).toEqual(
+      Array.from({ length: 1200 }, (_, i) => MAX_PRIORITY + 1 + i),
+    );
+    expect(new Set(mine.map((j) => j.max))).toEqual(new Set([5]));
+    // Another organization's small mailing is not behind the whole of the large one.
+    expect(all.find((j) => j.org === orgB)!.priority).toBe(MAX_PRIORITY + 1);
+
+    // One worker, so that jobs start in their order.
+    await withWorker(() => waitFor(async () => (await queued()) === 0), 1);
+    expect(seen).toHaveLength(1202);
+    expect(seen[0]!.name).toBe("announcement");
+    expect(seen.slice(0, 4).map((x) => x.name)).toContain("b");
+    expect(new Set(seen.map((x) => x.name)).size).toBe(1202);
   });
 });
 

@@ -360,8 +360,8 @@ export function createContainer(config: Config, overrides: ContainerOverrides = 
     disputeMail: async (tx, orgId, disputeId, change) => {
       await jobs.enqueue(ticketsDisputeMailTask, { disputeId, change }, { orgId, tx });
     },
-    holderMail: async (tx, orgId, mail) => {
-      await jobs.enqueue(ticketsHolderMailTask, mail, { orgId, tx });
+    holderMails: async (tx, orgId, mails) => {
+      await jobs.enqueueAll(ticketsHolderMailTask, mails, { orgId, tx });
     },
   };
   const siteLinks = { baseDomain: siteOptions.baseDomain, siteUrl: config.site.url, license };

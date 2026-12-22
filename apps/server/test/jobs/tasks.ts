@@ -64,4 +64,16 @@ export const count = defineBatchTask({
   },
 });
 
-export const testTasks = [greet, ping, count];
+/** Queued many at a time, behind what the others queue. */
+export const mailing = defineTask({
+  name: "test.mailing",
+  scope: "org",
+  yields: true,
+  payload: z.object({ name: z.string().min(1) }),
+  maxAttempts: 5,
+  async run(payload, ctx) {
+    seen.push({ task: "test.mailing", orgId: ctx.orgId, name: payload.name });
+  },
+});
+
+export const testTasks = [greet, ping, count, mailing];

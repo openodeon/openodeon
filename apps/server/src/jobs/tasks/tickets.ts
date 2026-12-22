@@ -13,7 +13,8 @@
  *   (owners, admins and `sales`, never support access), in their admin language, with a link to
  *   the order in the admin.
  * - `tickets.holder_mail`: staff's mail to one buyer of a session's tickets (one job per address,
- *   so a failure retries that address alone).
+ *   so a failure retries that address alone). It yields: an announcement or an order's mail
+ *   does not wait for a mailing.
  * - `tickets.cleanup_email_codes`, daily on the bulk lane: deletes the codes mailed to verify an
  *   app install's address that expired untyped (`deleteExpiredDeviceEmailCodes`), and the claim
  *   codes of checkouts installs opened more than seven days ago (`deleteOldDeviceCheckouts`).
@@ -288,6 +289,7 @@ export const ticketsDisputeMailTask = defineTask({
 export const ticketsHolderMailTask = defineTask({
   name: "tickets.holder_mail",
   scope: "org",
+  yields: true,
   payload: z.object({
     sessionId: z.uuid(),
     email: z.string().min(3).max(254),

@@ -110,6 +110,20 @@ export async function startSend(tx: Tx, id: string): Promise<SendingNotification
   };
 }
 
+/**
+ * Whether a notification a job was taken for more than `seconds` ago has stopped moving: it is
+ * due or being sent, nothing was recorded for as long, and no run is in a transaction on it.
+ * Holds its row lock, so it is not cancelled before the caller's transaction ends.
+ */
+export async function sendStalled(tx: Tx, id: string, seconds: number): Promise<boolean> {
+  const r = await tx.execute(sql`
+    SELECT 1 FROM push_notifications
+    WHERE id = ${id} AND deleted_at IS NULL AND state IN ('scheduled', 'sending')
+      AND updated_at < now() - make_interval(secs => ${seconds})
+    FOR UPDATE SKIP LOCKED`);
+  return r.rows.length > 0;
+}
+
 /** A claimed row, with what sending to the install needs. `token` is null when it lost it. */
 export interface ClaimedDelivery {
   deviceId: string;

@@ -154,6 +154,12 @@ interface TaskBase<S extends z.ZodType, Sc extends Scope> {
   readonly cron?: string;
   /** The worker pool that runs it. */
   readonly lane: Lane;
+  /**
+   * Its jobs run after every waiting job of the lane whose task does not yield, whatever the
+   * organization, and do not count towards the priority of those (registry.ts). For work queued
+   * many jobs at a time, such as a mail to each buyer of a session.
+   */
+  readonly yields?: boolean;
 }
 
 /** Runs its handler once per job; graphile-worker retries it when it throws. */
@@ -188,6 +194,7 @@ export function defineTask<S extends z.ZodType, Sc extends Scope>(def: {
   cron?: string;
   /** Default `prompt`: a plain task that is bulk work says so. */
   lane?: Lane;
+  yields?: boolean;
   run(payload: z.output<S>, ctx: ContextOf<Sc>): Promise<void>;
 }): PlainTask<S, Sc> {
   checkName(def.name);

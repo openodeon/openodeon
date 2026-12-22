@@ -101,7 +101,8 @@ export interface HolderMail {
 
 /** The jobs staff's changes enqueue, in their transaction. */
 export interface StaffOrderJobs extends OrderJobs {
-  holderMail(tx: Tx, orgId: string, mail: HolderMail): Promise<void>;
+  /** One job per mail, all or none. */
+  holderMails(tx: Tx, orgId: string, mails: readonly HolderMail[]): Promise<void>;
 }
 
 export interface StaffOrderDeps {
@@ -926,15 +927,17 @@ export function createStaffOrderService(deps: StaffOrderDeps): StaffOrderService
         );
         if (!d.ok) throw new ServiceError("rate_limited", 429, { retryAfter: d.retryAfter });
         const subject = body.subject.replace(/\s+/g, " ");
-        for (const r of recipients) {
-          await deps.jobs.holderMail(w.tx, ctx.orgId, {
+        await deps.jobs.holderMails(
+          w.tx,
+          ctx.orgId,
+          recipients.map((r) => ({
             sessionId: s.id,
             email: r.email,
             orderIds: r.order_ids,
             subject,
             body: body.body,
-          });
-        }
+          })),
+        );
         w.audit({
           action: "session.mail_holders",
           entityType: "session",
