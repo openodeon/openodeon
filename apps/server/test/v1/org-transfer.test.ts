@@ -721,6 +721,8 @@ describe("export", () => {
     expect(whole).not.toContain(otherEventId);
     expect(whole).not.toContain("solo@other.test");
     expect(whole).not.toContain(SEALED);
+    // A generated column is computed again by the import, not carried.
+    expect(whole).not.toContain("email_key");
     for (const t of Object.keys(EXCLUDED_TABLES)) expect(manifest.tables[t]).toBeUndefined();
     const org = JSON.parse(
       (

@@ -341,7 +341,7 @@ function listFilters(q: OrderListQuery): SQL[] {
   if (q.email !== undefined) {
     const key = formEmailKey(q.email);
     if (!key) throw bad("email");
-    out.push(sql`lower(o.email) = ${key}`);
+    out.push(sql`o.email_key = ${key}`);
   }
   const text = q.q?.trim();
   if (text) {
@@ -894,7 +894,7 @@ export function createStaffOrderService(deps: StaffOrderDeps): StaffOrderService
       return runWrite(db, ctx, "orders:write", async (w) => {
         const ids = (
           (
-            await w.tx.execute(sql`SELECT id FROM orders WHERE lower(email) = ${key}
+            await w.tx.execute(sql`SELECT id FROM orders WHERE email_key = ${key}
               AND anonymized_at IS NULL ORDER BY id FOR UPDATE`)
           ).rows as { id: string }[]
         ).map((r) => r.id);

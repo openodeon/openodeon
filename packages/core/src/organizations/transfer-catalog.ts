@@ -2,7 +2,8 @@
  * What an organization export carries, read from the database's catalog. Every table
  * of the `public` schema with an `org_id` column is a tenant table and goes into the
  * archive unless it is excluded below, with all its columns but the feed position (`xid` and the
- * `seq` beside it), which belongs to the cluster that wrote the row. A new tenant table is
+ * `seq` beside it), which belongs to the cluster that wrote the row, and the generated ones, which
+ * Postgres computes again from the others when the import writes the row. A new tenant table is
  * therefore exported without anyone listing it. What cannot follow it is a reference out of the
  * organization's rows: `checkCoverage` reports every foreign key, or column that holds a user id,
  * that leaves the tenant tables without a rule here, and the export refuses to run while there is
@@ -168,7 +169,7 @@ export interface TransferPlan {
   tenant: Map<string, CatalogTable>;
   /** Exported tables, parents before children. */
   order: string[];
-  /** Per exported table, the columns the archive carries (not `xid` or a feed `seq`). */
+  /** Per exported table, the columns the archive carries (not `xid`, a feed `seq` or a generated one). */
   columns: Map<string, string[]>;
   /**
    * Per table, the columns filled after every row is in: its nullable foreign keys to itself and
@@ -295,9 +296,6 @@ export function checkCoverage(tenant: Map<string, CatalogTable>): string[] {
   }
   for (const t of tenant.values()) {
     if (Object.hasOwn(EXCLUDED_TABLES, t.name)) continue;
-    for (const c of t.columns) {
-      if (c.generated) problems.push(`${t.name}.${c.name} is a generated column`);
-    }
     for (const fk of t.foreignKeys) {
       const ref = fk.refTable;
       if (tenant.has(ref)) {

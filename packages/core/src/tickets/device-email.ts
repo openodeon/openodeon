@@ -124,7 +124,7 @@ export function createDeviceEmailService(o: DeviceEmailServiceOptions): DeviceEm
         }
         const [latest] = (
           await tx.execute(sql`SELECT name FROM orders
-            WHERE event_id = ${auth.eventId} AND lower(email) = ${row.email}
+            WHERE event_id = ${auth.eventId} AND email_key = ${row.email}
               AND state = 'paid' AND NOT test AND anonymized_at IS NULL AND name IS NOT NULL
             ORDER BY created_at DESC LIMIT 1`)
         ).rows as { name: string }[];

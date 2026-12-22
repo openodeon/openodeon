@@ -155,8 +155,8 @@ async function liveLinkClaims(tx: Tx, auth: DeviceAuth): Promise<string[]> {
 async function emailOrders(tx: Tx, auth: DeviceAuth): Promise<string[]> {
   const rows = (
     await tx.execute(sql`SELECT o.id FROM device_emails de
-      JOIN orders o ON o.event_id = ${auth.eventId} AND lower(o.email) = de.email
-      WHERE de.device_id = ${auth.deviceId} AND o.email IS NOT NULL
+      JOIN orders o ON o.event_id = ${auth.eventId} AND o.email_key = de.email
+      WHERE de.device_id = ${auth.deviceId}
         AND o.state IN ('paid', 'cancelled') AND NOT o.test AND o.anonymized_at IS NULL`)
   ).rows as { id: string }[];
   return rows.map((r) => r.id);

@@ -1,4 +1,5 @@
 /** Ticket sales: orders, tickets, payments, the ledger and what app installs claimed. */
+import { sql } from "drizzle-orm";
 import {
   bigint,
   boolean,
@@ -93,6 +94,8 @@ export const orders = pgTable("orders", {
   paidAt: tz("paid_at"),
   endedAt: tz("ended_at"),
   anonymizedAt: tz("anonymized_at"),
+  /** `email` in lowercase, computed by Postgres: what orders are found by. */
+  emailKey: text("email_key").generatedAlwaysAs(sql`lower(email)`),
 });
 
 export const orderLines = pgTable("order_lines", {

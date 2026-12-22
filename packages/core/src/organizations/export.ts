@@ -9,7 +9,8 @@
  *
  *   odeon-export.json         the manifest (exportManifestSchema): versions, counts, sha256 per part
  *   organization.json         the identity rows (organizationPartSchema)
- *   tables/<table>.jsonl      one row per line, as Postgres's to_jsonb, feed positions left out
+ *   tables/<table>.jsonl      one row per line, as Postgres's to_jsonb, feed positions and generated
+ *                              columns left out
  *   files/<key>               each stored object under the organization's prefixes
  */
 import { createHash } from "node:crypto";
@@ -363,7 +364,11 @@ export async function writeOrganizationExport(o: WriteExportOptions): Promise<Wr
     for (const name of plan.order) {
       o.signal?.throwIfAborted();
       const t = plan.tenant.get(name)!;
-      const dropped = t.feed ? ` - 'xid' - 'seq'` : "";
+      const kept = new Set(plan.columns.get(name)!);
+      const dropped = t.columns
+        .filter((c) => !kept.has(c.name))
+        .map((c) => ` - ${lit(c.name)}`)
+        .join("");
       const sets: string[] = [];
       for (const c of plan.cleared.get(name) ?? []) sets.push(`${lit(c)}, NULL`);
       for (const u of plan.userColumns.get(name) ?? []) {

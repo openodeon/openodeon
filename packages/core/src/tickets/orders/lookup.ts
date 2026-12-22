@@ -97,7 +97,7 @@ export async function lookup(
     const ids = (
       (
         await tx.execute(sql`SELECT id FROM orders WHERE event_id = ${ev.eventId}
-          AND lower(email) = ${email} AND state IN ('paid', 'pending')
+          AND email_key = ${email} AND state IN ('paid', 'pending')
           ORDER BY created_at DESC LIMIT 20`)
       ).rows as { id: string }[]
     ).map((r) => r.id);
