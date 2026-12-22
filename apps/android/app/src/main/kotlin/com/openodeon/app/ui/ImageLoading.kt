@@ -122,6 +122,8 @@ object Pictures {
             if (!ahead.add(url)) continue
             scope.launch {
                 aheadAtOnce.withPermit {
+                    // On the disk already: loading it would only decode it.
+                    if (loader.diskCache?.openSnapshot(url)?.use { true } == true) return@withPermit
                     asked.first { it == 0 }
                     val request = ImageRequest.Builder(app).data(url).memoryCachePolicy(CachePolicy.DISABLED)
                     request.extras[aheadKey] = true

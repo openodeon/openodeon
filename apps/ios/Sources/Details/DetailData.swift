@@ -128,7 +128,11 @@ enum DetailData {
     /// A participant's sessions in `edition`, by start: those that name them and those of the
     /// activities they take part in (`SessionUpsert.participantIds(through:)`).
     private static func sessions(of id: String, in edition: String?, activities: [ActivityUpsert], store: Store, locale: String, ctx: String) -> [SessionUpsert] {
-        let all: [SessionUpsert] = Resolver.query(store, locale, DataQuery(edition: edition, source: .sessions, sort: .start), ctx, expecting: .sessions)
+        // Without such an activity, the core finds those that name them without decoding the others.
+        let named = activities.contains { $0.participants?.contains { $0.participantId == id } ?? false }
+            ? nil : DataQueryFilter(participantId: id)
+        let all: [SessionUpsert] = Resolver.query(store, locale, DataQuery(edition: edition, source: .sessions, filter: named, sort: .start), ctx, expecting: .sessions)
+        if named != nil { return all }
         let through = Activities.participants(activities)
         return all.filter { $0.participantIds(through: through).contains(id) }
     }

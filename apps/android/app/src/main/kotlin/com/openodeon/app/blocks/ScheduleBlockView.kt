@@ -810,6 +810,9 @@ fun SessionRow(
     }
 }
 
+/** The widths measured by [timeColumnWidth]: with a day it lays out some ninety texts, and every row asks. */
+private val timeColumns = java.util.concurrent.ConcurrentHashMap<List<Any>, Int>()
+
 /**
  * Wide enough for the widest time in the current font and text size, and [withDay], for the widest
  * day above it ("Wed, Sep 30"): every row of a list has the same column.
@@ -821,13 +824,15 @@ internal fun timeColumnWidth(use24h: Boolean, withDay: Boolean = false): Dp {
     val dayStyle = MaterialTheme.typography.labelSmall
     val density = LocalDensity.current
     val formats = Formats.of(LocalBlockEnv.current)
-    val widest = remember(use24h, withDay, style, dayStyle, density, formats.locale) {
+    val key = listOf(use24h, withDay, style, dayStyle, density, formats.locale)
+    val widest = remember(key) {
+        timeColumns[key]?.let { return@remember it }
         val times = listOf("2026-01-01T10:00:00Z", "2026-01-01T22:00:00Z", "2026-01-01T12:59:00Z").map { formats.time(it) }
         val width = times.maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
-        if (!withDay) return@remember width
+        if (!withDay) return@remember width.also { timeColumns[key] = it }
         // Each month on a day of two digits, and each weekday among them.
         val days = (1..12).flatMap { m -> (22..28).map { java.time.LocalDate.of(2026, m, it) } }.map(formats::shortDay).distinct()
-        maxOf(width, days.maxOf { measurer.measure(it, dayStyle, softWrap = false, maxLines = 1).size.width })
+        maxOf(width, days.maxOf { measurer.measure(it, dayStyle, softWrap = false, maxLines = 1).size.width }).also { timeColumns[key] = it }
     }
     return maxOf(52.dp, with(density) { widest.toDp() } + 4.dp)
 }

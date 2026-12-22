@@ -57,24 +57,26 @@ class OfflineStore private constructor(
      */
     suspend fun seed(bundle: ContentBundle, manifest: BundleManifest, build: Int, log: (String) -> Unit) = run {
         for (locale in manifest.locales) {
+            // The snapshot alone says whether this bundle was seeded: every later launch stops here.
+            val name = runCatching { sha256(bundle.read("$locale/snapshot.json")) }.getOrNull()
+            if (name != null && seededBundle(locale) == "$build:$name") continue
+            // The collections the bundled map features stand for, which rounds read from then on.
+            runCatching { Feeds.mapTargets(bundle.read("$locale/${Feeds.fileName(Feeds.MAP_FEATURES)}")) }.onSuccess { addMapTargets(it) }
             val bundled = runCatching { bundle.locale(locale, manifest) }.getOrElse {
                 log("no bundled content for $locale: $it")
                 continue
             }
             val id = "$build:${bundled.snapshotName}"
-            if (seededBundle(locale) == id) continue
             runCatching { seed(locale, id, bundled.snapshot, bundled.feeds) }
                 .onSuccess { if (it) log("seeded $locale from the bundle") }
                 .onFailure { log("seeding $locale failed: $it") }
         }
-        // The collections the bundled map features stand for, which rounds read from then on.
-        val targets = manifest.locales.flatMap { l ->
-            runCatching { Feeds.mapTargets(bundle.read("$l/${Feeds.fileName(Feeds.MAP_FEATURES)}")) }.getOrDefault(emptySet())
-        }.toSet()
-        if (targets.isNotEmpty()) {
-            val known = setting(Syncer.KEY_MAP_TARGETS)?.split(',').orEmpty().filter { it.isNotEmpty() }
-            setSetting(Syncer.KEY_MAP_TARGETS, (known + targets).toSortedSet().joinToString(","))
-        }
+    }
+
+    private fun Store.addMapTargets(targets: Set<String>) {
+        if (targets.isEmpty()) return
+        val known = setting(Syncer.KEY_MAP_TARGETS)?.split(',').orEmpty().filter { it.isNotEmpty() }
+        setSetting(Syncer.KEY_MAP_TARGETS, (known + targets).toSortedSet().joinToString(","))
     }
 
     /**

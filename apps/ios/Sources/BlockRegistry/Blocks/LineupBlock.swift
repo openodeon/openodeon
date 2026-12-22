@@ -182,7 +182,7 @@ struct LineupBlockView: View {
     }
 
     private func directory(_ items: [ParticipantUpsert]) -> some View {
-        VStack(spacing: 0) {
+        LazyVStack(spacing: 0) {
             ForEach(Array(items.enumerated()), id: \.element.id) { i, p in
                 ParticipantRow(participant: p, subtitle: subtitle(p))
                 if i < items.count - 1 { RowDivider(leading: 76) }
